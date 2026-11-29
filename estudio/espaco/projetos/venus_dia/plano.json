@@ -1,7 +1,91 @@
 {
- "titulo": "E se o Sol apagasse?",
+ "titulo": "Em Vênus, um dia dura mais que um ano",
  "estilo": "vivo",
  "cauda": 1.7,
+ "luz": {
+  "de": "sol"
+ },
+ "extra": "extra.js",
+ "conta": {
+  "raio_orbita": 8,
+  "ano": 224.701,
+  "giro": 243.025,
+  "alfa0": 30,
+  "trechos": [
+   {
+    "de": "B1:volta",
+    "ate": "B3:acaba",
+    "dias": 224.701
+   },
+   {
+    "de": "B3.fim+0.2",
+    "ate": "C3:nasce",
+    "nascer": true,
+    "minimo": 30
+   },
+   {
+    "de": "D1:nascer",
+    "ate": "D1:dias",
+    "dias": 116.75
+   },
+   {
+    "de": "D2",
+    "ate": "E1",
+    "dias": 116.75
+   },
+   {
+    "de": "E1",
+    "ate": "Q1:noite",
+    "dias": 87.56
+   },
+   {
+    "de": "Q1:noite",
+    "ate": "fim+1.7",
+    "dias": 2.5
+   }
+  ],
+  "janelas": {
+   "trilha": [
+    [
+     "B1:volta",
+     "C1"
+    ]
+   ],
+   "anel": [
+    [
+     "B1:volta",
+     "C1"
+    ]
+   ],
+   "giro": [
+    [
+     "C1:gira-0.15",
+     "C2"
+    ],
+    [
+     "C3:gira-0.12",
+     "D1"
+    ],
+    [
+     "E1",
+     "Q1"
+    ]
+   ],
+   "normal": [
+    [
+     "C2:planetas-0.15",
+     "C3:oposto"
+    ]
+   ],
+   "rumo": [
+    [
+     "C2.2-0.1",
+     "C3:isso"
+    ]
+   ]
+  },
+  "pulso_risco": "B3:terminou"
+ },
  "objetos": {
   "sol": {
    "corpo": "estrelaG",
@@ -11,153 +95,574 @@
     0
    ],
    "raio": 1.6,
-   "halo": 5,
-   "marcador": true,
-   "brilho": [
-    {
-     "de": "A1:apagasse",
-     "ate": "A1.fim",
-     "para": 0.08
-    }
-   ]
-  },
-  "terra": {
-   "corpo": "terra",
-   "pos": [
-    9,
-    0,
-    4
-   ],
-   "raio": 0.45,
-   "marcador": true
-  },
-  "caminho": {
-   "tipo": "linha",
-   "de": "sol",
-   "para": "terra",
-   "cor": "#FFD166",
-   "largura": 2,
-   "opacidade": 0.5,
-   "aparece": "A2",
+   "halo": 4.5,
    "fundo": true
+  },
+  "venus": {
+   "corpo": "venus",
+   "pos": [
+    8,
+    0,
+    0
+   ],
+   "raio": 1.0
+  },
+  "orbita": {
+   "tipo": "orbita",
+   "em": "sol",
+   "raio": 8,
+   "cor": "#FFD166",
+   "opacidade": 0.3,
+   "largura": 2.5,
+   "aparece": "A1:ano-0.15",
+   "entra": "cresce"
+  },
+  "marca": {
+   "tipo": "pino",
+   "em": "venus",
+   "lat": 35,
+   "lon": 0,
+   "tamanho": 0.11,
+   "cor": "#7FF6FF",
+   "aparece": "A1:dia-0.12"
   }
  },
  "planos": [
   {
    "de": "inicio",
-   "novo": "o Sol de perto, brilhando",
-   "heroi": "sol",
-   "camera": {
+   "novo": "Vênus em cima, o Sol embaixo e a órbita dourada passando pelos dois",
+   "heroi": "venus",
+   "longo": true,
+   "continuo": false,
+   "borrao": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "corrotar": {
     "de": {
-     "enquadrar": [
-      "sol"
-     ],
-     "ocupa": 0.4,
-     "az": -20,
-     "el": 6
+     "dist": 13.5,
+     "phi": 9,
+     "mira": -3.6
     },
     "para": {
-     "az": -14
+     "dist": 12.8,
+     "phi": 12,
+     "mira": -3.6
     },
-    "curva": "meio"
+    "curva": "suave"
+   },
+   "camera": {
+    "alvo": "venus",
+    "dist": 12,
+    "mm": 24
    }
   },
   {
-   "de": "A1:apagasse",
-   "novo": "o Sol apaga",
-   "heroi": "sol",
-   "camera": {
+   "de": "A2:verdade",
+   "novo": "a câmera chega perto de Vênus: a marca no chão",
+   "heroi": "venus",
+   "longo": true,
+   "continuo": true,
+   "borrao": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "corrotar": {
     "de": {
-     "enquadrar": [
-      "sol"
-     ],
-     "ocupa": 0.42,
-     "az": -14,
-     "el": 6
+     "dist": 12.8,
+     "phi": 12,
+     "mira": -3.6
     },
     "para": {
-     "ocupa": 0.36
+     "dist": 7.0,
+     "phi": 24,
+     "mira": -0.62
+    },
+    "curva": "chega"
+   },
+   "camera": {
+    "de": {
+     "alvo": "venus",
+     "dist": 12,
+     "mm": 24
+    },
+    "para": {
+     "alvo": "venus",
+     "dist": 7,
+     "mm": 35
     },
     "curva": "chega"
    }
   },
   {
-   "de": "A2",
-   "novo": "a Terra lá longe, ainda iluminada",
-   "heroi": "terra",
+   "de": "B1",
+   "novo": "de cima: a órbita inteira, o Sol no meio, e Vênus começa a volta deixando uma trilha dourada",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.45
+   },
    "camera": {
     "de": {
+     "alvo": "sol",
      "enquadrar": [
-      "terra"
+      "orbita"
      ],
-     "ocupa": 0.4,
-     "az": -60,
-     "el": 10
+     "ocupa": 0.62,
+     "az": 0,
+     "el": 80,
+     "mm": 35,
+     "roll": 90
     },
     "para": {
-     "az": -52
-    }
+     "alvo": "sol",
+     "enquadrar": [
+      "orbita"
+     ],
+     "ocupa": 0.62,
+     "az": 4,
+     "el": 72,
+     "mm": 35,
+     "roll": 90
+    },
+    "curva": "suave"
+   },
+   "faixa": false
+  },
+  {
+   "de": "B2",
+   "novo": "a trilha passa da metade, e o anel branco do giro anda bem mais devagar",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.45
+   },
+   "camera": {
+    "de": {
+     "alvo": "sol",
+     "enquadrar": [
+      "orbita"
+     ],
+     "ocupa": 0.62,
+     "az": 4,
+     "el": 72,
+     "mm": 35,
+     "roll": 90
+    },
+    "para": {
+     "alvo": "sol",
+     "enquadrar": [
+      "orbita"
+     ],
+     "ocupa": 0.62,
+     "az": 10,
+     "el": 64,
+     "mm": 35,
+     "roll": 90
+    },
+    "curva": "suave"
+   },
+   "faixa": false
+  },
+  {
+   "de": "B3",
+   "novo": "a trilha fecha a volta: o ano acabou",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.45
+   },
+   "camera": {
+    "de": {
+     "alvo": "sol",
+     "enquadrar": [
+      "orbita"
+     ],
+     "ocupa": 0.62,
+     "az": 10,
+     "el": 64,
+     "mm": 35,
+     "roll": 90
+    },
+    "para": {
+     "alvo": "sol",
+     "enquadrar": [
+      "orbita"
+     ],
+     "ocupa": 0.62,
+     "az": 12,
+     "el": 62,
+     "mm": 35,
+     "roll": 90
+    },
+    "curva": "suave"
+   },
+   "faixa": false
+  },
+  {
+   "de": "B3:giro",
+   "novo": "perto de Vênus, de cima: o anel do giro não fechou e falta um pedaço até o risco",
+   "heroi": "venus",
+   "longo": true,
+   "continuo": false,
+   "borrao": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "corrotar": {
+    "de": {
+     "dist": 12.5,
+     "phi": 62,
+     "mira": -1.0
+    },
+    "para": {
+     "dist": 11.2,
+     "phi": 58,
+     "mira": -1.0
+    },
+    "curva": "chega"
+   },
+   "camera": {
+    "alvo": "venus",
+    "dist": 11,
+    "mm": 35
    }
   },
   {
-   "de": "A2.2",
-   "novo": "a luz que ainda está no caminho",
-   "camera": {
+   "de": "C1",
+   "novo": "a seta vermelha mostra o giro de Vênus, no sentido do relógio",
+   "heroi": "venus",
+   "longo": true,
+   "continuo": true,
+   "borrao": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "corrotar": {
     "de": {
-     "enquadrar": [
-      "sol",
-      "terra"
-     ],
-     "ocupa": 0.6,
-     "az": 20,
-     "el": 40
+     "dist": 11.2,
+     "phi": 58,
+     "mira": -1.0
     },
     "para": {
-     "az": 26,
-     "el": 36
-    }
+     "dist": 11.6,
+     "phi": 72,
+     "mira": -1.0
+    },
+    "curva": "suave"
+   },
+   "camera": {
+    "alvo": "venus",
+    "dist": 11,
+    "mm": 35
+   }
+  },
+  {
+   "de": "C2",
+   "novo": "a câmera recua: a seta azul do giro de quase todos, a seta dourada da volta e o Sol embaixo",
+   "heroi": "venus",
+   "longo": true,
+   "continuo": true,
+   "borrao": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "corrotar": {
+    "de": {
+     "dist": 11.6,
+     "phi": 72,
+     "mira": -1.0
+    },
+    "para": {
+     "dist": 17.0,
+     "phi": 66,
+     "mira": -3.0
+    },
+    "curva": "suave"
+   },
+   "camera": {
+    "alvo": "venus",
+    "dist": 14,
+    "mm": 35
+   }
+  },
+  {
+   "de": "C3",
+   "novo": "a seta vermelha volta, contra a azul, que some",
+   "heroi": "venus",
+   "longo": true,
+   "continuo": true,
+   "borrao": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "corrotar": {
+    "de": {
+     "dist": 17.0,
+     "phi": 66,
+     "mira": -3.0
+    },
+    "para": {
+     "dist": 11.0,
+     "phi": 66,
+     "mira": -1.0
+    },
+    "curva": "suave"
+   },
+   "camera": {
+    "alvo": "venus",
+    "dist": 12,
+    "mm": 35
+   }
+  },
+  {
+   "de": "C3:isso",
+   "novo": "de lado: a marca atravessa a linha da noite e entra no dia, com o Sol embaixo",
+   "heroi": "venus",
+   "longo": true,
+   "continuo": true,
+   "borrao": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "corrotar": {
+    "de": {
+     "dist": 11.0,
+     "phi": 66,
+     "mira": -1.0
+    },
+    "para": {
+     "dist": 13.0,
+     "phi": 12,
+     "mira": -3.6
+    },
+    "curva": "suave"
+   },
+   "camera": {
+    "de": {
+     "alvo": "venus",
+     "dist": 11,
+     "mm": 35
+    },
+    "para": {
+     "alvo": "venus",
+     "dist": 12,
+     "mm": 24
+    },
+    "curva": "suave"
+   }
+  },
+  {
+   "de": "D1",
+   "novo": "a câmera sobe e recua: a marca parada no nascer do Sol",
+   "heroi": "venus",
+   "longo": true,
+   "continuo": true,
+   "borrao": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "corrotar": {
+    "de": {
+     "dist": 13.0,
+     "phi": 12,
+     "mira": -3.6
+    },
+    "para": {
+     "dist": 13.0,
+     "phi": 64,
+     "mira": -3.0
+    },
+    "curva": "suave"
+   },
+   "camera": {
+    "alvo": "venus",
+    "dist": 12,
+    "mm": 24
+   }
+  },
+  {
+   "de": "D1:nascer",
+   "novo": "o tempo corre: a marca passa pelo dia, pela noite e volta a ver o Sol",
+   "heroi": "venus",
+   "longo": true,
+   "continuo": true,
+   "borrao": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "corrotar": {
+    "de": {
+     "dist": 13.0,
+     "phi": 64,
+     "mira": -3.0
+    },
+    "para": {
+     "dist": 9.5,
+     "phi": 70,
+     "mira": -1.2
+    },
+    "curva": "suave"
+   },
+   "camera": {
+    "de": {
+     "alvo": "venus",
+     "dist": 12,
+     "mm": 24
+    },
+    "para": {
+     "alvo": "venus",
+     "dist": 9.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   }
+  },
+  {
+   "de": "D2",
+   "novo": "mais perto, de cima: a marca no lado claro, depois no lado escuro",
+   "heroi": "venus",
+   "longo": true,
+   "continuo": true,
+   "borrao": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "corrotar": {
+    "de": {
+     "dist": 9.5,
+     "phi": 70,
+     "mira": -1.2
+    },
+    "para": {
+     "dist": 8.0,
+     "phi": 74,
+     "mira": -1.0
+    },
+    "curva": "suave"
+   },
+   "camera": {
+    "alvo": "venus",
+    "dist": 9,
+    "mm": 35
+   }
+  },
+  {
+   "de": "E1",
+   "novo": "a seta vermelha volta e gira sem parar",
+   "heroi": "venus",
+   "longo": true,
+   "continuo": true,
+   "borrao": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "corrotar": {
+    "de": {
+     "dist": 8.0,
+     "phi": 74,
+     "mira": -1.0
+    },
+    "para": {
+     "dist": 11.5,
+     "phi": 80,
+     "mira": -1.0
+    },
+    "curva": "suave"
+   },
+   "camera": {
+    "alvo": "venus",
+    "dist": 10,
+    "mm": 35
    }
   },
   {
    "de": "Q1",
-   "novo": "a Terra, e a câmera continua chegando",
-   "heroi": "terra",
-   "camera": {
+   "novo": "a câmera vai para o lado da noite: a marca no escuro e o Sol atrás de Vênus",
+   "heroi": "venus",
+   "longo": true,
+   "continuo": true,
+   "borrao": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "corrotar": {
     "de": {
-     "enquadrar": [
-      "terra"
-     ],
-     "ocupa": 0.34,
-     "az": -40,
-     "el": 12
+     "dist": 11.5,
+     "phi": 80,
+     "mira": -1.0
     },
     "para": {
-     "ocupa": 0.42,
-     "az": -30
+     "dist": 9.0,
+     "phi": 40,
+     "beta": 52,
+     "mira": -0.7
     },
-    "curva": "meio"
+    "curva": "chega"
+   },
+   "camera": {
+    "alvo": "venus",
+    "dist": 9,
+    "mm": 35
    }
   }
  ],
  "eventos": [
   {
-   "tipo": "pulso",
-   "nome": "luz",
-   "em": "A2.2",
-   "ate": "A2.3",
-   "de": "sol",
-   "para": "terra",
-   "cor": "#fff0c8",
-   "tamanho": 0.35
+   "tipo": "som",
+   "em": "A2:quanto",
+   "nota": "plim"
+  },
+  {
+   "tipo": "clarao",
+   "em": "B3:acaba",
+   "alvo": "venus",
+   "forca": 0.25,
+   "dur": 0.4
   },
   {
    "tipo": "som",
-   "em": "A1:apagasse",
+   "em": "B3:acaba",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "B3:terminou",
    "nota": "grave"
   },
   {
    "tipo": "som",
-   "em": "Q1",
+   "em": "C1:mais",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "C3:nasce",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "D1:doida",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "E1:ninguem",
    "nota": "plim"
   }
  ]
