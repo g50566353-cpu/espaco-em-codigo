@@ -1,2 +1,7 @@
 2026-11-29 11:20 [espaco-em-codigo] workspace: created=observation-log,observation-log/archive,last-review-date.txt,cross-cutting-principles.md
 2026-11-29 11:20 [espaco-em-codigo] session-start scan: files=0 parsed=0 principles=0
+2026-11-29 11:27 [espaco-em-codigo] workspace: created=none
+2026-11-29 11:27 [espaco-em-codigo] session-start scan: files=0 parsed=0 principles=0
+2026-11-29 11:27 loaded task-observer — 0 open observations
+2026-11-29 11:28 [espaco-em-codigo] tarefa: revisão do repositório console-skill (sem instalar) — logado: observation 0001 "Activation block names the per-skill lookup but not its command, so the first batch cannot carry it"; correções do usuário: nenhuma; incidentes: nenhum
+2026-11-29 11:28 [espaco-em-codigo] session-start scan: files=1 parsed=1 principles=0

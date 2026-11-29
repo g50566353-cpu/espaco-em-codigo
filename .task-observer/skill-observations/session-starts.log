@@ -1,1 +1,4 @@
 2026-11-29 11:20 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 0 parsed 0 3 review=last never, marker absent 6 staged=none 7 log=0 entries; 4-5 appended by the session
+2026-11-29 11:27 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 0 parsed 0 3 review=last never, marker absent 6 staged=none 7 log=0 entries; 4-5 appended by the session
+2026-11-29 11:27 [espaco-em-codigo] session start 4-5: activation=ok (bloco do CLAUDE.md, template v3.13.0, atual) concurrency=sessão única; a busca por skill rodou depois do primeiro lote (o uso do script só fica conhecido depois de carregar a skill)
+2026-11-29 11:28 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 1 parsed 1 3 review=last never, marker absent 6 staged=none 7 log=1 entries; 4-5 appended by the session
