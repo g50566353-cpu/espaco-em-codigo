@@ -1,0 +1,27 @@
+---
+id: 2
+title: "Final voice has no path without an API key: connector audio plus transcript timings were glued to linhas.json by hand"
+status: open
+type: open-source
+skill: [video-espaco]
+proposes_skill: []
+target_file: [estudio/espaco/ferramentas/voz_final.mjs]
+siblings_checked: "none — no family registry in this workspace (skill-families.md absent); no other installed skill builds linhas.json"
+area: "Step 5 (voz final e entrega) and the voz_final.mjs import of paid audio"
+date: 2026-11-29
+session_context: "Cloud session, Vênus short for @Procureiea: no ELEVENLABS_API_KEY in .env, ElevenLabs reachable only through its MCP connector, word timings through the AI Producer connector"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "run: grep -n -i 'conector|mcp|ai producer|ELEVENLABS_API_KEY|with-timestamps' .claude/skills/video-espaco/SKILL.md estudio/espaco/ferramentas/voz_final.mjs -> SKILL.md 0 hits; voz_final.mjs:25,30,35 require the key, :61 calls with-timestamps"
+next_actor: review
+use_evidence:
+escalated:
+---
+
+**Issue:** `voz_final.mjs` only runs with `ELEVENLABS_API_KEY` in `.env` and the `with-timestamps` endpoint (lines 25–35 refuse otherwise; line 61 is the only generation path). In a cloud session the key is absent but the ElevenLabs MCP connector works, so the paid voice was generated per fala through the connector (estimate_only first, generations_count 1), downloaded, converted to 44.1 kHz mono, and then an ad-hoc pipeline was written on the spot: one transcription of all falas joined with 1 s gaps (AI Producer), numbers heard as digits expanded back to the script's words ("225" → "duzentos e vinte e cinco", time split by syllables), per-fala offsets subtracted, and `montarLinhas` called from a scratch script with `lin.voz = 'final'` and the `linhas_guia.json` backup copied from `voz_final.mjs`. SKILL.md step 5 (line 79) describes only the `.env` route.
+
+**Suggested improvement:** Add an import mode to `voz_final.mjs` (for example `--importar <pasta> --tempos <json>`) that takes one audio file per fala plus word timings from any source (character alignment or a transcript with digits), expands numbers, checks the word count per fala, writes `voz_final/<id>.wav` and `linhas.json` exactly as the API path does, and keeps `linhas_guia.json`. In SKILL.md step 5, one line on the connector route: price with estimate_only, one take per fala, then the import.
+
+**Principle:** When a paid step can run through more than one channel, the step that turns its output into project files should accept every channel, so the glue is not rewritten under pressure after the money is spent.
