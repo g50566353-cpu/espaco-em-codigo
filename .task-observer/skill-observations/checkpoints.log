@@ -5,3 +5,4 @@
 2026-11-29 11:27 loaded task-observer — 0 open observations
 2026-11-29 11:28 [espaco-em-codigo] tarefa: revisão do repositório console-skill (sem instalar) — logado: observation 0001 "Activation block names the per-skill lookup but not its command, so the first batch cannot carry it"; correções do usuário: nenhuma; incidentes: nenhum
 2026-11-29 11:28 [espaco-em-codigo] session-start scan: files=1 parsed=1 principles=0
+2026-11-29 11:35 [espaco-em-codigo] tarefa: instalação do console-skill (11 skills copiadas da cópia revisada, 559 testes ok) — logado: none; correções do usuário: nenhuma; incidentes: 4 testes do pacote falharam por cache __pycache__ criado pelos próprios testes (defeito de teste de terceiro, não generaliza para as nossas skills)
