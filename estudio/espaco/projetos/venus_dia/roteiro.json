@@ -1,0 +1,28 @@
+{
+ "titulo": "Em Vênus, um dia dura mais que um ano",
+ "pergunta_mae": "Quanto dura, de verdade, um dia em Vênus?",
+ "perfil": "@Procureiea",
+ "fontes": [
+  "Vênus leva 224,701 dias da Terra para dar uma volta no Sol (período orbital sideral) e 243 dias para girar uma vez em torno de si mesma (período de rotação sideral de -5832,6 h; o sinal negativo quer dizer giro ao contrário). NASA, Venus Fact Sheet: https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+  "De um nascer do Sol até o outro, em Vênus, passam 116,75 dias da Terra (duração do dia solar: 2802,0 h, mesma tabela da NASA). Metade disso é claro e metade é escuro: uns 58 e uns 58 dias. A página de fatos da NASA Science diz '117 dias do nascer ao pôr do Sol'; aqui seguimos a tabela, em que os 116,75 dias vão de um nascer ao outro.",
+  "Vênus gira no sentido contrário ao da maioria dos planetas, e por isso lá o Sol nasce no oeste e se põe no leste. Um dia de Vênus (243 dias) é mais longo que um ano de Vênus (225 dias). NASA Science, Venus Facts: https://science.nasa.gov/venus/venus-facts/",
+  "Quase todos os planetas giram no mesmo sentido em que andam em volta do Sol; as exceções são Vênus e Urano (que gira deitado, com o eixo inclinado 98 graus).",
+  "A causa do giro ao contrário ainda não está resolvida: um grande impacto no passado ou as marés da atmosfera grossa somadas ao atrito entre o núcleo e o manto. Instituto Real Belga de Aeronomia Espacial ('ainda mal compreendida'): https://www.aeronomie.be/en/encyclopedia/venus-backwards-rotation-and-orbital-period ; Correia e Laskar, Nature 411, 767 (2001): https://www.nature.com/articles/35081000"
+ ],
+ "voz_guia": { "mac": "Luciana", "taxa": 190 },
+ "voz_final": { "id": "", "modelo": "eleven_multilingual_v2" },
+ "falas": [
+  { "id": "A1", "pausa": 0.35, "pedacos": ["Em *Vênus*,|venus,sol", "um dia dura mais|venus,marca", "que um *ano*.|venus,orbita"] },
+  { "id": "A2", "pausa": 0.4, "pedacos": ["Mas, de verdade,|venus", "quanto dura|venus", "um dia lá?|venus,marca"] },
+  { "id": "B1", "pausa": 0.25, "pedacos": ["Pra dar a volta|venus,orbita", "no *Sol*,|sol,orbita", "Vênus leva|venus,orbita", "duzentos e vinte|venus,orbita", "e cinco dias.|venus,orbita"] },
+  { "id": "B2", "pausa": 0.25, "pedacos": ["Mas pra girar|venus,marca", "uma vez|marca", "em volta|marca,venus", "de si mesma,|marca,venus", "ela leva|marca", "duzentos e quarenta|marca", "e *três*.|marca"] },
+  { "id": "B3", "pausa": 0.45, "pedacos": ["O ano acaba|orbita,venus", "e o giro|marca", "ainda não terminou.|marca,inicio"] },
+  { "id": "C1", "pausa": 0.3, "pedacos": ["E tem mais:|venus", "Vênus gira|venus,giro", "*ao contrário*.|giro"] },
+  { "id": "C2", "pausa": 0.25, "pedacos": ["Quase todos os planetas|venus,normal", "giram pro mesmo lado|normal,rumo", "em que andam|rumo,orbita", "em volta do Sol.|rumo,sol"] },
+  { "id": "C3", "pausa": 0.35, "pedacos": ["Vênus gira|giro,venus", "pro lado oposto,|giro,rumo", "e por isso lá|venus,marca", "o Sol nasce|marca,sol", "no *oeste*.|marca,sol"] },
+  { "id": "D1", "pausa": 0.3, "pedacos": ["E aí vem|venus", "a parte mais doida:|venus", "de um nascer do Sol|marca,sol", "até o outro,|marca,sol", "passam *cento*|marca,orbita", "*e dezessete dias*.|marca,orbita"] },
+  { "id": "D2", "pausa": 0.35, "pedacos": ["Uns cinquenta e oito|marca,venus", "de claro|marca,venus", "e cinquenta e oito|marca,venus", "de *escuro*.|marca,venus"] },
+  { "id": "E1", "pausa": 0.4, "pedacos": ["E até hoje|venus,giro", "ninguém sabe ao certo|venus,giro", "por que ela gira|giro", "ao contrário.|giro"] },
+  { "id": "Q1", "pausa": 0.2, "pedacos": ["E você,|venus", "aguentaria uma noite|venus,marca", "de cinquenta|venus,marca", "e oito dias?|venus,marca", "*Comenta aí*.|venus"] }
+ ]
+}
