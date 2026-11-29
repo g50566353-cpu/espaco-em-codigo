@@ -84,7 +84,7 @@ export function montar({ THREE, scene, W, H, OBJ, tempo, posDe, registrar, PLANO
 
   const NT = 181, NA = 181, NS = 121, NR = 41;
   const trilha = mkLinha('#FFD166', 5, 0.95, {}, NT);
-  const anel = mkLinha('#FFFFFF', 4, 0.9, {}, NA);
+  const anel = mkLinha('#FFFFFF', 5, 0.9, {}, NA);
   const risco = mkLinha('#FFFFFF', 3, 0.95, { tracejada: true, traco: 0.12, espaco: 0.08 });
   const setas = {
     giro: { linha: mkLinha('#FF5A4E', 6, 1, {}, NS), ponta: cabeca('#FF5A4E'), sentido: -1, raio: 1.72 },
@@ -135,13 +135,14 @@ export function montar({ THREE, scene, W, H, OBJ, tempo, posDe, registrar, PLANO
       anel.visible = risco.visible = kA > 0.01;
       if (anel.visible) {
         const girou = Math.min((360 * s) / GIRO, 360);   // quanto a marca já girou (ao contrário) desde o começo da volta
-        anel.userData.definir(arco(pv, RV * 1.42, BETA0, BETA0 - Math.max(girou, 0.3), NA - 1));
+        const ka = cr ? 1.42 : 2.1;                       // na vista de cima (longe), o anel fica maior para dar para ler
+        anel.userData.definir(arco(pv, RV * ka, BETA0, BETA0 - Math.max(girou, 0.3), NA - 1));
         anel.material.opacity = 0.92 * kA;
         const pulso = 1 + 0.35 * Math.exp(-Math.max(0, t - tPulsoRisco) * 3) * (t >= tPulsoRisco ? Math.abs(Math.sin((t - tPulsoRisco) * 9)) : 0);
         const d0 = dirDe(BETA0);
-        risco.userData.definir([pv.clone().addScaledVector(d0, RV * 1.08), pv.clone().addScaledVector(d0, RV * 1.95 * pulso)]);
+        risco.userData.definir([pv.clone().addScaledVector(d0, RV * ka * 0.76), pv.clone().addScaledVector(d0, RV * ka * 1.37 * pulso)]);
         risco.material.opacity = 0.95 * kA;
-        registrar('inicio', pv.clone().addScaledVector(d0, RV * 1.5), RV * 0.45, true);
+        registrar('inicio', pv.clone().addScaledVector(d0, RV * ka * 1.06), RV * ka * 0.32, true);
       }
 
       // ---------- setas curvas do giro (em volta de Vênus, no equador) ----------

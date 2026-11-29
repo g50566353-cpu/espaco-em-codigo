@@ -28,13 +28,13 @@ Análise de 654 quadros a 12 qps (54.5 s).
 | B3.2 | e o giro | marca | marca 100% | ok |
 | B3.3 | ainda não terminou. | marca, inicio | marca 100%, inicio 100% | ok |
 | C1.1 | E tem mais: | venus | venus 100% | ok |
-| C1.2 | Vênus gira | venus, giro | venus 100%, giro 42% | ALERTA |
+| C1.2 | Vênus gira | venus, giro | venus 100%, giro 100% | ok |
 | C1.3 | ao contrário. | giro | giro 100% | ok |
-| C2.1 | Quase todos os planetas | venus, normal | venus 100%, normal 44% | ALERTA |
+| C2.1 | Quase todos os planetas | venus, normal | venus 100%, normal 100% | ok |
 | C2.2 | giram pro mesmo lado | normal, rumo | normal 100%, rumo 100% | ok |
 | C2.3 | em que andam | rumo, orbita | rumo 100%, orbita 100% | ok |
 | C2.4 | em volta do Sol. | rumo, sol | rumo 100%, sol 100% | ok |
-| C3.1 | Vênus gira | giro, venus | giro 50%, venus 100% | ALERTA |
+| C3.1 | Vênus gira | giro, venus | giro 100%, venus 100% | ok |
 | C3.2 | pro lado oposto, | giro, rumo | giro 100%, rumo 100% | ok |
 | C3.3 | e por isso lá | venus, marca | venus 100%, marca 100% | ok |
 | C3.4 | o Sol nasce | marca, sol | marca 100%, sol 100% | ok |
@@ -81,11 +81,8 @@ Análise de 654 quadros a 12 qps (54.5 s).
 
 ## Resultado
 
-**3 alerta(s)** (corrija antes de mostrar):
+**Nenhum alerta.**
 
-- C1.2 "Vênus gira": pede "giro" e a tela mostra só 42% do tempo
-- C2.1 "Quase todos os planetas": pede "normal" e a tela mostra só 44% do tempo
-- C3.1 "Vênus gira": pede "giro" e a tela mostra só 50% do tempo
 
 Nenhum aviso.
 
