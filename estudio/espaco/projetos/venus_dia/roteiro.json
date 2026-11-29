@@ -10,7 +10,7 @@
   "A causa do giro ao contrário ainda não está resolvida: um grande impacto no passado ou as marés da atmosfera grossa somadas ao atrito entre o núcleo e o manto. Instituto Real Belga de Aeronomia Espacial ('ainda mal compreendida'): https://www.aeronomie.be/en/encyclopedia/venus-backwards-rotation-and-orbital-period ; Correia e Laskar, Nature 411, 767 (2001): https://www.nature.com/articles/35081000"
  ],
  "voz_guia": { "mac": "Luciana", "taxa": 190 },
- "voz_final": { "id": "", "modelo": "eleven_multilingual_v2" },
+ "voz_final": { "id": "hzcQtaL2e6Qrqg03np6e", "modelo": "eleven_multilingual_v2", "obs": "Lotus, uma tomada por fala pelo conector da ElevenLabs (715 créditos); 10% mais lenta no ffmpeg (atempo 0.9) para o vídeo ficar entre 45 e 60 s; tempos das palavras pelo AI Producer" },
  "falas": [
   { "id": "A1", "pausa": 0.35, "pedacos": ["Em *Vênus*,|venus,sol", "um dia dura mais|venus,marca", "que um *ano*.|venus,orbita"] },
   { "id": "A2", "pausa": 0.4, "pedacos": ["Mas, de verdade,|venus", "quanto dura|venus", "um dia lá?|venus,marca"] },
