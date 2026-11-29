@@ -1,6 +1,6 @@
 # Conferência: Em Vênus, um dia dura mais que um ano
 
-Análise de 566 quadros a 12 qps (47.2 s).
+Análise de 1132 quadros a 24 qps (47.2 s).
 
 ## Frase → imagem
 
@@ -8,7 +8,7 @@ Análise de 566 quadros a 12 qps (47.2 s).
 |---|---|---|---|---|
 | A1.1 | Em Vênus, | venus, sol | venus 100%, sol 100% | ok |
 | A1.2 | um dia dura mais | venus, marca | venus 100%, marca 100% | ok |
-| A1.3 | que um ano. | venus, orbita | venus 100%, orbita 80% | ok |
+| A1.3 | que um ano. | venus, orbita | venus 100%, orbita 70% | ok |
 | A2.1 | Mas, de verdade, | venus | venus 100% | ok |
 | A2.2 | quanto dura | venus | venus 100% | ok |
 | A2.3 | um dia lá? | venus, marca | venus 100%, marca 100% | ok |
@@ -64,20 +64,20 @@ Análise de 566 quadros a 12 qps (47.2 s).
 | plano | de | dura | novo | herói | |
 |---|---|---|---|---|---|
 | p01 | 0.00 | 3.17 | Vênus em cima, o Sol embaixo e a órbita dourada passando pelos dois | venus 15% da altura | ok |
-| p02 | 3.17 | 2.33 | a câmera chega perto de Vênus: a marca no chão | venus 17% da altura | ok |
-| p03 | 5.50 | 4.08 | de cima: a órbita inteira, o Sol no meio, e Vênus começa a volta deixando uma trilha dourada | — | ok |
-| p04 | 9.58 | 4.92 | a trilha passa da metade, e o anel branco do giro anda bem mais devagar | — | ok |
-| p05 | 14.50 | 1.00 | a trilha fecha a volta: o ano acabou | — | ok |
-| p06 | 15.50 | 1.92 | perto de Vênus, de cima: o anel do giro não fechou e falta um pedaço até o risco | venus 24% da altura | ok |
-| p07 | 17.42 | 2.67 | a seta vermelha mostra o giro de Vênus, no sentido do relógio | venus 26% da altura | ok |
-| p08 | 20.08 | 4.42 | a câmera recua: a seta azul do giro de quase todos, a seta dourada da volta e o Sol embaixo | venus 25% da altura | ok |
-| p09 | 24.50 | 1.83 | a seta vermelha volta, contra a azul, que some | venus 18% da altura | ok |
-| p10 | 26.33 | 2.00 | de lado: a marca atravessa a linha da noite e entra no dia, com o Sol embaixo | venus 21% da altura | ok |
+| p02 | 3.17 | 2.29 | a câmera chega perto de Vênus: a marca no chão | venus 17% da altura | ok |
+| p03 | 5.46 | 4.08 | de cima: a órbita inteira, o Sol no meio, e Vênus começa a volta deixando uma trilha dourada | — | ok |
+| p04 | 9.54 | 4.92 | a trilha passa da metade, e o anel branco do giro anda bem mais devagar | — | ok |
+| p05 | 14.46 | 1.00 | a trilha fecha a volta: o ano acabou | — | ok |
+| p06 | 15.46 | 1.92 | perto de Vênus, de cima: o anel do giro não fechou e falta um pedaço até o risco | venus 23% da altura | ok |
+| p07 | 17.38 | 2.71 | a seta vermelha mostra o giro de Vênus, no sentido do relógio | venus 26% da altura | ok |
+| p08 | 20.08 | 4.38 | a câmera recua: a seta azul do giro de quase todos, a seta dourada da volta e o Sol embaixo | venus 25% da altura | ok |
+| p09 | 24.46 | 1.83 | a seta vermelha volta, contra a azul, que some | venus 17% da altura | ok |
+| p10 | 26.29 | 2.04 | de lado: a marca atravessa a linha da noite e entra no dia, com o Sol embaixo | venus 21% da altura | ok |
 | p11 | 28.33 | 1.92 | a câmera sobe e recua: a marca parada no nascer do Sol | venus 16% da altura | ok |
 | p12 | 30.25 | 4.17 | o tempo corre: a marca passa pelo dia, pela noite e volta a ver o Sol | venus 16% da altura | ok |
 | p13 | 34.42 | 3.67 | mais perto, de cima: a marca no lado claro, depois no lado escuro | venus 31% da altura | ok |
-| p14 | 38.08 | 3.83 | a seta vermelha volta e gira sem parar | venus 37% da altura | ok |
-| p15 | 41.92 | 5.25 | a câmera vai para o lado da noite: a marca no escuro e o Sol atrás de Vênus | venus 26% da altura | ok |
+| p14 | 38.08 | 3.79 | a seta vermelha volta e gira sem parar | venus 37% da altura | ok |
+| p15 | 41.88 | 5.29 | a câmera vai para o lado da noite: a marca no escuro e o Sol atrás de Vênus | venus 26% da altura | ok |
 
 ## Resultado
 
