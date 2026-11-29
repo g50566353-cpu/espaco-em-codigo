@@ -26,18 +26,18 @@ Análise de 654 quadros a 12 qps (54.5 s).
 | B2.7 | e três. | marca | marca 100% | ok |
 | B3.1 | O ano acaba | orbita, venus | orbita 100%, venus 100% | ok |
 | B3.2 | e o giro | marca | marca 100% | ok |
-| B3.3 | ainda não terminou. | marca, inicio | marca 100%, inicio: ? | ALERTA |
+| B3.3 | ainda não terminou. | marca, inicio | marca 100%, inicio 100% | ok |
 | C1.1 | E tem mais: | venus | venus 100% | ok |
-| C1.2 | Vênus gira | venus, giro | venus 100%, giro: ? | ALERTA |
-| C1.3 | ao contrário. | giro | giro: ? | ALERTA |
-| C2.1 | Quase todos os planetas | venus, normal | venus 100%, normal: ? | ALERTA |
-| C2.2 | giram pro mesmo lado | normal, rumo | normal: ?, rumo: ? | ALERTA |
-| C2.3 | em que andam | rumo, orbita | rumo: ?, orbita 100% | ALERTA |
-| C2.4 | em volta do Sol. | rumo, sol | rumo: ?, sol 100% | ALERTA |
-| C3.1 | Vênus gira | giro, venus | giro: ?, venus 100% | ALERTA |
-| C3.2 | pro lado oposto, | giro, rumo | giro: ?, rumo: ? | ALERTA |
+| C1.2 | Vênus gira | venus, giro | venus 100%, giro 42% | ALERTA |
+| C1.3 | ao contrário. | giro | giro 100% | ok |
+| C2.1 | Quase todos os planetas | venus, normal | venus 100%, normal 44% | ALERTA |
+| C2.2 | giram pro mesmo lado | normal, rumo | normal 100%, rumo 100% | ok |
+| C2.3 | em que andam | rumo, orbita | rumo 100%, orbita 100% | ok |
+| C2.4 | em volta do Sol. | rumo, sol | rumo 100%, sol 100% | ok |
+| C3.1 | Vênus gira | giro, venus | giro 50%, venus 100% | ALERTA |
+| C3.2 | pro lado oposto, | giro, rumo | giro 100%, rumo 100% | ok |
 | C3.3 | e por isso lá | venus, marca | venus 100%, marca 100% | ok |
-| C3.4 | o Sol nasce | marca, sol | marca 100%, sol 50% | ALERTA |
+| C3.4 | o Sol nasce | marca, sol | marca 100%, sol 100% | ok |
 | C3.5 | no oeste. | marca, sol | marca 100%, sol 100% | ok |
 | D1.1 | E aí vem | venus | venus 100% | ok |
 | D1.2 | a parte mais doida: | venus | venus 100% | ok |
@@ -49,10 +49,10 @@ Análise de 654 quadros a 12 qps (54.5 s).
 | D2.2 | de claro | marca, venus | marca 100%, venus 100% | ok |
 | D2.3 | e cinquenta e oito | marca, venus | marca 100%, venus 100% | ok |
 | D2.4 | de escuro. | marca, venus | marca 100%, venus 100% | ok |
-| E1.1 | E até hoje | venus, giro | venus 100%, giro: ? | ALERTA |
-| E1.2 | ninguém sabe ao certo | venus, giro | venus 100%, giro: ? | ALERTA |
-| E1.3 | por que ela gira | giro | giro: ? | ALERTA |
-| E1.4 | ao contrário. | giro | giro: ? | ALERTA |
+| E1.1 | E até hoje | venus, giro | venus 100%, giro 100% | ok |
+| E1.2 | ninguém sabe ao certo | venus, giro | venus 100%, giro 100% | ok |
+| E1.3 | por que ela gira | giro | giro 100% | ok |
+| E1.4 | ao contrário. | giro | giro 100% | ok |
 | Q1.1 | E você, | venus | venus 100% | ok |
 | Q1.2 | aguentaria uma noite | venus, marca | venus 100%, marca 100% | ok |
 | Q1.3 | de cinquenta | venus, marca | venus 100%, marca 100% | ok |
@@ -72,7 +72,7 @@ Análise de 654 quadros a 12 qps (54.5 s).
 | p07 | 20.42 | 3.08 | a seta vermelha mostra o giro de Vênus, no sentido do relógio | venus 26% da altura | ok |
 | p08 | 23.50 | 4.92 | a câmera recua: a seta azul do giro de quase todos, a seta dourada da volta e o Sol embaixo | venus 25% da altura | ok |
 | p09 | 28.42 | 2.17 | a seta vermelha volta, contra a azul, que some | venus 18% da altura | ok |
-| p10 | 30.58 | 2.25 | de lado: a marca atravessa a linha da noite e entra no dia, com o Sol embaixo | venus 27% da altura | ok |
+| p10 | 30.58 | 2.25 | de lado: a marca atravessa a linha da noite e entra no dia, com o Sol embaixo | venus 21% da altura | ok |
 | p11 | 32.83 | 2.50 | a câmera sobe e recua: a marca parada no nascer do Sol | venus 16% da altura | ok |
 | p12 | 35.33 | 3.92 | o tempo corre: a marca passa pelo dia, pela noite e volta a ver o Sol | venus 16% da altura | ok |
 | p13 | 39.25 | 4.25 | mais perto, de cima: a marca no lado claro, depois no lado escuro | venus 31% da altura | ok |
@@ -81,27 +81,13 @@ Análise de 654 quadros a 12 qps (54.5 s).
 
 ## Resultado
 
-**16 alerta(s)** (corrija antes de mostrar):
+**3 alerta(s)** (corrija antes de mostrar):
 
-- B3.3 "ainda não terminou.": "inicio" não é nome de objeto nem de efeito do plano
-- C1.2 "Vênus gira": "giro" não é nome de objeto nem de efeito do plano
-- C1.3 "ao contrário.": "giro" não é nome de objeto nem de efeito do plano
-- C2.1 "Quase todos os planetas": "normal" não é nome de objeto nem de efeito do plano
-- C2.2 "giram pro mesmo lado": "normal" não é nome de objeto nem de efeito do plano
-- C2.2 "giram pro mesmo lado": "rumo" não é nome de objeto nem de efeito do plano
-- C2.3 "em que andam": "rumo" não é nome de objeto nem de efeito do plano
-- C2.4 "em volta do Sol.": "rumo" não é nome de objeto nem de efeito do plano
-- C3.1 "Vênus gira": "giro" não é nome de objeto nem de efeito do plano
-- C3.2 "pro lado oposto,": "giro" não é nome de objeto nem de efeito do plano
-- C3.2 "pro lado oposto,": "rumo" não é nome de objeto nem de efeito do plano
-- C3.4 "o Sol nasce": pede "sol" e a tela mostra só 50% do tempo
-- E1.1 "E até hoje": "giro" não é nome de objeto nem de efeito do plano
-- E1.2 "ninguém sabe ao certo": "giro" não é nome de objeto nem de efeito do plano
-- E1.3 "por que ela gira": "giro" não é nome de objeto nem de efeito do plano
-- E1.4 "ao contrário.": "giro" não é nome de objeto nem de efeito do plano
+- C1.2 "Vênus gira": pede "giro" e a tela mostra só 42% do tempo
+- C2.1 "Quase todos os planetas": pede "normal" e a tela mostra só 44% do tempo
+- C3.1 "Vênus gira": pede "giro" e a tela mostra só 50% do tempo
 
-1 aviso(s) (confira no quadro):
+Nenhum aviso.
 
-- p15: "venus" fica atrás da legenda (faixa de 58% a 68% da altura) por 1.2 s. Suba a imagem com "compo": {"y": 0.34}, afaste a câmera, ou, se for de propósito, ponha "veu": true (escurece embaixo) ou "faixa": false nesse plano
 
 Folha de contato (1 quadro por segundo): `saida/folha.jpg`
