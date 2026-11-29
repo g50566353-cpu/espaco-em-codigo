@@ -64,7 +64,7 @@
     ],
     [
      "C3:gira-0.12",
-     "D1"
+     "C3:isso"
     ],
     [
      "E1",
@@ -412,9 +412,9 @@
      "mira": -3.0
     },
     "para": {
-     "dist": 11.0,
-     "phi": 66,
-     "mira": -1.0
+     "dist": 14.0,
+     "phi": 58,
+     "mira": -3.0
     },
     "curva": "suave"
    },
@@ -437,9 +437,9 @@
    },
    "corrotar": {
     "de": {
-     "dist": 11.0,
-     "phi": 66,
-     "mira": -1.0
+     "dist": 14.0,
+     "phi": 58,
+     "mira": -3.0
     },
     "para": {
      "dist": 13.0,
@@ -451,12 +451,12 @@
    "camera": {
     "de": {
      "alvo": "venus",
-     "dist": 11,
+     "dist": 14,
      "mm": 35
     },
     "para": {
      "alvo": "venus",
-     "dist": 12,
+     "dist": 13,
      "mm": 24
     },
     "curva": "suave"
@@ -608,10 +608,10 @@
      "mira": -1.0
     },
     "para": {
-     "dist": 9.0,
-     "phi": 40,
-     "beta": 52,
-     "mira": -0.7
+     "dist": 10.5,
+     "phi": 42,
+     "beta": 50,
+     "mira": -1.0
     },
     "curva": "chega"
    },
@@ -664,6 +664,34 @@
    "tipo": "som",
    "em": "E1:ninguem",
    "nota": "plim"
+  },
+  {
+   "tipo": "tremor",
+   "nome": "inicio",
+   "em": "B1",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "giro",
+   "em": "C1",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "normal",
+   "em": "C2",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "rumo",
+   "em": "C2",
+   "forca": 0,
+   "dur": 0.01
   }
  ]
 }
