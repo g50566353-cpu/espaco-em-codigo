@@ -10,3 +10,6 @@
 2026-11-29 11:48 [espaco-em-codigo] session-start scan: files=1 parsed=1 principles=0
 2026-11-29 12:26 [espaco-em-codigo] tarefa: instalação de 465 skills do alirezarezvani/claude-skills (só pastas de skill, sem ganchos de plugin) — logado: none; correções do usuário: pediu para instalar sem a revisão longa (preferência de uso, não vira regra de skill); incidentes: nenhum
 2026-11-29 12:42 [espaco-em-codigo] tarefa: vídeo de Vênus entregue (voz final Lotus, render 1080×1920 na nuvem, conferência 0 alertas, volume -15,5 LUFS dentro da faixa do kit, marca ok) e site 'Um dia em Vênus' publicado como artifact — logado: 0002, 0003, 0004; correções do usuário: nenhuma; incidentes: voz paga mais rápida que a voz-guia (resolvido com atempo 0.9, ver 0003)
+2026-12-02 23:59 loaded task-observer — 2 open observations
+2026-12-02 23:59 [espaco-em-codigo] workspace: created=none
+2026-12-02 23:59 [espaco-em-codigo] session-start scan: files=4 parsed=4 principles=0

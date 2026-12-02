@@ -19,3 +19,66 @@ next_actor: review
 use_evidence:
 escalated:
 ---
+# 0002-voz-final-sem-chave-pelo-conector.md
+id: 2
+title: "Final voice has no path without an API key: connector audio plus transcript timings were glued to linhas.json by hand"
+status: open
+type: open-source
+skill: [video-espaco]
+proposes_skill: []
+target_file: [estudio/espaco/ferramentas/voz_final.mjs]
+siblings_checked: "none — no family registry in this workspace (skill-families.md absent); no other installed skill builds linhas.json"
+area: "Step 5 (voz final e entrega) and the voz_final.mjs import of paid audio"
+date: 2026-11-29
+session_context: "Cloud session, Vênus short for @Procureiea: no ELEVENLABS_API_KEY in .env, ElevenLabs reachable only through its MCP connector, word timings through the AI Producer connector"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "run: grep -n -i 'conector|mcp|ai producer|ELEVENLABS_API_KEY|with-timestamps' .claude/skills/video-espaco/SKILL.md estudio/espaco/ferramentas/voz_final.mjs -> SKILL.md 0 hits; voz_final.mjs:25,30,35 require the key, :61 calls with-timestamps"
+next_actor: review
+use_evidence:
+escalated:
+---
+# 0003-duracao-prevista-antes-da-voz-paga.md
+id: 3
+title: "Guide voice overstates duration: the paid voice came out about 20% faster and below the requested 45–60 s"
+status: open
+type: open-source
+skill: [video-espaco]
+proposes_skill: []
+target_file: [estudio/espaco/ferramentas/voz_final.mjs]
+siblings_checked: "none — no family registry in this workspace (skill-families.md absent)"
+area: "Step 5: the cost check before the paid voice (voz-final without --confirmo)"
+date: 2026-11-29
+session_context: "Vênus short, user asked for 45 to 60 s; rascunho with espeak-ng guide voice (taxa 190) ran 53.0 s; ElevenLabs Lotus on eleven_multilingual_v2 at default speed"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "run: grep -n -i 'duração|segundos|caracteres|speed|velocidade|ritmo' .claude/skills/video-espaco/SKILL.md -> line 93 'De 15 a 60 s' only; no prediction of the final duration before paying"
+next_actor: review
+use_evidence:
+escalated:
+---
+# 0004-workspace-ausente-em-outro-ramo.md
+id: 4
+title: "A workspace committed on main is absent on a feature branch checkout, so the session-start probe failed"
+status: open
+type: open-source
+skill: [task-observer]
+proposes_skill: []
+target_file: []
+siblings_checked: "none — no family registry in this workspace (skill-families.md absent); task-observer has no siblings installed"
+area: "references/environments.md, anchoring the workspace in a cloud container whose only durable store is the git repo"
+date: 2026-11-29
+session_context: "Cloud Claude Code session; workspace pinned at <repo>/.task-observer and committed on main; the video work ran on branch video-venus-dia, created before the install"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "run: ls <repo>/.task-observer/skill-observations on branch video-venus-dia -> No such file or directory; git ls-tree -r main -- .task-observer -> the workspace files; after git merge main the scan ran: files 1 parsed 1"
+next_actor: review
+use_evidence:
+escalated:
+---
