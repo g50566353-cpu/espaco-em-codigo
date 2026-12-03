@@ -17,6 +17,7 @@ reference:
 commands_verified: "run: grep -n -i 'duração|segundos|caracteres|speed|velocidade|ritmo' .claude/skills/video-espaco/SKILL.md -> line 93 'De 15 a 60 s' only; no prediction of the final duration before paying"
 next_actor: review
 use_evidence:
+  - 2026-12-03 used — roteiro dia_mais_longo medido pela velocidade da voz Lotus antes do sim (885 caracteres, cerca de 53 s), dentro dos 45 a 60 s sem esticar a voz
 escalated:
 ---
 

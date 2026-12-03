@@ -1,0 +1,151 @@
+{
+  "titulo": "No tempo dos dinossauros, o dia tinha 23 horas e meia",
+  "pergunta_mae": "Quem está esticando o nosso dia?",
+  "perfil": "@Procureiea",
+  "voz_guia": {
+    "mac": "Luciana",
+    "taxa": 190
+  },
+  "voz_final": {
+    "id": "hzcQtaL2e6Qrqg03np6e",
+    "modelo": "eleven_multilingual_v2"
+  },
+  "fontes": [
+    "Há 70 milhões de anos, no fim da era dos dinossauros, a Terra girava 372 vezes por ano, e o dia durava umas 23 horas e meia. Contagem dos anéis diários de uma concha fóssil (Torreites sanchezi): de Winter et al., Paleoceanography and Paleoclimatology (2020). AGU: https://news.agu.org/press-release/ancient-shell-shows-days-were-half-hour-shorter-70-million-years-ago",
+    "O dia fica mais longo porque o atrito das marés, causadas pela gravidade da Lua, freia o giro da Terra; o puxão das marés acelera um pouco a Lua na órbita, e ela se afasta. Mesma página da AGU.",
+    "Hoje o dia médio fica cerca de 1,8 milésimo de segundo mais longo por século (média dos últimos 2.700 anos, medida com eclipses antigos). Stephenson et al., Proceedings of the Royal Society A 472: 20160404 (2016): https://royalsocietypublishing.org/doi/10.1098/rspa.2016.0404",
+    "A Lua se afasta da Terra 3,8 cm por ano. A medida é feita com laser, cronometrando a luz que volta dos refletores deixados na Lua pelas missões Apollo 11, 14 e 15. NASA: https://www.nasa.gov/missions/laser-beams-reflected-between-earth-and-moon-boost-science/",
+    "Vinte e cinco horas daqui a uns 200 milhões de anos é uma conta, não uma medida: 1 hora = 3.600 s, e 3.600 s ÷ 1,8 ms por século = 2 milhões de séculos, se o freio continuar no ritmo de hoje (a fala diz 'nesse ritmo').",
+    "Os dois calombos de água e a maré duas vezes por dia são o modelo de equilíbrio das marés, com o bojo bem exagerado no desenho (no mar aberto ele tem uns 50 cm); na maioria das praias a maré sobe duas vezes por dia. Veja as fontes do projeto lua_mares e .claude/skills/video-espaco/references/dispositivos-didaticos.md."
+  ],
+  "falas": [
+    {
+      "id": "A1",
+      "pausa": 0.35,
+      "pedacos": [
+        "No tempo dos *dinossauros*,|terra,lua,relogio",
+        "o dia tinha só|terra,relogio",
+        "vinte e três horas e *meia*.|relogio"
+      ]
+    },
+    {
+      "id": "A2",
+      "pausa": 0.4,
+      "pedacos": [
+        "Hoje ele tem|relogio",
+        "vinte e *quatro*.|relogio",
+        "Então quem esticou|terra,lua",
+        "o nosso *dia*?|terra"
+      ]
+    },
+    {
+      "id": "B1",
+      "pausa": 0.3,
+      "pedacos": [
+        "A pista está|agua",
+        "no *mar*,|agua",
+        "que sobe e desce|agua",
+        "duas vezes por dia.|agua,terra"
+      ]
+    },
+    {
+      "id": "B2",
+      "pausa": 0.3,
+      "pedacos": [
+        "Quem puxa essa água|lua,agua",
+        "é a *Lua*.|lua,agua",
+        "Ela estica o oceano|agua",
+        "em dois *calombos*,|agua",
+        "um de cada lado.|agua"
+      ]
+    },
+    {
+      "id": "B3",
+      "pausa": 0.3,
+      "pedacos": [
+        "Só que a Terra gira|terra,giro",
+        "bem mais *rápido*|terra,giro",
+        "e arrasta os calombos|agua,giro",
+        "pra frente.|agua"
+      ]
+    },
+    {
+      "id": "B4",
+      "pausa": 0.45,
+      "pedacos": [
+        "Aí a Lua puxa|lua,puxao",
+        "a água de volta,|agua,puxao",
+        "como um *freio*.|puxao",
+        "E a Terra gira|terra,giro",
+        "um pouquinho mais *devagar*.|terra,giro"
+      ]
+    },
+    {
+      "id": "C1",
+      "pausa": 0.3,
+      "pedacos": [
+        "Hoje, cada século|relogio",
+        "deixa o dia|relogio",
+        "quase dois *milésimos*|relogio",
+        "de segundo mais longo.|relogio"
+      ]
+    },
+    {
+      "id": "C2",
+      "pausa": 0.45,
+      "pedacos": [
+        "Parece nada,|relogio",
+        "mas foi *somando*|relogio",
+        "desde os dinossauros.|relogio,terra"
+      ]
+    },
+    {
+      "id": "D1",
+      "pausa": 0.3,
+      "pedacos": [
+        "E o freio tem *troco*:|agua,lua",
+        "a água puxa a Lua|puxaoLua,lua",
+        "pra frente,|puxaoLua",
+        "e ela vai *subindo*.|lua,orbita"
+      ]
+    },
+    {
+      "id": "D2",
+      "pausa": 0.3,
+      "pedacos": [
+        "Ela se afasta|lua,orbita",
+        "três vírgula oito|regua",
+        "*centímetros* por ano.|regua"
+      ]
+    },
+    {
+      "id": "D3",
+      "pausa": 0.4,
+      "pedacos": [
+        "E a gente mede isso|laser",
+        "com *laser*,|laser,lua",
+        "num espelho que os astronautas|espelho",
+        "da *Apollo* deixaram lá.|espelho,lua"
+      ]
+    },
+    {
+      "id": "E1",
+      "pausa": 0.35,
+      "pedacos": [
+        "Nesse ritmo, daqui a uns|relogio",
+        "duzentos milhões de anos,|relogio",
+        "o dia vai ter|relogio",
+        "vinte e cinco *horas*.|relogio"
+      ]
+    },
+    {
+      "id": "Q1",
+      "pausa": 0.2,
+      "pedacos": [
+        "O que você faria|terra",
+        "com uma *hora a mais*?|relogio",
+        "*Comenta aí*.|terra"
+      ]
+    }
+  ]
+}
