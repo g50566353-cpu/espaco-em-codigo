@@ -1,6 +1,6 @@
 # Conferência: No tempo dos dinossauros, o dia tinha 23 horas e meia
 
-Análise de 1261 quadros a 24 qps (52.5 s).
+Análise de 1397 quadros a 24 qps (58.2 s).
 
 ## Frase → imagem
 
@@ -22,7 +22,7 @@ Análise de 1261 quadros a 24 qps (52.5 s).
 | B2.3 | Ela estica o oceano | agua | agua 100% | ok |
 | B2.4 | em dois calombos, | agua | agua 100% | ok |
 | B2.5 | um de cada lado. | agua | agua 100% | ok |
-| B3.1 | Só que a Terra gira | terra, giro | terra 100%, giro 95% | ok |
+| B3.1 | Só que a Terra gira | terra, giro | terra 100%, giro 96% | ok |
 | B3.2 | bem mais rápido | terra, giro | terra 100%, giro 100% | ok |
 | B3.3 | e arrasta os calombos | agua, giro | agua 100%, giro 100% | ok |
 | B3.4 | pra frente. | agua | agua 100% | ok |
@@ -39,7 +39,7 @@ Análise de 1261 quadros a 24 qps (52.5 s).
 | C2.2 | mas foi somando | relogio | relogio 100% | ok |
 | C2.3 | desde os dinossauros. | relogio, terra | relogio 100%, terra 100% | ok |
 | D1.1 | E o freio tem troco: | agua, lua | agua 100%, lua 100% | ok |
-| D1.2 | a água puxa a Lua | puxaoLua, lua | puxaoLua 83%, lua 100% | ok |
+| D1.2 | a água puxa a Lua | puxaoLua, lua | puxaoLua 88%, lua 100% | ok |
 | D1.3 | pra frente, | puxaoLua | puxaoLua 100% | ok |
 | D1.4 | e ela vai subindo. | lua, orbita | lua 100%, orbita 100% | ok |
 | D2.1 | Ela se afasta | lua, orbita | lua 100%, orbita 100% | ok |
@@ -61,21 +61,21 @@ Análise de 1261 quadros a 24 qps (52.5 s).
 
 | plano | de | dura | novo | herói | |
 |---|---|---|---|---|---|
-| p01 | 0.00 | 5.38 | a Terra, a Lua e o relógio do dia em volta da Terra | terra 19% da altura | ok |
-| p02 | 5.38 | 2.00 | o relógio completou as 24 horas; a câmera chega na Terra para a pergunta | terra 22% da altura | ok |
-| p03 | 7.38 | 3.21 | a água em volta da Terra acende: o mar | terra 21% da altura | ok |
-| p04 | 10.58 | 4.58 | a Lua estica a água em dois calombos, um de cada lado | terra 20% da altura | ok |
-| p05 | 15.17 | 3.75 | a câmera sobe: de cima, a Terra gira rápido e arrasta os calombos para a frente | terra 21% da altura | ok |
-| p06 | 18.92 | 3.04 | de cima: a Lua puxa o calombo de volta, como um freio | terra 21% da altura | ok |
-| p07 | 21.96 | 2.75 | a Terra gira mais devagar: a seta do giro desacelera | terra 21% da altura | ok |
-| p08 | 24.71 | 4.33 | a câmera desce para o lado: o relógio volta em volta da Terra | terra 19% da altura | ok |
-| p09 | 29.04 | 3.42 | a meia hora do relógio vai se enchendo de dourado | terra 19% da altura | ok |
-| p10 | 32.46 | 3.92 | de cima: o calombo puxa a Lua para a frente e ela sobe para uma órbita maior | terra 20% da altura | ok |
-| p11 | 36.38 | 3.17 | perto da Lua: a régua entre a órbita velha e a nova | lua 23% da altura | ok |
-| p12 | 39.54 | 1.29 | de lado: um laser sai da Terra e vai até a Lua | terra 19% da altura | ok |
-| p13 | 40.83 | 3.29 | perto da Lua: o espelho da Apollo devolve a luz | lua 28% da altura | ok |
-| p14 | 44.13 | 4.29 | a câmera recua até a Terra: o relógio ganha a 25ª hora | terra 18% da altura | ok |
-| p15 | 48.42 | 4.13 | a hora a mais brilha e a câmera continua chegando (não acaba) | terra 18% da altura | ok |
+| p01 | 0.00 | 6.08 | a Terra, a Lua e o relógio do dia em volta da Terra | terra 19% da altura | ok |
+| p02 | 6.08 | 2.21 | o relógio completou as 24 horas; a câmera chega na Terra para a pergunta | terra 22% da altura | ok |
+| p03 | 8.29 | 3.79 | a água em volta da Terra acende: o mar | terra 21% da altura | ok |
+| p04 | 12.08 | 5.46 | a Lua estica a água em dois calombos, um de cada lado | terra 20% da altura | ok |
+| p05 | 17.54 | 4.17 | a câmera sobe: de cima, a Terra gira rápido e arrasta os calombos para a frente | terra 21% da altura | ok |
+| p06 | 21.71 | 3.13 | de cima: a Lua puxa o calombo de volta, como um freio | terra 21% da altura | ok |
+| p07 | 24.83 | 2.71 | a Terra gira mais devagar: a seta do giro desacelera | terra 21% da altura | ok |
+| p08 | 27.54 | 4.58 | a câmera desce para o lado: o relógio volta em volta da Terra | terra 19% da altura | ok |
+| p09 | 32.13 | 3.67 | a meia hora do relógio vai se enchendo de dourado | terra 20% da altura | ok |
+| p10 | 35.79 | 4.58 | de cima: o calombo puxa a Lua para a frente e ela sobe para uma órbita maior | terra 20% da altura | ok |
+| p11 | 40.38 | 3.46 | perto da Lua: a régua entre a órbita velha e a nova | lua 23% da altura | ok |
+| p12 | 43.83 | 1.75 | de lado: um laser sai da Terra e vai até a Lua | terra 19% da altura | ok |
+| p13 | 45.58 | 2.96 | perto da Lua: o espelho da Apollo devolve a luz | lua 28% da altura | ok |
+| p14 | 48.54 | 4.92 | a câmera recua até a Terra: o relógio ganha a 25ª hora | terra 18% da altura | ok |
+| p15 | 53.46 | 4.75 | a hora a mais brilha e a câmera continua chegando (não acaba) | terra 18% da altura | ok |
 
 ## Resultado
 
