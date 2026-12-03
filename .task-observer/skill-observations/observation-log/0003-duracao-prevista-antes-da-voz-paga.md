@@ -18,6 +18,7 @@ commands_verified: "run: grep -n -i 'duração|segundos|caracteres|speed|velocid
 next_actor: review
 use_evidence:
   - 2026-12-03 used — roteiro dia_mais_longo medido pela velocidade da voz Lotus antes do sim (885 caracteres, cerca de 53 s), dentro dos 45 a 60 s sem esticar a voz
+  - 2026-12-03 used — dia_mais_longo refeito com o eleven_v4 a pedido da pessoa; o mesmo texto na mesma voz Lotus deu 57,65 s de fala contra 46,4 s no eleven_multilingual_v2 (24% mais lento), e foi preciso atempo 1,10 para o vídeo caber em 60 s; a previsão de duração tem de ser feita por modelo, não só por voz
 escalated:
 ---
 
