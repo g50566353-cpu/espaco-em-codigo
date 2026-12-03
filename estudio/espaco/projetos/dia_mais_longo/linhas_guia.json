@@ -1,0 +1,1711 @@
+{
+ "titulo": "No tempo dos dinossauros, o dia tinha 23 horas e meia",
+ "total": 64.766,
+ "linhas": [
+  {
+   "id": "A1",
+   "texto": "No tempo dos dinossauros, o dia tinha só vinte e três horas e meia.",
+   "t0": 0.25,
+   "t1": 4.622,
+   "dur": 4.372,
+   "pausa": 0.35,
+   "arquivo": "voz/A1.wav",
+   "pedacos": [
+    {
+     "texto": "No tempo dos dinossauros,",
+     "bruto": "No tempo dos *dinossauros*,",
+     "ouro": [
+      "dinossauros"
+     ],
+     "ver": [
+      "terra",
+      "lua",
+      "relogio"
+     ],
+     "t0": 0.25,
+     "t1": 1.763,
+     "palavras": [
+      {
+       "t": "No",
+       "t0": 0.25,
+       "t1": 0.486
+      },
+      {
+       "t": "tempo",
+       "t0": 0.486,
+       "t1": 0.817
+      },
+      {
+       "t": "dos",
+       "t0": 0.817,
+       "t1": 1.062
+      },
+      {
+       "t": "dinossauros,",
+       "t0": 1.062,
+       "t1": 1.763
+      }
+     ]
+    },
+    {
+     "texto": "o dia tinha só",
+     "bruto": "o dia tinha só",
+     "ouro": [],
+     "ver": [
+      "terra",
+      "relogio"
+     ],
+     "t0": 1.763,
+     "t1": 2.868,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 1.763,
+       "t1": 2.122
+      },
+      {
+       "t": "dia",
+       "t0": 2.122,
+       "t1": 2.296
+      },
+      {
+       "t": "tinha",
+       "t0": 2.296,
+       "t1": 2.633
+      },
+      {
+       "t": "só",
+       "t0": 2.633,
+       "t1": 2.868
+      }
+     ]
+    },
+    {
+     "texto": "vinte e três horas e meia.",
+     "bruto": "vinte e três horas e *meia*.",
+     "ouro": [
+      "meia"
+     ],
+     "ver": [
+      "relogio"
+     ],
+     "t0": 2.868,
+     "t1": 4.29,
+     "palavras": [
+      {
+       "t": "vinte",
+       "t0": 2.868,
+       "t1": 3.244
+      },
+      {
+       "t": "e",
+       "t0": 3.244,
+       "t1": 3.421
+      },
+      {
+       "t": "três",
+       "t0": 3.421,
+       "t1": 3.73
+      },
+      {
+       "t": "horas",
+       "t0": 3.73,
+       "t1": 3.994
+      },
+      {
+       "t": "e",
+       "t0": 3.994,
+       "t1": 4.11
+      },
+      {
+       "t": "meia.",
+       "t0": 4.11,
+       "t1": 4.29
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "texto": "Hoje ele tem vinte e quatro. Então quem esticou o nosso dia?",
+   "t0": 4.972,
+   "t1": 9.161,
+   "dur": 4.189,
+   "pausa": 0.4,
+   "arquivo": "voz/A2.wav",
+   "pedacos": [
+    {
+     "texto": "Hoje ele tem",
+     "bruto": "Hoje ele tem",
+     "ouro": [],
+     "ver": [
+      "relogio"
+     ],
+     "t0": 4.972,
+     "t1": 5.725,
+     "palavras": [
+      {
+       "t": "Hoje",
+       "t0": 4.972,
+       "t1": 5.232
+      },
+      {
+       "t": "ele",
+       "t0": 5.232,
+       "t1": 5.458
+      },
+      {
+       "t": "tem",
+       "t0": 5.458,
+       "t1": 5.725
+      }
+     ]
+    },
+    {
+     "texto": "vinte e quatro.",
+     "bruto": "vinte e *quatro*.",
+     "ouro": [
+      "quatro"
+     ],
+     "ver": [
+      "relogio"
+     ],
+     "t0": 5.725,
+     "t1": 6.638,
+     "palavras": [
+      {
+       "t": "vinte",
+       "t0": 5.725,
+       "t1": 6.093
+      },
+      {
+       "t": "e",
+       "t0": 6.093,
+       "t1": 6.247
+      },
+      {
+       "t": "quatro.",
+       "t0": 6.247,
+       "t1": 6.638
+      }
+     ]
+    },
+    {
+     "texto": "Então quem esticou",
+     "bruto": "Então quem esticou",
+     "ouro": [],
+     "ver": [
+      "terra",
+      "lua"
+     ],
+     "t0": 6.638,
+     "t1": 8.284,
+     "palavras": [
+      {
+       "t": "Então",
+       "t0": 6.638,
+       "t1": 7.411
+      },
+      {
+       "t": "quem",
+       "t0": 7.411,
+       "t1": 7.774
+      },
+      {
+       "t": "esticou",
+       "t0": 7.774,
+       "t1": 8.284
+      }
+     ]
+    },
+    {
+     "texto": "o nosso dia?",
+     "bruto": "o nosso *dia*?",
+     "ouro": [
+      "dia"
+     ],
+     "ver": [
+      "terra"
+     ],
+     "t0": 8.284,
+     "t1": 8.828,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 8.284,
+       "t1": 8.397
+      },
+      {
+       "t": "nosso",
+       "t0": 8.397,
+       "t1": 8.614
+      },
+      {
+       "t": "dia?",
+       "t0": 8.614,
+       "t1": 8.828
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "texto": "A pista está no mar, que sobe e desce duas vezes por dia.",
+   "t0": 9.561,
+   "t1": 13.263,
+   "dur": 3.702,
+   "pausa": 0.3,
+   "arquivo": "voz/B1.wav",
+   "pedacos": [
+    {
+     "texto": "A pista está",
+     "bruto": "A pista está",
+     "ouro": [],
+     "ver": [
+      "agua"
+     ],
+     "t0": 9.561,
+     "t1": 10.388,
+     "palavras": [
+      {
+       "t": "A",
+       "t0": 9.561,
+       "t1": 9.763
+      },
+      {
+       "t": "pista",
+       "t0": 9.763,
+       "t1": 10.062
+      },
+      {
+       "t": "está",
+       "t0": 10.062,
+       "t1": 10.388
+      }
+     ]
+    },
+    {
+     "texto": "no mar,",
+     "bruto": "no *mar*,",
+     "ouro": [
+      "mar"
+     ],
+     "ver": [
+      "agua"
+     ],
+     "t0": 10.388,
+     "t1": 10.73,
+     "palavras": [
+      {
+       "t": "no",
+       "t0": 10.388,
+       "t1": 10.509
+      },
+      {
+       "t": "mar,",
+       "t0": 10.509,
+       "t1": 10.73
+      }
+     ]
+    },
+    {
+     "texto": "que sobe e desce",
+     "bruto": "que sobe e desce",
+     "ouro": [],
+     "ver": [
+      "agua"
+     ],
+     "t0": 10.73,
+     "t1": 11.826,
+     "palavras": [
+      {
+       "t": "que",
+       "t0": 10.73,
+       "t1": 11.119
+      },
+      {
+       "t": "sobe",
+       "t0": 11.119,
+       "t1": 11.407
+      },
+      {
+       "t": "e",
+       "t0": 11.407,
+       "t1": 11.6
+      },
+      {
+       "t": "desce",
+       "t0": 11.6,
+       "t1": 11.826
+      }
+     ]
+    },
+    {
+     "texto": "duas vezes por dia.",
+     "bruto": "duas vezes por dia.",
+     "ouro": [],
+     "ver": [
+      "agua",
+      "terra"
+     ],
+     "t0": 11.826,
+     "t1": 12.931,
+     "palavras": [
+      {
+       "t": "duas",
+       "t0": 11.826,
+       "t1": 12.162
+      },
+      {
+       "t": "vezes",
+       "t0": 12.162,
+       "t1": 12.557
+      },
+      {
+       "t": "por",
+       "t0": 12.557,
+       "t1": 12.718
+      },
+      {
+       "t": "dia.",
+       "t0": 12.718,
+       "t1": 12.931
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "texto": "Quem puxa essa água é a Lua. Ela estica o oceano em dois calombos, um de cada lado.",
+   "t0": 13.563,
+   "t1": 19.507,
+   "dur": 5.944,
+   "pausa": 0.3,
+   "arquivo": "voz/B2.wav",
+   "pedacos": [
+    {
+     "texto": "Quem puxa essa água",
+     "bruto": "Quem puxa essa água",
+     "ouro": [],
+     "ver": [
+      "lua",
+      "agua"
+     ],
+     "t0": 13.563,
+     "t1": 14.824,
+     "palavras": [
+      {
+       "t": "Quem",
+       "t0": 13.563,
+       "t1": 13.999
+      },
+      {
+       "t": "puxa",
+       "t0": 13.999,
+       "t1": 14.267
+      },
+      {
+       "t": "essa",
+       "t0": 14.267,
+       "t1": 14.519
+      },
+      {
+       "t": "água",
+       "t0": 14.519,
+       "t1": 14.824
+      }
+     ]
+    },
+    {
+     "texto": "é a Lua.",
+     "bruto": "é a *Lua*.",
+     "ouro": [
+      "Lua"
+     ],
+     "ver": [
+      "lua",
+      "agua"
+     ],
+     "t0": 14.824,
+     "t1": 15.23,
+     "palavras": [
+      {
+       "t": "é",
+       "t0": 14.824,
+       "t1": 14.938
+      },
+      {
+       "t": "a",
+       "t0": 14.938,
+       "t1": 15.054
+      },
+      {
+       "t": "Lua.",
+       "t0": 15.054,
+       "t1": 15.23
+      }
+     ]
+    },
+    {
+     "texto": "Ela estica o oceano",
+     "bruto": "Ela estica o oceano",
+     "ouro": [],
+     "ver": [
+      "agua"
+     ],
+     "t0": 15.23,
+     "t1": 16.828,
+     "palavras": [
+      {
+       "t": "Ela",
+       "t0": 15.23,
+       "t1": 15.813
+      },
+      {
+       "t": "estica",
+       "t0": 15.813,
+       "t1": 16.287
+      },
+      {
+       "t": "o",
+       "t0": 16.287,
+       "t1": 16.427
+      },
+      {
+       "t": "oceano",
+       "t0": 16.427,
+       "t1": 16.828
+      }
+     ]
+    },
+    {
+     "texto": "em dois calombos,",
+     "bruto": "em dois *calombos*,",
+     "ouro": [
+      "calombos"
+     ],
+     "ver": [
+      "agua"
+     ],
+     "t0": 16.828,
+     "t1": 18.046,
+     "palavras": [
+      {
+       "t": "em",
+       "t0": 16.828,
+       "t1": 17.17
+      },
+      {
+       "t": "dois",
+       "t0": 17.17,
+       "t1": 17.438
+      },
+      {
+       "t": "calombos,",
+       "t0": 17.438,
+       "t1": 18.046
+      }
+     ]
+    },
+    {
+     "texto": "um de cada lado.",
+     "bruto": "um de cada lado.",
+     "ouro": [],
+     "ver": [
+      "agua"
+     ],
+     "t0": 18.046,
+     "t1": 19.172,
+     "palavras": [
+      {
+       "t": "um",
+       "t0": 18.046,
+       "t1": 18.529
+      },
+      {
+       "t": "de",
+       "t0": 18.529,
+       "t1": 18.589
+      },
+      {
+       "t": "cada",
+       "t0": 18.589,
+       "t1": 18.905
+      },
+      {
+       "t": "lado.",
+       "t0": 18.905,
+       "t1": 19.172
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B3",
+   "texto": "Só que a Terra gira bem mais rápido e arrasta os calombos pra frente.",
+   "t0": 19.807,
+   "t1": 24.339,
+   "dur": 4.533,
+   "pausa": 0.3,
+   "arquivo": "voz/B3.wav",
+   "pedacos": [
+    {
+     "texto": "Só que a Terra gira",
+     "bruto": "Só que a Terra gira",
+     "ouro": [],
+     "ver": [
+      "terra",
+      "giro"
+     ],
+     "t0": 19.807,
+     "t1": 20.943,
+     "palavras": [
+      {
+       "t": "Só",
+       "t0": 19.807,
+       "t1": 20.088
+      },
+      {
+       "t": "que",
+       "t0": 20.088,
+       "t1": 20.221
+      },
+      {
+       "t": "a",
+       "t0": 20.221,
+       "t1": 20.366
+      },
+      {
+       "t": "Terra",
+       "t0": 20.366,
+       "t1": 20.626
+      },
+      {
+       "t": "gira",
+       "t0": 20.626,
+       "t1": 20.943
+      }
+     ]
+    },
+    {
+     "texto": "bem mais rápido",
+     "bruto": "bem mais *rápido*",
+     "ouro": [
+      "rápido"
+     ],
+     "ver": [
+      "terra",
+      "giro"
+     ],
+     "t0": 20.943,
+     "t1": 21.953,
+     "palavras": [
+      {
+       "t": "bem",
+       "t0": 20.943,
+       "t1": 21.284
+      },
+      {
+       "t": "mais",
+       "t0": 21.284,
+       "t1": 21.52
+      },
+      {
+       "t": "rápido",
+       "t0": 21.52,
+       "t1": 21.953
+      }
+     ]
+    },
+    {
+     "texto": "e arrasta os calombos",
+     "bruto": "e arrasta os calombos",
+     "ouro": [],
+     "ver": [
+      "agua",
+      "giro"
+     ],
+     "t0": 21.953,
+     "t1": 23.341,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 21.953,
+       "t1": 22.132
+      },
+      {
+       "t": "arrasta",
+       "t0": 22.132,
+       "t1": 22.53
+      },
+      {
+       "t": "os",
+       "t0": 22.53,
+       "t1": 22.737
+      },
+      {
+       "t": "calombos",
+       "t0": 22.737,
+       "t1": 23.341
+      }
+     ]
+    },
+    {
+     "texto": "pra frente.",
+     "bruto": "pra frente.",
+     "ouro": [],
+     "ver": [
+      "agua"
+     ],
+     "t0": 23.341,
+     "t1": 24.005,
+     "palavras": [
+      {
+       "t": "pra",
+       "t0": 23.341,
+       "t1": 23.579
+      },
+      {
+       "t": "frente.",
+       "t0": 23.579,
+       "t1": 24.005
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B4",
+   "texto": "Aí a Lua puxa a água de volta, como um freio. E a Terra gira um pouquinho mais devagar.",
+   "t0": 24.639,
+   "t1": 30.576,
+   "dur": 5.937,
+   "pausa": 0.45,
+   "arquivo": "voz/B4.wav",
+   "pedacos": [
+    {
+     "texto": "Aí a Lua puxa",
+     "bruto": "Aí a Lua puxa",
+     "ouro": [],
+     "ver": [
+      "lua",
+      "puxao"
+     ],
+     "t0": 24.639,
+     "t1": 25.561,
+     "palavras": [
+      {
+       "t": "Aí",
+       "t0": 24.639,
+       "t1": 24.923
+      },
+      {
+       "t": "a",
+       "t0": 24.923,
+       "t1": 25.051
+      },
+      {
+       "t": "Lua",
+       "t0": 25.051,
+       "t1": 25.223
+      },
+      {
+       "t": "puxa",
+       "t0": 25.223,
+       "t1": 25.561
+      }
+     ]
+    },
+    {
+     "texto": "a água de volta,",
+     "bruto": "a água de volta,",
+     "ouro": [],
+     "ver": [
+      "agua",
+      "puxao"
+     ],
+     "t0": 25.561,
+     "t1": 26.477,
+     "palavras": [
+      {
+       "t": "a",
+       "t0": 25.561,
+       "t1": 25.711
+      },
+      {
+       "t": "água",
+       "t0": 25.711,
+       "t1": 25.972
+      },
+      {
+       "t": "de",
+       "t0": 25.972,
+       "t1": 26.11
+      },
+      {
+       "t": "volta,",
+       "t0": 26.11,
+       "t1": 26.477
+      }
+     ]
+    },
+    {
+     "texto": "como um freio.",
+     "bruto": "como um *freio*.",
+     "ouro": [
+      "freio"
+     ],
+     "ver": [
+      "puxao"
+     ],
+     "t0": 26.477,
+     "t1": 27.475,
+     "palavras": [
+      {
+       "t": "como",
+       "t0": 26.477,
+       "t1": 26.984
+      },
+      {
+       "t": "um",
+       "t0": 26.984,
+       "t1": 27.187
+      },
+      {
+       "t": "freio.",
+       "t0": 27.187,
+       "t1": 27.475
+      }
+     ]
+    },
+    {
+     "texto": "E a Terra gira",
+     "bruto": "E a Terra gira",
+     "ouro": [],
+     "ver": [
+      "terra",
+      "giro"
+     ],
+     "t0": 27.475,
+     "t1": 28.667,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 27.475,
+       "t1": 27.99
+      },
+      {
+       "t": "a",
+       "t0": 27.99,
+       "t1": 28.109
+      },
+      {
+       "t": "Terra",
+       "t0": 28.109,
+       "t1": 28.362
+      },
+      {
+       "t": "gira",
+       "t0": 28.362,
+       "t1": 28.667
+      }
+     ]
+    },
+    {
+     "texto": "um pouquinho mais devagar.",
+     "bruto": "um pouquinho mais *devagar*.",
+     "ouro": [
+      "devagar"
+     ],
+     "ver": [
+      "terra",
+      "giro"
+     ],
+     "t0": 28.667,
+     "t1": 30.244,
+     "palavras": [
+      {
+       "t": "um",
+       "t0": 28.667,
+       "t1": 28.853
+      },
+      {
+       "t": "pouquinho",
+       "t0": 28.853,
+       "t1": 29.362
+      },
+      {
+       "t": "mais",
+       "t0": 29.362,
+       "t1": 29.711
+      },
+      {
+       "t": "devagar.",
+       "t0": 29.711,
+       "t1": 30.244
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "texto": "Hoje, cada século deixa o dia quase dois milésimos de segundo mais longo.",
+   "t0": 31.026,
+   "t1": 35.866,
+   "dur": 4.84,
+   "pausa": 0.3,
+   "arquivo": "voz/C1.wav",
+   "pedacos": [
+    {
+     "texto": "Hoje, cada século",
+     "bruto": "Hoje, cada século",
+     "ouro": [],
+     "ver": [
+      "relogio"
+     ],
+     "t0": 31.026,
+     "t1": 32.287,
+     "palavras": [
+      {
+       "t": "Hoje,",
+       "t0": 31.026,
+       "t1": 31.282
+      },
+      {
+       "t": "cada",
+       "t0": 31.282,
+       "t1": 31.836
+      },
+      {
+       "t": "século",
+       "t0": 31.836,
+       "t1": 32.287
+      }
+     ]
+    },
+    {
+     "texto": "deixa o dia",
+     "bruto": "deixa o dia",
+     "ouro": [],
+     "ver": [
+      "relogio"
+     ],
+     "t0": 32.287,
+     "t1": 32.946,
+     "palavras": [
+      {
+       "t": "deixa",
+       "t0": 32.287,
+       "t1": 32.653
+      },
+      {
+       "t": "o",
+       "t0": 32.653,
+       "t1": 32.77
+      },
+      {
+       "t": "dia",
+       "t0": 32.77,
+       "t1": 32.946
+      }
+     ]
+    },
+    {
+     "texto": "quase dois milésimos",
+     "bruto": "quase dois *milésimos*",
+     "ouro": [
+      "milésimos"
+     ],
+     "ver": [
+      "relogio"
+     ],
+     "t0": 32.946,
+     "t1": 34.244,
+     "palavras": [
+      {
+       "t": "quase",
+       "t0": 32.946,
+       "t1": 33.329
+      },
+      {
+       "t": "dois",
+       "t0": 33.329,
+       "t1": 33.67
+      },
+      {
+       "t": "milésimos",
+       "t0": 33.67,
+       "t1": 34.244
+      }
+     ]
+    },
+    {
+     "texto": "de segundo mais longo.",
+     "bruto": "de segundo mais longo.",
+     "ouro": [],
+     "ver": [
+      "relogio"
+     ],
+     "t0": 34.244,
+     "t1": 35.534,
+     "palavras": [
+      {
+       "t": "de",
+       "t0": 34.244,
+       "t1": 34.368
+      },
+      {
+       "t": "segundo",
+       "t0": 34.368,
+       "t1": 34.907
+      },
+      {
+       "t": "mais",
+       "t0": 34.907,
+       "t1": 35.212
+      },
+      {
+       "t": "longo.",
+       "t0": 35.212,
+       "t1": 35.534
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "texto": "Parece nada, mas foi somando desde os dinossauros.",
+   "t0": 36.166,
+   "t1": 39.777,
+   "dur": 3.611,
+   "pausa": 0.45,
+   "arquivo": "voz/C2.wav",
+   "pedacos": [
+    {
+     "texto": "Parece nada,",
+     "bruto": "Parece nada,",
+     "ouro": [],
+     "ver": [
+      "relogio"
+     ],
+     "t0": 36.166,
+     "t1": 36.969,
+     "palavras": [
+      {
+       "t": "Parece",
+       "t0": 36.166,
+       "t1": 36.656
+      },
+      {
+       "t": "nada,",
+       "t0": 36.656,
+       "t1": 36.969
+      }
+     ]
+    },
+    {
+     "texto": "mas foi somando",
+     "bruto": "mas foi *somando*",
+     "ouro": [
+      "somando"
+     ],
+     "ver": [
+      "relogio"
+     ],
+     "t0": 36.969,
+     "t1": 38.186,
+     "palavras": [
+      {
+       "t": "mas",
+       "t0": 36.969,
+       "t1": 37.511
+      },
+      {
+       "t": "foi",
+       "t0": 37.511,
+       "t1": 37.692
+      },
+      {
+       "t": "somando",
+       "t0": 37.692,
+       "t1": 38.186
+      }
+     ]
+    },
+    {
+     "texto": "desde os dinossauros.",
+     "bruto": "desde os dinossauros.",
+     "ouro": [],
+     "ver": [
+      "relogio",
+      "terra"
+     ],
+     "t0": 38.186,
+     "t1": 39.445,
+     "palavras": [
+      {
+       "t": "desde",
+       "t0": 38.186,
+       "t1": 38.527
+      },
+      {
+       "t": "os",
+       "t0": 38.527,
+       "t1": 38.744
+      },
+      {
+       "t": "dinossauros.",
+       "t0": 38.744,
+       "t1": 39.445
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "texto": "E o freio tem troco: a água puxa a Lua pra frente, e ela vai subindo.",
+   "t0": 40.227,
+   "t1": 45.166,
+   "dur": 4.939,
+   "pausa": 0.3,
+   "arquivo": "voz/D1.wav",
+   "pedacos": [
+    {
+     "texto": "E o freio tem troco:",
+     "bruto": "E o freio tem *troco*:",
+     "ouro": [
+      "troco"
+     ],
+     "ver": [
+      "agua",
+      "lua"
+     ],
+     "t0": 40.227,
+     "t1": 41.422,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 40.227,
+       "t1": 40.406
+      },
+      {
+       "t": "o",
+       "t0": 40.406,
+       "t1": 40.527
+      },
+      {
+       "t": "freio",
+       "t0": 40.527,
+       "t1": 40.793
+      },
+      {
+       "t": "tem",
+       "t0": 40.793,
+       "t1": 41.072
+      },
+      {
+       "t": "troco:",
+       "t0": 41.072,
+       "t1": 41.422
+      }
+     ]
+    },
+    {
+     "texto": "a água puxa a Lua",
+     "bruto": "a água puxa a Lua",
+     "ouro": [],
+     "ver": [
+      "puxaoLua",
+      "lua"
+     ],
+     "t0": 41.422,
+     "t1": 42.795,
+     "palavras": [
+      {
+       "t": "a",
+       "t0": 41.422,
+       "t1": 41.873
+      },
+      {
+       "t": "água",
+       "t0": 41.873,
+       "t1": 42.133
+      },
+      {
+       "t": "puxa",
+       "t0": 42.133,
+       "t1": 42.481
+      },
+      {
+       "t": "a",
+       "t0": 42.481,
+       "t1": 42.633
+      },
+      {
+       "t": "Lua",
+       "t0": 42.633,
+       "t1": 42.795
+      }
+     ]
+    },
+    {
+     "texto": "pra frente,",
+     "bruto": "pra frente,",
+     "ouro": [],
+     "ver": [
+      "puxaoLua"
+     ],
+     "t0": 42.795,
+     "t1": 43.54,
+     "palavras": [
+      {
+       "t": "pra",
+       "t0": 42.795,
+       "t1": 43.062
+      },
+      {
+       "t": "frente,",
+       "t0": 43.062,
+       "t1": 43.54
+      }
+     ]
+    },
+    {
+     "texto": "e ela vai subindo.",
+     "bruto": "e ela vai *subindo*.",
+     "ouro": [
+      "subindo"
+     ],
+     "ver": [
+      "lua",
+      "orbita"
+     ],
+     "t0": 43.54,
+     "t1": 44.834,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 43.54,
+       "t1": 43.886
+      },
+      {
+       "t": "ela",
+       "t0": 43.886,
+       "t1": 44.046
+      },
+      {
+       "t": "vai",
+       "t0": 44.046,
+       "t1": 44.344
+      },
+      {
+       "t": "subindo.",
+       "t0": 44.344,
+       "t1": 44.834
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D2",
+   "texto": "Ela se afasta três vírgula oito centímetros por ano.",
+   "t0": 45.466,
+   "t1": 49.001,
+   "dur": 3.536,
+   "pausa": 0.3,
+   "arquivo": "voz/D2.wav",
+   "pedacos": [
+    {
+     "texto": "Ela se afasta",
+     "bruto": "Ela se afasta",
+     "ouro": [],
+     "ver": [
+      "lua",
+      "orbita"
+     ],
+     "t0": 45.466,
+     "t1": 46.333,
+     "palavras": [
+      {
+       "t": "Ela",
+       "t0": 45.466,
+       "t1": 45.716
+      },
+      {
+       "t": "se",
+       "t0": 45.716,
+       "t1": 45.877
+      },
+      {
+       "t": "afasta",
+       "t0": 45.877,
+       "t1": 46.333
+      }
+     ]
+    },
+    {
+     "texto": "três vírgula oito",
+     "bruto": "três vírgula oito",
+     "ouro": [],
+     "ver": [
+      "regua"
+     ],
+     "t0": 46.333,
+     "t1": 47.461,
+     "palavras": [
+      {
+       "t": "três",
+       "t0": 46.333,
+       "t1": 46.727
+      },
+      {
+       "t": "vírgula",
+       "t0": 46.727,
+       "t1": 47.211
+      },
+      {
+       "t": "oito",
+       "t0": 47.211,
+       "t1": 47.461
+      }
+     ]
+    },
+    {
+     "texto": "centímetros por ano.",
+     "bruto": "*centímetros* por ano.",
+     "ouro": [
+      "centímetros"
+     ],
+     "ver": [
+      "regua"
+     ],
+     "t0": 47.461,
+     "t1": 48.667,
+     "palavras": [
+      {
+       "t": "centímetros",
+       "t0": 47.461,
+       "t1": 48.302
+      },
+      {
+       "t": "por",
+       "t0": 48.302,
+       "t1": 48.46
+      },
+      {
+       "t": "ano.",
+       "t0": 48.46,
+       "t1": 48.667
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D3",
+   "texto": "E a gente mede isso com laser, num espelho que os astronautas da Apollo deixaram lá.",
+   "t0": 49.301,
+   "t1": 54.613,
+   "dur": 5.312,
+   "pausa": 0.4,
+   "arquivo": "voz/D3.wav",
+   "pedacos": [
+    {
+     "texto": "E a gente mede isso",
+     "bruto": "E a gente mede isso",
+     "ouro": [],
+     "ver": [
+      "laser"
+     ],
+     "t0": 49.301,
+     "t1": 50.499,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 49.301,
+       "t1": 49.481
+      },
+      {
+       "t": "a",
+       "t0": 49.481,
+       "t1": 49.601
+      },
+      {
+       "t": "gente",
+       "t0": 49.601,
+       "t1": 49.969
+      },
+      {
+       "t": "mede",
+       "t0": 49.969,
+       "t1": 50.209
+      },
+      {
+       "t": "isso",
+       "t0": 50.209,
+       "t1": 50.499
+      }
+     ]
+    },
+    {
+     "texto": "com laser,",
+     "bruto": "com *laser*,",
+     "ouro": [
+      "laser"
+     ],
+     "ver": [
+      "laser",
+      "lua"
+     ],
+     "t0": 50.499,
+     "t1": 51.084,
+     "palavras": [
+      {
+       "t": "com",
+       "t0": 50.499,
+       "t1": 50.787
+      },
+      {
+       "t": "laser,",
+       "t0": 50.787,
+       "t1": 51.084
+      }
+     ]
+    },
+    {
+     "texto": "num espelho que os astronautas",
+     "bruto": "num espelho que os astronautas",
+     "ouro": [],
+     "ver": [
+      "espelho"
+     ],
+     "t0": 51.084,
+     "t1": 53.088,
+     "palavras": [
+      {
+       "t": "num",
+       "t0": 51.084,
+       "t1": 51.639
+      },
+      {
+       "t": "espelho",
+       "t0": 51.639,
+       "t1": 51.968
+      },
+      {
+       "t": "que",
+       "t0": 51.968,
+       "t1": 52.133
+      },
+      {
+       "t": "os",
+       "t0": 52.133,
+       "t1": 52.322
+      },
+      {
+       "t": "astronautas",
+       "t0": 52.322,
+       "t1": 53.088
+      }
+     ]
+    },
+    {
+     "texto": "da Apollo deixaram lá.",
+     "bruto": "da *Apollo* deixaram lá.",
+     "ouro": [
+      "Apollo"
+     ],
+     "ver": [
+      "espelho",
+      "lua"
+     ],
+     "t0": 53.088,
+     "t1": 54.281,
+     "palavras": [
+      {
+       "t": "da",
+       "t0": 53.088,
+       "t1": 53.239
+      },
+      {
+       "t": "Apollo",
+       "t0": 53.239,
+       "t1": 53.552
+      },
+      {
+       "t": "deixaram",
+       "t0": 53.552,
+       "t1": 54.061
+      },
+      {
+       "t": "lá.",
+       "t0": 54.061,
+       "t1": 54.281
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E1",
+   "texto": "Nesse ritmo, daqui a uns duzentos milhões de anos, o dia vai ter vinte e cinco horas.",
+   "t0": 55.013,
+   "t1": 60.637,
+   "dur": 5.624,
+   "pausa": 0.35,
+   "arquivo": "voz/E1.wav",
+   "pedacos": [
+    {
+     "texto": "Nesse ritmo, daqui a uns",
+     "bruto": "Nesse ritmo, daqui a uns",
+     "ouro": [],
+     "ver": [
+      "relogio"
+     ],
+     "t0": 55.013,
+     "t1": 56.58,
+     "palavras": [
+      {
+       "t": "Nesse",
+       "t0": 55.013,
+       "t1": 55.344
+      },
+      {
+       "t": "ritmo,",
+       "t0": 55.344,
+       "t1": 55.669
+      },
+      {
+       "t": "daqui",
+       "t0": 55.669,
+       "t1": 56.232
+      },
+      {
+       "t": "a",
+       "t0": 56.232,
+       "t1": 56.361
+      },
+      {
+       "t": "uns",
+       "t0": 56.361,
+       "t1": 56.58
+      }
+     ]
+    },
+    {
+     "texto": "duzentos milhões de anos,",
+     "bruto": "duzentos milhões de anos,",
+     "ouro": [],
+     "ver": [
+      "relogio"
+     ],
+     "t0": 56.58,
+     "t1": 58.153,
+     "palavras": [
+      {
+       "t": "duzentos",
+       "t0": 56.58,
+       "t1": 57.221
+      },
+      {
+       "t": "milhões",
+       "t0": 57.221,
+       "t1": 57.768
+      },
+      {
+       "t": "de",
+       "t0": 57.768,
+       "t1": 57.889
+      },
+      {
+       "t": "anos,",
+       "t0": 57.889,
+       "t1": 58.153
+      }
+     ]
+    },
+    {
+     "texto": "o dia vai ter",
+     "bruto": "o dia vai ter",
+     "ouro": [],
+     "ver": [
+      "relogio"
+     ],
+     "t0": 58.153,
+     "t1": 59.076,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 58.153,
+       "t1": 58.513
+      },
+      {
+       "t": "dia",
+       "t0": 58.513,
+       "t1": 58.687
+      },
+      {
+       "t": "vai",
+       "t0": 58.687,
+       "t1": 58.986
+      },
+      {
+       "t": "ter",
+       "t0": 58.986,
+       "t1": 59.076
+      }
+     ]
+    },
+    {
+     "texto": "vinte e cinco horas.",
+     "bruto": "vinte e cinco *horas*.",
+     "ouro": [
+      "horas"
+     ],
+     "ver": [
+      "relogio"
+     ],
+     "t0": 59.076,
+     "t1": 60.305,
+     "palavras": [
+      {
+       "t": "vinte",
+       "t0": 59.076,
+       "t1": 59.478
+      },
+      {
+       "t": "e",
+       "t0": 59.478,
+       "t1": 59.632
+      },
+      {
+       "t": "cinco",
+       "t0": 59.632,
+       "t1": 59.96
+      },
+      {
+       "t": "horas.",
+       "t0": 59.96,
+       "t1": 60.305
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q1",
+   "texto": "O que você faria com uma hora a mais? Comenta aí.",
+   "t0": 60.987,
+   "t1": 64.566,
+   "dur": 3.578,
+   "pausa": 0.2,
+   "arquivo": "voz/Q1.wav",
+   "pedacos": [
+    {
+     "texto": "O que você faria",
+     "bruto": "O que você faria",
+     "ouro": [],
+     "ver": [
+      "terra"
+     ],
+     "t0": 60.987,
+     "t1": 62.05,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 60.987,
+       "t1": 61.18
+      },
+      {
+       "t": "que",
+       "t0": 61.18,
+       "t1": 61.293
+      },
+      {
+       "t": "você",
+       "t0": 61.293,
+       "t1": 61.676
+      },
+      {
+       "t": "faria",
+       "t0": 61.676,
+       "t1": 62.05
+      }
+     ]
+    },
+    {
+     "texto": "com uma hora a mais?",
+     "bruto": "com uma *hora a mais*?",
+     "ouro": [
+      "hora a mais"
+     ],
+     "ver": [
+      "relogio"
+     ],
+     "t0": 62.05,
+     "t1": 63.111,
+     "palavras": [
+      {
+       "t": "com",
+       "t0": 62.05,
+       "t1": 62.337
+      },
+      {
+       "t": "uma",
+       "t0": 62.337,
+       "t1": 62.458
+      },
+      {
+       "t": "hora",
+       "t0": 62.458,
+       "t1": 62.681
+      },
+      {
+       "t": "a",
+       "t0": 62.681,
+       "t1": 62.837
+      },
+      {
+       "t": "mais?",
+       "t0": 62.837,
+       "t1": 63.111
+      }
+     ]
+    },
+    {
+     "texto": "Comenta aí.",
+     "bruto": "*Comenta aí*.",
+     "ouro": [
+      "Comenta aí"
+     ],
+     "ver": [
+      "terra"
+     ],
+     "t0": 63.111,
+     "t1": 64.232,
+     "palavras": [
+      {
+       "t": "Comenta",
+       "t0": 63.111,
+       "t1": 64.036
+      },
+      {
+       "t": "aí.",
+       "t0": 64.036,
+       "t1": 64.232
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "voz": "guia"
+}

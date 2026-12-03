@@ -8,7 +8,8 @@
   },
   "voz_final": {
     "id": "hzcQtaL2e6Qrqg03np6e",
-    "modelo": "eleven_multilingual_v2"
+    "modelo": "eleven_multilingual_v2",
+    "obs": "Lotus, uma tomada por fala pelo conector da ElevenLabs (885 créditos); tempo de cada palavra devolvido pelo próprio conector (campo words)"
   },
   "fontes": [
     "Há 70 milhões de anos, no fim da era dos dinossauros, a Terra girava 372 vezes por ano, e o dia durava umas 23 horas e meia. Contagem dos anéis diários de uma concha fóssil (Torreites sanchezi): de Winter et al., Paleoceanography and Paleoclimatology (2020). AGU: https://news.agu.org/press-release/ancient-shell-shows-days-were-half-hour-shorter-70-million-years-ago",
