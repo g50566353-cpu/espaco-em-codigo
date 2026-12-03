@@ -59,6 +59,7 @@ reference:
 commands_verified: "run: grep -n -i 'duração|segundos|caracteres|speed|velocidade|ritmo' .claude/skills/video-espaco/SKILL.md -> line 93 'De 15 a 60 s' only; no prediction of the final duration before paying"
 next_actor: review
 use_evidence:
+  - 2026-12-03 used — roteiro dia_mais_longo medido pela velocidade da voz Lotus antes do sim (885 caracteres, cerca de 53 s), dentro dos 45 a 60 s sem esticar a voz
 escalated:
 ---
 # 0004-workspace-ausente-em-outro-ramo.md
@@ -78,6 +79,27 @@ resolved:
 resolution:
 reference:
 commands_verified: "run: ls <repo>/.task-observer/skill-observations on branch video-venus-dia -> No such file or directory; git ls-tree -r main -- .task-observer -> the workspace files; after git merge main the scan ran: files 1 parsed 1"
+next_actor: review
+use_evidence:
+escalated:
+---
+# 0005-nomes-do-extra-js-na-conferencia.md
+id: 5
+title: "Names drawn by extra.js count as unknown to the check unless declared as fake events"
+status: open
+type: open-source
+skill: [video-espaco]
+proposes_skill: []
+target_file: [estudio/espaco/ferramentas/conferir_video.mjs, estudio/espaco/projetos/LEIA_O_PLANO.md]
+siblings_checked: "none — no family registry in this workspace (skill-families.md absent); no other installed skill runs this check"
+area: "extra.js effects and the script-name check of the conferência"
+date: 2026-12-03
+session_context: "Two kit videos in a row (venus_dia, dia_mais_longo) whose new effects (relógio, giro, régua, espelho; before: inicio, giro, normal, rumo) are drawn by extra.js"
+parked_until:
+resolved:
+resolution:
+reference: "estudio/espaco/projetos/dia_mais_longo/plano.json and venus_dia/plano.json, the tremor events with forca 0"
+commands_verified: "run: grep -n nomesValidos estudio/espaco/ferramentas/conferir_video.mjs -> line 22 builds the valid names from plano.objetos, plano.eventos (nome or tipo) and corte destaques only; run: grep -n registrar estudio/espaco/projetos/LEIA_O_PLANO.md -> line 227 says registrar(nome, ...) is how the check sees the effect"
 next_actor: review
 use_evidence:
 escalated:

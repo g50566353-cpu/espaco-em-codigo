@@ -17,6 +17,7 @@ reference:
 commands_verified: "run: grep -n -i 'conector|mcp|ai producer|ELEVENLABS_API_KEY|with-timestamps' .claude/skills/video-espaco/SKILL.md estudio/espaco/ferramentas/voz_final.mjs -> SKILL.md 0 hits; voz_final.mjs:25,30,35 require the key, :61 calls with-timestamps"
 next_actor: review
 use_evidence:
+  - 2026-12-03 used — dia_mais_longo, o conector completo da ElevenLabs agora devolve o tempo de cada palavra (campo words do creative_get_flow_run_status), então a transcrição saiu do caminho; a cola até linhas.json continuou manual
 escalated:
 ---
 
