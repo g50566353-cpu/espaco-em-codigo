@@ -10,3 +10,5 @@
 2026-12-03 00:36 [espaco-em-codigo] session start 4-5: activation=ok (CLAUDE.md block stamp v3.13.0 = template v3.13.0) concurrency=ok (one session)
 2026-12-03 13:11 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 5 parsed 5 3 review=last never, marker absent 6 staged=none 7 log=5 entries; 4-5 appended by the session
 2026-12-03 13:12 [espaco-em-codigo] session start 4-5: activation=CLAUDE.md block present, stamp v3.13.0 equals the template concurrency=ok, one file per observation, nothing shared to guard
+2026-12-03 17:10 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 6 parsed 6 3 review=last never, marker absent 6 staged=none 7 log=6 entries; 4-5 appended by the session
+2026-12-03 17:11 [espaco-em-codigo] session start 4-5: activation=ok (CLAUDE.md block stamp v3.13.0 equals the template; protocol ran in the first batch after the compaction) concurrency=ok (one session, one file per observation)

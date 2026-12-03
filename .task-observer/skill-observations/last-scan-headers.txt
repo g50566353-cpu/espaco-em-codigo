@@ -38,6 +38,7 @@ reference:
 commands_verified: "run: grep -n -i 'conector|mcp|ai producer|ELEVENLABS_API_KEY|with-timestamps' .claude/skills/video-espaco/SKILL.md estudio/espaco/ferramentas/voz_final.mjs -> SKILL.md 0 hits; voz_final.mjs:25,30,35 require the key, :61 calls with-timestamps"
 next_actor: review
 use_evidence:
+  - 2026-12-03 used — dia_mais_longo, o conector completo da ElevenLabs agora devolve o tempo de cada palavra (campo words do creative_get_flow_run_status), então a transcrição saiu do caminho; a cola até linhas.json continuou manual
 escalated:
 ---
 # 0003-duracao-prevista-antes-da-voz-paga.md
@@ -60,6 +61,7 @@ commands_verified: "run: grep -n -i 'duração|segundos|caracteres|speed|velocid
 next_actor: review
 use_evidence:
   - 2026-12-03 used — roteiro dia_mais_longo medido pela velocidade da voz Lotus antes do sim (885 caracteres, cerca de 53 s), dentro dos 45 a 60 s sem esticar a voz
+  - 2026-12-03 used — dia_mais_longo refeito com o eleven_v4 a pedido da pessoa; o mesmo texto na mesma voz Lotus deu 57,65 s de fala contra 46,4 s no eleven_multilingual_v2 (24% mais lento), e foi preciso atempo 1,10 para o vídeo caber em 60 s; a previsão de duração tem de ser feita por modelo, não só por voz
 escalated:
 ---
 # 0004-workspace-ausente-em-outro-ramo.md
@@ -100,6 +102,27 @@ resolved:
 resolution:
 reference: "estudio/espaco/projetos/dia_mais_longo/plano.json and venus_dia/plano.json, the tremor events with forca 0"
 commands_verified: "run: grep -n nomesValidos estudio/espaco/ferramentas/conferir_video.mjs -> line 22 builds the valid names from plano.objetos, plano.eventos (nome or tipo) and corte destaques only; run: grep -n registrar estudio/espaco/projetos/LEIA_O_PLANO.md -> line 227 says registrar(nome, ...) is how the check sees the effect"
+next_actor: review
+use_evidence:
+escalated:
+---
+# 0006-rascunho-com-voz-guia-lido-como-audio-ruim.md
+id: 6
+title: "Draft shown with the robotic guide voice was judged as bad audio, because nothing told the approver it was a placeholder"
+status: open
+type: open-source
+skill: [video-espaco]
+proposes_skill: []
+target_file: []
+siblings_checked: "none — no family registry in this workspace (skill-families.md absent); video-espaco has no siblings installed"
+area: "Gate 4 (showing the draft to the approver), SKILL.md 'Os portões' item 4 and references/processo.md 'Portão 4: aprovação'"
+date: 2026-12-03
+session_context: "Short curiosity video dia_mais_longo for a profile owner; the draft (rascunho.mp4, 540x960) was sent with the free guide voice, espeak-ng in a Linux cloud container"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "run: grep -n -i -E 'voz-guia|robótic|provisóri|placeholder' .claude/skills/video-espaco/SKILL.md .claude/skills/video-espaco/references/processo.md -> SKILL.md lines 3, 53, 56 and processo.md lines 3, 36, all about producing the guide voice, none about telling the approver what it is"
 next_actor: review
 use_evidence:
 escalated:
