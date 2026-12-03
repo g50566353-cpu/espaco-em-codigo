@@ -1,10 +1,11 @@
 {
- "titulo": "E se a Lua sumisse? (as marés)",
+ "titulo": "No tempo dos dinossauros, o dia tinha 23 horas e meia",
  "estilo": "vivo",
  "luz": {
   "de": "solLuz"
  },
  "cauda": 1.7,
+ "extra": "extra.js",
  "objetos": {
   "terra": {
    "corpo": "terra",
@@ -14,24 +15,24 @@
     0
    ],
    "raio": 1,
-   "giro_inicial": -30,
+   "giro_inicial": 0,
    "giro": [
     {
      "de": "inicio",
-     "ate": "B5",
-     "para": 0,
+     "ate": "B3",
+     "para": 150,
      "curva": "linear"
     },
     {
-     "de": "B5",
-     "ate": "B6.fim",
-     "para": 360,
+     "de": "B3",
+     "ate": "B4:devagar",
+     "para": 1050,
      "curva": "linear"
     },
     {
-     "de": "B6.fim",
+     "de": "B4:devagar",
      "ate": "fim",
-     "para": 400,
+     "para": 1650,
      "curva": "linear"
     }
    ]
@@ -44,17 +45,17 @@
     0
    ],
    "raio": 0.4,
-   "entra": "cresce",
-   "sai": "direto",
-   "mostrar": [
-    [
-     "inicio",
-     "A3"
-    ],
-    [
-     "B1+0.1",
-     "C2"
-    ]
+   "movimentos": [
+    {
+     "de": "D1.4",
+     "ate": "D1.4.fim+0.4",
+     "para": [
+      3.05,
+      0,
+      0
+     ],
+     "curva": "suave"
+    }
    ]
   },
   "solLuz": {
@@ -74,84 +75,12 @@
    ],
    "fundo": true
   },
-  "sol": {
-   "corpo": "estrelaG",
-   "pos": [
-    -3.1,
-    0,
-    0
-   ],
-   "raio": 0.7,
-   "halo": 3.5,
-   "entra": "cresce",
-   "sai": "direto",
-   "mostrar": [
-    [
-     "C1-0.2",
-     "C2.fim+0.3"
-    ]
-   ],
-   "fundo": true
-  },
-  "luzLua": {
-   "tipo": "luz",
-   "de": "lua",
-   "para": [
-    1.15,
-    0,
-    0
-   ],
-   "raio_ini": 0.3,
-   "raio_fim": 0.95,
-   "cor": "#D8E6FF",
-   "opacidade": 1.0,
-   "entra": "direto",
-   "sai": "direto",
-   "mostrar": [
-    [
-     "A2-0.1",
-     "A3"
-    ]
-   ]
-  },
-  "manchaLuz": {
-   "tipo": "brilho",
-   "pos": [
-    1.12,
-    0,
-    0
-   ],
-   "raio": 0.95,
-   "cor": "#CFE0FF",
-   "opacidade": 0.55,
-   "entra": "direto",
-   "sai": "direto",
-   "mostrar": [
-    [
-     "A2-0.1",
-     "A3"
-    ]
-   ],
-   "fundo": true
-  },
   "haloLua": {
    "tipo": "brilho",
    "em": "lua",
    "raio": 0.8,
    "cor": "#CFE0FF",
-   "opacidade": 0.5,
-   "entra": "direto",
-   "sai": "direto",
-   "mostrar": [
-    [
-     "inicio",
-     "A3"
-    ],
-    [
-     "B1+0.1",
-     "C2"
-    ]
-   ],
+   "opacidade": 0.4,
    "fundo": true
   },
   "agua": {
@@ -168,19 +97,13 @@
      "para": 1.11
     }
    ],
+   "mostrar": [
+    [
+     "B1-0.2",
+     null
+    ]
+   ],
    "realce": [
-    {
-     "de": "A2:mar-0.12",
-     "ate": "A2:mar+0.05",
-     "para": 1,
-     "curva": "suave"
-    },
-    {
-     "de": "A2:mar.fim",
-     "ate": "A2:mar.fim+0.5",
-     "para": 0,
-     "curva": "suave"
-    },
     {
      "de": "B1:mar-0.12",
      "ate": "B1:mar+0.05",
@@ -190,6 +113,30 @@
     {
      "de": "B1:mar.fim",
      "ate": "B1:mar.fim+0.5",
+     "para": 0,
+     "curva": "suave"
+    },
+    {
+     "de": "B2:agua-0.12",
+     "ate": "B2:agua+0.05",
+     "para": 1,
+     "curva": "suave"
+    },
+    {
+     "de": "B2:oceano.fim",
+     "ate": "B2:oceano.fim+0.4",
+     "para": 0,
+     "curva": "suave"
+    },
+    {
+     "de": "B3:calombos-0.12",
+     "ate": "B3:calombos+0.05",
+     "para": 1,
+     "curva": "suave"
+    },
+    {
+     "de": "B3:calombos.fim",
+     "ate": "B3:calombos.fim+0.5",
      "para": 0,
      "curva": "suave"
     },
@@ -206,26 +153,14 @@
      "curva": "suave"
     },
     {
-     "de": "B6:mar-0.12",
-     "ate": "B6:mar+0.05",
+     "de": "D1:agua-0.12",
+     "ate": "D1:agua+0.05",
      "para": 1,
      "curva": "suave"
     },
     {
-     "de": "B6:mar.fim",
-     "ate": "B6:mar.fim+0.5",
-     "para": 0,
-     "curva": "suave"
-    },
-    {
-     "de": "C2:mare-0.12",
-     "ate": "C2:mare+0.05",
-     "para": 1,
-     "curva": "suave"
-    },
-    {
-     "de": "C2:mare.fim",
-     "ate": "C2:mare.fim+0.5",
+     "de": "D1:agua.fim",
+     "ate": "D1:agua.fim+0.5",
      "para": 0,
      "curva": "suave"
     }
@@ -235,808 +170,816 @@
      "de": "lua",
      "amplitude": [
       {
-       "de": "B4.2-0.2",
-       "ate": "B4.3+0.8",
-       "para": 0.2
+       "de": "B1.3",
+       "ate": "B1.3+0.8",
+       "para": 0.08
       },
       {
-       "de": "C2+0.1",
-       "ate": "C2.2+0.7",
+       "de": "B2.3",
+       "ate": "B2.4+0.5",
+       "para": 0.22
+      },
+      {
+       "de": "B3.3",
+       "ate": "B3.4.fim",
        "para": 0
       }
      ]
     },
     {
-     "de": "sol",
+     "de": [
+      2.447,
+      0,
+      -1.141
+     ],
      "amplitude": [
       {
-       "de": "C1+0.2",
-       "ate": "C1.2+0.8",
-       "para": 0.092
-      },
-      {
-       "de": "C2.fim+0.2",
-       "ate": "Q1+0.6",
-       "para": 0
+       "de": "B3.3",
+       "ate": "B3.4.fim",
+       "para": 0.22
       }
      ]
     }
    ]
   },
-  "puxaoCentro": {
+  "puxao": {
    "tipo": "seta",
    "pos": [
-    0.425,
+    1.63,
     0,
-    1.3
+    -0.51
    ],
-   "raio": 0.5,
+   "raio": 0.32,
    "de": [
+    1.36,
     0,
-    0,
-    1.3
+    -0.63
    ],
    "para": [
-    0.85,
+    1.9,
     0,
-    1.3
-   ],
-   "largura": 0.06,
-   "cor": "#FFE9A8",
-   "desenha": [
-    "B2+0.1",
-    "B2+0.9"
-   ],
-   "mostrar": [
-    [
-     "B2",
-     "B4.2"
-    ]
-   ]
-  },
-  "puxaoPerto": {
-   "tipo": "seta",
-   "pos": [
-    1.5,
-    0,
-    1.3
-   ],
-   "raio": 0.55,
-   "de": [
-    1.0,
-    0,
-    1.3
-   ],
-   "para": [
-    2.0,
-    0,
-    1.3
+    -0.38
    ],
    "largura": 0.08,
    "cor": "#FFD166",
    "desenha": [
-    "B2.3",
-    "B2.3+0.8"
+    "B4.1",
+    "B4.1+0.6"
    ],
    "mostrar": [
     [
-     "B2.3-0.1",
-     "B4.2"
+     "B4.1-0.1",
+     "B4.fim"
     ]
    ]
   },
-  "puxaoLonge": {
+  "puxaoLua": {
    "tipo": "seta",
    "pos": [
-    -0.65,
+    2.7,
     0,
-    1.3
+    -0.9
    ],
    "raio": 0.4,
    "de": [
-    -1.0,
+    2.7,
     0,
-    1.3
+    -0.5
    ],
    "para": [
-    -0.3,
+    2.7,
     0,
-    1.3
+    -1.3
    ],
-   "largura": 0.045,
-   "cor": "#FFC24A",
-   "desenha": [
-    "B3",
-    "B3+0.8"
-   ],
-   "mostrar": [
-    [
-     "B3-0.1",
-     "B4.2"
-    ]
-   ]
-  },
-  "pino": {
-   "tipo": "pino",
-   "em": "terra",
-   "lat": 40,
-   "lon": 90,
-   "oceano": "agua",
-   "tamanho": 0.13,
-   "mostrar": [
-    [
-     "B5.2-0.1",
-     "C1-0.2"
-    ]
-   ]
-  },
-  "grafico": {
-   "tipo": "grafico",
-   "pos": [
-    -2.95,
-    0,
-    0
-   ],
-   "raio": 1.2,
-   "largura": 2.2,
-   "altura": 0.7,
-   "ciclos": 2,
-   "fundo": true,
-   "ponto": [
-    {
-     "de": "B5",
-     "ate": "B6.fim",
-     "para": 1,
-     "curva": "linear"
-    }
-   ],
-   "mostrar": [
-    [
-     "B5.3",
-     "C1-0.3"
-    ]
-   ]
-  },
-  "setaLua": {
-   "tipo": "seta",
-   "pos": [
-    1.8,
-    0,
-    0
-   ],
-   "raio": 0.5,
-   "de": [
-    1.3,
-    0,
-    0
-   ],
-   "para": [
-    2.3,
-    0,
-    0
-   ],
-   "largura": 0.07,
+   "largura": 0.08,
    "cor": "#FFD166",
    "desenha": [
-    "C1:tambem",
-    "C1:tambem+0.4"
+    "D1.2",
+    "D1.2+0.6"
    ],
    "mostrar": [
     [
-     "C1:tambem",
-     "C2"
+     "D1.2-0.1",
+     "D1.4+0.25"
     ]
    ]
   },
-  "setaSol": {
-   "tipo": "seta",
-   "pos": [
-    -1.55,
-    0,
-    0
-   ],
-   "raio": 0.25,
-   "de": [
-    -1.3,
-    0,
-    0
-   ],
-   "para": [
-    -1.76,
-    0,
-    0
-   ],
-   "largura": 0.07,
-   "cor": "#FF9A3D",
-   "desenha": [
-    "C1:puxa",
-    "C1:puxa+0.5"
-   ],
+  "orbitaVelha": {
+   "tipo": "orbita",
+   "em": "terra",
+   "raio": 2.7,
+   "tracejada": true,
+   "opacidade": 0.35,
+   "cor": "#FFFFFF",
+   "fundo": true,
    "mostrar": [
     [
-     "C1:puxa",
-     "C2"
+     "D1.4-0.3",
+     "D3"
     ]
    ]
   },
-  "orbitaLua": {
+  "orbita": {
    "tipo": "orbita",
    "em": "terra",
    "raio": 2.7,
    "tracejada": true,
    "destaque": true,
-   "aparece": "Q1",
-   "fundo": true
+   "escala": [
+    {
+     "de": "D1.4",
+     "ate": "D1.4.fim+0.4",
+     "para": 1.1296
+    }
+   ],
+   "fundo": true,
+   "mostrar": [
+    [
+     "D1.3",
+     "D3"
+    ]
+   ]
   },
-  "vazioLua": {
-   "tipo": "brilho",
-   "pos": [
-    2.7,
+  "laser": {
+   "tipo": "linha",
+   "de": [
+    1.02,
     0,
     0
    ],
-   "raio": 0.75,
-   "cor": "#CFE0FF",
-   "opacidade": 0.5,
-   "entra": "cresce",
-   "sai": "direto",
+   "para": [
+    2.64,
+    0,
+    0
+   ],
+   "cor": "#6CFF8F",
+   "largura": 4,
+   "desenha": [
+    "D3",
+    "D3.2.fim-0.1"
+   ],
    "mostrar": [
     [
-     "Q1.2:falta",
-     "fim"
+     "D3-0.05",
+     "D3.4.fim"
     ]
-   ],
-   "fundo": true
+   ]
   }
  },
  "planos": [
   {
    "de": "inicio",
-   "novo": "a Terra e a Lua juntas",
-   "heroi": "terra",
+   "novo": "a Terra, a Lua e o relógio do dia em volta da Terra",
    "longo": true,
    "continuo": false,
    "compo": {
     "x": 0.46,
-    "y": 0.27
+    "y": 0.26
    },
    "camera": {
     "de": {
+     "mm": 35,
+     "roll": 90,
+     "so_altura": true,
      "enquadrar": [
       "terra",
       "lua"
      ],
-     "ocupa": 0.58,
+     "ocupa": 0.46,
      "az": 0,
-     "el": 6,
-     "mm": 35,
-     "roll": 90,
-     "so_altura": true
+     "el": 8
     },
     "para": {
+     "mm": 35,
+     "roll": 90,
+     "so_altura": true,
      "enquadrar": [
       "terra",
       "lua"
      ],
-     "ocupa": 0.57,
-     "az": 4,
-     "el": 6,
-     "mm": 35,
-     "roll": 90,
-     "so_altura": true
+     "ocupa": 0.47,
+     "az": 6,
+     "el": 10
     },
     "curva": "suave"
-   }
+   },
+   "heroi": "terra"
   },
   {
-   "de": "A2",
-   "novo": "a luz da Lua chega no mar do lado da noite",
-   "heroi": "terra",
+   "de": "A2.3",
+   "novo": "o relógio completou as 24 horas; a câmera chega na Terra para a pergunta",
    "longo": true,
    "continuo": true,
    "compo": {
     "x": 0.46,
-    "y": 0.27
+    "y": 0.275
    },
    "camera": {
     "de": {
+     "mm": 35,
+     "roll": 90,
+     "so_altura": true,
      "enquadrar": [
       "terra",
       "lua"
      ],
-     "ocupa": 0.57,
-     "az": 4,
-     "el": 6,
-     "mm": 35,
-     "roll": 90,
-     "so_altura": true
+     "ocupa": 0.54,
+     "az": 6,
+     "el": 10
     },
     "para": {
-     "enquadrar": [
-      "terra",
-      "lua"
-     ],
-     "ocupa": 0.56,
-     "az": 12,
-     "el": 8,
      "mm": 35,
      "roll": 90,
-     "so_altura": true
-    },
-    "curva": "suave"
-   }
-  },
-  {
-   "de": "A3",
-   "novo": "a Lua some e a luz some com ela: a noite fica escura",
-   "heroi": "terra",
-   "longo": true,
-   "continuo": true,
-   "compo": {
-    "x": 0.46,
-    "y": 0.27
-   },
-   "camera": {
-    "de": {
+     "so_altura": true,
      "enquadrar": [
       "terra",
       "lua"
      ],
-     "ocupa": 0.56,
-     "az": 12,
-     "el": 8,
-     "mm": 35,
-     "roll": 90,
-     "so_altura": true
-    },
-    "para": {
-     "enquadrar": [
-      "terra",
-      "lua"
-     ],
-     "ocupa": 0.56,
+     "ocupa": 0.55,
      "az": 14,
-     "el": 8,
-     "mm": 35,
-     "roll": 90,
-     "so_altura": true
+     "el": 14
     },
-    "curva": "suave"
-   }
+    "curva": "meio"
+   },
+   "heroi": "terra"
   },
   {
    "de": "B1",
-   "novo": "rebobina: a Lua volta e o mar engrossa; a câmera recua",
-   "heroi": "terra",
+   "novo": "a água em volta da Terra acende: o mar",
    "longo": true,
    "continuo": true,
    "compo": {
     "x": 0.46,
-    "y": 0.27
+    "y": 0.275
    },
    "camera": {
     "de": {
-     "enquadrar": [
-      "terra",
-      "lua"
-     ],
-     "ocupa": 0.56,
-     "az": 14,
-     "el": 8,
      "mm": 35,
      "roll": 90,
-     "so_altura": true
+     "so_altura": true,
+     "enquadrar": [
+      "agua",
+      "lua"
+     ],
+     "ocupa": 0.54,
+     "az": 14,
+     "el": 14
     },
     "para": {
-     "enquadrar": [
-      "terra",
-      "lua"
-     ],
-     "ocupa": 0.58,
-     "az": 8,
-     "el": 6,
      "mm": 35,
      "roll": 90,
-     "so_altura": true
+     "so_altura": true,
+     "enquadrar": [
+      "agua",
+      "lua"
+     ],
+     "ocupa": 0.54,
+     "az": 8,
+     "el": 10
     },
     "curva": "meio"
-   }
+   },
+   "heroi": "terra"
   },
   {
    "de": "B2",
-   "novo": "a Lua puxa: a seta do centro e a do lado de cá",
-   "heroi": "terra",
+   "novo": "a Lua estica a água em dois calombos, um de cada lado",
    "longo": true,
    "continuo": true,
    "compo": {
     "x": 0.46,
-    "y": 0.27
+    "y": 0.275
    },
    "camera": {
     "de": {
+     "mm": 35,
+     "roll": 90,
+     "so_altura": true,
      "enquadrar": [
-      "terra",
+      "agua",
       "lua"
      ],
-     "ocupa": 0.58,
+     "ocupa": 0.54,
      "az": 8,
-     "el": 6,
-     "mm": 35,
-     "roll": 90,
-     "so_altura": true
+     "el": 10
     },
     "para": {
-     "enquadrar": [
-      "terra",
-      "lua",
-      "puxaoPerto"
-     ],
-     "ocupa": 0.58,
-     "az": 8,
-     "el": 6,
      "mm": 35,
      "roll": 90,
-     "so_altura": true
+     "so_altura": true,
+     "enquadrar": [
+      "agua",
+      "lua"
+     ],
+     "ocupa": 0.54,
+     "az": 0,
+     "el": 6
     },
-    "curva": "meio"
-   }
+    "curva": "suave"
+   },
+   "heroi": "terra"
   },
   {
    "de": "B3",
-   "novo": "a seta do lado de lá: as três juntas, de frente",
-   "heroi": "terra",
+   "novo": "a câmera sobe: de cima, a Terra gira rápido e arrasta os calombos para a frente",
    "longo": true,
    "continuo": true,
    "compo": {
     "x": 0.46,
-    "y": 0.27
+    "y": 0.275
    },
    "camera": {
     "de": {
-     "enquadrar": [
-      "terra",
-      "lua",
-      "puxaoPerto"
-     ],
-     "ocupa": 0.58,
-     "az": 8,
-     "el": 6,
      "mm": 35,
      "roll": 90,
-     "so_altura": true
+     "so_altura": true,
+     "enquadrar": [
+      "agua",
+      "lua"
+     ],
+     "ocupa": 0.54,
+     "az": 0,
+     "el": 6
     },
     "para": {
-     "enquadrar": [
-      "terra",
-      "lua",
-      "puxaoPerto",
-      "puxaoLonge"
-     ],
-     "ocupa": 0.6,
-     "az": 0,
-     "el": 4,
      "mm": 35,
      "roll": 90,
-     "so_altura": true
+     "so_altura": true,
+     "enquadrar": [
+      "agua",
+      "lua"
+     ],
+     "ocupa": 0.54,
+     "az": 0,
+     "el": 74
     },
     "curva": "meio"
-   }
+   },
+   "heroi": "terra"
   },
   {
    "de": "B4",
-   "novo": "a água se estica dos dois lados",
-   "heroi": "terra",
+   "novo": "de cima: a Lua puxa o calombo de volta, como um freio",
    "longo": true,
    "continuo": true,
    "compo": {
     "x": 0.46,
-    "y": 0.27
+    "y": 0.275
    },
    "camera": {
     "de": {
-     "enquadrar": [
-      "terra",
-      "lua",
-      "puxaoPerto",
-      "puxaoLonge"
-     ],
-     "ocupa": 0.6,
-     "az": 0,
-     "el": 4,
      "mm": 35,
      "roll": 90,
-     "so_altura": true
-    },
-    "para": {
+     "so_altura": true,
      "enquadrar": [
       "agua",
       "lua"
      ],
-     "ocupa": 0.58,
-     "az": 20,
-     "el": 22,
+     "ocupa": 0.54,
+     "az": 0,
+     "el": 74
+    },
+    "para": {
      "mm": 35,
      "roll": 90,
-     "so_altura": true
+     "so_altura": true,
+     "enquadrar": [
+      "agua",
+      "lua"
+     ],
+     "ocupa": 0.55,
+     "az": -8,
+     "el": 76
     },
-    "curva": "meio"
-   }
+    "curva": "suave"
+   },
+   "heroi": "terra"
   },
   {
-   "de": "B5",
-   "novo": "a câmera sobe: a Terra gira e o pino anda em cima da água",
-   "heroi": "terra",
+   "de": "B4.4",
+   "novo": "a Terra gira mais devagar: a seta do giro desacelera",
    "longo": true,
    "continuo": true,
    "compo": {
     "x": 0.46,
-    "y": 0.27
+    "y": 0.275
    },
    "camera": {
     "de": {
+     "mm": 35,
+     "roll": 90,
+     "so_altura": true,
      "enquadrar": [
       "agua",
       "lua"
      ],
-     "ocupa": 0.58,
-     "az": 20,
-     "el": 22,
-     "mm": 35,
-     "roll": 90,
-     "so_altura": true
+     "ocupa": 0.55,
+     "az": -8,
+     "el": 76
     },
     "para": {
+     "mm": 35,
+     "roll": 90,
+     "so_altura": true,
      "enquadrar": [
       "agua",
       "lua"
      ],
-     "ocupa": 0.58,
-     "az": 0,
-     "el": 74,
-     "mm": 35,
-     "roll": 90,
-     "so_altura": true
+     "ocupa": 0.56,
+     "az": -14,
+     "el": 72
     },
-    "curva": "meio"
-   }
-  },
-  {
-   "de": "B6",
-   "novo": "a curva da maré: dois altos por volta",
-   "heroi": "terra",
-   "longo": true,
-   "continuo": true,
-   "compo": {
-    "x": 0.46,
-    "y": 0.27
+    "curva": "suave"
    },
-   "camera": {
-    "de": {
-     "enquadrar": [
-      "agua",
-      "lua"
-     ],
-     "ocupa": 0.58,
-     "az": 0,
-     "el": 74,
-     "mm": 35,
-     "roll": 90,
-     "so_altura": true
-    },
-    "para": {
-     "enquadrar": [
-      "agua",
-      "lua"
-     ],
-     "ocupa": 0.58,
-     "az": 0,
-     "el": 70,
-     "mm": 35,
-     "roll": 90,
-     "so_altura": true
-    },
-    "curva": "meio"
-   }
+   "heroi": "terra"
   },
   {
    "de": "C1",
-   "novo": "o Sol embaixo e o bojo dele, pequeno",
-   "heroi": "terra",
+   "novo": "a câmera desce para o lado: o relógio volta em volta da Terra",
    "longo": true,
    "continuo": true,
    "compo": {
     "x": 0.46,
-    "y": 0.27
+    "y": 0.26
    },
    "camera": {
     "de": {
-     "enquadrar": [
-      "agua",
-      "lua"
-     ],
-     "ocupa": 0.58,
-     "az": 0,
-     "el": 70,
      "mm": 35,
      "roll": 90,
-     "so_altura": true
+     "so_altura": true,
+     "enquadrar": [
+      "terra",
+      "lua"
+     ],
+     "ocupa": 0.46,
+     "az": -14,
+     "el": 30
     },
     "para": {
-     "enquadrar": [
-      "agua",
-      "lua"
-     ],
-     "ocupa": 0.58,
-     "az": 0,
-     "el": 66,
      "mm": 35,
      "roll": 90,
-     "so_altura": true
+     "so_altura": true,
+     "enquadrar": [
+      "terra",
+      "lua"
+     ],
+     "ocupa": 0.47,
+     "az": -6,
+     "el": 12
     },
-    "curva": "meio"
-   }
+    "curva": "chega"
+   },
+   "heroi": "terra"
   },
   {
    "de": "C2",
-   "novo": "a Lua some: o bojo grande desce e sobra o do Sol",
-   "heroi": "terra",
+   "novo": "a meia hora do relógio vai se enchendo de dourado",
    "longo": true,
    "continuo": true,
    "compo": {
     "x": 0.46,
-    "y": 0.27
+    "y": 0.26
    },
    "camera": {
     "de": {
-     "enquadrar": [
-      "agua",
-      "lua"
-     ],
-     "ocupa": 0.58,
-     "az": 0,
-     "el": 66,
      "mm": 35,
      "roll": 90,
-     "so_altura": true
+     "so_altura": true,
+     "enquadrar": [
+      "terra",
+      "lua"
+     ],
+     "ocupa": 0.47,
+     "az": -6,
+     "el": 12
     },
     "para": {
-     "enquadrar": [
-      "agua",
-      "lua"
-     ],
-     "ocupa": 0.58,
-     "az": -10,
-     "el": 52,
      "mm": 35,
      "roll": 90,
-     "so_altura": true
+     "so_altura": true,
+     "enquadrar": [
+      "terra",
+      "lua"
+     ],
+     "ocupa": 0.48,
+     "az": 2,
+     "el": 10
+    },
+    "curva": "suave"
+   },
+   "heroi": "terra"
+  },
+  {
+   "de": "D1",
+   "novo": "de cima: o calombo puxa a Lua para a frente e ela sobe para uma órbita maior",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.275
+   },
+   "camera": {
+    "de": {
+     "mm": 35,
+     "roll": 90,
+     "so_altura": true,
+     "enquadrar": [
+      "terra",
+      "lua"
+     ],
+     "ocupa": 0.54,
+     "az": 2,
+     "el": 40
+    },
+    "para": {
+     "mm": 35,
+     "roll": 90,
+     "so_altura": true,
+     "enquadrar": [
+      "terra",
+      "lua"
+     ],
+     "ocupa": 0.54,
+     "az": 0,
+     "el": 68
     },
     "curva": "meio"
-   }
+   },
+   "heroi": "terra"
+  },
+  {
+   "de": "D2",
+   "novo": "perto da Lua: a régua entre a órbita velha e a nova",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.33
+   },
+   "camera": {
+    "de": {
+     "mm": 35,
+     "roll": 90,
+     "so_altura": true,
+     "enquadrar": [
+      "lua"
+     ],
+     "ocupa": 0.26,
+     "az": -20,
+     "el": 58,
+     "alvo": [
+      2.92,
+      0,
+      0.42
+     ]
+    },
+    "para": {
+     "mm": 35,
+     "roll": 90,
+     "so_altura": true,
+     "enquadrar": [
+      "lua"
+     ],
+     "ocupa": 0.27,
+     "az": -26,
+     "el": 52,
+     "alvo": [
+      2.92,
+      0,
+      0.42
+     ]
+    },
+    "curva": "suave"
+   },
+   "heroi": "lua"
+  },
+  {
+   "de": "D3",
+   "novo": "de lado: um laser sai da Terra e vai até a Lua",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.275
+   },
+   "camera": {
+    "de": {
+     "mm": 35,
+     "roll": 90,
+     "so_altura": true,
+     "enquadrar": [
+      "terra",
+      "lua"
+     ],
+     "ocupa": 0.55,
+     "az": -10,
+     "el": 8
+    },
+    "para": {
+     "mm": 35,
+     "roll": 90,
+     "so_altura": true,
+     "enquadrar": [
+      "terra",
+      "lua"
+     ],
+     "ocupa": 0.55,
+     "az": -4,
+     "el": 8
+    },
+    "curva": "chega"
+   },
+   "heroi": "terra"
+  },
+  {
+   "de": "D3.3",
+   "novo": "perto da Lua: o espelho da Apollo devolve a luz",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.33
+   },
+   "camera": {
+    "de": {
+     "mm": 35,
+     "roll": 90,
+     "so_altura": true,
+     "enquadrar": [
+      "lua"
+     ],
+     "ocupa": 0.3,
+     "az": -4,
+     "el": 6
+    },
+    "para": {
+     "mm": 35,
+     "roll": 90,
+     "so_altura": true,
+     "enquadrar": [
+      "lua"
+     ],
+     "ocupa": 0.32,
+     "az": 4,
+     "el": 6
+    },
+    "curva": "chega"
+   },
+   "heroi": "lua"
+  },
+  {
+   "de": "E1",
+   "novo": "a câmera recua até a Terra: o relógio ganha a 25ª hora",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.26
+   },
+   "camera": {
+    "de": {
+     "mm": 35,
+     "roll": 90,
+     "so_altura": true,
+     "enquadrar": [
+      "terra",
+      "lua"
+     ],
+     "ocupa": 0.46,
+     "az": 4,
+     "el": 10
+    },
+    "para": {
+     "mm": 35,
+     "roll": 90,
+     "so_altura": true,
+     "enquadrar": [
+      "terra",
+      "lua"
+     ],
+     "ocupa": 0.47,
+     "az": 10,
+     "el": 12
+    },
+    "curva": "chega"
+   },
+   "heroi": "terra"
   },
   {
    "de": "Q1",
-   "novo": "a Terra sozinha, com a órbita vazia",
-   "heroi": "terra",
+   "novo": "a hora a mais brilha e a câmera continua chegando (não acaba)",
    "longo": true,
    "continuo": true,
    "compo": {
     "x": 0.46,
-    "y": 0.27
+    "y": 0.26
    },
    "camera": {
     "de": {
-     "enquadrar": [
-      "agua",
-      "lua"
-     ],
-     "ocupa": 0.58,
-     "az": -10,
-     "el": 52,
      "mm": 35,
      "roll": 90,
-     "so_altura": true
+     "so_altura": true,
+     "enquadrar": [
+      "terra",
+      "lua"
+     ],
+     "ocupa": 0.47,
+     "az": 10,
+     "el": 12
     },
     "para": {
-     "enquadrar": [
-      "agua",
-      "lua"
-     ],
-     "ocupa": 0.58,
-     "az": 0,
-     "el": 56,
      "mm": 35,
      "roll": 90,
-     "so_altura": true
+     "so_altura": true,
+     "enquadrar": [
+      "terra",
+      "lua"
+     ],
+     "ocupa": 0.49,
+     "az": 18,
+     "el": 16
     },
     "curva": "meio"
-   }
-  },
-  {
-   "de": "Q1.2",
-   "novo": "a câmera continua chegando (não acaba)",
-   "heroi": "terra",
-   "longo": true,
-   "continuo": true,
-   "compo": {
-    "x": 0.46,
-    "y": 0.27
    },
-   "camera": {
-    "de": {
-     "enquadrar": [
-      "agua",
-      "lua"
-     ],
-     "ocupa": 0.58,
-     "az": 0,
-     "el": 56,
-     "mm": 35,
-     "roll": 90,
-     "so_altura": true
-    },
-    "para": {
-     "enquadrar": [
-      "agua",
-      "lua"
-     ],
-     "ocupa": 0.5,
-     "az": 8,
-     "el": 44,
-     "mm": 35,
-     "roll": 90,
-     "so_altura": true
-    },
-    "curva": "meio"
-   }
+   "heroi": "terra"
   }
  ],
  "eventos": [
   {
-   "tipo": "clarao",
-   "em": "A3",
-   "alvo": "lua",
-   "forca": 0.5,
-   "dur": 0.5,
-   "cor": "azul"
+   "tipo": "pulso",
+   "em": "D3",
+   "ate": "D3.2.fim",
+   "de": "terra",
+   "para": "lua",
+   "cor": "#6CFF8F",
+   "tamanho": 0.15
   },
   {
-   "tipo": "rebobinar",
-   "em": "B1+0.05",
-   "ate": "B1+0.9"
-  },
-  {
-   "tipo": "clarao",
-   "em": "C2",
-   "alvo": "lua",
-   "forca": 0.5,
-   "dur": 0.5,
-   "cor": "azul"
+   "tipo": "pulso",
+   "em": "D3.3",
+   "ate": "D3.4.fim",
+   "de": "lua",
+   "para": "terra",
+   "cor": "#6CFF8F",
+   "tamanho": 0.15
   },
   {
    "tipo": "som",
-   "em": "A3",
+   "em": "A2.3",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "B4:freio",
    "nota": "grave"
   },
   {
    "tipo": "som",
-   "em": "B1.2",
+   "em": "C1:milesimos",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "D1",
    "nota": "plim"
   },
   {
    "tipo": "som",
-   "em": "B6.3",
+   "em": "D3:laser",
    "nota": "plim"
   },
   {
    "tipo": "som",
-   "em": "C2",
-   "nota": "grave"
+   "em": "E1.4",
+   "nota": "plim"
   },
   {
-   "tipo": "som",
-   "em": "Q1",
-   "nota": "plim"
+   "tipo": "tremor",
+   "nome": "relogio",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "giro",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "regua",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "espelho",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
   }
  ]
 }
