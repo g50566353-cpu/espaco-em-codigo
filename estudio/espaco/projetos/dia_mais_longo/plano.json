@@ -170,9 +170,28 @@
      "de": "lua",
      "amplitude": [
       {
-       "de": "B1.3",
-       "ate": "B1.3+0.8",
-       "para": 0.08
+       "de": "B1:sobe-0.1",
+       "ate": "B1:sobe.fim+0.1",
+       "para": 0.13,
+       "curva": "suave"
+      },
+      {
+       "de": "B1:desce-0.1",
+       "ate": "B1:desce.fim+0.1",
+       "para": 0.02,
+       "curva": "suave"
+      },
+      {
+       "de": "B1:duas-0.05",
+       "ate": "B1:vezes.fim",
+       "para": 0.13,
+       "curva": "suave"
+      },
+      {
+       "de": "B1:por",
+       "ate": "B1:dia.fim",
+       "para": 0.02,
+       "curva": "suave"
       },
       {
        "de": "B2.3",
@@ -513,7 +532,7 @@
      "az": 0,
      "el": 74
     },
-    "curva": "meio"
+    "curva": "parte"
    },
    "heroi": "terra"
   },
@@ -676,7 +695,7 @@
    "continuo": true,
    "compo": {
     "x": 0.46,
-    "y": 0.275
+    "y": 0.27
    },
    "camera": {
     "de": {
@@ -684,10 +703,10 @@
      "roll": 90,
      "so_altura": true,
      "enquadrar": [
-      "terra",
+      "agua",
       "lua"
      ],
-     "ocupa": 0.54,
+     "ocupa": 0.52,
      "az": 2,
      "el": 40
     },
@@ -696,10 +715,10 @@
      "roll": 90,
      "so_altura": true,
      "enquadrar": [
-      "terra",
+      "agua",
       "lua"
      ],
-     "ocupa": 0.54,
+     "ocupa": 0.52,
      "az": 0,
      "el": 68
     },
@@ -760,7 +779,7 @@
    "continuo": true,
    "compo": {
     "x": 0.46,
-    "y": 0.275
+    "y": 0.27
    },
    "camera": {
     "de": {
@@ -768,10 +787,10 @@
      "roll": 90,
      "so_altura": true,
      "enquadrar": [
-      "terra",
+      "agua",
       "lua"
      ],
-     "ocupa": 0.55,
+     "ocupa": 0.53,
      "az": -10,
      "el": 8
     },
@@ -780,10 +799,10 @@
      "roll": 90,
      "so_altura": true,
      "enquadrar": [
-      "terra",
+      "agua",
       "lua"
      ],
-     "ocupa": 0.55,
+     "ocupa": 0.53,
      "az": -4,
      "el": 8
     },

@@ -68,8 +68,8 @@ export function montar({ THREE, scene, W, H, OBJ, tempo, posDe, registrar }) {
   const dia = mkLinha('#BFE3FF', 7, 1, {}, ND);
   const falta = mkLinha('#FF5A4E', 11, 1, { tracejada: true, traco: 0.05, espaco: 0.035 }, NF);
   const brilhoFalta = brilho('#FF5A4E');
-  const ouro = mkLinha('#FFD166', 9, 1, {}, NO);
-  const extraHora = mkLinha('#FFD166', 9, 1, {}, NE);
+  const ouro = mkLinha('#FFD166', 13, 1, {}, NO);
+  const extraHora = mkLinha('#FFD166', 11, 1, {}, NE);
   const pontaExtra = cabeca('#FFD166');
   const tique = brilho('#FFD166');
   const pontoHora = (h, raio, R, U, c) => { const a = rad(90 - 15 * h); return c.clone().addScaledVector(R, raio * Math.cos(a)).addScaledVector(U, raio * Math.sin(a)); };
@@ -142,7 +142,7 @@ export function montar({ THREE, scene, W, H, OBJ, tempo, posDe, registrar }) {
         const pulso = t >= tMais ? 1 + 0.35 * Math.abs(Math.sin((t - tMais) * 5)) * Math.exp(-Math.max(0, t - tMais - 1.2) * 1.5) : 1;
         const pts = arcoHoras(0, Math.max(eX, 0.02), RR + 0.17, NE, R, U, centro);
         extraHora.userData.definir(pts); extraHora.material.opacity = kX;
-        extraHora.material.linewidth = 9 * pulso;
+        extraHora.material.linewidth = 11 * pulso;
         const pf = pts[pts.length - 1], tang = pf.clone().sub(pts[pts.length - 2]);
         porCabeca(pontaExtra, pf.clone().addScaledVector(tang.clone().normalize(), 0.05), tang, 0.06 * pulso, kX);
       } else pontaExtra.visible = false;
