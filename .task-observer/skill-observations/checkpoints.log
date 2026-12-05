@@ -44,3 +44,4 @@
 2026-12-04 23:50 loaded task-observer — 2 open observations
 2026-12-04 23:50 [espaco-em-codigo] workspace: created=none
 2026-12-04 23:50 [espaco-em-codigo] session-start scan: files=6 parsed=6 principles=0
+2026-12-05 00:03 [espaco-em-codigo] tarefa: plano, cena 3D, rascunho e conferência do nuvem_dados (56 planos presos à fala, 52 pedaços ok, 0 alertas, 92 avisos de herói cortado ou pequeno e de faixa clara conferidos no quadro, rascunho 57,8 s a −14,8 LUFS com a voz final) e capa e post prontos — logado: nada novo (0001 a 0006 abertas, nenhuma criada nesta tarefa); uso anotado em 0005 (os 17 nomes do extra.js declarados de novo como tremor de força zero); correções do usuário: nenhuma; incidentes: o kit recusou o nome de projeto temporário começado por "_" para a capa sem legenda, e a mensagem de erro já dizia a regra (não generaliza: o erro se explica sozinho e o desvio foi renomear)
