@@ -1,0 +1,2225 @@
+{
+ "titulo": "Onde fica a nuvem que guarda as suas fotos",
+ "estilo": "vivo",
+ "poeira": false,
+ "cauda": 1.7,
+ "extra": "extra.js",
+ "objetos": {},
+ "planos": [
+  {
+   "de": "inicio",
+   "novo": "o celular de pé, com a foto na tela",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.95,
+      4.85
+     ],
+     "az": 16,
+     "el": 14,
+     "dist": 4.6,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.2,
+      4.75
+     ],
+     "az": 10,
+     "el": 16,
+     "dist": 4.4,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "celular"
+  },
+  {
+   "de": "A1.2",
+   "novo": "a foto sai da tela e sobe em arco na direção da nuvem do céu",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.2,
+      4.75
+     ],
+     "az": 10,
+     "el": 16,
+     "dist": 4.4,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.55,
+      -3.6
+     ],
+     "az": 4,
+     "el": 6,
+     "dist": 11.2,
+     "mm": 35
+    },
+    "curva": "meio"
+   },
+   "heroi": "foto"
+  },
+  {
+   "de": "A1.3",
+   "novo": "a foto chega embaixo da nuvem e mergulha para o chão do outro lado do mar",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.55,
+      -3.6
+     ],
+     "az": 4,
+     "el": 6,
+     "dist": 11.2,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.25,
+      -4.4
+     ],
+     "az": 14,
+     "el": 14,
+     "dist": 7.8,
+     "mm": 35
+    },
+    "curva": "meio"
+   },
+   "heroi": "foto"
+  },
+  {
+   "de": "A2",
+   "novo": "a foto pousa no chão: um anel marca o lugar",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.25,
+      -4.4
+     ],
+     "az": 14,
+     "el": 14,
+     "dist": 7.8,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.95,
+      -4.45
+     ],
+     "az": 18,
+     "el": 15,
+     "dist": 7.6,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "foto"
+  },
+  {
+   "de": "A2.2",
+   "novo": "um prédio sobe em volta da foto e a nuvem do céu some",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.95,
+      -4.45
+     ],
+     "az": 18,
+     "el": 15,
+     "dist": 7.6,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.9,
+      -4.5
+     ],
+     "az": 22,
+     "el": 16,
+     "dist": 7.4,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "predio"
+  },
+  {
+   "de": "A3",
+   "novo": "o prédio inteiro, com a foto dentro (raio X)",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.9,
+      -4.5
+     ],
+     "az": 22,
+     "el": 16,
+     "dist": 7.4,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.05,
+      -4.5
+     ],
+     "az": 14,
+     "el": 22,
+     "dist": 7.4,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "predio"
+  },
+  {
+   "de": "A3.2",
+   "novo": "chamas no telhado e luz vermelha: a hipótese do fogo",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.05,
+      -4.5
+     ],
+     "az": 14,
+     "el": 22,
+     "dist": 7.4,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.95,
+      -4.4
+     ],
+     "az": 6,
+     "el": 14,
+     "dist": 6.4,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "predio"
+  },
+  {
+   "de": "A3.3",
+   "novo": "perto da foto, que pisca dentro do prédio",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.95,
+      -4.4
+     ],
+     "az": 6,
+     "el": 14,
+     "dist": 6.4,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.95,
+      -4.4
+     ],
+     "az": 2,
+     "el": 12,
+     "dist": 6.0,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "foto"
+  },
+  {
+   "de": "A3.fim",
+   "novo": "a câmera volta voando até o celular",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.95,
+      -4.4
+     ],
+     "az": 2,
+     "el": 12,
+     "dist": 6.0,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.86,
+      5.0
+     ],
+     "az": 10,
+     "el": 14,
+     "dist": 3.7,
+     "mm": 35
+    },
+    "curva": "meio"
+   }
+  },
+  {
+   "de": "B1",
+   "novo": "de volta ao celular: a foto se desfaz nos quadradinhos dela",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.86,
+      5.0
+     ],
+     "az": 10,
+     "el": 14,
+     "dist": 3.7,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.84,
+      5.0
+     ],
+     "az": 6,
+     "el": 16,
+     "dist": 3.55,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "bits"
+  },
+  {
+   "de": "B1.2",
+   "novo": "os uns acendem e os zeros apagam",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.84,
+      5.0
+     ],
+     "az": 6,
+     "el": 16,
+     "dist": 3.55,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.4,
+      0.6,
+      4.6
+     ],
+     "az": -12,
+     "el": 24,
+     "dist": 4.2,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "bits"
+  },
+  {
+   "de": "B1.3",
+   "novo": "os pontos acesos saem em fila e descem até o chão",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.4,
+      0.6,
+      4.6
+     ],
+     "az": -12,
+     "el": 24,
+     "dist": 4.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      1.0,
+      0.3,
+      4.0
+     ],
+     "az": -14,
+     "el": 32,
+     "dist": 4.6,
+     "mm": 28
+    },
+    "curva": "parte"
+   },
+   "heroi": "bits"
+  },
+  {
+   "de": "B1.4",
+   "novo": "o fio de vidro aparece no chão, com a luz piscando dentro",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.0,
+      0.3,
+      4.0
+     ],
+     "az": -14,
+     "el": 32,
+     "dist": 4.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      1.45,
+      0.09,
+      3.75
+     ],
+     "az": -14,
+     "el": 30,
+     "dist": 2.8,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "fibra"
+  },
+  {
+   "de": "B1.5",
+   "novo": "perto: a luz bate nas paredes do vidro",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.45,
+      0.09,
+      3.75
+     ],
+     "az": -14,
+     "el": 30,
+     "dist": 2.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      1.5,
+      0.1,
+      3.85
+     ],
+     "az": -8,
+     "el": 32,
+     "dist": 1.9,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "fibra"
+  },
+  {
+   "de": "B1.6",
+   "novo": "mais perto do fio de vidro",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.5,
+      0.1,
+      3.85
+     ],
+     "az": -8,
+     "el": 32,
+     "dist": 1.9,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      1.55,
+      0.1,
+      3.75
+     ],
+     "az": -4,
+     "el": 34,
+     "dist": 1.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "fibra"
+  },
+  {
+   "de": "B1:cabelo",
+   "novo": "um fio de cabelo do mesmo tamanho aparece ao lado do fio de vidro",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.55,
+      0.1,
+      3.75
+     ],
+     "az": -4,
+     "el": 34,
+     "dist": 1.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      1.4,
+      -0.6,
+      0.6
+     ],
+     "az": 26,
+     "el": 26,
+     "dist": 9.4,
+     "mm": 24
+    },
+    "curva": "meio"
+   },
+   "heroi": "fibra"
+  },
+  {
+   "de": "B2",
+   "novo": "a câmera recua e mostra o mar em corte",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.4,
+      -0.6,
+      0.6
+     ],
+     "az": 26,
+     "el": 26,
+     "dist": 9.4,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      2.05,
+      -0.5,
+      2.1
+     ],
+     "az": 46,
+     "el": 22,
+     "dist": 5.0,
+     "mm": 28
+    },
+    "curva": "parte"
+   },
+   "heroi": "mar"
+  },
+  {
+   "de": "B2.2",
+   "novo": "o fio desce pelo barranco e vira cabo",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      2.05,
+      -0.5,
+      2.1
+     ],
+     "az": 46,
+     "el": 22,
+     "dist": 5.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      2.05,
+      -1.3,
+      0.7
+     ],
+     "az": 66,
+     "el": 10,
+     "dist": 4.4,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "cabo"
+  },
+  {
+   "de": "B2.3",
+   "novo": "o cabo deitado no fundo do mar, com a luz correndo",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      2.05,
+      -1.3,
+      0.7
+     ],
+     "az": 66,
+     "el": 10,
+     "dist": 4.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      1.8,
+      -1.0,
+      0.0
+     ],
+     "az": 56,
+     "el": 16,
+     "dist": 7.4,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "cabo"
+  },
+  {
+   "de": "B2.4",
+   "novo": "recua: a água em cima e o cabo no fundo",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.8,
+      -1.0,
+      0.0
+     ],
+     "az": 56,
+     "el": 16,
+     "dist": 7.4,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      1.4,
+      -0.9,
+      0.0
+     ],
+     "az": 50,
+     "el": 28,
+     "dist": 8.2,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "mar"
+  },
+  {
+   "de": "B3",
+   "novo": "outros cabos acendem no fundo do mar",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.4,
+      -0.9,
+      0.0
+     ],
+     "az": 50,
+     "el": 28,
+     "dist": 8.2,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      1.3,
+      -0.8,
+      0.0
+     ],
+     "az": 44,
+     "el": 32,
+     "dist": 8.8,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "mar"
+  },
+  {
+   "de": "B3.2",
+   "novo": "os cabos ligam uma terra à outra",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.3,
+      -0.8,
+      0.0
+     ],
+     "az": 44,
+     "el": 32,
+     "dist": 8.8,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      1.1,
+      0.6,
+      0.0
+     ],
+     "az": 40,
+     "el": 20,
+     "dist": 9.4,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "mar"
+  },
+  {
+   "de": "B3.3",
+   "novo": "a câmera sobe na direção do céu",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.1,
+      0.6,
+      0.0
+     ],
+     "az": 40,
+     "el": 20,
+     "dist": 9.4,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      0.8,
+      1.7,
+      0.1
+     ],
+     "az": 34,
+     "el": 10,
+     "dist": 10.5,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "mar"
+  },
+  {
+   "de": "B3.4",
+   "novo": "um satélite apagado no céu, acima do mar",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.8,
+      1.7,
+      0.1
+     ],
+     "az": 34,
+     "el": 10,
+     "dist": 10.5,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      0.8,
+      1.75,
+      0.0
+     ],
+     "az": 32,
+     "el": 10,
+     "dist": 10.2,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "satelite"
+  },
+  {
+   "de": "B3:satelite",
+   "novo": "o satélite some subindo: não é por ele",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.8,
+      1.75,
+      0.0
+     ],
+     "az": 32,
+     "el": 10,
+     "dist": 10.2,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      0.9,
+      1.3,
+      -1.0
+     ],
+     "az": 44,
+     "el": 18,
+     "dist": 8.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "satelite"
+  },
+  {
+   "de": "B3.fim",
+   "novo": "a câmera desce para o outro lado do mar",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.9,
+      1.3,
+      -1.0
+     ],
+     "az": 44,
+     "el": 18,
+     "dist": 8.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.55,
+      0.6,
+      -4.1
+     ],
+     "az": 32,
+     "el": 18,
+     "dist": 7.0,
+     "mm": 35
+    },
+    "curva": "meio"
+   }
+  },
+  {
+   "de": "C1",
+   "novo": "a luz chega pelo chão até o prédio",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.55,
+      0.6,
+      -4.1
+     ],
+     "az": 32,
+     "el": 18,
+     "dist": 7.0,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.05,
+      0.85,
+      -4.45
+     ],
+     "az": 20,
+     "el": 14,
+     "dist": 6.4,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "predio"
+  },
+  {
+   "de": "C1.2",
+   "novo": "as janelas acendem e a foto se monta dentro do prédio",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.05,
+      0.85,
+      -4.45
+     ],
+     "az": 20,
+     "el": 14,
+     "dist": 6.4,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.75,
+      -4.5
+     ],
+     "az": 10,
+     "el": 10,
+     "dist": 4.8,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "predio"
+  },
+  {
+   "de": "C1.3",
+   "novo": "a frente abre: armários cheios de computadores",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.75,
+      -4.5
+     ],
+     "az": 10,
+     "el": 10,
+     "dist": 4.8,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.0,
+      -3.3
+     ],
+     "az": 6,
+     "el": 8,
+     "dist": 3.1,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "computadores"
+  },
+  {
+   "de": "C2",
+   "novo": "um disco sai do armário e cresce na frente do prédio",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.0,
+      -3.3
+     ],
+     "az": 6,
+     "el": 8,
+     "dist": 3.1,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.0,
+      -3.2
+     ],
+     "az": -2,
+     "el": 10,
+     "dist": 2.8,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "disco"
+  },
+  {
+   "de": "C2.2",
+   "novo": "o braço grava a foto num anel dourado e o prato começa a girar",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.0,
+      -3.2
+     ],
+     "az": -2,
+     "el": 10,
+     "dist": 2.8,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.0,
+      -3.15
+     ],
+     "az": -8,
+     "el": 14,
+     "dist": 2.65,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "disco"
+  },
+  {
+   "de": "C2.3",
+   "novo": "o giro fica rápido e borrado",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.0,
+      -3.15
+     ],
+     "az": -8,
+     "el": 14,
+     "dist": 2.65,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.0,
+      -3.15
+     ],
+     "az": -12,
+     "el": 16,
+     "dist": 2.8,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "disco"
+  },
+  {
+   "de": "C2.4",
+   "novo": "o prato gira com rastro e o anel dourado brilha",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.0,
+      -3.15
+     ],
+     "az": -12,
+     "el": 16,
+     "dist": 2.8,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.9,
+      -4.5
+     ],
+     "az": 16,
+     "el": 14,
+     "dist": 7.6,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "disco"
+  },
+  {
+   "de": "D1",
+   "novo": "a câmera recua: o prédio inteiro, que fecha de novo",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.9,
+      -4.5
+     ],
+     "az": 16,
+     "el": 14,
+     "dist": 7.6,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.0,
+      -4.5
+     ],
+     "az": 22,
+     "el": 16,
+     "dist": 7.8,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "predio"
+  },
+  {
+   "de": "D1.3",
+   "novo": "um desses prédios",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.0,
+      -4.5
+     ],
+     "az": 22,
+     "el": 16,
+     "dist": 7.8,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.1,
+      -4.5
+     ],
+     "az": 18,
+     "el": 20,
+     "dist": 8.0,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "predio"
+  },
+  {
+   "de": "D1.4",
+   "novo": "o prédio pega fogo de verdade, com tremor",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.1,
+      -4.5
+     ],
+     "az": 18,
+     "el": 20,
+     "dist": 8.0,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.2,
+      -4.4
+     ],
+     "az": 14,
+     "el": 24,
+     "dist": 8.6,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "fogo"
+  },
+  {
+   "de": "D1.5",
+   "novo": "o fogo cresce e a câmera começa a subir",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.2,
+      -4.4
+     ],
+     "az": 14,
+     "el": 24,
+     "dist": 8.6,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.2,
+      0.0
+     ],
+     "az": 6,
+     "el": 22,
+     "dist": 12.4,
+     "mm": 35
+    },
+    "curva": "parte"
+   },
+   "heroi": "fogo"
+  },
+  {
+   "de": "D2",
+   "novo": "por trás do celular: o prédio em chamas do outro lado do mar",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.2,
+      0.0
+     ],
+     "az": 6,
+     "el": 22,
+     "dist": 12.4,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.2,
+      0.0
+     ],
+     "az": 4,
+     "el": 22,
+     "dist": 12.0,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "fogo"
+  },
+  {
+   "de": "D2.2",
+   "novo": "a foto aparece dentro do prédio em chamas",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.2,
+      0.0
+     ],
+     "az": 4,
+     "el": 22,
+     "dist": 12.0,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.2,
+      0.1
+     ],
+     "az": 2,
+     "el": 21,
+     "dist": 11.6,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "foto"
+  },
+  {
+   "de": "D2.3",
+   "novo": "a foto vira cinza e a tela do celular quebra",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.2,
+      0.1
+     ],
+     "az": 2,
+     "el": 21,
+     "dist": 11.6,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.2,
+      0.1
+     ],
+     "az": 0,
+     "el": 21,
+     "dist": 11.4,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "celular"
+  },
+  {
+   "de": "D2.fim",
+   "novo": "a câmera desce de volta ao prédio",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.2,
+      0.1
+     ],
+     "az": 0,
+     "el": 21,
+     "dist": 11.4,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.95,
+      -4.8
+     ],
+     "az": 12,
+     "el": 20,
+     "dist": 8.0,
+     "mm": 35
+    },
+    "curva": "meio"
+   }
+  },
+  {
+   "de": "D3",
+   "novo": "rebobina: o fogo volta atrás e a foto volta inteira",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.95,
+      -4.8
+     ],
+     "az": 12,
+     "el": 20,
+     "dist": 8.0,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.0,
+      -5.2
+     ],
+     "az": 8,
+     "el": 26,
+     "dist": 8.4,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "predio"
+  },
+  {
+   "de": "D3.2",
+   "novo": "as grandes nuvens",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.0,
+      -5.2
+     ],
+     "az": 8,
+     "el": 26,
+     "dist": 8.4,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.0,
+      -5.6
+     ],
+     "az": 4,
+     "el": 30,
+     "dist": 9.0,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "predio"
+  },
+  {
+   "de": "D3.3",
+   "novo": "a foto ganha duas cópias",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.0,
+      -5.6
+     ],
+     "az": 4,
+     "el": 30,
+     "dist": 9.0,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.8,
+      -6.5
+     ],
+     "az": 2,
+     "el": 36,
+     "dist": 10.5,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "copias"
+  },
+  {
+   "de": "D3.4",
+   "novo": "dois prédios novos sobem e as cópias correm pelo chão até eles",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.8,
+      -6.5
+     ],
+     "az": 2,
+     "el": 36,
+     "dist": 10.5,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.6,
+      -6.6
+     ],
+     "az": 0,
+     "el": 46,
+     "dist": 10.5,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "predios"
+  },
+  {
+   "de": "D4",
+   "novo": "os três prédios vistos de cima",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.6,
+      -6.6
+     ],
+     "az": 0,
+     "el": 46,
+     "dist": 10.5,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.5,
+      -6.6
+     ],
+     "az": -6,
+     "el": 54,
+     "dist": 10.8,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "predios"
+  },
+  {
+   "de": "D4.2",
+   "novo": "um anel dourado por prédio: um, dois, três",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.5,
+      -6.6
+     ],
+     "az": -6,
+     "el": 54,
+     "dist": 10.8,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.4,
+      -6.6
+     ],
+     "az": -10,
+     "el": 60,
+     "dist": 11.0,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "predios"
+  },
+  {
+   "de": "D4.3",
+   "novo": "linhas douradas medem a distância entre eles",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.4,
+      -6.6
+     ],
+     "az": -10,
+     "el": 60,
+     "dist": 11.0,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.8,
+      -6.3
+     ],
+     "az": -4,
+     "el": 44,
+     "dist": 10.8,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "distancia"
+  },
+  {
+   "de": "D5",
+   "novo": "o prédio da frente pega fogo de novo e os outros dois ficam acesos",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.8,
+      -6.3
+     ],
+     "az": -4,
+     "el": 44,
+     "dist": 10.8,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.8,
+      -6.3
+     ],
+     "az": 0,
+     "el": 40,
+     "dist": 11.0,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "predios"
+  },
+  {
+   "de": "D5.2",
+   "novo": "as cópias brilham nos outros dois prédios",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.8,
+      -6.3
+     ],
+     "az": 0,
+     "el": 40,
+     "dist": 11.0,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.5,
+      -1.2
+     ],
+     "az": 4,
+     "el": 42,
+     "dist": 14.5,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "copias"
+  },
+  {
+   "de": "D5.3",
+   "novo": "de cima: a luz sai do prédio 3 e volta pelo cabo até o celular",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.5,
+      -1.2
+     ],
+     "az": 4,
+     "el": 42,
+     "dist": 14.5,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.5,
+      -0.9
+     ],
+     "az": 6,
+     "el": 40,
+     "dist": 14.2,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "celular"
+  },
+  {
+   "de": "D5:foto",
+   "novo": "a foto reaparece na tela e a câmera desce até o celular",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.5,
+      -0.9
+     ],
+     "az": 6,
+     "el": 40,
+     "dist": 14.2,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.9,
+      4.75
+     ],
+     "az": 8,
+     "el": 16,
+     "dist": 4.3,
+     "mm": 35
+    },
+    "curva": "meio"
+   },
+   "heroi": "celular"
+  },
+  {
+   "de": "Q1",
+   "novo": "perto do celular, com a foto de volta na tela",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.9,
+      4.75
+     ],
+     "az": 8,
+     "el": 16,
+     "dist": 4.3,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.88,
+      4.75
+     ],
+     "az": 4,
+     "el": 15,
+     "dist": 4.0,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "celular"
+  },
+  {
+   "de": "Q1.2",
+   "novo": "a foto na tela, de perto",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.88,
+      4.75
+     ],
+     "az": 4,
+     "el": 15,
+     "dist": 4.0,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.86,
+      4.75
+     ],
+     "az": 1,
+     "el": 14,
+     "dist": 3.85,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "celular"
+  },
+  {
+   "de": "Q1:perder",
+   "novo": "a câmera começa a subir",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.86,
+      4.75
+     ],
+     "az": 1,
+     "el": 14,
+     "dist": 3.85,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.5,
+      -0.6
+     ],
+     "az": 4,
+     "el": 40,
+     "dist": 14.5,
+     "mm": 24
+    },
+    "curva": "parte"
+   },
+   "heroi": "celular"
+  },
+  {
+   "de": "Q1.4",
+   "novo": "de cima: a nuvem desenhada em volta dos três prédios, e a câmera não para",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.5,
+      -0.6
+     ],
+     "az": 4,
+     "el": 40,
+     "dist": 14.5,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.5,
+      -0.8
+     ],
+     "az": 9,
+     "el": 43,
+     "dist": 14.8,
+     "mm": 24
+    },
+    "curva": "chega"
+   },
+   "heroi": "predios"
+  }
+ ],
+ "eventos": [
+  {
+   "tipo": "som",
+   "em": "A1:nuvem",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "A2:predio",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "A3:fogo",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "B1:uns",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "B2:mar",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "B3:satelite",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "C1:computadores",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "C2:cento",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "D1:pegou",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "tremor",
+   "em": "D1:pegou",
+   "forca": 0.012,
+   "dur": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "D2:perdeu",
+   "nota": "grave"
+  },
+  {
+   "tipo": "rebobinar",
+   "em": "D3",
+   "ate": "D3.1.fim"
+  },
+  {
+   "tipo": "som",
+   "em": "D3:copiam",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "D4:tres",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "D5:seguram",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:comenta",
+   "nota": "plim"
+  },
+  {
+   "tipo": "tremor",
+   "nome": "celular",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "foto",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "nuvem",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "chao",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "predio",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "fogo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "bits",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "luz",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "fibra",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "mar",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "cabo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "satelite",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "computadores",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "disco",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "predios",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "copias",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "distancia",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  }
+ ]
+}

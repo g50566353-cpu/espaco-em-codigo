@@ -17,6 +17,7 @@ reference:
 commands_verified: "run: grep -n -i -E 'voz-guia|robótic|provisóri|placeholder' .claude/skills/video-espaco/SKILL.md .claude/skills/video-espaco/references/processo.md -> SKILL.md lines 3, 53, 56 and processo.md lines 3, 36, all about producing the guide voice, none about telling the approver what it is"
 next_actor: review
 use_evidence:
+  - 2026-12-04 used — na nuvem_dados, com os portões dispensados pela pessoa, a voz final entra antes do rascunho e a voz-guia robótica não é mostrada; avisado na primeira mensagem, com a chance de trocar a voz
 escalated:
 ---
 

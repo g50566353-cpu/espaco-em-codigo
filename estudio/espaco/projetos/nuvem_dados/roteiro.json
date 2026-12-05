@@ -1,0 +1,34 @@
+{
+ "titulo": "Onde fica a nuvem que guarda as suas fotos",
+ "pergunta_mae": "Se o prédio onde a sua foto está pegar fogo, ela some?",
+ "perfil": "@Procureiea",
+ "fontes": [
+  "Mais de 99% do tráfego de dados entre continentes passa pelos cabos submarinos, e não por satélite. TeleGeography, 'Do Submarine Cables Account For Over 99% of Intercontinental Data Traffic?' (2023): https://blog.telegeography.com/2023-mythbusting-part-3",
+  "A fibra óptica é um fio de vidro de 125 micrômetros de diâmetro (sem o revestimento), mais ou menos a largura de um fio de cabelo. Corning, nota de aplicação AN2000: https://www.corning.com/catalog/coc/documents/application-notes/AN2000.pdf",
+  "Os bits viajam na fibra como luz que acende para o 1 e apaga para o 0, batendo nas paredes do vidro; é o jeito que as aulas de introdução à internet explicam. Code.org, 'Sending Bits in the Real World' e o vídeo 'The Internet: Wires, Cables & Wifi': https://curriculum.code.org/csp-18/unit1/3/optional/1/",
+  "Mais de 90% dos dados guardados nos data centers da nuvem ficam em discos rígidos (Seagate, citando a IDC): https://www.seagate.com/em/en/blog/why-hdds-dominate-hyperscale-cloud-architecture/",
+  "Disco de data center a 7.200 rotações por minuto, ou seja, 120 voltas por segundo. Seagate Exos X24, ficha técnica: https://www.seagate.com/content/dam/seagate/en_em/content-fragments/products/datasheets/exos-x24/exos-x24-DS2080-2307US-en_EM.pdf",
+  "Em 10 de março de 2021, o data center SBG2 da OVHcloud, em Estrasburgo, na França, queimou inteiro; os clientes com servidores dedicados no SBG2 sem cópia em outro lugar perderam os dados. Data Center Knowledge: https://www.datacenterknowledge.com/uptime/fire-has-destroyed-ovh-s-strasbourg-data-center-sbg2- ; The Register: https://www.theregister.com/2021/03/10/ovh_strasbourg_fire/",
+  "Na Amazon, o armazenamento padrão (S3 Standard, Standard-IA, Intelligent-Tiering e Glacier) guarda cada arquivo em pelo menos três zonas de disponibilidade; as classes de uma zona só (One Zone) são a exceção. AWS: https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html",
+  "As zonas de disponibilidade ficam a muitos quilômetros uma da outra, todas a menos de 100 km, e cada uma tem um data center ou mais. AWS, Regiões e Zonas de Disponibilidade: https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
+  "A maquete (o mar, o cabo, os prédios e as distâncias) é ilustrativa, não está em escala."
+ ],
+ "voz_guia": { "mac": "Luciana", "taxa": 190 },
+ "voz_final": { "id": "hzcQtaL2e6Qrqg03np6e", "modelo": "eleven_v4", "obs": "Lotus com o Eleven v4, uma tomada por fala pelo conector da ElevenLabs, sem acelerar (as 14 falas somam 51,5 s). O tempo de cada palavra vem do próprio conector (campo words)." },
+ "falas": [
+  { "id": "A1", "pausa": 0.3, "pedacos": ["Você salva uma foto|celular,foto", "na *nuvem*,|nuvem,foto", "e ela *desce*.|foto,chao"] },
+  { "id": "A2", "pausa": 0.25, "pedacos": ["Vai parar no chão,|chao,foto", "dentro de um *prédio*.|predio"] },
+  { "id": "A3", "pausa": 0.7, "pedacos": ["E se esse prédio|predio", "pegar *fogo*,|fogo,predio", "a sua foto some?|foto,predio"] },
+  { "id": "B1", "pausa": 0.25, "pedacos": ["Ela vira *zeros*|foto,bits", "e *uns*,|bits", "que viajam como|bits,luz", "piscadas de *luz*|luz,fibra", "num fio de vidro|fibra,luz", "fino como um cabelo.|fibra"] },
+  { "id": "B2", "pausa": 0.25, "pedacos": ["Pra cruzar o oceano,|mar", "esse fio corre|luz,cabo", "num cabo|cabo", "no fundo do *mar*.|cabo,mar"] },
+  { "id": "B3", "pausa": 0.5, "pedacos": ["Quase toda a internet|cabo,luz", "entre continentes|cabo,mar", "vai assim,|cabo,luz", "não por *satélite*.|satelite"] },
+  { "id": "C1", "pausa": 0.25, "pedacos": ["Do outro lado,|predio,luz", "ela entra num prédio|predio", "cheio de *computadores*.|computadores"] },
+  { "id": "C2", "pausa": 0.55, "pedacos": ["E é gravada|disco", "num disco que gira|disco", "*cento* e *vinte* vezes|disco", "por segundo.|disco"] },
+  { "id": "D1", "pausa": 0.3, "pedacos": ["Em dois mil|predio", "e vinte e um,|predio", "um desses|predio", "pegou *fogo*|fogo,predio", "na França.|fogo"] },
+  { "id": "D2", "pausa": 0.6, "pedacos": ["E quem só tinha|fogo,predio", "os arquivos ali,|foto,fogo", "perdeu *tudo*.|foto,celular"] },
+  { "id": "D3", "pausa": 0.25, "pedacos": ["Por isso,|predio", "as grandes nuvens|predio", "*copiam* tudo|copias", "em vários prédios.|predios,copias"] },
+  { "id": "D4", "pausa": 0.3, "pedacos": ["Na da Amazon,|predios", "são pelo menos *três*,|predios", "a *quilômetros*|distancia", "um do outro.|distancia,predios"] },
+  { "id": "D5", "pausa": 0.45, "pedacos": ["Se um pegar fogo,|fogo,predios", "os outros *seguram*|predios,copias", "a sua foto.|foto,celular"] },
+  { "id": "Q1", "pausa": 0, "pedacos": ["E você,|celular", "qual foto|foto,celular", "não podia perder?|foto", "*Comenta* aí.|nuvem,predios"] }
+ ]
+}

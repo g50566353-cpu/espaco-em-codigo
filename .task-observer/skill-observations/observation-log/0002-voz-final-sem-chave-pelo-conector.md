@@ -19,6 +19,7 @@ next_actor: review
 use_evidence:
   - 2026-12-03 used — dia_mais_longo, o conector completo da ElevenLabs agora devolve o tempo de cada palavra (campo words do creative_get_flow_run_status), então a transcrição saiu do caminho; a cola até linhas.json continuou manual
   - 2026-12-03 used — retomada do dia_mais_longo com o eleven_v4, de novo colada à mão até linhas.json; como o voz_final do roteiro.json foi editado depois de montar o linhas.json, o aviso de voz antiga do video.mjs (linha 43, compara só a data dos arquivos) disparou à toa e saiu com touch linhas.json depois de conferir que as palavras batiam; num caminho pelo conector o roteiro tem de ser escrito antes do linhas.json
+  - 2026-12-04 used — nuvem_dados, 14 falas do eleven_v4 pelo conector com o campo words, coladas à mão até linhas.json pela terceira vez; o voz_final do roteiro.json foi escrito antes do linhas.json e a data do roteiro ficou mais velha, então o aviso de voz antiga não tem por que disparar
 escalated:
 ---
 

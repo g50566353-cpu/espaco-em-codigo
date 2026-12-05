@@ -1,0 +1,1629 @@
+{
+ "titulo": "Onde fica a nuvem que guarda as suas fotos",
+ "total": 56.092,
+ "linhas": [
+  {
+   "id": "A1",
+   "texto": "Você salva uma foto na nuvem, e ela desce.",
+   "t0": 0.25,
+   "t1": 3.208,
+   "dur": 2.958,
+   "pausa": 0.3,
+   "arquivo": "voz_final/A1.wav",
+   "pedacos": [
+    {
+     "texto": "Você salva uma foto",
+     "bruto": "Você salva uma foto",
+     "ouro": [],
+     "ver": [
+      "celular",
+      "foto"
+     ],
+     "t0": 0.25,
+     "t1": 1.37,
+     "palavras": [
+      {
+       "t": "Você",
+       "t0": 0.25,
+       "t1": 0.57
+      },
+      {
+       "t": "salva",
+       "t0": 0.69,
+       "t1": 0.89
+      },
+      {
+       "t": "uma",
+       "t0": 0.97,
+       "t1": 1.05
+      },
+      {
+       "t": "foto",
+       "t0": 1.13,
+       "t1": 1.37
+      }
+     ]
+    },
+    {
+     "texto": "na nuvem,",
+     "bruto": "na *nuvem*,",
+     "ouro": [
+      "nuvem"
+     ],
+     "ver": [
+      "nuvem",
+      "foto"
+     ],
+     "t0": 1.45,
+     "t1": 2.25,
+     "palavras": [
+      {
+       "t": "na",
+       "t0": 1.45,
+       "t1": 1.53
+      },
+      {
+       "t": "nuvem,",
+       "t0": 1.61,
+       "t1": 2.25
+      }
+     ]
+    },
+    {
+     "texto": "e ela desce.",
+     "bruto": "e ela *desce*.",
+     "ouro": [
+      "desce"
+     ],
+     "ver": [
+      "foto",
+      "chao"
+     ],
+     "t0": 2.29,
+     "t1": 3.208,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 2.29,
+       "t1": 2.33
+      },
+      {
+       "t": "ela",
+       "t0": 2.41,
+       "t1": 2.49
+      },
+      {
+       "t": "desce.",
+       "t0": 2.57,
+       "t1": 3.208
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "texto": "Vai parar no chão, dentro de um prédio.",
+   "t0": 3.508,
+   "t1": 5.905,
+   "dur": 2.398,
+   "pausa": 0.25,
+   "arquivo": "voz_final/A2.wav",
+   "pedacos": [
+    {
+     "texto": "Vai parar no chão,",
+     "bruto": "Vai parar no chão,",
+     "ouro": [],
+     "ver": [
+      "chao",
+      "foto"
+     ],
+     "t0": 3.508,
+     "t1": 4.708,
+     "palavras": [
+      {
+       "t": "Vai",
+       "t0": 3.508,
+       "t1": 3.668
+      },
+      {
+       "t": "parar",
+       "t0": 3.748,
+       "t1": 3.988
+      },
+      {
+       "t": "no",
+       "t0": 4.028,
+       "t1": 4.068
+      },
+      {
+       "t": "chão,",
+       "t0": 4.228,
+       "t1": 4.708
+      }
+     ]
+    },
+    {
+     "texto": "dentro de um prédio.",
+     "bruto": "dentro de um *prédio*.",
+     "ouro": [
+      "prédio"
+     ],
+     "ver": [
+      "predio"
+     ],
+     "t0": 4.788,
+     "t1": 5.906,
+     "palavras": [
+      {
+       "t": "dentro",
+       "t0": 4.788,
+       "t1": 5.028
+      },
+      {
+       "t": "de",
+       "t0": 5.108,
+       "t1": 5.148
+      },
+      {
+       "t": "um",
+       "t0": 5.188,
+       "t1": 5.268
+      },
+      {
+       "t": "prédio.",
+       "t0": 5.348,
+       "t1": 5.906
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "texto": "E se esse prédio pegar fogo, a sua foto some?",
+   "t0": 6.155,
+   "t1": 9.352,
+   "dur": 3.197,
+   "pausa": 0.7,
+   "arquivo": "voz_final/A3.wav",
+   "pedacos": [
+    {
+     "texto": "E se esse prédio",
+     "bruto": "E se esse prédio",
+     "ouro": [],
+     "ver": [
+      "predio"
+     ],
+     "t0": 6.155,
+     "t1": 7.115,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 6.155,
+       "t1": 6.315
+      },
+      {
+       "t": "se",
+       "t0": 6.475,
+       "t1": 6.555
+      },
+      {
+       "t": "esse",
+       "t0": 6.675,
+       "t1": 6.795
+      },
+      {
+       "t": "prédio",
+       "t0": 6.875,
+       "t1": 7.115
+      }
+     ]
+    },
+    {
+     "texto": "pegar fogo,",
+     "bruto": "pegar *fogo*,",
+     "ouro": [
+      "fogo"
+     ],
+     "ver": [
+      "fogo",
+      "predio"
+     ],
+     "t0": 7.195,
+     "t1": 8.075,
+     "palavras": [
+      {
+       "t": "pegar",
+       "t0": 7.195,
+       "t1": 7.435
+      },
+      {
+       "t": "fogo,",
+       "t0": 7.515,
+       "t1": 8.075
+      }
+     ]
+    },
+    {
+     "texto": "a sua foto some?",
+     "bruto": "a sua foto some?",
+     "ouro": [],
+     "ver": [
+      "foto",
+      "predio"
+     ],
+     "t0": 8.115,
+     "t1": 9.352,
+     "palavras": [
+      {
+       "t": "a",
+       "t0": 8.115,
+       "t1": 8.155
+      },
+      {
+       "t": "sua",
+       "t0": 8.235,
+       "t1": 8.395
+      },
+      {
+       "t": "foto",
+       "t0": 8.475,
+       "t1": 8.715
+      },
+      {
+       "t": "some?",
+       "t0": 8.795,
+       "t1": 9.352
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "texto": "Ela vira zeros e uns, que viajam como piscadas de luz num fio de vidro fino como um cabelo.",
+   "t0": 10.052,
+   "t1": 16.042,
+   "dur": 5.991,
+   "pausa": 0.25,
+   "arquivo": "voz_final/B1.wav",
+   "pedacos": [
+    {
+     "texto": "Ela vira zeros",
+     "bruto": "Ela vira *zeros*",
+     "ouro": [
+      "zeros"
+     ],
+     "ver": [
+      "foto",
+      "bits"
+     ],
+     "t0": 10.052,
+     "t1": 11.092,
+     "palavras": [
+      {
+       "t": "Ela",
+       "t0": 10.052,
+       "t1": 10.212
+      },
+      {
+       "t": "vira",
+       "t0": 10.292,
+       "t1": 10.532
+      },
+      {
+       "t": "zeros",
+       "t0": 10.692,
+       "t1": 11.092
+      }
+     ]
+    },
+    {
+     "texto": "e uns,",
+     "bruto": "e *uns*,",
+     "ouro": [
+      "uns"
+     ],
+     "ver": [
+      "bits"
+     ],
+     "t0": 11.132,
+     "t1": 11.812,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 11.132,
+       "t1": 11.172
+      },
+      {
+       "t": "uns,",
+       "t0": 11.252,
+       "t1": 11.812
+      }
+     ]
+    },
+    {
+     "texto": "que viajam como",
+     "bruto": "que viajam como",
+     "ouro": [],
+     "ver": [
+      "bits",
+      "luz"
+     ],
+     "t0": 11.852,
+     "t1": 12.612,
+     "palavras": [
+      {
+       "t": "que",
+       "t0": 11.852,
+       "t1": 11.892
+      },
+      {
+       "t": "viajam",
+       "t0": 11.972,
+       "t1": 12.372
+      },
+      {
+       "t": "como",
+       "t0": 12.492,
+       "t1": 12.612
+      }
+     ]
+    },
+    {
+     "texto": "piscadas de luz",
+     "bruto": "piscadas de *luz*",
+     "ouro": [
+      "luz"
+     ],
+     "ver": [
+      "luz",
+      "fibra"
+     ],
+     "t0": 12.652,
+     "t1": 13.652,
+     "palavras": [
+      {
+       "t": "piscadas",
+       "t0": 12.652,
+       "t1": 13.172
+      },
+      {
+       "t": "de",
+       "t0": 13.252,
+       "t1": 13.332
+      },
+      {
+       "t": "luz",
+       "t0": 13.412,
+       "t1": 13.652
+      }
+     ]
+    },
+    {
+     "texto": "num fio de vidro",
+     "bruto": "num fio de vidro",
+     "ouro": [],
+     "ver": [
+      "fibra",
+      "luz"
+     ],
+     "t0": 13.772,
+     "t1": 14.612,
+     "palavras": [
+      {
+       "t": "num",
+       "t0": 13.772,
+       "t1": 13.892
+      },
+      {
+       "t": "fio",
+       "t0": 13.932,
+       "t1": 14.052
+      },
+      {
+       "t": "de",
+       "t0": 14.132,
+       "t1": 14.212
+      },
+      {
+       "t": "vidro",
+       "t0": 14.292,
+       "t1": 14.612
+      }
+     ]
+    },
+    {
+     "texto": "fino como um cabelo.",
+     "bruto": "fino como um cabelo.",
+     "ouro": [],
+     "ver": [
+      "fibra"
+     ],
+     "t0": 14.772,
+     "t1": 16.043,
+     "palavras": [
+      {
+       "t": "fino",
+       "t0": 14.772,
+       "t1": 15.012
+      },
+      {
+       "t": "como",
+       "t0": 15.092,
+       "t1": 15.252
+      },
+      {
+       "t": "um",
+       "t0": 15.292,
+       "t1": 15.332
+      },
+      {
+       "t": "cabelo.",
+       "t0": 15.372,
+       "t1": 16.043
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "texto": "Pra cruzar o oceano, esse fio corre num cabo no fundo do mar.",
+   "t0": 16.292,
+   "t1": 20.289,
+   "dur": 3.997,
+   "pausa": 0.25,
+   "arquivo": "voz_final/B2.wav",
+   "pedacos": [
+    {
+     "texto": "Pra cruzar o oceano,",
+     "bruto": "Pra cruzar o oceano,",
+     "ouro": [],
+     "ver": [
+      "mar"
+     ],
+     "t0": 16.292,
+     "t1": 17.732,
+     "palavras": [
+      {
+       "t": "Pra",
+       "t0": 16.292,
+       "t1": 16.452
+      },
+      {
+       "t": "cruzar",
+       "t0": 16.532,
+       "t1": 16.852
+      },
+      {
+       "t": "o",
+       "t0": 16.892,
+       "t1": 16.932
+      },
+      {
+       "t": "oceano,",
+       "t0": 17.092,
+       "t1": 17.732
+      }
+     ]
+    },
+    {
+     "texto": "esse fio corre",
+     "bruto": "esse fio corre",
+     "ouro": [],
+     "ver": [
+      "luz",
+      "cabo"
+     ],
+     "t0": 17.812,
+     "t1": 18.532,
+     "palavras": [
+      {
+       "t": "esse",
+       "t0": 17.812,
+       "t1": 17.892
+      },
+      {
+       "t": "fio",
+       "t0": 17.972,
+       "t1": 18.292
+      },
+      {
+       "t": "corre",
+       "t0": 18.372,
+       "t1": 18.532
+      }
+     ]
+    },
+    {
+     "texto": "num cabo",
+     "bruto": "num cabo",
+     "ouro": [],
+     "ver": [
+      "cabo"
+     ],
+     "t0": 18.652,
+     "t1": 19.172,
+     "palavras": [
+      {
+       "t": "num",
+       "t0": 18.652,
+       "t1": 18.772
+      },
+      {
+       "t": "cabo",
+       "t0": 18.812,
+       "t1": 19.172
+      }
+     ]
+    },
+    {
+     "texto": "no fundo do mar.",
+     "bruto": "no fundo do *mar*.",
+     "ouro": [
+      "mar"
+     ],
+     "ver": [
+      "cabo",
+      "mar"
+     ],
+     "t0": 19.292,
+     "t1": 20.289,
+     "palavras": [
+      {
+       "t": "no",
+       "t0": 19.292,
+       "t1": 19.412
+      },
+      {
+       "t": "fundo",
+       "t0": 19.452,
+       "t1": 19.732
+      },
+      {
+       "t": "do",
+       "t0": 19.772,
+       "t1": 19.812
+      },
+      {
+       "t": "mar.",
+       "t0": 19.892,
+       "t1": 20.289
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B3",
+   "texto": "Quase toda a internet entre continentes vai assim, não por satélite.",
+   "t0": 20.539,
+   "t1": 24.695,
+   "dur": 4.156,
+   "pausa": 0.5,
+   "arquivo": "voz_final/B3.wav",
+   "pedacos": [
+    {
+     "texto": "Quase toda a internet",
+     "bruto": "Quase toda a internet",
+     "ouro": [],
+     "ver": [
+      "cabo",
+      "luz"
+     ],
+     "t0": 20.539,
+     "t1": 21.739,
+     "palavras": [
+      {
+       "t": "Quase",
+       "t0": 20.539,
+       "t1": 20.859
+      },
+      {
+       "t": "toda",
+       "t0": 20.939,
+       "t1": 21.179
+      },
+      {
+       "t": "a",
+       "t0": 21.319,
+       "t1": 21.459
+      },
+      {
+       "t": "internet",
+       "t0": 21.599,
+       "t1": 21.739
+      }
+     ]
+    },
+    {
+     "texto": "entre continentes",
+     "bruto": "entre continentes",
+     "ouro": [],
+     "ver": [
+      "cabo",
+      "mar"
+     ],
+     "t0": 21.859,
+     "t1": 22.699,
+     "palavras": [
+      {
+       "t": "entre",
+       "t0": 21.859,
+       "t1": 21.979
+      },
+      {
+       "t": "continentes",
+       "t0": 22.259,
+       "t1": 22.699
+      }
+     ]
+    },
+    {
+     "texto": "vai assim,",
+     "bruto": "vai assim,",
+     "ouro": [],
+     "ver": [
+      "cabo",
+      "luz"
+     ],
+     "t0": 22.739,
+     "t1": 23.499,
+     "palavras": [
+      {
+       "t": "vai",
+       "t0": 22.739,
+       "t1": 22.859
+      },
+      {
+       "t": "assim,",
+       "t0": 22.979,
+       "t1": 23.499
+      }
+     ]
+    },
+    {
+     "texto": "não por satélite.",
+     "bruto": "não por *satélite*.",
+     "ouro": [
+      "satélite"
+     ],
+     "ver": [
+      "satelite"
+     ],
+     "t0": 23.579,
+     "t1": 24.695,
+     "palavras": [
+      {
+       "t": "não",
+       "t0": 23.579,
+       "t1": 23.739
+      },
+      {
+       "t": "por",
+       "t0": 23.819,
+       "t1": 23.899
+      },
+      {
+       "t": "satélite.",
+       "t0": 24.019,
+       "t1": 24.695
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "texto": "Do outro lado, ela entra num prédio cheio de computadores.",
+   "t0": 25.195,
+   "t1": 28.709,
+   "dur": 3.514,
+   "pausa": 0.25,
+   "arquivo": "voz_final/C1.wav",
+   "pedacos": [
+    {
+     "texto": "Do outro lado,",
+     "bruto": "Do outro lado,",
+     "ouro": [],
+     "ver": [
+      "predio",
+      "luz"
+     ],
+     "t0": 25.195,
+     "t1": 26.155,
+     "palavras": [
+      {
+       "t": "Do",
+       "t0": 25.195,
+       "t1": 25.355
+      },
+      {
+       "t": "outro",
+       "t0": 25.435,
+       "t1": 25.595
+      },
+      {
+       "t": "lado,",
+       "t0": 25.675,
+       "t1": 26.155
+      }
+     ]
+    },
+    {
+     "texto": "ela entra num prédio",
+     "bruto": "ela entra num prédio",
+     "ouro": [],
+     "ver": [
+      "predio"
+     ],
+     "t0": 26.275,
+     "t1": 27.275,
+     "palavras": [
+      {
+       "t": "ela",
+       "t0": 26.275,
+       "t1": 26.395
+      },
+      {
+       "t": "entra",
+       "t0": 26.475,
+       "t1": 26.635
+      },
+      {
+       "t": "num",
+       "t0": 26.755,
+       "t1": 26.875
+      },
+      {
+       "t": "prédio",
+       "t0": 26.915,
+       "t1": 27.275
+      }
+     ]
+    },
+    {
+     "texto": "cheio de computadores.",
+     "bruto": "cheio de *computadores*.",
+     "ouro": [
+      "computadores"
+     ],
+     "ver": [
+      "computadores"
+     ],
+     "t0": 27.355,
+     "t1": 28.709,
+     "palavras": [
+      {
+       "t": "cheio",
+       "t0": 27.355,
+       "t1": 27.595
+      },
+      {
+       "t": "de",
+       "t0": 27.675,
+       "t1": 27.715
+      },
+      {
+       "t": "computadores.",
+       "t0": 27.755,
+       "t1": 28.709
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "texto": "E é gravada num disco que gira cento e vinte vezes por segundo.",
+   "t0": 28.959,
+   "t1": 32.711,
+   "dur": 3.752,
+   "pausa": 0.55,
+   "arquivo": "voz_final/C2.wav",
+   "pedacos": [
+    {
+     "texto": "E é gravada",
+     "bruto": "E é gravada",
+     "ouro": [],
+     "ver": [
+      "disco"
+     ],
+     "t0": 28.959,
+     "t1": 29.599,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 28.959,
+       "t1": 29.039
+      },
+      {
+       "t": "é",
+       "t0": 29.079,
+       "t1": 29.119
+      },
+      {
+       "t": "gravada",
+       "t0": 29.239,
+       "t1": 29.599
+      }
+     ]
+    },
+    {
+     "texto": "num disco que gira",
+     "bruto": "num disco que gira",
+     "ouro": [],
+     "ver": [
+      "disco"
+     ],
+     "t0": 29.679,
+     "t1": 30.639,
+     "palavras": [
+      {
+       "t": "num",
+       "t0": 29.679,
+       "t1": 29.759
+      },
+      {
+       "t": "disco",
+       "t0": 29.839,
+       "t1": 30.159
+      },
+      {
+       "t": "que",
+       "t0": 30.239,
+       "t1": 30.319
+      },
+      {
+       "t": "gira",
+       "t0": 30.399,
+       "t1": 30.639
+      }
+     ]
+    },
+    {
+     "texto": "cento e vinte vezes",
+     "bruto": "*cento* e *vinte* vezes",
+     "ouro": [
+      "cento",
+      "vinte"
+     ],
+     "ver": [
+      "disco"
+     ],
+     "t0": 30.719,
+     "t1": 31.839,
+     "palavras": [
+      {
+       "t": "cento",
+       "t0": 30.719,
+       "t1": 30.999
+      },
+      {
+       "t": "e",
+       "t0": 31.039,
+       "t1": 31.119
+      },
+      {
+       "t": "vinte",
+       "t0": 31.159,
+       "t1": 31.359
+      },
+      {
+       "t": "vezes",
+       "t0": 31.519,
+       "t1": 31.839
+      }
+     ]
+    },
+    {
+     "texto": "por segundo.",
+     "bruto": "por segundo.",
+     "ouro": [],
+     "ver": [
+      "disco"
+     ],
+     "t0": 31.919,
+     "t1": 32.711,
+     "palavras": [
+      {
+       "t": "por",
+       "t0": 31.919,
+       "t1": 31.999
+      },
+      {
+       "t": "segundo.",
+       "t0": 32.079,
+       "t1": 32.711
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "texto": "Em dois mil e vinte e um, um desses pegou fogo na França.",
+   "t0": 33.261,
+   "t1": 36.773,
+   "dur": 3.512,
+   "pausa": 0.3,
+   "arquivo": "voz_final/D1.wav",
+   "pedacos": [
+    {
+     "texto": "Em dois mil",
+     "bruto": "Em dois mil",
+     "ouro": [],
+     "ver": [
+      "predio"
+     ],
+     "t0": 33.261,
+     "t1": 33.701,
+     "palavras": [
+      {
+       "t": "Em",
+       "t0": 33.261,
+       "t1": 33.421
+      },
+      {
+       "t": "dois",
+       "t0": 33.461,
+       "t1": 33.581
+      },
+      {
+       "t": "mil",
+       "t0": 33.661,
+       "t1": 33.701
+      }
+     ]
+    },
+    {
+     "texto": "e vinte e um,",
+     "bruto": "e vinte e um,",
+     "ouro": [],
+     "ver": [
+      "predio"
+     ],
+     "t0": 33.741,
+     "t1": 34.541,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 33.741,
+       "t1": 33.781
+      },
+      {
+       "t": "vinte",
+       "t0": 33.821,
+       "t1": 33.981
+      },
+      {
+       "t": "e",
+       "t0": 34.061,
+       "t1": 34.141
+      },
+      {
+       "t": "um,",
+       "t0": 34.181,
+       "t1": 34.541
+      }
+     ]
+    },
+    {
+     "texto": "um desses",
+     "bruto": "um desses",
+     "ouro": [],
+     "ver": [
+      "predio"
+     ],
+     "t0": 34.621,
+     "t1": 35.181,
+     "palavras": [
+      {
+       "t": "um",
+       "t0": 34.621,
+       "t1": 34.701
+      },
+      {
+       "t": "desses",
+       "t0": 34.781,
+       "t1": 35.181
+      }
+     ]
+    },
+    {
+     "texto": "pegou fogo",
+     "bruto": "pegou *fogo*",
+     "ouro": [
+      "fogo"
+     ],
+     "ver": [
+      "fogo",
+      "predio"
+     ],
+     "t0": 35.261,
+     "t1": 35.901,
+     "palavras": [
+      {
+       "t": "pegou",
+       "t0": 35.261,
+       "t1": 35.501
+      },
+      {
+       "t": "fogo",
+       "t0": 35.661,
+       "t1": 35.901
+      }
+     ]
+    },
+    {
+     "texto": "na França.",
+     "bruto": "na França.",
+     "ouro": [],
+     "ver": [
+      "fogo"
+     ],
+     "t0": 35.981,
+     "t1": 36.773,
+     "palavras": [
+      {
+       "t": "na",
+       "t0": 35.981,
+       "t1": 36.061
+      },
+      {
+       "t": "França.",
+       "t0": 36.141,
+       "t1": 36.773
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D2",
+   "texto": "E quem só tinha os arquivos ali, perdeu tudo.",
+   "t0": 37.073,
+   "t1": 40.029,
+   "dur": 2.956,
+   "pausa": 0.6,
+   "arquivo": "voz_final/D2.wav",
+   "pedacos": [
+    {
+     "texto": "E quem só tinha",
+     "bruto": "E quem só tinha",
+     "ouro": [],
+     "ver": [
+      "fogo",
+      "predio"
+     ],
+     "t0": 37.073,
+     "t1": 37.873,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 37.073,
+       "t1": 37.233
+      },
+      {
+       "t": "quem",
+       "t0": 37.286,
+       "t1": 37.393
+      },
+      {
+       "t": "só",
+       "t0": 37.473,
+       "t1": 37.553
+      },
+      {
+       "t": "tinha",
+       "t0": 37.713,
+       "t1": 37.873
+      }
+     ]
+    },
+    {
+     "texto": "os arquivos ali,",
+     "bruto": "os arquivos ali,",
+     "ouro": [],
+     "ver": [
+      "foto",
+      "fogo"
+     ],
+     "t0": 37.953,
+     "t1": 38.993,
+     "palavras": [
+      {
+       "t": "os",
+       "t0": 37.953,
+       "t1": 38.033
+      },
+      {
+       "t": "arquivos",
+       "t0": 38.113,
+       "t1": 38.433
+      },
+      {
+       "t": "ali,",
+       "t0": 38.513,
+       "t1": 38.993
+      }
+     ]
+    },
+    {
+     "texto": "perdeu tudo.",
+     "bruto": "perdeu *tudo*.",
+     "ouro": [
+      "tudo"
+     ],
+     "ver": [
+      "foto",
+      "celular"
+     ],
+     "t0": 39.073,
+     "t1": 40.029,
+     "palavras": [
+      {
+       "t": "perdeu",
+       "t0": 39.073,
+       "t1": 39.473
+      },
+      {
+       "t": "tudo.",
+       "t0": 39.58,
+       "t1": 40.029
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D3",
+   "texto": "Por isso, as grandes nuvens copiam tudo em vários prédios.",
+   "t0": 40.629,
+   "t1": 44.625,
+   "dur": 3.996,
+   "pausa": 0.25,
+   "arquivo": "voz_final/D3.wav",
+   "pedacos": [
+    {
+     "texto": "Por isso,",
+     "bruto": "Por isso,",
+     "ouro": [],
+     "ver": [
+      "predio"
+     ],
+     "t0": 40.629,
+     "t1": 41.269,
+     "palavras": [
+      {
+       "t": "Por",
+       "t0": 40.629,
+       "t1": 40.789
+      },
+      {
+       "t": "isso,",
+       "t0": 40.869,
+       "t1": 41.269
+      }
+     ]
+    },
+    {
+     "texto": "as grandes nuvens",
+     "bruto": "as grandes nuvens",
+     "ouro": [],
+     "ver": [
+      "predio"
+     ],
+     "t0": 41.349,
+     "t1": 42.389,
+     "palavras": [
+      {
+       "t": "as",
+       "t0": 41.349,
+       "t1": 41.509
+      },
+      {
+       "t": "grandes",
+       "t0": 41.589,
+       "t1": 41.909
+      },
+      {
+       "t": "nuvens",
+       "t0": 41.989,
+       "t1": 42.389
+      }
+     ]
+    },
+    {
+     "texto": "copiam tudo",
+     "bruto": "*copiam* tudo",
+     "ouro": [
+      "copiam"
+     ],
+     "ver": [
+      "copias"
+     ],
+     "t0": 42.509,
+     "t1": 43.269,
+     "palavras": [
+      {
+       "t": "copiam",
+       "t0": 42.509,
+       "t1": 42.869
+      },
+      {
+       "t": "tudo",
+       "t0": 42.949,
+       "t1": 43.269
+      }
+     ]
+    },
+    {
+     "texto": "em vários prédios.",
+     "bruto": "em vários prédios.",
+     "ouro": [],
+     "ver": [
+      "predios",
+      "copias"
+     ],
+     "t0": 43.389,
+     "t1": 44.625,
+     "palavras": [
+      {
+       "t": "em",
+       "t0": 43.389,
+       "t1": 43.509
+      },
+      {
+       "t": "vários",
+       "t0": 43.549,
+       "t1": 43.829
+      },
+      {
+       "t": "prédios.",
+       "t0": 43.909,
+       "t1": 44.625
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D4",
+   "texto": "Na da Amazon, são pelo menos três, a quilômetros um do outro.",
+   "t0": 44.875,
+   "t1": 48.792,
+   "dur": 3.917,
+   "pausa": 0.3,
+   "arquivo": "voz_final/D4.wav",
+   "pedacos": [
+    {
+     "texto": "Na da Amazon,",
+     "bruto": "Na da Amazon,",
+     "ouro": [],
+     "ver": [
+      "predios"
+     ],
+     "t0": 44.875,
+     "t1": 45.795,
+     "palavras": [
+      {
+       "t": "Na",
+       "t0": 44.875,
+       "t1": 45.035
+      },
+      {
+       "t": "da",
+       "t0": 45.115,
+       "t1": 45.195
+      },
+      {
+       "t": "Amazon,",
+       "t0": 45.275,
+       "t1": 45.795
+      }
+     ]
+    },
+    {
+     "texto": "são pelo menos três,",
+     "bruto": "são pelo menos *três*,",
+     "ouro": [
+      "três"
+     ],
+     "ver": [
+      "predios"
+     ],
+     "t0": 45.835,
+     "t1": 47.195,
+     "palavras": [
+      {
+       "t": "são",
+       "t0": 45.835,
+       "t1": 45.995
+      },
+      {
+       "t": "pelo",
+       "t0": 46.048,
+       "t1": 46.155
+      },
+      {
+       "t": "menos",
+       "t0": 46.235,
+       "t1": 46.555
+      },
+      {
+       "t": "três,",
+       "t0": 46.635,
+       "t1": 47.195
+      }
+     ]
+    },
+    {
+     "texto": "a quilômetros",
+     "bruto": "a *quilômetros*",
+     "ouro": [
+      "quilômetros"
+     ],
+     "ver": [
+      "distancia"
+     ],
+     "t0": 47.235,
+     "t1": 47.995,
+     "palavras": [
+      {
+       "t": "a",
+       "t0": 47.235,
+       "t1": 47.275
+      },
+      {
+       "t": "quilômetros",
+       "t0": 47.355,
+       "t1": 47.995
+      }
+     ]
+    },
+    {
+     "texto": "um do outro.",
+     "bruto": "um do outro.",
+     "ouro": [],
+     "ver": [
+      "distancia",
+      "predios"
+     ],
+     "t0": 48.035,
+     "t1": 48.792,
+     "palavras": [
+      {
+       "t": "um",
+       "t0": 48.035,
+       "t1": 48.075
+      },
+      {
+       "t": "do",
+       "t0": 48.155,
+       "t1": 48.235
+      },
+      {
+       "t": "outro.",
+       "t0": 48.355,
+       "t1": 48.792
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D5",
+   "texto": "Se um pegar fogo, os outros seguram a sua foto.",
+   "t0": 49.092,
+   "t1": 52.289,
+   "dur": 3.197,
+   "pausa": 0.45,
+   "arquivo": "voz_final/D5.wav",
+   "pedacos": [
+    {
+     "texto": "Se um pegar fogo,",
+     "bruto": "Se um pegar fogo,",
+     "ouro": [],
+     "ver": [
+      "fogo",
+      "predios"
+     ],
+     "t0": 49.092,
+     "t1": 50.372,
+     "palavras": [
+      {
+       "t": "Se",
+       "t0": 49.092,
+       "t1": 49.252
+      },
+      {
+       "t": "um",
+       "t0": 49.332,
+       "t1": 49.412
+      },
+      {
+       "t": "pegar",
+       "t0": 49.492,
+       "t1": 49.732
+      },
+      {
+       "t": "fogo,",
+       "t0": 49.812,
+       "t1": 50.372
+      }
+     ]
+    },
+    {
+     "texto": "os outros seguram",
+     "bruto": "os outros *seguram*",
+     "ouro": [
+      "seguram"
+     ],
+     "ver": [
+      "predios",
+      "copias"
+     ],
+     "t0": 50.452,
+     "t1": 51.412,
+     "palavras": [
+      {
+       "t": "os",
+       "t0": 50.452,
+       "t1": 50.532
+      },
+      {
+       "t": "outros",
+       "t0": 50.612,
+       "t1": 50.932
+      },
+      {
+       "t": "seguram",
+       "t0": 51.052,
+       "t1": 51.412
+      }
+     ]
+    },
+    {
+     "texto": "a sua foto.",
+     "bruto": "a sua foto.",
+     "ouro": [],
+     "ver": [
+      "foto",
+      "celular"
+     ],
+     "t0": 51.439,
+     "t1": 52.289,
+     "palavras": [
+      {
+       "t": "a",
+       "t0": 51.439,
+       "t1": 51.465
+      },
+      {
+       "t": "sua",
+       "t0": 51.492,
+       "t1": 51.732
+      },
+      {
+       "t": "foto.",
+       "t0": 51.892,
+       "t1": 52.289
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q1",
+   "texto": "E você, qual foto não podia perder? Comenta aí.",
+   "t0": 52.739,
+   "t1": 56.092,
+   "dur": 3.353,
+   "pausa": 0,
+   "arquivo": "voz_final/Q1.wav",
+   "pedacos": [
+    {
+     "texto": "E você,",
+     "bruto": "E você,",
+     "ouro": [],
+     "ver": [
+      "celular"
+     ],
+     "t0": 52.739,
+     "t1": 53.459,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 52.739,
+       "t1": 52.819
+      },
+      {
+       "t": "você,",
+       "t0": 52.859,
+       "t1": 53.459
+      }
+     ]
+    },
+    {
+     "texto": "qual foto",
+     "bruto": "qual foto",
+     "ouro": [],
+     "ver": [
+      "foto",
+      "celular"
+     ],
+     "t0": 53.579,
+     "t1": 54.099,
+     "palavras": [
+      {
+       "t": "qual",
+       "t0": 53.579,
+       "t1": 53.699
+      },
+      {
+       "t": "foto",
+       "t0": 53.779,
+       "t1": 54.099
+      }
+     ]
+    },
+    {
+     "texto": "não podia perder?",
+     "bruto": "não podia perder?",
+     "ouro": [],
+     "ver": [
+      "foto"
+     ],
+     "t0": 54.259,
+     "t1": 55.379,
+     "palavras": [
+      {
+       "t": "não",
+       "t0": 54.259,
+       "t1": 54.339
+      },
+      {
+       "t": "podia",
+       "t0": 54.419,
+       "t1": 54.739
+      },
+      {
+       "t": "perder?",
+       "t0": 54.819,
+       "t1": 55.379
+      }
+     ]
+    },
+    {
+     "texto": "Comenta aí.",
+     "bruto": "*Comenta* aí.",
+     "ouro": [
+      "Comenta"
+     ],
+     "ver": [
+      "nuvem",
+      "predios"
+     ],
+     "t0": 55.459,
+     "t1": 56.092,
+     "palavras": [
+      {
+       "t": "Comenta",
+       "t0": 55.459,
+       "t1": 55.699
+      },
+      {
+       "t": "aí.",
+       "t0": 55.739,
+       "t1": 56.092
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "voz": "final"
+}

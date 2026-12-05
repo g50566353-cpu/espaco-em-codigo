@@ -32,3 +32,15 @@
 2026-12-03 17:09 loaded task-observer — 2 open observations
 2026-12-03 17:10 [espaco-em-codigo] session-start scan: files=6 parsed=6 principles=0
 2026-12-03 17:13 [espaco-em-codigo] tarefa: narração nova do dia_mais_longo com o Eleven v4 (voz Lotus, 885 créditos, acelerada 10% com atempo para caber em 60 s) e novo render 1080×1920 (58,2 s, conferência 0 alertas e 0 avisos, −15,0 LUFS, pico −1,4 dBTP, marca d'água íntegra), vídeo entregue — logado: nada novo (0001 a 0006 abertas, nenhuma criada nesta tarefa); uso anotado em 0003 (o v4 fala 24% mais devagar que o multilingual_v2 na mesma voz) e em 0002 (cola manual de novo e o aviso falso de voz antiga); correções do usuário: 'Você pode usar o V4 turbo do Higgsfield' foi troca pontual de modelo de voz (o conector do Higgsfield não gera mídia, então foi o eleven_v4 pelo conector da ElevenLabs), não regra de skill; incidentes: o aviso de voz antiga do video.mjs disparou porque o roteiro.json foi editado depois do linhas.json, contornado com touch depois de conferir as palavras (vai como evidência na 0002, não como anotação nova); a aceleração foi dita primeiro como 7% e corrigida para 10% na mensagem seguinte (deslize de comunicação, não generaliza)
+2026-12-04 22:53 loaded video-espaco — 4 open observations
+2026-12-04 23:02 [espaco-em-codigo] tarefa: ideias, fontes e roteiro do vídeo nuvem_dados (782 caracteres, uns 56 s previstos com o eleven_v4; conferidos com fonte os cabos submarinos, o incêndio da OVHcloud em 2021, o S3 em três zonas, a fibra de 125 µm e o disco a 7.200 rpm) — logado: nada novo (0001 a 0006 abertas); uso anotado em 0003 (duração prevista pelo modelo antes da voz paga) e em 0006 (rascunho já com a voz final, sem a voz-guia robótica); correções do usuário: nenhuma; incidentes: nenhum
+2026-12-04 23:05 loaded task-observer — 2 open observations
+2026-12-04 23:05 [skill-observations] session-start scan: files=6 parsed=6 principles=0
+2026-12-04 23:05 loaded video-espaco — 4 open observations
+2026-12-04 23:07 [espaco-em-codigo] tarefa: voz final do nuvem_dados (Lotus no eleven_v4, 14 tomadas, 782 créditos, sem acelerar, as palavras batem com o roteiro em todas as falas, fala até 56,09 s) e linhas.json — logado: nada novo (0001 a 0006 abertas, nenhuma criada nesta tarefa); uso anotado em 0002 (cola manual de novo, roteiro escrito antes do linhas.json); correções do usuário: nenhuma; incidentes: nenhum (a compactação no meio da tarefa reabriu o protocolo de início, rodado inteiro)
+2026-12-04 23:32 loaded task-observer — 2 open observations
+2026-12-04 23:32 [espaco] session-start scan: files=6 parsed=6 principles=0
+2026-12-04 23:32 loaded video-espaco — 4 open observations
+2026-12-04 23:50 loaded task-observer — 2 open observations
+2026-12-04 23:50 [espaco-em-codigo] workspace: created=none
+2026-12-04 23:50 [espaco-em-codigo] session-start scan: files=6 parsed=6 principles=0
