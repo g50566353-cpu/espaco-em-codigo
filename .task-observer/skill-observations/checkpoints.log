@@ -84,3 +84,5 @@
 2026-12-06 20:41 [espaco-em-codigo] session-start scan: files=7 parsed=7 principles=0
 2026-12-06 20:56 [espaco-em-codigo] tarefa: Mico Dourado no iPhone — versão de tela de início (PWA com fontes dentro e service worker; no Chromium: instalável, recarrega sem internet, 0 pedidos externos) e app nativo MicoDourado.swiftpm (SwiftUI + WebKit, sem dependências; o jogo de dentro foi testado, o Swift não foi compilado por falta de Mac), zip e ícone enviados; GitHub Pages espera o ok do usuário — logado: 0008 trava de instalação só no chat (registros desta sessão: 0005, 0006, 0007, 0008); correções do usuário: nenhuma; incidentes: npm install do Capacitor negado pelo classificador (é a 0008; o contorno foi um projeto que não instala nada), prévia do ícone reenviada sem a tela de abertura que saiu do plano (descuido pontual de conferência, não generaliza)
 2026-12-06 20:56 [espaco-em-codigo] session-start scan: files=8 parsed=8 principles=0
+2026-12-06 21:17 loaded task-observer — 2 open observations
+2026-12-06 21:17 [espaco-em-codigo] session-start scan: files=8 parsed=8 principles=0
