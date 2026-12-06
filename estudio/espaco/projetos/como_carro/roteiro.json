@@ -1,0 +1,39 @@
+{
+ "titulo": "Como é feito um carro",
+ "pergunta_mae": "Como uma fábrica solta um carro por minuto, se ele tem umas trinta mil peças?",
+ "perfil": "@Procureiea",
+ "fontes": [
+  "Um carro tem cerca de 30 mil peças, contando até os parafusos pequenos. Toyota, visita virtual à fábrica ('Cars are made up of some 30,000 parts'): https://global.toyota/en/company/plant-tours/ ; Toyota, site para crianças (em japonês, 'contando até os parafusos pequenos, cerca de 30 mil peças'): https://global.toyota/jp/kids/how-are-cars-made/plant/",
+  "Um carro por minuto: a fábrica da GM em Gravataí (RS) faz 63 carros por hora, cerca de um a cada 55 segundos (Motor1 Brasil, maio de 2026): https://motor1.uol.com.br/news/795374/video-como-nasce-o-chevrolet-sonic/ ; a de São Caetano do Sul (SP) chega a 60 por hora (Quatro Rodas): https://quatrorodas.abril.com.br/noticias/como-funciona-uma-linha-de-montagem-de-automoveis/",
+  "As chapas de aço chegam em rolos (bobinas), e um rolo dá para uns 300 carros; o maior, esticado, tem uns 2,5 km. Toyota, etapa de estampagem ('One Roll is Enough to Make About 300 Cars'): https://global.toyota/en/company/plant-tours/stamping/",
+  "A prensa aplica 1.600 toneladas e cada uma das quatro batidas leva 3 segundos (Toyota, mesma página de estampagem); nas fábricas da GM no Brasil as prensas chegam a 3.000 toneladas (Quatro Rodas, link acima). As peças que saem dali são porta, capô e teto, entre outras (Toyota, site para crianças, link acima).",
+  "Pontos de solda: até 4.000 lugares soldados para formar a carroceria, mais 500 de reforço (Toyota): https://global.toyota/en/company/plant-tours/welding/ ; 5.000 pontos, uns 70% feitos por robôs, na GM de São José dos Campos (Quatro Rodas, link acima).",
+  "O banho de tinta contra a ferrugem: a carroceria é mergulhada num tanque e a corrente elétrica faz a tinta, com carga positiva, grudar nela (pintura por eletrodeposição, ou cataforese). Toyota ('Taking a Rust-Resistant Paint Bath'): https://global.toyota/en/company/plant-tours/painting/ ; BASF Brasil ('a carroceria é submersa em um tanque conectado a um sistema de corrente contínua'; protege 'zonas inacessíveis'): https://www.basf.com/br/pt/media/quimica_dia_a_dia/como-proteger-um-veiculo-da-corrosao-",
+  "Depois do banho vêm a cor e o verniz, e a carroceria é aquecida a 150 °C por 20 minutos para a tinta secar e endurecer (Toyota, página de pintura, link acima).",
+  "As portas são tiradas para abrir espaço de trabalho e voltam depois dos bancos e dos vidros (Toyota, etapa de montagem): https://global.toyota/en/company/plant-tours/assembly/ ; a carroceria pintada segue para a montagem final sem as portas (Quatro Rodas, link acima).",
+  "O motor e as outras peças grandes de baixo entram por baixo (Toyota, site para crianças, link acima), e os fabricantes chamam de 'marriage', o casamento, a união da carroceria com o conjunto de motor e câmbio, feita em poucos segundos (Quatro Rodas, link acima).",
+  "O teste de chuva: nas fábricas da Volkswagen do Brasil, 100% dos carros passam pelo teste de estanqueidade, seis minutos de jatos que despejam 150 litros por carro, e um detector de umidade confere se entrou água (Volkswagen do Brasil, texto de 2018 reproduzido pelo Canal Dana): https://dana.com.br/canaldana/2018/03/21/volkswagen-do-brasil-reduz-o-consumo-de-agua-em-suas-fabricas/",
+  "Um dia inteiro: em média, um compacto leva 24 horas para ficar pronto na GM de São José dos Campos (Quatro Rodas, link acima).",
+  "'Centenas na fila' é conta, não número de fábrica: se cada carro leva perto de um dia e sai um por minuto, há mais de mil carros em produção ao mesmo tempo (24 h × 60 por hora = 1.440); a fala diz 'centenas' para ficar do lado seguro.",
+  "A maquete (a linha reta, as máquinas, as distâncias e os tempos de cada etapa) é ilustrativa, não está em escala. Numa fábrica de verdade a linha dá voltas, e quase toda a montagem final é feita por pessoas."
+ ],
+ "voz_guia": { "mac": "Luciana", "taxa": 190 },
+ "voz_final": { "id": "hzcQtaL2e6Qrqg03np6e", "modelo": "eleven_v4", "obs": "Lotus com o Eleven v4, uma tomada por fala pelo conector da ElevenLabs. O tempo de cada palavra vem do próprio conector (campo words)." },
+ "falas": [
+  { "id": "A1", "pausa": 0.2, "pedacos": ["Um carro tem|carro", "umas *trinta mil*|pecas", "peças.|pecas"] },
+  { "id": "A2", "pausa": 0.25, "pedacos": ["E tem fábrica|carro", "que solta|carro,fila", "*um por minuto*.|fila"] },
+  { "id": "A3", "pausa": 0.45, "pedacos": ["Como?|carro", "*Volta a fita*.|linha"] },
+  { "id": "B1", "pausa": 0.25, "pedacos": ["Tudo começa|rolo", "num *rolo de aço*,|rolo", "que dá pra uns|rolo,trezentos", "*trezentos* carros.|trezentos"] },
+  { "id": "B2", "pausa": 0.25, "pedacos": ["A *prensa* bate|prensa,chapa", "com mais de|prensa", "*mil toneladas*,|prensa", "e a chapa vira|prensa,chapa", "*porta*,|porta", "*teto*|teto", "e *capô*.|capo"] },
+  { "id": "B3", "pausa": 0.35, "pedacos": ["Os *robôs*|robos", "juntam tudo|robos,carroceria", "com uns *quatro mil*|solda,carroceria", "pontos de solda.|solda,carroceria"] },
+  { "id": "C1", "pausa": 0.3, "pedacos": ["Só que aço|carroceria", "*enferruja*.|ferrugem"] },
+  { "id": "C2", "pausa": 0.3, "pedacos": ["Então a carroceria|carroceria,tanque", "*mergulha*|carroceria,tanque", "num tanque de tinta,|tanque,carroceria", "e a *eletricidade*|eletricidade,tanque", "gruda a tinta|tinta,carroceria", "em cada cantinho.|tinta,carroceria"] },
+  { "id": "C3", "pausa": 0.3, "pedacos": ["Depois vem|carroceria", "a *cor*,|cor,carroceria", "e vai pro *forno*.|forno,carroceria"] },
+  { "id": "D1", "pausa": 0.25, "pedacos": ["Aí vem uma coisa|carroceria", "estranha:|carroceria", "*tiram as portas*,|portas,carroceria", "pra montar tudo|bancos,carroceria", "por dentro.|bancos,carroceria"] },
+  { "id": "D2", "pausa": 0.3, "pedacos": ["O *motor* sobe|motor,carroceria", "e encaixa|motor,carroceria", "por baixo.|motor,carroceria", "A fábrica chama|carroceria", "isso de *casamento*.|casamento"] },
+  { "id": "D3", "pausa": 0.25, "pedacos": ["Ganha *rodas*,|rodas", "e as portas|portas", "*voltam*.|portas,carro"] },
+  { "id": "E1", "pausa": 0.35, "pedacos": ["No fim,|carro", "uma *chuva* forte|chuva,carro", "prova que não entra|chuva,carro", "*nem uma gota*.|chuva,carro"] },
+  { "id": "E2", "pausa": 0.45, "pedacos": ["Cada carro leva|carro", "*um dia inteiro*.|carro,relogio", "Mas são *centenas*|fila", "na fila,|fila", "e todo minuto|fila,relogio", "sai *um*.|fila,carro"] },
+  { "id": "Q1", "pausa": 0, "pedacos": ["E o seu,|carro", "ia ser de que *cor*?|carro,cores", "*Comenta* aí.|carro"] }
+ ]
+}
