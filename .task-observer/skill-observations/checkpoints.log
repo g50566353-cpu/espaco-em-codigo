@@ -86,3 +86,4 @@
 2026-12-06 20:56 [espaco-em-codigo] session-start scan: files=8 parsed=8 principles=0
 2026-12-06 21:17 loaded task-observer — 2 open observations
 2026-12-06 21:17 [espaco-em-codigo] session-start scan: files=8 parsed=8 principles=0
+2026-12-06 21:18 [espaco-em-codigo] tarefa: pedido do app de iPhone repetido depois de reiniciar o worker; nada foi refeito, só a resposta e a pergunta de publicar no GitHub Pages — logado: nada novo (registros desta sessão: 0005, 0006, 0007, 0008); correções do usuário: nenhuma; incidentes: a pergunta de publicar foi cortada pelo reinício do worker (falha do ambiente, não de método; não é observação)
