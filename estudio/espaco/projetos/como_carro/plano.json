@@ -1,164 +1,2593 @@
 {
- "titulo": "E se o Sol apagasse?",
+ "titulo": "Como é feito um carro",
  "estilo": "vivo",
+ "poeira": false,
  "cauda": 1.7,
- "objetos": {
-  "sol": {
-   "corpo": "estrelaG",
-   "pos": [
-    0,
-    0,
-    0
-   ],
-   "raio": 1.6,
-   "halo": 5,
-   "marcador": true,
-   "brilho": [
-    {
-     "de": "A1:apagasse",
-     "ate": "A1.fim",
-     "para": 0.08
-    }
-   ]
-  },
-  "terra": {
-   "corpo": "terra",
-   "pos": [
-    9,
-    0,
-    4
-   ],
-   "raio": 0.45,
-   "marcador": true
-  },
-  "caminho": {
-   "tipo": "linha",
-   "de": "sol",
-   "para": "terra",
-   "cor": "#FFD166",
-   "largura": 2,
-   "opacidade": 0.5,
-   "aparece": "A2",
-   "fundo": true
-  }
- },
+ "extra": "extra.js",
+ "objetos": {},
  "planos": [
   {
    "de": "inicio",
-   "novo": "o Sol de perto, brilhando",
-   "heroi": "sol",
+   "novo": "o carro vermelho pronto, parado na saída da fábrica",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
    "camera": {
     "de": {
-     "enquadrar": [
-      "sol"
+     "alvo": [
+      0,
+      0.85,
+      18.1
      ],
-     "ocupa": 0.4,
-     "az": -20,
-     "el": 6
+     "az": -34,
+     "el": 9,
+     "dist": 11.5,
+     "mm": 35
     },
     "para": {
-     "az": -14
+     "alvo": [
+      0,
+      1.3,
+      18.1
+     ],
+     "az": -30,
+     "el": 12,
+     "dist": 15.5,
+     "mm": 35
     },
-    "curva": "meio"
-   }
+    "curva": "suave"
+   },
+   "heroi": "carro"
   },
   {
-   "de": "A1:apagasse",
-   "novo": "o Sol apaga",
-   "heroi": "sol",
+   "de": "A1.2",
+   "novo": "o carro se desmonta: as peças grandes e milhares de pecinhas voam",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
    "camera": {
     "de": {
-     "enquadrar": [
-      "sol"
+     "alvo": [
+      0,
+      1.3,
+      18.1
      ],
-     "ocupa": 0.42,
-     "az": -14,
-     "el": 6
+     "az": -30,
+     "el": 12,
+     "dist": 15.5,
+     "mm": 35
     },
     "para": {
-     "ocupa": 0.36
+     "alvo": [
+      0,
+      1.4,
+      18.1
+     ],
+     "az": -24,
+     "el": 14,
+     "dist": 17,
+     "mm": 35
     },
-    "curva": "chega"
-   }
+    "curva": "suave"
+   },
+   "heroi": "pecas"
+  },
+  {
+   "de": "A1.3",
+   "novo": "as peças paradas no ar em volta do carro: trinta mil",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.4,
+      18.1
+     ],
+     "az": -24,
+     "el": 14,
+     "dist": 17,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.0,
+      17.0
+     ],
+     "az": -28,
+     "el": 12,
+     "dist": 17.5,
+     "mm": 32
+    },
+    "curva": "suave"
+   },
+   "heroi": "pecas"
   },
   {
    "de": "A2",
-   "novo": "a Terra lá longe, ainda iluminada",
-   "heroi": "terra",
+   "novo": "as peças voltam para o lugar e o carro se fecha",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
    "camera": {
     "de": {
-     "enquadrar": [
-      "terra"
+     "alvo": [
+      0,
+      1.0,
+      17.0
      ],
-     "ocupa": 0.4,
-     "az": -60,
-     "el": 10
+     "az": -28,
+     "el": 12,
+     "dist": 17.5,
+     "mm": 32
     },
     "para": {
-     "az": -52
-    }
-   }
+     "alvo": [
+      0,
+      0.9,
+      13.5
+     ],
+     "az": -30,
+     "el": 13,
+     "dist": 21,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "carro"
   },
   {
    "de": "A2.2",
-   "novo": "a luz que ainda está no caminho",
+   "novo": "atrás dele, uma fila de carros na linha; ele sai e o próximo chega",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
    "camera": {
     "de": {
-     "enquadrar": [
-      "sol",
-      "terra"
+     "alvo": [
+      0,
+      0.9,
+      13.5
      ],
-     "ocupa": 0.6,
-     "az": 20,
-     "el": 40
+     "az": -30,
+     "el": 13,
+     "dist": 21,
+     "mm": 28
     },
     "para": {
-     "az": 26,
-     "el": 36
-    }
+     "alvo": [
+      0,
+      0.85,
+      12.0
+     ],
+     "az": -26,
+     "el": 14,
+     "dist": 23,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "carro"
+  },
+  {
+   "de": "A2.3",
+   "novo": "um carro sai a cada minuto",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.85,
+      12.0
+     ],
+     "az": -26,
+     "el": 14,
+     "dist": 23,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.9,
+      11.5
+     ],
+     "az": -22,
+     "el": 16,
+     "dist": 24,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "carro"
+  },
+  {
+   "de": "A3",
+   "novo": "a fila continua andando",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.9,
+      11.5
+     ],
+     "az": -22,
+     "el": 16,
+     "dist": 24,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.9,
+      11.0
+     ],
+     "az": -22,
+     "el": 17,
+     "dist": 24,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "carro"
+  },
+  {
+   "de": "A3:volta",
+   "novo": "a fita volta: os carros andam para trás, a fila some e a câmera sobe por cima da linha",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.9,
+      11.0
+     ],
+     "az": -22,
+     "el": 17,
+     "dist": 24,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.0,
+      -40
+     ],
+     "az": -24,
+     "el": 40,
+     "dist": 40,
+     "mm": 24
+    },
+    "curva": "parte"
+   },
+   "borrao": false
+  },
+  {
+   "de": "A3:volta+0.6",
+   "novo": "do alto, a linha inteira passa para trás e a câmera desce até o começo",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.0,
+      -40
+     ],
+     "az": -24,
+     "el": 40,
+     "dist": 40,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.5,
+      -104.6
+     ],
+     "az": -26,
+     "el": 14,
+     "dist": 9,
+     "mm": 35
+    },
+    "curva": "chega"
+   },
+   "borrao": false
+  },
+  {
+   "de": "B1",
+   "novo": "o rolo de aço no começo da linha, girando e soltando a fita",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.5,
+      -104.6
+     ],
+     "az": -26,
+     "el": 14,
+     "dist": 9,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.45,
+      -104.9
+     ],
+     "az": -36,
+     "el": 9,
+     "dist": 7.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "rolo"
+  },
+  {
+   "de": "B1.2",
+   "novo": "perto do rolo: a fita de aço correndo para a prensa",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.45,
+      -104.9
+     ],
+     "az": -36,
+     "el": 9,
+     "dist": 7.5,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      5.8,
+      -104.4
+     ],
+     "az": -58,
+     "el": 6,
+     "dist": 15.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "rolo"
+  },
+  {
+   "de": "B1.3",
+   "novo": "carrinhos dourados saem do rolo e sobem em fileiras",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      5.8,
+      -104.4
+     ],
+     "az": -58,
+     "el": 6,
+     "dist": 15.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      5.9,
+      -104.3
+     ],
+     "az": -54,
+     "el": 5,
+     "dist": 15.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "trezentos"
+  },
+  {
+   "de": "B1.4",
+   "novo": "a parede de trezentos carrinhos em cima do rolo",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      5.9,
+      -104.3
+     ],
+     "az": -54,
+     "el": 5,
+     "dist": 15.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      5.8,
+      -103.8
+     ],
+     "az": -47,
+     "el": 6,
+     "dist": 15.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "trezentos"
+  },
+  {
+   "de": "B1.4+1.0",
+   "novo": "a parede de carrinhos fica para trás e a câmera gira até a prensa",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      5.8,
+      -103.8
+     ],
+     "az": -47,
+     "el": 6,
+     "dist": 15.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.4,
+      -96
+     ],
+     "az": -22,
+     "el": 10,
+     "dist": 13.5,
+     "mm": 28
+    },
+    "curva": "parte"
+   },
+   "heroi": "trezentos"
+  },
+  {
+   "de": "B2",
+   "novo": "a prensa gigante, com a chapa de aço embaixo do martelo",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.4,
+      -96
+     ],
+     "az": -22,
+     "el": 10,
+     "dist": 13.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.3,
+      -96
+     ],
+     "az": -30,
+     "el": 5,
+     "dist": 11.5,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "prensa"
+  },
+  {
+   "de": "B2.2",
+   "novo": "a prensa de mais perto e de baixo",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.3,
+      -96
+     ],
+     "az": -30,
+     "el": 5,
+     "dist": 11.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.9,
+      -96
+     ],
+     "az": -24,
+     "el": 3,
+     "dist": 11,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "prensa"
+  },
+  {
+   "de": "B2.3",
+   "novo": "uma seta dourada em cima do martelo: mil toneladas",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.9,
+      -96
+     ],
+     "az": -24,
+     "el": 3,
+     "dist": 11,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.0,
+      -96
+     ],
+     "az": -18,
+     "el": 14,
+     "dist": 10.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "prensa"
+  },
+  {
+   "de": "B2.4",
+   "novo": "a chapa embaixo do martelo; ele desce e a chapa vira peça",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.0,
+      -96
+     ],
+     "az": -18,
+     "el": 14,
+     "dist": 10.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.85,
+      3.55,
+      -93.6
+     ],
+     "az": -20,
+     "el": 6,
+     "dist": 8.5,
+     "mm": 30
+    },
+    "curva": "suave"
+   },
+   "heroi": "prensa"
+  },
+  {
+   "de": "B2.5",
+   "novo": "a porta sobe e fica de pé na frente da prensa; depois o teto",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.85,
+      3.55,
+      -93.6
+     ],
+     "az": -20,
+     "el": 6,
+     "dist": 8.5,
+     "mm": 30
+    },
+    "para": {
+     "alvo": [
+      -0.85,
+      3.6,
+      -93.6
+     ],
+     "az": -18,
+     "el": 7,
+     "dist": 8.8,
+     "mm": 30
+    },
+    "curva": "suave"
+   },
+   "heroi": "porta"
+  },
+  {
+   "de": "B2.7",
+   "novo": "o capô completa as três peças",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.85,
+      3.6,
+      -93.6
+     ],
+     "az": -18,
+     "el": 7,
+     "dist": 8.8,
+     "mm": 30
+    },
+    "para": {
+     "alvo": [
+      -0.85,
+      3.5,
+      -93.6
+     ],
+     "az": -16,
+     "el": 9,
+     "dist": 9.6,
+     "mm": 30
+    },
+    "curva": "suave"
+   },
+   "heroi": "capo"
+  },
+  {
+   "de": "B2.7+0.37",
+   "novo": "as peças encolhem e a câmera segue pela linha até a solda",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.85,
+      3.5,
+      -93.6
+     ],
+     "az": -16,
+     "el": 9,
+     "dist": 9.6,
+     "mm": 30
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.2,
+      -82
+     ],
+     "az": -30,
+     "el": 18,
+     "dist": 13,
+     "mm": 28
+    },
+    "curva": "suave"
    }
   },
   {
-   "de": "Q1",
-   "novo": "a Terra, e a câmera continua chegando",
-   "heroi": "terra",
+   "de": "B3",
+   "novo": "a estação de solda: quatro robôs amarelos e o assoalho do carro chegando",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
    "camera": {
     "de": {
-     "enquadrar": [
-      "terra"
+     "alvo": [
+      0,
+      1.2,
+      -82
      ],
-     "ocupa": 0.34,
-     "az": -40,
-     "el": 12
+     "az": -30,
+     "el": 18,
+     "dist": 13,
+     "mm": 28
     },
     "para": {
-     "ocupa": 0.42,
-     "az": -30
+     "alvo": [
+      0,
+      1.0,
+      -82
+     ],
+     "az": -34,
+     "el": 15,
+     "dist": 11.5,
+     "mm": 28
     },
-    "curva": "meio"
+    "curva": "suave"
+   },
+   "heroi": "robos"
+  },
+  {
+   "de": "B3.2",
+   "novo": "as laterais, o teto e as portas voam e se encaixam",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.0,
+      -82
+     ],
+     "az": -34,
+     "el": 15,
+     "dist": 11.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.0,
+      -82
+     ],
+     "az": -40,
+     "el": 13,
+     "dist": 9.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "carroceria"
+  },
+  {
+   "de": "B3.3",
+   "novo": "os robôs soldam: pontos de luz laranja nas emendas",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.0,
+      -82
+     ],
+     "az": -40,
+     "el": 13,
+     "dist": 9.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.1,
+      1.05,
+      -82.1
+     ],
+     "az": -46,
+     "el": 11,
+     "dist": 8.0,
+     "mm": 32
+    },
+    "curva": "suave"
+   },
+   "heroi": "carroceria"
+  },
+  {
+   "de": "B3.4",
+   "novo": "de perto, os pontos de solda brilham e esfriam",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.1,
+      1.05,
+      -82.1
+     ],
+     "az": -46,
+     "el": 11,
+     "dist": 8.0,
+     "mm": 32
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.95,
+      -82
+     ],
+     "az": -40,
+     "el": 12,
+     "dist": 9.5,
+     "mm": 32
+    },
+    "curva": "suave"
+   },
+   "heroi": "carroceria"
+  },
+  {
+   "de": "C1",
+   "novo": "a carroceria de aço anda pela linha",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.95,
+      -82
+     ],
+     "az": -40,
+     "el": 12,
+     "dist": 9.5,
+     "mm": 32
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.95,
+      -72
+     ],
+     "az": -36,
+     "el": 10,
+     "dist": 8.5,
+     "mm": 32
+    },
+    "curva": "suave"
+   },
+   "heroi": "carroceria",
+   "borrao": false
+  },
+  {
+   "de": "C1.2",
+   "novo": "manchas de ferrugem se espalham pela lataria e o gancho desce",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.95,
+      -72
+     ],
+     "az": -36,
+     "el": 10,
+     "dist": 8.5,
+     "mm": 32
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.6,
+      -72
+     ],
+     "az": -40,
+     "el": 10,
+     "dist": 10.5,
+     "mm": 32
+    },
+    "curva": "suave"
+   },
+   "heroi": "carroceria"
+  },
+  {
+   "de": "C2",
+   "novo": "o gancho levanta a carroceria e leva até o tanque",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.6,
+      -72
+     ],
+     "az": -40,
+     "el": 10,
+     "dist": 10.5,
+     "mm": 32
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.9,
+      -62
+     ],
+     "az": -30,
+     "el": 12,
+     "dist": 12,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "carroceria",
+   "borrao": false
+  },
+  {
+   "de": "C2.2",
+   "novo": "a carroceria mergulha na tinta, com respingo",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.9,
+      -62
+     ],
+     "az": -30,
+     "el": 12,
+     "dist": 12,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.5,
+      0.95,
+      -62
+     ],
+     "az": -40,
+     "el": 8,
+     "dist": 8.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "tanque"
+  },
+  {
+   "de": "C2.4",
+   "novo": "raios saem das hastes e ligam na lataria",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.5,
+      0.95,
+      -62
+     ],
+     "az": -40,
+     "el": 8,
+     "dist": 8.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.3,
+      0.9,
+      -62
+     ],
+     "az": -42,
+     "el": 9,
+     "dist": 7.5,
+     "mm": 30
+    },
+    "curva": "suave"
+   },
+   "heroi": "eletricidade"
+  },
+  {
+   "de": "C2.5",
+   "novo": "grãos de tinta voam e grudam: a lataria fica cinza",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.3,
+      0.9,
+      -62
+     ],
+     "az": -42,
+     "el": 9,
+     "dist": 7.5,
+     "mm": 30
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.6,
+      -62
+     ],
+     "az": -36,
+     "el": 10,
+     "dist": 9.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "tinta"
+  },
+  {
+   "de": "C2.6",
+   "novo": "brilhos nos cantinhos, e a carroceria sai pingando",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.6,
+      -62
+     ],
+     "az": -36,
+     "el": 10,
+     "dist": 9.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.6,
+      -62
+     ],
+     "az": -34,
+     "el": 10,
+     "dist": 10,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "tinta"
+  },
+  {
+   "de": "C2.fim",
+   "novo": "a carroceria cinza vai para a cabine de pintura",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.6,
+      -62
+     ],
+     "az": -34,
+     "el": 10,
+     "dist": 10,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.2,
+      -41.5
+     ],
+     "az": -58,
+     "el": 14,
+     "dist": 10.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "carroceria",
+   "borrao": false
+  },
+  {
+   "de": "C3.2",
+   "novo": "robôs brancos pintam: o vermelho corre pela lataria",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.2,
+      -41.5
+     ],
+     "az": -58,
+     "el": 14,
+     "dist": 10.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.2,
+      -41.0
+     ],
+     "az": -60,
+     "el": 16,
+     "dist": 12,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "carroceria"
+  },
+  {
+   "de": "C3.3",
+   "novo": "a carroceria vermelha entra no forno, que acende",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.2,
+      -41.0
+     ],
+     "az": -60,
+     "el": 16,
+     "dist": 12,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.2,
+      -34
+     ],
+     "az": -56,
+     "el": 14,
+     "dist": 12,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "forno",
+   "borrao": false
+  },
+  {
+   "de": "D1",
+   "novo": "a carroceria sai do forno e corre até a montagem final",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.2,
+      -34
+     ],
+     "az": -56,
+     "el": 14,
+     "dist": 12,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.8,
+      1.6,
+      -6
+     ],
+     "az": -32,
+     "el": 14,
+     "dist": 13,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "carroceria",
+   "borrao": false
+  },
+  {
+   "de": "D1.2",
+   "novo": "a montagem final, com um cavalete vazio do outro lado",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.8,
+      1.6,
+      -6
+     ],
+     "az": -32,
+     "el": 14,
+     "dist": 13,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      1.2,
+      1.5,
+      -6.2
+     ],
+     "az": -34,
+     "el": 14,
+     "dist": 13,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "carroceria"
+  },
+  {
+   "de": "D1:tiram",
+   "novo": "as quatro portas saem e vão para o cavalete",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.2,
+      1.5,
+      -6.2
+     ],
+     "az": -34,
+     "el": 14,
+     "dist": 13,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.2,
+      1.1,
+      -6
+     ],
+     "az": -42,
+     "el": 16,
+     "dist": 9.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "portas"
+  },
+  {
+   "de": "D1.4",
+   "novo": "painel e bancos entram pelo vão das portas",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.2,
+      1.1,
+      -6
+     ],
+     "az": -42,
+     "el": 16,
+     "dist": 9.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.1,
+      1.3,
+      -6
+     ],
+     "az": -32,
+     "el": 22,
+     "dist": 9.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "bancos"
+  },
+  {
+   "de": "D1.5",
+   "novo": "os vidros descem e o gancho ergue o carro",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.1,
+      1.3,
+      -6
+     ],
+     "az": -32,
+     "el": 22,
+     "dist": 9.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.7,
+      -6
+     ],
+     "az": -30,
+     "el": -4,
+     "dist": 11.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "bancos"
+  },
+  {
+   "de": "D2",
+   "novo": "de baixo: o elevador sobe com o motor e os eixos",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.7,
+      -6
+     ],
+     "az": -30,
+     "el": -4,
+     "dist": 11.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.85,
+      -5.9
+     ],
+     "az": -36,
+     "el": -5,
+     "dist": 10,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "motor"
+  },
+  {
+   "de": "D2.2",
+   "novo": "o motor encaixa por baixo da carroceria",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.85,
+      -5.9
+     ],
+     "az": -36,
+     "el": -5,
+     "dist": 10,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.9,
+      -5.9
+     ],
+     "az": -40,
+     "el": -5,
+     "dist": 9.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "motor"
+  },
+  {
+   "de": "D2.3",
+   "novo": "o motor preso; o elevador desce",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.9,
+      -5.9
+     ],
+     "az": -40,
+     "el": -5,
+     "dist": 9.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.9,
+      -6
+     ],
+     "az": -34,
+     "el": 4,
+     "dist": 10.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "motor"
+  },
+  {
+   "de": "D2.4",
+   "novo": "o carro já com motor, ainda sem rodas",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.9,
+      -6
+     ],
+     "az": -34,
+     "el": 4,
+     "dist": 10.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.6,
+      -5.6
+     ],
+     "az": -28,
+     "el": 8,
+     "dist": 11,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "carroceria"
+  },
+  {
+   "de": "D2.5",
+   "novo": "duas alianças douradas: o casamento",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.6,
+      -5.6
+     ],
+     "az": -28,
+     "el": 8,
+     "dist": 11,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.6,
+      -6
+     ],
+     "az": -36,
+     "el": 10,
+     "dist": 10.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "casamento"
+  },
+  {
+   "de": "D3",
+   "novo": "as rodas entram pelos lados e o carro desce até o chão",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.6,
+      -6
+     ],
+     "az": -36,
+     "el": 10,
+     "dist": 10.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.6,
+      1.2,
+      -6
+     ],
+     "az": -32,
+     "el": 14,
+     "dist": 11.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "rodas"
+  },
+  {
+   "de": "D3.2",
+   "novo": "as portas voltam do cavalete, com vidro e maçaneta",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.6,
+      1.2,
+      -6
+     ],
+     "az": -32,
+     "el": 14,
+     "dist": 11.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.3,
+      0.9,
+      -6
+     ],
+     "az": -36,
+     "el": 10,
+     "dist": 10,
+     "mm": 32
+    },
+    "curva": "suave"
+   },
+   "heroi": "portas"
+  },
+  {
+   "de": "D3:voltam",
+   "novo": "o carro pronto no chão, e o gancho sobe vazio",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.3,
+      0.9,
+      -6
+     ],
+     "az": -36,
+     "el": 10,
+     "dist": 10,
+     "mm": 32
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.9,
+      -6
+     ],
+     "az": -36,
+     "el": 10,
+     "dist": 10,
+     "mm": 32
+    },
+    "curva": "suave"
+   },
+   "heroi": "carro"
+  },
+  {
+   "de": "E1",
+   "novo": "o carro anda sozinho até o teste de chuva",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.9,
+      -6
+     ],
+     "az": -36,
+     "el": 10,
+     "dist": 10,
+     "mm": 32
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.2,
+      7
+     ],
+     "az": -34,
+     "el": 12,
+     "dist": 11.5,
+     "mm": 32
+    },
+    "curva": "suave"
+   },
+   "heroi": "carro",
+   "borrao": false
+  },
+  {
+   "de": "E1.2",
+   "novo": "a chuva forte cai em cima do carro",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.2,
+      7
+     ],
+     "az": -34,
+     "el": 12,
+     "dist": 11.5,
+     "mm": 32
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.1,
+      7
+     ],
+     "az": -22,
+     "el": 9,
+     "dist": 8.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "chuva"
+  },
+  {
+   "de": "E1.3",
+   "novo": "de perto: a água escorre pela lataria e o banco acende por dentro",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.1,
+      7
+     ],
+     "az": -22,
+     "el": 9,
+     "dist": 8.5,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.15,
+      7.2
+     ],
+     "az": -28,
+     "el": 7,
+     "dist": 7.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "chuva"
+  },
+  {
+   "de": "E1.4",
+   "novo": "nem uma gota entra",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.15,
+      7.2
+     ],
+     "az": -28,
+     "el": 7,
+     "dist": 7.5,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.2,
+      7
+     ],
+     "az": -46,
+     "el": 8,
+     "dist": 9.5,
+     "mm": 32
+    },
+    "curva": "suave"
+   },
+   "heroi": "chuva"
+  },
+  {
+   "de": "E2",
+   "novo": "o carro sai da chuva e para embaixo do relógio",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.2,
+      7
+     ],
+     "az": -46,
+     "el": 8,
+     "dist": 9.5,
+     "mm": 32
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.6,
+      16.0
+     ],
+     "az": -40,
+     "el": 6,
+     "dist": 18,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "carro",
+   "borrao": false
+  },
+  {
+   "de": "E2.2",
+   "novo": "o ponteiro dá duas voltas e o sol e a lua passam: um dia inteiro",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.6,
+      16.0
+     ],
+     "az": -40,
+     "el": 6,
+     "dist": 18,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.7,
+      15.8
+     ],
+     "az": -20,
+     "el": 7,
+     "dist": 17.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "relogio"
+  },
+  {
+   "de": "E2.3",
+   "novo": "a câmera sobe e centenas de carros aparecem na fila",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.7,
+      15.8
+     ],
+     "az": -20,
+     "el": 7,
+     "dist": 17.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      14,
+      0,
+      -34
+     ],
+     "az": -14,
+     "el": 46,
+     "dist": 100,
+     "mm": 24
+    },
+    "curva": "suave"
    }
+  },
+  {
+   "de": "E2.4",
+   "novo": "a fila serpenteia pelo pátio: aço, depois cinza, depois cor",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      14,
+      0,
+      -34
+     ],
+     "az": -14,
+     "el": 46,
+     "dist": 100,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      5,
+      1.6,
+      -4
+     ],
+     "az": -18,
+     "el": 28,
+     "dist": 58,
+     "mm": 24
+    },
+    "curva": "parte"
+   }
+  },
+  {
+   "de": "E2.5",
+   "novo": "a câmera mergulha pela fila até a saída; o ponteiro marca cada minuto",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      5,
+      1.6,
+      -4
+     ],
+     "az": -18,
+     "el": 28,
+     "dist": 58,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      1.5,
+      2.2,
+      6.0
+     ],
+     "az": -24,
+     "el": 15,
+     "dist": 30,
+     "mm": 24
+    },
+    "curva": "chega"
+   },
+   "heroi": "relogio"
+  },
+  {
+   "de": "E2.6",
+   "novo": "sai um, e o próximo, de outra cor, passa pelo portal",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.5,
+      2.2,
+      6.0
+     ],
+     "az": -24,
+     "el": 15,
+     "dist": 30,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.2,
+      17.0
+     ],
+     "az": -33,
+     "el": 9,
+     "dist": 13.5,
+     "mm": 30
+    },
+    "curva": "suave"
+   },
+   "heroi": "carro"
+  },
+  {
+   "de": "Q1",
+   "novo": "carros de cores diferentes saindo, um por minuto",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.2,
+      17.0
+     ],
+     "az": -33,
+     "el": 9,
+     "dist": 13.5,
+     "mm": 30
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.0,
+      17.6
+     ],
+     "az": -34,
+     "el": 9,
+     "dist": 12.3,
+     "mm": 33
+    },
+    "curva": "suave"
+   },
+   "heroi": "carro"
+  },
+  {
+   "de": "Q1.2",
+   "novo": "cada um de uma cor",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.0,
+      17.6
+     ],
+     "az": -34,
+     "el": 9,
+     "dist": 12.3,
+     "mm": 33
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.9,
+      18.0
+     ],
+     "az": -34,
+     "el": 9,
+     "dist": 11.8,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "carro"
+  },
+  {
+   "de": "Q1.3",
+   "novo": "a câmera volta para o primeiro quadro e não para",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.4
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.9,
+      18.0
+     ],
+     "az": -34,
+     "el": 9,
+     "dist": 11.8,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.85,
+      18.1
+     ],
+     "az": -34,
+     "el": 9,
+     "dist": 11.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "carro"
   }
  ],
  "eventos": [
   {
-   "tipo": "pulso",
-   "nome": "luz",
-   "em": "A2.2",
-   "ate": "A2.3",
-   "de": "sol",
-   "para": "terra",
-   "cor": "#fff0c8",
-   "tamanho": 0.35
-  },
-  {
    "tipo": "som",
-   "em": "A1:apagasse",
+   "em": "A1.2",
    "nota": "grave"
   },
   {
    "tipo": "som",
-   "em": "Q1",
+   "em": "A2:solta",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "A2:solta+0.69",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "A2:solta+1.38",
+   "nota": "tique"
+  },
+  {
+   "tipo": "rebobinar",
+   "em": "A3:volta",
+   "ate": "A3.fim+0.3"
+  },
+  {
+   "tipo": "som",
+   "em": "B1.3",
    "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "B2:bate",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "B2:vira",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "B2:teto-0.24",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "B2:capo-0.24",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "tremor",
+   "em": "B2:bate",
+   "forca": 0.014,
+   "dur": 0.45
+  },
+  {
+   "tipo": "tremor",
+   "em": "B2:vira",
+   "forca": 0.01,
+   "dur": 0.4
+  },
+  {
+   "tipo": "tremor",
+   "em": "B2:teto-0.24",
+   "forca": 0.007,
+   "dur": 0.3
+  },
+  {
+   "tipo": "tremor",
+   "em": "B2:capo-0.24",
+   "forca": 0.007,
+   "dur": 0.3
+  },
+  {
+   "tipo": "som",
+   "em": "B2:mil",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "B3.3",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "C1:enferruja",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "C2:mergulha+0.25",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "C2:eletricidade",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "C3:cor",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "C3:forno",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "D1:tiram",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "D2:encaixa",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "tremor",
+   "em": "D2:encaixa",
+   "forca": 0.006,
+   "dur": 0.3
+  },
+  {
+   "tipo": "som",
+   "em": "D2:casamento",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "D3:rodas",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "D3:voltam",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "E1:chuva",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "E1:gota",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "E2:dia",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "E2:centenas",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "E2:todo",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "E2:todo+0.66",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "E2:todo+1.32",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "E2:todo+1.98",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:comenta",
+   "nota": "plim"
+  },
+  {
+   "tipo": "tremor",
+   "nome": "carro",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "pecas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "fila",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "linha",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "rolo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "trezentos",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "prensa",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "chapa",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "porta",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "teto",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "capo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "robos",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "carroceria",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "solda",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "ferrugem",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "tanque",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "eletricidade",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "tinta",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "cor",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "forno",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "portas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "bancos",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "motor",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "casamento",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "rodas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "chuva",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "relogio",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "cores",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
   }
  ]
 }

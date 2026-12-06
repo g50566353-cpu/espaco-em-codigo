@@ -44,10 +44,10 @@ O palco é uma linha reta que vem do fundo da tela para a frente. O carro anda s
 | Ideia | Dispositivo no mesmo palco |
 |---|---|
 | trinta mil peças | o carro pronto, no fim da linha, se abre em peças (portas, teto, capô, bancos, motor, rodas) e solta uma nuvem de parafusos |
-| solta um por minuto | as peças voltam, o carro anda um passo e outro aparece atrás dele, e outro, no ritmo de um relógio |
-| volta a fita | o rebobinar: a câmera corre a linha inteira de trás para a frente, passando por todas as máquinas, até o começo |
+| solta um por minuto | as peças voltam, o carro sai pelo portal e o relógio do portal aparece inteiro; a cada tique a fila atrás anda um passo |
+| volta a fita | o rebobinar: o símbolo de voltar, os carros andam de ré, e a câmera sobe bem alto e voa por cima de todas as máquinas, de trás para a frente, até o rolo do começo |
 | um rolo de aço | o rolo girando e soltando a chapa na direção da prensa |
-| dá pra uns trezentos carros | trezentos carrinhos de luz aparecem enfileirados atrás do rolo (o número vira coisa) |
+| dá pra uns trezentos carros | trezentos carrinhos dourados sobem do rolo em fileiras e formam uma parede (o número vira coisa); a câmera fica de lado, com a parede inteira no quadro até o fim de "carros", e só então gira para a prensa |
 | a prensa bate com mais de mil toneladas | a prensa desce na chapa, a câmera treme e sai faísca |
 | a chapa vira porta, teto e capô | da prensa saem as três peças, uma em cada palavra |
 | os robôs juntam tudo | o assoalho, as laterais e o teto se encontram, e os braços dos robôs chegam nas emendas |
@@ -56,20 +56,22 @@ O palco é uma linha reta que vem do fundo da tela para a frente. O carro anda s
 | mergulha num tanque de tinta | o tanque em corte, com a frente de vidro: a carroceria desce pendurada e some no líquido |
 | a eletricidade gruda a tinta | raios saem das placas do tanque, e os grãos de tinta que boiavam correm para a carroceria |
 | em cada cantinho | a lataria muda de cor por fora e por dentro (dá para ver pelos vãos das janelas) |
-| vem a cor | dois robôs sopram um leque de tinta e a cor toma a carroceria |
-| vai pro forno | o túnel de arcos com as resistências acesas; a carroceria passa por dentro |
-| tiram as portas | as quatro portas se soltam, sobem e seguem penduradas num trilho ao lado |
+| vem a cor | na cabine, os braços pintam e a cor cobre a carroceria da frente para trás; a câmera fica de lado para ver a cor andar |
+| vai pro forno | o forno de colunas com as resistências acesas em laranja; a câmera vai de lado, junto com a carroceria, até a boca do forno (de frente ela entrava no forno junto) |
+| tiram as portas | as quatro portas se soltam e vão para um suporte ao lado; toda a montagem final acontece numa estação só, para a pessoa não se perder |
 | montar tudo por dentro | painel, volante e bancos entram pelos vãos das portas |
 | o motor sobe e encaixa por baixo | a carroceria sobe pendurada; o conjunto de motor, eixos e escapamento sobe de uma plataforma e encaixa |
-| casamento | um anel dourado fecha em volta do encaixe |
+| casamento | duas alianças douradas se fecham em volta do encaixe |
 | ganha rodas | as quatro rodas rolam de cada lado e encaixam; o carro desce no chão |
 | as portas voltam | as portas descem do trilho e fecham |
 | uma chuva forte | os arcos de teste: riscos de água e respingos em cima do carro |
 | nem uma gota | por dentro, através do vidro, o banco continua seco e aceso |
-| um dia inteiro | os ponteiros do relógio do fim da linha dão as voltas de um dia |
-| centenas na fila | o quadro abre: a linha inteira cheia, e o galpão com fileiras de carros até o fundo |
-| todo minuto sai um | a cada batida do relógio a fila toda anda um passo e um carro pronto sai na frente |
-| de que cor? | o carro da frente troca de cor a cada batida, e continua trocando |
+| um dia inteiro | o ponteiro do relógio do portal dá duas voltas, e o sol e a lua passam em volta dele |
+| centenas na fila | a câmera sobe bem alto: a fila serpenteia pelo pátio em faixas, primeiro aço, depois cinza, depois cor |
+| todo minuto sai um | a câmera mergulha pela fila até o portal, com o relógio grande no quadro; a cada tique a fila anda um passo e um carro pronto sai |
+| de que cor? | cada carro que sai tem uma cor; a câmera volta para o primeiro quadro (o fim emenda no começo) e não para |
+
+Luz: o contorno (a luz azulada de trás) fica alto, a uns 50°. A 25° ele batia no capô e voltava direto para a câmera, e a lataria estourava de branco.
 
 ## Honestidade
 

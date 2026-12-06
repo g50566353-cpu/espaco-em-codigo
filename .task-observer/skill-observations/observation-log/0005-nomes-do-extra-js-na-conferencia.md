@@ -18,6 +18,7 @@ commands_verified: "run: grep -n nomesValidos estudio/espaco/ferramentas/conferi
 next_actor: review
 use_evidence:
   - 2026-12-04 used — nuvem_dados declares its 17 extra.js names (celular, foto, nuvem, predio, fibra, cabo, satelite and others) as zero-strength tremor events again, third video in a row
+  - 2026-12-06 used — como_carro declara os 28 nomes do extra.js como tremor de força zero, quarto vídeo seguido
 escalated:
 ---
 

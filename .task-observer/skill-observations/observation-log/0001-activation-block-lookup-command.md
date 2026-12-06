@@ -17,6 +17,7 @@ reference:
 commands_verified: "run: bash scripts/skill-load.sh <workspace> task-observer -> task-observer 0 open observations, exit 0"
 next_actor: review
 use_evidence:
+  - 2026-12-06 used — after a compaction the first batch carried skill-load.sh only by guessing its arguments, the block still names no command
 escalated:
 ---
 

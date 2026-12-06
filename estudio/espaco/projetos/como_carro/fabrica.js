@@ -182,48 +182,66 @@ export function criarTrilho(k, z0, z1, y = 5.15) {
   for (let z = z0 + 1.5; z <= z1 - 1; z += 9) { caixa(3.1, 3.4, 0, y + 0.26, z - 0.15, z + 0.15, m, g); caixa(0.13, 3.4, y + 0.04, y + 0.22, z - 0.1, z + 0.1, m, g); }
   return { g, y };
 }
+// O gancho segura a carroceria pelas duas pontas (frente e trás), por fora das rodas: as hastes descem em
+// x = ±1,04 e z = ±2,3 (fora do carro) e uma barra de cada ponta entra embaixo do chassi (z = ±1,92).
+// Aberto (aberto = 1), as barras recuam para baixo das hastes e o carro sai livre; alt = quanto a carroceria está levantada.
 export function criarGancho(k, yTrilho = 5.15) {
   const { THREE, mat, malha, caixa, grupo } = k;
   const g = grupo(); const mA = mat('#E0902A', { roughness: 0.5 }), mE = mat('#2A2E38', { roughness: 0.6 });
-  caixa(-0.34, 0.34, yTrilho - 0.34, yTrilho + 0.02, -0.7, 0.7, mE, g);
-  const YT = yTrilho - 0.5;
-  for (const z of [-1.3, 1.3]) { caixa(-1.08, 1.08, YT - 0.1, YT, z - 0.06, z + 0.06, mA, g); caixa(-0.06, 0.06, YT - 0.05, yTrilho - 0.3, z - 0.06, z + 0.06, mA, g); }
-  caixa(-0.06, 0.06, YT - 0.1, YT, -1.3, 1.3, mA, g);
+  caixa(-0.34, 0.34, yTrilho - 0.34, yTrilho + 0.02, -0.7, 0.7, mE, g);           // o carrinho no trilho
+  const YT = yTrilho - 0.5, ZB = 2.3, XB = 1.04;
+  caixa(-0.06, 0.06, YT, yTrilho - 0.3, -0.06, 0.06, mA, g);
+  caixa(-0.06, 0.06, YT - 0.1, YT, -ZB, ZB, mA, g);
+  for (const z of [-ZB, ZB]) caixa(-XB - 0.05, XB + 0.05, YT - 0.1, YT, z - 0.06, z + 0.06, mA, g);
   const hastes = [];
   const gh = new THREE.CylinderGeometry(0.035, 0.035, 1, 8); gh.translate(0, -0.5, 0);
-  for (const s of [-1, 1]) for (const z of [-1.3, 1.3]) { const h = malha(gh, mA, g, [s * 1.04, YT - 0.05, z]); hastes.push(h); }
-  const pes = grupo(g);
-  for (const s of [-1, 1]) for (const z of [-1.3, 1.3]) caixa(s * 0.72, s * 1.08, 0.13, 0.2, z - 0.07, z + 0.07, mA, pes);
-  const ajustar = (alt) => { pes.position.y = alt; for (const h of hastes) h.scale.y = Math.max(0.05, YT - 0.05 - (0.17 + alt)); };
-  ajustar(0);
+  for (const s of [-1, 1]) for (const z of [-ZB, ZB]) hastes.push(malha(gh, mA, g, [s * XB, YT - 0.1, z]));
+  const pes = [];
+  for (const sz of [-1, 1]) {
+    const pe = grupo(g);
+    caixa(-XB - 0.05, XB + 0.05, 0.13, 0.2, -0.07, 0.07, mA, pe);
+    const liga = [-1, 1].map((s) => caixa(s * XB - 0.05, s * XB + 0.05, 0.13, 0.2, -0.5, 0.5, mA, pe));
+    pes.push({ pe, sz, liga });
+  }
+  const ajustar = (alt, aberto = 0) => {
+    const zp = 1.92 + (ZB - 1.92) * Math.min(1, Math.max(0, aberto)), L = ZB - zp;
+    for (const { pe, sz, liga } of pes) { pe.position.set(0, alt, sz * zp); for (const l of liga) { l.scale.z = Math.max(0.001, L); l.position.z = (sz * L) / 2; } }
+    for (const h of hastes) h.scale.y = Math.max(0.05, YT - 0.1 - (0.165 + alt));
+  };
+  ajustar(0, 1);
   return { g, ajustar };
 }
-// o estrado que leva a carroceria pelo chão
+// o estrado que leva a carroceria pelo chão (curto o bastante para as barras do gancho entrarem nas pontas)
 export function criarEstrado(k) {
   const { mat, caixa, grupo } = k;
   const g = grupo(); const m = mat('#4E5C76', { roughness: 0.6 });
-  for (const s of [-1, 1]) caixa(s * 0.62, s * 0.74, 0.03, 0.2, -1.95, 1.95, m, g);
-  for (const z of [-1.6, 0, 1.6]) caixa(-0.74, 0.74, 0.05, 0.14, z - 0.08, z + 0.08, m, g);
+  for (const s of [-1, 1]) caixa(s * 0.62, s * 0.74, 0.03, 0.2, -1.7, 1.7, m, g);
+  for (const z of [-1.4, 0, 1.4]) caixa(-0.74, 0.74, 0.05, 0.14, z - 0.08, z + 0.08, m, g);
   return { g };
 }
 
 // ---------- a cabine de pintura e o forno ----------
+// a cabine é aberta nas pontas e alta: o gancho entra e sai sem cruzar viga nenhuma (as luzes ficam fora do caminho das hastes)
 export function criarCabine(k) {
   const { mat, basico, caixa, grupo } = k;
   const g = grupo(); const mB = mat('#D5DAE3', { roughness: 0.5 });
   caixa(-2.6, 2.6, 0, 0.03, -3.2, 3.2, mat('#3A4352', { roughness: 0.5 }), g);
-  for (const z of [-3.1, 3.1]) { for (const s of [-1, 1]) caixa(s * 2.5, s * 2.62, 0, 4.2, z - 0.06, z + 0.06, mB, g); caixa(-2.62, 2.62, 4.1, 4.22, z - 0.06, z + 0.06, mB, g); }
-  for (const s of [-1, 1]) caixa(s * 2.5, s * 2.62, 4.1, 4.22, -3.1, 3.1, mB, g);
-  const luz = caixa(-1.5, 1.5, 4.05, 4.12, -2.6, 2.6, basico('#F3F8FF'), g);
+  for (const z of [-3.1, 3.1]) for (const s of [-1, 1]) caixa(s * 2.5, s * 2.62, 0, 4.78, z - 0.06, z + 0.06, mB, g);
+  for (const s of [-1, 1]) caixa(s * 2.5, s * 2.62, 4.66, 4.78, -3.1, 3.1, mB, g);
+  const luz = [-1, 1].map((s) => caixa(Math.min(s * 1.25, s * 2.3), Math.max(s * 1.25, s * 2.3), 4.56, 4.62, -2.6, 2.6, basico('#F3F8FF'), g));
   return { g, luz };
 }
+// o forno: arcos com brasa por dentro; o teto tem uma fenda no meio por onde passam as hastes do gancho
 export function criarForno(k, n = 6, passo = 1.1) {
   const { THREE, mat, caixa, grupo } = k;
   const g = grupo(); const mF = mat('#2A2E37', { roughness: 0.7 });
   const mBrasa = mat('#3A1A0C', { roughness: 0.6, emissive: new THREE.Color('#FF6A1A'), emissiveIntensity: 0.25 });
   for (let i = 0; i < n; i++) { const z = (i - (n - 1) / 2) * passo;
-    for (const s of [-1, 1]) { caixa(s * 1.62, s * 1.92, 0, 2.75, z - 0.26, z + 0.26, mF, g); caixa(s * 1.55, s * 1.62, 0.2, 2.3, z - 0.2, z + 0.2, mBrasa, g); }
-    caixa(-1.92, 1.92, 2.45, 2.75, z - 0.26, z + 0.26, mF, g); caixa(-1.5, 1.5, 2.38, 2.45, z - 0.2, z + 0.2, mBrasa, g); }
+    for (const s of [-1, 1]) {
+      caixa(s * 1.62, s * 1.92, 0, 2.75, z - 0.26, z + 0.26, mF, g); caixa(s * 1.55, s * 1.62, 0.2, 2.3, z - 0.2, z + 0.2, mBrasa, g);
+      caixa(Math.min(s * 1.15, s * 1.92), Math.max(s * 1.15, s * 1.92), 2.45, 2.75, z - 0.26, z + 0.26, mF, g);
+      caixa(Math.min(s * 1.15, s * 1.55), Math.max(s * 1.15, s * 1.55), 2.38, 2.45, z - 0.2, z + 0.2, mBrasa, g);
+    } }
   return { g, mBrasa, comp: n * passo };
 }
 
@@ -244,7 +262,7 @@ export function criarElevador(k) {
 export function criarChuveiro(k) {
   const { THREE, mat, basico, malha, caixa, cil, grupo } = k;
   const g = grupo(); const mP = mat('#93A4BA', { roughness: 0.4, metalness: 0.3 });
-  const piso = malha(new THREE.PlaneGeometry(5.2, 7.6), mat('#0B1018', { roughness: 0.12 }), g, [0, 0.016, 0]); piso.rotation.x = -PI / 2;
+  const piso = malha(new THREE.PlaneGeometry(5.2, 7.6), mat('#0B1018', { roughness: 0.34 }), g, [0, 0.016, 0]); piso.rotation.x = -PI / 2;
   for (const z of [-2.4, 0, 2.4]) {
     for (const s of [-1, 1]) { cil(0.06, 3.4, 'y', mP, g, [s * 2.0, 1.7, z], 10); caixa(s * 1.93, s * 1.96, 0.3, 3.2, z - 0.03, z + 0.03, basico('#9FE6FF'), g); }
     cil(0.06, 4.1, 'x', mP, g, [0, 3.4, z], 10);
