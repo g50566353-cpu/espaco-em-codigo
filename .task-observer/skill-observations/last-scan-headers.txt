@@ -178,3 +178,45 @@ next_actor: review
 use_evidence:
 escalated:
 ---
+# 0009-web-audio-iphone-silencioso-e-gesto.md
+id: 9
+title: "Web Audio unlock rule names touchstart and omits the iPhone silent switch, so a shipped browser game played with no sound on an iPhone"
+status: open
+type: open-source
+skill: [game-universe-studio]
+proposes_skill: []
+target_file: []
+siblings_checked: "none — no family registry in this workspace (skill-families.md absent); the other installed game skills (console-sound, console-controller and the rest of console-*) are PS2Recomp tools with no browser Web Audio (their SKILL.md descriptions), so no propagation"
+area: "references/web-audio-synth-primitives.md, Production Guidelines (line 62); SKILL.md workflow step 3"
+date: 2026-12-06
+session_context: "Browser platformer built with the skill and published to GitHub Pages; the user opened it in Safari on an iPhone and reported no sound"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "run: grep -rn -i -E 'ios|safari|silent|audiosession|touchend|pointerup|interrupted|gesture' .claude/skills/game-universe-studio -> one hit, SKILL.md:16 (resume on the first user gesture), no iOS or silent-switch rule; run: grep -rn -i -E 'orientation|landscape|portrait|rotat|mobile|phone|touch' .claude/skills/game-universe-studio -> one hit, web-audio-synth-primitives.md:62 lists touchstart as an unlock event; run: node test/girar.js (Chromium, iPhone 13 emulation) -> context running after a tap with the fix; NOT RUN: a real iPhone with the silent switch on, none in the cloud container"
+next_actor: review
+use_evidence:
+escalated:
+---
+# 0010-orientacao-do-celular-fora-do-manifesto.md
+id: 10
+title: "The game manifest has no phone orientation decision, and iOS cannot lock orientation for a web game, so landscape-only was asked for after shipping"
+status: open
+type: open-source
+skill: [game-universe-studio]
+proposes_skill: []
+target_file: []
+siblings_checked: "none — no family registry in this workspace (skill-families.md absent); the console-* skills are PS2Recomp tools with no browser layout (their SKILL.md descriptions), so no propagation"
+area: "references/game-manifest-schema.md (viewport block) and the workflow before generation"
+date: 2026-12-06
+session_context: "Same browser platformer; after it was published, the user asked for it to stay in landscape on the iPhone"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "run: grep -rn -i -E 'orientation|landscape|portrait|rotat|mobile|phone|touch' .claude/skills/game-universe-studio -> no orientation field and no mobile rule (the only hit is the touchstart line 62); run: node test/girar.js -> rotated layout, pad hits, safe areas and the landscape/desktop cases pass in Chromium iPhone 13 emulation; NOT RUN: Safari on a real iPhone"
+next_actor: review
+use_evidence:
+escalated:
+---
