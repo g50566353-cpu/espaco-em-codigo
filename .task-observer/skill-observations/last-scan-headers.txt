@@ -136,3 +136,24 @@ use_evidence:
   - 2026-12-04 used — na nuvem_dados, com os portões dispensados pela pessoa, a voz final entra antes do rascunho e a voz-guia robótica não é mostrada; avisado na primeira mensagem, com a chance de trocar a voz
 escalated:
 ---
+# 0007-brilho-do-capo-achado-desligando-uma-luz-por-vez.md
+id: 7
+title: "Blown hood glare was tuned by guesswork for three rounds; switching one light off at a time found the low rim light in two renders"
+status: open
+type: open-source
+skill: [video-espaco]
+proposes_skill: []
+target_file: [.claude/skills/video-espaco/references/licoes.md]
+siblings_checked: "none — no family registry in this workspace (skill-families.md absent); the other installed video-* skills (video-animatic, video-director, video-conform) do not light 3D scenes — assumed, not read"
+area: "lighting a glossy hero object in extra.js; diagnosing render defects"
+date: 2026-12-06
+session_context: "como_carro (Como é feito um carro): the red car hood and the bare steel body showed a blown white patch at 4.2, 22, 44 and 56.6 s"
+parked_until:
+resolved:
+resolution:
+reference: "estudio/espaco/projetos/como_carro/extra.js line 73 (the rim light) and IDEIAS.md, the Luz note under the table"
+commands_verified: "run: npm run video -- quadros como_carro --t 4.2,22,44,56.6 --w 540 --h 960, once per variant (no environment map, no point light, no rim light, rim raised to 70 and to 50 units) -> the patch vanished only without the rim light or with the rim raised"
+next_actor: review
+use_evidence:
+escalated:
+---
