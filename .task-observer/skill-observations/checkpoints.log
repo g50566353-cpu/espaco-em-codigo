@@ -56,3 +56,9 @@
 2026-12-06 02:24 [espaco-em-codigo] workspace: created=none
 2026-12-06 02:24 [espaco-em-codigo] session-start scan: files=6 parsed=6 principles=0
 2026-12-06 02:24 [espaco-em-codigo] tarefa: voz final do vídeo como_carro (15 falas pelo conector ElevenLabs, Lotus no eleven_v4, baixadas, atempo 1.04, linhas.json com a voz final, fala até 56,9 s) — logado: nada novo (use_evidence na observação 0002); correções do usuário: nenhuma; incidentes: limite por minuto do plano grátis recusou 1 de 15 gerações (limite do serviço, coberto pela 0002) e a voz saiu 5% mais lenta que a do vídeo anterior (previsão de duração, coberto pela 0003)
+2026-12-06 02:55 loaded task-observer — 2 open observations
+2026-12-06 02:55 [espaco-em-codigo] workspace: created=none
+2026-12-06 02:55 [espaco-em-codigo] session-start scan: files=6 parsed=6 principles=0
+2026-12-06 12:19 loaded video-espaco — 4 open observations
+2026-12-06 12:19 [espaco-em-codigo] workspace: created=none
+2026-12-06 12:19 [espaco-em-codigo] session-start scan: files=6 parsed=6 principles=0
