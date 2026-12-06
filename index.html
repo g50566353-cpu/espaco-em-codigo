@@ -34,12 +34,22 @@ body {
   color: var(--ink); font-family: "Nunito", system-ui, sans-serif; font-weight: 700;
   -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
   touch-action: manipulation;
+  --sat: env(safe-area-inset-top); --sar: env(safe-area-inset-right); --sab: env(safe-area-inset-bottom); --sal: env(safe-area-inset-left);
 }
 #app {
   position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  padding: var(--sat) var(--sar) var(--sab) var(--sal);
   background: radial-gradient(120% 90% at 50% 0%, #17573D 0%, var(--bg) 45%, var(--bg-deep) 100%);
 }
+/* Celular em pé: o jogo continua deitado, girado 90° (no iPhone a página não consegue travar a rotação).
+   Quem joga vira o celular com a parte de baixo para a direita. As margens seguras (notch, barra de início)
+   giram junto: o lado de cima do jogo fica no lado direito da tela, e assim por diante. */
+body.rot90 { --sat: env(safe-area-inset-right); --sar: env(safe-area-inset-bottom); --sab: env(safe-area-inset-left); --sal: env(safe-area-inset-top); }
+body.rot90 #app, body.rot90 #ov {
+  top: 0; right: auto; bottom: auto; left: 0; width: var(--rw); height: var(--rh);
+  transform-origin: 0 0; transform: translateX(var(--rx)) rotate(90deg);
+}
+#vp { position: fixed; top: 0; right: 0; bottom: 0; left: 0; visibility: hidden; pointer-events: none; }
 #stage { position: relative; flex: none; border-radius: 10px; box-shadow: 0 14px 44px rgba(0, 0, 0, 0.5); background: #0B2E20; }
 body.touch #stage { border-radius: 4px; box-shadow: none; }
 #tela { display: block; width: 100%; height: 100%; border-radius: inherit; touch-action: none; }
@@ -73,7 +83,7 @@ body.touch #pad { display: flex; justify-content: space-between; }
 body.touch.padbelow #pad { position: relative; width: 100%; max-width: 620px; height: var(--padh); align-items: center; padding: 0 14px; }
 body.touch:not(.padbelow) #pad {
   position: absolute; left: 0; right: 0; bottom: 0; align-items: flex-end; pointer-events: none;
-  padding: 0 calc(10px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));
+  padding: 0 calc(10px + var(--sar)) calc(8px + var(--sab)) calc(10px + var(--sal));
 }
 #padL, #padR { display: flex; align-items: center; gap: 14px; pointer-events: auto; touch-action: none; padding: 6px; }
 #padR { gap: 18px; }
@@ -96,7 +106,7 @@ body.touch:not(.padbelow) #bFire { width: 54px; height: 54px; margin-top: -34px;
 /* Telas por cima do jogo */
 #ov {
   position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
-  padding: calc(14px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+  padding: calc(14px + var(--sat)) calc(14px + var(--sar)) calc(14px + var(--sab)) calc(14px + var(--sal));
   background: rgba(4, 20, 13, 0.42);
 }
 #ov[hidden] { display: none; }
@@ -138,17 +148,17 @@ h2 { margin: 2px 0 10px; font: 30px/1.05 "Lilita One", "Nunito", sans-serif; col
 .items { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; text-align: left; font-size: 14.5px !important; }
 .items span { display: flex; align-items: center; gap: 6px; }
 .items canvas { width: 30px; height: 30px; flex: none; }
-@media (max-height: 480px) {
-  .panel { padding: 12px 18px; }
-  .logo { font-size: 34px; }
-  .sub { margin-bottom: 8px; font-size: 14px; }
-  .btn { min-height: 42px; margin: 6px 0; font-size: 18px; }
-  .chip { min-height: 38px; }
-  .hint { display: none; }
-  h2 { font-size: 24px; }
-  .intro h2 { font-size: 34px; }
-  .panel p { margin: 5px 0; font-size: 14.5px; }
-}
+/* Tela baixa (até 480 px de altura útil, contando o jogo girado): layout() liga body.short. */
+body.short .panel { padding: 12px 18px; }
+body.short .logo { font-size: 34px; }
+body.short .sub { margin-bottom: 8px; font-size: 14px; }
+body.short .btn { min-height: 42px; margin: 6px 0; font-size: 18px; }
+body.short .btn.small { font-size: 16px; }
+body.short .chip { min-height: 38px; }
+body.short .hint { display: none; }
+body.short h2 { font-size: 24px; }
+body.short .intro h2 { font-size: 34px; }
+body.short .panel p { margin: 5px 0; font-size: 14.5px; }
 </style>
 </head>
 <body>
@@ -174,6 +184,7 @@ h2 { margin: 2px 0 10px; font: 30px/1.05 "Lilita One", "Nunito", sans-serif; col
   </div>
 </div>
 <div id="ov" hidden></div>
+<div id="vp" aria-hidden="true"></div>
 <script>
 "use strict";{
 // ===== Núcleo: constantes, utilidades, armazenamento, entrada e som =====
@@ -227,12 +238,18 @@ addEventListener('blur', () => { for (const k in kb) kb[k] = false; });
 // Toque: cada dedo vira uma tecla pelo lugar onde está; o dedo pode deslizar entre os botões.
 const ptrs = new Map();
 let padRects = null;
+// Celular em pé com o jogo deitado: o jogo inteiro gira 90° (layout() liga ROT.on e guarda em ROT.w a largura
+// da tela). Os toques chegam na coordenada da tela; toApp e rectApp trazem tudo para a coordenada do jogo.
+const ROT = { on: false, w: 0 };
+const toApp = (x, y) => (ROT.on ? { x: y, y: ROT.w - x } : { x, y });
+const rectApp = (r) => (ROT.on ? { left: r.top, right: r.bottom, top: ROT.w - r.right, bottom: ROT.w - r.left } : r);
 function padLayout() {
   const L = $('padL'), R = $('padR'), J = $('bJump'), F = $('bFire');
   if (!L || !R || !J || !F) { padRects = null; return; }
-  padRects = { L: L.getBoundingClientRect(), R: R.getBoundingClientRect(), J: J.getBoundingClientRect(), F: F.getBoundingClientRect() };
+  padRects = { L: rectApp(L.getBoundingClientRect()), R: rectApp(R.getBoundingClientRect()), J: rectApp(J.getBoundingClientRect()), F: rectApp(F.getBoundingClientRect()) };
 }
-function padHit(x, y) {
+function padHit(sx, sy) {
+  const { x, y } = toApp(sx, sy);
   if (!padRects) padLayout();
   const P = padRects;
   if (!P) return null;
@@ -289,6 +306,13 @@ function readInput() {
 const AU = { ctx: null, master: null, mus: null, fx: null, noise: null, muted: !!store.get('mudo', false) };
 const MASTER = 0.32; // pico abaixo de 0,4
 let updateMuteUI = () => {};
+// iPhone: o Web Audio obedece à chave do silencioso e fica mudo com ela ligada. Com a sessão de áudio em
+// 'playback' (o tipo de som de jogo e de música), ele toca mesmo assim. Só o Safari tem isso; nos outros
+// navegadores, nada muda.
+function audioPlayback() {
+  try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) { /* sem sessão de áudio */ }
+}
+audioPlayback();
 function unlockAudio() {
   if (!AU.ctx) {
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -302,8 +326,17 @@ function unlockAudio() {
     for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
     AU.noise = buf;
   }
-  if (AU.ctx.state === 'suspended') AU.ctx.resume().catch(() => {});
+  // O iPhone só libera o som num gesto que termina (touchend, pointerup, click) ou numa tecla; depois de uma
+  // ligação ou de trocar de app, o estado vira 'interrupted'. Então, em todo gesto, se o som não está tocando,
+  // tenta de novo, e toca um som vazio de uma amostra (o jeito antigo de destravar o áudio no Safari).
+  const st = AU.ctx.state;
+  if (st !== 'running' && st !== 'closed') {
+    audioPlayback();
+    AU.ctx.resume().catch(() => {});
+    try { const s = AU.ctx.createBufferSource(); s.buffer = AU.ctx.createBuffer(1, 1, AU.ctx.sampleRate); s.connect(AU.ctx.destination); s.start(0); } catch (e) { /* nada */ }
+  }
 }
+for (const ev of ['touchend', 'pointerup', 'click', 'keydown']) addEventListener(ev, unlockAudio, { capture: true, passive: true });
 function setMuted(m) {
   AU.muted = m; store.set('mudo', m);
   if (AU.master) AU.master.gain.setTargetAtTime(m ? 0 : MASTER, AU.ctx.currentTime, 0.02);
@@ -2143,10 +2176,19 @@ function goTitle() {
 
 // ---------- Tela e controles de toque ----------
 function layout() {
+  // Celular ou tablet em pé: o jogo gira 90° e fica deitado (o CSS de body.rot90 faz o giro).
+  // #vp mede a área que um elemento fixo cobre, que é a mesma que #app e #ov cobrem.
+  const vp = $('vp'), vw = vp.clientWidth, vh = vp.clientHeight;
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  const rot = coarse && vh > vw * 1.05, rs = document.documentElement.style;
+  if (rot) { rs.setProperty('--rw', vh + 'px'); rs.setProperty('--rh', vw + 'px'); rs.setProperty('--rx', vw + 'px'); }
+  ROT.on = rot; ROT.w = vw;
+  document.body.classList.toggle('rot90', rot);
+  document.body.classList.toggle('short', (rot ? vw : vh) <= 480);
   const app = $('app'), cs = getComputedStyle(app);
   const aw = app.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
   const ah = app.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-  const touch = touchMode || matchMedia('(pointer: coarse)').matches;
+  const touch = touchMode || coarse;
   const portrait = ah > aw * 1.05;
   const topH = portrait ? 58 : 0, padH = Math.round(clamp(ah * 0.27, 150, 230));
   let w = Math.min(aw - (touch ? 0 : 24), (ah - topH - (touch ? 0 : 24)) * VW / VH), below = false;
@@ -2167,7 +2209,7 @@ function layout() {
   requestAnimationFrame(padLayout);
 }
 addEventListener('resize', layout);
-addEventListener('orientationchange', () => setTimeout(layout, 120));
+addEventListener('orientationchange', () => { setTimeout(layout, 120); setTimeout(layout, 500); });
 $('pad').addEventListener('pointerdown', padDown, { passive: false });
 addEventListener('pointermove', padMove, { passive: false });
 addEventListener('pointerup', padUp); addEventListener('pointercancel', padUp);
@@ -2177,7 +2219,7 @@ $('bMute').addEventListener('click', (e) => { e.currentTarget.blur(); toggleMute
 updateMuteUI = () => { const b = $('bMute'); b.classList.toggle('muted', AU.muted); b.setAttribute('aria-label', AU.muted ? 'Ligar o som' : 'Desligar o som'); };
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { if (G.mode === 'play') showPause(); if (AU.ctx && AU.ctx.state === 'running') AU.ctx.suspend().catch(() => {}); }
-  else if (AU.ctx && AU.ctx.state === 'suspended') AU.ctx.resume().catch(() => {});
+  else if (AU.ctx && AU.ctx.state !== 'running' && AU.ctx.state !== 'closed') AU.ctx.resume().catch(() => {});
 });
 document.addEventListener('contextmenu', (e) => { if (e.target.closest('#pad, #stage')) e.preventDefault(); });
 
@@ -2211,7 +2253,9 @@ window.__game = {
   god(v) { G.god = !!v; },
   run(n) { for (let i = 0; i < n; i++) step(); },
   info() { const p = G.p; return { mode: G.mode, lvl: G.lvl, x: p && p.x, y: p && p.y, state: p && p.state, power: p && p.power, score: G.score, lives: G.lives, coins: G.coins, time: G.time, ents: G.ents.length, cam: G.camX }; },
-  press(k, v) { if (v && !kb[k]) tap[k] = true; kb[k] = !!v; }
+  press(k, v) { if (v && !kb[k]) tap[k] = true; kb[k] = !!v; },
+  audio() { return AU.ctx ? AU.ctx.state : 'sem contexto'; },
+  rot() { return ROT.on; }
 };
 function start(data) {
   $('bFire').appendChild(itemIcon('pimenta', 34));
