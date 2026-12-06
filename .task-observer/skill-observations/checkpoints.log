@@ -52,3 +52,7 @@
 2026-12-06 02:07 [espaco-em-codigo] workspace: created=none
 2026-12-06 02:07 [espaco-em-codigo] session-start scan: files=6 parsed=6 principles=0
 2026-12-06 02:19 [espaco-em-codigo] tarefa: carro, fatos conferidos com fonte (Toyota, Quatro Rodas, Motor1, BASF, VW), IDEIAS.md e roteiro.json de 15 falas e 782 caracteres — logado: nada novo; correções do usuário: nenhuma; incidentes: duas páginas da Toyota e duas da Jeep não abriram (404 e site fora do ar), trocadas por outras páginas oficiais, sem método a mudar
+2026-12-06 02:24 loaded task-observer — 2 open observations
+2026-12-06 02:24 [espaco-em-codigo] workspace: created=none
+2026-12-06 02:24 [espaco-em-codigo] session-start scan: files=6 parsed=6 principles=0
+2026-12-06 02:24 [espaco-em-codigo] tarefa: voz final do vídeo como_carro (15 falas pelo conector ElevenLabs, Lotus no eleven_v4, baixadas, atempo 1.04, linhas.json com a voz final, fala até 56,9 s) — logado: nada novo (use_evidence na observação 0002); correções do usuário: nenhuma; incidentes: limite por minuto do plano grátis recusou 1 de 15 gerações (limite do serviço, coberto pela 0002) e a voz saiu 5% mais lenta que a do vídeo anterior (previsão de duração, coberto pela 0003)
