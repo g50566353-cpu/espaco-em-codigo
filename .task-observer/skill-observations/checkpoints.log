@@ -69,3 +69,4 @@
 2026-12-06 13:01 [espaco-em-codigo] session-start scan: files=6 parsed=6 principles=0
 2026-12-06 13:19 loaded task-observer — 2 open observations
 2026-12-06 13:19 [espaco-em-codigo] session-start scan: files=6 parsed=6 principles=0
+2026-12-06 13:41 [espaco-em-codigo] tarefa: carro, rascunho com 0 alertas (luz de contorno, parede dos 300, mergulho até o relógio) — logado: 0007 brilho do capô achado desligando uma luz por vez; correções do usuário: nenhuma neste trecho; incidentes: um sed que comentou o scene.add(rim), pego e corrigido na hora (descuido pontual, não generaliza); o rascunho levou uns 15 min em vez de 6 (máquina, não método)
