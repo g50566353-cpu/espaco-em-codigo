@@ -1,6 +1,6 @@
 // Guarda o jogo no aparelho para ele abrir sem internet.
 // VERSAO muda sozinha a cada versão nova do jogo (o script tools/make-pwa.js calcula).
-const VERSAO = 'mico-dourado-e46e811f41';
+const VERSAO = 'mico-dourado-769337ce22';
 const ARQUIVOS = ["./","./index.html","./manifest.webmanifest","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./icons/favicon-32.png"];
 
 self.addEventListener('install', (e) => {

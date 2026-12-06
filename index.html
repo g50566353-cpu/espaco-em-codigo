@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#0F3D2B">
 <meta name="description" content="Mico Dourado: um jogo de plataforma original pelo Brasil, da Mata Atlântica ao Sambódromo.">
@@ -30,6 +30,9 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--bg-deep); }
+/* Sem zoom: o texto não cresce sozinho ao deitar o celular, e toque duplo não amplia a página. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; touch-action: manipulation; }
+button { touch-action: manipulation; }
 body {
   color: var(--ink); font-family: "Nunito", system-ui, sans-serif; font-weight: 700;
   -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
@@ -2222,6 +2225,21 @@ document.addEventListener('visibilitychange', () => {
   else if (AU.ctx && AU.ctx.state !== 'running' && AU.ctx.state !== 'closed') AU.ctx.resume().catch(() => {});
 });
 document.addEventListener('contextmenu', (e) => { if (e.target.closest('#pad, #stage')) e.preventDefault(); });
+// iPhone: nada de zoom. No Safari, dois toques rápidos no PULA ou dois dedos (um na seta, outro no PULA) viram zoom.
+// Na área do jogo (tudo dentro de #app, menos os botões de pausa e de som), o touchstart é cancelado: isso desliga
+// o zoom, a pinça e a lupa daquele toque, e os eventos de ponteiro, que movem o mico, seguem normais.
+// Nos menus: a pinça do Safari (eventos gesture*) é cancelada, e também o segundo de dois toques rápidos fora de botão.
+const touchEl = (n) => (n && n.nodeType === 3 ? n.parentElement : n);
+const inGameArea = (n) => { const el = touchEl(n); return !!(el && el.closest && el.closest('#app') && !el.closest('button')); };
+document.addEventListener('touchstart', (e) => { if (e.cancelable && inGameArea(e.target)) e.preventDefault(); }, { passive: false });
+document.addEventListener('touchmove', (e) => { if (e.cancelable && (e.touches.length > 1 || inGameArea(e.target))) e.preventDefault(); }, { passive: false });
+for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+let lastTouchEnd = -1e9;
+document.addEventListener('touchend', (e) => {
+  const quick = e.timeStamp - lastTouchEnd < 350, el = touchEl(e.target);
+  lastTouchEnd = e.timeStamp;
+  if (quick && e.cancelable && !(el && el.closest && el.closest('button'))) e.preventDefault();
+}, { passive: false });
 
 // ---------- Laço principal ----------
 let last = performance.now(), acc = 0;
