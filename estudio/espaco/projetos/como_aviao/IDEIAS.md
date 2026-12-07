@@ -69,6 +69,63 @@ O palco é uma reta: o trilho do trem chega da esquerda, a linha atravessa a fá
 | o primeiro voo | o avião corre pela pista, levanta o nariz e decola |
 | janela ou corredor | no ar, o teto fica transparente e aparecem as fileiras de poltronas: acende uma na janela, depois uma no corredor; a câmera segue o avião e não para |
 
+## Planos (o que a pessoa vê, o que entende, o que é novo)
+
+Um palco só: a linha reta da fábrica, do trilho (à esquerda) até a pista (à direita). Os planos são contínuos: cada um começa onde o anterior terminou. Gerado por `gerar_plano.py`.
+
+| plano | começa em | a pessoa vê (o que é novo) | entende |
+|---|---|---|---|
+| p01 | inicio | o avião pronto, parado na cabeceira da pista, de noite | é um avião de verdade, inteiro, pronto para voar |
+| p02 | A1.3 | o avião se desmonta: as peças grandes e milhares de pecinhas voam | ele é feito de muitas peças |
+| p03 | A2 | as peças paradas no ar em volta do avião | são centenas de milhares de peças |
+| p04 | A2.2 | milhares de pontos de prata brilham: os rebites | cada ponto é um rebite: tem tanto rebite quanto peça |
+| p05 | A3 | as peças voltam para o lugar e o avião se fecha | as peças viram um avião só |
+| p06 | A3.2 | o avião inteiro de novo, a câmera chega perto | a pergunta: como isso vira algo que voa? |
+| p07 | A3:volta | a fita volta: a câmera sobe e a linha inteira corre para trás | a história vai voltar ao começo, pela linha inteira |
+| p08 | A3:volta+1.14 | do alto, a câmera desce até o começo da linha, onde o trem chega | a linha começa no trilho, onde o corpo chega |
+| p09 | B1 | o corpo do avião, sem asas, chega deitado num vagão de trem | o corpo vem pronto de outra fábrica |
+| p10 | B1.2 | o trem anda pelo trilho até a fábrica | ele vem de trem |
+| p11 | B1.3 | o vagão com o corpo comprido chega perto | o corpo é comprido e chega sem asas |
+| p12 | B1.4 | uma linha dourada risca o trilho para trás até sumir: três mil quilômetros | a fábrica dele fica muito longe |
+| p13 | B1.5 | o trem para embaixo da primeira estação | o trem chega à primeira estação |
+| p14 | B2 | a parede do corpo some e dá para ver o vazio por dentro | o corpo é oco por dentro |
+| p15 | B2.2 | os canos aparecem do nariz para a cauda | os canos correm pelo corpo todo |
+| p16 | B2.3 | os fios dourados correm pela parede como veias | os fios correm pela parede toda |
+| p17 | B2.4 | cinquenta e oito quilômetros de fio, do nariz até a cauda | é muito fio: do nariz até a cauda, várias vezes |
+| p18 | C1 | a parede fecha e o guindaste desce o gancho | o guindaste vai pegar o corpo |
+| p19 | C1.2 | o guindaste levanta o corpo do vagão e o trem vai embora | o corpo sai do trem pelo alto |
+| p20 | C1.3 | as asas chegam pelos lados em carrinhos e encaixam no corpo | as asas são feitas à parte e encaixam no corpo |
+| p21 | C1.4 | as rodas descem e o avião é posto no chão | as rodas descem e o avião fica de pé |
+| p22 | C2 | a asa de perto, vista de cima | a asa é grossa por dentro |
+| p23 | C2.3 | a asa fica transparente e se enche de combustível, da raiz até a ponta | o combustível fica dentro da asa |
+| p24 | C2.4 | o avião sai andando com o tanque cheio | a asa cheia vai junto com o avião |
+| p25 | D1 | o guindaste traz a cauda pendurada e encaixa em cima | a cauda também chega pronta e é encaixada |
+| p26 | D2 | o avião anda até o teste do ar | o avião segue pela linha |
+| p27 | D2.2 | uma mangueira enche o avião de ar e anéis azuis correm pelo corpo | o teste enche o avião de ar |
+| p28 | D2.3 | o corpo estufa e uma barra dourada sobe: a altura de sempre | a pressão é como a de voar alto |
+| p29 | D2.5 | a barra sobe até o dobro da altura | a pressão do teste é o dobro da de sempre |
+| p30 | D2.6 | o avião todo estufado, no dobro da altura | o avião aguenta a pressão do dobro da altura |
+| p31 | D2.7 | um pontinho de luz corre pela emenda procurando vazamento | procuram vazamento ponto por ponto |
+| p32 | D2:vazamento | achou: um vazamento soprando ar | onde escapa ar, eles acham |
+| p33 | D3 | o avião anda até os motores, que esperam em carrinhos | os motores ficam esperando fora do avião |
+| p34 | D3.2 | os carrinhos levam os motores para baixo da asa | os motores chegam por baixo da asa |
+| p35 | D3.3 | os motores sobem e travam embaixo da asa: entram por último | os motores são a última peça |
+| p36 | D4 | o avião completo, ainda sem pintura, sai da estação | o avião está montado |
+| p37 | D4.2 | catorze luzes no chão: cada uma é um dia | cada luz é um dia de montagem |
+| p38 | D4.3 | treze luzes acesas: menos de duas semanas | tudo isso em menos de duas semanas |
+| p39 | E1 | o avião verde entra no arco de pintura | a pintura vem depois de montar |
+| p40 | E1.2 | jatos de tinta pintam o avião do nariz para a cauda | a tinta cobre o avião do nariz à cauda |
+| p41 | E1.3 | o avião sai do arco branco e azul | o avião sai pintado |
+| p42 | E2 | o avião pronto anda até a cabeceira da pista | o avião pronto vai para a pista |
+| p43 | E2.2 | o avião para na pista, igual ao primeiro quadro | é o mesmo avião do primeiro quadro |
+| p44 | E2.3 | o avião acelera pela pista e decola | ele voa pela primeira vez |
+| p45 | E2.4 | o avião sobe e recolhe as rodas | o primeiro voo é um teste |
+| p46 | E2.5 | o avião voando, ganhando altura | só depois do teste ele é entregue |
+| p47 | Q1 | o teto some e aparecem as poltronas | por dentro, as poltronas |
+| p48 | Q1.2 | a poltrona da janela acende em dourado | a da janela |
+| p49 | Q1.3 | a poltrona do corredor acende em azul | a do corredor |
+| p50 | Q1.4 | a câmera continua voando com o avião | a pergunta fica aberta enquanto o avião voa |
+
 ## Honestidade
 
 - A maquete não está em escala: a linha reta, as estações, as distâncias, a velocidade do avião e o tempo de cada etapa são ilustrativos.

@@ -21,6 +21,7 @@ use_evidence:
   - 2026-12-03 used — dia_mais_longo refeito com o eleven_v4 a pedido da pessoa; o mesmo texto na mesma voz Lotus deu 57,65 s de fala contra 46,4 s no eleven_multilingual_v2 (24% mais lento), e foi preciso atempo 1,10 para o vídeo caber em 60 s; a previsão de duração tem de ser feita por modelo, não só por voz
   - 2026-12-04 used — roteiro da nuvem_dados medido antes da voz paga pelo ritmo que o eleven_v4 mostrou no dia_mais_longo (uns 15,35 caracteres por segundo); 782 caracteres e 4,95 s de pausas dão uns 56 s, dentro dos 45 a 60 s sem esticar a voz
   - 2026-12-06 used — como_carro medido antes da voz paga pelo ritmo do eleven_v4 na voz Lotus (15,2 caracteres por segundo); 782 caracteres e 4,25 s de pausas dão uns 57,5 s, dentro dos 45 a 60 s
+  - 2026-12-07 used — como_aviao, eleven_v4 Lotus against the guide voice line by line ran 16 to 25 percent longer on 4 of 6 lines and equal on 2, so the error has either sign; every shot is tied to word references, which re-time when the final voice lands
 escalated:
 ---
 

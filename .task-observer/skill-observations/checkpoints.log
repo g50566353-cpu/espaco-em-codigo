@@ -133,3 +133,11 @@
 2026-12-07 15:22 loaded unity-csharp-scripting — 0 open observations
 2026-12-07 15:33 loaded video-espaco — 5 open observations
 2026-12-07 15:41 [espaco-em-codigo] checkpoint (pedido da Unity, pulo duplo 2D com coyote e altura variável: interrompido pela pessoa antes da entrega, nenhum script entregue): registrada 0019 "o núcleo do platformer só renova o coyote time sem velocidade para cima, o que também trava o pulo do chão ao subir rampa ou plataforma que sobe"; 0016 ganhou linha de uso (o cd para ler as notas mudou o cwd do host de novo; os comandos levavam cd para a raiz). Correções da pessoa: nenhuma. Incidente sem nota nova: sem compilador C# no ambiente, o script não seria compilado (já coberto pela 0008).
+2026-12-07 16:03 loaded task-observer — 4 open observations
+2026-12-07 16:03 loaded video-espaco — 5 open observations
+2026-12-07 16:03 [espaco-em-codigo] session-start scan: files=19 parsed=19 principles=0
+2026-12-07 16:37 loaded task-observer — 4 open observations
+2026-12-07 16:38 [espaco-em-codigo] session-start scan: files=19 parsed=19 principles=0
+2026-12-07 17:48 loaded task-observer — 4 open observations
+2026-12-07 17:48 loaded video-espaco — 7 open observations
+2026-12-07 17:48 [espaco-em-codigo] session-start scan: files=21 parsed=21 principles=0
