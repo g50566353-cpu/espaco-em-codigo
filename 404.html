@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Página não encontrada</title>
+<script>
+  // O GitHub Pages usa esta página para qualquer endereço que não existe.
+  // Dentro da loja (supripav/), abre a página de erro da própria loja, com o menu e o WhatsApp dela.
+  (function () {
+    var p = location.pathname, erroLoja = '/espaco-em-codigo/supripav/404.html';
+    if (p.indexOf('/espaco-em-codigo/supripav/') === 0 && p !== erroLoja) location.replace(erroLoja);
+  })();
+</script>
+<style>
+  :root { color-scheme: light dark; --fundo: #ffffff; --texto: #1d1d1b; --link: #0b57d0; }
+  @media (prefers-color-scheme: dark) { :root { --fundo: #161616; --texto: #f2f2f2; --link: #8ab4f8; } }
+  body { margin: 0; background: var(--fundo); color: var(--texto); font: 18px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 34rem; margin: 0 auto; padding: 64px 16px; }
+  h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 12px; }
+  a { color: var(--link); }
+  li { margin: 8px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Página não encontrada</h1>
+  <p>Este endereço não existe. Confira se ele foi digitado certo ou abra uma destas páginas:</p>
+  <ul>
+    <li><a href="/espaco-em-codigo/">Jogo Mico Dourado</a></li>
+    <li><a href="/espaco-em-codigo/supripav/">Loja Supripav</a></li>
+  </ul>
+</main>
+</body>
+</html>

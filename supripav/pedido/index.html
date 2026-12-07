@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR" class="sem-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meu pedido | Supripav</title>
+<meta name="description" content="Confira as ferramentas do seu pedido e envie a lista pelo WhatsApp. A Supripav responde com o valor e o prazo, e você paga com PIX ou cartão de crédito.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#FF914C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Supripav">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Meu pedido | Supripav">
+<meta property="og:description" content="Confira as ferramentas do seu pedido e envie a lista pelo WhatsApp. A Supripav responde com o valor e o prazo, e você paga com PIX ou cartão de crédito.">
+<meta property="og:url" content="https://g50566353-cpu.github.io/espaco-em-codigo/supripav/pedido/">
+<meta property="og:image" content="https://g50566353-cpu.github.io/espaco-em-codigo/supripav/img/og/inicio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Supripav: ferramentas para asfalto, obra e limpeza urbana">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../icone-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/montserrat-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css?v=d2153910c2">
+<script>document.documentElement.className='com-js'</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://g50566353-cpu.github.io/espaco-em-codigo/supripav/"},{"@type":"ListItem","position":2,"name":"Meu pedido","item":"https://g50566353-cpu.github.io/espaco-em-codigo/supripav/pedido/"}]}</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="container topo__barra">
+    <a class="topo__marca" href="../"><img src="../img/logo-supripav-1x.png" srcset="../img/logo-supripav-1x.png 1x, ../img/logo-supripav.png 2x" width="299" height="169" alt="Supripav, página inicial"></a>
+    <button class="topo__menu" type="button" aria-expanded="false" aria-controls="menu"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+    <nav class="topo__nav" id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="../ferramentas/">Ferramentas</a></li>
+        <li><a href="../#cases">Cases e kits</a></li>
+        <li><a href="../#duvidas">Dúvidas</a></li>
+        <li><a href="../onde-estamos/">Onde estamos</a></li>
+      </ul>
+    </nav>
+    <a class="topo__pedido" href="../pedido/" aria-current="page"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8.5h14l-1.2 11.5H6.2z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg><span class="topo__pedido-texto">Meu pedido</span> <span class="contador" data-contador-pedido aria-hidden="true">0</span><span class="so-leitor" data-contador-leitor>0 itens no pedido</span></a>
+  </div>
+</header>
+<main id="conteudo">
+<div class="container"><nav class="trilha" aria-label="Você está aqui"><ol><li><a href="../">Início</a></li><li><span aria-current="page">Meu pedido</span></li></ol></nav></div>
+<div class="container">
+  <div class="cabeca-pagina">
+    <h1>Meu pedido</h1>
+    <p>Confira as ferramentas e envie a lista pelo WhatsApp. A gente responde em até 30 minutos, em horário comercial, com o valor e o prazo.</p>
+  </div>
+  <div class="pedido">
+    <section aria-labelledby="titulo-itens">
+      <h2 class="so-leitor" id="titulo-itens" tabindex="-1">Ferramentas no pedido</h2>
+      <div class="vazio" data-pedido-vazio>
+        <p><strong>Seu pedido está vazio.</strong></p>
+        <p>Escolha as ferramentas no catálogo e toque em Adicionar ao pedido.</p>
+        <a class="botao botao--principal" href="../ferramentas/">Ver as ferramentas</a>
+      </div>
+      <ul class="itens" data-pedido-itens hidden></ul>
+      <dl class="resumo" data-pedido-resumo hidden></dl>
+    </section>
+    <section class="caixa" aria-labelledby="titulo-enviar" data-pedido-caixa hidden>
+      <h2 id="titulo-enviar">Enviar o pedido</h2>
+      <form class="form" data-pedido-form novalidate>
+        <label for="nome">Seu nome</label>
+        <input id="nome" name="nome" type="text" autocomplete="name" required aria-describedby="erro-nome">
+        <p class="erro" id="erro-nome" hidden>Digite o seu nome para a gente saber com quem fala.</p>
+        <label for="empresa">Empresa ou obra <span class="opcional">(opcional)</span></label>
+        <input id="empresa" name="empresa" type="text" autocomplete="organization">
+        <fieldset>
+          <legend>Como você quer receber?</legend>
+          <div class="escolha">
+            <label><input type="radio" name="entrega" value="retirar" checked> Retirar com a gente</label>
+            <label><input type="radio" name="entrega" value="receber"> Receber no endereço</label>
+          </div>
+        </fieldset>
+        <div data-campo-endereco hidden>
+          <label for="endereco">Endereço de entrega</label>
+          <textarea id="endereco" name="endereco" rows="2" autocomplete="street-address" aria-describedby="erro-endereco"></textarea>
+          <p class="erro" id="erro-endereco" hidden>Digite o endereço com rua, número e bairro.</p>
+        </div>
+        <fieldset>
+          <legend>Como você quer pagar?</legend>
+          <div class="escolha">
+            <label><input type="radio" name="pagamento" value="pix" checked> PIX</label>
+            <label><input type="radio" name="pagamento" value="cartao" aria-describedby="nota-cartao"> Cartão de crédito</label>
+          </div>
+          <p class="nota" id="nota-cartao" data-nota-cartao hidden>A gente manda o link de pagamento no WhatsApp, junto com o valor. Você paga na página segura da empresa de pagamento: o site não pede os dados do cartão.</p>
+        </fieldset>
+        <label for="obs">Observações <span class="opcional">(opcional)</span></label>
+        <textarea id="obs" name="obs" rows="3" placeholder="Ex.: preciso para sexta-feira"></textarea>
+        <div class="botoes-pedido">
+          <button class="botao botao--wa botao--largo" type="submit"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.3 19.7l1.2-3.7a8.3 8.3 0 1 1 3.2 3z"/><path d="M9.4 8.5c.3-.5 1-.5 1.3 0l.6 1.3c.1.3 0 .6-.2.8l-.4.4c.5 1 1.3 1.8 2.3 2.3l.4-.4c.2-.2.5-.3.8-.2l1.3.6c.5.3.5 1 0 1.3-.7.5-1.7.7-2.6.3a7.4 7.4 0 0 1-3.8-3.8c-.4-.9-.2-1.9.3-2.6z" fill="currentColor" stroke="none"/></svg>Enviar pelo WhatsApp</button>
+        </div>
+        <p class="nota">O WhatsApp abre com a mensagem pronta: você confere e toca em enviar. Os seus dados vão só nessa mensagem; o site não manda nada para outro lugar.</p>
+      </form>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="rodape">
+  <div class="container">
+    <div class="rodape__contato">
+      <a class="email" href="mailto:comercial.supripav@gmail.com"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>comercial.supripav@gmail.com</a>
+      <a class="fone" href="tel:+5531996479000"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.2 4h3.1l1.8 4.6-2.3 1.5a11.5 11.5 0 0 0 6.1 6.1l1.5-2.3 4.6 1.8v3.1a2 2 0 0 1-2.2 2A16.3 16.3 0 0 1 3.2 6.2 2 2 0 0 1 5.2 4z"/></svg>(31) 99647-9000</a>
+    </div>
+    <ul class="rodape__links">
+      <li><a href="../ferramentas/">Ferramentas</a></li>
+      <li><a href="../pedido/">Meu pedido</a></li>
+      <li><a href="../pagar-com-pix/">Pagar com PIX</a></li>
+      <li><a href="../pagar-com-cartao/">Pagar com cartão</a></li>
+      <li><a href="../onde-estamos/">Onde estamos</a></li>
+      <li><a href="../politica-de-privacidade/">Política de privacidade</a></li>
+    </ul>
+    <div class="rodape__base">
+      <p>Supripav, CNPJ 62.432.320/0001-78</p>
+      <p>© 2026 Supripav. Ferramentas para asfalto, obra e limpeza urbana.</p>
+    </div>
+  </div>
+</footer>
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+<script>window.SUPRIPAV={"raiz":"../","pagina":"pedido","wa":"5531996479000","ga4":"","resposta":"em até 30 minutos, em horário comercial","pix":{"chave":"62432320000178","nome":"SUPRIPAV","cidade":"BELO HORIZONTE"}}</script>
+<script src="../js/catalogo.js?v=c01e54db5f"></script>
+<script src="../js/site.js?v=70122cbced" defer></script>
+</body>
+</html>

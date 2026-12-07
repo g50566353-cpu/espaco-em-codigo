@@ -1,0 +1,10 @@
+# Supripav: regras para os robôs de busca
+User-agent: *
+Allow: /
+# As páginas de pedido, obrigado, PIX e cartão têm "noindex" no próprio HTML. Elas ficam liberadas
+# para o robô conseguir ler esse aviso; aqui só bloqueamos as variações com parâmetros.
+Disallow: /*?busca=
+Disallow: /*?valor=
+Disallow: /*?pedido=
+
+Sitemap: https://g50566353-cpu.github.io/espaco-em-codigo/supripav/sitemap.xml
