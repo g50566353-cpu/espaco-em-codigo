@@ -46,3 +46,17 @@
 2026-12-06 21:52 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 8 parsed 8 3 review=last never, marker absent 6 staged=none 7 log=8 entries; 4-5 appended by the session
 2026-12-06 21:52 [espaco-em-codigo] session start 4-5: activation=CLAUDE.md block present (template v3.13.0, skill version 3.13.0, same stamp) concurrency=one file per observation, no shared file to guard
 2026-12-06 22:03 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 10 parsed 10 3 review=last never, marker absent 6 staged=none 7 log=10 entries; 4-5 appended by the session
+2026-12-06 23:29 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 12 parsed 12 3 review=last never, marker absent 6 staged=none 7 log=12 entries; 4-5 appended by the session
+2026-12-06 23:29 [espaco-em-codigo] session start 4-5: activation=CLAUDE.md block present (template v3.13.0, skill version 3.13.0, same stamp) concurrency=one file per observation, no shared file to guard
+2026-12-06 23:45 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 12 parsed 12 3 review=last never, marker absent 6 staged=none 7 log=12 entries; 4-5 appended by the session
+2026-12-06 23:45 [espaco-em-codigo] session start 4-5: activation=ok (bloco do CLAUDE.md com o carimbo v3.13.0, igual ao modelo) concurrency=ok (um arquivo por observação; retomada após compactação)
+2026-12-07 00:06 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 12 parsed 12 3 review=last never, marker absent 6 staged=none 7 log=12 entries; 4-5 appended by the session
+2026-12-07 00:06 [espaco-em-codigo] session start 4-5: activation=ok (CLAUDE.md block stamped template of v3.13.0, installed 3.13.0; after compaction) concurrency=ok (one file per observation)
+2026-12-07 00:23 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 12 parsed 12 3 review=last never, marker absent 6 staged=none 7 log=12 entries; 4-5 appended by the session
+2026-12-07 00:23 [espaco-em-codigo] session start 4-5: activation=ok (CLAUDE.md block stamped template v3.13.0, current; re-run after compaction) concurrency=ok (one file per observation, no shared file)
+2026-12-07 00:34 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 13 parsed 13 3 review=last never, marker absent 6 staged=none 7 log=13 entries; 4-5 appended by the session
+2026-12-07 00:37 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 13 parsed 13 3 review=last never, marker absent 6 staged=none 7 log=13 entries; 4-5 appended by the session
+2026-12-07 00:37 [espaco-em-codigo] session start 4-5: activation=ok (CLAUDE.md block, template stamp v3.13.0, matches the installed skill; re-run after a compaction) concurrency=ok (one session; each observation is its own file)
+2026-12-07 00:51 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 15 parsed 15 3 review=last never, marker absent 6 staged=none 7 log=15 entries; 4-5 appended by the session
+2026-12-07 00:52 [espaco-em-codigo] session start 4-5: activation=CLAUDE.md block present, stamp v3.13.0 matches the template concurrency=one file per observation, nothing to guard (re-run after compaction)
+2026-12-07 00:59 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 16 parsed 16 3 review=last never, marker absent 6 staged=none 7 log=16 entries; 4-5 appended by the session

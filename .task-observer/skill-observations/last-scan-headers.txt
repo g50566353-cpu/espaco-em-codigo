@@ -220,3 +220,129 @@ next_actor: review
 use_evidence:
 escalated:
 ---
+# 0011-scan-cortado-por-grep-e-sed.md
+id: 11
+title: "The session-start scan output was piped through grep and sed in a chained command, although the rule says to read it whole"
+status: open
+type: open-source
+skill: [task-observer]
+proposes_skill: []
+target_file: []
+siblings_checked: "none — no family registry in this workspace (skill-families.md absent); task-observer has no siblings installed"
+area: "SKILL.md Session Start Protocol step 2 (never cut the scan output), applied to a --brief re-run"
+date: 2026-12-06
+session_context: "Re-checking the log after writing two observations; the brief scan was chained after ls and git diff in one Bash call and the whole chain was piped through grep -v and sed -n to cap its length"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "run: bash session-start-scan.sh --brief <workspace> piped to grep -v '^$' and sed -n '1,40p' -> the end-of-scan line and all 10 entries came through, only blank lines were removed; nothing was lost this time"
+next_actor: review
+use_evidence:
+escalated:
+---
+# 0012-zoom-do-safari-nos-botoes-do-jogo.md
+id: 12
+title: "Nothing in the game skill blocks Safari's double-tap and pinch zoom, so pressing the on-screen buttons zoomed the page on an iPhone"
+status: open
+type: open-source
+skill: [game-universe-studio]
+proposes_skill: []
+target_file: []
+siblings_checked: "none — no family registry in this workspace (skill-families.md absent); the console-* skills are PS2Recomp tools with no browser touch input (their SKILL.md descriptions), so no propagation"
+area: "SKILL.md workflow (no phone checks before shipping) and references (no touch-input rules); same gap as observations 0009 and 0010"
+date: 2026-12-06
+session_context: "Same browser platformer, played in Safari on an iPhone; the user reported that pressing a button sometimes zoomed the page"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "run: grep -rn -i -E 'zoom|user-scalable|touch-action|gesture|preventdefault' .claude/skills/game-universe-studio -> one hit, SKILL.md:16 (the audio first user gesture), no zoom or touch rule; run: node test/zoom.js (Chromium, iPhone 13 portrait and landscape) -> the new build passes all 25 checks; on the previously published build only the viewport and touchstart-cancel checks fail, and Chromium never zoomed either build, so the zoom itself was NOT reproduced; NOT RUN: Safari on a real iPhone"
+next_actor: review
+use_evidence:
+escalated:
+---
+# 0013-rotulo-renomeado-sem-varredura.md
+id: 13
+title: "A renamed button kept its old name in FAQ copy stored in a data file, because the same-name rule has no rename sweep"
+status: open
+type: open-source
+skill: [frontend-design, ux-copy]
+proposes_skill: []
+target_file: []
+siblings_checked: "none — no family registry in this workspace (skill-families.md absent); ux-copy added (SKILL.md:30 states the same consistency principle, no rename step); copy-editing excluded — assumed (prose editing, no interface controls)"
+area: "frontend-design SKILL.md, the writing section (line 67, 'An action keeps the same name through the whole flow'); ux-copy SKILL.md principle 3 (line 30, 'Same terms for the same things everywhere')"
+date: 2026-12-07
+session_context: "Static sales site built from a template script plus a JSON data file; adding a second payment method meant re-reading the FAQ"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "run: grep -n -i -E 'same name|rename|consisten|vocabulary|label' frontend-design/SKILL.md -> line 67 holds the rule, no step for renames; run: same grep on ux-copy/SKILL.md -> line 30 'Consistent', no step for renames; run: grep -rn '<old label>' src tools dist after the fix -> 0; run: each label quoted in copy checked against the generated buttons -> all match"
+next_actor: review
+use_evidence:
+escalated:
+---
+# 0014-a11y-audit-flags-inexistentes.md
+id: 14
+title: "The accessibility skill documents script flags that do not exist, so its documented commands fail and its Verify phase has no baseline option"
+status: open
+type: open-source
+skill: [a11y-audit]
+proposes_skill: []
+target_file: []
+siblings_checked: "none — no family registry in this workspace (skill-families.md absent); nearest installed skill accessibility-review (design plugin) excluded — its folder holds only SKILL.md and no scripts (ls), so a script-flag drift cannot apply to it"
+area: "a11y-audit SKILL.md Quick Start, Three-Phase Workflow and Tools Reference, for scripts/contrast_checker.py and scripts/a11y_scanner.py"
+date: 2026-12-07
+session_context: "Final accessibility check of a static store site built in a cloud session; the site's color pairs were checked with the command the skill documents"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "run: contrast_checker.py --fg '#333333' --bg '#FFFFFF' -> error, unrecognized arguments --fg --bg; run: contrast_checker.py -h -> positional foreground background, --suggest COLOR, --batch CSS_FILE, --json, --demo, --sample; run: a11y_scanner.py -h -> path, --json, --format {text,json}, --severity; run: grep -n on SKILL.md for the documented flags -> lines 58, 61, 79, 89, 140-147 and 156-162 name flags the scripts lack"
+next_actor: review
+use_evidence:
+escalated:
+---
+# 0015-a11y-scanner-pulo-so-em-ingles.md
+id: 15
+title: "The accessibility scanner flags every non-English page for a missing skip link, and reads CSS files as pages"
+status: open
+type: open-source
+skill: [a11y-audit]
+proposes_skill: []
+target_file: []
+siblings_checked: "none — no family registry in this workspace (skill-families.md absent); nearest installed skill accessibility-review (design plugin) excluded — its folder holds only SKILL.md and no scanner (ls), so the rule cannot apply to it"
+area: "a11y-audit scripts/a11y_scanner.py: the landmark-no-skip-link rule (lines 231-236) and the file filter that sends .css files to the page-level landmark rules"
+date: 2026-12-07
+session_context: "Final accessibility check of a 52-page static store site written in Portuguese, built in a cloud session"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "run: grep -n -i skip a11y_scanner.py -> line 232 re.search(r'skip.{0,10}(nav|main|content)', content, re.I); run: a11y_scanner.py on the built site -> 57 SERIOUS landmark-no-skip-link, one of them on css/site.css, plus landmark-no-main and landmark-no-nav on the same CSS file; run: a find and grep over the 52 pages -> every page has the skip anchor to #conteudo and a main element with id conteudo, 0 missing"
+next_actor: review
+use_evidence:
+escalated:
+---
+# 0016-rotulo-da-sessao-vem-do-cwd.md
+id: 16
+title: "The session label comes from the shell's current directory, so a cd into the skill folder that the host keeps relabels the project's trace lines"
+status: open
+type: open-source
+skill: [task-observer]
+proposes_skill: []
+target_file: []
+siblings_checked: "none — no family registry in this workspace (skill-families.md absent); task-observer has no siblings installed"
+area: "Session-start trace labels: references/observation-log.md (Workspace creation, last line), scripts/session-start-scan.sh lines 697 and 713, scripts/set-fields.sh line 297, and the --pairing check that groups per day and label"
+date: 2026-12-07
+session_context: "Re-running the Session Start Protocol after a compaction in a cloud Claude Code session; reading the skill's references with a cd into the skill directory moved the host's working directory there, twice, before trace commands"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "run: grep -n 'PWD##' references/*.md scripts/*.sh -> observation-log.md:87, session-start-scan.sh:697 and 713, set-fields.sh:297; run: grep -n -i -E 'persist.{0,40}(cd|cwd|directory)' references/environments.md references/observation-scan.md SKILL.md -> only environments.md 331 and 434, about persistence directories, nothing on a shell cwd the host keeps; run: the workspace-creation command prefixed with cd to the project root -> the trace line carried the project's label, created=none"
+next_actor: review
+use_evidence:
+escalated:
+---

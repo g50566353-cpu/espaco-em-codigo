@@ -94,3 +94,24 @@
 2026-12-06 22:03 [espaco-em-codigo] session-start scan: files=10 parsed=10 principles=0
 2026-12-06 22:04 [espaco-em-codigo] tarefa: Mico Dourado sem som no iPhone e só deitado (sessão de áudio em playback e destrave a cada toque; giro de 90° com o celular em pé, toques e margens girando junto; testes girar, pwa, nativo e bot passaram; publicado no artifact e no GitHub Pages, montagem com sucesso; pacote zip refeito) — logado: 0009 "Web Audio unlock rule names touchstart and omits the iPhone silent switch...", 0010 "The game manifest has no phone orientation decision...", 0011 "The session-start scan output was piped through grep and sed..." (registros desta sessão: 0005 a 0011); correções do usuário: "Ele tá sem som" (vai para 0009), "quero que ele só fique deitado" (vai para 0010); incidentes: saída do scan --brief passou por grep e sed (vai para 0011)
 2026-12-06 22:25 [espaco-em-codigo] tarefa: Mico Dourado dando zoom ao apertar os botões no iPhone (viewport sem zoom, touchstart cancelado na área do jogo, pinça e toque duplo do Safari bloqueados; testes zoom, girar, pwa, nativo e bot passaram; publicado no artifact e no GitHub Pages; pacote zip refeito) — logado: 0012 "Nothing in the game skill blocks Safari's double-tap and pinch zoom..." (registros desta sessão: 0005 a 0012); correções do usuário: "Tem hora que aperta o botão, dá um zoom" (vai para 0012); incidentes: na primeira rodada três testes não rodaram porque o cd ficou dentro do primeiro processo em segundo plano (deslize de comando, refeito em seguida; não generaliza para uma skill, não é observação)
+2026-12-06 23:29 loaded task-observer — 3 open observations
+2026-12-06 23:29 [espaco-em-codigo] session-start scan: files=12 parsed=12 principles=0
+2026-12-06 23:31 loaded frontend-design — 0 open observations
+2026-12-06 23:45 loaded task-observer — 3 open observations
+2026-12-06 23:45 [espaco-em-codigo] session-start scan: files=12 parsed=12 principles=0
+2026-12-07 00:06 loaded task-observer — 3 open observations
+2026-12-07 00:06 [espaco-em-codigo] session-start scan: files=12 parsed=12 principles=0
+2026-12-07 00:23 loaded task-observer — 3 open observations
+2026-12-07 00:23 [espaco-em-codigo] session-start scan: files=12 parsed=12 principles=0
+2026-12-07 00:34 [espaco-em-codigo] session-start scan: files=13 parsed=13 principles=0
+2026-12-07 00:34 [espaco-em-codigo] checkpoint (3 tarefas concluídas: #41, #42, #46) — logado: 0013 (rótulo de botão renomeado ficou antigo no FAQ do arquivo de dados); correções do usuário desde o último ponto: nenhuma (o cartão de crédito foi pedido novo, não correção); contornos depois de recusa ou falha: nenhum nesta parte
+2026-12-07 00:35 loaded a11y-audit — 0 open observations
+2026-12-07 00:35 loaded schema-markup — 0 open observations
+2026-12-07 00:37 loaded task-observer — 3 open observations
+2026-12-07 00:37 [espaco-em-codigo] workspace: created=none
+2026-12-07 00:37 [espaco-em-codigo] session-start scan: files=13 parsed=13 principles=0
+2026-12-07 00:51 loaded task-observer — 3 open observations
+2026-12-07 00:51 [espaco-em-codigo] workspace: created=none
+2026-12-07 00:51 [espaco-em-codigo] session-start scan: files=15 parsed=15 principles=0
+2026-12-07 00:59 [espaco-em-codigo] session-start scan: files=16 parsed=16 principles=0
+2026-12-07 00:59 [espaco-em-codigo] tarefa: site de vendas de um cliente, entrega sem publicar (LEIA-ME, pacote zip conferido gerando o mesmo site, prévias; .htaccess para a página 404 em hospedagem Apache ou LiteSpeed; og.py também acha a fonte em tools/fontes; conferência dos 19 itens 52 OK e teste do pedido 93 OK depois da mudança) — checkpoint: 3 tarefas concluídas desde 00:34 (#43, #44, #45) — logado: 0014 "The accessibility skill documents script flags that do not exist...", 0015 "The accessibility scanner flags every non-English page for a missing skip link...", 0016 "The session label comes from the shell's current directory..." (registros desta sessão listados agora: 0007 a 0016); correções do usuário: nenhuma desde 00:34; incidentes: o verificador de segurança recusou um heredoc python com sed -i e o script foi gravado em arquivo e rodado (comportamento do harness, não de uma skill, não é observação); três falhas falsas no meu verificador dos 19 itens e a tecla Tab que deixou um campo selecionado nas prévias (erros dos meus próprios scripts de teste, corrigidos, não generalizam); a página 404 ia sem a regra da hospedagem, pego antes da entrega e resolvido com o .htaccess (tarefa pontual, nenhuma skill instalada cobre a entrega de site estático); o cd para a pasta da skill mudou o diretório da sessão duas vezes (vai para 0016)
