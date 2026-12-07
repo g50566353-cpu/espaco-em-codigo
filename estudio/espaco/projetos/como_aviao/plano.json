@@ -470,7 +470,8 @@
     },
     "curva": "suave"
    },
-   "heroi": "trem"
+   "heroi": "trem",
+   "veu": true
   },
   {
    "de": "B2",
@@ -1163,13 +1164,14 @@
     "curva": "suave"
    },
    "heroi": "ar",
-   "macro": true
+   "macro": true,
+   "veu": true
   },
   {
    "de": "D3",
    "novo": "o avião anda até os motores, que esperam em carrinhos",
    "longo": true,
-   "continuo": true,
+   "continuo": false,
    "compo": {
     "x": 0.46,
     "y": 0.37
@@ -1177,14 +1179,14 @@
    "camera": {
     "de": {
      "alvo": [
-      92,
-      5,
-      1.6
+      113,
+      3,
+      10
      ],
-     "az": 36,
-     "el": 10,
-     "dist": 32,
-     "mm": 24
+     "az": 56,
+     "el": 15,
+     "dist": 62,
+     "mm": 28
     },
     "para": {
      "alvo": [
@@ -1332,13 +1334,13 @@
     },
     "para": {
      "alvo": [
-      118,
-      3,
-      16
+      110,
+      2,
+      21
      ],
      "az": 40,
      "el": 40,
-     "dist": 100,
+     "dist": 98,
      "mm": 24
     },
     "curva": "suave"
@@ -1357,24 +1359,24 @@
    "camera": {
     "de": {
      "alvo": [
-      118,
-      3,
-      16
+      110,
+      2,
+      21
      ],
      "az": 40,
      "el": 40,
-     "dist": 100,
+     "dist": 98,
      "mm": 24
     },
     "para": {
      "alvo": [
-      126,
-      3,
-      14
+      114,
+      2,
+      20
      ],
      "az": 36,
-     "el": 48,
-     "dist": 112,
+     "el": 47,
+     "dist": 106,
      "mm": 24
     },
     "curva": "suave"
@@ -1385,7 +1387,7 @@
    "de": "E1",
    "novo": "o avião verde entra no arco de pintura",
    "longo": true,
-   "continuo": true,
+   "continuo": false,
    "compo": {
     "x": 0.46,
     "y": 0.37
@@ -1393,14 +1395,14 @@
    "camera": {
     "de": {
      "alvo": [
-      126,
-      3,
-      14
+      158,
+      6,
+      0
      ],
-     "az": 36,
-     "el": 48,
-     "dist": 112,
-     "mm": 24
+     "az": 50,
+     "el": 16,
+     "dist": 100,
+     "mm": 28
     },
     "para": {
      "alvo": [
@@ -1523,7 +1525,8 @@
     },
     "curva": "suave"
    },
-   "heroi": "aviao"
+   "heroi": "aviao",
+   "veu": true
   },
   {
    "de": "E2.2",
@@ -1750,7 +1753,7 @@
   },
   {
    "de": "Q1.3",
-   "novo": "a poltrona do corredor acende em azul",
+   "novo": "a poltrona do corredor acende em azul, e a câmera segue voando com o avião",
    "longo": true,
    "continuo": true,
    "compo": {
@@ -1784,45 +1787,8 @@
    },
    "heroi": "corredor",
    "borrao": false,
-   "macro": true
-  },
-  {
-   "de": "Q1.4",
-   "novo": "a câmera continua voando com o avião",
-   "longo": true,
-   "continuo": true,
-   "compo": {
-    "x": 0.46,
-    "y": 0.37
-   },
-   "camera": {
-    "de": {
-     "alvo": [
-      234,
-      4.5,
-      0
-     ],
-     "az": 52,
-     "el": 9,
-     "dist": 80,
-     "mm": 30
-    },
-    "para": {
-     "alvo": [
-      234,
-      4.5,
-      0
-     ],
-     "az": 52,
-     "el": 9,
-     "dist": 80,
-     "mm": 30
-    },
-    "curva": "suave"
-   },
-   "heroi": "aviao",
-   "borrao": false,
-   "macro": true
+   "macro": true,
+   "veu": true
   }
  ],
  "eventos": [

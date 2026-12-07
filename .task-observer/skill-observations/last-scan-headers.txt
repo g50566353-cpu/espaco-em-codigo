@@ -453,3 +453,45 @@ next_actor: review
 use_evidence:
 escalated:
 ---
+# 0022-camera-entre-estacoes.md
+id: 22
+title: "A suave camera move that starts with the line spends its first half on the old station, so the thing the line names shows up late"
+status: open
+type: open-source
+skill: [video-espaco]
+proposes_skill: []
+target_file: []
+siblings_checked: "none — no family registry in this workspace (skill-families.md absent)"
+area: "SKILL.md, Um palco só (câmera que escorre) and Cena e câmera (transição por movimento); LEIA_O_PLANO.md, order of work"
+date: 2026-12-07
+session_context: "Airplane-factory video on one long set (stations 40 m apart); fixing the only alert of the full draft"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "run: grep -n -i -E 'continuo|escorre|corte seco|parte|chega' .claude/skills/video-espaco/SKILL.md -> 39 (cada plano começa onde o anterior terminou), 41, 100 (transição por movimento; corte seco só mantendo o eixo); no rule on where the travel between two places goes"
+next_actor:
+use_evidence:
+escalated:
+---
+# 0023-saldo-antes-da-voz-paga.md
+id: 23
+title: "A per-line paid voice run started without knowing the balance stopped at 6 of 14 lines, leaving the video with two voices"
+status: open
+type: open-source
+skill: [video-espaco]
+proposes_skill: []
+target_file: []
+siblings_checked: "none — no family registry in this workspace (skill-families.md absent)"
+area: "SKILL.md, Os portões item 5 (voz final); references/processo.md, Portão 5"
+date: 2026-12-07
+session_context: "Airplane video: final voice (Lotus, eleven_v4) through the ElevenLabs connector, one generation per line"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "run: grep -n -i -E 'balance|saldo|crédito|credito|créditos' .claude/skills/video-espaco/SKILL.md .claude/skills/video-espaco/references/processo.md -> SKILL.md 17 (gastar crédito needs the yes), 19 and 142 (the kit's credit line), processo.md 47 (credit line); nothing about checking the remaining balance before a paid run"
+next_actor:
+use_evidence:
+escalated:
+---

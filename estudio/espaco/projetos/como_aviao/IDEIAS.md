@@ -107,13 +107,13 @@ Um palco só: a linha reta da fábrica, do trilho (à esquerda) até a pista (à
 | p30 | D2.6 | o avião todo estufado, no dobro da altura | o avião aguenta a pressão do dobro da altura |
 | p31 | D2.7 | um pontinho de luz corre pela emenda procurando vazamento | procuram vazamento ponto por ponto |
 | p32 | D2:vazamento | achou: um vazamento soprando ar | onde escapa ar, eles acham |
-| p33 | D3 | o avião anda até os motores, que esperam em carrinhos | os motores ficam esperando fora do avião |
+| p33 | D3 | corte na mesma direção: os motores esperam em carrinhos, perto da câmera, e o avião chega da esquerda | os motores ficam esperando fora do avião |
 | p34 | D3.2 | os carrinhos levam os motores para baixo da asa | os motores chegam por baixo da asa |
 | p35 | D3.3 | os motores sobem e travam embaixo da asa: entram por último | os motores são a última peça |
 | p36 | D4 | o avião completo, ainda sem pintura, sai da estação | o avião está montado |
 | p37 | D4.2 | catorze luzes no chão: cada uma é um dia | cada luz é um dia de montagem |
 | p38 | D4.3 | treze luzes acesas: menos de duas semanas | tudo isso em menos de duas semanas |
-| p39 | E1 | o avião verde entra no arco de pintura | a pintura vem depois de montar |
+| p39 | E1 | corte na mesma direção: o arco de pintura já na tela, e o avião verde entra nele | a pintura vem depois de montar |
 | p40 | E1.2 | jatos de tinta pintam o avião do nariz para a cauda | a tinta cobre o avião do nariz à cauda |
 | p41 | E1.3 | o avião sai do arco branco e azul | o avião sai pintado |
 | p42 | E2 | o avião pronto anda até a cabeceira da pista | o avião pronto vai para a pista |
@@ -123,8 +123,7 @@ Um palco só: a linha reta da fábrica, do trilho (à esquerda) até a pista (à
 | p46 | E2.5 | o avião voando, ganhando altura | só depois do teste ele é entregue |
 | p47 | Q1 | o teto some e aparecem as poltronas | por dentro, as poltronas |
 | p48 | Q1.2 | a poltrona da janela acende em dourado | a da janela |
-| p49 | Q1.3 | a poltrona do corredor acende em azul | a do corredor |
-| p50 | Q1.4 | a câmera continua voando com o avião | a pergunta fica aberta enquanto o avião voa |
+| p49 | Q1.3 | a poltrona do corredor acende em azul, e a câmera segue voando com o avião até o fim | a do corredor; o vídeo não para |
 
 ## Honestidade
 

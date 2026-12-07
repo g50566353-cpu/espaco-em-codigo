@@ -42,13 +42,13 @@ Análise de 694 quadros a 12 qps (57.8 s).
 | D2.5 | no dobro da altura | ar, aviao | ar 100%, aviao 100% | ok |
 | D2.6 | de sempre, | ar, aviao | ar 100%, aviao 100% | ok |
 | D2.7 | pra caçar vazamento. | ar, aviao | ar 100%, aviao 100% | ok |
-| D3.1 | E os motores? | motores | motores 55% | ALERTA |
+| D3.1 | E os motores? | motores | motores 100% | ok |
 | D3.2 | Só entram | motores | motores 100% | ok |
 | D3.3 | no fim. | motores | motores 100% | ok |
 | D4.1 | Tudo isso | aviao | aviao 100% | ok |
 | D4.2 | em menos de | semanas | semanas 100% | ok |
 | D4.3 | duas semanas. | semanas | semanas 100% | ok |
-| E1.1 | Aí vem a pintura: | pintura, aviao | pintura 64%, aviao 100% | ok |
+| E1.1 | Aí vem a pintura: | pintura, aviao | pintura 100%, aviao 100% | ok |
 | E1.2 | uns cento e trinta | tinta, aviao | tinta 100%, aviao 100% | ok |
 | E1.3 | quilos de tinta. | tinta, aviao | tinta 100%, aviao 100% | ok |
 | E2.1 | E as trezentas | aviao | aviao 100% | ok |
@@ -97,13 +97,13 @@ Análise de 694 quadros a 12 qps (57.8 s).
 | p30 | 34.75 | 0.50 | o avião todo estufado, no dobro da altura | ar 26% da altura | ok |
 | p31 | 35.25 | 0.92 | um pontinho de luz corre pela emenda procurando vazamento | ar 30% da altura | ok |
 | p32 | 36.17 | 1.33 | achou: um vazamento soprando ar | ar 95% da altura | ok |
-| p33 | 37.50 | 1.08 | o avião anda até os motores, que esperam em carrinhos | motores 180% da altura | herói fora da tela ou tapado; herói cortado pela borda; herói maior que a largura (afaste a câmera ou use "macro": true); herói fora da janela (entre 12% e 60% da altura) |
+| p33 | 37.50 | 1.08 | o avião anda até os motores, que esperam em carrinhos | motores 13% da altura | ok |
 | p34 | 38.58 | 0.58 | os carrinhos levam os motores para baixo da asa | motores 14% da altura | ok |
 | p35 | 39.17 | 0.83 | os motores sobem e travam embaixo da asa: entram por último | motores 15% da altura | ok |
 | p36 | 40.00 | 0.75 | o avião completo, ainda sem pintura, sai da estação | aviao 75% da altura | herói cortado pela borda; herói maior que a largura (afaste a câmera ou use "macro": true) |
 | p37 | 40.75 | 0.75 | catorze luzes no chão: cada uma é um dia | semanas 40% da altura | herói cortado pela borda |
-| p38 | 41.50 | 1.42 | treze luzes acesas: menos de duas semanas | semanas 37% da altura | herói cortado pela borda |
-| p39 | 42.92 | 1.17 | o avião verde entra no arco de pintura | pintura 27% da altura | herói fora da tela ou tapado; herói cortado pela borda; herói fora da janela (entre 12% e 60% da altura) |
+| p38 | 41.50 | 1.42 | treze luzes acesas: menos de duas semanas | semanas 39% da altura | ok |
+| p39 | 42.92 | 1.17 | o avião verde entra no arco de pintura | pintura 36% da altura | herói cortado pela borda |
 | p40 | 44.08 | 1.50 | jatos de tinta pintam o avião do nariz para a cauda | tinta 33% da altura | ok |
 | p41 | 45.58 | 1.42 | o avião sai do arco branco e azul | tinta 34% da altura | herói cortado pela borda |
 | p42 | 47.00 | 1.08 | o avião pronto anda até a cabeceira da pista | aviao 48% da altura | herói cortado pela borda; herói maior que a largura (afaste a câmera ou use "macro": true) |
@@ -113,16 +113,14 @@ Análise de 694 quadros a 12 qps (57.8 s).
 | p46 | 51.00 | 2.17 | o avião voando, ganhando altura | voo 36% da altura | herói cortado pela borda; herói maior que a largura (afaste a câmera ou use "macro": true) |
 | p47 | 53.17 | 0.75 | o teto some e aparecem as poltronas | aviao 54% da altura | ok |
 | p48 | 53.92 | 0.67 | a poltrona da janela acende em dourado | janela 8% da altura | ok |
-| p49 | 54.58 | 1.00 | a poltrona do corredor acende em azul | corredor 9% da altura | ok |
-| p50 | 55.58 | 2.25 | a câmera continua voando com o avião | aviao 114% da altura | ok |
+| p49 | 54.58 | 3.25 | a poltrona do corredor acende em azul, e a câmera segue voando com o avião | corredor 9% da altura | ok |
 
 ## Resultado
 
-**1 alerta(s)** (corrija antes de mostrar):
+**Nenhum alerta.**
 
-- D3.1 "E os motores?": pede "motores" e a tela mostra só 55% do tempo
 
-45 aviso(s) (confira no quadro):
+33 aviso(s) (confira no quadro):
 
 - p02 (2.0 s): herói cortado pela borda
 - p02 (2.0 s): herói maior que a largura (afaste a câmera ou use "macro": true)
@@ -146,28 +144,16 @@ Análise de 694 quadros a 12 qps (57.8 s).
 - p26 (30.1 s): herói cortado pela borda
 - p26 (30.1 s): herói maior que a largura (afaste a câmera ou use "macro": true)
 - p26 (30.1 s): herói fora da janela (entre 12% e 60% da altura)
-- p33 (37.5 s): herói fora da tela ou tapado
-- p33 (37.5 s): herói cortado pela borda
-- p33 (37.5 s): herói maior que a largura (afaste a câmera ou use "macro": true)
-- p33 (37.5 s): herói fora da janela (entre 12% e 60% da altura)
 - p36 (40.0 s): herói cortado pela borda
 - p36 (40.0 s): herói maior que a largura (afaste a câmera ou use "macro": true)
 - p37 (40.8 s): herói cortado pela borda
-- p38 (41.5 s): herói cortado pela borda
-- p39 (42.9 s): herói fora da tela ou tapado
 - p39 (42.9 s): herói cortado pela borda
-- p39 (42.9 s): herói fora da janela (entre 12% e 60% da altura)
 - p41 (45.6 s): herói cortado pela borda
 - p42 (47.0 s): herói cortado pela borda
 - p42 (47.0 s): herói maior que a largura (afaste a câmera ou use "macro": true)
 - p43 (48.1 s): herói cortado pela borda
 - p46 (51.0 s): herói cortado pela borda
 - p46 (51.0 s): herói maior que a largura (afaste a câmera ou use "macro": true)
-- p13: a faixa da legenda fica clara por 0.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p32: a faixa da legenda fica clara por 0.5 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p42: a faixa da legenda fica clara por 0.6 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p49: a faixa da legenda fica clara por 0.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p50: a faixa da legenda fica clara por 0.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- composição: B:texto sobre o heroi em 3.2 s
+- composição: B:texto sobre o heroi em 2.9 s
 
 Folha de contato (1 quadro por segundo): `saida/folha.jpg`

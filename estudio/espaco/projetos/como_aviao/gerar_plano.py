@@ -36,7 +36,7 @@ PLANOS = [
     ('B1.2', 'o trem anda pelo trilho até a fábrica', 'trem', cam((-62, 4, 0), 52, 10, 76, 30), 'meio', {}),
     ('B1.3', 'o vagão com o corpo comprido chega perto', 'trem', cam((-28, 4.2, 0), 52, 11, 74, 30), 'meio', {}),
     ('B1.4', 'uma linha dourada risca o trilho para trás até sumir: três mil quilômetros', 'trem', cam((-70, 2, 0), 84, 7, 100, 26), 'suave', {}),
-    ('B1.5', 'o trem para embaixo da primeira estação', 'trem', cam((-50, 2.5, 0), 80, 8, 92, 26), 'suave', {}),
+    ('B1.5', 'o trem para embaixo da primeira estação', 'trem', cam((-50, 2.5, 0), 80, 8, 92, 26), 'suave', {'veu': True}),
     # por dentro: canos e fios
     ('B2', 'a parede do corpo some e dá para ver o vazio por dentro', 'corpo', cam((4, 3.8, 0), 40, 40, 40, 24), 'suave', {'macro': True}),
     ('B2.2', 'os canos aparecem do nariz para a cauda', 'canos', cam((3, 3.6, 0), 46, 44, 38, 24), 'suave', {'macro': True}),
@@ -60,21 +60,21 @@ PLANOS = [
     ('D2.5', 'a barra sobe até o dobro da altura', 'ar', cam((90, 15, -2), 38, 10, 108, 28), 'suave', {}),
     ('D2.6', 'o avião todo estufado, no dobro da altura', 'ar', cam((86, 9, 0), 42, 12, 95, 28), 'suave', {}),
     ('D2.7', 'um pontinho de luz corre pela emenda procurando vazamento', 'ar', cam((79, 5, 1.6), 30, 10, 26, 24), 'suave', {'macro': True}),
-    ('D2:vazamento', 'achou: um vazamento soprando ar', 'ar', cam((92, 5, 1.6), 36, 10, 32, 24), 'suave', {'macro': True}),
+    ('D2:vazamento', 'achou: um vazamento soprando ar', 'ar', cam((92, 5, 1.6), 36, 10, 32, 24), 'suave', {'macro': True, 'veu': True}),
     # os motores
-    ('D3', 'o avião anda até os motores, que esperam em carrinhos', 'motores', cam((118, 3, 10), 58, 14, 56, 28), 'suave', {}),
+    ('D3', 'o avião anda até os motores, que esperam em carrinhos', 'motores', cam((118, 3, 10), 58, 14, 56, 28), 'suave', {'cam_de': cam((113, 3, 10), 56, 15, 62, 28)}),
     ('D3.2', 'os carrinhos levam os motores para baixo da asa', 'motores', cam((124, 2.5, 9), 60, 12, 42, 28), 'suave', {}),
     ('D3.3', 'os motores sobem e travam embaixo da asa: entram por último', 'motores', cam((125, 2.5, 6), 62, 10, 36, 28), 'suave', {}),
     # duas semanas
     ('D4', 'o avião completo, ainda sem pintura, sai da estação', 'aviao', cam((128, 5, 4), 50, 22, 92, 24), 'suave', {}),
-    ('D4.2', 'catorze luzes no chão: cada uma é um dia', 'semanas', cam((118, 3, 16), 40, 40, 100, 24), 'suave', {}),
-    ('D4.3', 'treze luzes acesas: menos de duas semanas', 'semanas', cam((126, 3, 14), 36, 48, 112, 24), 'suave', {}),
+    ('D4.2', 'catorze luzes no chão: cada uma é um dia', 'semanas', cam((110, 2, 21), 40, 40, 98, 24), 'suave', {}),
+    ('D4.3', 'treze luzes acesas: menos de duas semanas', 'semanas', cam((114, 2, 20), 36, 47, 106, 24), 'suave', {}),
     # a pintura
-    ('E1', 'o avião verde entra no arco de pintura', 'pintura', cam((176, 7, 0), 50, 14, 74, 28), 'suave', {}),
+    ('E1', 'o avião verde entra no arco de pintura', 'pintura', cam((176, 7, 0), 50, 14, 74, 28), 'suave', {'cam_de': cam((158, 6, 0), 50, 16, 100, 28)}),
     ('E1.2', 'jatos de tinta pintam o avião do nariz para a cauda', 'tinta', cam((182, 6, 0), 46, 12, 68, 28), 'suave', {}),
     ('E1.3', 'o avião sai do arco branco e azul', 'tinta', cam((196, 5, 0), 48, 12, 76, 28), 'suave', {}),
     # o primeiro voo
-    ('E2', 'o avião pronto anda até a cabeceira da pista', 'aviao', cam((226, 4.6, 0), 50, 10, 80, 30), 'suave', {}),
+    ('E2', 'o avião pronto anda até a cabeceira da pista', 'aviao', cam((226, 4.6, 0), 50, 10, 80, 30), 'suave', {'veu': True}),
     ('E2.2', 'o avião para na pista, igual ao primeiro quadro', 'aviao', SEGUE, 'suave', {}),
     ('E2.3', 'o avião acelera pela pista e decola', 'voo', SEGUE, 'suave', {'borrao': False}),
     ('E2.4', 'o avião sobe e recolhe as rodas', 'voo', SEGUE, 'suave', {'borrao': False}),
@@ -82,8 +82,7 @@ PLANOS = [
     # a pergunta
     ('Q1', 'o teto some e aparecem as poltronas', 'aviao', SEGUE, 'suave', {'borrao': False, 'macro': True}),
     ('Q1.2', 'a poltrona da janela acende em dourado', 'janela', SEGUE, 'suave', {'borrao': False, 'macro': True}),
-    ('Q1.3', 'a poltrona do corredor acende em azul', 'corredor', SEGUE, 'suave', {'borrao': False, 'macro': True}),
-    ('Q1.4', 'a câmera continua voando com o avião', 'aviao', SEGUE, 'suave', {'borrao': False, 'macro': True}),
+    ('Q1.3', 'a poltrona do corredor acende em azul, e a câmera segue voando com o avião', 'corredor', SEGUE, 'suave', {'borrao': False, 'macro': True, 'veu': True}),
 ]
 
 SONS = [
@@ -103,8 +102,10 @@ NOMES = ['aviao', 'pecas', 'rebites', 'linha', 'corpo', 'trem', 'canos', 'fios',
 planos = []
 anterior = INICIO
 for de, novo, heroi, para, curva, op in PLANOS:
-    p = {'de': de, 'novo': novo, 'longo': True, 'continuo': bool(planos), 'compo': {'x': 0.46, 'y': 0.37},
-         'camera': {'de': anterior, 'para': para, 'curva': curva}}
+    op = dict(op)
+    cam_de = op.pop('cam_de', None)  # corte seco (mesmo eixo de tela): a câmera já começa no lugar novo
+    p = {'de': de, 'novo': novo, 'longo': True, 'continuo': bool(planos) and cam_de is None, 'compo': {'x': 0.46, 'y': 0.37},
+         'camera': {'de': cam_de or anterior, 'para': para, 'curva': curva}}
     if heroi:
         p['heroi'] = heroi
     p.update(op)
