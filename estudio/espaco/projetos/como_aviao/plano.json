@@ -1,0 +1,2126 @@
+{
+ "titulo": "Como é feito um avião",
+ "estilo": "vivo",
+ "poeira": false,
+ "cauda": 1.7,
+ "extra": "extra.js",
+ "objetos": {},
+ "planos": [
+  {
+   "de": "inicio",
+   "novo": "o avião pronto, parado na cabeceira da pista, de noite",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      234,
+      4.6,
+      0
+     ],
+     "az": 50,
+     "el": 8,
+     "dist": 78,
+     "mm": 30
+    },
+    "para": {
+     "alvo": [
+      234,
+      5.0,
+      0
+     ],
+     "az": 46,
+     "el": 10,
+     "dist": 84,
+     "mm": 30
+    },
+    "curva": "suave"
+   },
+   "heroi": "aviao"
+  },
+  {
+   "de": "A1.3",
+   "novo": "o avião se desmonta: as peças grandes e milhares de pecinhas voam",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      234,
+      5.0,
+      0
+     ],
+     "az": 46,
+     "el": 10,
+     "dist": 84,
+     "mm": 30
+    },
+    "para": {
+     "alvo": [
+      234,
+      6.0,
+      0
+     ],
+     "az": 36,
+     "el": 14,
+     "dist": 130,
+     "mm": 28
+    },
+    "curva": "meio"
+   },
+   "heroi": "pecas"
+  },
+  {
+   "de": "A2",
+   "novo": "as peças paradas no ar em volta do avião",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      234,
+      6.0,
+      0
+     ],
+     "az": 36,
+     "el": 14,
+     "dist": 130,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      234,
+      6.0,
+      0
+     ],
+     "az": 32,
+     "el": 17,
+     "dist": 116,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "pecas"
+  },
+  {
+   "de": "A2.2",
+   "novo": "milhares de pontos de prata brilham: os rebites",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      234,
+      6.0,
+      0
+     ],
+     "az": 32,
+     "el": 17,
+     "dist": 116,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      234,
+      6.0,
+      0
+     ],
+     "az": 30,
+     "el": 19,
+     "dist": 102,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "rebites"
+  },
+  {
+   "de": "A3",
+   "novo": "as peças voltam para o lugar e o avião se fecha",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      234,
+      6.0,
+      0
+     ],
+     "az": 30,
+     "el": 19,
+     "dist": 102,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      234,
+      5.0,
+      0
+     ],
+     "az": 42,
+     "el": 11,
+     "dist": 84,
+     "mm": 30
+    },
+    "curva": "suave"
+   },
+   "heroi": "aviao"
+  },
+  {
+   "de": "A3.2",
+   "novo": "o avião inteiro de novo, a câmera chega perto",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      234,
+      5.0,
+      0
+     ],
+     "az": 42,
+     "el": 11,
+     "dist": 84,
+     "mm": 30
+    },
+    "para": {
+     "alvo": [
+      234,
+      4.8,
+      0
+     ],
+     "az": 48,
+     "el": 9,
+     "dist": 80,
+     "mm": 30
+    },
+    "curva": "suave"
+   },
+   "heroi": "aviao"
+  },
+  {
+   "de": "A3:volta",
+   "novo": "a fita volta: a câmera sobe e a linha inteira corre para trás",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      234,
+      4.8,
+      0
+     ],
+     "az": 48,
+     "el": 9,
+     "dist": 80,
+     "mm": 30
+    },
+    "para": {
+     "alvo": [
+      95,
+      0,
+      0
+     ],
+     "az": 84,
+     "el": 50,
+     "dist": 270,
+     "mm": 24
+    },
+    "curva": "parte"
+   }
+  },
+  {
+   "de": "A3:volta+1.14",
+   "novo": "do alto, a câmera desce até o começo da linha, onde o trem chega",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      95,
+      0,
+      0
+     ],
+     "az": 84,
+     "el": 50,
+     "dist": 270,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      -150,
+      4,
+      0
+     ],
+     "az": 58,
+     "el": 9,
+     "dist": 92,
+     "mm": 32
+    },
+    "curva": "chega"
+   }
+  },
+  {
+   "de": "B1",
+   "novo": "o corpo do avião, sem asas, chega deitado num vagão de trem",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -150,
+      4,
+      0
+     ],
+     "az": 58,
+     "el": 9,
+     "dist": 92,
+     "mm": 32
+    },
+    "para": {
+     "alvo": [
+      -106,
+      4,
+      0
+     ],
+     "az": 54,
+     "el": 10,
+     "dist": 80,
+     "mm": 30
+    },
+    "curva": "meio"
+   },
+   "heroi": "corpo"
+  },
+  {
+   "de": "B1.2",
+   "novo": "o trem anda pelo trilho até a fábrica",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -106,
+      4,
+      0
+     ],
+     "az": 54,
+     "el": 10,
+     "dist": 80,
+     "mm": 30
+    },
+    "para": {
+     "alvo": [
+      -62,
+      4,
+      0
+     ],
+     "az": 52,
+     "el": 10,
+     "dist": 76,
+     "mm": 30
+    },
+    "curva": "meio"
+   },
+   "heroi": "trem"
+  },
+  {
+   "de": "B1.3",
+   "novo": "o vagão com o corpo comprido chega perto",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -62,
+      4,
+      0
+     ],
+     "az": 52,
+     "el": 10,
+     "dist": 76,
+     "mm": 30
+    },
+    "para": {
+     "alvo": [
+      -28,
+      4.2,
+      0
+     ],
+     "az": 52,
+     "el": 11,
+     "dist": 74,
+     "mm": 30
+    },
+    "curva": "meio"
+   },
+   "heroi": "trem"
+  },
+  {
+   "de": "B1.4",
+   "novo": "uma linha dourada risca o trilho para trás até sumir: três mil quilômetros",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -28,
+      4.2,
+      0
+     ],
+     "az": 52,
+     "el": 11,
+     "dist": 74,
+     "mm": 30
+    },
+    "para": {
+     "alvo": [
+      -70,
+      2,
+      0
+     ],
+     "az": 84,
+     "el": 7,
+     "dist": 100,
+     "mm": 26
+    },
+    "curva": "suave"
+   },
+   "heroi": "trem"
+  },
+  {
+   "de": "B1.5",
+   "novo": "o trem para embaixo da primeira estação",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -70,
+      2,
+      0
+     ],
+     "az": 84,
+     "el": 7,
+     "dist": 100,
+     "mm": 26
+    },
+    "para": {
+     "alvo": [
+      -50,
+      2.5,
+      0
+     ],
+     "az": 80,
+     "el": 8,
+     "dist": 92,
+     "mm": 26
+    },
+    "curva": "suave"
+   },
+   "heroi": "trem"
+  },
+  {
+   "de": "B2",
+   "novo": "a parede do corpo some e dá para ver o vazio por dentro",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -50,
+      2.5,
+      0
+     ],
+     "az": 80,
+     "el": 8,
+     "dist": 92,
+     "mm": 26
+    },
+    "para": {
+     "alvo": [
+      4,
+      3.8,
+      0
+     ],
+     "az": 40,
+     "el": 40,
+     "dist": 40,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "corpo",
+   "macro": true
+  },
+  {
+   "de": "B2.2",
+   "novo": "os canos aparecem do nariz para a cauda",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      4,
+      3.8,
+      0
+     ],
+     "az": 40,
+     "el": 40,
+     "dist": 40,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      3,
+      3.6,
+      0
+     ],
+     "az": 46,
+     "el": 44,
+     "dist": 38,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "canos",
+   "macro": true
+  },
+  {
+   "de": "B2.3",
+   "novo": "os fios dourados correm pela parede como veias",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      3,
+      3.6,
+      0
+     ],
+     "az": 46,
+     "el": 44,
+     "dist": 38,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      1,
+      3.6,
+      0
+     ],
+     "az": 50,
+     "el": 46,
+     "dist": 38,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "fios",
+   "macro": true
+  },
+  {
+   "de": "B2.4",
+   "novo": "cinquenta e oito quilômetros de fio, do nariz até a cauda",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1,
+      3.6,
+      0
+     ],
+     "az": 50,
+     "el": 46,
+     "dist": 38,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      0,
+      3.8,
+      0
+     ],
+     "az": 44,
+     "el": 42,
+     "dist": 44,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "fios",
+   "macro": true
+  },
+  {
+   "de": "C1",
+   "novo": "a parede fecha e o guindaste desce o gancho",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      3.8,
+      0
+     ],
+     "az": 44,
+     "el": 42,
+     "dist": 44,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      0,
+      10,
+      0
+     ],
+     "az": 34,
+     "el": 6,
+     "dist": 66,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "guindaste"
+  },
+  {
+   "de": "C1.2",
+   "novo": "o guindaste levanta o corpo do vagão e o trem vai embora",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      10,
+      0
+     ],
+     "az": 34,
+     "el": 6,
+     "dist": 66,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      0,
+      11,
+      0
+     ],
+     "az": 30,
+     "el": 4,
+     "dist": 70,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "guindaste"
+  },
+  {
+   "de": "C1.3",
+   "novo": "as asas chegam pelos lados em carrinhos e encaixam no corpo",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      11,
+      0
+     ],
+     "az": 30,
+     "el": 4,
+     "dist": 70,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      0,
+      8,
+      0
+     ],
+     "az": 72,
+     "el": 18,
+     "dist": 80,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "asas"
+  },
+  {
+   "de": "C1.4",
+   "novo": "as rodas descem e o avião é posto no chão",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      8,
+      0
+     ],
+     "az": 72,
+     "el": 18,
+     "dist": 80,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      0,
+      4.5,
+      0
+     ],
+     "az": 60,
+     "el": 6,
+     "dist": 60,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "rodas"
+  },
+  {
+   "de": "C2",
+   "novo": "a asa de perto, vista de cima",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      4.5,
+      0
+     ],
+     "az": 60,
+     "el": 6,
+     "dist": 60,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      -1,
+      3,
+      8
+     ],
+     "az": 50,
+     "el": 30,
+     "dist": 30,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "asas",
+   "macro": true
+  },
+  {
+   "de": "C2.3",
+   "novo": "a asa fica transparente e se enche de combustível, da raiz até a ponta",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -1,
+      3,
+      8
+     ],
+     "az": 50,
+     "el": 30,
+     "dist": 30,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      -1.5,
+      3,
+      9.5
+     ],
+     "az": 56,
+     "el": 32,
+     "dist": 30,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "tanque",
+   "macro": true
+  },
+  {
+   "de": "C2.4",
+   "novo": "o avião sai andando com o tanque cheio",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -1.5,
+      3,
+      9.5
+     ],
+     "az": 56,
+     "el": 32,
+     "dist": 30,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      22,
+      4,
+      4
+     ],
+     "az": 42,
+     "el": 20,
+     "dist": 48,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "tanque",
+   "macro": true
+  },
+  {
+   "de": "D1",
+   "novo": "o guindaste traz a cauda pendurada e encaixa em cima",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      22,
+      4,
+      4
+     ],
+     "az": 42,
+     "el": 20,
+     "dist": 48,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      26,
+      14,
+      0
+     ],
+     "az": 34,
+     "el": 4,
+     "dist": 70,
+     "mm": 26
+    },
+    "curva": "chega"
+   },
+   "heroi": "cauda"
+  },
+  {
+   "de": "D2",
+   "novo": "o avião anda até o teste do ar",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      26,
+      14,
+      0
+     ],
+     "az": 34,
+     "el": 4,
+     "dist": 70,
+     "mm": 26
+    },
+    "para": {
+     "alvo": [
+      78,
+      5,
+      0
+     ],
+     "az": 44,
+     "el": 14,
+     "dist": 80,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "aviao"
+  },
+  {
+   "de": "D2.2",
+   "novo": "uma mangueira enche o avião de ar e anéis azuis correm pelo corpo",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      78,
+      5,
+      0
+     ],
+     "az": 44,
+     "el": 14,
+     "dist": 80,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      80,
+      5,
+      0
+     ],
+     "az": 40,
+     "el": 12,
+     "dist": 76,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "aviao"
+  },
+  {
+   "de": "D2.3",
+   "novo": "o corpo estufa e uma barra dourada sobe: a altura de sempre",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      80,
+      5,
+      0
+     ],
+     "az": 40,
+     "el": 12,
+     "dist": 76,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      88,
+      12,
+      -2
+     ],
+     "az": 40,
+     "el": 12,
+     "dist": 100,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "ar"
+  },
+  {
+   "de": "D2.5",
+   "novo": "a barra sobe até o dobro da altura",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      88,
+      12,
+      -2
+     ],
+     "az": 40,
+     "el": 12,
+     "dist": 100,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      90,
+      15,
+      -2
+     ],
+     "az": 38,
+     "el": 10,
+     "dist": 108,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "ar"
+  },
+  {
+   "de": "D2.6",
+   "novo": "o avião todo estufado, no dobro da altura",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      90,
+      15,
+      -2
+     ],
+     "az": 38,
+     "el": 10,
+     "dist": 108,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      86,
+      9,
+      0
+     ],
+     "az": 42,
+     "el": 12,
+     "dist": 95,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "ar"
+  },
+  {
+   "de": "D2.7",
+   "novo": "um pontinho de luz corre pela emenda procurando vazamento",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      86,
+      9,
+      0
+     ],
+     "az": 42,
+     "el": 12,
+     "dist": 95,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      79,
+      5,
+      1.6
+     ],
+     "az": 30,
+     "el": 10,
+     "dist": 26,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "ar",
+   "macro": true
+  },
+  {
+   "de": "D2:vazamento",
+   "novo": "achou: um vazamento soprando ar",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      79,
+      5,
+      1.6
+     ],
+     "az": 30,
+     "el": 10,
+     "dist": 26,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      92,
+      5,
+      1.6
+     ],
+     "az": 36,
+     "el": 10,
+     "dist": 32,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "ar",
+   "macro": true
+  },
+  {
+   "de": "D3",
+   "novo": "o avião anda até os motores, que esperam em carrinhos",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      92,
+      5,
+      1.6
+     ],
+     "az": 36,
+     "el": 10,
+     "dist": 32,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      118,
+      3,
+      10
+     ],
+     "az": 58,
+     "el": 14,
+     "dist": 56,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "motores"
+  },
+  {
+   "de": "D3.2",
+   "novo": "os carrinhos levam os motores para baixo da asa",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      118,
+      3,
+      10
+     ],
+     "az": 58,
+     "el": 14,
+     "dist": 56,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      124,
+      2.5,
+      9
+     ],
+     "az": 60,
+     "el": 12,
+     "dist": 42,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "motores"
+  },
+  {
+   "de": "D3.3",
+   "novo": "os motores sobem e travam embaixo da asa: entram por último",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      124,
+      2.5,
+      9
+     ],
+     "az": 60,
+     "el": 12,
+     "dist": 42,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      125,
+      2.5,
+      6
+     ],
+     "az": 62,
+     "el": 10,
+     "dist": 36,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "motores"
+  },
+  {
+   "de": "D4",
+   "novo": "o avião completo, ainda sem pintura, sai da estação",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      125,
+      2.5,
+      6
+     ],
+     "az": 62,
+     "el": 10,
+     "dist": 36,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      128,
+      5,
+      4
+     ],
+     "az": 50,
+     "el": 22,
+     "dist": 92,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "aviao"
+  },
+  {
+   "de": "D4.2",
+   "novo": "catorze luzes no chão: cada uma é um dia",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      128,
+      5,
+      4
+     ],
+     "az": 50,
+     "el": 22,
+     "dist": 92,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      118,
+      3,
+      16
+     ],
+     "az": 40,
+     "el": 40,
+     "dist": 100,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "semanas"
+  },
+  {
+   "de": "D4.3",
+   "novo": "treze luzes acesas: menos de duas semanas",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      118,
+      3,
+      16
+     ],
+     "az": 40,
+     "el": 40,
+     "dist": 100,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      126,
+      3,
+      14
+     ],
+     "az": 36,
+     "el": 48,
+     "dist": 112,
+     "mm": 24
+    },
+    "curva": "suave"
+   },
+   "heroi": "semanas"
+  },
+  {
+   "de": "E1",
+   "novo": "o avião verde entra no arco de pintura",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      126,
+      3,
+      14
+     ],
+     "az": 36,
+     "el": 48,
+     "dist": 112,
+     "mm": 24
+    },
+    "para": {
+     "alvo": [
+      176,
+      7,
+      0
+     ],
+     "az": 50,
+     "el": 14,
+     "dist": 74,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "pintura"
+  },
+  {
+   "de": "E1.2",
+   "novo": "jatos de tinta pintam o avião do nariz para a cauda",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      176,
+      7,
+      0
+     ],
+     "az": 50,
+     "el": 14,
+     "dist": 74,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      182,
+      6,
+      0
+     ],
+     "az": 46,
+     "el": 12,
+     "dist": 68,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "tinta"
+  },
+  {
+   "de": "E1.3",
+   "novo": "o avião sai do arco branco e azul",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      182,
+      6,
+      0
+     ],
+     "az": 46,
+     "el": 12,
+     "dist": 68,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      196,
+      5,
+      0
+     ],
+     "az": 48,
+     "el": 12,
+     "dist": 76,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "tinta"
+  },
+  {
+   "de": "E2",
+   "novo": "o avião pronto anda até a cabeceira da pista",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      196,
+      5,
+      0
+     ],
+     "az": 48,
+     "el": 12,
+     "dist": 76,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      226,
+      4.6,
+      0
+     ],
+     "az": 50,
+     "el": 10,
+     "dist": 80,
+     "mm": 30
+    },
+    "curva": "suave"
+   },
+   "heroi": "aviao"
+  },
+  {
+   "de": "E2.2",
+   "novo": "o avião para na pista, igual ao primeiro quadro",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      226,
+      4.6,
+      0
+     ],
+     "az": 50,
+     "el": 10,
+     "dist": 80,
+     "mm": 30
+    },
+    "para": {
+     "alvo": [
+      234,
+      4.5,
+      0
+     ],
+     "az": 52,
+     "el": 9,
+     "dist": 80,
+     "mm": 30
+    },
+    "curva": "suave"
+   },
+   "heroi": "aviao"
+  },
+  {
+   "de": "E2.3",
+   "novo": "o avião acelera pela pista e decola",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      234,
+      4.5,
+      0
+     ],
+     "az": 52,
+     "el": 9,
+     "dist": 80,
+     "mm": 30
+    },
+    "para": {
+     "alvo": [
+      234,
+      4.5,
+      0
+     ],
+     "az": 52,
+     "el": 9,
+     "dist": 80,
+     "mm": 30
+    },
+    "curva": "suave"
+   },
+   "heroi": "voo",
+   "borrao": false
+  },
+  {
+   "de": "E2.4",
+   "novo": "o avião sobe e recolhe as rodas",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      234,
+      4.5,
+      0
+     ],
+     "az": 52,
+     "el": 9,
+     "dist": 80,
+     "mm": 30
+    },
+    "para": {
+     "alvo": [
+      234,
+      4.5,
+      0
+     ],
+     "az": 52,
+     "el": 9,
+     "dist": 80,
+     "mm": 30
+    },
+    "curva": "suave"
+   },
+   "heroi": "voo",
+   "borrao": false
+  },
+  {
+   "de": "E2.5",
+   "novo": "o avião voando, ganhando altura",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      234,
+      4.5,
+      0
+     ],
+     "az": 52,
+     "el": 9,
+     "dist": 80,
+     "mm": 30
+    },
+    "para": {
+     "alvo": [
+      234,
+      4.5,
+      0
+     ],
+     "az": 52,
+     "el": 9,
+     "dist": 80,
+     "mm": 30
+    },
+    "curva": "suave"
+   },
+   "heroi": "voo",
+   "borrao": false
+  },
+  {
+   "de": "Q1",
+   "novo": "o teto some e aparecem as poltronas",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      234,
+      4.5,
+      0
+     ],
+     "az": 52,
+     "el": 9,
+     "dist": 80,
+     "mm": 30
+    },
+    "para": {
+     "alvo": [
+      234,
+      4.5,
+      0
+     ],
+     "az": 52,
+     "el": 9,
+     "dist": 80,
+     "mm": 30
+    },
+    "curva": "suave"
+   },
+   "heroi": "aviao",
+   "borrao": false,
+   "macro": true
+  },
+  {
+   "de": "Q1.2",
+   "novo": "a poltrona da janela acende em dourado",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      234,
+      4.5,
+      0
+     ],
+     "az": 52,
+     "el": 9,
+     "dist": 80,
+     "mm": 30
+    },
+    "para": {
+     "alvo": [
+      234,
+      4.5,
+      0
+     ],
+     "az": 52,
+     "el": 9,
+     "dist": 80,
+     "mm": 30
+    },
+    "curva": "suave"
+   },
+   "heroi": "janela",
+   "borrao": false,
+   "macro": true
+  },
+  {
+   "de": "Q1.3",
+   "novo": "a poltrona do corredor acende em azul",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      234,
+      4.5,
+      0
+     ],
+     "az": 52,
+     "el": 9,
+     "dist": 80,
+     "mm": 30
+    },
+    "para": {
+     "alvo": [
+      234,
+      4.5,
+      0
+     ],
+     "az": 52,
+     "el": 9,
+     "dist": 80,
+     "mm": 30
+    },
+    "curva": "suave"
+   },
+   "heroi": "corredor",
+   "borrao": false,
+   "macro": true
+  },
+  {
+   "de": "Q1.4",
+   "novo": "a câmera continua voando com o avião",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      234,
+      4.5,
+      0
+     ],
+     "az": 52,
+     "el": 9,
+     "dist": 80,
+     "mm": 30
+    },
+    "para": {
+     "alvo": [
+      234,
+      4.5,
+      0
+     ],
+     "az": 52,
+     "el": 9,
+     "dist": 80,
+     "mm": 30
+    },
+    "curva": "suave"
+   },
+   "heroi": "aviao",
+   "borrao": false,
+   "macro": true
+  }
+ ],
+ "eventos": [
+  {
+   "tipo": "som",
+   "em": "A1:trezentas",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "A2:rebites",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "A3:vira",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "rebobinar",
+   "em": "A3:volta",
+   "ate": "B1"
+  },
+  {
+   "tipo": "som",
+   "em": "B1:trem",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "B1:tres",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "B2:canos",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "B2:cinquenta",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "C1:levanta",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "C1:asas+0.2",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "C1:rodas",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "C2:tanque",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "D1:cauda+0.4",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "D2:enchem",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "D2:dobro",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "D2:vazamento",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "D3:fim",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "D4:duas",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "E1:pintura",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "E1:trinta",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "E2.3:voo",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "E2:teste",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:janela",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:corredor",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:comenta",
+   "nota": "tique"
+  },
+  {
+   "tipo": "tremor",
+   "em": "C1:asas+0.2",
+   "forca": 0.008,
+   "dur": 0.35
+  },
+  {
+   "tipo": "tremor",
+   "em": "D1:cauda+0.4",
+   "forca": 0.007,
+   "dur": 0.3
+  },
+  {
+   "tipo": "tremor",
+   "em": "D3:fim",
+   "forca": 0.006,
+   "dur": 0.3
+  },
+  {
+   "tipo": "tremor",
+   "em": "E2.3:voo",
+   "forca": 0.004,
+   "dur": 0.6
+  },
+  {
+   "tipo": "tremor",
+   "nome": "aviao",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "pecas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "rebites",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "linha",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "corpo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "trem",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "canos",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "fios",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "guindaste",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "asas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "rodas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "tanque",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "cauda",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "ar",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "motores",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "semanas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "pintura",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "tinta",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "voo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "janela",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "corredor",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  }
+ ]
+}
