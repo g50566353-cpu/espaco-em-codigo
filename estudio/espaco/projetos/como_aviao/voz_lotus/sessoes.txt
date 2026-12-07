@@ -15,3 +15,4 @@ E2 1lLNwOGVcbZCyM8PZgUy T05VF9TuGFqtRRrXtDtY 81
 Q1 rtRJX5Q5TuoCDTIcWyRZ ZfC7jhvKCT3q8pawHRNm 39
 2026-12-07 17:44 nova tentativa A3 (sessão Wlu9SGAapVgrIHP9dC2c, nó PrsPBHF17HQhBHkC4F36): falhou, cota de 10000 esgotada, 0 créditos; nada cobrado
 2026-12-07 17:58 nova tentativa A3 pelo segundo conector ElevenLabs (flow gGL4kYoxYdaQ29WLWhEU, sessão 0j1V56eosI6v8ODll3uD): falhou, mesma conta, cota de 10000 esgotada, 0 créditos; nada cobrado; leitura do saldo recusada (pede reconectar com permissão)
+2026-12-07 18:20 pedido da pessoa ("use o eleven labs pro audio"): nova tentativa A3 no flow IXZrLKYyfmFhBMom0Hqz (sessão fxOXcm6P3Y9GyPa0AQUd): falhou, 0 créditos; nada cobrado
