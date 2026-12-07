@@ -17,7 +17,7 @@
   "A maquete (a linha reta, as estações, as distâncias, a velocidade do avião na linha e o tempo de cada etapa) é ilustrativa e não está em escala; o avião é genérico, sem marca. Numa fábrica de verdade quase todo o trabalho é feito por pessoas, e o inchaço do avião no teste de pressão está exagerado para dar para ver."
  ],
  "voz_guia": { "mac": "Luciana", "taxa": 190 },
- "voz_final": { "id": "hzcQtaL2e6Qrqg03np6e", "modelo": "eleven_v4", "obs": "Lotus com o Eleven v4, uma tomada por fala pelo conector da ElevenLabs. O tempo de cada palavra vem do próprio conector (campo words)." },
+ "voz_final": { "servico": "fish", "id": "0ba1afd27db44eb2b4cb27fd331b93aa", "nome": "Narrador de Historias e Ciências", "modelo": "s3-pro", "obs": "Fish Audio pelo conector, uma tomada por fala (a ElevenLabs ficou sem créditos). A Fish não devolve o tempo das palavras: voz_fish/voz_fish.py acha os tempos aqui mesmo. A Lotus (hzcQtaL2e6Qrqg03np6e, eleven_v4) e o caminho de volta para ela ficam em voz_lotus/." },
  "falas": [
   { "id": "A1", "pausa": 0.2, "pedacos": ["Um avião desses|aviao", "tem mais de|aviao", "*trezentas mil*|pecas", "peças.|pecas"] },
   { "id": "A2", "pausa": 0.25, "pedacos": ["E outro tanto|pecas", "de *rebites*|rebites", "e parafusos.|rebites"] },

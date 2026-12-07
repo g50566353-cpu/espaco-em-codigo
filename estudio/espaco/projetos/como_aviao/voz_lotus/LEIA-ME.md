@@ -1,5 +1,7 @@
 # Voz Lotus do avião: como terminar
 
+> **Atualização (7 de dezembro de 2026, mais tarde):** a pessoa pediu a Fish Audio no lugar da Lotus, e o vídeo agora usa as 14 falas da Fish (veja `../voz_fish/LEIA-ME.md`). Este passo a passo continua valendo para quem quiser voltar para a Lotus quando os créditos da ElevenLabs voltarem.
+
 **Situação (7 de dezembro de 2026):** 6 das 14 falas já estão na voz Lotus (Eleven v4): A1, A2, D1, D3, D4 e Q1. As outras 8 (A3, B1, B2, C1, C2, D2, E1 e E2) estão com a voz-guia robótica, que só serve para marcar o tempo. A conta da ElevenLabs ficou sem créditos no meio da geração (0 de 10.000), e as duas conexões da ElevenLabs usam a mesma conta. Nenhuma fala recusada foi cobrada.
 
 **Falta:** cerca de 533 créditos, um take por fala (A3 52, B1 74, B2 62, C1 55, C2 49, D2 107, E1 53, E2 81).

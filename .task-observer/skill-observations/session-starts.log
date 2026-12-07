@@ -74,3 +74,5 @@
 2026-12-07 17:48 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 21 parsed 21 3 review=last never, marker absent 6 staged=none 7 log=21 entries; 4-5 appended by the session
 2026-12-07 17:49 [espaco-em-codigo] session start 4-5: activation=ok (CLAUDE.md block, template v3.13.0 stamp matches) concurrency=ok (one file per observation; re-read before status change)
 2026-12-07 18:02 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 23 parsed 23 3 review=last never, marker absent 6 staged=none 7 log=23 entries; 4-5 appended by the session
+2026-12-07 21:33 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 23 parsed 23 3 review=last never, marker absent 6 staged=none 7 log=23 entries; 4-5 appended by the session
+2026-12-07 21:34 [espaco-em-codigo] session start 4-5: activation=CLAUDE.md block present, stamp v3.13.0 matches skill 3.13.0 concurrency=per-file log, no shared file to guard
