@@ -346,3 +346,24 @@ next_actor: review
 use_evidence:
 escalated:
 ---
+# 0017-sw-do-jogo-captura-outro-site.md
+id: 17
+title: "A game PWA's service worker treated every navigation in its scope as the game, so a second site published under the same Pages path would replace the game's offline copy"
+status: open
+type: open-source
+skill: [game-universe-studio]
+proposes_skill: []
+target_file: []
+siblings_checked: "none — no family registry in this workspace (skill-families.md absent); the console-* skills are PS2Recomp tools with no browser service worker (their SKILL.md descriptions), so no propagation"
+area: "Shipping a browser game as an installable PWA (service worker scope, caching and upgrade); the skill has no PWA section"
+date: 2026-12-07
+session_context: "Publishing a second, unrelated site in a subfolder of the GitHub Pages project site that already served the game PWA at its root"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "run: grep -rn -i -E 'service ?worker|scope|\\bpwa\\b|offline|caches?\\b' over the skill's .md, .py and .json files -> 1 line, SKILL.md:10 (camera moves are out of scope), nothing on service workers or PWAs; run: a Playwright test serving the game at <root>/ and a test page at <root>/store/ -> published worker 2 failures (the game's stored index.html became the store page; offline, the game opened as the store), new worker all pass; run: the same test with the published worker installed, then the new sw.js swapped in after a 6 s pause and the store opened -> the new worker took over and deleted the old cache in about 3 s, twice; without the pause it flaked once"
+next_actor: review
+use_evidence:
+escalated:
+---
