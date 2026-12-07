@@ -367,3 +367,24 @@ next_actor: review
 use_evidence:
 escalated:
 ---
+# 0018-auditor-reprova-arquivos-nao-instalados.md
+id: 18
+title: "A pre-install audit of a multi-skill repository returned FAIL from files the installer never copies, and the documented batch loop assumes a flat skills/*/ layout"
+status: open
+type: open-source
+skill: [skill-security-auditor]
+proposes_skill: []
+target_file: []
+siblings_checked: "none — no family registry in this workspace (skill-families.md absent); plugin-audit and dependency-auditor excluded (assumed: they audit plugins and package dependencies, not skill folders before an install)"
+area: "Audit Workflow and Batch Audit: what the verdict covers when the target holds many skills plus tests, docs and CI files"
+date: 2026-12-07
+session_context: "Reviewing an 80-skill game-development repository (skills nested as skills/<category>/<name>/ plus a top-level router/) before installing it with npx skills"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "run: grep -n -i -E 'test|ship|installed|install |batch|exclude|skip' SKILL.md -> lines 53 and 67 (pattern tables), 87 (FAIL = do not install without remediation), 141 (Batch Audit); no rule about files that are not installed. run: the script's argparse block (lines 1036-1060) -> path, --skill, --strict, --json, --cleanup; no option to limit the scan. NOT RUN: the Batch Audit loop, quoted from SKILL.md lines 141-147 only to show its one-level skills/*/ glob"
+next_actor: review
+use_evidence:
+escalated:
+---

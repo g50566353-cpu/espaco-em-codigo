@@ -65,3 +65,5 @@
 2026-12-07 12:29 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 17 parsed 17 3 review=last never, marker absent 6 staged=none 7 log=17 entries; 4-5 appended by the session
 2026-12-07 12:29 [espaco-em-codigo] session start 4-5: activation=ok (bloco do CLAUDE.md com carimbo v3.13.0, igual ao modelo) concurrency=ok (uma nota por arquivo, nada a proteger)
 2026-12-07 12:48 [espaco-em-codigo] retomada: o processo da sessão reiniciou no meio do turno; sonda ok (workspace, git e cópia revisada intactos), mesmo contêiner; o scan das 12:29 vale (nada mudou no disco), não foi repetido; skill já carregada no contexto
+2026-12-07 15:21 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 18 parsed 18 3 review=last never, marker absent 6 staged=none 7 log=18 entries; 4-5 appended by the session
+2026-12-07 15:29 [espaco-em-codigo] session start 4-5: activation=ok (bloco do CLAUDE.md com carimbo v3.13.0, igual ao modelo) concurrency=ok (uma nota por arquivo, nada a proteger)

@@ -123,3 +123,13 @@
 2026-12-07 12:29 [espaco-em-codigo] workspace: created=none
 2026-12-07 12:29 [espaco-em-codigo] session-start scan: files=17 parsed=17 principles=0
 2026-12-07 12:55 [espaco-em-codigo] checkpoint (#49 a #52 concluídas: Awesome Gamedev revisado, 80 skills instaladas idênticas ao commit revisado e salvas na main e nesta branch): registrada 0018 "a auditoria antes da instalação reprovou por arquivos que não são instalados". Incidentes sem nota: (1) o processo da sessão reiniciou no meio do turno e a pessoa reenviou o pedido; as respostas já dadas foram mantidas (ambiente, não método de skill); (2) com centenas de skills no projeto, a lista do Claude Code corta a descrição da maioria, e o roteador pode não ser chamado sozinho numa sessão nova; a pessoa foi orientada a começar com /router (comportamento do harness, nenhuma skill cobre); (3) o hook do HawkScan pediu varredura do commit; não se aplica (não há aplicação rodando nem chave, e o commit só traz skills de terceiros). Notas de hoje: 0013 a 0018.
+2026-12-07 15:20 loaded task-observer — 4 open observations
+2026-12-07 15:20 loaded router — 0 open observations
+2026-12-07 15:21 [espaco-em-codigo] workspace: created=none
+2026-12-07 15:21 [espaco-em-codigo] session-start scan: files=18 parsed=18 principles=0
+2026-12-07 15:22 loaded unity-physics — 0 open observations
+2026-12-07 15:22 loaded platformer — 0 open observations
+2026-12-07 15:22 loaded unity-input-system — 0 open observations
+2026-12-07 15:22 loaded unity-csharp-scripting — 0 open observations
+2026-12-07 15:33 loaded video-espaco — 5 open observations
+2026-12-07 15:41 [espaco-em-codigo] checkpoint (pedido da Unity, pulo duplo 2D com coyote e altura variável: interrompido pela pessoa antes da entrega, nenhum script entregue): registrada 0019 "o núcleo do platformer só renova o coyote time sem velocidade para cima, o que também trava o pulo do chão ao subir rampa ou plataforma que sobe"; 0016 ganhou linha de uso (o cd para ler as notas mudou o cwd do host de novo; os comandos levavam cd para a raiz). Correções da pessoa: nenhuma. Incidente sem nota nova: sem compilador C# no ambiente, o script não seria compilado (já coberto pela 0008).

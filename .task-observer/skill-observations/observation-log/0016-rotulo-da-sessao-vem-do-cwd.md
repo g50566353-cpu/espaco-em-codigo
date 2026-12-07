@@ -17,6 +17,7 @@ reference:
 commands_verified: "run: grep -n 'PWD##' references/*.md scripts/*.sh -> observation-log.md:87, session-start-scan.sh:697 and 713, set-fields.sh:297; run: grep -n -i -E 'persist.{0,40}(cd|cwd|directory)' references/environments.md references/observation-scan.md SKILL.md -> only environments.md 331 and 434, about persistence directories, nothing on a shell cwd the host keeps; run: the workspace-creation command prefixed with cd to the project root -> the trace line carried the project's label, created=none"
 next_actor: review
 use_evidence:
+  - 2026-12-07 used — a cd into observation-log to read note bodies moved the host cwd again; every trace command carried a cd to the project root, so the labels stayed right
 escalated:
 ---
 
