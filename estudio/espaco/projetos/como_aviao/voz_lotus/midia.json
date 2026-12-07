@@ -1,0 +1,312 @@
+{
+ "flow_id": "IXZrLKYyfmFhBMom0Hqz",
+ "conector": "ElevenLabs (o completo)",
+ "modelo": "eleven_v4",
+ "voz": "Lotus (hzcQtaL2e6Qrqg03np6e)",
+ "nota": "tempos de palavra das falas que já saíram na Lotus; os links assinados dos mp3 foram tirados (vencem e trazem o id da conta). Para baixar de novo, peça creative_get_flow_run_status com o flow_id e a sessao de cada fala.",
+ "falas": [
+  {
+   "id": "A1",
+   "sessao": "kzLq6XtRzEC2Nm1W6DuY",
+   "no": "ujE6XychwW3odklkbfqO",
+   "creditos": 48,
+   "words": [
+    [
+     "Um",
+     0,
+     0.08
+    ],
+    [
+     "avião",
+     0.2,
+     0.4
+    ],
+    [
+     "desses",
+     0.48,
+     0.96
+    ],
+    [
+     "tem",
+     1.08,
+     1.2
+    ],
+    [
+     "mais",
+     1.24,
+     1.44
+    ],
+    [
+     "de",
+     1.52,
+     1.6
+    ],
+    [
+     "trezentas",
+     1.68,
+     2.4
+    ],
+    [
+     "mil",
+     2.56,
+     2.72
+    ],
+    [
+     "peças.",
+     2.88,
+     3.68
+    ]
+   ]
+  },
+  {
+   "id": "A2",
+   "sessao": "qQ1MalL0SLNvlTmRLy3D",
+   "no": "C0A6dMscqBXAl232EjOf",
+   "creditos": 37,
+   "words": [
+    [
+     "E",
+     0,
+     0.16
+    ],
+    [
+     "outro",
+     0.28,
+     0.56
+    ],
+    [
+     "tanto",
+     0.64,
+     0.96
+    ],
+    [
+     "de",
+     1,
+     1.04
+    ],
+    [
+     "rebites",
+     1.12,
+     1.68
+    ],
+    [
+     "e",
+     1.72,
+     1.76
+    ],
+    [
+     "parafusos.",
+     1.84,
+     2.8
+    ]
+   ]
+  },
+  {
+   "id": "D1",
+   "sessao": "71yNBCjbb8dYKnZ5HuMC",
+   "no": "8OkMLIHyhB6uM5ZFyo7a",
+   "creditos": 19,
+   "words": [
+    [
+     "Depois",
+     0,
+     0.56
+    ],
+    [
+     "vem",
+     0.64,
+     0.8
+    ],
+    [
+     "a",
+     0.853,
+     0.907
+    ],
+    [
+     "cauda.",
+     0.96,
+     1.6
+    ]
+   ]
+  },
+  {
+   "id": "D3",
+   "sessao": "UDgdQAZAA1075vBm3wrW",
+   "no": "aizw2I05Ie0OKyT31fWq",
+   "creditos": 31,
+   "words": [
+    [
+     "E",
+     0,
+     0.08
+    ],
+    [
+     "os",
+     0.12,
+     0.16
+    ],
+    [
+     "motores?",
+     0.24,
+     0.96
+    ],
+    [
+     "Só",
+     1.12,
+     1.28
+    ],
+    [
+     "entram",
+     1.36,
+     1.6
+    ],
+    [
+     "no",
+     1.68,
+     1.76
+    ],
+    [
+     "fim.",
+     1.8,
+     2.32
+    ]
+   ]
+  },
+  {
+   "id": "D4",
+   "sessao": "7z8f1LCZfuZTjQ4i9FqK",
+   "no": "Skiev4OpyL8gx2Maw9LK",
+   "creditos": 35,
+   "words": [
+    [
+     "Tudo",
+     0,
+     0.24
+    ],
+    [
+     "isso",
+     0.32,
+     0.56
+    ],
+    [
+     "em",
+     0.72,
+     0.88
+    ],
+    [
+     "menos",
+     1,
+     1.2
+    ],
+    [
+     "de",
+     1.28,
+     1.36
+    ],
+    [
+     "duas",
+     1.44,
+     1.68
+    ],
+    [
+     "semanas.",
+     1.76,
+     2.64
+    ]
+   ]
+  },
+  {
+   "id": "Q1",
+   "sessao": "rtRJX5Q5TuoCDTIcWyRZ",
+   "no": "ZfC7jhvKCT3q8pawHRNm",
+   "creditos": 39,
+   "words": [
+    [
+     "E",
+     0,
+     0.08
+    ],
+    [
+     "você:",
+     0.12,
+     0.64
+    ],
+    [
+     "janela",
+     0.8,
+     1.36
+    ],
+    [
+     "ou",
+     1.44,
+     1.52
+    ],
+    [
+     "corredor?",
+     1.6,
+     2.32
+    ],
+    [
+     "Comenta",
+     2.4,
+     2.64
+    ],
+    [
+     "aí.",
+     2.72,
+     3.12
+    ]
+   ]
+  }
+ ],
+ "faltam": [
+  {
+   "id": "A3",
+   "sessao": "bMNnlfGQz5gmP4kYwN6I",
+   "no": "MoFBFHvwMEH73lyLmDCT",
+   "creditos": 52
+  },
+  {
+   "id": "B1",
+   "sessao": "qia1dVVnzYxXp0h9xmwC",
+   "no": "orwbAVbJuWAIuPCT1GIR",
+   "creditos": 74
+  },
+  {
+   "id": "B2",
+   "sessao": "pYJDXnp8HVdw5ZRdPZPb",
+   "no": "P75UgcsN4mWwBP2jLHk5",
+   "creditos": 62
+  },
+  {
+   "id": "C1",
+   "sessao": "b6ysOaoS6Nrnp0GlG7wj",
+   "no": "anbTCF3eDTbTpIHJvjPA",
+   "creditos": 55
+  },
+  {
+   "id": "C2",
+   "sessao": "qg6UY0ORP2xQyj8Kko7t",
+   "no": "vgSQujdcC4MzGwlrZxUc",
+   "creditos": 49
+  },
+  {
+   "id": "D2",
+   "sessao": "BpenWqRbXLvhNJWlqhAO",
+   "no": "wC5N1j1EjJ3VRmH2fBv7",
+   "creditos": 107
+  },
+  {
+   "id": "E1",
+   "sessao": "uRpUkjD9zHmpMHBLW43F",
+   "no": "pD63q3mtmbok9ubkgTcz",
+   "creditos": 53
+  },
+  {
+   "id": "E2",
+   "sessao": "1lLNwOGVcbZCyM8PZgUy",
+   "no": "T05VF9TuGFqtRRrXtDtY",
+   "creditos": 81
+  }
+ ]
+}

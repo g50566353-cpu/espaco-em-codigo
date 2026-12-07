@@ -1,0 +1,17 @@
+flow IXZrLKYyfmFhBMom0Hqz (eleven_v4, voz Lotus hzcQtaL2e6Qrqg03np6e, 742 créditos previstos; estimativa de A1 = 48, sem gerar)
+A1 kzLq6XtRzEC2Nm1W6DuY ujE6XychwW3odklkbfqO 48
+A2 qQ1MalL0SLNvlTmRLy3D C0A6dMscqBXAl232EjOf 37
+A3 bMNnlfGQz5gmP4kYwN6I MoFBFHvwMEH73lyLmDCT 52
+B1 qia1dVVnzYxXp0h9xmwC orwbAVbJuWAIuPCT1GIR 74
+B2 pYJDXnp8HVdw5ZRdPZPb P75UgcsN4mWwBP2jLHk5 62
+C1 b6ysOaoS6Nrnp0GlG7wj anbTCF3eDTbTpIHJvjPA 55
+C2 qg6UY0ORP2xQyj8Kko7t vgSQujdcC4MzGwlrZxUc 49
+D1 71yNBCjbb8dYKnZ5HuMC 8OkMLIHyhB6uM5ZFyo7a 19
+D2 BpenWqRbXLvhNJWlqhAO wC5N1j1EjJ3VRmH2fBv7 107
+D3 UDgdQAZAA1075vBm3wrW aizw2I05Ie0OKyT31fWq 31
+D4 7z8f1LCZfuZTjQ4i9FqK Skiev4OpyL8gx2Maw9LK 35
+E1 uRpUkjD9zHmpMHBLW43F pD63q3mtmbok9ubkgTcz 53
+E2 1lLNwOGVcbZCyM8PZgUy T05VF9TuGFqtRRrXtDtY 81
+Q1 rtRJX5Q5TuoCDTIcWyRZ ZfC7jhvKCT3q8pawHRNm 39
+2026-12-07 17:44 nova tentativa A3 (sessão Wlu9SGAapVgrIHP9dC2c, nó PrsPBHF17HQhBHkC4F36): falhou, cota de 10000 esgotada, 0 créditos; nada cobrado
+2026-12-07 17:58 nova tentativa A3 pelo segundo conector ElevenLabs (flow gGL4kYoxYdaQ29WLWhEU, sessão 0j1V56eosI6v8ODll3uD): falhou, mesma conta, cota de 10000 esgotada, 0 créditos; nada cobrado; leitura do saldo recusada (pede reconectar com permissão)
