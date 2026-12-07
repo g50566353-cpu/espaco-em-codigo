@@ -145,3 +145,4 @@
 2026-12-07 21:32 loaded task-observer — 4 open observations
 2026-12-07 21:33 [espaco-em-codigo] workspace: created=none
 2026-12-07 21:33 [espaco-em-codigo] session-start scan: files=23 parsed=23 principles=0
+2026-12-07 21:44 [espaco-em-codigo] checkpoint (avião, 3rd todo done: voz Fish e rascunho entregue): 0002 extended this turn (Fish gives no word timings, local alignment, fifth hand glue); earlier today on this video 0006 extended, 0022 and 0023 created; user corrections since the voice step: "O audio ta ruim, use o eleven labs" (logged in 0006 and 0023), "Use o fish audio entao" (provider decision once ElevenLabs hit 0 credits, recorded in 0002, no new rule); incident: 13 parallel Fish calls lost their responses in a worker restart, list_speech_history showed none ran, re-called once (harness event, covered by the provider no-retry guidance, not a skill gap)
