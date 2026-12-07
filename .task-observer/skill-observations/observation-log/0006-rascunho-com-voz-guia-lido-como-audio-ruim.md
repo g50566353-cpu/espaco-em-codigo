@@ -18,6 +18,7 @@ commands_verified: "run: grep -n -i -E 'voz-guia|robótic|provisóri|placeholder
 next_actor: review
 use_evidence:
   - 2026-12-04 used — na nuvem_dados, com os portões dispensados pela pessoa, a voz final entra antes do rascunho e a voz-guia robótica não é mostrada; avisado na primeira mensagem, com a chance de trocar a voz
+  - 2026-12-07 used — avião, prévia mandada com 8 das 14 falas na voz-guia; a legenda e a resposta dizem que essa voz é provisória, o que a substitui e o que julgar (imagem, tempo, legenda)
 escalated:
 ---
 
