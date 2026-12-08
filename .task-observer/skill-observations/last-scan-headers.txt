@@ -200,6 +200,7 @@ reference:
 commands_verified: "run: grep -rn -i -E 'ios|safari|silent|audiosession|touchend|pointerup|interrupted|gesture' .claude/skills/game-universe-studio -> one hit, SKILL.md:16 (resume on the first user gesture), no iOS or silent-switch rule; run: grep -rn -i -E 'orientation|landscape|portrait|rotat|mobile|phone|touch' .claude/skills/game-universe-studio -> one hit, web-audio-synth-primitives.md:62 lists touchstart as an unlock event; run: node test/girar.js (Chromium, iPhone 13 emulation) -> context running after a tap with the fix; NOT RUN: a real iPhone with the silent switch on, none in the cloud container"
 next_actor: review
 use_evidence:
+  - 2026-12-08 used — T-Rex Run Brasil reused the fix (audio session set to playback before the context, resume plus a silent buffer on touchend, pointerup, click and keydown); in an emulated iPhone the first tap left the context running, the silent switch itself untestable without a real phone
 escalated:
 ---
 # 0010-orientacao-do-celular-fora-do-manifesto.md
@@ -221,6 +222,7 @@ reference:
 commands_verified: "run: grep -rn -i -E 'orientation|landscape|portrait|rotat|mobile|phone|touch' .claude/skills/game-universe-studio -> no orientation field and no mobile rule (the only hit is the touchstart line 62); run: node test/girar.js -> rotated layout, pad hits, safe areas and the landscape/desktop cases pass in Chromium iPhone 13 emulation; NOT RUN: Safari on a real iPhone"
 next_actor: review
 use_evidence:
+  - 2026-12-08 used — T-Rex Run Brasil decided the phone orientation at design time (any) and wrote it into the manifest viewport; the layout adapts to both, and a rotation in the middle of a run pauses it, tested in both orientations
 escalated:
 ---
 # 0011-scan-cortado-por-grep-e-sed.md
@@ -234,7 +236,7 @@ target_file: []
 siblings_checked: "none — no family registry in this workspace (skill-families.md absent); task-observer has no siblings installed"
 area: "SKILL.md Session Start Protocol step 2 (never cut the scan output), applied to a --brief re-run"
 date: 2026-12-06
-session_context: "Re-checking the log after writing two observations; the brief scan was chained after ls and git diff in one Bash call and the whole chain was piped through grep -v and sed -n to cap its length"
+session_context: "Re-checking the log after writing two observations; the brief scan was chained after ls and git diff in one Bash call and the whole chain was piped through grep -v and sed -n to cap its length; T-Rex Run Brasil after a compaction: brief scan piped through grep and head to confirm entry 0024 parsed"
 parked_until:
 resolved:
 resolution:
@@ -263,6 +265,7 @@ reference:
 commands_verified: "run: grep -rn -i -E 'zoom|user-scalable|touch-action|gesture|preventdefault' .claude/skills/game-universe-studio -> one hit, SKILL.md:16 (the audio first user gesture), no zoom or touch rule; run: node test/zoom.js (Chromium, iPhone 13 portrait and landscape) -> the new build passes all 25 checks; on the previously published build only the viewport and touchstart-cancel checks fail, and Chromium never zoomed either build, so the zoom itself was NOT reproduced; NOT RUN: Safari on a real iPhone"
 next_actor: review
 use_evidence:
+  - 2026-12-08 used — T-Rex Run Brasil shipped the whole touch block (viewport without user scaling, non-passive touchstart cancel on the game area, Safari gesture events cancelled); an emulated touchstart on the canvas came back defaultPrevented
 escalated:
 ---
 # 0013-rotulo-renomeado-sem-varredura.md
@@ -339,7 +342,7 @@ target_file: []
 siblings_checked: "none — no family registry in this workspace (skill-families.md absent); task-observer has no siblings installed"
 area: "Session-start trace labels: references/observation-log.md (Workspace creation, last line), scripts/session-start-scan.sh lines 697 and 713, scripts/set-fields.sh line 297, and the --pairing check that groups per day and label"
 date: 2026-12-07
-session_context: "Re-running the Session Start Protocol after a compaction in a cloud Claude Code session; reading the skill's references with a cd into the skill directory moved the host's working directory there, twice, before trace commands"
+session_context: "Re-running the Session Start Protocol after a compaction in a cloud Claude Code session; reading the skill's references with a cd into the skill directory moved the host's working directory there, twice, before trace commands; T-Rex Run Brasil game after a compaction: the read of the listed bodies cd'd into the log folder"
 parked_until:
 resolved:
 resolution:
@@ -493,6 +496,27 @@ resolved:
 resolution:
 reference:
 commands_verified: "run: grep -n -i -E 'balance|saldo|crédito|credito|créditos' .claude/skills/video-espaco/SKILL.md .claude/skills/video-espaco/references/processo.md -> SKILL.md 17 (gastar crédito needs the yes), 19 and 142 (the kit's credit line), processo.md 47 (credit line); nothing about checking the remaining balance before a paid run"
+next_actor:
+use_evidence:
+escalated:
+---
+# 0024-spawner-precisa-de-robo.md
+id: 24
+title: "Seed-sweep validation covers grids only: a runtime obstacle spawner needs a physics-faithful bot, and its verdict must wait until the threat has passed"
+status: open
+type: open-source
+skill: [procedural-gen]
+proposes_skill: []
+target_file: []
+siblings_checked: "no registry; subject scan (generated-content validation and reach) — procedural-gen primary; level-design excluded (its Reachability check is for designed rooms with key gating, level-design/SKILL.md 142-189); platformer excluded (owns jump reach, step 5 sizes designed levels to it, cited as the source of the spawner's minimum gap); roguelike excluded (run structure, relies on procedural-gen's sweep, assumed)"
+area: "Validating generated content (seed sweep)"
+date: 2026-12-08
+session_context: "T-Rex Run Brasil, an endless runner in a single HTML canvas file; checking that every spawned obstacle sequence can be survived"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "run: grep -n -i -E 'bot|solver|solvab|passable|completable|reachab|beatable|playtest' on procedural-gen, platformer and level-design SKILL.md -> procedural-gen 22 and 130 (grid reachability inside the seed sweep), level-design 142-189 (designed-room reachability), nothing on a runtime spawner or a bot"
 next_actor:
 use_evidence:
 escalated:
