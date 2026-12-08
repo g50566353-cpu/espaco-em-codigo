@@ -4,6 +4,10 @@ Corrida sem fim em pixel art. Um T-Rex verde corre pelo calçadão do Rio de Jan
 
 O jogo inteiro está em um arquivo só, o `index.html`. Para jogar, abra esse arquivo no navegador do computador ou do celular. Não precisa instalar nada nem ter internet.
 
+**Link para jogar (abre no Safari do iPhone e em qualquer navegador):** https://g50566353-cpu.github.io/espaco-em-codigo/trex-run-brasil/
+
+O link mostra a cópia deste `index.html` que está no ramo `gh-pages`, na pasta `trex-run-brasil/`. Quando o jogo mudar aqui, copie o arquivo de novo para lá.
+
 ## Como jogar
 
 | | Computador | Celular |

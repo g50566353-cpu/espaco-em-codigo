@@ -17,6 +17,7 @@ reference:
 commands_verified: "run: grep -rn -i -E 'service ?worker|scope|\\bpwa\\b|offline|caches?\\b' over the skill's .md, .py and .json files -> 1 line, SKILL.md:10 (camera moves are out of scope), nothing on service workers or PWAs; run: a Playwright test serving the game at <root>/ and a test page at <root>/store/ -> published worker 2 failures (the game's stored index.html became the store page; offline, the game opened as the store), new worker all pass; run: the same test with the published worker installed, then the new sw.js swapped in after a 6 s pause and the store opened -> the new worker took over and deleted the old cache in about 3 s, twice; without the pause it flaked once"
 next_actor: review
 use_evidence:
+  - 2026-12-08 used — before publishing a third site under the same Pages path (trex-run-brasil/) the root sw.js was read; its fetch handler returns early for any pathname outside the game's own file list, so the new page goes straight to the network
 escalated:
 ---
 
