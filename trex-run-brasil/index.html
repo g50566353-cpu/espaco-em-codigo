@@ -1,0 +1,1645 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#14532D">
+<meta name="description" content="T-Rex Run Brasil: corrida sem fim em pixel art no calçadão do Rio. Pule os coqueiros e passe pelas araras-azuis.">
+<title>T-Rex Run Brasil</title>
+<style>
+/* VOICE ocasião: jogo de fliperama alegre, em 8 bits
+   IDEA o calçadão de Copacabana visto de lado, como num cartucho antigo
+   PICTURE a própria tela do jogo: céu, Cristo, Pão de Açúcar, mar, areia e calçadão
+   COLOUR céu #87CEEB, verdes do Brasil, amarelo #FFDF00 de destaque, azul do mar #009CDE
+   TYPE fonte de pixels 5x7 desenhada no próprio código
+   LAYOUT a tela inteira é o jogo; placar no alto à direita, som e pausa no alto à esquerda */
+:root {
+  color-scheme: light dark;
+  --fundo: #0E3B21;
+  --botao: rgba(20, 83, 45, 0.9);
+  --botao-borda: #0B3B1F;
+  --botao-luz: rgba(134, 201, 107, 0.35);
+  --botao-ativo: rgba(34, 164, 71, 0.95);
+  --icone: #FFFFFF;
+  --foco: #FFDF00;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --fundo: #071E10; }
+}
+:root[data-theme="dark"] { --fundo: #071E10; }
+:root[data-theme="light"] { --fundo: #0E3B21; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--fundo); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { position: fixed; inset: 0; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #FFFFFF; }
+#app { position: fixed; inset: 0; overflow: hidden; touch-action: none; }
+#tela { position: absolute; top: 0; left: 0; display: block; image-rendering: crisp-edges; image-rendering: pixelated; touch-action: none; outline: none; }
+.ctrl { position: absolute; z-index: 2; width: 44px; height: 44px; padding: 0; margin: 0; border: 0; border-radius: 6px; background: var(--botao); color: var(--icone); box-shadow: inset 0 0 0 2px var(--botao-borda), inset 0 3px 0 var(--botao-luz), 0 2px 0 rgba(0, 0, 0, 0.25); display: grid; place-items: center; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.ctrl[hidden] { display: none; }
+.ctrl svg { width: 22px; height: 22px; fill: currentColor; shape-rendering: crispEdges; pointer-events: none; }
+.ctrl:active { transform: translateY(1px); }
+.ctrl:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+#btnSom { top: calc(env(safe-area-inset-top, 0px) + 10px); left: calc(env(safe-area-inset-left, 0px) + 10px); }
+#btnPausa { top: calc(env(safe-area-inset-top, 0px) + 10px); left: calc(env(safe-area-inset-left, 0px) + 62px); }
+#btnAbaixar { width: 76px; height: 76px; border-radius: 14px; right: calc(env(safe-area-inset-right, 0px) + 18px); bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); }
+#btnAbaixar svg { width: 36px; height: 36px; }
+#btnAbaixar.ativo { background: var(--botao-ativo); }
+@media (pointer: fine) {
+  .ctrl { width: 36px; height: 36px; }
+  .ctrl svg { width: 18px; height: 18px; }
+  #btnPausa { left: calc(env(safe-area-inset-left, 0px) + 54px); }
+}
+#sonda { position: fixed; left: 0; top: 0; width: 0; height: 0; visibility: hidden; pointer-events: none; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+noscript p { position: fixed; left: 16px; right: 16px; bottom: 16px; margin: 0; padding: 12px; background: #14532D; color: #FFFFFF; font-size: 16px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="tela" role="img" aria-label="Jogo T-Rex Run Brasil. Um tiranossauro corre pelo calçadão do Rio. Pule com espaço, seta para cima ou um toque na tela; segure para pular mais alto; abaixe com a seta para baixo."></canvas>
+  <button id="btnSom" class="ctrl" type="button" title="Som (M)" aria-label="Desligar o som"></button>
+  <button id="btnPausa" class="ctrl" type="button" title="Pausa (P)" aria-label="Pausar" hidden></button>
+  <button id="btnAbaixar" class="ctrl" type="button" aria-label="Abaixar" hidden></button>
+  <button id="btnJogar" class="sr" type="button">Jogar</button>
+  <p id="aviso" class="sr" aria-live="polite"></p>
+  <div id="sonda" aria-hidden="true"></div>
+</div>
+<noscript><p>Este jogo precisa de JavaScript ligado.</p></noscript>
+<script>
+{
+'use strict';
+
+// ===================== Configuração =====================
+const URLP = new URLSearchParams(location.search);
+const MODO_FOLHA = URLP.has('folha');
+const VER_CAIXAS = URLP.has('caixas');
+const REDUZIR_MOV = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const TOQUE = !!((window.matchMedia && window.matchMedia('(any-pointer: coarse)').matches) || (navigator.maxTouchPoints || 0) > 0);
+
+// Física do pulo, tirada do jump_tuner.py: pulo cheio de 58 px, 0,34 s até o topo, 120 passos por segundo.
+const DT = 1 / 120;
+const G_SUBIDA = 1003.46;   // px/s² subindo
+const G_QUEDA = 1354.67;    // px/s² descendo (1,35 x)
+const V_PULO = 341.18;      // px/s
+const PULO_MIN = 38;        // altura antes de cortar o pulo ao soltar (um toque rápido dá uns 42 px)
+const CORTE = 0.45;         // velocidade que sobra ao soltar o botão subindo
+const BUFFER_TICKS = 14;    // 0,12 s: um aperto pouco antes de pousar ainda vale
+const QUEDA_RAPIDA = 2.5;   // gravidade extra segurando ↓ no ar
+const VQ_MIN = 120;         // px/s para baixo ao apertar ↓ no ar
+const TEMPO_NO_AR = 0.633;  // s de um pulo cheio
+// Ritmo da partida
+const V0 = 180;             // px/s no começo
+const ACEL = 3;             // px/s a mais a cada segundo
+const PONTOS_POR_PX = 0.05;
+const MARCO = 100;
+const ALTURA_ARARA = { baixa: 3, meio: 18, alta: 31 };   // base da arara acima do chão, em px
+// Resolução lógica: pelo menos 320 x 216 pixels de jogo; no máximo 640 de largura.
+const WMIN = 320, HMIN = 216, WMAX = 640;
+
+const COR = {
+  verdeEsc: '#14532D', verdeFolha: '#22A447', verdeClaro: '#86C96B', amarelo: '#FFDF00',
+  azul: '#009CDE', azulClaro: '#87CEEB', branco: '#FFFFFF', marrom: '#80502B', preto: '#171717',
+  verdeSombra: '#0D3D20', verdeMeio: '#1F7A40',
+  botao: '#15803D', botaoLuz: '#22A447', botaoBorda: '#0B3B1F', botaoSombra: '#116B33', botaoHover: '#1A9447',
+  troncoLuz: '#A0683A', anel: '#5E3A1E', coco: '#6B4A1E', cocoLuz: '#9C7A3C',
+  araraCorpo: '#1F55C9', araraSombra: '#13348A', araraAsa: '#2F6BDE', araraBrilho: '#5B92F0',
+  bico: '#3A3A3A', bicoLuz: '#626262', propContorno: '#7A5C34',
+};
+
+// ===================== Utilidades =====================
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const SEMENTE = URLP.has('seed') ? (parseInt(URLP.get('seed'), 10) || 1) : 0;
+let sorte = mulberry32(SEMENTE || ((Math.random() * 2147483647) | 0));
+const rand = (a, b) => a + (b - a) * sorte();
+const randInt = (a, b) => Math.floor(rand(a, b + 1));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const mod = (a, n) => ((a % n) + n) % n;
+const pad6 = (n) => String(clamp(Math.floor(n), 0, 999999)).padStart(6, '0');
+function sortearPeso(lista) {
+  let tot = 0;
+  for (const it of lista) tot += it[1];
+  let r = sorte() * tot;
+  for (const it of lista) { r -= it[1]; if (r <= 0) return it[0]; }
+  return lista[lista.length - 1][0];
+}
+
+const Guardar = {
+  ler(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  gravar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* sem armazenamento: segue sem recorde salvo */ } },
+};
+let recorde = Math.max(0, Math.floor(Number(Guardar.ler('trexbr.recorde', 0)) || 0));
+
+// ===================== Som (Web Audio, tudo sintetizado) =====================
+const MASTER = 0.32; // pico abaixo de 0,4
+const AU = { ctx: null, master: null, ruido: null, mudo: !!Guardar.ler('trexbr.mudo', false) };
+function audioPlayback() {
+  try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) { /* sem sessão de áudio */ }
+}
+audioPlayback();
+function unlockAudio() {
+  if (!AU.ctx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try { AU.ctx = new AC(); } catch (e) { return; }
+    const c = AU.ctx;
+    AU.master = c.createGain(); AU.master.gain.value = AU.mudo ? 0 : MASTER; AU.master.connect(c.destination);
+    const n = Math.floor(c.sampleRate * 0.5);
+    AU.ruido = c.createBuffer(1, n, c.sampleRate);
+    const d = AU.ruido.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+  }
+  const st = AU.ctx.state;
+  if (st !== 'running' && st !== 'closed') {
+    audioPlayback();
+    AU.ctx.resume().catch(() => {});
+    try { const s = AU.ctx.createBufferSource(); s.buffer = AU.ctx.createBuffer(1, 1, AU.ctx.sampleRate); s.connect(AU.ctx.destination); s.start(0); } catch (e) { /* ignora */ }
+  }
+}
+for (const ev of ['touchend', 'pointerup', 'click', 'keydown']) addEventListener(ev, unlockAudio, { capture: true, passive: true });
+
+function tom(o) {
+  const c = AU.ctx;
+  if (!c || AU.mudo) return;
+  const t = c.currentTime + (o.quando || 0);
+  const osc = c.createOscillator(), g = c.createGain();
+  osc.type = o.tipo || 'square';
+  osc.frequency.setValueAtTime(o.f0, t);
+  if (o.f1 && o.f1 !== o.f0) osc.frequency.exponentialRampToValueAtTime(o.f1, t + o.dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(o.vol || 0.4, t + 0.005);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + o.dur);
+  osc.connect(g); g.connect(AU.master);
+  osc.start(t); osc.stop(t + o.dur + 0.03);
+}
+function chiado(o) {
+  const c = AU.ctx;
+  if (!c || AU.mudo || !AU.ruido) return;
+  const t = c.currentTime + (o.quando || 0);
+  const s = c.createBufferSource(); s.buffer = AU.ruido;
+  const f = c.createBiquadFilter(); f.type = 'lowpass';
+  f.frequency.setValueAtTime(o.freq || 1500, t); f.frequency.exponentialRampToValueAtTime(120, t + o.dur);
+  const g = c.createGain(); g.gain.setValueAtTime(o.vol || 0.4, t); g.gain.exponentialRampToValueAtTime(0.0001, t + o.dur);
+  s.connect(f); f.connect(g); g.connect(AU.master);
+  s.start(t); s.stop(t + o.dur + 0.03);
+}
+const SOM = {
+  pulo() { tom({ tipo: 'square', f0: 330, f1: 700, dur: 0.11, vol: 0.32 }); },
+  batida() { tom({ tipo: 'sawtooth', f0: 240, f1: 50, dur: 0.32, vol: 0.55 }); chiado({ dur: 0.22, vol: 0.45, freq: 1600 }); },
+  pontos() { tom({ tipo: 'square', f0: 880, dur: 0.07, vol: 0.28 }); tom({ tipo: 'square', f0: 1320, dur: 0.09, vol: 0.28, quando: 0.075 }); },
+  botao() { tom({ tipo: 'triangle', f0: 660, f1: 990, dur: 0.07, vol: 0.5 }); },
+  inicio() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tom({ tipo: 'square', f0: f, dur: 0.09, vol: 0.26, quando: 0.08 + i * 0.07 })); },
+};
+function setMudo(m) {
+  AU.mudo = !!m;
+  Guardar.gravar('trexbr.mudo', AU.mudo);
+  if (AU.master && AU.ctx) AU.master.gain.setTargetAtTime(AU.mudo ? 0 : MASTER, AU.ctx.currentTime, 0.01);
+  atualizarBotoes();
+}
+
+// ===================== Grade de pixels =====================
+const corCache = new Map();
+function rgba(hex) {
+  let v = corCache.get(hex);
+  if (!v) {
+    const n = parseInt(hex.slice(1, 7), 16);
+    v = [(n >> 16) & 255, (n >> 8) & 255, n & 255, hex.length > 7 ? parseInt(hex.slice(7, 9), 16) : 255];
+    corCache.set(hex, v);
+  }
+  return v;
+}
+function novoCanvas(w, h) { const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h)); return c; }
+
+class Grade {
+  constructor(w, h) { this.w = w; this.h = h; this.px = new Array(w * h).fill(null); }
+  set(x, y, c) { x = Math.floor(x); y = Math.floor(y); if (x >= 0 && y >= 0 && x < this.w && y < this.h) this.px[y * this.w + x] = c; }
+  get(x, y) { x = Math.floor(x); y = Math.floor(y); return (x >= 0 && y >= 0 && x < this.w && y < this.h) ? this.px[y * this.w + x] : null; }
+  mapa(linhas, ox, oy, cores) {
+    for (let y = 0; y < linhas.length; y++) {
+      const L = linhas[y];
+      for (let x = 0; x < L.length; x++) { const ch = L[x]; if (ch !== '.') this.set(ox + x, oy + y, cores[ch] || ch); }
+    }
+    return this;
+  }
+  ret(x, y, w, h, c) { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) this.set(x + i, y + j, c); return this; }
+  elipse(cx, cy, rx, ry, c, filtro) {
+    for (let y = Math.floor(cy - ry) - 1; y <= Math.ceil(cy + ry); y++) {
+      for (let x = Math.floor(cx - rx) - 1; x <= Math.ceil(cx + rx); x++) {
+        const dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry;
+        if (dx * dx + dy * dy <= 1 && (!filtro || filtro(x, y))) this.set(x, y, c);
+      }
+    }
+    return this;
+  }
+  poligono(pts, c) {
+    let y0 = Infinity, y1 = -Infinity;
+    for (const p of pts) { y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
+    for (let y = Math.floor(y0); y <= Math.ceil(y1); y++) {
+      const yc = y + 0.5, xs = [];
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i], b = pts[(i + 1) % pts.length];
+        if ((a[1] <= yc && b[1] > yc) || (b[1] <= yc && a[1] > yc)) xs.push(a[0] + ((yc - a[1]) / (b[1] - a[1])) * (b[0] - a[0]));
+      }
+      xs.sort((p, q) => p - q);
+      for (let i = 0; i + 1 < xs.length; i += 2) {
+        for (let x = Math.ceil(xs[i] - 0.5); x <= Math.floor(xs[i + 1] - 0.5); x++) this.set(x, y, c);
+      }
+    }
+    return this;
+  }
+  linha(x0, y0, x1, y1, c) {
+    x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1);
+    const dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
+    let err = dx + dy;
+    for (;;) {
+      this.set(x0, y0, c);
+      if (x0 === x1 && y0 === y1) break;
+      const e2 = 2 * err;
+      if (e2 >= dy) { err += dy; x0 += sx; }
+      if (e2 <= dx) { err += dx; y0 += sy; }
+    }
+    return this;
+  }
+  recortar() {
+    let x0 = this.w, y0 = this.h, x1 = -1, y1 = -1;
+    for (let y = 0; y < this.h; y++) for (let x = 0; x < this.w; x++) {
+      if (this.px[y * this.w + x]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    }
+    if (x1 < 0) return { grade: this, dx: 0, dy: 0 };
+    const g = new Grade(x1 - x0 + 1, y1 - y0 + 1);
+    for (let y = 0; y < g.h; y++) for (let x = 0; x < g.w; x++) g.px[y * g.w + x] = this.px[(y + y0) * this.w + x + x0];
+    return { grade: g, dx: x0, dy: y0 };
+  }
+  canvas(contorno) {
+    const m = contorno ? 1 : 0, W2 = this.w + 2 * m, H2 = this.h + 2 * m;
+    const cv = novoCanvas(W2, H2), c2 = cv.getContext('2d');
+    const img = c2.createImageData(W2, H2), d = img.data;
+    const put = (x, y, hex) => { const v = rgba(hex), i = (y * W2 + x) * 4; d[i] = v[0]; d[i + 1] = v[1]; d[i + 2] = v[2]; d[i + 3] = v[3]; };
+    for (let y = 0; y < this.h; y++) for (let x = 0; x < this.w; x++) { const c = this.px[y * this.w + x]; if (c) put(x + m, y + m, c); }
+    if (contorno) {
+      for (let y = 0; y < H2; y++) for (let x = 0; x < W2; x++) {
+        if (this.get(x - 1, y - 1)) continue;
+        if (this.get(x - 2, y - 1) || this.get(x, y - 1) || this.get(x - 1, y - 2) || this.get(x - 1, y)) put(x, y, contorno);
+      }
+    }
+    c2.putImageData(img, 0, 0);
+    return cv;
+  }
+}
+
+// ===================== Fonte de pixels 5x7 =====================
+const GLIFOS = {
+  A: ['.###.', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'],
+  B: ['####.', '#...#', '#...#', '####.', '#...#', '#...#', '####.'],
+  C: ['.###.', '#...#', '#....', '#....', '#....', '#...#', '.###.'],
+  D: ['####.', '#...#', '#...#', '#...#', '#...#', '#...#', '####.'],
+  E: ['#####', '#....', '#....', '####.', '#....', '#....', '#####'],
+  F: ['#####', '#....', '#....', '####.', '#....', '#....', '#....'],
+  G: ['.###.', '#...#', '#....', '#.###', '#...#', '#...#', '.####'],
+  H: ['#...#', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'],
+  I: ['###', '.#.', '.#.', '.#.', '.#.', '.#.', '###'],
+  J: ['..###', '...#.', '...#.', '...#.', '...#.', '#..#.', '.##..'],
+  K: ['#...#', '#..#.', '#.#..', '##...', '#.#..', '#..#.', '#...#'],
+  L: ['#....', '#....', '#....', '#....', '#....', '#....', '#####'],
+  M: ['#...#', '##.##', '#.#.#', '#.#.#', '#...#', '#...#', '#...#'],
+  N: ['#...#', '#...#', '##..#', '#.#.#', '#..##', '#...#', '#...#'],
+  O: ['.###.', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
+  P: ['####.', '#...#', '#...#', '####.', '#....', '#....', '#....'],
+  Q: ['.###.', '#...#', '#...#', '#...#', '#.#.#', '#..#.', '.##.#'],
+  R: ['####.', '#...#', '#...#', '####.', '#.#..', '#..#.', '#...#'],
+  S: ['.####', '#....', '#....', '.###.', '....#', '....#', '####.'],
+  T: ['#####', '..#..', '..#..', '..#..', '..#..', '..#..', '..#..'],
+  U: ['#...#', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
+  V: ['#...#', '#...#', '#...#', '#...#', '#...#', '.#.#.', '..#..'],
+  W: ['#...#', '#...#', '#...#', '#.#.#', '#.#.#', '#.#.#', '.#.#.'],
+  X: ['#...#', '#...#', '.#.#.', '..#..', '.#.#.', '#...#', '#...#'],
+  Y: ['#...#', '#...#', '.#.#.', '..#..', '..#..', '..#..', '..#..'],
+  Z: ['#####', '....#', '...#.', '..#..', '.#...', '#....', '#####'],
+  0: ['.###.', '#...#', '#..##', '#.#.#', '##..#', '#...#', '.###.'],
+  1: ['.#.', '##.', '.#.', '.#.', '.#.', '.#.', '###'],
+  2: ['.###.', '#...#', '....#', '...#.', '..#..', '.#...', '#####'],
+  3: ['####.', '....#', '....#', '.###.', '....#', '....#', '####.'],
+  4: ['...#.', '..##.', '.#.#.', '#..#.', '#####', '...#.', '...#.'],
+  5: ['#####', '#....', '####.', '....#', '....#', '#...#', '.###.'],
+  6: ['.###.', '#....', '#....', '####.', '#...#', '#...#', '.###.'],
+  7: ['#####', '....#', '...#.', '..#..', '.#...', '.#...', '.#...'],
+  8: ['.###.', '#...#', '#...#', '.###.', '#...#', '#...#', '.###.'],
+  9: ['.###.', '#...#', '#...#', '.####', '....#', '....#', '.###.'],
+  ':': ['.', '#', '.', '.', '.', '#', '.'],
+  '!': ['#', '#', '#', '#', '#', '.', '#'],
+  '.': ['.', '.', '.', '.', '.', '.', '#'],
+  ',': ['..', '..', '..', '..', '..', '.#', '#.'],
+  '-': ['....', '....', '....', '####', '....', '....', '....'],
+  '?': ['.###.', '#...#', '....#', '...#.', '..#..', '.....', '..#..'],
+  '/': ['....#', '...#.', '...#.', '..#..', '.#...', '.#...', '#....'],
+  '·': ['.', '.', '.', '#', '.', '.', '.'],
+  '↑': ['..#..', '.###.', '#.#.#', '..#..', '..#..', '..#..', '..#..'],
+  '↓': ['..#..', '..#..', '..#..', '..#..', '#.#.#', '.###.', '..#..'],
+};
+const ACENTOS = { agudo: ['...#.', '..#..'], til: ['.##.#', '#..#.'], circ: ['..#..', '.#.#.'], cedilha: ['..#..', '.##..'] };
+const COMPOSTOS = {
+  'Á': ['A', 'agudo'], 'É': ['E', 'agudo'], 'Í': ['I', 'agudo'], 'Ó': ['O', 'agudo'], 'Ú': ['U', 'agudo'],
+  'Ã': ['A', 'til'], 'Õ': ['O', 'til'], 'Â': ['A', 'circ'], 'Ê': ['E', 'circ'], 'Ô': ['O', 'circ'], 'Ç': ['C', 'cedilha'],
+};
+const ESPACO = 3;
+const cacheGlifo = new Map();
+function linhasGlifo(ch) { const comp = COMPOSTOS[ch]; return GLIFOS[comp ? comp[0] : ch] || GLIFOS['?']; }
+function glifo(ch, cor) {
+  const k = ch + '|' + cor;
+  let c = cacheGlifo.get(k);
+  if (c) return c;
+  const comp = COMPOSTOS[ch], linhas = linhasGlifo(ch), w = linhas[0].length;
+  const g = new Grade(w, 11), m = { '#': cor };
+  g.mapa(linhas, 0, 2, m);
+  if (comp) g.mapa(ACENTOS[comp[1]], Math.floor((w - 5) / 2), comp[1] === 'cedilha' ? 9 : 0, m);
+  c = g.canvas(null);
+  cacheGlifo.set(k, c);
+  return c;
+}
+function larguraTexto(str, e = 1) {
+  let w = 0, n = 0;
+  for (const ch of str) { w += ch === ' ' ? ESPACO : linhasGlifo(ch)[0].length; n++; }
+  return (w + Math.max(0, n - 1)) * e;
+}
+// y é o topo das maiúsculas; acentos sobem 2 linhas e a cedilha desce 2.
+function texto(c2, str, x, y, cor, e = 1, alinhar = 'esq') {
+  const w = larguraTexto(str, e);
+  if (alinhar === 'centro') x -= Math.floor(w / 2); else if (alinhar === 'dir') x -= w;
+  x = Math.round(x); y = Math.round(y);
+  for (const ch of str) {
+    if (ch === ' ') { x += (ESPACO + 1) * e; continue; }
+    const g = glifo(ch, cor);
+    c2.drawImage(g, x, y - 2 * e, g.width * e, g.height * e);
+    x += (g.width + 1) * e;
+  }
+  return w;
+}
+const OFFS8 = [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]];
+const cacheTexto = new Map();
+function textoPronto(str, cor, e, contorno, sombra) {
+  const k = [str, cor, e, contorno || '', sombra || ''].join('|');
+  let c = cacheTexto.get(k);
+  if (c) return c;
+  const tw = larguraTexto(str, e), m = contorno ? e : 0, so = sombra ? e : 0;
+  c = novoCanvas(tw + 2 * m + so, 11 * e + 2 * m + so);
+  const c2 = c.getContext('2d');
+  c2.imageSmoothingEnabled = false;
+  const by = m + 2 * e;
+  if (sombra) {
+    if (contorno) for (const [dx, dy] of OFFS8) texto(c2, str, m + dx * e + so, by + dy * e + so, sombra, e);
+    texto(c2, str, m + so, by + so, sombra, e);
+  }
+  if (contorno) for (const [dx, dy] of OFFS8) texto(c2, str, m + dx * e, by + dy * e, contorno, e);
+  texto(c2, str, m, by, cor, e);
+  c.topo = by; c.margem = m; c.larg = tw;
+  if (cacheTexto.size > 240) cacheTexto.clear();
+  cacheTexto.set(k, c);
+  return c;
+}
+function escrever(str, x, yTopo, cor, e, opc = {}) {
+  const c = textoPronto(str, cor, e, opc.contorno, opc.sombra);
+  let xx = x - c.margem;
+  if (opc.alinhar === 'centro') xx = x - Math.floor(c.larg / 2) - c.margem;
+  else if (opc.alinhar === 'dir') xx = x - c.larg - c.margem;
+  ctx.drawImage(c, Math.round(xx), Math.round(yTopo - c.topo));
+  return c.larg;
+}
+
+// ===================== Desenhos (mapas de pixels e geradores) =====================
+// T-Rex original: cabeça redonda, barriga clara e placas nas costas. Olha para a direita.
+const DINO_COR = { g: COR.verdeEsc, s: COR.verdeSombra, h: COR.verdeMeio, b: COR.verdeClaro, k: COR.preto, w: COR.branco, l: COR.verdeFolha };
+const CABECA = [
+  '............gggggggg....',
+  '..........lgghhhhgggg...',
+  '..........gghhhggwkggg..',
+  '.........lgggggggkkgggg.',
+  '..........gggggggkkggggg',
+  '..........ggggggggggggsg',
+  '.........lgggggggggggggg',
+  '..........ggggggkggggggg',
+  '..........gggggggkkkkkkg',
+  '..........gggbbbbbbbbbg.',
+];
+const trocar = (base, mud) => base.map((l, i) => mud[i] || l);
+const CABECA_PISCA = trocar(CABECA, { 2: '..........gghhhggggggg..', 4: '..........gggggggggggggg' });
+const CABECA_MORTO = trocar(CABECA, {
+  2: '..........gghhhgkgkggg..',
+  3: '.........lgggggggkggggg.',
+  4: '..........ggggggkgkggggg',
+  9: '..........gggbbbbkkkkkg.',
+});
+const CORPO = [
+  '.......lggggggbbbbbg....',
+  '.....lgggggggbbbbbg.....',
+  '...lgggggggggbbbbbss....',
+  '..ggggggggggbbbbbbgss...',
+  'ggggggggggggbbbbbbg.....',
+  '..ggggggggggbbbbbbg.....',
+  '....ggggggggbbbbbg......',
+  '......ggggggbbbbbg......',
+  '.......gggggggggg.......',
+];
+const PERNAS = {
+  parado: ['.......sss..ggg.........', '.......sss..ggg.........', '.......sss..ggg.........', '.......ssss.gggg........', '.......ssss.gggg........'],
+  correrA: ['.......sss..ggg.........', '.......sss..ggg.........', '.......sss...ggg........', '.......sss....gggg......', '.......ssss.............'],
+  correrB: ['.......sss..ggg.........', '.......sss..ggg.........', '......sss...ggg.........', '....ssss....ggg.........', '............gggg........'],
+  pulo: ['.......sss..ggg.........', '......sss....ggg........', '.....sss......gggg......', '........................', '........................'],
+  queda: ['.......sss..ggg.........', '.......sss..ggg.........', '.......sss..ggg.........', '......ssss..gggg........', '........................'],
+};
+const AGACHADO = [
+  '..................gggggggg....',
+  '.................gghhhhgggg...',
+  '................gghhhggwkggg..',
+  '.......l...l...lgggggggkkgggg.',
+  '.....ggggggggggggggggggkkggggg',
+  '...gggggggggggggggggggggggggsg',
+  '..gggggggggggggggggggggggggggg',
+  '.gggggggggggggggggggggkggggggg',
+  '.ggggggggggggggggggggggkkkkkkg',
+  '..gggggggbbbbbbbgggbbbbbbbbbg.',
+  '...ggggggbbbbbbbbbgss.........',
+  '.....ggggbbbbbbbbg............',
+  '......ggggggggggg.............',
+];
+const PERNAS_AGACHADO = {
+  a: ['.......sss...ggg..............', '.......sss....gggg............', '.......ssss...................'],
+  b: ['.......sss...ggg..............', '.....ssss....ggg..............', '.............gggg.............'],
+};
+// Caixas de colisão (coordenadas do desenho já com o contorno), um pouco menores que o desenho.
+const CAIXAS_DINO = [{ x: 13, y: 3, w: 10, h: 7 }, { x: 7, y: 12, w: 11, h: 7 }, { x: 9, y: 20, w: 7, h: 4 }];
+const CAIXAS_AGACHADO = [{ x: 20, y: 2, w: 9, h: 7 }, { x: 5, y: 6, w: 14, h: 7 }, { x: 9, y: 14, w: 7, h: 2 }];
+const CAIXA_ARARA = { x: 4, y: 7, w: 14, h: 7 };
+
+const BANDEIRA = [
+  'ggggggggggggggg',
+  'ggggggyyygggggg',
+  'ggggyyyyyyygggg',
+  'ggyyyaaaaayyygg',
+  'gyyyaaaaaaayyyg',
+  'gyyyawwwwwayyyg',
+  'ggyyyaaaaayyygg',
+  'ggggyyyyyyygggg',
+  'ggggggyyygggggg',
+  'ggggggggggggggg',
+];
+const COR_BANDEIRA = { g: COR.verdeFolha, y: COR.amarelo, a: '#1D4FC4', w: COR.branco };
+const CRISTO = [
+  '....#....',
+  '...###...',
+  '#########',
+  '.#######.',
+  '...###...',
+  '...###...',
+  '...###...',
+  '..#####..',
+  '..#####..',
+  '.#######.',
+];
+const MICRO = { P: ['###', '#.#', '###', '#..', '#..'], I: ['#', '#', '#', '#', '#'], O: ['###', '#.#', '#.#', '#.#', '###'], C: ['###', '#..', '#..', '#..', '###'], A: ['###', '#.#', '###', '#.#', '#.#'] };
+const PIPOCA = [
+  '..rrrwwwrrrwwwrrrwwwrrrwwwrr..',
+  '..rrrwwwrrrwwwrrrwwwrrrwwwrr..',
+  '..rrrwwwrrrwwwrrrwwwrrrwwwrr..',
+  '..RRRRRRRRRRRRRRRRRRRRRRRRRR..',
+  '...m......................m...',
+  '...m...gggggggggggggggg...m...',
+  '...m...goyoyooyoyoyoyog...m...',
+  '...m...gyoyooyoyoyoyoyg...m...',
+  '...m...gooyoooyoooyooog...m...',
+  '...m...gggggggggggggggg...m...',
+  '..RRRRRRRRRRRRRRRRRRRRRRRRRR..',
+  '..rwwwwwwwwwwwwwwwwwwwwwwwwr..',
+  '..rwwwwwwwwwwwwwwwwwwwwwwwwr..',
+  '..rwwwwwwwwwwwwwwwwwwwwwwwwr..',
+  '..rwwwwwwwwwwwwwwwwwwwwwwwwr..',
+  '..rwwwwwwwwwwwwwwwwwwwwwwwwr..',
+  '..rwwwwwwwwwwwwwwwwwwwwwwwwr..',
+  '..rwwwwwwwwwwwwwwwwwwwwwwwwr..',
+  '..RRRRRRRRRRRRRRRRRRRRRRRRRR..',
+  '.....kkkk..........kkkk.......',
+  '....kkmmkk........kkmmkk......',
+  '....kkmmkk........kkmmkk......',
+  '.....kkkk..........kkkk.......',
+];
+const BOLA = ['..wwww..', '.wwkkww.', 'wwkkkkww', 'wwwkkwww', 'wkwwwwkw', 'wkkwwkkw', '.wwwwww.', '..wwww..'];
+
+function gerarArara(asa) {
+  const g = new Grade(28, 18);
+  g.poligono([[15, 9], [27.6, 10.6], [27.6, 11.4], [15, 13]], COR.araraAsa);   // cauda longa
+  g.linha(16, 9, 25, 10, COR.araraBrilho);
+  g.elipse(11.5, 10.5, 6.6, 3.4, COR.araraCorpo);                              // corpo
+  g.elipse(11.5, 10.5, 6.6, 3.4, COR.araraSombra, (x, y) => y >= 12);
+  g.elipse(5.5, 8.5, 3.4, 3.4, COR.araraCorpo);                                // cabeça
+  g.set(5, 6, COR.araraBrilho); g.set(6, 6, COR.araraBrilho);
+  g.set(5, 7, COR.amarelo); g.set(7, 7, COR.amarelo); g.set(6, 6, COR.amarelo); g.set(6, 8, COR.amarelo); g.set(6, 7, COR.preto); // anel amarelo do olho
+  g.poligono([[3.6, 7.2], [1.2, 7.6], [0, 9.6], [0.6, 11.2], [1.6, 10], [3.6, 10.2]], COR.bico);  // bico curvo
+  g.set(1, 8, COR.bicoLuz);
+  g.poligono([[2, 10.4], [4.2, 10.2], [3.6, 12], [2.4, 11.8]], COR.bico);
+  g.set(4, 10, COR.amarelo); g.set(4, 11, COR.amarelo);                       // pele amarela no bico
+  const FORMAS = {
+    cima: [[9, 9], [14, 9.5], [20, 2], [18.5, 0.5], [13, 3]],
+    meio: [[8.5, 9], [14, 8], [23, 6.5], [22.5, 8.5], [14, 11]],
+    baixo: [[9, 9.5], [14.5, 9.5], [18, 16.5], [16, 17.5], [12, 14]],
+  };
+  const asaG = new Grade(28, 18).poligono(FORMAS[asa], 'x');
+  for (let y = 0; y < 18; y++) for (let x = 0; x < 28; x++) {
+    if (!asaG.get(x, y)) continue;
+    const d = Math.hypot(x + 0.5 - 11.5, y + 0.5 - 9);
+    g.set(x, y, d > 7.5 ? COR.araraSombra : d < 3.5 ? COR.araraBrilho : COR.araraAsa);
+  }
+  return g.canvas(COR.preto);
+}
+
+function gerarCoqueiro(alt, semente) {
+  const r = mulberry32(semente);
+  const G = new Grade(44, alt + 14);
+  const bx = 22, by = G.h - 1, copaY = by - alt + 7;
+  const inclina = (r() * 2 - 1) * (alt >= 40 ? 4 : alt >= 30 ? 3 : 2.2);
+  const comp = by - copaY, grosso = alt >= 40 ? 3 : 2;
+  const linhas = [];
+  for (let i = 0; i <= comp; i++) {
+    const t = i / comp, xc = bx + inclina * t * t;
+    const lw = (grosso === 3 && t > 0.55) ? 2 : grosso;
+    const x0 = Math.round(xc - lw / 2);
+    for (let k = 0; k < lw; k++) {
+      let cor = COR.marrom;
+      if (k === 0) cor = COR.troncoLuz;
+      if (i % 3 === 1) cor = COR.anel;
+      G.set(x0 + k, by - i, cor);
+    }
+    if (by - i >= copaY + 3) linhas.push([by - i, x0, x0 + lw - 1]);
+  }
+  const xb = Math.round(bx - grosso / 2);
+  G.set(xb - 1, by, COR.anel); G.set(xb + grosso, by, COR.anel);
+  const cx = Math.round(bx + inclina), cy = copaY;
+  const n = alt >= 40 ? 7 : alt >= 30 ? 6 : 5;
+  const L = alt >= 40 ? 12 : alt >= 30 ? 10 : 8;
+  let fx0 = Infinity, fx1 = -Infinity;
+  for (let i = 0; i < n; i++) {
+    const base = -170 + (160 * i) / (n - 1);
+    const ang = ((base + (r() * 2 - 1) * 9) * Math.PI) / 180;
+    const len = L + (r() * 2 - 1) * 1.6;
+    const caida = (0.25 + 0.55 * Math.abs(Math.cos(ang))) * (0.8 + r() * 0.4);
+    const dx = Math.cos(ang), dy = Math.sin(ang);
+    for (let s = 0; s <= len; s += 0.5) {
+      const t = s / len;
+      const ix = Math.floor(cx + 0.5 + dx * s), iy = Math.floor(cy + 0.5 + dy * s + caida * t * t * len);
+      G.set(ix, iy, t > 0.8 ? COR.verdeClaro : COR.verdeFolha);
+      if (t < 0.7) G.set(ix, iy + 1, COR.verdeEsc);
+      if (t > 0.25 && Math.floor(s * 2) % 3 === 0) G.set(ix, iy + (t < 0.7 ? 2 : 1), COR.verdeEsc);
+      fx0 = Math.min(fx0, ix); fx1 = Math.max(fx1, ix);
+    }
+  }
+  G.elipse(cx + 0.5, cy + 1, 2.2, 1.6, COR.verdeEsc);
+  const cocos = alt >= 30 ? [[-2, 1], [0, 2], [1, 1]] : [[-1, 1], [1, 1]];
+  for (const [ox, oy] of cocos) { G.ret(cx + ox, cy + oy, 2, 2, COR.coco); G.set(cx + ox, cy + oy, COR.cocoLuz); }
+  const { grade, dx, dy } = G.recortar();
+  const cv = grade.canvas(COR.preto);
+  const ox = 1 - dx, oy = 1 - dy;
+  const caixaDe = (arr) => {
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (const [y, a, b] of arr) { x0 = Math.min(x0, a); x1 = Math.max(x1, b); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    return { x: x0 + ox, y: y0 + oy, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+  };
+  const meio = Math.ceil(linhas.length / 2);
+  const larguraCopa = Math.max(5, Math.round((fx1 - fx0 + 1) * 0.45));
+  const caixas = [
+    caixaDe(linhas.slice(0, meio)),
+    caixaDe(linhas.slice(meio)),
+    { x: Math.round(cx + 1 - larguraCopa / 2) + ox, y: cy - 2 + oy, w: larguraCopa, h: 6 },
+  ];
+  return { canvas: cv, caixas };
+}
+
+function gerarNuvem(w, h, semente) {
+  const r = mulberry32(semente), g = new Grade(w, h);
+  const n = 3 + Math.floor(r() * 2);
+  g.elipse(w / 2, h - h * 0.32, w / 2 - 0.5, h * 0.32, COR.branco);
+  for (let i = 0; i < n; i++) {
+    const cx = lerp(w * 0.28, w * 0.72, i / (n - 1)) + (r() - 0.5) * 3;
+    const rr = lerp(h * 0.38, h * 0.62, r());
+    g.elipse(cx, h - rr * 0.95, rr, rr * 0.85, COR.branco);
+  }
+  for (let y = h - 2; y < h; y++) for (let x = 0; x < w; x++) if (g.get(x, y)) g.set(x, y, '#D6ECF7');
+  return g.canvas(null);
+}
+
+function gerarSol(fase) {
+  const R = 9, S = 2 * (R + 8) + 1, c = S / 2;
+  const g = new Grade(S, S);
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2 + (fase ? Math.PI / 12 : 0);
+    const r1 = R + (i % 2 === 0 ? 7 : 5);
+    for (let r = R + 3; r <= r1; r += 0.5) g.set(c + Math.cos(a) * r, c + Math.sin(a) * r, i % 2 === 0 ? COR.amarelo : '#FFE95C');
+  }
+  g.elipse(c, c, R + 0.6, R + 0.6, '#F7C600');
+  g.elipse(c, c, R - 0.4, R - 0.4, COR.amarelo);
+  g.elipse(c - 2.5, c - 2.5, R * 0.42, R * 0.42, '#FFF3A6');
+  return g.canvas(null);
+}
+
+function desenharBandeira(g, ox, oy, fase) {
+  for (let x = 0; x < 15; x++) {
+    const off = Math.round(Math.sin((x / 15) * Math.PI * 2 - fase * ((Math.PI * 2) / 3)) * (x / 14) * 1.3);
+    for (let y = 0; y < 10; y++) g.set(ox + x, oy + y + off, COR_BANDEIRA[BANDEIRA[y][x]]);
+  }
+}
+function gerarBandeiraMastro(fase) {
+  const g = new Grade(18, 25);
+  g.ret(1, 1, 1, 24, '#A7AFB7');
+  g.ret(0, 0, 3, 1, COR.amarelo);
+  desenharBandeira(g, 2, 2, fase);
+  return g.canvas(COR.propContorno);
+}
+function gerarBandeiraTitulo(fase) {
+  const g = new Grade(15, 12);
+  desenharBandeira(g, 0, 1, fase);
+  return g.canvas(COR.botaoBorda);
+}
+function gerarPipoca() {
+  const m = { r: '#E04848', w: COR.branco, R: '#B23434', m: '#9AA3AB', g: '#CDEBFA', o: '#FFF4C2', y: COR.amarelo, k: '#2A2A2A' };
+  const g = new Grade(30, 23).mapa(PIPOCA, 0, 0, m);
+  let x = 4;
+  for (const ch of 'PIPOCA') { g.mapa(MICRO[ch], x, 12, { '#': m.r }); x += MICRO[ch][0].length + 1; }
+  return g.canvas(COR.propContorno);
+}
+function gerarGuardaSol() {
+  const g = new Grade(25, 22);
+  g.ret(12, 5, 1, 17, '#E8E1D0');
+  g.elipse(12.5, 7, 12, 6.2, 'x', (x, y) => y < 7);
+  for (let y = 0; y < 7; y++) for (let x = 0; x < 25; x++) {
+    if (g.get(x, y) !== 'x') continue;
+    const a = Math.atan2(x + 0.5 - 12.5, 7.5 - (y + 0.5));
+    g.set(x, y, Math.floor((a + Math.PI / 2) / (Math.PI / 7)) % 2 ? COR.verdeFolha : COR.amarelo);
+  }
+  for (let x = 1; x < 24; x += 2) { const c = g.get(x, 6); if (c) g.set(x, 7, c); }
+  g.set(12, 0, '#E8E1D0');
+  return g.recortar().grade.canvas(COR.propContorno);
+}
+function gerarArbusto(semente) {
+  const r = mulberry32(semente), g = new Grade(18, 10);
+  const n = 3 + Math.floor(r() * 2);
+  for (let i = 0; i < n; i++) {
+    const cx = 3 + (12 * i) / (n - 1) + (r() - 0.5) * 2, rr = 2.6 + r() * 1.8;
+    g.elipse(cx, 10 - rr * 0.9, rr, rr * 0.9, '#3C9A4E');
+  }
+  for (let y = 0; y < 10; y++) for (let x = 0; x < 18; x++) {
+    if (!g.get(x, y)) continue;
+    if (!g.get(x, y - 1)) g.set(x, y, '#5DBA6A'); else if (y >= 8) g.set(x, y, '#2B7A3C');
+  }
+  return g.recortar().grade.canvas('#2A5E34');
+}
+
+const PANO_CRISTO_X = 150; // onde fica o Corcovado com o Cristo na faixa do panorama
+// Panorama do Rio: serras ao fundo, Corcovado com o Cristo, Pão de Açúcar com bondinho e Dois Irmãos. Faixa de 600 px que se repete.
+function gerarPanorama() {
+  const PW = 600, PH = 104, TAU = Math.PI * 2;
+  const g = new Grade(PW, PH);
+  const far = (x) => 32 + 9 * Math.sin((TAU * x) / PW * 2 + 0.6) + 6 * Math.sin((TAU * x) / PW * 5 + 2.1) + 2.5 * Math.sin((TAU * x) / PW * 13 + 0.3);
+  const mid = (x) => 13 + 4 * Math.sin((TAU * x) / PW * 3 + 1.2) + 2.5 * Math.sin((TAU * x) / PW * 9 + 0.4)
+    + 64 * Math.exp(-Math.abs(x - PANO_CRISTO_X) / 15) + 18 * Math.exp(-(((x - 210) / 26) ** 2))
+    + 30 * Math.exp(-(((x - 505) / 12) ** 2)) + 25 * Math.exp(-(((x - 530) / 10) ** 2));
+  const pao = (x) => { const u = Math.abs(x - 362) / 16; return u >= 1 ? 0 : 52 * Math.sqrt(1 - u ** 2.6); };
+  const urca = (x) => { const u = (x - 403) / 21; return Math.abs(u) >= 1 ? 0 : 25 * Math.sqrt(1 - u * u); };
+  const rr = mulberry32(31);
+  for (let x = 0; x < PW; x++) {
+    const hf = far(x), hm = mid(x), hp = Math.max(pao(x), urca(x));
+    const sf = hf - far(x - 1), sm = hm - mid(x - 1);
+    const centroRocha = pao(x) >= urca(x) ? 362 : 403;
+    for (let y = 0; y < PH; y++) {
+      const alt = PH - y;
+      let c = null;
+      if (alt <= hp) {
+        const topo = hp - alt < 2, esq = x < centroRocha - 2;
+        if (alt < hp * 0.3) c = rr() < 0.1 ? '#4E9963' : '#5FAF74';
+        else if (topo) c = esq ? '#B7D1C3' : '#8FB09F';
+        else c = esq ? '#A3C1B1' : '#86A796';
+      } else if (alt <= hm) {
+        if (hm - alt < 2) c = sm > 0.25 ? '#82C892' : sm < -0.25 ? '#4E9963' : '#6DB880';
+        else c = rr() < 0.07 ? '#559F69' : '#5FAF74';
+      } else if (alt <= hf) {
+        c = hf - alt < 2 ? (sf > 0.15 ? '#BFE6D5' : '#A2D5C1') : '#A9DAC8';
+      }
+      if (c) g.set(x, y, c);
+    }
+  }
+  for (let i = 0; i <= 40; i++) {
+    const t = i / 40;
+    g.set(Math.round(lerp(399, 366, t)), Math.round(lerp(PH - 25, PH - 50, t) + Math.sin(t * Math.PI) * 3), '#4D5B55');
+  }
+  const tc = 0.45;
+  g.ret(Math.round(lerp(399, 366, tc)), Math.round(lerp(PH - 25, PH - 50, tc) + Math.sin(tc * Math.PI) * 3) + 1, 2, 2, '#D84A4A');
+  const cv = g.canvas(null);
+  const cristo = new Grade(9, 10).mapa(CRISTO, 0, 0, { '#': COR.branco }).canvas('#3F7A57');
+  cv.getContext('2d').drawImage(cristo, PANO_CRISTO_X - 5, PH - Math.round(mid(PANO_CRISTO_X)) - cristo.height + 2);
+  return cv;
+}
+
+// Camadas que dependem do tamanho da tela
+function preencher(w, h, f) {
+  const cv = novoCanvas(w, h), c2 = cv.getContext('2d');
+  const img = c2.createImageData(cv.width, cv.height), d = img.data;
+  for (let y = 0; y < cv.height; y++) for (let x = 0; x < cv.width; x++) {
+    const c = f(x, y), k = (y * cv.width + x) * 4;
+    d[k] = c[0]; d[k + 1] = c[1]; d[k + 2] = c[2]; d[k + 3] = 255;
+  }
+  c2.putImageData(img, 0, 0);
+  return cv;
+}
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+function gerarCeu(w, h) {
+  const cores = ['#5DB9E8', '#6FC2EA', '#87CEEB', '#9FD8EF', '#B9E3F4'].map(rgba);
+  const n = cores.length - 1;
+  return preencher(w, h, (x, y) => {
+    const t = (y / Math.max(1, h - 1)) * n, i = Math.min(n - 1, Math.floor(t));
+    const f = clamp((t - i - 0.5) * 3 + 0.5, 0, 1);
+    return cores[f > (BAYER[(y & 3) * 4 + (x & 3)] + 0.5) / 16 ? i + 1 : i];
+  });
+}
+function faixaRepetida(tile, w) {
+  const cv = novoCanvas(w + tile.width, tile.height), c2 = cv.getContext('2d');
+  for (let x = 0; x < cv.width; x += tile.width) c2.drawImage(tile, x, 0);
+  return cv;
+}
+function gerarMar(w, h) {
+  const t = new Grade(64, h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < 64; x++) t.set(x, y, y === 0 ? '#0A79B8' : y <= 2 ? '#0B8BCB' : COR.azul);
+  const r = mulberry32(99);
+  for (let i = 0; i < Math.max(5, h * 1.5); i++) {
+    const x = Math.floor(r() * 64), y = 3 + Math.floor(r() * Math.max(1, h - 4)), len = 2 + Math.floor(r() * 4);
+    for (let k = 0; k < len; k++) t.set((x + k) % 64, y, '#4CC0EC');
+  }
+  return faixaRepetida(t.canvas(null), w);
+}
+function gerarAreia(w, h) {
+  const t = new Grade(64, h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < 64; x++) t.set(x, y, y < 2 ? '#E7C477' : '#F2D184');
+  const r = mulberry32(7);
+  for (let i = 0; i < 64 * h * 0.08; i++) t.set(Math.floor(r() * 64), Math.floor(r() * h), r() < 0.5 ? '#E2BC69' : '#F8E2A8');
+  return faixaRepetida(t.canvas(null), w);
+}
+function gerarEspuma(w, fase) {
+  const t = new Grade(32, 3);
+  for (let x = 0; x < 32; x++) {
+    const v = Math.sin(((x / 32) * 2 + fase * 0.5) * Math.PI * 2);
+    const y = v > 0.35 ? 0 : v > -0.35 ? 1 : 2;
+    t.set(x, y, COR.branco);
+    if (v > 0.6) t.set(x, y + 1, '#DDF3FB');
+  }
+  return faixaRepetida(t.canvas(null), w);
+}
+// Calçadão de Copacabana: ondas pretas e brancas que engrossam para perto de quem olha.
+function gerarCalcadao(w, h) {
+  const claro = rgba('#F3EFE6'), claro2 = rgba('#E3DED1'), escuro = rgba('#1E1E1E'), escuro2 = rgba('#2E2E2E'), linha = rgba(COR.preto);
+  return preencher(w, h, (x, y) => {
+    if (y === 0) return linha;
+    const prof = 84 * Math.log(1 + y / 56), amp = 1.3 + y / 36;
+    const fase = prof + amp * Math.sin((x / 32) * Math.PI * 2);
+    const ruido = (((x & 31) * 73856093) ^ (y * 19349663)) >>> 0;
+    const pinta = ruido % 23 === 0;
+    return (Math.floor(fase / 6) & 1) ? (pinta ? escuro2 : escuro) : (pinta ? claro2 : claro);
+  });
+}
+function gerarVinheta(w, h) {
+  const cv = novoCanvas(w, h), c2 = cv.getContext('2d');
+  const gr = c2.createLinearGradient(0, 0, 0, h);
+  gr.addColorStop(0, 'rgba(7,30,16,0)');
+  gr.addColorStop(Math.min(0.9, 64 / h), 'rgba(7,30,16,0)');
+  gr.addColorStop(1, 'rgba(7,30,16,0.8)');
+  c2.fillStyle = gr; c2.fillRect(0, 0, w, h);
+  return cv;
+}
+
+// ===================== Elementos da página =====================
+const tela = document.getElementById('tela');
+const ctx = tela.getContext('2d', { alpha: false });
+const btnSom = document.getElementById('btnSom');
+const btnPausa = document.getElementById('btnPausa');
+const btnAbaixar = document.getElementById('btnAbaixar');
+const btnJogar = document.getElementById('btnJogar');
+const aviso = document.getElementById('aviso');
+const sonda = document.getElementById('sonda');
+const SVG = {
+  som: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 6h3l4-3v10l-4-3H1z"/><path d="M10 6h1v4h-1zM12 4h1v8h-1zM14 2h1v12h-1z"/></svg>',
+  mudo: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 6h3l4-3v10l-4-3H1z"/><path d="M10 5h1v1h-1zM14 5h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM12 7h1v2h-1zM11 9h1v1h-1zM13 9h1v1h-1zM10 10h1v1h-1zM14 10h1v1h-1z"/></svg>',
+  pausa: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>',
+  jogar: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h2v12H4zM6 3h2v10H6zM8 4h2v8H8zM10 5h2v6h-2zM12 7h1v2h-1z"/></svg>',
+  abaixar: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1h2v7H7zM2 7h12v1H2zM3 8h10v1H3zM4 9h8v1H4zM5 10h6v1H5zM6 11h4v1H6zM7 12h2v1H7zM2 14h12v1H2z"/></svg>',
+};
+btnAbaixar.innerHTML = SVG.abaixar;
+
+// ===================== Estado =====================
+let W = 427, H = 240, cpl = 1;
+let chaoY = 163, horizonteY = 135, marH = 12, areiaH = 14, dinoX = 40;
+let insT = 0, insR = 0, insB = 0, insL = 0;
+let eTexto = 1, eBotao = 1;
+let solX = 110, solY = 26, nuvemY0 = 8, nuvemY1 = 60;
+let estado = 'menu';
+let tempo = 0, tick = 0, tempoJogo = 0;
+let dist = 0, distAnt = 0, rolagem = 0, rolagemAnt = 0;
+let vel = V0, vMax = 360, score = 0, marcoProx = MARCO, flashAte = -1;
+let faltam = 0, ultimoCombo = false;
+let fimEm = -10, novoRecorde = false, tremor = 0;
+let ultimoAperto = -1e9;
+let teclaPulo = false, segurandoPulo = false;
+let baixoTecla = false, baixoBotao = false, segurandoBaixo = false;
+let deus = false, loopParado = false;
+let botaoRet = null, hover = false;
+let ultimaEntrada = TOQUE ? 'toque' : 'teclado';
+const obst = [], props = [], nuvens = [], parts = [], brilhos = [];
+let proxProp = 0;
+const ponteirosPulo = new Set();
+const cam = {}, spr = {}, ui = {};
+const dino = { h: 0, hAnt: 0, vh: 0, noChao: true, cortado: true, abaixado: false, morto: false, animT: 0, quadro: 0, piscaAte: -1, proxPisca: 1.5 };
+
+function construirSprites() {
+  const montar = (cab, pernas) => new Grade(24, 24).mapa(cab, 0, 0, DINO_COR).mapa(CORPO, 0, 10, DINO_COR).mapa(pernas, 0, 19, DINO_COR).canvas(COR.preto);
+  spr.dino = {
+    parado: montar(CABECA, PERNAS.parado),
+    piscar: montar(CABECA_PISCA, PERNAS.parado),
+    correr: [montar(CABECA, PERNAS.correrA), montar(CABECA, PERNAS.correrB)],
+    pulo: montar(CABECA, PERNAS.pulo),
+    queda: montar(CABECA, PERNAS.queda),
+    morto: montar(CABECA_MORTO, PERNAS.parado),
+    agachado: [PERNAS_AGACHADO.a, PERNAS_AGACHADO.b].map((p) => new Grade(30, 16).mapa(AGACHADO, 0, 0, DINO_COR).mapa(p, 0, 13, DINO_COR).canvas(COR.preto)),
+  };
+  const cima = gerarArara('cima'), meio = gerarArara('meio'), baixo = gerarArara('baixo');
+  spr.arara = [cima, meio, baixo, meio];
+  spr.araraQuadros = [cima, meio, baixo];
+  spr.coqueiros = { p: [], m: [], g: [] };
+  [['p', 22], ['m', 32], ['g', 44]].forEach(([k, alt], j) => { for (let i = 0; i < 4; i++) spr.coqueiros[k].push(gerarCoqueiro(alt, 1000 + j * 100 + i * 17)); });
+  spr.nuvens = [gerarNuvem(18, 7, 3), gerarNuvem(26, 9, 5), gerarNuvem(34, 11, 8), gerarNuvem(24, 8, 13)];
+  spr.sol = [gerarSol(0), gerarSol(1)];
+  spr.bandeira = [0, 1, 2].map(gerarBandeiraMastro).map(comNevoa);
+  spr.bandeiraTitulo = [0, 1, 2].map(gerarBandeiraTitulo);
+  spr.bola = comNevoa(new Grade(8, 8).mapa(BOLA, 0, 0, { w: COR.branco, k: '#2A2A2A' }).canvas(COR.propContorno));
+  spr.pipoca = comNevoa(gerarPipoca());
+  spr.guardasol = comNevoa(gerarGuardaSol());
+  spr.arbustos = [gerarArbusto(21), gerarArbusto(42), gerarArbusto(77)].map(comNevoa);
+  spr.panorama = gerarPanorama();
+}
+
+// Os enfeites da praia ficam "mais longe": um véu leve da cor do céu tira um pouco do contraste,
+// para nunca parecerem obstáculos (os obstáculos ficam com a cor cheia, na frente).
+function comNevoa(cv) {
+  const c = cv.getContext('2d');
+  c.globalCompositeOperation = 'source-atop';
+  c.fillStyle = 'rgba(190,226,240,0.3)';
+  c.fillRect(0, 0, cv.width, cv.height);
+  c.globalCompositeOperation = 'source-over';
+  return cv;
+}
+
+// ===================== Tamanho da tela =====================
+function layout() {
+  const vw = Math.max(1, window.innerWidth || document.documentElement.clientWidth || 1);
+  const vh = Math.max(1, window.innerHeight || document.documentElement.clientHeight || 1);
+  const dpr = window.devicePixelRatio || 1;
+  let s = Math.min((vw * dpr) / WMIN, (vh * dpr) / HMIN);
+  if (s >= 1) s = Math.floor(s);
+  let w = Math.ceil((vw * dpr) / s);
+  const h = Math.ceil((vh * dpr) / s);
+  if (w > WMAX) w = WMAX;
+  const mudouOrientacao = (H > W) !== (h > w);
+  W = w; H = h; cpl = s / dpr;
+  tela.width = W; tela.height = H;
+  const cssW = W * cpl, cssH = H * cpl;
+  tela.style.width = cssW + 'px'; tela.style.height = cssH + 'px';
+  tela.style.left = Math.max(0, Math.round((vw - cssW) / 2)) + 'px';
+  ctx.imageSmoothingEnabled = false;
+  const cs = getComputedStyle(sonda);
+  insT = (parseFloat(cs.paddingTop) || 0) / cpl; insR = (parseFloat(cs.paddingRight) || 0) / cpl;
+  insB = (parseFloat(cs.paddingBottom) || 0) / cpl; insL = (parseFloat(cs.paddingLeft) || 0) / cpl;
+  const retrato = H > W * 1.15;
+  chaoY = retrato ? Math.round(H * 0.56) : clamp(Math.round(H * 0.68), 140, H - 40);
+  areiaH = retrato ? 18 : 14; marH = retrato ? 16 : 12;
+  horizonteY = chaoY - 2 - areiaH - marH;
+  dinoX = Math.round(insL + clamp(W * 0.1, 20, 48));
+  vMax = clamp((W - dinoX - 24) / 0.75, 300, 420);
+  if (vel > vMax) vel = vMax;
+  eTexto = Math.max(1, Math.round(12 / (7 * cpl)));
+  eBotao = Math.max(eTexto, Math.round(20 / (7 * cpl)));
+  const fimBotoes = (TOQUE ? 106 : 92) / cpl;
+  solX = Math.round(Math.max(W * 0.26, insL + fimBotoes + 22));
+  solY = Math.round(insT + 24);
+  nuvemY0 = Math.round(insT + 6);
+  nuvemY1 = Math.max(nuvemY0 + 14, horizonteY - 80);
+  cam.ceu = gerarCeu(W, horizonteY + 2);
+  cam.mar = gerarMar(W, marH);
+  cam.areia = gerarAreia(W, areiaH);
+  cam.espuma = [0, 1].map((f) => gerarEspuma(W, f));
+  cam.calcadao = gerarCalcadao(W + 32, H - chaoY);
+  cam.vinheta = H - chaoY > 90 ? gerarVinheta(W, H - chaoY) : null;
+  calcularUI();
+  ajustarNuvens();
+  if (mudouOrientacao && estado === 'jogo') pausar();
+}
+// Na abertura, o Cristo Redentor aparece ao lado do título, nunca escondido atrás dele.
+function posicionarCenario() {
+  const e = ui.menu.e, fl = spr.bandeiraTitulo[0];
+  const largo = Math.max(larguraTexto('T-REX RUN', e), larguraTexto('BRASIL', e) + 4 * e + fl.width * e);
+  const alvo = Math.max(24, Math.round(W / 2 - largo / 2) - 28);
+  rolagem = rolagemAnt = mod(PANO_CRISTO_X - alvo, spr.panorama.width) / 0.12;
+}
+let layoutPendente = false;
+function agendarLayout() { if (layoutPendente) return; layoutPendente = true; requestAnimationFrame(() => { layoutPendente = false; layout(); }); }
+
+function alturaHUD() { return 17 * eTexto + 6; }
+function alturaBotao(e) { return 7 * e + 2 * (2 * e + 6); }
+function larguraHUD() {
+  const e = eTexto;
+  return Math.max(larguraTexto('SCORE:', e), larguraTexto('HI SCORE:', e)) + (ESPACO + 2) * e + larguraTexto('000000', e) + 6 * e;
+}
+function calcularUI() {
+  // Título o maior possível: sobe até o topo quando não esbarra no placar, nos botões nem no sol;
+  // as dicas vão para o calçadão quando há espaço lá embaixo.
+  const eT = eTexto, hDica = 3 * 7 * eT + 2 * 4 * eT + 10 * eT;
+  const xHud = W - insR - 4 - larguraHUD(), xBotoes = insL + (TOQUE ? 106 : 92) / cpl;
+  const topoAlto = Math.round(insT) + 6, topoBaixo = Math.round(insT) + 4 + alturaHUD() + 6;
+  const base = chaoY - 30;
+  const dicasEmBaixo = H - Math.round(insB) - chaoY - 10 >= hDica + 8 * eT;
+  const fl = spr.bandeiraTitulo[0];
+  let esc = 1, eB = eBotao, y0 = topoBaixo, total = 0;
+  for (let e = 8; e >= 1; e--) {
+    const largo = Math.max(larguraTexto('T-REX RUN', e), larguraTexto('BRASIL', e) + 4 * e + fl.width * e);
+    if (largo > W - insL - insR - 24 && e > 1) continue;
+    const eBt = clamp(Math.round(e / 2), eBotao, eBotao + 1);
+    total = 14 * e + 3 * e + Math.max(8 * eT, 3 * e) + alturaBotao(eBt) + (dicasEmBaixo ? 0 : 8 * eT + 2 * 7 * eT + 4 * eT);
+    const x0 = W / 2 - largo / 2, x1 = W / 2 + largo / 2;
+    let topo = x1 > xHud - 6 || x0 < xBotoes + 6 ? topoBaixo : topoAlto;
+    if (x0 < solX + 20 && x1 > solX - 20) topo = Math.max(topo, solY + 22);
+    if (total > base - topo && e > 1) continue;
+    esc = e; eB = eBt; y0 = Math.round(topo + Math.max(0, (base - topo - total) * 0.42));
+    break;
+  }
+  const yBotaoTopo = y0 + 14 * esc + 3 * esc + Math.max(8 * eT, 3 * esc);
+  ui.menu = {
+    e: esc, eB, y1: y0, y2: y0 + 7 * esc + 3 * esc,
+    yBotao: yBotaoTopo + Math.round(alturaBotao(eB) / 2),
+    dicasEmBaixo, yDica: yBotaoTopo + alturaBotao(eB) + 8 * eT,
+  };
+}
+
+// ===================== Nuvens, enfeites e partículas =====================
+const r2 = (a, b) => a + (b - a) * Math.random();
+function novaNuvem(x) { return { spr: spr.nuvens[Math.floor(Math.random() * spr.nuvens.length)], x, y: Math.round(r2(nuvemY0, nuvemY1)), fator: r2(0.05, 0.11) }; }
+function ajustarNuvens() {
+  const n = Math.max(3, Math.round(W / 105) + (H > W ? Math.round(H / 260) : 0));
+  while (nuvens.length < n) nuvens.push(novaNuvem(r2(0, W)));
+  nuvens.length = n;
+  for (const c of nuvens) if (c.y < nuvemY0 || c.y > nuvemY1) c.y = Math.round(r2(nuvemY0, nuvemY1));
+}
+function passoNuvens(dt) {
+  const v = estado === 'jogo' ? vel : 0;
+  for (const c of nuvens) {
+    c.x -= (v * c.fator + 5) * dt;
+    if (c.x < -c.spr.width - 4) Object.assign(c, novaNuvem(W + r2(4, 70)));
+  }
+}
+function criarProp() {
+  const tipo = (() => { const r = Math.random() * 9; return r < 3 ? 'arbusto' : r < 4.6 ? 'bandeira' : r < 5.8 ? 'bola' : r < 7.2 ? 'pipoca' : 'guardasol'; })();
+  const p = { wx: proxProp, dy: -Math.floor(Math.random() * 3), fase: Math.floor(Math.random() * 3) };
+  if (tipo === 'bandeira') p.quadros = spr.bandeira;
+  else if (tipo === 'arbusto') p.spr = spr.arbustos[Math.floor(Math.random() * 3)];
+  else p.spr = spr[tipo];
+  p.w = (p.quadros ? p.quadros[0] : p.spr).width;
+  props.push(p);
+  proxProp += p.w + r2(70, 260);
+}
+function iniciarProps() { props.length = 0; proxProp = rolagem * 0.7 + r2(50, 140); while (proxProp - rolagem * 0.7 < W + 40) criarProp(); }
+function passoProps() {
+  const off = rolagem * 0.7;
+  for (let i = props.length - 1; i >= 0; i--) if (props[i].wx - off + props[i].w < -4) props.splice(i, 1);
+  while (proxProp - off < W + 40) criarProp();
+}
+function passoBrilhos(dt) {
+  if (Math.random() < dt * 7) brilhos.push({ x: Math.floor(Math.random() * W), y: horizonteY + 3 + Math.floor(Math.random() * Math.max(1, marH - 5)), ate: tempo + 0.22 });
+  for (let i = brilhos.length - 1; i >= 0; i--) if (brilhos[i].ate < tempo) brilhos.splice(i, 1);
+}
+function poeira(x, n) {
+  for (let i = 0; i < n; i++) parts.push({ x: x + Math.random() * 8, y: chaoY - 1 - Math.random() * 2, vx: -vel * 0.35 - Math.random() * 25, vy: -10 - Math.random() * 25, g: 70, vida: 0.25 + Math.random() * 0.2, t: 0, cor: Math.random() < 0.5 ? '#F3EFE6' : '#D9D2C0', tam: Math.random() < 0.35 ? 2 : 1 });
+}
+function explosao(o) {
+  const x = o.wx - dist + (o.tipo === 'arara' ? 10 : 8), y = chaoY + o.yRel + (o.dy || 0) + 8;
+  const cores = o.tipo === 'arara' ? [COR.araraCorpo, COR.araraAsa, COR.amarelo] : [COR.verdeFolha, COR.verdeClaro, COR.marrom];
+  for (let i = 0; i < 12; i++) parts.push({ x, y, vx: (Math.random() * 2 - 1) * 70, vy: -Math.random() * 100 - 20, g: 260, vida: 0.6 + Math.random() * 0.5, t: 0, cor: cores[i % cores.length], tam: Math.random() < 0.4 ? 2 : 1 });
+}
+function passoParticulas(dt) {
+  for (let i = parts.length - 1; i >= 0; i--) {
+    const p = parts[i];
+    p.t += dt;
+    if (p.t >= p.vida) { parts.splice(i, 1); continue; }
+    p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+  }
+}
+
+// ===================== Obstáculos =====================
+let contObst = 0;
+function addCoqueiro(wx, tam) {
+  const lista = spr.coqueiros[tam], v = lista[Math.floor(sorte() * lista.length)];
+  obst.push({ id: ++contObst, tipo: 'coqueiro', tam, spr: v.canvas, wx, wxAnt: wx, yRel: -(v.canvas.height - 1), caixas: v.caixas, largura: v.canvas.width, dy: 0 });
+  return v.canvas.width;
+}
+function addArara(wx, altura, extraFixo) {
+  const extra = extraFixo === undefined ? rand(0, 35) : extraFixo;
+  const hb = CAIXA_ARARA, xTela = wx - dist;
+  // Arara mais rápida que o chão nasce mais longe, para chegar ao dinossauro na hora em que chegaria sem a pressa.
+  const wxAj = wx + (extra * Math.max(0, xTela - dinoX)) / Math.max(1, vel);
+  obst.push({ id: ++contObst, tipo: 'arara', altura, quadros: spr.arara, quadro: 0, animT: 0, periodo: 0.085, wx: wxAj, wxAnt: wxAj, yRel: -ALTURA_ARARA[altura] - (hb.y + hb.h), caixas: [hb], largura: spr.arara[0].width, extra, bob: true, fase: sorte() * 6.28, dy: 0 });
+  return spr.arara[0].width;
+}
+function criarGrupo(tipo, wx) {
+  if (tipo === 'p1') return addCoqueiro(wx, sorte() < (score < 100 ? 0.62 : 0.45) ? 'p' : 'm');
+  if (tipo === 'pAlto') return addCoqueiro(wx, 'g');
+  if (tipo === 'p2' || tipo === 'p3') {
+    const n = tipo === 'p2' ? 2 : 3;
+    let x = wx;
+    for (let i = 0; i < n; i++) {
+      const w = addCoqueiro(x, sorte() < (n === 3 ? 0.7 : 0.5) ? 'p' : 'm');
+      x += w - (i < n - 1 ? randInt(5, 9) : 0);
+    }
+    return x - wx;
+  }
+  if (tipo === 'araraBaixa') return addArara(wx, 'baixa');
+  if (tipo === 'araraMeio') return addArara(wx, 'meio');
+  return addArara(wx, 'alta');
+}
+function escolherTipo(semCombo) {
+  const s = score, op = [['p1', s < 100 ? 10 : 4]];
+  if (s >= 100) op.push(['pAlto', 2]);
+  if (s >= 250) op.push(['p2', 2.5]);
+  if (s >= 450) op.push(['p3', 1.4]);
+  if (s >= 300) op.push(['araraBaixa', 1.2], ['araraAlta', 1.3]);
+  if (s >= 600) op.push(['araraMeio', 1.6]);
+  if (s >= 800 && !semCombo && !ultimoCombo) op.push(['combo', 1.5]);
+  return sortearPeso(op);
+}
+function gerarObstaculos(dt) {
+  faltam -= vel * dt;
+  if (faltam > 0) return;
+  const x0 = W + 12 + faltam;
+  let tipo = escolherTipo(false), combo = false;
+  if (tipo === 'combo') { combo = true; tipo = escolherTipo(true); }
+  const larg = criarGrupo(tipo, dist + x0);
+  const minimo = vel * (TEMPO_NO_AR + 0.18) + larg;
+  const fator = lerp(2.3, 1.45, clamp(score / 1100, 0, 1));
+  faltam += combo ? minimo * rand(1.0, 1.12) : rand(minimo, minimo * fator);
+  ultimoCombo = combo;
+}
+function passoObstaculos(dt) {
+  for (let i = obst.length - 1; i >= 0; i--) {
+    const o = obst[i];
+    if (o.extra) o.wx -= o.extra * dt;
+    if (o.quadros) { o.animT += dt; if (o.animT >= o.periodo) { o.animT -= o.periodo; o.quadro = (o.quadro + 1) % o.quadros.length; } }
+    if (o.bob) o.dy = Math.round(Math.sin(o.fase + tempo * 5.5));
+    if (o.wx - dist + o.largura < -10) obst.splice(i, 1);
+  }
+}
+function caixasDino() {
+  const im = dino.abaixado ? spr.dino.agachado[0] : spr.dino.parado;
+  const topo = chaoY - (im.height - 1) - dino.h;
+  return (dino.abaixado ? CAIXAS_AGACHADO : CAIXAS_DINO).map((c) => ({ x: dinoX + c.x, y: topo + c.y, w: c.w, h: c.h }));
+}
+function colisao() {
+  const cd = caixasDino();
+  for (const o of obst) {
+    const ox = o.wx - dist, oy = chaoY + o.yRel + (o.dy || 0);
+    if (ox > dinoX + 40 || ox + o.largura < dinoX - 4) continue;
+    for (const c of o.caixas) {
+      const ax = ox + c.x, ay = oy + c.y;
+      for (const d of cd) if (ax < d.x + d.w && ax + c.w > d.x && ay < d.y + d.h && ay + c.h > d.y) return o;
+    }
+  }
+  return null;
+}
+
+// ===================== Dinossauro =====================
+function passoDino(dt) {
+  const d = dino;
+  if (d.noChao && tick - ultimoAperto <= BUFFER_TICKS) {
+    d.vh = V_PULO; d.noChao = false; d.cortado = false; ultimoAperto = -1e9;
+    SOM.pulo();
+    poeira(dinoX + 6, 3);
+  }
+  if (!d.noChao) {
+    if (!d.cortado && d.vh > 0 && !segurandoPulo && d.h >= PULO_MIN) { d.vh *= CORTE; d.cortado = true; }
+    if (d.vh <= 0) d.cortado = true;
+    let g = d.vh > 0 ? G_SUBIDA : G_QUEDA;
+    if (segurandoBaixo) g *= QUEDA_RAPIDA;
+    d.vh -= g * dt;
+    d.h += d.vh * dt;
+    if (d.h <= 0) { d.h = 0; d.vh = 0; d.noChao = true; poeira(dinoX + 4, 5); }
+  }
+  d.abaixado = d.noChao && segurandoBaixo;
+  d.animT += dt;
+  const periodo = clamp(15 / vel, 0.05, 0.1);
+  if (d.animT >= periodo) {
+    d.animT = 0; d.quadro ^= 1;
+    if (d.noChao && !d.abaixado && Math.random() < 0.3) poeira(dinoX + 4, 1);
+  }
+}
+
+// ===================== Partida =====================
+function anunciar(t) { aviso.textContent = ''; setTimeout(() => { aviso.textContent = t; }, 40); }
+function podeReiniciar() { return tempo - fimEm > 0.6; }
+function comecar() {
+  if (estado === 'jogo' || estado === 'pausa') return;
+  if (estado === 'fim' && !podeReiniciar()) return;
+  unlockAudio();
+  SOM.botao();
+  iniciar();
+}
+function iniciar() {
+  estado = 'jogo';
+  sorte = mulberry32(SEMENTE || ((Math.random() * 2147483647) | 0));
+  dist = distAnt = 0; vel = V0; score = 0; marcoProx = MARCO; flashAte = -1;
+  obst.length = 0; ultimoCombo = false;
+  faltam = Math.round(W * 0.35 + 80);
+  tempoJogo = 0; novoRecorde = false; tremor = 0;
+  Object.assign(dino, { h: 0, hAnt: 0, vh: 0, noChao: true, cortado: true, abaixado: false, morto: false, animT: 0, quadro: 0 });
+  ultimoAperto = -1e9;
+  ponteirosPulo.clear(); teclaPulo = false; atualizarPulo();
+  hover = false; tela.style.cursor = 'default';
+  SOM.inicio();
+  anunciar('A partida começou. Pule os coqueiros e passe pelas araras.');
+  atualizarBotoes();
+}
+function fimDeJogo(o) {
+  estado = 'fim'; fimEm = tempo; dino.morto = true; dino.vh = 0;
+  tremor = REDUZIR_MOV ? 0 : 0.28;
+  SOM.batida();
+  try { if (navigator.vibrate) navigator.vibrate(70); } catch (e) { /* sem vibração */ }
+  explosao(o);
+  const pts = Math.floor(score);
+  novoRecorde = pts > recorde;
+  if (novoRecorde) { recorde = pts; Guardar.gravar('trexbr.recorde', recorde); }
+  soltarTudo();
+  anunciar('Fim de jogo. Você fez ' + pts + ' pontos. Recorde: ' + recorde + '.' + (novoRecorde ? ' Novo recorde!' : ''));
+  atualizarBotoes();
+}
+function pausar() {
+  if (estado !== 'jogo') return;
+  estado = 'pausa'; soltarTudo();
+  anunciar('Jogo pausado.');
+  atualizarBotoes();
+}
+function continuar() {
+  if (estado !== 'pausa') return;
+  estado = 'jogo'; ultimo = performance.now(); acum = 0;
+  anunciar('Jogo retomado.');
+  atualizarBotoes();
+}
+function alternarPausa() { if (estado === 'jogo') pausar(); else if (estado === 'pausa') continuar(); }
+
+// ===================== Passo fixo da simulação =====================
+function passo(dt) {
+  tempo += dt; tick++;
+  distAnt = dist; rolagemAnt = rolagem; dino.hAnt = dino.h;
+  for (const o of obst) o.wxAnt = o.wx;
+  if (estado === 'jogo') {
+    tempoJogo += dt;
+    vel = Math.min(vMax, vel + ACEL * dt);
+    dist += vel * dt; rolagem += vel * dt;
+    score = dist * PONTOS_POR_PX;
+    if (score >= marcoProx) { marcoProx += MARCO; flashAte = tempo + 0.9; SOM.pontos(); }
+    passoDino(dt);
+    passoObstaculos(dt);
+    gerarObstaculos(dt);
+    if (!deus) { const o = colisao(); if (o) fimDeJogo(o); }
+  } else if (estado === 'menu' && tempo >= dino.proxPisca) {
+    dino.piscaAte = tempo + 0.14; dino.proxPisca = tempo + 2 + Math.random() * 3;
+  }
+  if (tremor > 0) tremor = Math.max(0, tremor - dt);
+  passoNuvens(dt); passoProps(); passoBrilhos(dt); passoParticulas(dt);
+}
+
+// ===================== Desenho =====================
+function caixa(c2, x, y, w, h, cor, r = 2) {
+  c2.fillStyle = cor;
+  r = Math.min(r, Math.floor(w / 2), Math.floor(h / 2));
+  c2.fillRect(x, y + r, w, h - 2 * r);
+  for (let i = 0; i < r; i++) {
+    const corte = r - i;
+    c2.fillRect(x + corte, y + i, w - 2 * corte, 1);
+    c2.fillRect(x + corte, y + h - 1 - i, w - 2 * corte, 1);
+  }
+}
+function larguraBotao(rotulo, e) { return larguraTexto(rotulo, e) + 2 * (6 * e + 6); }
+function desenharBotao(rotulo, cx, cy, e, opc) {
+  const w = larguraBotao(rotulo, e), h = alturaBotao(e), py = 2 * e + 6;
+  const x = Math.round(cx - w / 2), y = Math.round(cy - h / 2);
+  caixa(ctx, x, y + 3, w, h, 'rgba(7,30,16,0.45)', 3);
+  caixa(ctx, x, y, w, h, COR.botaoBorda, 3);
+  caixa(ctx, x + 1, y + 1, w - 2, h - 2, opc.hover ? COR.botaoHover : COR.botao, 2);
+  ctx.fillStyle = COR.botaoLuz; ctx.fillRect(x + 3, y + 2, w - 6, Math.max(1, Math.round(e * 0.7)));
+  ctx.fillStyle = COR.botaoSombra; ctx.fillRect(x + 3, y + h - 3, w - 6, 1);
+  escrever(rotulo, cx, y + py, COR.branco, e, { alinhar: 'centro', sombra: COR.botaoBorda });
+  if (opc.foco) { ctx.strokeStyle = COR.amarelo; ctx.lineWidth = 1; ctx.strokeRect(x - 2.5, y - 2.5, w + 5, h + 5); }
+  return { x, y, w, h };
+}
+function desenharPainel(x, y, w, h) {
+  caixa(ctx, x, y + 4, w, h, 'rgba(7,30,16,0.35)', 4);
+  caixa(ctx, x, y, w, h, COR.botaoBorda, 4);
+  caixa(ctx, x + 2, y + 2, w - 4, h - 4, COR.verdeEsc, 3);
+  ctx.fillStyle = '#1C6B38'; ctx.fillRect(x + 5, y + 3, w - 10, 1);
+}
+
+function desenharFundo(rol) {
+  ctx.drawImage(cam.ceu, 0, 0);
+  const sol = spr.sol[Math.floor(tempo * 1.5) % 2];
+  ctx.drawImage(sol, Math.round(solX - sol.width / 2), Math.round(solY - sol.height / 2));
+  for (const c of nuvens) ctx.drawImage(c.spr, Math.round(c.x), c.y);
+  const pan = spr.panorama;
+  for (let x = -Math.floor(mod(rol * 0.12, pan.width)); x < W; x += pan.width) ctx.drawImage(pan, x, horizonteY - pan.height);
+  ctx.drawImage(cam.mar, -Math.floor(mod(rol * 0.3 + tempo * 4, 64)), horizonteY);
+  ctx.fillStyle = COR.branco;
+  for (const b of brilhos) ctx.fillRect(b.x, b.y, 2, 1);
+  const yAreia = horizonteY + marH;
+  ctx.drawImage(cam.areia, -Math.floor(mod(rol * 0.7, 64)), yAreia);
+  ctx.drawImage(cam.espuma[Math.floor(tempo * 2.5) % 2], -Math.floor(mod(rol * 0.5 + tempo * 3, 32)), yAreia - 2);
+  const off = rol * 0.7;
+  for (const p of props) {
+    const im = p.quadros ? p.quadros[(Math.floor(tempo * 6) + p.fase) % p.quadros.length] : p.spr;
+    const x = Math.round(p.wx - off);
+    if (x > W || x + im.width < 0) continue;
+    ctx.drawImage(im, x, chaoY - 3 - Math.round(areiaH * 0.4) - im.height + 1 + p.dy);
+  }
+  ctx.fillStyle = '#EFE9DA'; ctx.fillRect(0, chaoY - 2, W, 1);
+  ctx.fillStyle = '#C9BFA6'; ctx.fillRect(0, chaoY - 1, W, 1);
+  ctx.drawImage(cam.calcadao, -Math.floor(mod(rol, 32)), chaoY);
+  if (cam.vinheta) ctx.drawImage(cam.vinheta, 0, chaoY);
+}
+function desenharObstaculos(alpha) {
+  const d = lerp(distAnt, dist, alpha);
+  for (const o of obst) {
+    const x = Math.round(lerp(o.wxAnt, o.wx, alpha) - d);
+    if (x > W || x + o.largura < 0) continue;
+    ctx.drawImage(o.quadros ? o.quadros[o.quadro] : o.spr, x, Math.round(chaoY + o.yRel + (o.dy || 0)));
+  }
+}
+function desenharDino(alpha) {
+  const h = lerp(dino.hAnt, dino.h, alpha);
+  let im;
+  if (dino.morto) im = spr.dino.morto;
+  else if (estado === 'menu') im = tempo < dino.piscaAte ? spr.dino.piscar : spr.dino.parado;
+  else if (!dino.noChao) im = dino.vh > 0 ? spr.dino.pulo : spr.dino.queda;
+  else if (dino.abaixado) im = spr.dino.agachado[dino.quadro];
+  else im = spr.dino.correr[dino.quadro];
+  ctx.drawImage(im, dinoX, Math.round(chaoY - (im.height - 1) - h));
+}
+function desenharParticulas() {
+  for (const p of parts) { ctx.fillStyle = p.cor; ctx.fillRect(Math.round(p.x), Math.round(p.y), p.tam, p.tam); }
+}
+function desenharHUD() {
+  const e = eTexto, pad = 3 * e, gap = 3 * e;
+  const v1 = pad6(score), v2 = pad6(recorde), r1 = 'SCORE:', r2 = 'HI SCORE:';
+  const wv = larguraTexto(v1, e), esp = (ESPACO + 2) * e;
+  const w = Math.max(larguraTexto(r1, e), larguraTexto(r2, e)) + esp + wv + 2 * pad;
+  const h = 14 * e + gap + 2 * pad;
+  const x = Math.round(W - insR - 4 - w), y = Math.round(insT + 4);
+  caixa(ctx, x, y, w, h, 'rgba(11,59,31,0.84)', 2);
+  const xd = x + w - pad;
+  const pisca = tempo < flashAte && Math.floor(tempo * 8) % 2 === 1;
+  if (!pisca) texto(ctx, v1, xd, y + pad, COR.amarelo, e, 'dir');
+  texto(ctx, r1, xd - wv - esp, y + pad, COR.branco, e, 'dir');
+  texto(ctx, v2, xd, y + pad + 7 * e + gap, COR.branco, e, 'dir');
+  texto(ctx, r2, xd - wv - esp, y + pad + 7 * e + gap, COR.verdeClaro, e, 'dir');
+}
+function textosDica() {
+  return ultimaEntrada === 'toque'
+    ? ['TOQUE PARA PULAR', 'SEGURE PARA PULAR MAIS ALTO', 'BOTÃO ↓ PARA ABAIXAR']
+    : ['ESPAÇO OU ↑ PARA PULAR', '↓ ABAIXA · P PAUSA · M SOM'];
+}
+function escalaQueCabe(t, e, larguraMax) { while (e > 1 && larguraTexto(t, e) > larguraMax) e--; return e; }
+function desenharMenu() {
+  const L = ui.menu, e = L.e;
+  escrever('T-REX RUN', Math.round(W / 2), L.y1, COR.branco, e, { alinhar: 'centro', contorno: COR.botaoBorda, sombra: COR.botaoBorda });
+  const fl = spr.bandeiraTitulo[Math.floor(tempo * 5) % spr.bandeiraTitulo.length];
+  const wB = larguraTexto('BRASIL', e), gapF = 4 * e, wF = fl.width * e;
+  const x2 = Math.round(W / 2 - (wB + gapF + wF) / 2);
+  escrever('BRASIL', x2, L.y2, COR.amarelo, e, { contorno: COR.botaoBorda, sombra: COR.botaoBorda });
+  ctx.drawImage(fl, x2 + wB + gapF, Math.round(L.y2 + (7 * e - fl.height * e) / 2), wF, fl.height * e);
+  botaoRet = desenharBotao('JOGAR', Math.round(W / 2), L.yBotao, L.eB, { hover, foco: document.activeElement === btnJogar });
+  const dicas = textosDica(), eT = eTexto, cx = Math.round(W / 2);
+  if (L.dicasEmBaixo) {
+    // Placa escura no calçadão, centrada no espaço entre o chão e a borda de baixo.
+    const escs = dicas.map((t) => escalaQueCabe(t, eT, W - insL - insR - 24));
+    const larg = Math.max(...dicas.map((t, i) => larguraTexto(t, escs[i]))) + 12 * eT;
+    const alt = dicas.length * 7 * eT + (dicas.length - 1) * 4 * eT + 10 * eT;
+    const y = Math.round(chaoY + Math.max(6, (H - Math.round(insB) - chaoY - alt) / 2));
+    caixa(ctx, Math.round(cx - larg / 2), y, larg, alt, 'rgba(11,59,31,0.9)', 2);
+    let yy = y + 5 * eT;
+    dicas.forEach((t, i) => { texto(ctx, t, cx, yy, i === 0 ? COR.amarelo : COR.branco, escs[i], 'centro'); yy += 11 * eT; });
+  } else {
+    let y = L.yDica;
+    for (const t of dicas.slice(0, 2)) {
+      escrever(t, cx, y, COR.branco, escalaQueCabe(t, eT, W - 16), { alinhar: 'centro', contorno: COR.botaoBorda });
+      y += 11 * eT;
+    }
+  }
+}
+function desenharPausa() {
+  ctx.fillStyle = 'rgba(7,30,16,0.55)'; ctx.fillRect(0, 0, W, H);
+  const e = escalaQueCabe('PAUSA', Math.max(eBotao + 1, 2), W - 32), yc = Math.round(H * 0.42);
+  escrever('PAUSA', Math.round(W / 2), yc - 7 * e, COR.amarelo, e, { alinhar: 'centro', sombra: COR.botaoBorda });
+  const t = ultimaEntrada === 'toque' ? 'TOQUE PARA CONTINUAR' : 'P OU ESPAÇO PARA CONTINUAR';
+  escrever(t, Math.round(W / 2), yc + 6 * eTexto, COR.branco, escalaQueCabe(t, eTexto, W - 16), { alinhar: 'centro' });
+}
+function desenharFim() {
+  botaoRet = null;
+  if (tempo - fimEm < 0.35) return;
+  const eT = eTexto;
+  const eG = escalaQueCabe('GAME OVER', Math.max(eBotao + 1, 2), W - 56);
+  let eBt = eBotao;
+  while (eBt > 1 && larguraBotao('JOGAR NOVAMENTE', eBt) > W - 48) eBt--;
+  const l1 = 'SCORE: ' + pad6(score), l2 = 'HI SCORE: ' + pad6(recorde);
+  const dica = ultimaEntrada === 'toque' ? 'OU TOQUE NA TELA' : 'OU APERTE ESPAÇO';
+  const pad = 8 * eT;
+  const wP = Math.min(W - 16, Math.max(larguraTexto('GAME OVER', eG), larguraTexto(l2, eT), larguraBotao('JOGAR NOVAMENTE', eBt), larguraTexto(dica, eT)) + 2 * pad);
+  const hP = pad + 7 * eG + 8 * eT + 7 * eT + 4 * eT + 7 * eT + (novoRecorde ? 6 * eT + 7 * eT : 0) + 10 * eT + alturaBotao(eBt) + 7 * eT + 7 * eT + pad;
+  const topo = Math.round(insT) + 4 + alturaHUD() + 4, base = H - Math.round(insB) - 8;
+  const x = Math.round((W - wP) / 2), y = Math.round(clamp(topo + (base - topo - hP) * 0.4, topo, Math.max(topo, base - hP)));
+  desenharPainel(x, y, wP, hP);
+  const cx = Math.round(W / 2);
+  let yy = y + pad;
+  escrever('GAME OVER', cx, yy, COR.amarelo, eG, { alinhar: 'centro', sombra: COR.botaoBorda }); yy += 7 * eG + 8 * eT;
+  texto(ctx, l1, cx, yy, COR.branco, eT, 'centro'); yy += 11 * eT;
+  texto(ctx, l2, cx, yy, COR.verdeClaro, eT, 'centro'); yy += 7 * eT;
+  if (novoRecorde) { yy += 6 * eT; if (Math.floor(tempo * 3) % 2 === 0 || REDUZIR_MOV) texto(ctx, 'NOVO RECORDE!', cx, yy, COR.amarelo, eT, 'centro'); yy += 7 * eT; }
+  yy += 10 * eT;
+  botaoRet = desenharBotao('JOGAR NOVAMENTE', cx, yy + Math.round(alturaBotao(eBt) / 2), eBt, { hover, foco: document.activeElement === btnJogar });
+  yy += alturaBotao(eBt) + 7 * eT;
+  texto(ctx, dica, cx, yy, COR.verdeClaro, eT, 'centro');
+}
+function desenharCaixas() {
+  ctx.strokeStyle = 'rgba(255,0,0,0.9)'; ctx.lineWidth = 1;
+  for (const c of caixasDino()) ctx.strokeRect(Math.round(c.x) + 0.5, Math.round(c.y) + 0.5, c.w - 1, c.h - 1);
+  for (const o of obst) {
+    const ox = Math.round(o.wx - dist), oy = Math.round(chaoY + o.yRel + (o.dy || 0));
+    for (const c of o.caixas) ctx.strokeRect(ox + c.x + 0.5, oy + c.y + 0.5, c.w - 1, c.h - 1);
+  }
+}
+function desenhar(alpha) {
+  const rol = lerp(rolagemAnt, rolagem, alpha);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if (tremor > 0) {
+    ctx.fillStyle = COR.azulClaro; ctx.fillRect(0, 0, W, H);
+    ctx.setTransform(1, 0, 0, 1, Math.round(Math.random() * 4 - 2), Math.round(Math.random() * 2 - 1));
+  }
+  desenharFundo(rol);
+  desenharObstaculos(alpha);
+  desenharParticulas();
+  desenharDino(alpha);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if (VER_CAIXAS) desenharCaixas();
+  desenharHUD();
+  if (estado === 'menu') desenharMenu();
+  else if (estado === 'pausa') desenharPausa();
+  else if (estado === 'fim') desenharFim();
+  else botaoRet = null;
+}
+
+// ===================== Laço principal =====================
+let ultimo = performance.now(), acum = 0;
+function quadro(agora) {
+  let dt = (agora - ultimo) / 1000;
+  ultimo = agora;
+  if (!(dt >= 0)) dt = 0;
+  if (dt > 0.1) dt = 0.1;
+  if (!loopParado && estado !== 'pausa') {
+    acum += dt;
+    let n = 0;
+    while (acum >= DT && n < 12) { passo(DT); acum -= DT; n++; }
+    if (n >= 12) acum = 0;
+  }
+  desenhar(loopParado || estado === 'pausa' ? 1 : acum / DT);
+  requestAnimationFrame(quadro);
+}
+
+// ===================== Controles =====================
+function atualizarPulo() { segurandoPulo = teclaPulo || ponteirosPulo.size > 0; }
+function apertarPulo() { ultimoAperto = tick; }
+function atualizarBaixo() {
+  const antes = segurandoBaixo;
+  segurandoBaixo = baixoTecla || baixoBotao;
+  btnAbaixar.classList.toggle('ativo', baixoBotao);
+  if (segurandoBaixo && !antes && estado === 'jogo' && !dino.noChao) dino.vh = Math.min(dino.vh, -VQ_MIN);
+}
+function soltarTudo() {
+  teclaPulo = false; ponteirosPulo.clear(); atualizarPulo();
+  baixoTecla = false; baixoBotao = false; atualizarBaixo();
+}
+function atualizarBotoes() {
+  btnSom.innerHTML = AU.mudo ? SVG.mudo : SVG.som;
+  btnSom.setAttribute('aria-label', AU.mudo ? 'Ligar o som' : 'Desligar o som');
+  btnSom.setAttribute('aria-pressed', AU.mudo ? 'true' : 'false');
+  btnPausa.hidden = !(estado === 'jogo' || estado === 'pausa');
+  btnPausa.innerHTML = estado === 'pausa' ? SVG.jogar : SVG.pausa;
+  btnPausa.setAttribute('aria-label', estado === 'pausa' ? 'Continuar' : 'Pausar');
+  btnAbaixar.hidden = !(TOQUE && estado === 'jogo');
+  btnJogar.textContent = estado === 'fim' ? 'Jogar novamente' : 'Jogar';
+  btnJogar.tabIndex = estado === 'menu' || estado === 'fim' ? 0 : -1;
+}
+const TECLAS_PULO = new Set(['Space', 'ArrowUp', 'KeyW']);
+const TECLAS_BAIXO = new Set(['ArrowDown', 'KeyS']);
+addEventListener('keydown', (e) => {
+  if (MODO_FOLHA) return;
+  const k = e.code;
+  const emBotao = e.target && e.target.tagName === 'BUTTON';
+  if (emBotao && (k === 'Space' || k === 'Enter')) return;
+  if (TECLAS_PULO.has(k) || TECLAS_BAIXO.has(k) || k === 'Enter') ultimaEntrada = 'teclado';
+  if (TECLAS_PULO.has(k)) {
+    e.preventDefault();
+    if (e.repeat) return;
+    if (estado === 'menu' || estado === 'fim') comecar();
+    else if (estado === 'pausa') continuar();
+    else { teclaPulo = true; atualizarPulo(); apertarPulo(); }
+  } else if (TECLAS_BAIXO.has(k)) {
+    e.preventDefault();
+    baixoTecla = true; atualizarBaixo();
+  } else if (k === 'Enter') {
+    e.preventDefault();
+    if (e.repeat) return;
+    if (estado === 'menu' || estado === 'fim') comecar(); else if (estado === 'pausa') continuar();
+  } else if (k === 'KeyP' || k === 'Escape') {
+    if (e.repeat) return;
+    e.preventDefault(); alternarPausa();
+  } else if (k === 'KeyM') {
+    if (e.repeat) return;
+    setMudo(!AU.mudo);
+  }
+});
+addEventListener('keyup', (e) => {
+  if (TECLAS_PULO.has(e.code)) { teclaPulo = false; atualizarPulo(); }
+  else if (TECLAS_BAIXO.has(e.code)) { baixoTecla = false; atualizarBaixo(); }
+});
+function paraLogico(ev) {
+  const r = tela.getBoundingClientRect();
+  return { x: ((ev.clientX - r.left) * W) / Math.max(1, r.width), y: ((ev.clientY - r.top) * H) / Math.max(1, r.height) };
+}
+const dentro = (p, b) => !!b && p.x >= b.x && p.x < b.x + b.w && p.y >= b.y && p.y < b.y + b.h;
+tela.addEventListener('pointerdown', (e) => {
+  if (MODO_FOLHA) return;
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  ultimaEntrada = e.pointerType === 'mouse' ? 'teclado' : 'toque';
+  unlockAudio();
+  if (estado === 'menu' || estado === 'fim') { comecar(); return; }
+  if (estado === 'pausa') { continuar(); return; }
+  ponteirosPulo.add(e.pointerId);
+  try { tela.setPointerCapture(e.pointerId); } catch (err) { /* sem captura */ }
+  atualizarPulo(); apertarPulo();
+});
+const fimPonteiro = (e) => { if (ponteirosPulo.delete(e.pointerId)) atualizarPulo(); };
+tela.addEventListener('pointerup', fimPonteiro);
+tela.addEventListener('pointercancel', fimPonteiro);
+tela.addEventListener('lostpointercapture', fimPonteiro);
+tela.addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  const h2 = (estado === 'menu' || estado === 'fim') && dentro(paraLogico(e), botaoRet);
+  if (h2 !== hover) { hover = h2; tela.style.cursor = hover ? 'pointer' : 'default'; }
+});
+tela.addEventListener('contextmenu', (e) => e.preventDefault());
+btnAbaixar.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  baixoBotao = true; atualizarBaixo();
+  try { btnAbaixar.setPointerCapture(e.pointerId); } catch (err) { /* sem captura */ }
+});
+for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) btnAbaixar.addEventListener(ev, () => { baixoBotao = false; atualizarBaixo(); });
+btnAbaixar.addEventListener('contextmenu', (e) => e.preventDefault());
+btnSom.addEventListener('click', (e) => { unlockAudio(); setMudo(!AU.mudo); if (e.detail > 0) btnSom.blur(); });
+btnPausa.addEventListener('click', (e) => { alternarPausa(); if (e.detail > 0) btnPausa.blur(); });
+btnJogar.addEventListener('click', () => comecar());
+
+// Safari no iPhone: nada de zoom com dois toques ou pinça dentro do jogo.
+const touchEl = (n) => (n && n.nodeType === 3 ? n.parentElement : n);
+const inGameArea = (n) => { const el = touchEl(n); return !!(el && el.closest && el.closest('#app') && !el.closest('button')); };
+document.addEventListener('touchstart', (e) => { if (e.cancelable && inGameArea(e.target)) e.preventDefault(); }, { passive: false });
+document.addEventListener('touchmove', (e) => { if (e.cancelable && (e.touches.length > 1 || inGameArea(e.target))) e.preventDefault(); }, { passive: false });
+for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+let lastTouchEnd = -1e9;
+document.addEventListener('touchend', (e) => {
+  const quick = e.timeStamp - lastTouchEnd < 350, el = touchEl(e.target);
+  lastTouchEnd = e.timeStamp;
+  if (quick && e.cancelable && !(el && el.closest && el.closest('button'))) e.preventDefault();
+}, { passive: false });
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    if (estado === 'jogo') pausar();
+    soltarTudo();
+    if (AU.ctx && AU.ctx.state === 'running') AU.ctx.suspend().catch(() => {});
+  } else {
+    ultimo = performance.now(); acum = 0;
+    if (AU.ctx && AU.ctx.state === 'suspended' && !AU.mudo) AU.ctx.resume().catch(() => {});
+  }
+});
+addEventListener('blur', () => { if (estado === 'jogo') pausar(); soltarTudo(); });
+addEventListener('resize', agendarLayout);
+addEventListener('orientationchange', () => { setTimeout(layout, 120); setTimeout(layout, 500); });
+if (window.visualViewport) window.visualViewport.addEventListener('resize', agendarLayout);
+
+// ===================== Folha de desenhos (?folha) =====================
+function mostrarFolha() {
+  const FW = 660, FH = 520;
+  tela.width = FW; tela.height = FH;
+  const pedido = parseInt(URLP.get('folha'), 10);
+  const esc = pedido > 0 ? pedido : Math.max(1, Math.floor(Math.min(innerWidth / FW, innerHeight / FH)));
+  Object.assign(tela.style, { width: FW * esc + 'px', height: FH * esc + 'px', left: '0px', position: 'static' });
+  document.getElementById('app').style.position = 'static';
+  for (const el of [document.documentElement, document.body]) { el.style.overflow = 'auto'; el.style.position = 'static'; el.style.height = 'auto'; }
+  for (const b of [btnSom, btnPausa, btnAbaixar]) b.hidden = true;
+  ctx.imageSmoothingEnabled = false;
+  ctx.fillStyle = COR.azulClaro; ctx.fillRect(0, 0, FW, FH);
+  let x = 6, y = 4, alturaLinha = 0;
+  const novaLinha = () => { x = 6; y += alturaLinha + 14; alturaLinha = 0; };
+  const item = (im, rot) => {
+    const w = Math.max(im.width, larguraTexto(rot));
+    if (x + w > FW - 6) novaLinha();
+    texto(ctx, rot, x, y + 2, COR.preto);
+    ctx.drawImage(im, x, y + 12);
+    x += w + 8; alturaLinha = Math.max(alturaLinha, im.height + 12);
+  };
+  const d = spr.dino;
+  item(d.parado, 'PARADO'); item(d.piscar, 'PISCA'); item(d.correr[0], 'CORRE A'); item(d.correr[1], 'CORRE B'); item(d.pulo, 'PULO');
+  item(d.queda, 'QUEDA'); item(d.agachado[0], 'ABAIXA A'); item(d.agachado[1], 'ABAIXA B'); item(d.morto, 'BATEU');
+  novaLinha();
+  spr.araraQuadros.forEach((a, i) => item(a, 'ARARA ' + (i + 1)));
+  item(spr.sol[0], 'SOL'); item(spr.sol[1], 'SOL 2');
+  spr.nuvens.forEach((n, i) => item(n, 'NUVEM ' + (i + 1)));
+  novaLinha();
+  for (const t of ['p', 'm', 'g']) spr.coqueiros[t].forEach((c, i) => item(c.canvas, t.toUpperCase() + (i + 1)));
+  novaLinha();
+  spr.bandeira.forEach((b, i) => item(b, 'BAND ' + (i + 1)));
+  item(spr.bola, 'BOLA'); item(spr.pipoca, 'PIPOCA'); item(spr.guardasol, 'GUARDA-SOL');
+  spr.arbustos.forEach((a, i) => item(a, 'ARBUSTO ' + (i + 1)));
+  spr.bandeiraTitulo.forEach((b, i) => item(b, 'TÍTULO ' + (i + 1)));
+  novaLinha();
+  item(spr.panorama, 'PANORAMA');
+  novaLinha();
+  texto(ctx, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789', 6, y + 2, COR.preto);
+  texto(ctx, 'ÁÃÂÇÉÊÍÓÔÕÚ :!.,-?/↑↓· GAME OVER · JOGAR NOVAMENTE', 6, y + 16, COR.preto);
+}
+
+// ===================== Ganchos para testes =====================
+window.__jogo = {
+  info: () => ({
+    estado, W, H, cpl, chaoY, horizonteY, dinoX, eTexto, eBotao, score: Math.floor(score), recorde,
+    vel: Math.round(vel), vMax: Math.round(vMax), h: +dino.h.toFixed(2), vh: +dino.vh.toFixed(2), noChao: dino.noChao,
+    abaixado: dino.abaixado, morto: dino.morto, tempoJogo: +tempoJogo.toFixed(2), mudo: AU.mudo, audio: AU.ctx ? AU.ctx.state : 'nenhum',
+    obstaculos: obst.map((o) => ({ tipo: o.tipo, tam: o.tam || null, altura: o.altura || null, x: Math.round(o.wx - dist), largura: o.largura })),
+    botao: botaoRet,
+  }),
+  // Estado exato (sem arredondar) e constantes, para o robô de teste que confere se toda sequência tem saída.
+  exato: () => ({
+    estado, score, vel, tick, d: { h: dino.h, vh: dino.vh, noChao: dino.noChao, cortado: dino.cortado, abaixado: dino.abaixado },
+    obst: obst.map((o) => ({ id: o.id, tipo: o.tipo, tam: o.tam || null, altura: o.altura || null, xr: o.wx - dist, largura: o.largura, yRel: o.yRel, dy: o.dy || 0, extra: o.extra || 0, bob: !!o.bob, caixas: o.caixas })),
+  }),
+  fisica: () => ({
+    DT, G_SUBIDA, G_QUEDA, V_PULO, PULO_MIN, CORTE, QUEDA_RAPIDA, VQ_MIN, ACEL, vMax, dinoX, chaoY, W,
+    altParado: spr.dino.parado.height, altAgachado: spr.dino.agachado[0].height, CAIXAS_DINO, CAIXAS_AGACHADO,
+  }),
+  comecar, pausar, continuar,
+  apertar() { teclaPulo = true; atualizarPulo(); apertarPulo(); },
+  soltar() { teclaPulo = false; atualizarPulo(); },
+  abaixar(on) { baixoTecla = !!on; atualizarBaixo(); },
+  passos(n) { for (let i = 0; i < n; i++) passo(DT); },
+  congelar(on) { loopParado = !!on; },
+  invencivel(on) { deus = !!on; },
+  limpar() { obst.length = 0; faltam = 1e9; },
+  liberar() { faltam = 0; },
+  criar(tipo, x) {
+    if (tipo === 'p' || tipo === 'm' || tipo === 'g') return addCoqueiro(dist + x, tipo);
+    return addArara(dist + x, tipo, 0);
+  },
+  pontos(n) { dist = n / PONTOS_POR_PX; score = n; marcoProx = (Math.floor(n / MARCO) + 1) * MARCO; },
+};
+
+// ===================== Início =====================
+function iniciarTudo(dados) {
+  if (dados && Number.isFinite(dados.recorde) && dados.recorde > recorde) recorde = Math.floor(dados.recorde);
+  construirSprites();
+  if (MODO_FOLHA) { mostrarFolha(); return; }
+  layout();
+  posicionarCenario();
+  iniciarProps();
+  atualizarBotoes();
+  ultimo = performance.now();
+  requestAnimationFrame(quadro);
+}
+try {
+  const hot = window.claude && window.claude.hot;
+  if (hot && typeof hot.snapshot === 'function') hot.snapshot(() => ({ recorde }));
+  if (hot && typeof hot.ready === 'function') hot.ready(iniciarTudo); else iniciarTudo((hot && hot.data) || {});
+} catch (e) {
+  iniciarTudo({});
+}
+}
+</script>
+</body>
+</html>
