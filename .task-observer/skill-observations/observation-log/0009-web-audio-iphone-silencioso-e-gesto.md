@@ -17,6 +17,7 @@ reference:
 commands_verified: "run: grep -rn -i -E 'ios|safari|silent|audiosession|touchend|pointerup|interrupted|gesture' .claude/skills/game-universe-studio -> one hit, SKILL.md:16 (resume on the first user gesture), no iOS or silent-switch rule; run: grep -rn -i -E 'orientation|landscape|portrait|rotat|mobile|phone|touch' .claude/skills/game-universe-studio -> one hit, web-audio-synth-primitives.md:62 lists touchstart as an unlock event; run: node test/girar.js (Chromium, iPhone 13 emulation) -> context running after a tap with the fix; NOT RUN: a real iPhone with the silent switch on, none in the cloud container"
 next_actor: review
 use_evidence:
+  - 2026-12-08 used — T-Rex Run Brasil reused the fix (audio session set to playback before the context, resume plus a silent buffer on touchend, pointerup, click and keydown); in an emulated iPhone the first tap left the context running, the silent switch itself untestable without a real phone
 escalated:
 ---
 

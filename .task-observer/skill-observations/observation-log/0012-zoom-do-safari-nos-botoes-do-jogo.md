@@ -17,6 +17,7 @@ reference:
 commands_verified: "run: grep -rn -i -E 'zoom|user-scalable|touch-action|gesture|preventdefault' .claude/skills/game-universe-studio -> one hit, SKILL.md:16 (the audio first user gesture), no zoom or touch rule; run: node test/zoom.js (Chromium, iPhone 13 portrait and landscape) -> the new build passes all 25 checks; on the previously published build only the viewport and touchstart-cancel checks fail, and Chromium never zoomed either build, so the zoom itself was NOT reproduced; NOT RUN: Safari on a real iPhone"
 next_actor: review
 use_evidence:
+  - 2026-12-08 used — T-Rex Run Brasil shipped the whole touch block (viewport without user scaling, non-passive touchstart cancel on the game area, Safari gesture events cancelled); an emulated touchstart on the canvas came back defaultPrevented
 escalated:
 ---
 

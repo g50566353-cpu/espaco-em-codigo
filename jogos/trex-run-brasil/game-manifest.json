@@ -1,0 +1,43 @@
+{
+  "game_id": "trex-run-brasil",
+  "title": "T-Rex Run Brasil",
+  "version": "1.0.0",
+  "engine": "canvas2d",
+  "viewport": {
+    "width": 384,
+    "height": 216,
+    "aspect_ratio": "16:9",
+    "canvas_id": "tela",
+    "orientation": "any",
+    "notes": "Resolução lógica de referência. A largura e a altura lógicas se ajustam à tela (no mínimo 320 x 216); em pé o chão fica a uns 60% da altura e a calçada preenche o resto. Celular em pé e deitado, sem trava de orientação."
+  },
+  "character": {
+    "id": "trex-brasileiro",
+    "turnaround_views": ["profile"],
+    "sheet_dimensions": { "width": 256, "height": 64 },
+    "palette_locks": ["#14532D", "#1F7A40", "#86C96B", "#171717", "#FFFFFF"],
+    "notes": "Só o perfil existe: o jogo é de rolagem lateral e os sprites são desenhados em código, pixel a pixel, virados para a direita."
+  },
+  "sprites": [
+    { "action": "trex_correr", "frames": 2, "fps": 12, "tile_size": [28, 30] },
+    { "action": "trex_pular", "frames": 1, "fps": 1, "tile_size": [28, 30] },
+    { "action": "trex_abaixar", "frames": 2, "fps": 12, "tile_size": [36, 20] },
+    { "action": "trex_bater", "frames": 1, "fps": 1, "tile_size": [28, 30] },
+    { "action": "trex_piscar", "frames": 2, "fps": 2, "tile_size": [28, 30] },
+    { "action": "arara_voar", "frames": 3, "fps": 9, "tile_size": [30, 20] },
+    { "action": "coqueiro_obstaculo", "frames": 1, "fps": 1, "tile_size": [26, 46] }
+  ],
+  "audio_cues": [
+    { "name": "pulo", "type": "square", "freq_start": 330, "freq_end": 700, "duration_ms": 110, "gain": 0.22 },
+    { "name": "batida", "type": "sawtooth", "freq_start": 240, "freq_end": 50, "duration_ms": 320, "gain": 0.32 },
+    { "name": "pontos", "type": "square", "freq_start": 880, "freq_end": 1320, "duration_ms": 150, "gain": 0.18 },
+    { "name": "botao", "type": "triangle", "freq_start": 660, "freq_end": 990, "duration_ms": 70, "gain": 0.2 },
+    { "name": "inicio", "type": "square", "freq_start": 523, "freq_end": 1047, "duration_ms": 300, "gain": 0.22 }
+  ],
+  "bento_card": {
+    "badge": "Pixel Brasil",
+    "contrast_ratio": 10.29,
+    "theme_accent": "#FFDF00",
+    "description": "Corrida sem fim em pixel art: um T-Rex verde pula coqueiros e desvia de araras-azuis no calçadão do Rio. Contraste medido: texto #171717 sobre o céu #87CEEB."
+  }
+}

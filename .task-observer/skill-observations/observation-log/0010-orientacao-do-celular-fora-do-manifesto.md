@@ -17,6 +17,7 @@ reference:
 commands_verified: "run: grep -rn -i -E 'orientation|landscape|portrait|rotat|mobile|phone|touch' .claude/skills/game-universe-studio -> no orientation field and no mobile rule (the only hit is the touchstart line 62); run: node test/girar.js -> rotated layout, pad hits, safe areas and the landscape/desktop cases pass in Chromium iPhone 13 emulation; NOT RUN: Safari on a real iPhone"
 next_actor: review
 use_evidence:
+  - 2026-12-08 used — T-Rex Run Brasil decided the phone orientation at design time (any) and wrote it into the manifest viewport; the layout adapts to both, and a rotation in the middle of a run pauses it, tested in both orientations
 escalated:
 ---
 

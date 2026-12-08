@@ -9,7 +9,7 @@ target_file: []
 siblings_checked: "none — no family registry in this workspace (skill-families.md absent); task-observer has no siblings installed"
 area: "Session-start trace labels: references/observation-log.md (Workspace creation, last line), scripts/session-start-scan.sh lines 697 and 713, scripts/set-fields.sh line 297, and the --pairing check that groups per day and label"
 date: 2026-12-07
-session_context: "Re-running the Session Start Protocol after a compaction in a cloud Claude Code session; reading the skill's references with a cd into the skill directory moved the host's working directory there, twice, before trace commands"
+session_context: "Re-running the Session Start Protocol after a compaction in a cloud Claude Code session; reading the skill's references with a cd into the skill directory moved the host's working directory there, twice, before trace commands; T-Rex Run Brasil game after a compaction: the read of the listed bodies cd'd into the log folder"
 parked_until:
 resolved:
 resolution:
@@ -26,3 +26,5 @@ escalated:
 **Suggested improvement:** Derive the label from something the shell's directory cannot move. For example, the name of the directory that holds the pinned workspace, or a `label=` pinned in the activation block next to the path, passed to every script and to the workspace-creation snippet. Until then, add one line to step 1: run the trace commands from the project root (`cd "<project root>" && …`), never from the skill directory.
 
 **Principle:** An identifier meant to name the project must come from the project's pinned configuration, not from ambient shell state; in hosts that keep the working directory between calls, any earlier `cd` silently rewrites it.
+
+**Second instance (2026-12-08, after a compaction, same project):** a read-only command `cd <workspace>/skill-observations/observation-log && for f in 0009-*.md …; do sed …; done`, run to read the bodies the per-skill lookup listed, moved the host's primary working directory to the log folder. The trace lines stayed correct only because each one carried a `cd <project root> &&` prefix. A second consequence showed up this time: in the Claude app the user can open only files inside the primary working directory, so while the cwd sat in the log folder the game files the session was about to deliver could not be opened from the app, until a plain `cd <project root>` restored it. The interim rule ("run trace commands from the project root") does not cover it, because the drifting command was a read, not a trace command. Addition to the suggested improvement: never `cd` into the workspace or skill folders at all; pass absolute paths (or use `find`/`grep` with the full path), so no command, read or write, moves the shell.
