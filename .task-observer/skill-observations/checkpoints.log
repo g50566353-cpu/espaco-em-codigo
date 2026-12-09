@@ -171,3 +171,4 @@
 2026-12-09 21:13 [espaco-em-codigo] tarefa: T-Rex sempre deitado refeito e republicado — logado: 0010 estendida (segunda ocorrência, proposta de barreira game-preferences.json) e linha de uso; correções do usuário: nenhuma nova; incidentes: instalador do freellmapi.co bloqueado pela rede da sessão (limite do ambiente, não de skill)
 2026-12-09 21:15 [espaco-em-codigo] session-start scan: files=24 parsed=24 principles=0
 2026-12-09 22:10 loaded video-espaco — 9 open observations
+2026-12-09 22:46 [espaco-em-codigo] tarefa: vídeo 'E se o Sol explodisse?' entregue (Fish Audio por falta de crédito na ElevenLabs; volume corrigido com loudnorm depois do final, -16,2 para -14,9 LUFS) — logado: none; correções do usuário: nenhuma; incidentes: a conferência de faixa da legenda ignora o campo leg do plano (avisos falsos com a legenda a 80%) e o final saiu abaixo do alvo de volume — candidatos a observação na próxima revisão de video-espaco
