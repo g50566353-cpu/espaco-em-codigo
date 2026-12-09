@@ -1,0 +1,1054 @@
+{
+ "titulo": "E se o Sol explodisse?",
+ "total": 38.65,
+ "linhas": [
+  {
+   "id": "A1",
+   "texto": "E se o Sol explodisse agora?",
+   "t0": 0.25,
+   "t1": 2,
+   "dur": 1.75,
+   "pausa": 0.4,
+   "arquivo": "voz_final/fish/A1.wav",
+   "pedacos": [
+    {
+     "texto": "E se o Sol",
+     "bruto": "E se o *Sol*",
+     "ouro": [
+      "Sol"
+     ],
+     "ver": [
+      "sol",
+      "terra"
+     ],
+     "t0": 0.27,
+     "t1": 0.95,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 0.27,
+       "t1": 0.382
+      },
+      {
+       "t": "se",
+       "t0": 0.382,
+       "t1": 0.552
+      },
+      {
+       "t": "o",
+       "t0": 0.552,
+       "t1": 0.674
+      },
+      {
+       "t": "Sol",
+       "t0": 0.674,
+       "t1": 0.95
+      }
+     ]
+    },
+    {
+     "texto": "explodisse agora?",
+     "bruto": "explodisse agora?",
+     "ouro": [],
+     "ver": [
+      "sol",
+      "explosao"
+     ],
+     "t0": 0.95,
+     "t1": 1.85,
+     "palavras": [
+      {
+       "t": "explodisse",
+       "t0": 0.95,
+       "t1": 1.452
+      },
+      {
+       "t": "agora?",
+       "t0": 1.452,
+       "t1": 1.85
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "texto": "Por oito minutos, aqui na Terra, nada ia mudar.",
+   "t0": 2.4,
+   "t1": 5.56,
+   "dur": 3.16,
+   "pausa": 0.3,
+   "arquivo": "voz_final/fish/A2.wav",
+   "pedacos": [
+    {
+     "texto": "Por oito minutos,",
+     "bruto": "Por *oito minutos*,",
+     "ouro": [
+      "oito minutos"
+     ],
+     "ver": [
+      "linha",
+      "terra"
+     ],
+     "t0": 2.43,
+     "t1": 3.44,
+     "palavras": [
+      {
+       "t": "Por",
+       "t0": 2.43,
+       "t1": 2.636
+      },
+      {
+       "t": "oito",
+       "t0": 2.636,
+       "t1": 2.899
+      },
+      {
+       "t": "minutos,",
+       "t0": 2.899,
+       "t1": 3.44
+      }
+     ]
+    },
+    {
+     "texto": "aqui na Terra,",
+     "bruto": "aqui na Terra,",
+     "ouro": [],
+     "ver": [
+      "terra"
+     ],
+     "t0": 3.44,
+     "t1": 4.2,
+     "palavras": [
+      {
+       "t": "aqui",
+       "t0": 3.44,
+       "t1": 3.58
+      },
+      {
+       "t": "na",
+       "t0": 3.58,
+       "t1": 3.85
+      },
+      {
+       "t": "Terra,",
+       "t0": 3.85,
+       "t1": 4.2
+      }
+     ]
+    },
+    {
+     "texto": "nada ia mudar.",
+     "bruto": "nada ia mudar.",
+     "ouro": [],
+     "ver": [
+      "terra",
+      "explosao"
+     ],
+     "t0": 4.46,
+     "t1": 5.41,
+     "palavras": [
+      {
+       "t": "nada",
+       "t0": 4.46,
+       "t1": 4.766
+      },
+      {
+       "t": "ia",
+       "t0": 4.766,
+       "t1": 4.961
+      },
+      {
+       "t": "mudar.",
+       "t0": 4.961,
+       "t1": 5.41
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "texto": "Porque é esse o tempo que a luz dele leva pra chegar até a gente.",
+   "t0": 5.86,
+   "t1": 9.35,
+   "dur": 3.49,
+   "pausa": 0.35,
+   "arquivo": "voz_final/fish/A3.wav",
+   "pedacos": [
+    {
+     "texto": "Porque é esse o tempo",
+     "bruto": "Porque é esse o tempo",
+     "ouro": [],
+     "ver": [
+      "linha",
+      "explosao"
+     ],
+     "t0": 5.88,
+     "t1": 6.95,
+     "palavras": [
+      {
+       "t": "Porque",
+       "t0": 5.88,
+       "t1": 6.207
+      },
+      {
+       "t": "é",
+       "t0": 6.207,
+       "t1": 6.319
+      },
+      {
+       "t": "esse",
+       "t0": 6.319,
+       "t1": 6.62
+      },
+      {
+       "t": "o",
+       "t0": 6.62,
+       "t1": 6.678
+      },
+      {
+       "t": "tempo",
+       "t0": 6.678,
+       "t1": 6.95
+      }
+     ]
+    },
+    {
+     "texto": "que a luz dele leva",
+     "bruto": "que a *luz* dele leva",
+     "ouro": [
+      "luz"
+     ],
+     "ver": [
+      "luz"
+     ],
+     "t0": 6.95,
+     "t1": 7.99,
+     "palavras": [
+      {
+       "t": "que",
+       "t0": 6.95,
+       "t1": 7.172
+      },
+      {
+       "t": "a",
+       "t0": 7.172,
+       "t1": 7.34
+      },
+      {
+       "t": "luz",
+       "t0": 7.34,
+       "t1": 7.486
+      },
+      {
+       "t": "dele",
+       "t0": 7.486,
+       "t1": 7.732
+      },
+      {
+       "t": "leva",
+       "t0": 7.732,
+       "t1": 7.99
+      }
+     ]
+    },
+    {
+     "texto": "pra chegar até a gente.",
+     "bruto": "pra chegar até a gente.",
+     "ouro": [],
+     "ver": [
+      "luz",
+      "terra"
+     ],
+     "t0": 7.99,
+     "t1": 9.2,
+     "palavras": [
+      {
+       "t": "pra",
+       "t0": 7.99,
+       "t1": 8.181
+      },
+      {
+       "t": "chegar",
+       "t0": 8.181,
+       "t1": 8.57
+      },
+      {
+       "t": "até",
+       "t0": 8.57,
+       "t1": 8.72
+      },
+      {
+       "t": "a",
+       "t0": 8.72,
+       "t1": 8.831
+      },
+      {
+       "t": "gente.",
+       "t0": 8.831,
+       "t1": 9.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "texto": "Aí chegaria o clarão, forte o bastante pra ferver o lado de dia.",
+   "t0": 9.7,
+   "t1": 13.96,
+   "dur": 4.26,
+   "pausa": 0.3,
+   "arquivo": "voz_final/fish/B1.wav",
+   "pedacos": [
+    {
+     "texto": "Aí chegaria o clarão,",
+     "bruto": "Aí chegaria o clarão,",
+     "ouro": [],
+     "ver": [
+      "luz",
+      "terra"
+     ],
+     "t0": 9.73,
+     "t1": 10.91,
+     "palavras": [
+      {
+       "t": "Aí",
+       "t0": 9.73,
+       "t1": 9.889
+      },
+      {
+       "t": "chegaria",
+       "t0": 9.889,
+       "t1": 10.347
+      },
+      {
+       "t": "o",
+       "t0": 10.347,
+       "t1": 10.46
+      },
+      {
+       "t": "clarão,",
+       "t0": 10.46,
+       "t1": 10.91
+      }
+     ]
+    },
+    {
+     "texto": "forte o bastante",
+     "bruto": "forte o bastante",
+     "ouro": [],
+     "ver": [
+      "luz",
+      "terra"
+     ],
+     "t0": 11.23,
+     "t1": 12.221,
+     "palavras": [
+      {
+       "t": "forte",
+       "t0": 11.23,
+       "t1": 11.57
+      },
+      {
+       "t": "o",
+       "t0": 11.57,
+       "t1": 11.712
+      },
+      {
+       "t": "bastante",
+       "t0": 11.712,
+       "t1": 12.221
+      }
+     ]
+    },
+    {
+     "texto": "pra ferver o lado de dia.",
+     "bruto": "pra *ferver* o lado de dia.",
+     "ouro": [
+      "ferver"
+     ],
+     "ver": [
+      "terra",
+      "calor"
+     ],
+     "t0": 12.221,
+     "t1": 13.81,
+     "palavras": [
+      {
+       "t": "pra",
+       "t0": 12.221,
+       "t1": 12.46
+      },
+      {
+       "t": "ferver",
+       "t0": 12.46,
+       "t1": 12.864
+      },
+      {
+       "t": "o",
+       "t0": 12.864,
+       "t1": 12.997
+      },
+      {
+       "t": "lado",
+       "t0": 12.997,
+       "t1": 13.292
+      },
+      {
+       "t": "de",
+       "t0": 13.292,
+       "t1": 13.5
+      },
+      {
+       "t": "dia.",
+       "t0": 13.5,
+       "t1": 13.81
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "texto": "E umas quatro horas depois, chegaria o gás da explosão, arrancando o que sobrou.",
+   "t0": 14.26,
+   "t1": 19.28,
+   "dur": 5.02,
+   "pausa": 0.3,
+   "arquivo": "voz_final/fish/B2.wav",
+   "pedacos": [
+    {
+     "texto": "E umas quatro horas depois,",
+     "bruto": "E umas *quatro horas* depois,",
+     "ouro": [
+      "quatro horas"
+     ],
+     "ver": [
+      "gas"
+     ],
+     "t0": 14.29,
+     "t1": 15.76,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 14.29,
+       "t1": 14.399
+      },
+      {
+       "t": "umas",
+       "t0": 14.399,
+       "t1": 14.65
+      },
+      {
+       "t": "quatro",
+       "t0": 14.65,
+       "t1": 15.017
+      },
+      {
+       "t": "horas",
+       "t0": 15.017,
+       "t1": 15.38
+      },
+      {
+       "t": "depois,",
+       "t0": 15.38,
+       "t1": 15.76
+      }
+     ]
+    },
+    {
+     "texto": "chegaria o gás da explosão,",
+     "bruto": "chegaria o gás da explosão,",
+     "ouro": [],
+     "ver": [
+      "gas"
+     ],
+     "t0": 16.05,
+     "t1": 17.54,
+     "palavras": [
+      {
+       "t": "chegaria",
+       "t0": 16.05,
+       "t1": 16.504
+      },
+      {
+       "t": "o",
+       "t0": 16.504,
+       "t1": 16.624
+      },
+      {
+       "t": "gás",
+       "t0": 16.624,
+       "t1": 16.89
+      },
+      {
+       "t": "da",
+       "t0": 16.89,
+       "t1": 17.007
+      },
+      {
+       "t": "explosão,",
+       "t0": 17.007,
+       "t1": 17.54
+      }
+     ]
+    },
+    {
+     "texto": "arrancando o que sobrou.",
+     "bruto": "arrancando o que sobrou.",
+     "ouro": [],
+     "ver": [
+      "gas",
+      "terra"
+     ],
+     "t0": 17.89,
+     "t1": 19.13,
+     "palavras": [
+      {
+       "t": "arrancando",
+       "t0": 17.89,
+       "t1": 18.406
+      },
+      {
+       "t": "o",
+       "t0": 18.406,
+       "t1": 18.518
+      },
+      {
+       "t": "que",
+       "t0": 18.518,
+       "t1": 18.65
+      },
+      {
+       "t": "sobrou.",
+       "t0": 18.65,
+       "t1": 19.13
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "texto": "Mas pode ficar tranquilo: o Sol não tem massa pra explodir.",
+   "t0": 19.58,
+   "t1": 23.02,
+   "dur": 3.44,
+   "pausa": 0.35,
+   "arquivo": "voz_final/fish/C1.wav",
+   "pedacos": [
+    {
+     "texto": "Mas pode ficar tranquilo:",
+     "bruto": "Mas pode ficar tranquilo:",
+     "ouro": [],
+     "ver": [
+      "sol",
+      "terra"
+     ],
+     "t0": 19.6,
+     "t1": 20.77,
+     "palavras": [
+      {
+       "t": "Mas",
+       "t0": 19.6,
+       "t1": 19.8
+      },
+      {
+       "t": "pode",
+       "t0": 19.8,
+       "t1": 20
+      },
+      {
+       "t": "ficar",
+       "t0": 20,
+       "t1": 20.28
+      },
+      {
+       "t": "tranquilo:",
+       "t0": 20.28,
+       "t1": 20.77
+      }
+     ]
+    },
+    {
+     "texto": "o Sol não tem massa",
+     "bruto": "o Sol não tem massa",
+     "ouro": [],
+     "ver": [
+      "sol"
+     ],
+     "t0": 21.13,
+     "t1": 22.21,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 21.13,
+       "t1": 21.244
+      },
+      {
+       "t": "Sol",
+       "t0": 21.244,
+       "t1": 21.449
+      },
+      {
+       "t": "não",
+       "t0": 21.449,
+       "t1": 21.66
+      },
+      {
+       "t": "tem",
+       "t0": 21.66,
+       "t1": 21.86
+      },
+      {
+       "t": "massa",
+       "t0": 21.86,
+       "t1": 22.21
+      }
+     ]
+    },
+    {
+     "texto": "pra explodir.",
+     "bruto": "pra explodir.",
+     "ouro": [],
+     "ver": [
+      "sol"
+     ],
+     "t0": 22.21,
+     "t1": 22.87,
+     "palavras": [
+      {
+       "t": "pra",
+       "t0": 22.21,
+       "t1": 22.42
+      },
+      {
+       "t": "explodir.",
+       "t0": 22.42,
+       "t1": 22.87
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "texto": "Pra isso, ele precisaria ser oito vezes mais pesado.",
+   "t0": 23.37,
+   "t1": 26.86,
+   "dur": 3.49,
+   "pausa": 0.3,
+   "arquivo": "voz_final/fish/C2.wav",
+   "pedacos": [
+    {
+     "texto": "Pra isso, ele precisaria",
+     "bruto": "Pra isso, ele precisaria",
+     "ouro": [],
+     "ver": [
+      "sol",
+      "estrela"
+     ],
+     "t0": 23.39,
+     "t1": 25.006,
+     "palavras": [
+      {
+       "t": "Pra",
+       "t0": 23.39,
+       "t1": 23.578
+      },
+      {
+       "t": "isso,",
+       "t0": 23.578,
+       "t1": 23.89
+      },
+      {
+       "t": "ele",
+       "t0": 24.13,
+       "t1": 24.31
+      },
+      {
+       "t": "precisaria",
+       "t0": 24.31,
+       "t1": 25.006
+      }
+     ]
+    },
+    {
+     "texto": "ser oito vezes mais pesado.",
+     "bruto": "ser *oito vezes* mais pesado.",
+     "ouro": [
+      "oito vezes"
+     ],
+     "ver": [
+      "estrela",
+      "sol"
+     ],
+     "t0": 25.006,
+     "t1": 26.71,
+     "palavras": [
+      {
+       "t": "ser",
+       "t0": 25.006,
+       "t1": 25.252
+      },
+      {
+       "t": "oito",
+       "t0": 25.252,
+       "t1": 25.553
+      },
+      {
+       "t": "vezes",
+       "t0": 25.553,
+       "t1": 25.908
+      },
+      {
+       "t": "mais",
+       "t0": 25.908,
+       "t1": 26.22
+      },
+      {
+       "t": "pesado.",
+       "t0": 26.22,
+       "t1": 26.71
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "texto": "O que vai acontecer daqui a uns cinco bilhões de anos é ele inchar e virar uma gigante vermelha.",
+   "t0": 27.16,
+   "t1": 33.12,
+   "dur": 5.96,
+   "pausa": 0.3,
+   "arquivo": "voz_final/fish/D1.wav",
+   "pedacos": [
+    {
+     "texto": "O que vai acontecer",
+     "bruto": "O que vai acontecer",
+     "ouro": [],
+     "ver": [
+      "sol"
+     ],
+     "t0": 27.18,
+     "t1": 28.22,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 27.18,
+       "t1": 27.27
+      },
+      {
+       "t": "que",
+       "t0": 27.27,
+       "t1": 27.499
+      },
+      {
+       "t": "vai",
+       "t0": 27.499,
+       "t1": 27.75
+      },
+      {
+       "t": "acontecer",
+       "t0": 27.75,
+       "t1": 28.22
+      }
+     ]
+    },
+    {
+     "texto": "daqui a uns cinco bilhões de anos",
+     "bruto": "daqui a uns *cinco bilhões* de anos",
+     "ouro": [
+      "cinco bilhões"
+     ],
+     "ver": [
+      "sol"
+     ],
+     "t0": 28.22,
+     "t1": 29.96,
+     "palavras": [
+      {
+       "t": "daqui",
+       "t0": 28.22,
+       "t1": 28.5
+      },
+      {
+       "t": "a",
+       "t0": 28.5,
+       "t1": 28.624
+      },
+      {
+       "t": "uns",
+       "t0": 28.624,
+       "t1": 28.78
+      },
+      {
+       "t": "cinco",
+       "t0": 28.78,
+       "t1": 29.14
+      },
+      {
+       "t": "bilhões",
+       "t0": 29.14,
+       "t1": 29.47
+      },
+      {
+       "t": "de",
+       "t0": 29.47,
+       "t1": 29.702
+      },
+      {
+       "t": "anos",
+       "t0": 29.702,
+       "t1": 29.96
+      }
+     ]
+    },
+    {
+     "texto": "é ele inchar",
+     "bruto": "é ele inchar",
+     "ouro": [],
+     "ver": [
+      "gigante"
+     ],
+     "t0": 30.23,
+     "t1": 30.955,
+     "palavras": [
+      {
+       "t": "é",
+       "t0": 30.23,
+       "t1": 30.355
+      },
+      {
+       "t": "ele",
+       "t0": 30.355,
+       "t1": 30.58
+      },
+      {
+       "t": "inchar",
+       "t0": 30.58,
+       "t1": 30.955
+      }
+     ]
+    },
+    {
+     "texto": "e virar uma gigante vermelha.",
+     "bruto": "e virar uma *gigante vermelha*.",
+     "ouro": [
+      "gigante vermelha"
+     ],
+     "ver": [
+      "gigante"
+     ],
+     "t0": 30.955,
+     "t1": 32.97,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 30.955,
+       "t1": 31.08
+      },
+      {
+       "t": "virar",
+       "t0": 31.32,
+       "t1": 31.669
+      },
+      {
+       "t": "uma",
+       "t0": 31.669,
+       "t1": 31.911
+      },
+      {
+       "t": "gigante",
+       "t0": 31.911,
+       "t1": 32.367
+      },
+      {
+       "t": "vermelha.",
+       "t0": 32.367,
+       "t1": 32.97
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D2",
+   "texto": "Ela vai engolir Mercúrio e Vênus.",
+   "t0": 33.42,
+   "t1": 35.72,
+   "dur": 2.3,
+   "pausa": 0.35,
+   "arquivo": "voz_final/fish/D2.wav",
+   "pedacos": [
+    {
+     "texto": "Ela vai engolir",
+     "bruto": "Ela vai engolir",
+     "ouro": [],
+     "ver": [
+      "gigante"
+     ],
+     "t0": 33.44,
+     "t1": 34.44,
+     "palavras": [
+      {
+       "t": "Ela",
+       "t0": 33.44,
+       "t1": 33.66
+      },
+      {
+       "t": "vai",
+       "t0": 33.66,
+       "t1": 33.94
+      },
+      {
+       "t": "engolir",
+       "t0": 33.94,
+       "t1": 34.44
+      }
+     ]
+    },
+    {
+     "texto": "Mercúrio",
+     "bruto": "*Mercúrio*",
+     "ouro": [
+      "Mercúrio"
+     ],
+     "ver": [
+      "gigante",
+      "mercurio"
+     ],
+     "t0": 34.44,
+     "t1": 34.9,
+     "palavras": [
+      {
+       "t": "Mercúrio",
+       "t0": 34.44,
+       "t1": 34.9
+      }
+     ]
+    },
+    {
+     "texto": "e Vênus.",
+     "bruto": "e *Vênus*.",
+     "ouro": [
+      "Vênus"
+     ],
+     "ver": [
+      "gigante",
+      "venus"
+     ],
+     "t0": 34.9,
+     "t1": 35.57,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 34.9,
+       "t1": 35.07
+      },
+      {
+       "t": "Vênus.",
+       "t0": 35.07,
+       "t1": 35.57
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q1",
+   "texto": "E a Terra? Você acha que ela escapa?",
+   "t0": 36.07,
+   "t1": 38.45,
+   "dur": 2.38,
+   "pausa": 0.2,
+   "arquivo": "voz_final/fish/Q1.wav",
+   "pedacos": [
+    {
+     "texto": "E a Terra?",
+     "bruto": "E a Terra?",
+     "ouro": [],
+     "ver": [
+      "terra",
+      "gigante"
+     ],
+     "t0": 36.1,
+     "t1": 36.68,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 36.1,
+       "t1": 36.203
+      },
+      {
+       "t": "a",
+       "t0": 36.203,
+       "t1": 36.32
+      },
+      {
+       "t": "Terra?",
+       "t0": 36.32,
+       "t1": 36.68
+      }
+     ]
+    },
+    {
+     "texto": "Você acha",
+     "bruto": "Você acha",
+     "ouro": [],
+     "ver": [
+      "terra"
+     ],
+     "t0": 37.13,
+     "t1": 37.59,
+     "palavras": [
+      {
+       "t": "Você",
+       "t0": 37.13,
+       "t1": 37.351
+      },
+      {
+       "t": "acha",
+       "t0": 37.351,
+       "t1": 37.59
+      }
+     ]
+    },
+    {
+     "texto": "que ela escapa?",
+     "bruto": "que ela *escapa*?",
+     "ouro": [
+      "escapa"
+     ],
+     "ver": [
+      "terra",
+      "orbitaTerra"
+     ],
+     "t0": 37.59,
+     "t1": 38.3,
+     "palavras": [
+      {
+       "t": "que",
+       "t0": 37.59,
+       "t1": 37.753
+      },
+      {
+       "t": "ela",
+       "t0": 37.753,
+       "t1": 37.93
+      },
+      {
+       "t": "escapa?",
+       "t0": 37.93,
+       "t1": 38.3
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "voz": "final"
+}

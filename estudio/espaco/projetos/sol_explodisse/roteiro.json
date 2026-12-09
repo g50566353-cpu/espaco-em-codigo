@@ -10,17 +10,106 @@
   "Só estrelas com pelo menos umas 8 vezes a massa do Sol explodem como supernova pelo colapso do núcleo. O Sol não tem massa para isso. NASA Science, Stars: https://science.nasa.gov/universe/stars/",
   "Daqui a uns 5 bilhões de anos o Sol vai inchar e virar uma gigante vermelha, engolindo Mercúrio e Vênus; se a Terra escapa ainda é discutido (Schröder e Connon Smith, MNRAS 386, 155, 2008, calculam que ela é engolida). NASA Science, Sun Facts: https://science.nasa.gov/sun/facts/"
  ],
- "voz_guia": { "mac": "Luciana", "taxa": 190 },
+ "voz_guia": {
+  "mac": "Luciana",
+  "taxa": 190
+ },
  "falas": [
-  { "id": "A1", "pausa": 0.4, "pedacos": ["E se o *Sol*|sol,terra", "explodisse agora?|sol,explosao"] },
-  { "id": "A2", "pausa": 0.3, "pedacos": ["Por *oito minutos*,|relogio,terra", "aqui na Terra,|terra", "nada ia mudar.|terra,sol"] },
-  { "id": "A3", "pausa": 0.35, "pedacos": ["Porque é esse o tempo|luz,relogio", "que a *luz* dele leva|luz", "pra chegar até a gente.|luz,terra"] },
-  { "id": "B1", "pausa": 0.3, "pedacos": ["Aí chegaria o clarão,|luz,terra", "forte o bastante|luz,terra", "pra *ferver* o lado de dia.|terra,calor"] },
-  { "id": "B2", "pausa": 0.3, "pedacos": ["E umas *quatro horas* depois,|gas,relogio", "chegaria o gás da explosão,|gas", "arrancando o que sobrou.|gas,terra"] },
-  { "id": "C1", "pausa": 0.35, "pedacos": ["Mas pode ficar tranquilo:|sol,terra", "o Sol não tem massa|sol", "pra explodir.|sol"] },
-  { "id": "C2", "pausa": 0.3, "pedacos": ["Pra isso, ele precisaria|sol,estrela", "ser *oito vezes* mais pesado.|estrela,sol"] },
-  { "id": "D1", "pausa": 0.3, "pedacos": ["O que vai acontecer|sol", "daqui a uns *cinco bilhões* de anos|sol,relogio", "é ele inchar|gigante", "e virar uma *gigante vermelha*.|gigante"] },
-  { "id": "D2", "pausa": 0.35, "pedacos": ["Ela vai engolir|gigante", "*Mercúrio*|gigante,mercurio", "e *Vênus*.|gigante,venus"] },
-  { "id": "Q1", "pausa": 0.2, "pedacos": ["E a Terra?|terra,gigante", "Você acha|terra", "que ela *escapa*?|terra,gigante"] }
- ]
+  {
+   "id": "A1",
+   "pausa": 0.4,
+   "pedacos": [
+    "E se o *Sol*|sol,terra",
+    "explodisse agora?|sol,explosao"
+   ]
+  },
+  {
+   "id": "A2",
+   "pausa": 0.3,
+   "pedacos": [
+    "Por *oito minutos*,|linha,terra",
+    "aqui na Terra,|terra",
+    "nada ia mudar.|terra,explosao"
+   ]
+  },
+  {
+   "id": "A3",
+   "pausa": 0.35,
+   "pedacos": [
+    "Porque é esse o tempo|linha,explosao",
+    "que a *luz* dele leva|luz",
+    "pra chegar até a gente.|luz,terra"
+   ]
+  },
+  {
+   "id": "B1",
+   "pausa": 0.3,
+   "pedacos": [
+    "Aí chegaria o clarão,|luz,terra",
+    "forte o bastante|luz,terra",
+    "pra *ferver* o lado de dia.|terra,calor"
+   ]
+  },
+  {
+   "id": "B2",
+   "pausa": 0.3,
+   "pedacos": [
+    "E umas *quatro horas* depois,|gas",
+    "chegaria o gás da explosão,|gas",
+    "arrancando o que sobrou.|gas,terra"
+   ]
+  },
+  {
+   "id": "C1",
+   "pausa": 0.35,
+   "pedacos": [
+    "Mas pode ficar tranquilo:|sol,terra",
+    "o Sol não tem massa|sol",
+    "pra explodir.|sol"
+   ]
+  },
+  {
+   "id": "C2",
+   "pausa": 0.3,
+   "pedacos": [
+    "Pra isso, ele precisaria|sol,estrela",
+    "ser *oito vezes* mais pesado.|estrela,sol"
+   ]
+  },
+  {
+   "id": "D1",
+   "pausa": 0.3,
+   "pedacos": [
+    "O que vai acontecer|sol",
+    "daqui a uns *cinco bilhões* de anos|sol",
+    "é ele inchar|gigante",
+    "e virar uma *gigante vermelha*.|gigante"
+   ]
+  },
+  {
+   "id": "D2",
+   "pausa": 0.35,
+   "pedacos": [
+    "Ela vai engolir|gigante",
+    "*Mercúrio*|gigante,mercurio",
+    "e *Vênus*.|gigante,venus"
+   ]
+  },
+  {
+   "id": "Q1",
+   "pausa": 0.2,
+   "pedacos": [
+    "E a Terra?|terra,gigante",
+    "Você acha|terra",
+    "que ela *escapa*?|terra,orbitaTerra"
+   ]
+  }
+ ],
+ "voz_final": {
+  "servico": "fish",
+  "id": "0ba1afd27db44eb2b4cb27fd331b93aa",
+  "nome": "Narrador de Historias e Ciências",
+  "modelo": "s3-pro",
+  "obs": "Fish Audio pelo conector, uma tomada por fala (a ElevenLabs está sem créditos). Tempos das palavras por voz_fish/voz_fish.py."
+ }
 }
