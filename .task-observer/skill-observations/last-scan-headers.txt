@@ -214,7 +214,7 @@ target_file: []
 siblings_checked: "none — no family registry in this workspace (skill-families.md absent); the console-* skills are PS2Recomp tools with no browser layout (their SKILL.md descriptions), so no propagation"
 area: "references/game-manifest-schema.md (viewport block) and the workflow before generation"
 date: 2026-12-06
-session_context: "Same browser platformer; after it was published, the user asked for it to stay in landscape on the iPhone"
+session_context: "Same browser platformer; after it was published, the user asked for it to stay in landscape on the iPhone; 2026-12-09 T-Rex Run Brasil always-landscape request after publishing"
 parked_until:
 resolved:
 resolution:
@@ -223,6 +223,7 @@ commands_verified: "run: grep -rn -i -E 'orientation|landscape|portrait|rotat|mo
 next_actor: review
 use_evidence:
   - 2026-12-08 used — T-Rex Run Brasil decided the phone orientation at design time (any) and wrote it into the manifest viewport; the layout adapts to both, and a rotation in the middle of a run pauses it, tested in both orientations
+  - 2026-12-09 used — the CSS rotation recipe in this entry was applied to the T-Rex game when the user asked for always-landscape
 escalated:
 ---
 # 0011-scan-cortado-por-grep-e-sed.md
@@ -372,6 +373,7 @@ reference:
 commands_verified: "run: grep -rn -i -E 'service ?worker|scope|\\bpwa\\b|offline|caches?\\b' over the skill's .md, .py and .json files -> 1 line, SKILL.md:10 (camera moves are out of scope), nothing on service workers or PWAs; run: a Playwright test serving the game at <root>/ and a test page at <root>/store/ -> published worker 2 failures (the game's stored index.html became the store page; offline, the game opened as the store), new worker all pass; run: the same test with the published worker installed, then the new sw.js swapped in after a 6 s pause and the store opened -> the new worker took over and deleted the old cache in about 3 s, twice; without the pause it flaked once"
 next_actor: review
 use_evidence:
+  - 2026-12-08 used — before publishing a third site under the same Pages path (trex-run-brasil/) the root sw.js was read; its fetch handler returns early for any pathname outside the game's own file list, so the new page goes straight to the network
 escalated:
 ---
 # 0018-auditor-reprova-arquivos-nao-instalados.md
