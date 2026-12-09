@@ -24,7 +24,7 @@ O link mostra a cópia deste `index.html` que está no ramo `gh-pages`, na pasta
 - **Coqueiros:** pule. O coqueiro alto só passa com o pulo segurado.
 - **Araras:** a arara baixa você pula. Na arara do meio, abaixe ou pule. Na arara alta, fique em pé, porque se pular você bate nela.
 - **Pontos:** o placar (SCORE) cresce com a distância. A cada 100 pontos toca um som e o número pisca. O recorde (HI SCORE) fica guardado no navegador, mesmo depois de fechar a página.
-- **Celular:** o jogo funciona em pé e deitado. Se você girar o celular no meio da partida, o jogo pausa sozinho. Deitado, o jogo fica maior na tela.
+- **Celular:** o jogo é sempre deitado. Com o celular em pé, ele aparece de lado: vire o celular para a esquerda, com a parte de baixo para a direita. Se a rotação automática do iPhone estiver ligada, pode virar para qualquer lado. Virar o celular no meio da partida pausa o jogo; toque na tela para continuar.
 
 ## Dificuldade
 
@@ -65,9 +65,13 @@ Acrescente no fim do endereço do `index.html`:
   - o jogo recomeça sem recarregar a página;
   - roda a 60 quadros por segundo, sem erros no console.
 - **iPhone 13 simulado, em pé e deitado:**
+  - em pé, o jogo inteiro gira e fica deitado, do mesmo tamanho que com o celular deitado;
+  - com o notch e a barra de início simulados, os botões ficam longe dos dois também com o jogo girado;
   - tocar para pular e segurar para o pulo alto;
   - o botão de abaixar, a pausa, o som e o JOGAR NOVAMENTE;
-  - girar o celular no meio da partida pausa o jogo;
+  - virar o celular no meio da partida pausa o jogo, e um toque continua;
+  - o iPad em pé também gira; o computador não gira, nem com a janela mais alta que larga;
+  - o giro foi conferido só no navegador simulado, não num iPhone de verdade;
   - a tela não dá zoom com toques;
   - o som destrava no primeiro toque.
   - O código também pede ao iPhone para tocar o som no modo silencioso. Isso só dá para conferir num iPhone de verdade.

@@ -23,6 +23,11 @@
   --botao-ativo: rgba(34, 164, 71, 0.95);
   --icone: #FFFFFF;
   --foco: #FFDF00;
+  /* Margens seguras (notch, barra de início). Com o jogo girado (body.rot90), elas giram junto. */
+  --sat: env(safe-area-inset-top, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { --fundo: #071E10; }
@@ -32,23 +37,28 @@
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--fundo); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { position: fixed; inset: 0; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #FFFFFF; }
 #app { position: fixed; inset: 0; overflow: hidden; touch-action: none; }
+/* Celular ou tablet em pé: o jogo continua deitado, girado 90° (no iPhone a página não consegue travar a rotação).
+   Quem joga vira o celular para a esquerda, com a parte de baixo para a direita. As margens seguras giram junto:
+   o lado de cima do jogo fica no lado direito da tela, o de baixo no lado esquerdo, e assim por diante. */
+body.rot90 { --sat: env(safe-area-inset-right, 0px); --sar: env(safe-area-inset-bottom, 0px); --sab: env(safe-area-inset-left, 0px); --sal: env(safe-area-inset-top, 0px); }
+body.rot90 #app { right: auto; bottom: auto; width: var(--rw); height: var(--rh); transform-origin: 0 0; transform: translateX(var(--rx)) rotate(90deg); }
 #tela { position: absolute; top: 0; left: 0; display: block; image-rendering: crisp-edges; image-rendering: pixelated; touch-action: none; outline: none; }
 .ctrl { position: absolute; z-index: 2; width: 44px; height: 44px; padding: 0; margin: 0; border: 0; border-radius: 6px; background: var(--botao); color: var(--icone); box-shadow: inset 0 0 0 2px var(--botao-borda), inset 0 3px 0 var(--botao-luz), 0 2px 0 rgba(0, 0, 0, 0.25); display: grid; place-items: center; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .ctrl[hidden] { display: none; }
 .ctrl svg { width: 22px; height: 22px; fill: currentColor; shape-rendering: crispEdges; pointer-events: none; }
 .ctrl:active { transform: translateY(1px); }
 .ctrl:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
-#btnSom { top: calc(env(safe-area-inset-top, 0px) + 10px); left: calc(env(safe-area-inset-left, 0px) + 10px); }
-#btnPausa { top: calc(env(safe-area-inset-top, 0px) + 10px); left: calc(env(safe-area-inset-left, 0px) + 62px); }
-#btnAbaixar { width: 76px; height: 76px; border-radius: 14px; right: calc(env(safe-area-inset-right, 0px) + 18px); bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); }
+#btnSom { top: calc(var(--sat) + 10px); left: calc(var(--sal) + 10px); }
+#btnPausa { top: calc(var(--sat) + 10px); left: calc(var(--sal) + 62px); }
+#btnAbaixar { width: 76px; height: 76px; border-radius: 14px; right: calc(var(--sar) + 18px); bottom: calc(var(--sab) + 18px); }
 #btnAbaixar svg { width: 36px; height: 36px; }
 #btnAbaixar.ativo { background: var(--botao-ativo); }
 @media (pointer: fine) {
   .ctrl { width: 36px; height: 36px; }
   .ctrl svg { width: 18px; height: 18px; }
-  #btnPausa { left: calc(env(safe-area-inset-left, 0px) + 54px); }
+  #btnPausa { left: calc(var(--sal) + 54px); }
 }
-#sonda { position: fixed; left: 0; top: 0; width: 0; height: 0; visibility: hidden; pointer-events: none; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+#sonda { position: fixed; left: 0; top: 0; width: 0; height: 0; visibility: hidden; pointer-events: none; padding: var(--sat) var(--sar) var(--sab) var(--sal); }
 .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
 noscript p { position: fixed; left: 16px; right: 16px; bottom: 16px; margin: 0; padding: 12px; background: #14532D; color: #FFFFFF; font-size: 16px; }
 </style>
@@ -838,6 +848,12 @@ btnAbaixar.innerHTML = SVG.abaixar;
 let W = 427, H = 240, cpl = 1;
 let chaoY = 163, horizonteY = 135, marH = 12, areiaH = 14, dinoX = 40;
 let insT = 0, insR = 0, insB = 0, insL = 0;
+// Celular ou tablet em pé: o jogo inteiro (#app) gira 90° e fica deitado; layout() liga ROT.on e guarda em ROT.w
+// a largura da tela. Os toques chegam na coordenada da tela; paraApp e retApp trazem tudo para a coordenada do jogo.
+const ROT = { on: false, w: 0 };
+let telaDeitadaAnt = null; // a tela (não o jogo) estava deitada no último layout(); virar o aparelho pausa a partida
+const paraApp = (x, y) => (ROT.on ? { x: y, y: ROT.w - x } : { x, y });
+const retApp = (r) => (ROT.on ? { left: r.top, top: ROT.w - r.right, width: r.height, height: r.width } : r);
 let eTexto = 1, eBotao = 1;
 let solX = 110, solY = 26, nuvemY0 = 8, nuvemY1 = 60;
 let estado = 'menu';
@@ -898,15 +914,28 @@ function comNevoa(cv) {
 
 // ===================== Tamanho da tela =====================
 function layout() {
-  const vw = Math.max(1, window.innerWidth || document.documentElement.clientWidth || 1);
-  const vh = Math.max(1, window.innerHeight || document.documentElement.clientHeight || 1);
+  if (MODO_FOLHA) return;
+  const sw = Math.max(1, window.innerWidth || document.documentElement.clientWidth || 1);
+  const sh = Math.max(1, window.innerHeight || document.documentElement.clientHeight || 1);
+  // Celular ou tablet em pé: o jogo gira 90° e fica deitado (o CSS de body.rot90 faz o giro).
+  // Daqui para baixo, vw e vh são a largura e a altura do jogo já deitado.
+  const girar = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches) && sh > sw * 1.05;
+  if (girar) {
+    const rs = document.documentElement.style;
+    rs.setProperty('--rw', sh + 'px'); rs.setProperty('--rh', sw + 'px'); rs.setProperty('--rx', sw + 'px');
+  }
+  ROT.on = girar; ROT.w = sw;
+  document.body.classList.toggle('rot90', girar);
+  const vw = girar ? sh : sw, vh = girar ? sw : sh;
   const dpr = window.devicePixelRatio || 1;
   let s = Math.min((vw * dpr) / WMIN, (vh * dpr) / HMIN);
   if (s >= 1) s = Math.floor(s);
   let w = Math.ceil((vw * dpr) / s);
   const h = Math.ceil((vh * dpr) / s);
   if (w > WMAX) w = WMAX;
-  const mudouOrientacao = (H > W) !== (h > w);
+  // Virar o aparelho no meio da partida pausa o jogo, mesmo que o jogo continue deitado nos dois casos.
+  const telaDeitada = sw >= sh, mudouOrientacao = telaDeitadaAnt !== null && telaDeitadaAnt !== telaDeitada;
+  telaDeitadaAnt = telaDeitada;
   W = w; H = h; cpl = s / dpr;
   tela.width = W; tela.height = H;
   const cssW = W * cpl, cssH = H * cpl;
@@ -1480,8 +1509,8 @@ addEventListener('keyup', (e) => {
   else if (TECLAS_BAIXO.has(e.code)) { baixoTecla = false; atualizarBaixo(); }
 });
 function paraLogico(ev) {
-  const r = tela.getBoundingClientRect();
-  return { x: ((ev.clientX - r.left) * W) / Math.max(1, r.width), y: ((ev.clientY - r.top) * H) / Math.max(1, r.height) };
+  const r = retApp(tela.getBoundingClientRect()), p = paraApp(ev.clientX, ev.clientY);
+  return { x: ((p.x - r.left) * W) / Math.max(1, r.width), y: ((p.y - r.top) * H) / Math.max(1, r.height) };
 }
 const dentro = (p, b) => !!b && p.x >= b.x && p.x < b.x + b.w && p.y >= b.y && p.y < b.y + b.h;
 tela.addEventListener('pointerdown', (e) => {
@@ -1595,6 +1624,9 @@ window.__jogo = {
     obstaculos: obst.map((o) => ({ tipo: o.tipo, tam: o.tam || null, altura: o.altura || null, x: Math.round(o.wx - dist), largura: o.largura })),
     botao: botaoRet,
   }),
+  // Coordenada lógica de um ponto da tela (passando pelo giro do celular em pé) e se o jogo está girado.
+  ponto: (x, y) => paraLogico({ clientX: x, clientY: y }),
+  girado: () => ROT.on,
   // Estado exato (sem arredondar) e constantes, para o robô de teste que confere se toda sequência tem saída.
   exato: () => ({
     estado, score, vel, tick, d: { h: dino.h, vh: dino.vh, noChao: dino.noChao, cortado: dino.cortado, abaixado: dino.abaixado },

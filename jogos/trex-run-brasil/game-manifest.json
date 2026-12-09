@@ -8,8 +8,8 @@
     "height": 216,
     "aspect_ratio": "16:9",
     "canvas_id": "tela",
-    "orientation": "any",
-    "notes": "Resolução lógica de referência. A largura e a altura lógicas se ajustam à tela (no mínimo 320 x 216); em pé o chão fica a uns 60% da altura e a calçada preenche o resto. Celular em pé e deitado, sem trava de orientação."
+    "orientation": "landscape",
+    "notes": "Resolução lógica de referência. A largura e a altura lógicas se ajustam à tela (no mínimo 320 x 216). No celular e no tablet o jogo é sempre deitado: com o aparelho em pé, a página inteira gira 90° (o iPhone não deixa uma página travar a rotação), e os toques e as margens seguras giram junto. Só uma janela de computador mais alta que larga mostra o jogo em pé, com o chão a uns 60% da altura."
   },
   "character": {
     "id": "trex-brasileiro",
