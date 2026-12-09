@@ -6,6 +6,8 @@ O jogo inteiro está em um arquivo só, o `index.html`. Para jogar, abra esse ar
 
 **Link para jogar (abre no Safari do iPhone e em qualquer navegador):** https://g50566353-cpu.github.io/espaco-em-codigo/trex-run-brasil/
 
+**Ícone:** o jogo tem ícone próprio (o dino sobre a bandeira). No iPhone, abra o link no Safari, toque em Compartilhar e depois em Adicionar à Tela de Início: o atalho aparece com esse ícone e o nome "T-Rex Brasil".
+
 O link mostra a cópia deste `index.html` que está no ramo `gh-pages`, na pasta `trex-run-brasil/`. Quando o jogo mudar aqui, copie o arquivo de novo para lá.
 
 ## Como jogar
