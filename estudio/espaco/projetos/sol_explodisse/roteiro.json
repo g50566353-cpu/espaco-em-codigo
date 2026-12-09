@@ -20,7 +20,7 @@
    "pausa": 0.4,
    "pedacos": [
     "E se o *Sol*|sol,terra",
-    "explodisse agora?|sol,explosao"
+    "explodisse agora?|explosao"
    ]
   },
   {
@@ -56,7 +56,7 @@
    "pedacos": [
     "E umas *quatro horas* depois,|gas",
     "chegaria o gás da explosão,|gas",
-    "arrancando o que sobrou.|gas,terra"
+    "arrancando o que sobrou.|gas"
    ]
   },
   {

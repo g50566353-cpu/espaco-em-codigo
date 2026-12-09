@@ -51,7 +51,6 @@
      "bruto": "explodisse agora?",
      "ouro": [],
      "ver": [
-      "sol",
       "explosao"
      ],
      "t0": 0.95,
@@ -500,8 +499,7 @@
      "bruto": "arrancando o que sobrou.",
      "ouro": [],
      "ver": [
-      "gas",
-      "terra"
+      "gas"
      ],
      "t0": 17.89,
      "t1": 19.13,

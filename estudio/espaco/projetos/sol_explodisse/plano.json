@@ -23,7 +23,7 @@
      "A1:explodisse+0.3"
     ],
     [
-     "C1+0.5",
+     "C1+0.15",
      "D1.3"
     ]
    ],
@@ -45,8 +45,8 @@
      "B2.3:arrancando+0.25"
     ],
     [
-     "C1+0.5",
-     "fim"
+     "C1+0.15",
+     "fim+3"
     ]
    ]
   },
@@ -75,7 +75,7 @@
     0,
     0
    ],
-   "raio": 4.5,
+   "raio": 3.2,
    "cor": "#FF8A3D",
    "opacidade": 0.85,
    "mostrar": [
@@ -117,11 +117,28 @@
   "calor": {
    "tipo": "casca",
    "em": "terra",
-   "raio": 1.12,
-   "cor": "#FF3B2F",
-   "opacidade": 0.55,
+   "raio": 1.1,
+   "cor": "#FF2A1A",
+   "opacidade": 0.75,
    "aponta": "sol",
    "esticar": 1.0,
+   "mostrar": [
+    [
+     "B1.3:ferver",
+     "B2.3:arrancando+0.25"
+    ]
+   ]
+  },
+  "calorDia": {
+   "tipo": "brilho",
+   "pos": [
+    11.25,
+    0,
+    0
+   ],
+   "raio": 0.9,
+   "cor": "#FF3B1F",
+   "opacidade": 0.9,
    "mostrar": [
     [
      "B1.3:ferver",
@@ -136,21 +153,21 @@
     0,
     0
    ],
-   "raio": 3,
+   "raio": 3.4,
    "cor": "#FF8A3D",
    "opacidade": 0.5,
    "borda": 1.0,
    "mostrar": [
     [
-     "B2",
+     "B2-0.15",
      "C1+0.4"
     ]
    ],
    "escala": [
     {
-     "de": "B2",
+     "de": "B2-0.15",
      "ate": "B2.3:arrancando",
-     "para": 4.3,
+     "para": 3.8,
      "curva": "meio"
     }
    ]
@@ -187,7 +204,7 @@
    "mostrar": [
     [
      "D1.2",
-     "D2.2.fim"
+     "D2.2.fim-0.05"
     ]
    ]
   },
@@ -221,7 +238,7 @@
    "mostrar": [
     [
      "D1.3",
-     "fim"
+     "fim+3"
     ]
    ],
    "fundo": true,
@@ -229,13 +246,13 @@
     {
      "de": "D1.3",
      "ate": "D1.fim",
-     "para": 1.7,
+     "para": 1.5,
      "curva": "suave"
     },
     {
-     "de": "D2",
+     "de": "D2.2",
      "ate": "D2.2.fim",
-     "para": 2.1,
+     "para": 1.95,
      "curva": "meio"
     },
     {
@@ -264,7 +281,7 @@
    "mostrar": [
     [
      "Q1.3",
-     "fim"
+     "fim+3"
     ]
    ]
   }
@@ -485,24 +502,24 @@
       "sol",
       "estrela"
      ],
-     "ocupa": 0.6,
+     "ocupa": 0.5,
      "az": 4,
      "el": 6,
      "mm": 35,
      "roll": 90,
-     "so_altura": true
+     "so_altura": false
     },
     "para": {
      "enquadrar": [
       "sol",
       "estrela"
      ],
-     "ocupa": 0.58,
+     "ocupa": 0.5,
      "az": 6,
      "el": 6,
      "mm": 35,
      "roll": 90,
-     "so_altura": true
+     "so_altura": false
     },
     "curva": "suave"
    },
@@ -519,19 +536,19 @@
       "sol",
       "estrela"
      ],
-     "ocupa": 0.62,
+     "ocupa": 0.5,
      "az": 4,
      "el": 6,
      "mm": 35,
      "roll": 90,
-     "so_altura": true
+     "so_altura": false
     },
     "para": {
      "enquadrar": [
       "sol",
       "terra"
      ],
-     "ocupa": 0.74,
+     "ocupa": 0.62,
      "az": 8,
      "el": 8,
      "mm": 35,
@@ -547,13 +564,14 @@
    "novo": "a gigante engole Mercúrio e depois Vênus",
    "longo": true,
    "continuo": true,
+   "veu": true,
    "camera": {
     "de": {
      "enquadrar": [
       "sol",
       "terra"
      ],
-     "ocupa": 0.74,
+     "ocupa": 0.62,
      "az": 8,
      "el": 8,
      "mm": 35,
@@ -565,7 +583,7 @@
       "sol",
       "terra"
      ],
-     "ocupa": 0.76,
+     "ocupa": 0.64,
      "az": 12,
      "el": 10,
      "mm": 35,
@@ -581,13 +599,14 @@
    "novo": "a borda da gigante chega perto da órbita da Terra",
    "longo": true,
    "continuo": true,
+   "veu": true,
    "camera": {
     "de": {
      "enquadrar": [
       "sol",
       "terra"
      ],
-     "ocupa": 0.76,
+     "ocupa": 0.64,
      "az": 12,
      "el": 10,
      "mm": 35,
@@ -599,7 +618,7 @@
       "sol",
       "terra"
      ],
-     "ocupa": 0.7,
+     "ocupa": 0.62,
      "az": 18,
      "el": 12,
      "mm": 35,
