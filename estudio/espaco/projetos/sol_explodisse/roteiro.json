@@ -1,0 +1,26 @@
+{
+ "titulo": "E se o Sol explodisse?",
+ "pergunta_mae": "E se o Sol explodisse agora?",
+ "perfil": "@Procureiea",
+ "fontes": [
+  "A luz do Sol leva em média 8 minutos e 20 segundos para chegar à Terra (distância média de 149,6 milhões de km dividida pela velocidade da luz, 299.792 km/s). NASA Science, Sun Facts: https://science.nasa.gov/sun/facts/",
+  "A gravidade também viaja na velocidade da luz: a Terra continuaria girando em volta do lugar do Sol pelos mesmos 8 minutos. A detecção conjunta das ondas gravitacionais GW170817 e da explosão de raios gama GRB 170817A (Abbott et al., ApJL 848, L13, 2017) mostrou que as duas chegam com a mesma velocidade, com diferença menor que uma parte em 10^15.",
+  "O gás de uma supernova sai a uns 10 mil km/s (as camadas de fora passam disso). 149,6 milhões de km a 10 mil km/s dão 15 mil segundos, umas 4 horas. NASA Imagine the Universe, Supernovae: https://imagine.gsfc.nasa.gov/science/objects/supernovae1.html",
+  "Uma supernova a 150 milhões de km seria fatal: só a luz dela, bilhões de vezes mais forte que a do Sol, já ferveria o lado de dia. A uns 50 anos-luz uma supernova já ameaçaria a camada de ozônio da Terra (Gehrels et al., ApJ 585, 1169, 2003). Aqui o vídeo simplifica para 'a luz ferve o lado de dia' e 'o gás arranca o que sobrou'.",
+  "Só estrelas com pelo menos umas 8 vezes a massa do Sol explodem como supernova pelo colapso do núcleo. O Sol não tem massa para isso. NASA Science, Stars: https://science.nasa.gov/universe/stars/",
+  "Daqui a uns 5 bilhões de anos o Sol vai inchar e virar uma gigante vermelha, engolindo Mercúrio e Vênus; se a Terra escapa ainda é discutido (Schröder e Connon Smith, MNRAS 386, 155, 2008, calculam que ela é engolida). NASA Science, Sun Facts: https://science.nasa.gov/sun/facts/"
+ ],
+ "voz_guia": { "mac": "Luciana", "taxa": 190 },
+ "falas": [
+  { "id": "A1", "pausa": 0.4, "pedacos": ["E se o *Sol*|sol,terra", "explodisse agora?|sol,explosao"] },
+  { "id": "A2", "pausa": 0.3, "pedacos": ["Por *oito minutos*,|relogio,terra", "aqui na Terra,|terra", "nada ia mudar.|terra,sol"] },
+  { "id": "A3", "pausa": 0.35, "pedacos": ["Porque é esse o tempo|luz,relogio", "que a *luz* dele leva|luz", "pra chegar até a gente.|luz,terra"] },
+  { "id": "B1", "pausa": 0.3, "pedacos": ["Aí chegaria o clarão,|luz,terra", "forte o bastante|luz,terra", "pra *ferver* o lado de dia.|terra,calor"] },
+  { "id": "B2", "pausa": 0.3, "pedacos": ["E umas *quatro horas* depois,|gas,relogio", "chegaria o gás da explosão,|gas", "arrancando o que sobrou.|gas,terra"] },
+  { "id": "C1", "pausa": 0.35, "pedacos": ["Mas pode ficar tranquilo:|sol,terra", "o Sol não tem massa|sol", "pra explodir.|sol"] },
+  { "id": "C2", "pausa": 0.3, "pedacos": ["Pra isso, ele precisaria|sol,estrela", "ser *oito vezes* mais pesado.|estrela,sol"] },
+  { "id": "D1", "pausa": 0.3, "pedacos": ["O que vai acontecer|sol", "daqui a uns *cinco bilhões* de anos|sol,relogio", "é ele inchar|gigante", "e virar uma *gigante vermelha*.|gigante"] },
+  { "id": "D2", "pausa": 0.35, "pedacos": ["Ela vai engolir|gigante", "*Mercúrio*|gigante,mercurio", "e *Vênus*.|gigante,venus"] },
+  { "id": "Q1", "pausa": 0.2, "pedacos": ["E a Terra?|terra,gigante", "Você acha|terra", "que ela *escapa*?|terra,gigante"] }
+ ]
+}
