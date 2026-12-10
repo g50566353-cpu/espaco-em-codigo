@@ -37,7 +37,7 @@ export function montar({ THREE, scene, tempo, registrar }) {
     d1: 'D1', solto: 'D1:solto', grave1: 'D1:grave', d2: 'D2', tras: 'D2:tras', anula: 'D2:anula', frente: 'D2:frente',
     d3: 'D3', caixa: 'D3:caixa', prende: 'D3:prende', d3fim: 'D3.fim', d4: 'D4', furo: 'D4:furo', vira: 'D4:vira', reforca: 'D4:reforca', d4fim: 'D4.fim',
     e1: 'E1', tweeter: 'E1:tweeter', vinte: 'E1:vinte', agudos: 'E1:agudos', e2: 'E2', cem: 'E2:cem', e2fim: 'E2.fim',
-    q1: 'Q1', grave: 'Q1:grave', agudo: 'Q1:agudo', comenta: 'Q1:comenta', fim: 'fim',
+    q1: 'Q1', q13: 'Q1.3', grave: 'Q1:grave', agudo: 'Q1:agudo', comenta: 'Q1:comenta', fim: 'fim',
   })) tt[n] = T(v);
   const FIM = tt.fim + 3;
 
@@ -323,7 +323,7 @@ export function montar({ THREE, scene, tempo, registrar }) {
       emissor(t, V(0, 2.4, 0.1), 1, OURO, kTwOnda, { periodo: 0.22, n: 8, r0: 0.35, cresce: 1.1, anda: 1.8, gros: 0.6 });
       // Q1: grave (azul largo) e agudo (dourado rápido), até o fim da cauda
       const kGrave = ease(t, tt.grave - 0.2, tt.grave + 0.2);
-      const kAgudo = ease(t, tt.agudo - 0.2, tt.agudo + 0.2);
+      const kAgudo = ease(t, tt.q13 - 0.25, tt.q13 + 0.1);
       emissor(t, frenteW, 1, AZUL, kGrave * (1 - 0.4 * kAgudo), { periodo: 1.0, n: 4, cresce: 3.4, anda: 4, gros: 1.8 });
       emissor(t, V(0, 2.4, 0.1), 1, OURO, kAgudo, { periodo: 0.22, n: 8, r0: 0.35, cresce: 1.1, anda: 1.8, gros: 0.6 });
       // E2: um anel dourado em volta do cone (cem anos)

@@ -1,0 +1,19 @@
+Fish Audio, voz "Narrador de Historias e Ciências" (0ba1afd27db44eb2b4cb27fd331b93aa), modelo s3-pro, uma tomada por fala, 1 crédito por byte do texto
+Por quê: a ElevenLabs estava sem créditos (o conector não deixou ler o saldo); a pessoa já tinha aprovado a Fish e mandou seguir.
+Saldo do pacote grátis: 1130 antes, 804 gastos.
+Cada mp3 fica em https://platform.r2.fish.audio/tasks/2026-12-10/<tarefa>.mp3 (baixar para voz_final/fish/bruto/<id>.mp3; não gere de novo, isso cobra outra vez).
+fala tarefa créditos
+A1 6fea4e030e5e4fc2bde0be15dfaf4a10 48
+A2 f5b2cf35384e4d1f89abd763dbb7e6d2 61
+B1 b04d23116c3f49d1aa9a53ef496e0418 54
+B2 022ccbe86a3745a8a6609abfff2fad03 54
+B3 193375e0884f422d99ae55ee39488916 84
+C1 0867fec0d1fb43cf90137ec3fe5238dd 51
+C2 adc596ee0a284d84b4ab0d1bffbd18f6 72
+D1 466d4ff1ec754203b348dbca753f9dc9 51
+D2 f225b1b764a447a3af35af9925a3ebfa 40
+D3 ba4e6604e36e42989ee8282d22d4dc33 68
+D4 ec8eec3faffb42b7841860558c191d6e 53
+E1 825e965840dc45e489d428e4392817c4 78
+E2 63242a8ee54d4d5f8e60ae659b26214e 43
+Q1 2c7ff05a7c52424ea06cec6537cf03c4 47
