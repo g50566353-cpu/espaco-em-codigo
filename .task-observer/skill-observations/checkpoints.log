@@ -174,3 +174,4 @@
 2026-12-09 22:46 [espaco-em-codigo] tarefa: vídeo 'E se o Sol explodisse?' entregue (Fish Audio por falta de crédito na ElevenLabs; volume corrigido com loudnorm depois do final, -16,2 para -14,9 LUFS) — logado: none; correções do usuário: nenhuma; incidentes: a conferência de faixa da legenda ignora o campo leg do plano (avisos falsos com a legenda a 80%) e o final saiu abaixo do alvo de volume — candidatos a observação na próxima revisão de video-espaco
 2026-12-10 16:05 [espaco-em-codigo] session-start scan: files=24 parsed=24 principles=0
 2026-12-10 16:05:26 [espaco-em-codigo] checkpoint: none logged — pedido repetido de video estilo perfil; so cotacao vidIQ (30 creditos), nada gerado; sem correcao do usuario
+2026-12-10 16:45:21 [espaco-em-codigo] checkpoint: none logged — clipe Joalheria (vidIQ 24 cred.) entregue; host videogen.vidiq.com liberado apos 403 (bloqueio de rede esperado, nao generaliza)
