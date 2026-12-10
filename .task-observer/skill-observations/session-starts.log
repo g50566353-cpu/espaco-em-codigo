@@ -86,3 +86,5 @@
 2026-12-08 00:42 [espaco-em-codigo] session start 4-5: activation=ok (CLAUDE.md block, stamp v3.13.0 = template v3.13.0; re-run after compaction, harness no-re-run note named and overridden for this protocol) concurrency=ok (one file per observation)
 2026-12-09 21:15 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 24 parsed 24 3 review=last never, marker absent 6 staged=none 7 log=24 entries; 4-5 appended by the session
 2026-12-09 21:15 [espaco-em-codigo] session start 4-5: activation=CLAUDE.md block present concurrency=one file per observation, nothing to guard (scan run late, after the work; output passed through head but ended with its end-of-scan line, so nothing was cut)
+2026-12-10 16:05 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 24 parsed 24 3 review=last never, marker absent 6 staged=none 7 log=24 entries; 4-5 appended by the session
+2026-12-10 16:05:26 [espaco-em-codigo] session start 4-5: activation=present concurrency=ok
