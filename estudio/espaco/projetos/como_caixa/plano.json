@@ -1,0 +1,1624 @@
+{
+ "titulo": "Como é feita uma caixa de som",
+ "estilo": "vivo",
+ "poeira": false,
+ "cauda": 1.7,
+ "extra": "extra.js",
+ "objetos": {},
+ "planos": [
+  {
+   "de": "inicio",
+   "novo": "a caixa de som pronta, tocando, com o lado aberto",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.2,
+      -1.4
+     ],
+     "az": 38,
+     "el": 12,
+     "dist": 33,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.2,
+      -1.4
+     ],
+     "az": 46,
+     "el": 11,
+     "dist": 31,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "caixa"
+  },
+  {
+   "de": "A1.2",
+   "novo": "a câmera chega no lado aberto e o cone de papel acende",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.2,
+      -1.4
+     ],
+     "az": 46,
+     "el": 11,
+     "dist": 31,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.8,
+      -0.8
+     ],
+     "az": 66,
+     "el": 10,
+     "dist": 12,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "cone"
+  },
+  {
+   "de": "A2.2",
+   "novo": "o ímã acende no fundo",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.8,
+      -0.8
+     ],
+     "az": 66,
+     "el": 10,
+     "dist": 12,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.8,
+      -1.5
+     ],
+     "az": 74,
+     "el": 8,
+     "dist": 10,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "ima"
+  },
+  {
+   "de": "A2.3",
+   "novo": "a bobina de cobre acende",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.8,
+      -1.5
+     ],
+     "az": 74,
+     "el": 8,
+     "dist": 10,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.8,
+      -1.3
+     ],
+     "az": 78,
+     "el": 10,
+     "dist": 9,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "bobina"
+  },
+  {
+   "de": "A2.4",
+   "novo": "as ondas azuis saem fortes pela frente",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.8,
+      -1.3
+     ],
+     "az": 78,
+     "el": 10,
+     "dist": 9,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.8,
+      0.6
+     ],
+     "az": 58,
+     "el": 10,
+     "dist": 18,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "ondas"
+  },
+  {
+   "de": "A2.5",
+   "novo": "a fita volta: a caixa se desmonta e as peças sobem",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.8,
+      0.6
+     ],
+     "az": 58,
+     "el": 10,
+     "dist": 18,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.0,
+      -1.2
+     ],
+     "az": 48,
+     "el": 22,
+     "dist": 30,
+     "mm": 35
+    },
+    "curva": "parte"
+   },
+   "heroi": "pecas"
+  },
+  {
+   "de": "B1",
+   "novo": "o ímã desce sozinho e pousa",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.0,
+      -1.2
+     ],
+     "az": 48,
+     "el": 22,
+     "dist": 30,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.8,
+      -1.8
+     ],
+     "az": 56,
+     "el": 28,
+     "dist": 9,
+     "mm": 35
+    },
+    "curva": "chega"
+   },
+   "heroi": "ima"
+  },
+  {
+   "de": "B1.2",
+   "novo": "o ímã de perto: o anel com o furo no meio",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.8,
+      -1.8
+     ],
+     "az": 56,
+     "el": 28,
+     "dist": 9,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.8,
+      -1.8
+     ],
+     "az": 40,
+     "el": 38,
+     "dist": 8,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "ima"
+  },
+  {
+   "de": "B2",
+   "novo": "a bobina desce para dentro do vão do ímã",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.8,
+      -1.8
+     ],
+     "az": 40,
+     "el": 38,
+     "dist": 8,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.8,
+      -1.5
+     ],
+     "az": 62,
+     "el": 22,
+     "dist": 8,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "bobina"
+  },
+  {
+   "de": "B2.2",
+   "novo": "o fio de cobre enrolado, de perto",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.8,
+      -1.5
+     ],
+     "az": 62,
+     "el": 22,
+     "dist": 8,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.8,
+      -1.4
+     ],
+     "az": 70,
+     "el": 16,
+     "dist": 5.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "bobina",
+   "macro": true
+  },
+  {
+   "de": "B3",
+   "novo": "a luva laranja (o calço) entra e centraliza a bobina",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.8,
+      -1.4
+     ],
+     "az": 70,
+     "el": 16,
+     "dist": 5.5,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.8,
+      -1.0
+     ],
+     "az": 64,
+     "el": 18,
+     "dist": 8,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "calco"
+  },
+  {
+   "de": "B3.2",
+   "novo": "o cone de papel desce e cola na bobina",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.8,
+      -1.0
+     ],
+     "az": 64,
+     "el": 18,
+     "dist": 8,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.8,
+      -0.9
+     ],
+     "az": 58,
+     "el": 16,
+     "dist": 11,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "cone"
+  },
+  {
+   "de": "B3.3",
+   "novo": "a borda mole de borracha fecha o cone",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.8,
+      -0.9
+     ],
+     "az": 58,
+     "el": 16,
+     "dist": 11,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.8,
+      -0.6
+     ],
+     "az": 70,
+     "el": 12,
+     "dist": 10,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "borda"
+  },
+  {
+   "de": "B3.4",
+   "novo": "o calço sai pela frente",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.8,
+      -0.6
+     ],
+     "az": 70,
+     "el": 12,
+     "dist": 10,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.8,
+      -0.4
+     ],
+     "az": 62,
+     "el": 10,
+     "dist": 11,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "calco"
+  },
+  {
+   "de": "C1",
+   "novo": "os fios aparecem atrás, saindo da bobina",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.8,
+      -0.4
+     ],
+     "az": 62,
+     "el": 10,
+     "dist": 11,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.2,
+      -1.7
+     ],
+     "az": 72,
+     "el": 12,
+     "dist": 10,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "bobina"
+  },
+  {
+   "de": "C1.2",
+   "novo": "pulsos dourados correm pelos fios até a bobina",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.2,
+      -1.7
+     ],
+     "az": 72,
+     "el": 12,
+     "dist": 10,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.0,
+      -2.2
+     ],
+     "az": 78,
+     "el": 14,
+     "dist": 11,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "corrente"
+  },
+  {
+   "de": "C2",
+   "novo": "a bobina acende: virou ímã",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.0,
+      -2.2
+     ],
+     "az": 78,
+     "el": 14,
+     "dist": 11,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.8,
+      -1.4
+     ],
+     "az": 84,
+     "el": 12,
+     "dist": 7,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "bobina"
+  },
+  {
+   "de": "C2.2",
+   "novo": "a seta puxa para trás e empurra para a frente",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.8,
+      -1.4
+     ],
+     "az": 84,
+     "el": 12,
+     "dist": 7,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.6,
+      -0.8,
+      -1.1
+     ],
+     "az": 80,
+     "el": 10,
+     "dist": 8,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "setas"
+  },
+  {
+   "de": "C2.3",
+   "novo": "o cone treme",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.6,
+      -0.8,
+      -1.1
+     ],
+     "az": 80,
+     "el": 10,
+     "dist": 8,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.8,
+      -0.7
+     ],
+     "az": 86,
+     "el": 8,
+     "dist": 11,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "cone"
+  },
+  {
+   "de": "C2.4",
+   "novo": "as ondas azuis saem empurrando o ar",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.8,
+      -0.7
+     ],
+     "az": 86,
+     "el": 8,
+     "dist": 11,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.8,
+      0.8
+     ],
+     "az": 80,
+     "el": 8,
+     "dist": 17,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "ondas"
+  },
+  {
+   "de": "D1",
+   "novo": "de lado: o alto-falante solto, ondas fracas",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.8,
+      0.8
+     ],
+     "az": 80,
+     "el": 8,
+     "dist": 17,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.8,
+      -0.4
+     ],
+     "az": 88,
+     "el": 5,
+     "dist": 19,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "cone"
+  },
+  {
+   "de": "D1.3",
+   "novo": "atrás aparecem as ondas vermelhas",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.8,
+      -0.4
+     ],
+     "az": 88,
+     "el": 5,
+     "dist": 19,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.8,
+      -0.8
+     ],
+     "az": 88,
+     "el": 6,
+     "dist": 20,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "cone"
+  },
+  {
+   "de": "D2",
+   "novo": "o som de trás, vermelho, sai pelas costas",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.8,
+      -0.8
+     ],
+     "az": 88,
+     "el": 6,
+     "dist": 20,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.8,
+      -1.0
+     ],
+     "az": 89,
+     "el": 6,
+     "dist": 19,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "tras"
+  },
+  {
+   "de": "D2.2",
+   "novo": "o vermelho dá a volta e apaga o azul num clarão",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.8,
+      -1.0
+     ],
+     "az": 89,
+     "el": 6,
+     "dist": 19,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.8,
+      0.2
+     ],
+     "az": 88,
+     "el": 6,
+     "dist": 19,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "frente"
+  },
+  {
+   "de": "D3",
+   "novo": "as paredes da caixa chegam e fecham em volta",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.8,
+      0.2
+     ],
+     "az": 88,
+     "el": 6,
+     "dist": 19,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.2,
+      -1.4
+     ],
+     "az": 60,
+     "el": 14,
+     "dist": 31,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "caixa"
+  },
+  {
+   "de": "D3.3",
+   "novo": "lá dentro, o som de trás fica preso e apaga",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.2,
+      -1.4
+     ],
+     "az": 60,
+     "el": 14,
+     "dist": 31,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.2,
+      -1.4
+     ],
+     "az": 72,
+     "el": 10,
+     "dist": 28,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "caixa"
+  },
+  {
+   "de": "D4",
+   "novo": "o furo embaixo acende",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -2.6,
+      -1.0
+     ],
+     "az": 58,
+     "el": 12,
+     "dist": 12,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -3.0,
+      -0.8
+     ],
+     "az": 54,
+     "el": 10,
+     "dist": 10,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "furo"
+  },
+  {
+   "de": "D4.2",
+   "novo": "um pulso vermelho desce, passa pelo duto e sai azul",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -3.0,
+      -0.8
+     ],
+     "az": 54,
+     "el": 10,
+     "dist": 10,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -2.6,
+      -1.0
+     ],
+     "az": 70,
+     "el": 8,
+     "dist": 11,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "furo"
+  },
+  {
+   "de": "D4.3",
+   "novo": "as ondas da frente crescem: reforçou o grave",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -2.6,
+      -1.0
+     ],
+     "az": 70,
+     "el": 8,
+     "dist": 11,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -1.6,
+      0.6
+     ],
+     "az": 46,
+     "el": 10,
+     "dist": 22,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "frente"
+  },
+  {
+   "de": "E1",
+   "novo": "o tweeter desce em cima",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.2,
+      -0.4
+     ],
+     "az": 44,
+     "el": 16,
+     "dist": 10,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.4,
+      -0.4
+     ],
+     "az": 40,
+     "el": 14,
+     "dist": 8,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "tweeter"
+  },
+  {
+   "de": "E1.2",
+   "novo": "anéis dourados finos e rápidos",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.4,
+      -0.4
+     ],
+     "az": 40,
+     "el": 14,
+     "dist": 8,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.4,
+      0.2
+     ],
+     "az": 36,
+     "el": 12,
+     "dist": 6.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "tweeter"
+  },
+  {
+   "de": "E1.4",
+   "novo": "o tweeter faz os agudos",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.4,
+      0.2
+     ],
+     "az": 36,
+     "el": 12,
+     "dist": 6.5,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.2,
+      0.2
+     ],
+     "az": 30,
+     "el": 10,
+     "dist": 9,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "tweeter"
+  },
+  {
+   "de": "E2",
+   "novo": "o cone de papel de novo",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.8,
+      -0.5
+     ],
+     "az": 30,
+     "el": 8,
+     "dist": 14,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.8,
+      -0.5
+     ],
+     "az": 24,
+     "el": 6,
+     "dist": 12,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "cone"
+  },
+  {
+   "de": "E2.3",
+   "novo": "o cone ganha um tom antigo e um anel dourado",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.8,
+      -0.5
+     ],
+     "az": 24,
+     "el": 6,
+     "dist": 12,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.8,
+      -0.3
+     ],
+     "az": 18,
+     "el": 4,
+     "dist": 11,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "ano"
+  },
+  {
+   "de": "Q1",
+   "novo": "a caixa inteira, pronta",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.8,
+      -0.3
+     ],
+     "az": 18,
+     "el": 4,
+     "dist": 11,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.2,
+      -1.4
+     ],
+     "az": 30,
+     "el": 10,
+     "dist": 32,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "caixa"
+  },
+  {
+   "de": "Q1.2",
+   "novo": "o grande solta ondas azuis largas",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.2,
+      -1.4
+     ],
+     "az": 30,
+     "el": 10,
+     "dist": 32,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.8,
+      0.5
+     ],
+     "az": 34,
+     "el": 8,
+     "dist": 17,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "grave"
+  },
+  {
+   "de": "Q1.3",
+   "novo": "o pequeno solta anéis dourados rápidos",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.8,
+      0.5
+     ],
+     "az": 34,
+     "el": 8,
+     "dist": 17,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.4,
+      0.2
+     ],
+     "az": 36,
+     "el": 10,
+     "dist": 9,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "agudo"
+  },
+  {
+   "de": "Q1.4",
+   "novo": "a câmera recua e segue andando, a caixa tocando",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.4,
+      0.2
+     ],
+     "az": 36,
+     "el": 10,
+     "dist": 9,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.2,
+      -1.4
+     ],
+     "az": 22,
+     "el": 9,
+     "dist": 34,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "caixa"
+  }
+ ],
+ "eventos": [
+  {
+   "tipo": "som",
+   "em": "A1:papel",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "A2:ima",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "A2:musica",
+   "nota": "grave"
+  },
+  {
+   "tipo": "rebobinar",
+   "em": "A2:volta",
+   "ate": "B1"
+  },
+  {
+   "tipo": "som",
+   "em": "B1:ima",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "B2:bobina",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "B3:calco",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "B3:cone",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "B3:sai",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "C1:eletricidade",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "C2:treme",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "D1:grave",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "D2:anula",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "D3:caixa",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "D4:reforca",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "E1:vinte",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "E2:cem",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:grave",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:agudo",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:comenta",
+   "nota": "tique"
+  },
+  {
+   "tipo": "tremor",
+   "em": "B1:ima",
+   "forca": 0.004,
+   "dur": 0.25
+  },
+  {
+   "tipo": "tremor",
+   "em": "B3:cone",
+   "forca": 0.004,
+   "dur": 0.25
+  },
+  {
+   "tipo": "tremor",
+   "em": "D2:anula",
+   "forca": 0.006,
+   "dur": 0.3
+  },
+  {
+   "tipo": "tremor",
+   "em": "D4:reforca",
+   "forca": 0.005,
+   "dur": 0.4
+  },
+  {
+   "tipo": "tremor",
+   "nome": "caixa",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "cone",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "ima",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "bobina",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "ondas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "pecas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "calco",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "borda",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "corrente",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "setas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "tras",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "frente",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "furo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "tweeter",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "ano",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "grave",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "agudo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  }
+ ]
+}

@@ -175,3 +175,5 @@
 2026-12-10 16:05 [espaco-em-codigo] session-start scan: files=24 parsed=24 principles=0
 2026-12-10 16:05:26 [espaco-em-codigo] checkpoint: none logged — pedido repetido de video estilo perfil; so cotacao vidIQ (30 creditos), nada gerado; sem correcao do usuario
 2026-12-10 16:45:21 [espaco-em-codigo] checkpoint: none logged — clipe Joalheria (vidIQ 24 cred.) entregue; host videogen.vidiq.com liberado apos 403 (bloqueio de rede esperado, nao generaliza)
+2026-12-10 20:48 loaded video-espaco — 9 open observations
+2026-12-10 21:02:01 [espaco-em-codigo] checkpoint: none logged — como_caixa: roteiro+cena+plano feitos; aplicadas 0005/0006/0020/0021/0022/0023 de antemao; sem correcao do usuario

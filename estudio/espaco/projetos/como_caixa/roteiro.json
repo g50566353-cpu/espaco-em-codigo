@@ -1,0 +1,160 @@
+{
+ "titulo": "Como é feita uma caixa de som",
+ "pergunta_mae": "Como um papel, um ímã e um fio viram música?",
+ "perfil": "@Procureiea",
+ "fontes": [
+  "O cone de papel e a bobina no ímã: o alto-falante de bobina móvel com cone de papel é de 1925, de Chester W. Rice e Edward W. Kellogg, na General Electric ('a paper cone attached at the rim to the baffle plate with a very flexible compliant coupling, attached to a light coil of wire (voice coil) in the field of an electromagnet'). Wikipedia, 'Loudspeaker' (seção History) e 'Edward W. Kellogg': https://en.wikipedia.org/wiki/Loudspeaker . 2026 − 1925 = 101 anos ('cem anos').",
+  "As peças: a bobina é um fio enrolado num tubo (o 'former'), no vão do ímã; a corrente da música passa pela bobina e a faz andar para a frente e para trás; o cone está colado na bobina e anda junto, fazendo as ondas de som; a borda ('surround', de borracha, espuma ou tecido) e a aranha ('spider') seguram o cone. Patentes US 4566178 ('Process for assembling a cone speaker') e US 7082667 ('Method of making a loudspeaker'): https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7082667",
+  "O calço: na montagem, a bobina é posta no centro do vão do ímã com um calço ('shim'), depois colam a aranha e o cone, e o calço é tirado pela frente do cone. Patente US 4566178: https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4566178",
+  "O fio é quase sempre de cobre, com uma capa isolante. Wikipedia, 'Voice coil': https://en.wikipedia.org/wiki/Voice_coil",
+  "Sem a caixa, o grave some: o som que sai de trás do cone está ao contrário (180°) do que sai da frente, e os dois se anulam, principalmente nos graves. A caixa fechada prende o som de trás. Wikipedia, 'Acoustic short circuit' e 'Loudspeaker enclosure': https://en.wikipedia.org/wiki/Acoustic_short_circuit",
+  "O furo (o duto, 'bass reflex'): ele vira o som de trás, que chega na frente do mesmo lado que o da frente e reforça o grave. Wikipedia, 'Bass reflex': https://en.wikipedia.org/wiki/Bass_reflex",
+  "O tweeter faz os agudos, mais ou menos de 2.000 a 20.000 Hz (até vinte mil vezes por segundo); o alto-falante grande (o woofer) faz os graves; um circuito divisor ('crossover') separa a música entre os dois. A audição humana vai mais ou menos de 20 a 20.000 Hz. Wikipedia, 'Tweeter', 'Woofer' e 'Hearing range': https://en.wikipedia.org/wiki/Tweeter",
+  "A maquete é ilustrativa e não está em escala: a caixa é genérica, sem marca; o tremor do cone, as ondas e as cores do som (azul na frente, vermelho atrás) estão exagerados para dar para ver. Nem todo cone é de papel (há de plástico e de metal), por isso o roteiro diz 'muita caixa'."
+ ],
+ "voz_guia": {
+  "mac": "Luciana",
+  "taxa": 190
+ },
+ "voz_final": {
+  "servico": "fish",
+  "id": "0ba1afd27db44eb2b4cb27fd331b93aa",
+  "nome": "Narrador de Historias e Ciências",
+  "modelo": "s3-pro",
+  "obs": "Fish Audio pelo conector, uma tomada por fala (a ElevenLabs está sem créditos). Os tempos das palavras são achados aqui, com voz_fish/voz_fish.py."
+ },
+ "falas": [
+  {
+   "id": "A1",
+   "pausa": 0.2,
+   "pedacos": [
+    "O som de muita caixa|caixa",
+    "sai de um pedaço|cone",
+    "de *papel*.|cone"
+   ]
+  },
+  {
+   "id": "A2",
+   "pausa": 0.45,
+   "pedacos": [
+    "Como um papel,|cone",
+    "um *ímã*|ima",
+    "e um *fio*|bobina",
+    "viram *música*?|ondas",
+    "*Volta a fita*.|pecas"
+   ]
+  },
+  {
+   "id": "B1",
+   "pausa": 0.25,
+   "pedacos": [
+    "Começa no *ímã*:|ima",
+    "um anel pesado,|ima",
+    "com um furo no meio.|ima"
+   ]
+  },
+  {
+   "id": "B2",
+   "pausa": 0.25,
+   "pedacos": [
+    "Ali entra a *bobina*:|bobina",
+    "um fio de *cobre*|bobina",
+    "enrolado num tubo.|bobina"
+   ]
+  },
+  {
+   "id": "B3",
+   "pausa": 0.35,
+   "pedacos": [
+    "Um *calço* deixa ela no centro,|calco,bobina",
+    "colam o *cone de papel*|cone",
+    "e a borda *mole*,|borda",
+    "e o calço sai.|calco"
+   ]
+  },
+  {
+   "id": "C1",
+   "pausa": 0.25,
+   "pedacos": [
+    "E aí, o truque:|bobina",
+    "a música chega|corrente",
+    "como *eletricidade*.|corrente,bobina"
+   ]
+  },
+  {
+   "id": "C2",
+   "pausa": 0.35,
+   "pedacos": [
+    "O fio vira um ímã|bobina,ima",
+    "que *puxa* e *empurra*,|setas,cone",
+    "e o cone *treme*,|cone",
+    "empurrando o *ar*.|ondas,cone"
+   ]
+  },
+  {
+   "id": "D1",
+   "pausa": 0.3,
+   "pedacos": [
+    "Mas solto,|cone",
+    "ele quase não tem *grave*.|cone",
+    "Sabe por quê?|cone"
+   ]
+  },
+  {
+   "id": "D2",
+   "pausa": 0.3,
+   "pedacos": [
+    "O ar que sai *de trás*|tras",
+    "*anula*|tras,frente",
+    "o da frente.|frente"
+   ]
+  },
+  {
+   "id": "D3",
+   "pausa": 0.25,
+   "pedacos": [
+    "Por isso ele vai|caixa",
+    "pra dentro de uma *caixa*,|caixa",
+    "que prende o som de trás.|caixa,tras"
+   ]
+  },
+  {
+   "id": "D4",
+   "pausa": 0.35,
+   "pedacos": [
+    "E o *furo*?|furo",
+    "Ele vira o som de trás|furo,tras",
+    "e *reforça* o grave.|frente"
+   ]
+  },
+  {
+   "id": "E1",
+   "pausa": 0.3,
+   "pedacos": [
+    "Em cima, o *tweeter*,|tweeter",
+    "que treme até *vinte mil*|tweeter",
+    "vezes por segundo,|tweeter",
+    "faz os *agudos*.|tweeter"
+   ]
+  },
+  {
+   "id": "E2",
+   "pausa": 0.4,
+   "pedacos": [
+    "E essa ideia|cone",
+    "do cone de papel|cone",
+    "tem *cem anos*.|ano,cone"
+   ]
+  },
+  {
+   "id": "Q1",
+   "pausa": 0,
+   "pedacos": [
+    "E você:|caixa",
+    "mais *grave*|grave",
+    "ou mais *agudo*?|agudo",
+    "*Comenta* aí.|caixa"
+   ]
+  }
+ ]
+}
