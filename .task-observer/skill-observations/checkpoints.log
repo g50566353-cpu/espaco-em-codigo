@@ -178,3 +178,5 @@
 2026-12-10 20:48 loaded video-espaco — 9 open observations
 2026-12-10 21:02:01 [espaco-em-codigo] checkpoint: none logged — como_caixa: roteiro+cena+plano feitos; aplicadas 0005/0006/0020/0021/0022/0023 de antemao; sem correcao do usuario
 2026-12-10 22:34:58 [espaco-em-codigo] checkpoint: none logged — como_caixa final entregue (zero alertas, marca ok, -15.7 LUFS ok); usuario pediu o video duas vezes, lido como sim para voz Fish e final (nao generaliza: aprovacao implicita desta conversa)
+2026-12-11 00:19 [espaco-em-codigo] session-start scan: files=24 parsed=24 principles=0
+2026-12-11 higgsfield video: none logged — no user correction; generation blocked by plan gate (free plan, 10 credits), a billing limit, not methodology
