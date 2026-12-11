@@ -1,0 +1,156 @@
+// Texturas e peças low-poly geradas por código (nenhum asset externo).
+import * as THREE from 'three';
+
+const cache = {};
+function canvasTex(key, size, draw) {
+  if (cache[key]) return cache[key];
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const g = c.getContext('2d'); draw(g, size);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.NearestFilter; t.minFilter = THREE.LinearMipMapLinearFilter;
+  t.colorSpace = THREE.SRGBColorSpace;
+  cache[key] = t; return t;
+}
+
+function noise(g, s, base, var_, n = 400) {
+  g.fillStyle = base; g.fillRect(0, 0, s, s);
+  for (let i = 0; i < n; i++) {
+    const v = (Math.random() - 0.5) * var_;
+    g.fillStyle = `rgba(${v > 0 ? 255 : 0},${v > 0 ? 255 : 0},${v > 0 ? 255 : 0},${Math.abs(v)})`;
+    g.fillRect(Math.random() * s | 0, Math.random() * s | 0, 2, 2);
+  }
+}
+
+export const TEX = {
+  grama: () => canvasTex('grama', 64, (g, s) => { noise(g, s, '#ffffff', 0.18, 500); }),
+  pedra: () => canvasTex('pedra', 64, (g, s) => {
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, s, s);
+    g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 2;
+    for (let y = 0; y < s; y += 16) for (let x = (y / 16) % 2 ? -8 : 0; x < s; x += 16) { g.strokeRect(x + 1, y + 1, 14, 14); }
+    noise(g, s, 'rgba(0,0,0,0)', 0.15, 200);
+  }),
+  madeira: () => canvasTex('madeira', 64, (g, s) => {
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, s, s);
+    for (let y = 0; y < s; y += 8) { g.fillStyle = `rgba(0,0,0,${0.08 + (y / 8 % 2) * 0.08})`; g.fillRect(0, y, s, 8); g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(0, y, s, 1); }
+  }),
+  areia: () => canvasTex('areia', 64, (g, s) => noise(g, s, '#ffffff', 0.12, 700)),
+  azulejo: () => canvasTex('azulejo', 64, (g, s) => {
+    g.fillStyle = '#f4f1e8'; g.fillRect(0, 0, s, s);
+    g.fillStyle = '#1d4ed8';
+    const q = s / 2;
+    for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
+      const x = i * q, y = j * q;
+      g.save(); g.translate(x + q / 2, y + q / 2);
+      g.beginPath(); for (let k = 0; k < 4; k++) { g.rotate(Math.PI / 2); g.moveTo(0, 0); g.quadraticCurveTo(q * 0.35, q * 0.05, q * 0.42, q * 0.42); g.quadraticCurveTo(q * 0.05, q * 0.35, 0, 0); } g.fill();
+      g.beginPath(); g.arc(0, 0, q * 0.1, 0, Math.PI * 2); g.fillStyle = '#f4f1e8'; g.fill(); g.fillStyle = '#1d4ed8';
+      g.restore();
+      g.strokeStyle = 'rgba(29,78,216,0.5)'; g.strokeRect(x + 0.5, y + 0.5, q - 1, q - 1);
+    }
+  }),
+  calcadao: () => canvasTex('calcadao', 64, (g, s) => {
+    g.fillStyle = '#f5f5f5'; g.fillRect(0, 0, s, s); g.fillStyle = '#111';
+    g.beginPath(); g.moveTo(0, s * 0.3);
+    for (let x = 0; x <= s; x += 4) g.lineTo(x, s * 0.3 + Math.sin(x / s * Math.PI * 2) * s * 0.18);
+    for (let x = s; x >= 0; x -= 4) g.lineTo(x, s * 0.62 + Math.sin(x / s * Math.PI * 2) * s * 0.18);
+    g.fill();
+  }),
+  folha: () => canvasTex('folha', 32, (g, s) => noise(g, s, '#ffffff', 0.3, 200)),
+  agua: () => canvasTex('agua', 64, (g, s) => {
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, s, s);
+    g.strokeStyle = 'rgba(255,255,255,0.9)'; g.globalAlpha = 0.5;
+    for (let i = 0; i < 12; i++) { g.beginPath(); const y = Math.random() * s; g.moveTo(Math.random() * s, y); g.lineTo(Math.random() * s, y + 2); g.stroke(); }
+  }),
+  quadriculado: () => canvasTex('quad', 64, (g, s) => {
+    for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { g.fillStyle = (x + y) % 2 ? '#ffffff' : '#d9d9d9'; g.fillRect(x * 16, y * 16, 16, 16); }
+  }),
+};
+
+// UV em escala de mundo para caixas (textura não estica)
+export function worldUVBox(geo, w, h, d, tile = 2) {
+  const uv = geo.attributes.uv;
+  const dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
+  for (let f = 0; f < 6; f++) for (let v = 0; v < 4; v++) {
+    const i = f * 4 + v;
+    uv.setXY(i, uv.getX(i) * dims[f][0] / tile, uv.getY(i) * dims[f][1] / tile);
+  }
+  uv.needsUpdate = true;
+}
+
+export function lambert(color, tex, extra = {}) {
+  const m = new THREE.MeshLambertMaterial({ color: new THREE.Color(color), flatShading: true, ...extra });
+  if (tex && TEX[tex]) m.map = TEX[tex]();
+  return m;
+}
+
+// ---- peças ----
+export function makeRaio(color = 0xffc400) {
+  const g = new THREE.Group();
+  const m = new THREE.MeshLambertMaterial({ color, emissive: 0xff8a00, emissiveIntensity: 0.7, flatShading: true });
+  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.42, 0), m); g.add(core);
+  for (let i = 0; i < 8; i++) {
+    const ray = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.45, 4), m);
+    const a = i / 8 * Math.PI * 2; ray.position.set(Math.cos(a) * 0.6, Math.sin(a) * 0.6, 0); ray.rotation.z = a - Math.PI / 2; g.add(ray);
+  }
+  const face = new THREE.MeshBasicMaterial({ color: 0x7a3b00 });
+  for (const sx of [-0.13, 0.13]) { const e = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.1, 0.05), face); e.position.set(sx, 0.08, 0.38); g.add(e); }
+  return g;
+}
+export function makeCoin(v) {
+  const col = v === 10 ? 0xffd23f : v === 5 ? 0xd9dde3 : 0xd2783c;
+  const m = new THREE.MeshLambertMaterial({ color: col, emissive: col, emissiveIntensity: 0.25, flatShading: true });
+  const c = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.07, 10), m); c.rotation.x = Math.PI / 2;
+  const g = new THREE.Group(); g.add(c); if (v > 1) g.scale.setScalar(v === 10 ? 1.35 : 1.15); return g;
+}
+export function makeFita() {
+  const g = new THREE.Group();
+  const m = new THREE.MeshLambertMaterial({ color: 0xe11d2e, emissive: 0x550000, flatShading: true, side: THREE.DoubleSide });
+  const loop = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.05, 4, 10), m); g.add(loop);
+  for (const s of [-1, 1]) { const tail = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.5, 0.02), m); tail.position.set(s * 0.1, -0.35, 0); tail.rotation.z = s * 0.25; g.add(tail); }
+  return g;
+}
+export function makeCocar() {
+  const g = new THREE.Group();
+  const band = new THREE.Mesh(new THREE.TorusGeometry(0.25, 0.06, 4, 12), new THREE.MeshLambertMaterial({ color: 0xd4a017, emissive: 0x553300, flatShading: true }));
+  band.rotation.x = Math.PI / 2; g.add(band);
+  const cols = [0xffd23f, 0xff8a00, 0xffd23f, 0x2bb673, 0xffd23f];
+  cols.forEach((c, i) => { const f = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.45, 3), new THREE.MeshLambertMaterial({ color: c, emissive: c, emissiveIntensity: 0.3, flatShading: true })); const a = Math.PI * (0.15 + i * 0.175); f.position.set(Math.cos(a) * 0.25, 0.25 + Math.sin(a) * 0.05, -0.05); g.add(f); });
+  return g;
+}
+export function makePower(kind) {
+  const g = new THREE.Group();
+  if (kind === 'berimbau') {
+    const wood = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.03, 4, 16, Math.PI * 0.9), new THREE.MeshLambertMaterial({ color: 0xffd23f, emissive: 0x996600 })); wood.rotation.z = Math.PI * 0.55; g.add(wood);
+    const cab = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), new THREE.MeshLambertMaterial({ color: 0xd4a017, emissive: 0x553300 })); cab.position.set(0.05, -0.32, 0.08); g.add(cab);
+  } else if (kind === 'pipa') {
+    const k = new THREE.Mesh(new THREE.ConeGeometry(0.45, 0.04, 4), new THREE.MeshLambertMaterial({ color: 0xff4fa3, emissive: 0x551133 })); k.rotation.set(Math.PI / 2, 0, Math.PI / 4); g.add(k);
+    const t = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.7, 0.03), new THREE.MeshLambertMaterial({ color: 0x22d3ee })); t.position.y = -0.55; g.add(t);
+  }
+  return g;
+}
+export function tree(kind, h, leafColor = 0x2f9e44) {
+  const g = new THREE.Group();
+  const trunkM = lambert(0x6b4226, 'madeira');
+  if (kind === 'palmeira') {
+    const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.28, h, 6), trunkM); tr.position.y = h / 2; tr.rotation.z = 0.08; g.add(tr);
+    for (let i = 0; i < 7; i++) {
+      const f = new THREE.Mesh(new THREE.ConeGeometry(0.35, 2.4, 3), lambert(leafColor));
+      const a = i / 7 * Math.PI * 2; f.position.set(Math.cos(a) * 1, h - 0.2, Math.sin(a) * 1); f.rotation.set(Math.sin(a) * 1.2, 0, -Math.cos(a) * 1.2); g.add(f);
+    }
+  } else {
+    const r = kind === 'sumauma' ? 1.3 : 0.35;
+    const tr = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.7, r * 1.2, h, 7), trunkM); tr.position.y = h / 2; tr.castShadow = true; g.add(tr);
+    if (kind === 'sumauma') {
+      for (let i = 0; i < 5; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.3, 1.6, 1.8), trunkM); const a = i / 5 * Math.PI * 2; b.position.set(Math.cos(a) * r, 0.8, Math.sin(a) * r); b.rotation.y = -a; g.add(b); }
+    }
+    const crowns = kind === 'sumauma' ? 7 : 3;
+    for (let i = 0; i < crowns; i++) {
+      const s = (kind === 'sumauma' ? 3.2 : 1.4) * (1 - i * 0.12);
+      const c = new THREE.Mesh(new THREE.IcosahedronGeometry(s, 0), lambert(leafColor, 'folha'));
+      const a = i * 2.3;
+      if (kind === 'sumauma') { if (!i) continue; c.position.set(Math.cos(a) * 5, h - 1.5 + i * 0.4, Math.sin(a) * 5); }  // copa em anel: o topo fica livre para subir
+      else c.position.set(i ? Math.cos(a) * s * 0.7 : 0, h + (i ? -s * 0.2 : s * 0.3), i ? Math.sin(a) * s * 0.7 : 0);
+      c.castShadow = true; g.add(c);
+    }
+  }
+  return g;
+}

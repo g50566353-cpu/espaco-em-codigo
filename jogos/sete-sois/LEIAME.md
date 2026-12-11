@@ -1,0 +1,63 @@
+# Sete Sóis do Brasil
+
+Jogo de plataforma 3D original, com tema Brasil, feito em HTML5, JavaScript e three.js.
+Tudo é gerado por código: personagens, cenários, texturas, música e efeitos. Nenhum asset de terceiros.
+
+## Como jogar
+
+O jogo carrega as fases com `fetch`, então precisa de um servidor (abrir o `index.html` direto do disco não funciona):
+
+```bash
+python3 -m http.server 8000
+```
+
+Depois abra `http://localhost:8000` nesta pasta.
+
+## Estrutura
+
+| Pasta/arquivo | O que tem |
+|---|---|
+| `js/physics.js` | colisão própria: caixas giradas, rampas, cilindros, água, mastros, raio da câmera |
+| `js/player.js` | o Tico e o Juba: modelo, estados de movimento e animação |
+| `js/camera.js` | câmera orbital com colisão, recentrar, 3 zooms e zonas de câmera fixa |
+| `js/enemies.js` | sapo-cururu, marimbondo, assombração, Saci e o chefe Mapinguari |
+| `js/levels.js` | monta a fase a partir do JSON: itens, NPCs, painéis, missões |
+| `js/audio.js` | trilhas procedurais (choro, baião, samba, maracatu, mata) e efeitos |
+| `js/ui.js` | menus, slots, abertura em cordel, HUD, Juba, diálogo, depuração |
+| `js/save.js` | salvamento automático em localStorage, 3 slots |
+| `fases/*.json` | as fases (editáveis à mão) |
+| `ferramentas/gerar_fases.py` | gera os JSON e conta as moedas |
+| `lib/three.module.min.js` | three.js r160 (licença MIT, em `lib/THREE_LICENSE`) |
+
+## Controles
+
+Teclado: WASD move, Espaço pula, Shift agacha, J ou clique ginga, mouse ou setas mexem a câmera,
+Q recentra, Z troca o zoom, E fala, Esc pausa, F1 abre a depuração (voar, ver colisões, pular de fase).
+Controle (Gamepad API) e toque (joystick virtual e botões) também funcionam.
+
+## Situação (entrega da Fase A e da Fase B enxuta)
+
+Feito:
+- Movimento completo do Tico, com teste automático em 60 Hz: pulo de altura variável (2,0 m cheio, 0,5 m toque),
+  duplo e triplo (até 4,1 m), pulo longo (9,8 m), mortal para trás (4,2 m), chute na parede, pancada no chão,
+  ginga em 3 golpes (meia-lua, armada, rasteira), mergulho no ar, deslize de barriga em ladeira, nado com fôlego,
+  agarrar borda e subir, mastros e cipós, coyote time e buffer de pulo, gravidade maior na queda.
+- Câmera orbital com colisão, recentrar, 3 distâncias e suporte a câmera fixa por zona.
+- Sala de Treino com todos os tipos de plataforma e 1 Raio de Sol.
+- Hub (casarão colonial) com painéis de azulejo animados, portão que abre com 1 Raio, torre do sino secreta,
+  terraço pela ladeira, moradores com dicas e cor que volta conforme os Raios.
+- Floresta Amazônica completa com 7 missões: Mapinguari, 8 fitinhas, 100 moedas, topo da Sumaúma,
+  corrida com o Curupira, segredo atrás da cachoeira e caixotes do ribeirinho.
+- Inimigos: sapo-cururu, marimbondo, assombração cinza, Saci (rouba o boné). Curupira é aliado.
+- Poderes: pipa (planar) e berimbau dourado. Vida extra: cocar dourado.
+- HUD de sol com 8 pedaços, moedas, Raios, vidas, fitinhas, fôlego, barra do chefe e dicas do Juba.
+- Menus, 3 slots, abertura em cordel com xilogravuras, seleção de missão, pausa, opções, roupas desbloqueáveis,
+  créditos e menu de depuração.
+
+Falta:
+- Fases 2 a 10 e as fases bônus (os painéis já estão no hub, marcados "Em construção").
+- Boitatá, os três encontros com a Cuca, o castelo e a festa do final.
+- Poderes Chinelo de Ferro e Abadá Fantasma; Iara, Boto, Mula sem cabeça, Capelobo, caranguejos e morcegos.
+- Porão do casarão, câmeras fixas usadas nas salas (o sistema existe, nenhuma fase usa ainda).
+- Otimização para celular (juntar a geometria estática para reduzir as chamadas de desenho).
+- Teste de desempenho em aparelho real: o teste automático roda sem GPU.

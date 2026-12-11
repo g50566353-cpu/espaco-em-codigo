@@ -1,0 +1,390 @@
+#!/usr/bin/env python3
+"""Gera os arquivos de fase (fases/*.json) do Sete Sóis do Brasil.
+
+Os JSON são a fonte que o jogo lê e podem ser editados à mão. Este script só
+ajuda a posicionar muitas peças e a contar as moedas. Rodar da pasta do jogo:
+    python3 ferramentas/gerar_fases.py
+"""
+import json, math, os
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+SAIDA = os.path.join(AQUI, '..', 'fases')
+PI = math.pi
+
+
+def r2(v):
+    return [round(x, 2) for x in v] if isinstance(v, (list, tuple)) else round(v, 2)
+
+
+class Fase:
+    def __init__(self, **meta):
+        self.meta = meta
+        self.o = []
+
+    def add(self, t, **kw):
+        d = {'t': t}
+        for k, v in kw.items():
+            d[k] = r2(v) if k in ('p', 's', 'a', 'b') else v
+        self.o.append(d)
+        return d
+
+    def box(self, p, s, c, **kw): return self.add('box', p=p, s=s, c=c, **kw)
+
+    # caixa pelo canto de baixo: x0..x1, y0..y1, z0..z1
+    def blk(self, x0, x1, y0, y1, z0, z1, c, **kw):
+        return self.box([(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2], [x1 - x0, y1 - y0, z1 - z0], c, **kw)
+
+    def coins_value(self):
+        v = 0
+        for d in self.o:
+            if d['t'] == 'moeda': v += d.get('v', 1)
+            elif d['t'] in ('anelMoedas', 'linhaMoedas'): v += d['n'] * d.get('v', 1)
+            elif d['t'] == 'crate': v += 5 if d.get('marca') else 1
+            elif d['t'] == 'inimigo': v += {'sapo': 1, 'marimbondo': 1, 'assombracao': 2, 'saci': 5}.get(d['kind'], 0)
+        return v
+
+    def save(self, nome):
+        data = dict(self.meta)
+        data['objetos'] = self.o
+        os.makedirs(SAIDA, exist_ok=True)
+        with open(os.path.join(SAIDA, nome + '.json'), 'w', encoding='utf-8') as f:
+            json.dump(data, f, ensure_ascii=False, indent=1)
+        print(f'{nome}: {len(self.o)} objetos, moedas (valor) = {self.coins_value()}')
+
+
+# ======================================================================
+# HUB — casarão colonial (Ouro Preto / Pelourinho)
+# ======================================================================
+def hub():
+    f = Fase(nome='Casarão dos Sete Sóis', musica='hub', ceu='#9fd8ff', neblina='#cfe9ff', fogNear=50, fogFar=160,
+             inicio=[0, 0.1, 12], inicioYaw=PI, killY=-20,
+             dicaInicial='Esse é o casarão! Pula dentro dos painéis de azulejo pra entrar nas fases.',
+             saidas={'treino': {'p': [-17, 0.1, 4], 'yaw': PI / 2}, 'amazonia': {'p': [-10, 0.1, -16], 'yaw': 0}},
+             dicasLugar=[
+                 {'p': [-17, 0, 4], 'r': 5, 'txt': 'A Sala de Treino é ótima pra praticar os pulos do Tico!'},
+                 {'p': [17, 0, 0], 'r': 5, 'txt': 'Esse portão abre com 1 Raio de Sol. Tem mais fases do outro lado!'},
+                 {'p': [-17, 4, -14], 'r': 4, 'txt': 'Daqui de cima dá pra ver o telhado. Será que tem algo lá?'},
+             ])
+    pedra, cal, ocre, azul, telha = '#c9b79c', '#f3ead7', '#e8b04a', '#2a5fd6', '#b5532c'
+    # pátio de pedra (pé de moleque)
+    f.blk(-24, 24, -4, 0, -24, 24, pedra, tex='pedra', tile=3)
+    # muros/casarões ao redor (com faixa de azulejo)
+    def casarao(x0, x1, z0, z1, h, cor):
+        f.blk(x0, x1, 0, h, z0, z1, cor, tex='madeira' if cor == ocre else None)
+        f.blk(x0 - 0.05, x1 + 0.05, 0, 1.4, z0 - 0.05, z1 + 0.05, '#f4f1e8', tex='azulejo', tile=1.2, semColisao=True, noShadow=True)
+        f.blk(x0 - 0.4, x1 + 0.4, h, h + 0.6, z0 - 0.4, z1 + 0.4, telha, noCam=True)
+    casarao(-24, -6, -26, -22, 9, cal)      # norte esquerda
+    casarao(6, 24, -26, -22, 9, ocre)       # norte direita
+    casarao(-26, -22, -22, 26, 8, '#f2c6c2')  # oeste
+    casarao(22, 26, 5, 26, 8, '#bfe3c0')    # leste sul
+    casarao(22, 26, -22, -5, 8, '#c8d7f5')  # leste norte
+    casarao(-22, 22, 22, 26, 7, cal)        # sul
+    # igreja barroca no fundo (norte, centro)
+    f.blk(-6, 6, 0, 12, -30, -22, '#fbf6ea')
+    f.blk(-2, 2, 0, 3.6, -22.2, -21.9, '#5b3a1a', semColisao=True)  # porta
+    f.add('cyl', p=[0, 12, -26], r=3.5, h=3, c='#fbf6ea', lados=8)  # frontão
+    for sx in (-8.5, 8.5):  # torres do sino
+        f.blk(sx - 2.5, sx + 2.5, 0, 16, -30, -25, '#fbf6ea')
+        f.add('cyl', p=[sx, 16, -27.5], r=1.6, h=2.5, c=azul, lados=8, rTop=0.2)
+    # degraus para escalar a torre do sino (área secreta)
+    for i, (x, y, z) in enumerate([(11.8, 1.2, -23.5), (12.6, 2.6, -21.5), (11.5, 4.0, -19.6), (13.8, 5.6, -20.4), (13.6, 7.3, -22.6), (12.4, 9.0, -24.2), (11.6, 10.8, -24.7), (11.7, 12.6, -24.7), (11.6, 14.4, -24.7)]):
+        f.box([x, y, z], [1.4, 0.4, 1.4], '#8b5e34', tex='madeira')
+    f.box([8.5, 16.2, -24.4], [5, 0.4, 1.6], '#8b5e34', tex='madeira')
+    f.add('anelMoedas', p=[8.5, 17, -24.4], r=1.2, n=6)
+    f.add('placa', p=[8.5, 16.4, -24], texto='Torre do Sino\nOlha o Brasil!', yaw=0)
+    # ladeira de pedra até o terraço oeste
+    f.add('ramp', p=[-17, 0, -2], s=[5, 4, 10], c=pedra, tex='pedra', yaw=PI)
+    f.blk(-22, -12, 0, 4, -22, -7, pedra, tex='pedra')
+    f.blk(-22, -12, 4, 4.6, -22, -21.6, '#7a5230', semColisao=True)  # gradil
+    f.add('linhaMoedas', a=[-17, 1, 1], b=[-17, 4.6, -6], n=5)
+    # telhado secreto: telhas (do terraço dá pra pular)
+    f.add('anelMoedas', p=[-15, 9.7, -24], r=1.5, n=8)
+    # fonte (chafariz) no meio
+    f.add('cyl', p=[0, 0, -4], r=3, h=0.8, c='#d8cbb0', lados=10)
+    f.add('cyl', p=[0, 0.8, -4], r=0.5, h=1.6, c='#d8cbb0', lados=8)
+    f.add('cyl', p=[0, 2.4, -4], r=1.2, h=0.3, c='#d8cbb0', lados=10)
+    f.add('agua', a=[-2.1, -6.1], b=[2.1, -1.9], y=0.86, fundo=0.1, c='#3aa0e0')
+    # palmeiras, bancos, postes (mastros escaláveis)
+    for x, z in [(-14, 14), (14, 14), (-14, -12), (14, -12)]:
+        f.add('arvore', p=[x, 0, z], h=7, tipo='palmeira', folha='#2f9e44')
+    for x, z in [(-8, 16), (8, 16), (-10, 2), (10, 2)]:
+        f.box([x, 0.25, z], [2.2, 0.5, 0.7], '#7a5230', tex='madeira')
+    f.add('poste', p=[6, 0, 8], h=5)
+    f.box([6, 5.1, 8], [1.2, 0.2, 1.2], '#2a2a2a')
+    f.add('moeda', p=[6, 5.8, 8], v=5)
+    for x, z, c in [(-6, -10, '#ff4fa3'), (6, -10, '#ffd23f'), (-4, 18, '#ef4444'), (4, 18, '#a855f7')]:
+        f.add('flor', p=[x, 0.3, z], c=c)
+    # PAINÉIS DE AZULEJO (portas das fases)
+    f.add('painel', p=[-21.8, 0, 4], yaw=PI / 2, fase='treino', titulo='Sala de Treino', precisa=0, icone='🤸', cores=['#1d4ed8', '#93c5fd'])
+    f.add('painel', p=[-12, 0, -21.8], yaw=0, fase='amazonia', titulo='Floresta Amazônica', precisa=0, icone='🌳', cores=['#15803d', '#1d4ed8', '#4ade80'])
+    # portão leste (precisa de 1 Raio)
+    f.box([23.5, 3, 0], [1, 6, 10], '#5b3a1a', porta=1, tex='madeira')
+    f.add('placa', p=[20.5, 0, 6], texto='Portão Leste\nPrecisa de 1 ☀', yaw=-PI / 2)
+    # ala leste: corredor com os painéis das próximas fases
+    f.blk(22, 44, -4, 0, -5, 5, pedra, tex='pedra')
+    f.blk(22, 44, 0, 7, 5, 7, '#c8d7f5'); f.blk(22, 44, 0, 7, -7, -5, '#c8d7f5'); f.blk(44, 46, 0, 7, -7, 7, '#c8d7f5')
+    proximas = [('Rio de Janeiro', 3, '🏖️'), ('Carnaval', 8, '🎭'), ('Lençóis Maranhenses', 12, '🏜️'), ('Cataratas do Iguaçu', 20, '💧'),
+                ('Pantanal', 30, '🐊'), ('Sertão e Caatinga', 40, '🌵'), ('Fernando de Noronha', 50, '🐢'), ('Brasília', 50, '🏛️'), ('Serra Gaúcha', 50, '🌲')]
+    for i, (nome, need, ic) in enumerate(proximas[:4]):
+        x = 26 + i * 4.5
+        f.add('painel', p=[x, 0, -4.8], yaw=0, fase='', titulo=nome, precisa=need, icone=ic, emBreve=True, w=2.8, h=3.5)
+    for i, (nome, need, ic) in enumerate(proximas[4:8]):
+        x = 26 + i * 4.5
+        f.add('painel', p=[x, 0, 4.8], yaw=PI, fase='', titulo=nome, precisa=need, icone=ic, emBreve=True, w=2.8, h=3.5)
+    f.add('painel', p=[43.8, 0, 0], yaw=-PI / 2, fase='', titulo=proximas[8][0], precisa=50, icone=proximas[8][2], emBreve=True, w=2.8, h=3.5)
+    # moradores
+    f.add('npc', kind='baiana', nome='Dona Benedita', p=[4, 0, 6], yaw=PI, roupa='#ffffff', lenco='#ffffff', pele='#6b4226',
+          fala=['Ô, meu filho! A Cuca levou os Sete Sóis e o casarão ficou cinzento.', 'Cada Raio de Sol que você trouxer devolve um pouco de cor pra cá.',
+                'Começa pela Sala de Treino, ali no painel da parede oeste. Depois, a Floresta Amazônica!'])
+    f.add('npc', kind='sineiro', nome='Seu Tonho, o sineiro', p=[10, 0, -18], yaw=PI, roupa='#3b5bdb', chapeu='#5b3a1a',
+          fala=['Faz tempo que o sino não toca... a torre ficou alta demais pra mim.', 'Dizem que quem sobe na torre vê umas moedas brilhando lá no alto.', 'Usa os degraus de madeira do lado da igreja, menino.'])
+    f.add('npc', kind='menina', nome='Luana', p=[-6, 0, 10], yaw=PI / 2, roupa='#22c55e', pele='#a5673f',
+          fala=['Sabia que dá pra pular três vezes seguidas? Pula de novo logo que encostar no chão!', 'E agachando parado e pulando sai um mortal pra trás!'])
+    f.add('npc', kind='guarda', nome='Guarda do Portão', p=[19.5, 0, -3], yaw=-PI / 2, roupa='#7a5230', chapeu='#1f2937',
+          fala=['Esse portão só abre pra quem trouxer um Raio de Sol.', 'Do outro lado ficam os painéis das outras regiões do Brasil. Ainda estão sendo pintados!'])
+    # limites invisíveis
+    for p, s in [([0, 10, 27], [60, 30, 1]), ([0, 10, -31], [60, 30, 1]), ([-27, 10, 0], [1, 30, 60]), ([47, 10, 0], [1, 30, 20])]:
+        f.box(p, s, '#000', invis=True, noCam=True)
+    f.save('hub')
+
+
+# ======================================================================
+# SALA DE TREINO — todos os tipos de plataforma
+# ======================================================================
+def treino():
+    f = Fase(nome='Sala de Treino', musica='treino', ceu='#ffd9a8', neblina='#ffe8c8', fogNear=60, fogFar=170,
+             inicio=[0, 0.1, 22], inicioYaw=PI, killY=-15,
+             missoes=[{'nome': 'Topo da Torre de Treino', 'tipo': 'topo', 'dica': 'Pratique cada estação e suba a torre do centro. O Raio de Sol está lá em cima!'}],
+             dicasLugar=[
+                 {'p': [-14, 0, 14], 'r': 4, 'txt': 'Corre na pista e pula três vezes seguidas pra subir no bloco alto!'},
+                 {'p': [14, 0, 14], 'r': 4, 'txt': 'Pulo longo: corre, segura o agachar e pula!'},
+                 {'p': [-18, 0, -4], 'r': 4, 'txt': 'Chute na parede: pula contra uma parede e pula de novo, de lá pra cá.'},
+                 {'p': [18, 0, -4], 'r': 4, 'txt': 'Pula no mastro e no cipó. Pra cima e pra baixo com o direcional!'},
+                 {'p': [0, 0, -18], 'r': 4, 'txt': 'Na piscina: Espaço sobe, agachar mergulha. Cuidado com o fôlego!'},
+                 {'p': [-6, 0, 6], 'r': 3, 'txt': 'Quebre os caixotes com uma pancada no chão: no ar, aperte agachar.'},
+             ])
+    chao, mad, laranja, azul, verde = '#e9dcc4', '#c08a52', '#f28c28', '#2a7de1', '#43a047'
+    # chão em quatro peças, deixando o buraco da piscina (x -8..8, z -26..-14)
+    f.blk(-30, 30, -2, 0, -14, 30, chao, tex='quadriculado', tile=4)
+    f.blk(-30, 30, -9, 0, -30, -26, chao, tex='quadriculado', tile=4)
+    f.blk(-30, -8, -9, 0, -26, -14, chao, tex='quadriculado', tile=4)
+    f.blk(8, 30, -9, 0, -26, -14, chao, tex='quadriculado', tile=4)
+    # paredes da sala
+    for p, s in [([0, 6, 31], [62, 16, 2]), ([0, 6, -31], [62, 16, 2]), ([31, 6, 0], [2, 16, 62]), ([-31, 6, 0], [2, 16, 62])]:
+        f.box(p, s, '#f6e7cf', noCam=True)
+    # 1. degraus (canto sudoeste)
+    for i in range(5):
+        f.box([-24 + i * 0, 0.4 + i * 0.4, 24 - i * 1.2], [3, 0.8 + i * 0.8, 1.2], laranja)
+    f.add('placa', p=[-20, 0, 26], texto='Escada e pulos\nsimples', yaw=PI)
+    # 2. pulo triplo: pista + bloco alto (3,4 m)
+    f.blk(-20, -8, 0, 0.1, 12, 16, '#d6c4a2', semColisao=True)
+    f.blk(-24, -21, 0, 3.4, 11, 17, azul)
+    f.add('anelMoedas', p=[-22.5, 4.2, 14], r=1, n=5)
+    f.add('placa', p=[-10, 0, 17.5], texto='Pulo triplo\nou mortal', yaw=PI)
+    # 3. pulo longo sobre o fosso com água
+    f.blk(6, 12, 0, 1, 10, 18, laranja)
+    f.blk(19, 25, 0, 1, 10, 18, laranja)
+    f.add('linhaMoedas', a=[13, 2.2, 14], b=[18, 2.2, 14], n=5)
+    f.add('placa', p=[9, 1, 18.3], texto='Pulo longo', yaw=PI)
+    # 4. chaminé do chute na parede
+    f.blk(-23, -21, 0, 11, -10, 2, '#b07bd6')
+    f.blk(-17.6, -15.6, 0, 11, -10, 2, '#b07bd6')
+    f.blk(-23, -15.6, 11, 11.5, -12, -10, '#b07bd6')
+    f.add('linhaMoedas', a=[-19.3, 2, -4], b=[-19.3, 10, -4], n=5)
+    f.add('moeda', p=[-19.3, 12.5, -11], v=10)
+    # 5. bordas para pendurar
+    for i, h in enumerate([1.5, 2.6, 3.7]):
+        f.box([-10 + i * 0, h / 2, -8 - i * 3], [3, h, 3], verde)
+    f.add('placa', p=[-6, 0, -3], texto='Agarre a borda\nEspaço sobe', yaw=PI)
+    # 6. mastro e cipó
+    f.add('poste', p=[18, 0, -4], h=7)
+    f.box([18, 7.2, -6.2], [2.2, 0.4, 2.2], mad, tex='madeira')
+    f.add('cipo', p=[22, 2, -9], h=7)
+    f.box([24.5, 8.4, -9], [2.2, 0.4, 2.2], mad, tex='madeira')
+    f.add('moeda', p=[24.5, 9.2, -9], v=5)
+    # 7. plataformas móveis
+    f.add('mover', p=[6, 2, -8], s=[2.4, 0.5, 2.4], c='#ffd23f', path=[[6, 2, -8], [12, 4, -8], [12, 4, -14]], vel=2.2)
+    f.box([14, 4, -16], [3, 0.5, 3], laranja)
+    # 8. rampa do deslize de barriga
+    f.blk(20, 28, 0, 6, 18, 28, '#b9925a')
+    f.add('ramp', p=[24, 0, 13], s=[6, 6, 10], c='#d9b37a', yaw=0)
+    f.add('linhaMoedas', a=[24, 5.6, 16.5], b=[24, 1.2, 9], n=6)
+    f.add('placa', p=[20, 6, 26], texto='Deslize de barriga:\nagache na ladeira', yaw=PI)
+    # escada até o topo da rampa
+    for i in range(6):
+        f.box([18.5, 0.5 + i * 1.0, 26 - i * 1.5], [2, 1, 1.4], mad, tex='madeira')
+    # 9. piscina funda
+    f.blk(-8, 8, -9, -8, -26, -14, '#8fb')
+    f.add('agua', a=[-8, -26], b=[8, -14], y=-0.3, fundo=-8, c='#2b8fd6')
+    f.add('anelMoedas', p=[0, -7, -20], r=2, n=8)
+    for x, z in [(-4, -18), (0, -22), (4, -18)]:
+        f.add('cyl', p=[x, -0.5, z], r=1.1, h=0.3, c='#2f9e44', lily=True, lados=10)
+    # removo o chão em cima da piscina (o chão da sala é inteiro): tampa invisível desligada
+    # 10. caixotes e inimigos de treino
+    for x, z in [(-6, 6), (-4, 4), (-2, 6)]:
+        f.add('crate', p=[x, 0.45, z], s=[0.9, 0.9, 0.9], c='#b08850', tex='madeira')
+    f.add('inimigo', kind='sapo', p=[6, 0, 4], range=5)
+    f.add('inimigo', kind='sapo', p=[-12, 0, 2], range=5)
+    # TORRE CENTRAL com o Raio de Sol
+    f.blk(-2, 2, 0, 2, -2, 2, '#ef4444')
+    f.blk(-1.5, 1.5, 0, 4, 3, 5, '#ef4444')  # degrau alto (pule duplo)
+    f.blk(-2, 2, 2, 6, -2, 2, '#f97316')
+    f.add('poste', p=[3, 0, 0], h=8.5)
+    f.blk(-2, 2, 6, 9, -2, 2, '#facc15')
+    f.blk(-1.2, 1.2, 9, 9.4, -1.2, 1.2, '#fff')
+    f.add('raio', p=[0, 10.6, 0], missao=1)
+    f.add('placa', p=[0, 0, 7], texto='Torre de Treino\nSuba até o topo!', yaw=0)
+    f.save('treino')
+
+
+# ======================================================================
+# FLORESTA AMAZÔNICA — 7 missões
+# ======================================================================
+def amazonia():
+    f = Fase(nome='Floresta Amazônica', musica='amazonia', ceu='#a8e6cf', neblina='#c7efd8', fogNear=35, fogFar=120, sol='#fff1c9', chaoLuz='#3d5a2a',
+             inicio=[0, 0.1, -42], inicioYaw=0, killY=-20,
+             missoes=[
+                 {'nome': 'O Mapinguari da Clareira', 'tipo': 'chefe', 'dica': 'O Mapinguari está na clareira do nordeste. Pule a onda de choque e bata nele quando ficar preso!'},
+                 {'nome': 'Oito Fitinhas no Rio', 'tipo': 'fitas', 'dica': 'Ache as 8 fitinhas vermelhas espalhadas pela mata e pelo rio.'},
+                 {'nome': 'Cem Moedas da Mata', 'tipo': 'moedas', 'dica': 'Junte 100 moedas. Caixotes e bichos também dão moedas!'},
+                 {'nome': 'Topo da Sumaúma', 'tipo': 'topo', 'dica': 'A Sumaúma gigante fica a noroeste. Suba pelos galhos e pelos cipós!'},
+                 {'nome': 'Corrida com o Curupira', 'tipo': 'corrida', 'dica': 'Fale com o Curupira perto do início e chegue primeiro na marca dourada do outro lado do rio.'},
+                 {'nome': 'Segredo atrás da Cachoeira', 'tipo': 'segredo', 'dica': 'Dizem que a cachoeira do oeste esconde alguma coisa. A fitinha no pulso brilha perto de segredos.'},
+                 {'nome': 'Caixotes do Ribeirinho', 'tipo': 'puzzle', 'dica': 'Na aldeia de palafitas, quebre os 5 caixotes marcados com pancada no chão.'},
+             ],
+             dicasLugar=[
+                 {'p': [0, 0, -12], 'r': 5, 'txt': 'Rio largo! Atravesse pela ponte, nadando ou pulando nas vitórias-régias.'},
+                 {'p': [-30, 0, 24], 'r': 7, 'txt': 'Que árvore enorme! Os galhos fazem uma escada em espiral.'},
+                 {'p': [30, 0, 30], 'r': 8, 'txt': 'Ouvi um rugido pra lá... cuidado, Tico!'},
+                 {'p': [22, 0.6, -3], 'r': 5, 'txt': 'Os caixotes com argola dourada só quebram com pancada no chão!'},
+             ])
+    grama, terra, mad, rio = '#4caf50', '#7b5a3a', '#8b5e34', '#2b7fb8'
+    # margens (sul e norte) e leito do rio (x de -52 a 60, z de -8 a 8)
+    f.blk(-52, 62, -6, 0, -62, -8, grama, tex='grama', tile=3)
+    f.blk(-52, 62, -6, 0, 8, 62, grama, tex='grama', tile=3)
+    f.blk(-52, 62, -8, -6, -8, 8, '#5d4a33', tex='areia')
+    f.add('agua', a=[-52, -8], b=[62, 8], y=-0.4, fundo=-6, c=rio)
+    # barrancos de terra nas margens
+    f.blk(-52, 62, -6, 0, -8.6, -8, terra, semColisao=True, noShadow=True)
+    f.blk(-52, 62, -6, 0, 8, 8.6, terra, semColisao=True, noShadow=True)
+    # penhasco oeste com cachoeira e caverna escondida
+    f.blk(-66, -52, -8, 14, -62, -4, '#6d6150')
+    f.blk(-66, -52, -8, 14, 4, 62, '#6d6150')
+    f.blk(-66, -52, -8, 0, -4, 4, '#5a5040')      # chão da caverna (topo y=0)
+    f.blk(-66, -52, 4.2, 14, -4, 4, '#6d6150')    # teto
+    f.blk(-66, -60, 0, 4.2, -4, 4, '#4a4236')     # fundo
+    f.add('cachoeira', p=[-51.8, -0.4, 0], w=8, h=14.4, yaw=PI / 2)
+    f.add('raio', p=[-57, 1.6, 0], missao=6, secreto=True)
+    f.add('anelMoedas', p=[-56, 0.8, 0], r=1.6, n=6)
+    f.add('gatilho', p=[-56, 2, 0], s=[8, 4, 8], juba='Uma caverna atrás da cachoeira! Olha o brilho!')
+    # limites invisíveis
+    for p, s in [([5, 10, 63], [120, 40, 1]), ([5, 10, -63], [120, 40, 1]), ([63, 10, 0], [1, 40, 130])]:
+        f.box(p, s, '#000', invis=True, noCam=True)
+    # ponte de madeira (x de -2 a 2)
+    f.blk(-2, 2, -0.1, 0.25, -10, 10, mad, tex='madeira')
+    for z in (-6, -2, 2, 6):
+        for x in (-2.1, 2.1):
+            f.add('cyl', p=[x, -6, z], r=0.15, h=7.4, c=mad, semColisao=True)
+    f.blk(-2.2, -2.0, 0.25, 1.2, -9, 9, mad, semColisao=True); f.blk(2.0, 2.2, 0.25, 1.2, -9, 9, mad, semColisao=True)
+    # vitórias-régias (x = -20)
+    for i, z in enumerate([-6, -3, 0, 3, 6]):
+        f.add('cyl', p=[-20 + (i % 2) * 1.5, -0.5, z], r=1.3, h=0.3, c='#2f9e44', lily=True, lados=12)
+        f.add('flor', p=[-20 + (i % 2) * 1.5 + 0.6, 0, z + 0.4], c='#ff8fc7', r=0.18)
+    f.add('linhaMoedas', a=[-19.3, 0.6, -6], b=[-19.3, 0.6, 6], n=5)
+    # ALDEIA RIBEIRINHA em palafitas (x de 14 a 32, sobre o rio)
+    f.add('casa', p=[18, 0.6, -3], w=4, d=3.5, h=2.6, palafita=7, yaw=0, parede='#c79a63', telhado='#d9b45a')
+    f.add('casa', p=[28, 0.6, 3], w=4, d=3.5, h=2.6, palafita=7, yaw=PI, parede='#b5835a', telhado='#cfa24a')
+    f.blk(13, 33, 0.0, 0.3, -1, 1, mad, tex='madeira')       # passarela
+    f.blk(12, 14, 0.0, 0.3, -10, 1, mad, tex='madeira')        # ligação com a margem sul
+    f.blk(32, 34, 0.0, 0.3, -1, 10, mad, tex='madeira')        # ligação com a margem norte
+    f.add('casa', p=[23, 0.6, 0], w=3, d=3, h=2.4, palafita=7, yaw=PI / 2, parede='#d1a270', telhado='#e3c26a')
+    # caixotes marcados (missão 7) e comuns
+    for x, y, z in [(15.6, 1.05, -5.2), (24.8, 1.05, -2.0), (30.4, 1.05, 5.2), (14.2, 0.75, 0), (33, 0.75, 7)]:
+        f.add('crate', p=[x, y, z], s=[0.9, 0.9, 0.9], c='#a0703c', tex='madeira', marca=True)
+    for x, y, z in [(13, 0.75, -6), (13, 0.75, -4), (21, 1.05, 0), (31, 0.75, 0)]:
+        f.add('crate', p=[x, y, z], s=[0.9, 0.9, 0.9], c='#b08850', tex='madeira')
+    f.add('raio', p=[23, 4.7, 0], missao=7, aparece='caixotes')
+    f.add('npc', kind='ribeirinho', nome='Seu Raimundo', p=[22, 0.6, -2.1], yaw=PI, roupa='#2563eb', chapeu='#d9b45a',
+          fala=['Eita, que a Cuca deixou tudo cinzento até aqui no rio!', 'Tem uns caixotes com argola dourada que ninguém consegue abrir.', 'Dizem que só uma pancada forte de cima pra baixo resolve. Pula e aperta agachar, menino!'])
+    # SUMAÚMA gigante (missão 4), noroeste
+    sx, sz = -30, 30
+    f.add('arvore', p=[sx, 0, sz], h=22, tipo='sumauma', folha='#2e7d32')
+    n = 15
+    for i in range(n):
+        a = i / n * PI * 3.2
+        y = 1.2 + i * 1.45
+        r = 2.4
+        f.box([sx + math.cos(a) * r, y, sz + math.sin(a) * r], [2.0, 0.35, 1.4], mad, tex='madeira', yaw=-a)
+        if i % 3 == 1:
+            f.add('moeda', p=[sx + math.cos(a) * r, y + 0.8, sz + math.sin(a) * r])
+    f.add('cipo', p=[sx + 5, 3, sz - 2], h=10)
+    f.add('cipo', p=[sx - 4, 8, sz + 4], h=10)
+    f.add('raio', p=[sx, 23.6, sz], missao=4)
+    f.add('poder', tipo='pipa', p=[sx + 0.6, 22.8, sz + 0.6])
+    # árvores comuns e palmeiras (açaí)
+    import random
+    rnd = random.Random(7)
+    for i in range(46):
+        side = 1 if i % 2 else -1
+        x = rnd.uniform(-48, 58); z = side * rnd.uniform(12, 58)
+        if math.hypot(x - sx, z - sz) < 9 or math.hypot(x - 30, z - 34) < 11 or (abs(x) < 4 and z < -36) or math.hypot(x - 10, z - 22) < 4:
+            continue
+        kind = 'palmeira' if rnd.random() < 0.35 else 'arvore'
+        f.add('arvore', p=[round(x, 1), 0, round(z, 1)], h=round(rnd.uniform(5, 9), 1), tipo=kind, folha=rnd.choice(['#2f9e44', '#388e3c', '#43a047', '#2e7d32']))
+    for i in range(14):
+        x = rnd.uniform(-45, 55); z = rnd.choice([-1, 1]) * rnd.uniform(11, 55)
+        f.add('pedra', p=[round(x, 1), 0.3, round(z, 1)], r=round(rnd.uniform(0.6, 1.4), 1), c='#7d7568')
+    for i in range(30):
+        x = rnd.uniform(-45, 55); z = rnd.choice([-1, 1]) * rnd.uniform(10, 55)
+        f.add('flor', p=[round(x, 1), 0.2, round(z, 1)], c=rnd.choice(['#ff4fa3', '#ffd23f', '#ef4444', '#a855f7', '#fb923c']), r=0.22)
+    # CLAREIRA do Mapinguari (nordeste)
+    f.blk(22, 38, 0, 0.05, 26, 42, '#8d7b4a', semColisao=True, noShadow=True)
+    f.add('inimigo', kind='mapinguari', p=[30, 0, 36], range=9)
+    f.add('raio', p=[30, 1.6, 34], missao=1, aparece='chefe')
+    f.add('poder', tipo='berimbau', p=[20, 1, 24])
+    for a in range(10):
+        ang = a / 10 * PI * 2
+        f.add('arvore', p=[round(30 + math.cos(ang) * 11, 1), 0, round(34 + math.sin(ang) * 11, 1)], h=8, tipo='arvore', folha='#1b5e20')
+    # CORRIDA com o Curupira (missão 5)
+    f.add('npc', kind='curupira', nome='Curupira', p=[-6, 0, -40], yaw=0,
+          fala=['Eu sou o Curupira, guardião da mata. Meus pés são virados pra trás, pra enganar caçador!', 'Quer apostar corrida? Até a marca dourada lá do outro lado do rio, perto do tronco caído.', 'Valendo!'],
+          corrida={'vel': 6.0, 'caminho': [[-6, 0, -20], [-1, 0.25, -9], [-1, 0.25, 9], [6, 0, 16], [10, 0, 22]], 'chegada': [10, 0, 22]})
+    f.add('raio', p=[10, 1.6, 24], missao=5, aparece='corrida')
+    f.blk(7, 13, 0, 0.8, 24.5, 25.5, mad, yaw=0.3)  # tronco caído (referência)
+    # FITINHAS (missão 2)
+    a7 = 7 / n * PI * 3.2
+    fitas = [[-20, 1.2, 0], [0, 1.4, 9], [23, 4.4, 0], [sx + math.cos(a7) * 2.4, 1.2 + 7 * 1.45 + 1.1, sz + math.sin(a7) * 2.4], [30, 1.2, 46], [45, 1.2, -30], [-40, 1.2, -45], [8, -4.5, -2]]
+    for p in fitas:
+        f.add('fita', p=p)
+    f.add('raio', p=[4, 1.6, -36], missao=2, aparece='fitas')
+    # CEM MOEDAS (missão 3)
+    f.add('raio', p=[-4, 1.6, -36], missao=3, aparece='cem')
+    f.add('linhaMoedas', a=[0, 0.8, -36], b=[0, 0.8, -14], n=8)
+    f.add('anelMoedas', p=[-35, 0.8, -30], r=3, n=8)
+    f.add('anelMoedas', p=[40, 0.8, -40], r=3, n=8)
+    f.add('anelMoedas', p=[45, 0.8, 20], r=3, n=8)
+    f.add('linhaMoedas', a=[20, 0.8, -20], b=[45, 0.8, -20], n=8)
+    f.add('linhaMoedas', a=[-10, 0.8, 30], b=[-10, 0.8, 50], n=6)
+    f.add('anelMoedas', p=[0, -4, 0], r=3, n=6)     # no fundo do rio
+    f.add('linhaMoedas', a=[40, -0.1, -4], b=[55, -0.1, 4], n=6)  # na água
+    f.add('moeda', p=[-45, 0.8, 50], v=5); f.add('moeda', p=[55, 0.8, 55], v=5); f.add('moeda', p=[55, 0.8, -55], v=5)
+    f.add('moeda', p=[-45, 0.8, -55], v=5); f.add('moeda', p=[30, 0.8, 50], v=10)
+    # INIMIGOS
+    for p in [[-15, 0, -30], [12, 0, -28], [25, 0, -45], [-30, 0, -50], [40, 0, -15]]:
+        f.add('inimigo', kind='sapo', p=p, range=7)
+    for p in [[-30, 0, 20], [-20, 0, 40], [10, 0, 40]]:
+        f.add('inimigo', kind='marimbondo', p=p, range=8)
+    f.add('inimigo', kind='saci', p=[40, 0, 14], range=12)
+    f.add('inimigo', kind='saci', p=[-40, 0, -20], range=12)
+    for p in [[20, 0, 46], [42, 0, 34]]:
+        f.add('inimigo', kind='assombracao', p=p, range=8)
+    # vida extra (cocar dourado) num lugar escondido: em cima da casa da aldeia
+    f.add('cocar', p=[28, 4.4, 3])
+    f.add('placa', p=[3, 0, -44], texto='Floresta\nAmazônica', yaw=PI)
+    f.add('npc', kind='ribeirinha', nome='Dona Iracema', p=[-6, 0, 14], yaw=PI, roupa='#f97316', pele='#8d5a3b', lenco='#ef4444',
+          fala=['Olá, Tico! Aqui na margem norte fica a Sumaúma, a rainha da floresta.', 'Respeite a mata e os bichos. A Iara canta bonito no rio, mas não chegue muito perto!'])
+    f.save('amazonia')
+
+
+if __name__ == '__main__':
+    hub(); treino(); amazonia()

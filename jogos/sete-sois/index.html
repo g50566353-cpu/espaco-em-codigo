@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1d1206">
+<title>Sete Sóis do Brasil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Alegreya+Sans:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- carregamento -->
+<div id="loading" class="screen on"><div class="cordel-card"><div class="sol-gira">☀</div><p id="loadTxt">Carregando…</p></div></div>
+
+<!-- menu inicial -->
+<div id="menu" class="screen">
+  <div class="title-wrap">
+    <h1 class="logo"><span>Sete Sóis</span><small>do Brasil</small></h1>
+    <nav class="btns">
+      <button data-act="novo">Novo Jogo</button>
+      <button data-act="continuar">Continuar</button>
+      <button data-act="opcoes">Opções</button>
+      <button data-act="creditos">Créditos</button>
+    </nav>
+    <p class="hint" id="menuHint">Teclado, controle ou toque</p>
+  </div>
+</div>
+
+<!-- slots -->
+<div id="slots" class="screen">
+  <div class="panel">
+    <h2 id="slotsTitle">Escolha um baú</h2>
+    <div id="slotList" class="slot-list"></div>
+    <button class="back" data-act="voltar">Voltar</button>
+  </div>
+</div>
+
+<!-- abertura em cordel -->
+<div id="intro" class="screen">
+  <div class="cordel">
+    <div class="xilo" id="xilo"></div>
+    <p id="introTxt"></p>
+    <div class="row"><button id="introSkip" class="ghost">Pular</button><button id="introNext">Continuar ›</button></div>
+  </div>
+</div>
+
+<!-- seleção de missão -->
+<div id="missoes" class="screen">
+  <div class="panel">
+    <h2 id="missTitle">Fase</h2>
+    <ol id="missList" class="miss-list"></ol>
+    <button class="back" data-act="voltarHub">Voltar</button>
+  </div>
+</div>
+
+<!-- pausa -->
+<div id="pause" class="screen">
+  <div class="panel">
+    <h2>Pausa</h2>
+    <div id="pauseInfo" class="pause-info"></div>
+    <nav class="btns">
+      <button data-act="retomar">Retomar</button>
+      <button data-act="sairFase" id="btnSair">Sair da fase</button>
+      <button data-act="roupas">Roupas do Tico</button>
+      <button data-act="opcoes">Opções</button>
+      <button data-act="ajuda">Controles</button>
+      <button data-act="menuInicial">Menu inicial</button>
+    </nav>
+  </div>
+</div>
+
+<!-- opções -->
+<div id="opcoes" class="screen">
+  <div class="panel">
+    <h2>Opções</h2>
+    <label>Música <input type="range" id="optMus" min="0" max="1" step="0.05"></label>
+    <label>Efeitos <input type="range" id="optSfx" min="0" max="1" step="0.05"></label>
+    <label>Sensibilidade da câmera <input type="range" id="optSens" min="0.3" max="2.5" step="0.1"></label>
+    <label class="chk"><input type="checkbox" id="optInv"> Inverter câmera vertical</label>
+    <label>Qualidade gráfica <select id="optQual"><option value="baixa">Baixa (celular)</option><option value="media">Média</option><option value="alta">Alta</option></select></label>
+    <label class="chk"><input type="checkbox" id="optLeg"> Legendas e dicas do Juba</label>
+    <p class="small">No iPhone, se não houver som, confira a chave de silêncio e o volume.</p>
+    <button class="back" data-act="fecharOpcoes">Voltar</button>
+  </div>
+</div>
+
+<!-- roupas -->
+<div id="roupas" class="screen">
+  <div class="panel">
+    <h2>Roupas do Tico</h2>
+    <div id="roupaList" class="slot-list"></div>
+    <button class="back" data-act="fecharRoupas">Voltar</button>
+  </div>
+</div>
+
+<!-- ajuda -->
+<div id="ajuda" class="screen">
+  <div class="panel wide">
+    <h2>Controles</h2>
+    <div class="help-grid">
+      <div><b>WASD</b> mover · <b>Espaço</b> pular (segure = mais alto)</div>
+      <div><b>Shift</b> agachar · <b>J</b> ou clique: ginga</div>
+      <div><b>Mouse/setas</b> câmera · <b>Q</b> recentrar · <b>Z</b>/roda zoom</div>
+      <div><b>E</b> falar · <b>Esc</b> pausa · <b>F1</b> depuração</div>
+      <div>Pulo duplo/triplo: pule de novo ao tocar o chão, correndo</div>
+      <div>Pulo longo: correndo + Shift + Espaço</div>
+      <div>Mortal para trás: parado, Shift + Espaço</div>
+      <div>Chute na parede: pule contra a parede e pule de novo</div>
+      <div>Pancada no chão: no ar, Shift</div>
+      <div>Mergulho: no ar correndo, J · Barriga: Shift na ladeira</div>
+      <div>Nadar: Espaço sobe, Shift desce · fôlego na barra azul</div>
+      <div>Bordas: o Tico agarra sozinho; Espaço sobe, Shift solta</div>
+      <div>Cipós e mastros: pule neles; W/S sobe e desce</div>
+      <div>Controle: A pula, X ginga, LT/RT agacha, RB recentra</div>
+    </div>
+    <button class="back" data-act="fecharAjuda">Voltar</button>
+  </div>
+</div>
+
+<!-- créditos -->
+<div id="creditos" class="screen">
+  <div class="panel">
+    <h2>Créditos</h2>
+    <p>Um jogo original de plataforma 3D sobre o Brasil e seu folclore.</p>
+    <p>Personagens, fases, música e efeitos feitos por código, sem assets de terceiros.</p>
+    <p class="small">Motor gráfico: three.js (licença MIT). Fontes: Rye e Alegreya Sans (Google Fonts, licença OFL).</p>
+    <button class="back" data-act="fecharCreditos">Voltar</button>
+  </div>
+</div>
+
+<!-- HUD -->
+<div id="hud">
+  <div class="hud-left">
+    <svg id="vida" viewBox="-50 -50 100 100"></svg>
+    <div id="folego"><i></i></div>
+  </div>
+  <div class="hud-right">
+    <div class="pill"><span class="ic sun">☀</span><b id="hudRaios">0</b></div>
+    <div class="pill"><span class="ic coin">●</span><b id="hudMoedas">0</b></div>
+    <div class="pill"><span class="ic tico">🧢</span>×<b id="hudVidas">4</b></div>
+    <div class="pill" id="hudFitas" hidden><span class="ic fita">🎀</span><b id="hudFitasN">0</b>/8</div>
+  </div>
+  <div id="objetivo"></div>
+  <div id="juba"><div class="juba-face">🐒</div><p id="jubaTxt"></p></div>
+  <div id="bossbar" hidden><span id="bossName">Mapinguari</span><div><i id="bossFill"></i></div></div>
+  <div id="toast"></div>
+  <div id="prompt"></div>
+</div>
+
+<!-- diálogo -->
+<div id="dialog"><b id="dlgName"></b><p id="dlgTxt"></p><small>E / A / toque para continuar</small></div>
+
+<!-- depuração -->
+<div id="debug">
+  <b>Depuração (F1)</b>
+  <label class="chk"><input type="checkbox" id="dbgFly"> Voar (Espaço sobe, J desce)</label>
+  <label class="chk"><input type="checkbox" id="dbgCol"> Ver colisões</label>
+  <label class="chk"><input type="checkbox" id="dbgGod"> Invencível</label>
+  <div class="row"><button id="dbgHub">Hub</button><button id="dbgTreino">Treino</button><button id="dbgAma">Amazônia</button></div>
+  <div class="row"><button id="dbgRaio">+1 Raio</button><button id="dbgRaioAll">Raios da fase</button></div>
+  <pre id="dbgInfo"></pre>
+</div>
+
+<!-- controles de toque -->
+<div id="touch">
+  <div id="stick"><div id="knob"></div></div>
+  <div class="tbtns">
+    <button data-btn="attack" class="tb atk">Ginga</button>
+    <button data-btn="crouch" class="tb crc">Agachar</button>
+    <button data-btn="jump" class="tb jmp">Pular</button>
+    <button data-btn="interact" class="tb act">Falar</button>
+  </div>
+  <button data-btn="pause" class="tb pse">❚❚</button>
+  <button data-btn="recenter" class="tb rec">⟲</button>
+</div>
+<div id="girar">Gire o celular para jogar deitado (também funciona em pé)</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
