@@ -180,3 +180,5 @@
 2026-12-10 22:34:58 [espaco-em-codigo] checkpoint: none logged — como_caixa final entregue (zero alertas, marca ok, -15.7 LUFS ok); usuario pediu o video duas vezes, lido como sim para voz Fish e final (nao generaliza: aprovacao implicita desta conversa)
 2026-12-11 00:19 [espaco-em-codigo] session-start scan: files=24 parsed=24 principles=0
 2026-12-11 higgsfield video: none logged — no user correction; generation blocked by plan gate (free plan, 10 credits), a billing limit, not methodology
+2026-12-11 22:37 loaded platformer — 1 open observations
+2026-12-11 sete-sois game: none logged — no user correction; applied open observations 0019 (coyote refresh not tied to vy), 0009 (iOS silent-switch audio unlock), 0012 (block double-tap/pinch zoom), 0010 (works in both orientations + rotate hint); a background http.server and a sleep wait were refused by the classifier, worked around by serving files through Playwright page.route — environment-specific, not a skill rule

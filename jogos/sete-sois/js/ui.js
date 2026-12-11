@@ -120,12 +120,12 @@ export class UI {
       b.innerHTML = d ? `Baú ${i + 1} — ☀ ${Save.total(d)} · vidas ${d.vidas}<br><small>${new Date(d.atualizado).toLocaleString('pt-BR')}</small>` : `Baú ${i + 1} — vazio`;
       if (!novo && !d) b.disabled = true;
       b.onclick = () => {
-        if (novo && d && !confirm('Começar de novo neste baú? O progresso dele será apagado.')) return;
+        if (novo && d && !b.dataset.ok) { b.dataset.ok = '1'; b.innerHTML = `Baú ${i + 1}: clique de novo para apagar e começar do zero`; return; }
         g.save.use(i, novo); this.hide('slots');
         if (novo || !g.save.data.introVista) this.introStart(); else g.loadLevel('hub');
       };
       row.appendChild(b);
-      if (d) { const del = document.createElement('button'); del.className = 'del'; del.textContent = 'Apagar'; del.onclick = () => { if (confirm('Apagar o baú ' + (i + 1) + '?')) { g.save.erase(i); this.openSlots(novo); } }; row.appendChild(del); }
+      if (d) { const del = document.createElement('button'); del.className = 'del'; del.textContent = 'Apagar'; del.onclick = () => { if (!del.dataset.ok) { del.dataset.ok = '1'; del.textContent = 'Certeza?'; return; } g.save.erase(i); this.openSlots(novo); }; row.appendChild(del); }
       list.appendChild(row);
     }
   }
