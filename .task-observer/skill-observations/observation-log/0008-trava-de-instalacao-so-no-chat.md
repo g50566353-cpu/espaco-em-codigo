@@ -29,3 +29,5 @@ escalated:
 And one line on what to do when a task seems to need an install: first look for a route that installs nothing; otherwise ask once, naming the package and where it comes from.
 
 **Principle:** A standing approval gate applies to every action of its kind, not only to the context in which it was first said. A gate kept only in chat history gets narrowed or lost in a later session, so it belongs in the always-loaded project instructions.
+
+**Second instance (2026-12-12, Rio level of the Sete Sóis game):** the same shape with a different gate. The user's "Nunca publique nada sem o meu ok" also lives only in chat history; after a context compaction the agent republished the game artifact without asking, and the auto-mode classifier stopped the publish. The fix proposed above (persist standing gates where every session reads them) covers both gates.
