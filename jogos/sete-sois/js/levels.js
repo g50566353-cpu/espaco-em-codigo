@@ -4,6 +4,10 @@ import { lambert, worldUVBox, makeRaio, makeCoin, makeFita, makeCocar, makePower
 import { makeEnemy } from './enemies.js';
 import { R } from './physics.js';
 
+// nome curto do rival de corrida, com artigo ("o Curupira", "o Kaique")
+const rivalNome = n => (n.o && n.o.curto) || ('o ' + (n.nome || 'rival').split(',')[0]);
+const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+
 export class Levels {
   constructor(game) {
     this.game = game;
@@ -19,6 +23,7 @@ export class Levels {
   }
 
   clear() {
+    this.timer = null; this.finishMark = null; this.boss = null;
     const g = this.game;
     if (this.group) { g.scene.remove(this.group); this.group.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
     for (const e of this.enemies) { g.scene.remove(e.root); if (e.ringM) g.scene.remove(e.ringM); }
@@ -53,9 +58,10 @@ export class Levels {
         mesh.castShadow = !o.noShadow; mesh.receiveShadow = true;
         if (o.invis) mesh.visible = false;
         if (o.semColisao) continue;
-        const c = W.addBox(x, y, z, w, h, d, o.yaw || 0, { ghost: !!o.grade, grade: !!o.grade, noCam: !!o.noCam, porta: o.porta });
+        const c = W.addBox(x, y, z, w, h, d, o.yaw || 0, { ghost: !!o.grade, grade: !!o.grade, noCam: !!o.noCam, porta: o.porta, mola: o.mola });
         c.mesh = mesh;
         if (o.grade) { c.ghost = false; c.grade = true; }
+        if (t === 'mover' && o.cabine) this.addCabine(mesh, w, h, d, o.cabine);
         if (t === 'mover') this.movers.push({ c, mesh, path: o.path, speed: o.vel || 2, wait: o.espera || 0.6, i: 0, t: 0, waitT: 0, pos: new THREE.Vector3(x, y, z), rot: o.gira || 0 });
         if (t === 'crate') { c.crate = true; c.mark = o.marca; this.crates.push({ c, mesh, o }); if (o.marca) { const s = add(new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.07, 4, 12), new THREE.MeshBasicMaterial({ color: 0xffd23f }))); s.rotation.x = Math.PI / 2; s.position.set(x, y + h / 2 + 0.02, z); c.markMesh = s; } }
       } else if (t === 'ramp') {
@@ -70,7 +76,7 @@ export class Levels {
         const [x, y0, z] = o.p; const r = o.r, h = o.h;
         const mat = track(lambert(o.c || '#bbbbbb', o.tex));
         const mesh = add(new THREE.Mesh(new THREE.CylinderGeometry(o.rTop ?? r, r, h, o.lados || 12), mat)); mesh.position.set(x, y0 + h / 2, z); mesh.castShadow = true; mesh.receiveShadow = true;
-        if (!o.semColisao) { const c = W.addCyl(x, y0, z, r, y0 + h); c.mesh = mesh; if (o.lily) { c.lily = true; this.lilies.push({ c, mesh, base: y0, h }); } }
+        if (!o.semColisao) { const c = W.addCyl(x, y0, z, r, y0 + h, { mola: o.mola }); c.mesh = mesh; if (o.lily) { c.lily = true; this.lilies.push({ c, mesh, base: y0, h }); } }
       } else if (t === 'arvore') {
         const [x, y, z] = o.p; const h = o.h || 6, kind = o.tipo || 'arvore';
         const tg = add(tree(kind, h, new THREE.Color(o.folha || '#2f9e44').getHex())); tg.position.set(x, y, z); tg.rotation.y = o.yaw || (x * 7 + z) % 6;
@@ -100,7 +106,7 @@ export class Levels {
       else if (t === 'raio') this.addRaio(o);
       else if (t === 'cocar') { const m = makeCocar(); m.position.set(...o.p); add(m); this.items.push({ type: 'vida', mesh: m, pos: new THREE.Vector3(...o.p), r: 0.8 }); }
       else if (t === 'poder') { const m = makePower(o.tipo); m.position.set(...o.p); add(m); this.items.push({ type: 'poder', kind: o.tipo, mesh: m, pos: new THREE.Vector3(...o.p), r: 0.9, respawn: 12, base: o }); }
-      else if (t === 'inimigo') { const e = makeEnemy(g, o); if (e) { this.enemies.push(e); if (o.kind === 'mapinguari') { this.boss = e; e.onDie = () => this.flag('chefe'); } } }
+      else if (t === 'inimigo') { const e = makeEnemy(g, o); if (e) { this.enemies.push(e); if (e.boss) { this.boss = e; e.onDie = () => this.flag('chefe'); } } }
       else if (t === 'npc') this.addNPC(o);
       else if (t === 'painel') this.addPanel(o);
       else if (t === 'gatilho') this.triggers.push({ ...o, min: o.p.map((v, i) => v - o.s[i] / 2), max: o.p.map((v, i) => v + o.s[i] / 2) });
@@ -110,6 +116,8 @@ export class Levels {
       else if (t === 'flor') { const m = add(new THREE.Mesh(new THREE.IcosahedronGeometry(o.r || 0.3, 0), track(lambert(o.c || '#ff4fa3')))); m.position.set(...o.p); }
       else if (t === 'pedra') { const m = add(new THREE.Mesh(new THREE.DodecahedronGeometry(o.r || 1, 0), track(lambert(o.c || '#8d8d8d')))); m.position.set(...o.p); m.castShadow = true; if (!o.semColisao) W.addCyl(o.p[0], o.p[1] - (o.r || 1), o.p[2], (o.r || 1) * 0.85, o.p[1] + (o.r || 1) * 0.75); }
       else if (t === 'cachoeira') this.addFall(o, track);
+      else if (t === 'guardasol') this.addGuardasol(o, track);
+      else if (t === 'cabo') { const a = new THREE.Vector3(...o.a), b = new THREE.Vector3(...o.b); const len = a.distanceTo(b); const m = add(new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, len, 4), new THREE.MeshBasicMaterial({ color: 0x222222 }))); m.position.copy(a).lerp(b, 0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); }
       else if (t === 'nuvem') { const m = add(new THREE.Mesh(new THREE.IcosahedronGeometry(o.r || 3, 0), new THREE.MeshLambertMaterial({ color: 0xffffff, flatShading: true }))); m.position.set(...o.p); m.scale.set(1.6, 0.6, 1); }
     }
     this.spawn = data.inicio; this.spawnYaw = data.inicioYaw || 0;
@@ -134,6 +142,26 @@ export class Levels {
       W.addBox(x, y - 0.15, z, w + 2, 0.3, d + 2, yaw);
       for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const st = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, o.palafita, 5), wall); st.position.set(sx * (w / 2 + 0.8), -o.palafita / 2, sz * (d / 2 + 0.8)); piv.add(st); }
     }
+  }
+  addCabine(mesh, w, h, d, cor) {
+    // bondinho: piso com colisão, estrutura e teto só de enfeite (o Tico anda dentro)
+    const red = new THREE.MeshLambertMaterial({ color: new THREE.Color(cor), flatShading: true });
+    const glass = new THREE.MeshLambertMaterial({ color: 0xbfe6ff, transparent: true, opacity: 0.25, depthWrite: false });
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.15, 2.2, 0.15), red); p.position.set(sx * (w / 2 - 0.1), h / 2 + 1.1, sz * (d / 2 - 0.1)); mesh.add(p); }
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(w + 0.2, 0.25, d + 0.2), red); roof.position.y = h / 2 + 2.3; mesh.add(roof);
+    for (const sz of [-1, 1]) { const g = new THREE.Mesh(new THREE.PlaneGeometry(w, 1.2), glass); g.position.set(0, h / 2 + 1.5, sz * d / 2); mesh.add(g); }
+    const hang = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.3, 0.12), new THREE.MeshLambertMaterial({ color: 0x333333 })); hang.position.y = h / 2 + 3.05; mesh.add(hang);
+  }
+  addGuardasol(o, track) {
+    // guarda-sol de praia: a lona é uma cama elástica
+    const [x, y, z] = o.p, h = o.h || 2.4, r = o.r || 1.4;
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, h, 5), track(lambert('#eeeeee'))); pole.position.set(x, y + h / 2, z); this.group.add(pole);
+    const cols = o.cores || ['#ef4444', '#ffffff'];
+    for (let i = 0; i < 8; i++) {
+      const seg = new THREE.Mesh(new THREE.ConeGeometry(r, 0.6, 8, 1, false, i / 8 * Math.PI * 2, Math.PI / 4), track(lambert(cols[i % cols.length])));
+      seg.position.set(x, y + h, z); seg.castShadow = true; this.group.add(seg);
+    }
+    this.game.world.addCyl(x, y + h - 0.3, z, r * 0.9, y + h + 0.15, { mola: o.mola ?? 15, noCam: true });
   }
   addFall(o, track) {
     const [x, y, z] = o.p, w = o.w || 6, h = o.h || 10;
@@ -295,8 +323,20 @@ export class Levels {
     for (const tr of this.triggers) {
       const p = pl.pos;
       const inside = p.x > tr.min[0] && p.x < tr.max[0] && p.y > tr.min[1] && p.y < tr.max[1] && p.z > tr.min[2] && p.z < tr.max[2];
-      if (inside && !tr.done) { tr.done = true; if (tr.flag) this.flag(tr.flag); if (tr.juba) g.emit('juba', { txt: tr.juba }); }
+      if (inside && !tr.done) {
+        tr.done = true; if (tr.flag) this.flag(tr.flag); if (tr.juba) g.emit('juba', { txt: tr.juba });
+        const cr = tr.cronometro;
+        if (cr && !this.timer && !this.flags[cr.flag]) { this.timer = { t: cr.seg, cr, min: cr.alvo.p.map((v, i) => v - cr.alvo.s[i] / 2), max: cr.alvo.p.map((v, i) => v + cr.alvo.s[i] / 2) }; g.emit('cronometro', { seg: cr.seg }); }
+      }
       if (tr.repete && !inside) tr.done = false;
+    }
+    // contra o relógio
+    if (this.timer) {
+      const tm = this.timer, p = pl.pos;
+      tm.t -= dt;
+      g.ui.objetivo(`⏱ ${Math.max(0, tm.t).toFixed(1)} s`);
+      if (p.x > tm.min[0] && p.x < tm.max[0] && p.y > tm.min[1] && p.y < tm.max[1] && p.z > tm.min[2] && p.z < tm.max[2]) { this.timer = null; this.flag(tm.cr.flag); g.restoreObjetivo(); }
+      else if (tm.t <= 0) { this.timer = null; g.restoreObjetivo(); g.emit('juba', { txt: 'O tempo acabou! Volta lá embaixo e tenta de novo.' }); }
     }
     // caixotes marcados (puzzle da pancada no chão)
     // fitinha do Bonfim brilha perto de segredo
@@ -311,14 +351,14 @@ export class Levels {
       const wp = r.caminho[n.wi];
       const dx = wp[0] - n.pos.x, dy = wp[1] - n.pos.y, dz = wp[2] - n.pos.z, d = Math.hypot(dx, dy, dz);
       const sp = r.vel * dt;
-      if (d < sp) { n.pos.set(...wp); n.wi++; if (n.wi >= r.caminho.length) { n.raceState = 'done'; g.emit('juba', { txt: 'O Curupira chegou primeiro! Fala com ele de novo para revanche.' }); g.emit('corrida', { venceu: false }); n.raceState = 'reset'; } }
+      if (d < sp) { n.pos.set(...wp); n.wi++; if (n.wi >= r.caminho.length) { n.raceState = 'done'; g.emit('juba', { txt: `${cap(rivalNome(n))} chegou primeiro! Fala com ele de novo para revanche.` }); g.emit('corrida', { venceu: false }); n.raceState = 'reset'; } }
       else { n.pos.x += dx / d * sp; n.pos.y += dy / d * sp; n.pos.z += dz / d * sp; n.mesh.rotation.y = Math.atan2(dx, dz); }
       n.mesh.position.copy(n.pos); n.mesh.position.y += Math.abs(Math.sin(g.time * 14)) * 0.15;
       // jogador chegou?
       const f = r.chegada;
       if (Math.hypot(pl.pos.x - f[0], pl.pos.z - f[2]) < 2.5 && Math.abs(pl.pos.y - f[1]) < 2.5) {
         n.raceState = 'won'; this.flag('corrida'); g.emit('corrida', { venceu: true });
-        g.emit('juba', { txt: 'Ganhamos do Curupira! Olha o Raio de Sol!' });
+        g.emit('juba', { txt: `Ganhamos ${rivalNome(n).replace(/^o /, 'do ')}! Olha o Raio de Sol!` });
       }
     } else if (n.raceState === 'reset') {
       n.pos.copy(n.home); n.mesh.position.copy(n.pos); n.raceState = 'idle';
@@ -326,7 +366,7 @@ export class Levels {
   }
   startRace(n) {
     if (n.raceState !== 'idle') return false;
-    n.raceState = 'run'; n.wi = 0; this.game.emit('corrida-inicio');
+    n.raceState = 'run'; n.wi = 0; this.game.emit('corrida-inicio', { rival: rivalNome(n) });
     // marca de chegada
     if (!this.finishMark) { const f = n.corrida.chegada; const m = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 2.5, 0.1, 20), new THREE.MeshBasicMaterial({ color: 0xffd23f, transparent: true, opacity: 0.5 })); m.position.set(f[0], f[1] + 0.05, f[2]); this.group.add(m); this.finishMark = m; }
     return true;

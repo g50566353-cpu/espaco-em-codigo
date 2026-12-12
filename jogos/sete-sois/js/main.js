@@ -78,6 +78,8 @@ class Game {
       case 'die': A.sfxPlay('morte'); this.dieT = d.fell ? 0.8 : 2.0; break;
       case 'splash': A.sfxPlay('splash'); this.puff(d, 0xbfe6ff, 10, 3); break;
       case 'grab': A.sfxPlay('grab'); break;
+      case 'mola': A.sfxPlay('mola'); this.puff(p.pos, 0xffffff, 5); break;
+      case 'cronometro': ui.toast('Valendo!', `${d.seg} segundos`, 1.4); A.sfxPlay('ok'); break;
       case 'stomp': A.sfxPlay('stomp'); break;
       case 'enemy-hit': A.sfxPlay('hit'); this.puff(d.pos, 0xffffff, 6); break;
       case 'enemy-die': this.puff(d.pos, 0xffe082, 12, 3); break;
@@ -87,14 +89,14 @@ class Game {
       case 'poder': A.sfxPlay('poder'); ui.juba(d.kind === 'pipa' ? 'Pipa! Segura o pulo caindo pra planar!' : 'Berimbau dourado! Ginga turbinada e ninguém te pega!', 3.5); break;
       case 'raio-aparece': A.sfxPlay('aparece'); ui.juba('Apareceu um Raio de Sol!', 3); this.puff(d.pos, 0xffd23f, 20, 4); break;
       case 'quebra': A.sfxPlay('quebra'); this.puff(d.pos, 0xb08850, 12, 4); break;
-      case 'boss-start': A.play('chefe'); ui.boss(d.nome, 1); ui.juba('É o Mapinguari! Espera ele bater no chão e ficar preso. Pula a onda de choque!', 5); break;
+      case 'boss-start': A.play('chefe'); ui.boss(d.nome, 1); ui.juba(d.dica || 'É o Mapinguari! Espera ele bater no chão e ficar preso. Pula a onda de choque!', 5); break;
       case 'boss-hit': ui.boss(null, d.hp / 3); this.shake = 0.3; break;
       case 'boss-die': ui.boss(null, 0); setTimeout(() => ui.boss(null, -1), 1500); A.play(this.levelData.musica); this.puff(d.pos, 0xffd23f, 30, 6); break;
       case 'slam': A.sfxPlay('slam'); this.shake = 0.5; break;
       case 'rugido': A.sfxPlay('rugido'); break;
       case 'juba': ui.juba(d.txt, 4); break;
       case 'boné': if (d.roubado) ui.juba('O Saci levou teu boné! Pega ele de volta!', 3.5); else ui.juba('Boné de volta, que alívio!', 2.5); break;
-      case 'corrida-inicio': ui.toast('Valendo!', 'Chegue antes do Curupira', 1.6); break;
+      case 'corrida-inicio': ui.toast('Valendo!', 'Chegue antes ' + (d && d.rival ? d.rival.replace(/^o /, 'do ') : 'dele'), 1.6); break;
       case 'corrida': break;
       case 'sapo': break;
     }
@@ -145,13 +147,15 @@ class Game {
     this.cam.snap(this.player);
     this.audio.play(data.musica || 'hub');
     this.ui.hudOn(true); this.ui.hud(); this.ui.boss(null, -1);
-    this.ui.objetivo(name !== 'hub' && data.missoes ? `${data.nome} — ${data.missoes[mission - 1].nome}` : '');
+    this.restoreObjetivo();
     this.ui.hide('loading');
     this.state = 'play'; this.raioT = 0; this.dieT = 0;
     this.resize();
     const dica = name !== 'hub' && data.missoes ? data.missoes[mission - 1].dica : data.dicaInicial;
     if (dica) setTimeout(() => this.ui.juba(dica, 5), 700);
   }
+
+  restoreObjetivo() { const d = this.levelData; this.ui.objetivo(this.levelName !== 'hub' && d.missoes ? `${d.nome} — ${d.missoes[this.mission - 1].nome}` : ''); }
 
   collectRaio(m) {
     const novo = this.save.setRaio(this.levelName, m);
@@ -246,6 +250,7 @@ class Game {
     s.vidas--;
     if (s.vidas < 0) { s.vidas = 4; this.save.write(); this.ui.toast('Fim de jogo', 'Voltando ao casarão…', 2.2); this.state = 'loading'; setTimeout(() => this.loadLevel('hub'), 2200); return; }
     this.save.write();
+    if (this.levels.timer) { this.levels.timer = null; this.restoreObjetivo(); }
     const p = this.player; p.spawn(this.levels.spawn, this.levels.spawnYaw); p.health = 8; p.capStolen = false; this.cam.snap(p); this.ui.hud();
     this.ui.toast(`Vidas: ${s.vidas}`, '', 1.2);
   }

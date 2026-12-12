@@ -256,5 +256,94 @@ class Mapinguari extends Enemy {
   touchPlayer(dx, dz) { if (this.mode === 'stuck') { const pl = this.game.player; const d = Math.hypot(dx, dz) || 1; pl.vel.x += dx / d * 3; pl.vel.z += dz / d * 3; return; } this.game.player.hurt(2, this.pos.x, this.pos.z); }
 }
 
-const KINDS = { sapo: Sapo, marimbondo: Marimbondo, assombracao: Assombracao, saci: Saci, mapinguari: Mapinguari };
+
+// Caranguejo: anda de lado na areia e belisca
+class Caranguejo extends Enemy {
+  constructor(g, d) {
+    super(g, d); this.r = 0.5; this.h = 0.55;
+    const shell = m(0xe2552d), dark = m(0x7a2410);
+    const body = mesh(new THREE.IcosahedronGeometry(0.42, 0), shell, 0, 0.32, 0); body.scale.set(1.3, 0.6, 1); this.root.add(body);
+    for (const s of [-1, 1]) {
+      const claw = mesh(new THREE.BoxGeometry(0.22, 0.18, 0.28), shell, s * 0.55, 0.38, 0.25); this.root.add(claw);
+      for (let i = 0; i < 3; i++) this.root.add(mesh(new THREE.BoxGeometry(0.3, 0.05, 0.05), dark, s * 0.5, 0.12, -0.15 + i * 0.15));
+      this.root.add(mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.2, 4), dark, s * 0.12, 0.55, 0.25));
+      this.root.add(mesh(new THREE.SphereGeometry(0.06, 5, 4), m(0x111111), s * 0.12, 0.66, 0.25));
+    }
+    this.side = 1; this.turnT = 2;
+  }
+  think(dt) {
+    const { dx, dz, d } = this.toPlayer();
+    this.turnT -= dt; if (this.turnT <= 0) { this.side = -this.side; this.turnT = 1.5 + Math.random(); }
+    let vx, vz, sp;
+    if (d < 8) { vx = dx / d; vz = dz / d; sp = 2.6; } else { vx = Math.cos(this.t * 0.3); vz = Math.sin(this.t * 0.3); sp = 1.4 * this.side; }
+    this.pos.x += vx * sp * dt; this.pos.z += vz * sp * dt;
+    this.yaw = Math.atan2(vx, vz) + Math.PI / 2; // de lado
+    this.physics(dt);
+    this.root.children[0].position.y = 0.32 + Math.abs(Math.sin(this.t * 14)) * 0.04;
+  }
+}
+
+// Chefe: Caranguejo-Rei. Dá investidas em linha reta; se bater numa pedra, vira de barriga pra cima.
+class CaranguejoRei extends Enemy {
+  constructor(g, d) {
+    super(g, d); this.r = 1.6; this.h = 1.7; this.hp = 3; this.coins = 0; this.stompable = false; this.boss = true; this.nome = 'Caranguejo-Rei';
+    const shell = m(0xd93b1f), dark = m(0x5c1a0a), gold = m(0xffd23f, 0x664400);
+    const body = new THREE.Group(); this.root.add(body); this.bodyG = body;
+    const sh = mesh(new THREE.IcosahedronGeometry(1.5, 1), shell, 0, 1.0, 0); sh.scale.set(1.35, 0.6, 1); body.add(sh);
+    for (let i = 0; i < 5; i++) body.add(mesh(new THREE.ConeGeometry(0.16, 0.4, 4), gold, -0.8 + i * 0.4, 1.95, -0.1)); // coroa
+    this.claws = [];
+    for (const s of [-1, 1]) {
+      const pv = new THREE.Group(); pv.position.set(s * 1.8, 1.0, 0.9); body.add(pv);
+      pv.add(mesh(new THREE.BoxGeometry(0.7, 0.55, 0.9), shell, 0, 0, 0.3));
+      const pinch = mesh(new THREE.BoxGeometry(0.25, 0.25, 0.6), shell, s * -0.2, 0.3, 0.7); pv.add(pinch);
+      this.claws.push(pv);
+      for (let i = 0; i < 3; i++) body.add(mesh(new THREE.BoxGeometry(1.0, 0.14, 0.14), dark, s * 1.7, 0.35, -0.7 + i * 0.4));
+      body.add(mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.5, 5), dark, s * 0.4, 1.55, 1.0));
+      body.add(mesh(new THREE.SphereGeometry(0.16, 6, 5), m(0x111111), s * 0.4, 1.85, 1.0));
+    }
+    this.mode = 'walk'; this.mt = 0; this.active = false; this.dir = new THREE.Vector3();
+  }
+  think(dt) {
+    const { dx, dz, d } = this.toPlayer(); const pl = this.game.player;
+    if (!this.active) { if (d < 14 && Math.abs(pl.pos.y - this.pos.y) < 3) { this.active = true; this.game.emit('boss-start', { nome: this.nome, dica: 'É o Caranguejo-Rei! Fique na frente de uma pedra: quando ele investir e bater, vira de barriga pra cima!' }); } else { this.physics(dt); return; } }
+    this.mt += dt;
+    const fury = 3 - this.hp;
+    if (this.mode === 'walk') {
+      this.yaw += (Math.atan2(dx, dz) - this.yaw) * Math.min(1, dt * 3);
+      const side = Math.sin(this.t * 1.5) * 2.4; // anda de lado, encarando o Tico
+      this.pos.x += Math.cos(this.yaw) * side * dt; this.pos.z -= Math.sin(this.yaw) * side * dt;
+      this.claws.forEach((c, i) => c.rotation.x = Math.sin(this.t * 6 + i) * 0.3);
+      if (this.mt > 2.2 - fury * 0.4) { this.mode = 'aim'; this.mt = 0; this.game.emit('rugido'); }
+    } else if (this.mode === 'aim') {
+      this.yaw += (Math.atan2(dx, dz) - this.yaw) * Math.min(1, dt * 6);
+      this.claws.forEach(c => c.rotation.x = -1.2 + Math.sin(this.t * 30) * 0.15);
+      if (this.mt > 0.9) { this.mode = 'charge'; this.mt = 0; this.dir.set(Math.sin(this.yaw), 0, Math.cos(this.yaw)); }
+    } else if (this.mode === 'charge') {
+      const sp = 11 + fury * 2;
+      const hit = this.game.world.raycast(new THREE.Vector3(this.pos.x, this.pos.y + 0.7, this.pos.z), this.dir, this.r + 0.4);
+      if (hit < this.r + 0.4 && this.mt > 0.1) { this.mode = 'flip'; this.mt = 0; this.game.emit('slam', { pos: this.pos.clone() }); this.game.emit('juba', { txt: 'Virou de barriga pra cima! Bate nele agora!' }); }
+      else { this.pos.addScaledVector(this.dir, sp * dt); this.game.puff(this.pos, 0xf3e2b5, 1, 1.5); }
+      if (this.mt > 2.2) { this.mode = 'walk'; this.mt = 0; }
+    } else if (this.mode === 'flip') {
+      const k = Math.min(1, this.mt / 0.3); this.bodyG.rotation.z = Math.PI * k; this.bodyG.position.y = 1.9 * k;
+      this.claws.forEach((c, i) => c.rotation.x = Math.sin(this.t * 18 + i) * 0.6);
+      if (this.mt > 3.0) { this.mode = 'recover'; this.mt = 0; }
+    } else if (this.mode === 'recover' || this.mode === 'hurt') {
+      const k = Math.min(1, this.mt / 0.4); this.bodyG.rotation.z = Math.PI * (1 - k); this.bodyG.position.y = 1.9 * (1 - k);
+      if (this.mt > 0.6) { this.mode = 'walk'; this.mt = 0; }
+    }
+    this.physics(dt);
+  }
+  hit(dmg, kind) {
+    if (this.mode !== 'flip') { if (this.hitCD <= 0) { this.hitCD = 0.4; this.game.emit('bonk'); } return false; }
+    if (this.hitCD > 0) return false;
+    this.hitCD = 0.5; this.hp -= 1; this.mode = 'hurt'; this.mt = 0;
+    this.game.emit('boss-hit', { hp: this.hp });
+    if (this.hp <= 0) { this.die(); this.game.emit('boss-die', { nome: this.nome, pos: this.pos.clone() }); }
+    return true;
+  }
+  touchPlayer(dx, dz) { if (this.mode === 'flip' || this.mode === 'hurt') return; this.game.player.hurt(this.mode === 'charge' ? 2 : 1, this.pos.x, this.pos.z); }
+}
+
+const KINDS = { sapo: Sapo, marimbondo: Marimbondo, assombracao: Assombracao, saci: Saci, mapinguari: Mapinguari, caranguejo: Caranguejo, caranguejoRei: CaranguejoRei };
 export function makeEnemy(game, d) { const K = KINDS[d.kind]; return K ? new K(game, d) : null; }

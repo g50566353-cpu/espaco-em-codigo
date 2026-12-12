@@ -77,6 +77,7 @@ export class UI {
     $('dbgHub').onclick = () => this.warp('hub');
     $('dbgTreino').onclick = () => this.warp('treino');
     $('dbgAma').onclick = () => this.warp('amazonia');
+    $('dbgRio').onclick = () => this.warp('rio');
     $('dbgRaio').onclick = () => { const g = this.game; if (!g.save.data) return; const l = g.save.level(g.levelName || 'treino'); const i = l.indexOf(false); if (i >= 0) g.save.setRaio(g.levelName || 'treino', i + 1); this.hud(); };
     $('dbgRaioAll').onclick = () => { const g = this.game; if (!g.save.data || !g.levelName) return; for (let i = 1; i <= 7; i++) g.save.setRaio(g.levelName, i); this.hud(); };
     $('dialog').addEventListener('pointerdown', () => this.dialogNext());

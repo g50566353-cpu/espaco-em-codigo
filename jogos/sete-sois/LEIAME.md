@@ -35,7 +35,7 @@ Teclado: WASD move, Espaço pula, Shift agacha, J ou clique ginga, mouse ou seta
 Q recentra, Z troca o zoom, E fala, Esc pausa, F1 abre a depuração (voar, ver colisões, pular de fase).
 Controle (Gamepad API) e toque (joystick virtual e botões) também funcionam.
 
-## Situação (entrega da Fase A e da Fase B enxuta)
+## Situação (Fase A, Fase B enxuta e a fase do Rio de Janeiro)
 
 Feito:
 - Movimento completo do Tico, com teste automático em 60 Hz: pulo de altura variável (2,0 m cheio, 0,5 m toque),
@@ -48,16 +48,24 @@ Feito:
   terraço pela ladeira, moradores com dicas e cor que volta conforme os Raios.
 - Floresta Amazônica completa com 7 missões: Mapinguari, 8 fitinhas, 100 moedas, topo da Sumaúma,
   corrida com o Curupira, segredo atrás da cachoeira e caixotes do ribeirinho.
-- Inimigos: sapo-cururu, marimbondo, assombração cinza, Saci (rouba o boné). Curupira é aliado.
+- Rio de Janeiro completo com 7 missões num mapa aberto (o painel no hub abre com 3 Raios):
+  1. Topo do Pão de Açúcar: subir o morro da Urca pelas pedras e pegar o bondinho (plataforma móvel com cabine).
+  2. Corrida com o Surfista: do posto de salva-vidas até o último quiosque da orla.
+  3. Escadaria Contra o Relógio: tapete dourado no pé da escadaria colorida, 22 s até o mirante.
+  4. O Caranguejo-Rei: chefe que investe de lado; fica de barriga para cima quando bate nas pedras.
+  5. Oito Fitinhas na Orla. 6. Cem Moedas do Calçadão. 7. Segredo: pular do bondinho na pedra no meio do caminho.
+  Praia, mar, calçadão com ondas pretas e brancas, quiosques, coqueiros, guarda-sóis que são camas elásticas
+  (segurar o pulo joga mais alto), morro com casinhas coloridas em terraços e samba original na trilha.
+- Inimigos: caranguejo, Caranguejo-Rei, sapo-cururu, marimbondo, assombração cinza, Saci (rouba o boné). Curupira é aliado.
 - Poderes: pipa (planar) e berimbau dourado. Vida extra: cocar dourado.
 - HUD de sol com 8 pedaços, moedas, Raios, vidas, fitinhas, fôlego, barra do chefe e dicas do Juba.
 - Menus, 3 slots, abertura em cordel com xilogravuras, seleção de missão, pausa, opções, roupas desbloqueáveis,
   créditos e menu de depuração.
 
 Falta:
-- Fases 2 a 10 e as fases bônus (os painéis já estão no hub, marcados "Em construção").
+- Fases 3 a 10 e as fases bônus (os painéis já estão no hub, marcados "Em construção").
 - Boitatá, os três encontros com a Cuca, o castelo e a festa do final.
-- Poderes Chinelo de Ferro e Abadá Fantasma; Iara, Boto, Mula sem cabeça, Capelobo, caranguejos e morcegos.
+- Poderes Chinelo de Ferro e Abadá Fantasma; Iara, Boto, Mula sem cabeça, Capelobo e morcegos.
 - Porão do casarão, câmeras fixas usadas nas salas (o sistema existe, nenhuma fase usa ainda).
 - Otimização para celular (juntar a geometria estática para reduzir as chamadas de desenho).
 - Teste de desempenho em aparelho real: o teste automático roda sem GPU.

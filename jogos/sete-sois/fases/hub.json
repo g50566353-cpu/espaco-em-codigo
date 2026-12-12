@@ -29,6 +29,14 @@
     -16
    ],
    "yaw": 0
+  },
+  "rio": {
+   "p": [
+    26,
+    0.1,
+    -1.5
+   ],
+   "yaw": 0
   }
  },
  "dicasLugar": [
@@ -1048,13 +1056,18 @@
     -4.8
    ],
    "yaw": 0,
-   "fase": "",
+   "fase": "rio",
    "titulo": "Rio de Janeiro",
    "precisa": 3,
    "icone": "🏖️",
-   "emBreve": true,
+   "emBreve": false,
    "w": 2.8,
-   "h": 3.5
+   "h": 3.5,
+   "cores": [
+    "#1d4ed8",
+    "#facc15",
+    "#16a34a"
+   ]
   },
   {
    "t": "painel",
@@ -1070,7 +1083,8 @@
    "icone": "🎭",
    "emBreve": true,
    "w": 2.8,
-   "h": 3.5
+   "h": 3.5,
+   "cores": null
   },
   {
    "t": "painel",
@@ -1086,7 +1100,8 @@
    "icone": "🏜️",
    "emBreve": true,
    "w": 2.8,
-   "h": 3.5
+   "h": 3.5,
+   "cores": null
   },
   {
    "t": "painel",
@@ -1102,7 +1117,8 @@
    "icone": "💧",
    "emBreve": true,
    "w": 2.8,
-   "h": 3.5
+   "h": 3.5,
+   "cores": null
   },
   {
    "t": "painel",

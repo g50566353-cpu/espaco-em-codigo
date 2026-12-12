@@ -231,7 +231,7 @@ export class Player {
   stAir(dt, input, w) {
     // altura variável: soltou o pulo subindo = corta
     if (!input.held.jump && this.vel.y > 0 && !this.cutDone && this.airKind !== 'long' && this.airKind !== 'wall' && this.airKind !== 'back') {
-      this.vel.y *= 0.45; this.cutDone = true;
+      this.vel.y *= this.airKind === 'mola' ? 0.72 : 0.45; this.cutDone = true;
     }
     const hsMax = this.airKind === 'long' ? Math.max(9.5, Math.hypot(this.vel.x, this.vel.z)) : RUN;
     const tx = w.x * hsMax, tz = w.z * hsMax;
@@ -475,6 +475,11 @@ export class Player {
     else if (st === 'dead') { this.vel.set(0, 0, 0); }
     else if (st === 'swim') { }
     else if (st === 'attack') { this.state = 'ground'; }
+    else if (c && c.mola && st !== 'dead') {
+      // cama elástica (guarda-sol, tambor): devolve o pulo, mais alto se segurar
+      this.state = 'air'; this.airKind = 'mola'; this.cutDone = false; this.vel.y = c.mola; this.ground = null; this.lastGround = -1e9;
+      this.game.emit('mola'); return;
+    }
     else {
       this.state = 'ground';
       if (this.airKind === 'long' || this.airKind === 'back' || this.airKind === 'triple') { this.vel.x *= 0.35; this.vel.z *= 0.35; this.chain = 0; }

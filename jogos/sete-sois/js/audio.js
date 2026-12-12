@@ -8,6 +8,7 @@ const TRACKS = {
   titulo: { bpm: 104, root: 62, scale: [0, 2, 4, 5, 7, 9, 11], style: 'samba', prog: [0, 5, 3, 4] },
   hub: { bpm: 96, root: 62, scale: [0, 2, 4, 5, 7, 9, 11], style: 'choro', prog: [0, 3, 4, 0, 5, 1, 4, 0] },
   amazonia: { bpm: 80, root: 57, scale: [0, 3, 5, 7, 10], style: 'mata', prog: [0, 0, 5, 3] },
+  rio: { bpm: 100, root: 64, scale: [0, 2, 4, 5, 7, 9, 11], style: 'samba', prog: [0, 3, 1, 4, 0, 5, 1, 4] },
   treino: { bpm: 112, root: 60, scale: [0, 2, 4, 5, 7, 9, 10], style: 'baiao', prog: [0, 3, 4, 0] },
   chefe: { bpm: 126, root: 55, scale: [0, 1, 4, 5, 7, 8, 10], style: 'maracatu', prog: [0, 1, 0, 5] },
 };
@@ -181,6 +182,7 @@ export class Audio {
       case 'ok': this.tone(660, t, 0.08, 'square', 0.1, this.sfx); this.tone(990, t + 0.06, 0.12, 'square', 0.1, this.sfx); break;
       case 'slam': sweep(90, 30, 0.6, 'sine', 0.8); this.noise(t, 0.5, 0.6, 300, 0.5, 'lowpass', this.sfx); break;
       case 'rugido': sweep(160, 70, 0.7, 'sawtooth', 0.25); break;
+      case 'mola': sweep(220, 660, 0.18, 'sine', 0.25); this.noise(t, 0.08, 0.2, 300, 1, 'lowpass', this.sfx); break;
       case 'grab': this.noise(t, 0.05, 0.2, 2500, 2, 'bandpass', this.sfx); break;
       case 'quebra': this.noise(t, 0.2, 0.5, 900, 0.8, 'bandpass', this.sfx); break;
       case 'vida': [0, 4, 7, 12].forEach((n, i) => this.tone(NOTE(76 + n), t + i * 0.1, 0.3, 'triangle', 0.15, this.sfx)); break;

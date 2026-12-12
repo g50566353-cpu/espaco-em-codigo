@@ -59,7 +59,7 @@ def hub():
     f = Fase(nome='Casarão dos Sete Sóis', musica='hub', ceu='#9fd8ff', neblina='#cfe9ff', fogNear=50, fogFar=160,
              inicio=[0, 0.1, 12], inicioYaw=PI, killY=-20,
              dicaInicial='Esse é o casarão! Pula dentro dos painéis de azulejo pra entrar nas fases.',
-             saidas={'treino': {'p': [-17, 0.1, 4], 'yaw': PI / 2}, 'amazonia': {'p': [-10, 0.1, -16], 'yaw': 0}},
+             saidas={'treino': {'p': [-17, 0.1, 4], 'yaw': PI / 2}, 'amazonia': {'p': [-10, 0.1, -16], 'yaw': 0}, 'rio': {'p': [26, 0.1, -1.5], 'yaw': 0}},
              dicasLugar=[
                  {'p': [-17, 0, 4], 'r': 5, 'txt': 'A Sala de Treino é ótima pra praticar os pulos do Tico!'},
                  {'p': [17, 0, 0], 'r': 5, 'txt': 'Esse portão abre com 1 Raio de Sol. Tem mais fases do outro lado!'},
@@ -127,7 +127,9 @@ def hub():
                 ('Pantanal', 30, '🐊'), ('Sertão e Caatinga', 40, '🌵'), ('Fernando de Noronha', 50, '🐢'), ('Brasília', 50, '🏛️'), ('Serra Gaúcha', 50, '🌲')]
     for i, (nome, need, ic) in enumerate(proximas[:4]):
         x = 26 + i * 4.5
-        f.add('painel', p=[x, 0, -4.8], yaw=0, fase='', titulo=nome, precisa=need, icone=ic, emBreve=True, w=2.8, h=3.5)
+        pronta = {'Rio de Janeiro': 'rio'}.get(nome)
+        f.add('painel', p=[x, 0, -4.8], yaw=0, fase=pronta or '', titulo=nome, precisa=need, icone=ic, emBreve=not pronta, w=2.8, h=3.5,
+              cores=['#1d4ed8', '#facc15', '#16a34a'] if pronta else None)
     for i, (nome, need, ic) in enumerate(proximas[4:8]):
         x = 26 + i * 4.5
         f.add('painel', p=[x, 0, 4.8], yaw=PI, fase='', titulo=nome, precisa=need, icone=ic, emBreve=True, w=2.8, h=3.5)
@@ -386,5 +388,164 @@ def amazonia():
     f.save('amazonia')
 
 
+# ======================================================================
+# RIO DE JANEIRO — praia, calçadão, escadaria colorida, morros e bondinho
+# ======================================================================
+def rio():
+    f = Fase(nome='Rio de Janeiro', musica='rio', ceu='#7cc8ff', neblina='#bfe4ff', fogNear=60, fogFar=230, sol='#fff3d1', chaoLuz='#c9a96b',
+             inicio=[0, 0.15, 5], inicioYaw=PI, killY=-20,
+             missoes=[
+                 {'nome': 'Topo do Pão de Açúcar', 'tipo': 'topo', 'dica': 'Suba o morro da Urca pelas pedras e pegue o bondinho até o pico grande no mar.', 'inicio': [16, 0.1, 22], 'inicioYaw': PI * 0.75},
+                 {'nome': 'Corrida com o Surfista', 'tipo': 'corrida', 'dica': 'Fale com o surfista no posto de salva-vidas e chegue primeiro no quiosque do outro lado da praia.', 'inicio': [36, 0.1, -6], 'inicioYaw': PI},
+                 {'nome': 'Escadaria Contra o Relógio', 'tipo': 'cronometro', 'dica': 'Pise no tapete dourado no pé da escadaria colorida e chegue ao mirante antes do tempo acabar.'},
+                 {'nome': 'O Caranguejo-Rei', 'tipo': 'chefe', 'dica': 'O Caranguejo-Rei vive na ponta leste da praia. Faça ele bater nas pedras!'},
+                 {'nome': 'Oito Fitinhas na Orla', 'tipo': 'fitas', 'dica': 'Ache as 8 fitinhas: na areia, no mar, nos quiosques e na escadaria.'},
+                 {'nome': 'Cem Moedas do Calçadão', 'tipo': 'moedas', 'dica': 'Junte 100 moedas. Os guarda-sóis jogam o Tico lá pra cima!'},
+                 {'nome': 'Pedra no Meio do Caminho', 'tipo': 'segredo', 'dica': 'Do bondinho dá pra ver uma pedra no meio do caminho... a fitinha no pulso brilha perto de segredos.', 'inicio': [16, 0.1, 22], 'inicioYaw': PI * 0.75},
+             ],
+             dicasLugar=[
+                 {'p': [0, 0, -8], 'r': 5, 'txt': 'Pula em cima do guarda-sol! Ele joga a gente lá pra cima.'},
+                 {'p': [-22, 0, 10], 'r': 4, 'txt': 'A escadaria colorida sobe até o mirante do morro.'},
+                 {'p': [25, 10, 35], 'r': 5, 'txt': 'O bondinho! Entra nele e espera ele sair.'},
+                 {'p': [25, 0, -10], 'r': 9, 'txt': 'Que caranguejo enorme! Fica na frente das pedras pra ele bater nelas.'},
+             ])
+    areia, calc, rua, mar = '#f2dca4', '#f5f5f5', '#8a8f98', '#1f8fd6'
+    # mar (sul), praia, calçadão, rua e terreno da cidade
+    f.blk(-62, 62, -7, -5, -62, -20, '#d9c58f', tex='areia', tile=4)
+    f.add('agua', a=[-62, -62], b=[62, -20], y=-0.4, fundo=-5, c=mar)
+    f.blk(-62, 62, -5, 0, -20, 2, areia, tex='areia', tile=3)
+    f.blk(-62, 62, -5, 0.05, 2, 8, calc, tex='calcadao', tile=3)
+    f.blk(-62, 62, -5, 0, 8, 62, '#9bbf6a', tex='grama', tile=3)
+    f.blk(-62, 62, 0, 0.02, 9, 13, rua, semColisao=True, noShadow=True)
+    for p, s in [([0, 10, 63], [130, 40, 1]), ([0, 10, -63], [130, 40, 1]), ([63, 10, 0], [1, 40, 130]), ([-63, 10, 0], [1, 40, 130])]:
+        f.box(p, s, '#000', invis=True, noCam=True)
+    # quiosques no calçadão (o telhado é plataforma)
+    for x in (-45, -15, 15, 45):
+        f.blk(x - 1.5, x + 1.5, 0.05, 2.4, 3.5, 6.5, '#2e8b57')
+        f.blk(x - 2.2, x + 2.2, 2.4, 2.7, 2.8, 7.2, '#f8fafc')
+        f.add('placa', p=[x + 2.6, 0.05, 3.2], texto='Água de coco\nMate gelado', yaw=PI)
+    # coqueiros na orla
+    for i, x in enumerate(range(-58, 62, 12)):
+        f.add('arvore', p=[x + 4, 0.05, 7.6], h=7 + (i % 3), tipo='palmeira', folha='#2f9e44')
+    # guarda-sóis (camas elásticas) na areia
+    cores = [['#ef4444', '#ffffff'], ['#facc15', '#16a34a'], ['#2563eb', '#ffffff'], ['#f97316', '#fde047'], ['#ec4899', '#ffffff']]
+    for i, (x, z) in enumerate([(-50, -8), (-36, -13), (-28, -6), (-8, -12), (0, -7), (8, -14), (-55, -15), (52, -14), (40, -3)]):
+        f.add('guardasol', p=[x, 0, z], h=2.4, r=1.5, cores=cores[i % len(cores)])
+        f.add('linhaMoedas', a=[x, 4.5, z], b=[x, 7.5, z], n=3) if i % 2 == 0 else None
+    # posto de salva-vidas (início da corrida)
+    f.blk(34, 38, 0, 3.0, -11, -8, '#f8fafc')
+    f.blk(33.6, 38.4, 3.0, 3.3, -11.4, -7.6, '#ef4444')
+    f.add('npc', kind='surfista', nome='Kaique, o surfista', curto='o Kaique', p=[36, 0, -6.5], yaw=PI, roupa='#0ea5e9', pele='#8d5a3b',
+          fala=['E aí, parceiro! Tá vendo aquele quiosque lá no fim da praia, depois do último guarda-sol?', 'Aposto que chego lá primeiro, correndo na areia mesmo!', 'Valeu! Já!'],
+          corrida={'vel': 6.6, 'caminho': [[30, 0, -9], [0, 0, -10], [-30, 0, -10], [-45, 0, -3], [-45, 0.05, 1.5]], 'chegada': [-45, 0.05, 1.5]})
+    f.add('raio', p=[-45, 4.0, 5], missao=2, aparece='corrida')
+    # ARENA do Caranguejo-Rei (leste da praia) com pedras
+    for x, z, r in [(18, -6, 1.3), (30, -16, 1.4), (26, -4, 1.1), (16, -16, 1.2), (32, -8, 1.2)]:
+        f.add('pedra', p=[x, 0.6, z], r=r, c='#5b5b5b')
+    f.add('inimigo', kind='caranguejoRei', p=[24, 0, -11], range=11)
+    f.add('raio', p=[24, 1.6, -11], missao=4, aparece='chefe')
+    # ESCADARIA COLORIDA (3 lances) até o mirante
+    cor_degrau = ['#ef4444', '#f97316', '#facc15', '#22c55e', '#06b6d4', '#3b82f6', '#a855f7', '#ec4899']
+    n = 13
+    for i in range(n):           # lance 1: sobe para +z em x -24..-20
+        top = 0.3 * (i + 1); z0 = 14 + 0.8 * i
+        f.blk(-24, -20, 0, top, z0, z0 + 0.8, cor_degrau[i % 8], tex='azulejo' if i % 4 == 3 else None, tile=0.8)
+    f.blk(-24, -14, 0, 3.9, 24.4, 27.4, '#f5d0a9')                      # patamar 1
+    for i in range(n):           # lance 2: sobe para -z em x -18..-14
+        top = 3.9 + 0.3 * (i + 1); z1 = 24.4 - 0.8 * i
+        f.blk(-18, -14, 0, top, z1 - 0.8, z1, cor_degrau[(i + 3) % 8], tex='azulejo' if i % 4 == 1 else None, tile=0.8)
+    f.blk(-18, -8, 0, 7.8, 11, 14, '#f5d0a9')                           # patamar 2
+    for i in range(n):           # lance 3: sobe para +z em x -12..-8
+        top = 7.8 + 0.3 * (i + 1); z0 = 14 + 0.8 * i
+        f.blk(-12, -8, 0, top, z0, z0 + 0.8, cor_degrau[(i + 5) % 8], tex='azulejo' if i % 4 == 2 else None, tile=0.8)
+    f.blk(-14, -2, 0, 11.7, 24.4, 31, '#e9c46a')                        # mirante
+    f.blk(-14, -2, 11.7, 12.5, 30.6, 31, '#7a5230', semColisao=True)
+    f.add('placa', p=[-8, 11.7, 29.5], texto='Mirante do Morro', yaw=PI)
+    f.box([-22, 0.06, 12.4], [4, 0.04, 2.4], '#ffd23f', semColisao=True, noShadow=True)
+    f.add('gatilho', p=[-22, 1, 12.4], s=[4, 2, 2.4], repete=True,
+          cronometro={'seg': 22, 'flag': 'escadaria', 'alvo': {'p': [-8, 13, 27.5], 's': [12, 3, 7]}})
+    f.add('raio', p=[-5, 13.4, 28], missao=3, aparece='escadaria')
+    f.add('linhaMoedas', a=[-22, 1, 15], b=[-22, 4.4, 24], n=5)
+    f.add('linhaMoedas', a=[-16, 4.6, 23], b=[-16, 8.2, 15], n=5)
+    f.add('linhaMoedas', a=[-10, 8.6, 15], b=[-10, 12.2, 24], n=5)
+    # morro atrás do mirante: casinhas coloridas em terraços (as lajes são plataformas)
+    f.blk(-44, 0, 0, 6, 31, 62, '#a3b86b', tex='grama')
+    f.blk(-44, -16, 6, 11, 44, 62, '#95ab5f', tex='grama')
+    f.add('ramp', p=[-22, 6, 39], s=[4, 5, 10], c='#c08457', tex='pedra', yaw=0)   # ladeira até o terraço de cima
+    casas = ['#f87171', '#fbbf24', '#34d399', '#60a5fa', '#c084fc', '#f472b6', '#fb923c', '#a3e635']
+    import random
+    rnd = random.Random(21)
+    for i in range(16):
+        x = rnd.uniform(-41, -4); z = rnd.uniform(33, 59)
+        base = 11 if (x < -16 and z > 44) else 6
+        if (base == 6 and x < -15 and z > 42) or (-28 < x < -16 and z < 47):
+            continue
+        w, d, h = rnd.choice([3, 3.5, 4]), rnd.choice([3, 3.5]), rnd.choice([2.6, 3.0, 3.4])
+        f.blk(x - w / 2, x + w / 2, base, base + h, z - d / 2, z + d / 2, casas[i % len(casas)])
+        f.blk(x - w / 2 + 0.6, x - w / 2 + 1.5, base, base + 1.8, z - d / 2 - 0.05, z - d / 2, '#3b2414', semColisao=True)
+    f.add('inimigo', kind='saci', p=[-24, 6, 40], range=10)
+    f.add('npc', kind='moradora', nome='Dona Glória', p=[-6, 11.7, 26], yaw=PI, roupa='#f472b6', pele='#6b4226', lenco='#facc15',
+          fala=['Ô, meu anjo, que vista bonita daqui do mirante, né?', 'Lá no mar é o Pão de Açúcar. O bondinho sai do morro da Urca, à direita.', 'Dizem que tem uma pedra no meio do caminho do bondinho, com um brilho esquisito...'])
+    # MORRO DA URCA: degraus de pedra até a estação do bondinho (topo y = 10)
+    ux, uz = 26, 36
+    f.add('cyl', p=[ux, 0, uz], r=10, h=3.3, c='#7d7568', lados=12)
+    f.add('cyl', p=[ux, 3.3, uz], r=8, h=3.3, c='#857d70', lados=12)
+    f.add('cyl', p=[ux, 6.6, uz], r=6, h=3.4, c='#8d8577', lados=12)
+    for x, y, z in [(14.5, 1.2, 31), (14.6, 2.4, 33.4), (17.6, 4.9, 33.2), (19.6, 8.3, 33.4)]:   # pedras-degrau (cada uma ~1,5 m acima)
+        f.box([x, y / 2, z], [1.8, y, 1.8], '#6d6150')
+    for a in range(0, 360, 45):
+        f.add('arvore', p=[round(ux + math.cos(math.radians(a)) * 9, 1), 3.3, round(uz + math.sin(math.radians(a)) * 9, 1)], h=3, tipo='arvore', folha='#3f7d20')
+    f.blk(ux - 3, ux + 3, 10, 10.3, uz - 3, uz + 3, '#d6d3d1')          # estação da Urca
+    f.add('placa', p=[ux + 2, 10.3, uz + 2], texto='Bondinho\nUrca ↔ Pão', yaw=PI)
+    # PÃO DE AÇÚCAR no mar (topo y = 28)
+    px, pz = 44, -42
+    for r, y0, h in [(10, -5, 9), (8, 4, 8), (6, 12, 8), (4.2, 20, 8)]:
+        f.add('cyl', p=[px, y0, pz], r=r, h=h, c='#8c8478', lados=14, rTop=r * 0.85)
+    f.blk(px - 2.5, px + 2.5, 28, 28.3, pz - 2.5, pz + 2.5, '#d6d3d1')   # estação do Pão
+    f.add('raio', p=[px, 29.9, pz], missao=1)
+    f.add('anelMoedas', p=[px, 29, pz], r=2, n=6)
+    # bondinho: vai da Urca ao Pão, para 3 s em cada estação
+    sa, sb = [ux, 10.15, uz - 4.2], [px, 28.15, pz + 4.2]
+    f.add('mover', p=sa, s=[3, 0.3, 2.4], c='#d62828', path=[sa, sb], vel=4.2, espera=3, cabine='#d62828')
+    f.add('cabo', a=[ux, 13.6, uz - 4.2], b=[px, 31.6, pz + 4.2])
+    # pedra no meio do caminho (missão 7): fica 4 m abaixo do cabo
+    mx, my, mz = ux + (px - ux) * 0.5, 10.15 + 18 * 0.5 - 4, (uz - 4.2) + ((pz + 4.2) - (uz - 4.2)) * 0.5
+    f.add('cyl', p=[mx, 0, mz], r=2.3, rTop=2.1, h=my, c='#6d6150', lados=9)   # coluna de pedra que sobe da areia
+    f.add('raio', p=[mx, my + 1.4, mz], missao=7, secreto=True)
+    f.add('cocar', p=[mx + 1.2, my + 0.6, mz + 1.2])
+    # prédios ao fundo (leste da cidade)
+    for i, x in enumerate(range(0, 60, 9)):
+        h = 8 + (i * 5) % 11
+        if abs(x - ux) < 13: continue
+        f.blk(x, x + 6, 0, h, 52, 60, ['#e5e7eb', '#fde68a', '#bfdbfe', '#fecaca'][i % 4])
+    # nuvens
+    for x, y, z in [(-40, 34, -50), (10, 40, -55), (50, 38, 20), (-20, 36, 50)]:
+        f.add('nuvem', p=[x, y, z], r=5)
+    # FITINHAS (missão 5)
+    for p in [[-15, 3.4, 5], [0, 5.5, -7], [-19, 4.6, 25.9], [-13, 8.6, 12.5], [10, -3.5, -30], [36, 4.0, -9.5], [ux, 11.2, uz], [-30, 12.5, 52]]:
+        f.add('fita', p=p)
+    f.add('raio', p=[0, 1.6, -2], missao=5, aparece='fitas')
+    # CEM MOEDAS (missão 6)
+    f.add('raio', p=[6, 1.6, -2], missao=6, aparece='cem')
+    f.add('linhaMoedas', a=[-55, 0.8, 5], b=[55, 0.8, 5], n=20)
+    f.add('anelMoedas', p=[-20, 0.8, -12], r=3, n=8)
+    f.add('anelMoedas', p=[12, 0.8, -6], r=2.5, n=6)
+    f.add('linhaMoedas', a=[-40, -3.5, -26], b=[20, -3.5, -26], n=8)
+    f.add('anelMoedas', p=[-25, 6.8, 48], r=2.5, n=6)
+    f.add('linhaMoedas', a=[ux - 9.5, 3.9, uz], b=[ux, 3.9, uz - 9.5], n=4)
+    for x in (-45, -15, 15, 45):
+        f.add('moeda', p=[x, 3.4, 5], v=5)
+    f.add('moeda', p=[-58, 0.8, -18], v=10)
+    # INIMIGOS da orla
+    for p in [[-40, 0, -16], [-12, 0, -16], [6, 0, -18], [48, 0, -6], [-52, 0, -4]]:
+        f.add('inimigo', kind='caranguejo', p=p, range=7)
+    for p in [[-30, 6, 36], [36, 0, 30]]:
+        f.add('inimigo', kind='marimbondo', p=p, range=7)
+    f.add('inimigo', kind='assombracao', p=[30, 0, 20], range=8)
+    f.add('npc', kind='vendedor', nome='Seu Bené do mate', p=[-18, 0.05, 6.6], yaw=PI, roupa='#facc15', chapeu='#1f2937',
+          fala=['Ó o mate! Ó o biscoito! Hoje é por conta da casa, que a cor voltou pra praia!', 'Pula nos guarda-sóis, menino. Lá de cima dá pra pegar as moedas que o vento levou.'])
+    f.save('rio')
+
+
 if __name__ == '__main__':
-    hub(); treino(); amazonia()
+    hub(); treino(); amazonia(); rio()
