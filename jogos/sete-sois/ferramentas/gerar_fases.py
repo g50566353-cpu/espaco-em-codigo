@@ -413,6 +413,7 @@ def rio():
     # mar (sul), praia, calçadão, rua e terreno da cidade
     f.blk(-62, 62, -7, -5, -62, -20, '#d9c58f', tex='areia', tile=4)
     f.add('agua', a=[-62, -62], b=[62, -20], y=-0.4, fundo=-5, c=mar)
+    f.add('ramp', p=[0, -5, -24], s=[124, 5, 8], c='#e6cf94', tex='areia', tile=3, yaw=0)   # a areia desce mar adentro
     f.blk(-62, 62, -5, 0, -20, 2, areia, tex='areia', tile=3)
     f.blk(-62, 62, -5, 0.05, 2, 8, calc, tex='calcadao', tile=3)
     f.blk(-62, 62, -5, 0, 8, 62, '#9bbf6a', tex='grama', tile=3)
@@ -458,7 +459,7 @@ def rio():
     for i in range(n):           # lance 3: sobe para +z em x -12..-8
         top = 7.8 + 0.3 * (i + 1); z0 = 14 + 0.8 * i
         f.blk(-12, -8, 0, top, z0, z0 + 0.8, cor_degrau[(i + 5) % 8], tex='azulejo' if i % 4 == 2 else None, tile=0.8)
-    f.blk(-14, -2, 0, 11.7, 24.4, 31, '#e9c46a')                        # mirante
+    f.blk(-14, -2, 0, 11.7, 24.4, 31, '#e8c27a', tex='pedra', tile=1.5)   # mirante
     f.blk(-14, -2, 11.7, 12.5, 30.6, 31, '#7a5230', semColisao=True)
     f.add('placa', p=[-8, 11.7, 29.5], texto='Mirante do Morro', yaw=PI)
     f.box([-22, 0.06, 12.4], [4, 0.04, 2.4], '#ffd23f', semColisao=True, noShadow=True)
@@ -488,9 +489,9 @@ def rio():
           fala=['Ô, meu anjo, que vista bonita daqui do mirante, né?', 'Lá no mar é o Pão de Açúcar. O bondinho sai do morro da Urca, à direita.', 'Dizem que tem uma pedra no meio do caminho do bondinho, com um brilho esquisito...'])
     # MORRO DA URCA: degraus de pedra até a estação do bondinho (topo y = 10)
     ux, uz = 26, 36
-    f.add('cyl', p=[ux, 0, uz], r=10, h=3.3, c='#7d7568', lados=12)
-    f.add('cyl', p=[ux, 3.3, uz], r=8, h=3.3, c='#857d70', lados=12)
-    f.add('cyl', p=[ux, 6.6, uz], r=6, h=3.4, c='#8d8577', lados=12)
+    f.add('cyl', p=[ux, 0, uz], r=10, h=3.3, c='#a89c88', lados=16)
+    f.add('cyl', p=[ux, 3.3, uz], r=8, h=3.3, c='#b0a48f', lados=16)
+    f.add('cyl', p=[ux, 6.6, uz], r=6, h=3.4, c='#b8ac97', lados=16)
     for x, y, z in [(14.5, 1.2, 31), (14.6, 2.4, 33.4), (17.6, 4.9, 33.2), (19.6, 8.3, 33.4)]:   # pedras-degrau (cada uma ~1,5 m acima)
         f.box([x, y / 2, z], [1.8, y, 1.8], '#6d6150')
     for a in range(0, 360, 45):
@@ -499,8 +500,10 @@ def rio():
     f.add('placa', p=[ux + 2, 10.3, uz + 2], texto='Bondinho\nUrca ↔ Pão', yaw=PI)
     # PÃO DE AÇÚCAR no mar (topo y = 28)
     px, pz = 44, -42
-    for r, y0, h in [(10, -5, 9), (8, 4, 8), (6, 12, 8), (4.2, 20, 8)]:
-        f.add('cyl', p=[px, y0, pz], r=r, h=h, c='#8c8478', lados=14, rTop=r * 0.85)
+    for r, y0, h in [(10, -5, 9), (8, 4, 8), (6, 12, 8), (4.0, 20, 8)]:   # colisão em degraus, invisível
+        f.add('cyl', p=[px, y0, pz], r=r, h=h, c='#8c8478', lados=14, invis=True)
+    f.add('morro', p=[px, -5, pz], c='#8a8174', mata='#3f7d20', nMata=34,
+          perfil=[[12, 0], [11, 5], [10, 9], [9, 12.5], [8, 17], [6.9, 20.5], [5.6, 25], [4.6, 29], [3.9, 32.4], [3.0, 33], [0, 33.05]])
     f.blk(px - 2.5, px + 2.5, 28, 28.3, pz - 2.5, pz + 2.5, '#d6d3d1')   # estação do Pão
     f.add('raio', p=[px, 29.9, pz], missao=1)
     f.add('anelMoedas', p=[px, 29, pz], r=2, n=6)
@@ -510,7 +513,9 @@ def rio():
     f.add('cabo', a=[ux, 13.6, uz - 4.2], b=[px, 31.6, pz + 4.2])
     # pedra no meio do caminho (missão 7): fica 4 m abaixo do cabo
     mx, my, mz = ux + (px - ux) * 0.5, 10.15 + 18 * 0.5 - 4, (uz - 4.2) + ((pz + 4.2) - (uz - 4.2)) * 0.5
-    f.add('cyl', p=[mx, 0, mz], r=2.3, rTop=2.1, h=my, c='#6d6150', lados=9)   # coluna de pedra que sobe da areia
+    f.add('cyl', p=[mx, 0, mz], r=2.3, rTop=2.1, h=my, c='#6d6150', lados=9, invis=True)   # coluna de pedra que sobe da areia
+    f.add('morro', p=[mx, 0, mz], c='#9a8f80', lados=11, mata='#4d8a2a', nMata=7,
+          perfil=[[3.0, 0], [2.7, 3], [2.5, 7], [2.35, 11], [2.25, my - 0.4], [2.0, my], [0, my + 0.02]])
     f.add('raio', p=[mx, my + 1.4, mz], missao=7, secreto=True)
     f.add('cocar', p=[mx + 1.2, my + 0.6, mz + 1.2])
     # prédios ao fundo (leste da cidade)

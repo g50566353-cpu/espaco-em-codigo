@@ -27,7 +27,7 @@ export class Levels {
     const g = this.game;
     if (this.group) { g.scene.remove(this.group); this.group.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
     for (const e of this.enemies) { g.scene.remove(e.root); if (e.ringM) g.scene.remove(e.ringM); }
-    this.items = []; this.enemies = []; this.npcs = []; this.movers = []; this.panels = []; this.lilies = []; this.crates = []; this.triggers = []; this.colorMats = []; this.anim = [];
+    this.items = []; this.enemies = []; this.npcs = []; this.movers = []; this.panels = []; this.lilies = []; this.crates = []; this.triggers = []; this.colorMats = []; this.anim = []; this.tufos = [];
     g.world.clear(); g.cam.zones = [];
   }
 
@@ -36,7 +36,7 @@ export class Levels {
     this.clear();
     this.data = data; this.mission = mission;
     const grp = new THREE.Group(); this.group = grp; g.scene.add(grp);
-    g.scene.background = new THREE.Color(data.ceu || '#8fd3ff');
+    g.scene.background = new THREE.Color(data.neblina || data.ceu || '#8fd3ff'); if (g.sky) g.sky.setColors(data.ceu || '#8fd3ff', data.neblina || data.ceu || '#bfe4ff');
     g.scene.fog = new THREE.Fog(data.neblina || data.ceu || '#8fd3ff', data.fogNear || 40, data.fogFar || 140);
     g.sun.color.set(data.sol || '#fff4d6'); g.hemi.color.set(data.ceu || '#8fd3ff'); g.hemi.groundColor.set(data.chaoLuz || '#6b5a3a');
     W.killY = data.killY ?? -25;
@@ -75,8 +75,9 @@ export class Levels {
       } else if (t === 'cyl') {
         const [x, y0, z] = o.p; const r = o.r, h = o.h;
         const mat = track(lambert(o.c || '#bbbbbb', o.tex));
-        const mesh = add(new THREE.Mesh(new THREE.CylinderGeometry(o.rTop ?? r, r, h, o.lados || 12), mat)); mesh.position.set(x, y0 + h / 2, z); mesh.castShadow = true; mesh.receiveShadow = true;
-        if (!o.semColisao) { const c = W.addCyl(x, y0, z, r, y0 + h, { mola: o.mola }); c.mesh = mesh; if (o.lily) { c.lily = true; this.lilies.push({ c, mesh, base: y0, h }); } }
+        if (mat.map) { mat.map = mat.map.clone(); mat.map.needsUpdate = true; mat.map.repeat.set(Math.max(1, Math.round(Math.PI * r / (o.tile || 1.5))), Math.max(1, h / (o.tile || 1.5))); }
+        const mesh = add(new THREE.Mesh(new THREE.CylinderGeometry(o.rTop ?? r, r, h, o.lados || 12), mat)); mesh.position.set(x, y0 + h / 2, z); mesh.castShadow = true; mesh.receiveShadow = true; if (o.invis) mesh.visible = false;
+        if (!o.semColisao) { const c = W.addCyl(x, y0, z, (o.rTop ?? r) < r ? o.rTop + (r - o.rTop) * 0.3 : r, y0 + h, { mola: o.mola }); c.mesh = mesh; if (o.lily) { c.lily = true; this.lilies.push({ c, mesh, base: y0, h }); } }
       } else if (t === 'arvore') {
         const [x, y, z] = o.p; const h = o.h || 6, kind = o.tipo || 'arvore';
         const tg = add(tree(kind, h, new THREE.Color(o.folha || '#2f9e44').getHex())); tg.position.set(x, y, z); tg.rotation.y = o.yaw || (x * 7 + z) % 6;
@@ -86,7 +87,7 @@ export class Levels {
         if (o.copa) W.addCyl(x, y + h - 0.2, z, o.copa, y + h + 0.6, { noCam: true });
       } else if (t === 'agua') {
         const [x0, z0] = o.a, [x1, z1] = o.b;
-        const mat = new THREE.MeshLambertMaterial({ color: new THREE.Color(o.c || '#2b8fd6'), transparent: true, opacity: 0.72, map: TEX.agua(), depthWrite: false });
+        const mat = new THREE.MeshPhongMaterial({ color: new THREE.Color(o.c || '#2b8fd6'), specular: 0xcfe8ff, shininess: 70, transparent: true, opacity: 0.78, map: TEX.agua(), depthWrite: false });
         mat.map = mat.map.clone(); mat.map.needsUpdate = true; mat.map.repeat.set(Math.abs(x1 - x0) / 6, Math.abs(z1 - z0) / 6);
         track(mat);
         const mesh = add(new THREE.Mesh(new THREE.PlaneGeometry(Math.abs(x1 - x0), Math.abs(z1 - z0)), mat));
@@ -118,8 +119,21 @@ export class Levels {
       else if (t === 'cachoeira') this.addFall(o, track);
       else if (t === 'guardasol') this.addGuardasol(o, track);
       else if (t === 'cabo') { const a = new THREE.Vector3(...o.a), b = new THREE.Vector3(...o.b); const len = a.distanceTo(b); const m = add(new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, len, 4), new THREE.MeshBasicMaterial({ color: 0x222222 }))); m.position.copy(a).lerp(b, 0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); }
-      else if (t === 'nuvem') { const m = add(new THREE.Mesh(new THREE.IcosahedronGeometry(o.r || 3, 0), new THREE.MeshLambertMaterial({ color: 0xffffff, flatShading: true }))); m.position.set(...o.p); m.scale.set(1.6, 0.6, 1); }
+      else if (t === 'nuvem') {
+        // nuvem fofa: bolotas brancas que se sobrepõem, base achatada
+        const r = o.r || 3, cg = new THREE.Group(); cg.position.set(...o.p); add(cg);
+        const cm = new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0xdde8f5, emissiveIntensity: 0.35, flatShading: true });
+        const seed = Math.abs(o.p[0] * 7 + o.p[2] * 13);
+        for (let i = 0; i < 6; i++) {
+          const a = (seed + i * 2.1) % 6.28, d = i ? r * (0.55 + (i % 3) * 0.2) : 0, rr = r * (i ? 0.55 + ((seed + i) % 4) * 0.08 : 0.85);
+          const b = new THREE.Mesh(new THREE.IcosahedronGeometry(rr, 1), cm);
+          b.position.set(Math.cos(a) * d * 1.4, i ? rr * 0.15 : rr * 0.25, Math.sin(a) * d * 0.7); b.scale.y = 0.7; cg.add(b);
+        }
+        this.anim.push({ cloud: cg, x0: o.p[0], sp: 0.3 + (seed % 5) * 0.08 });
+      }
+      else if (t === 'morro') this.addMorro(o, track);
     }
+    this.addTufos(data, W);
     this.spawn = data.inicio; this.spawnYaw = data.inicioYaw || 0;
     if (mission && data.missoes) { const ms = data.missoes[mission - 1]; if (ms && ms.inicio) { this.spawn = ms.inicio; this.spawnYaw = ms.inicioYaw || 0; } }
     // raio da missão ativa ganha destaque; raios coletados ficam translúcidos (SM64 permite pegar de novo)
@@ -292,7 +306,7 @@ export class Levels {
       l.c.bottom = ny; l.c.top = ny + l.h; l.c.delta = [0, dy, 0];
       l.mesh.position.y = ny + l.h / 2;
     }
-    for (const a of this.anim) { if (a.water) { a.water.map.offset.x = t * 0.02; a.water.map.offset.y = t * 0.03; } if (a.fall) a.fall.map.offset.y = t * 1.5; }
+    for (const a of this.anim) { if (a.cloud) { a.cloud.position.x = a.x0 + Math.sin(t * 0.02 * a.sp) * 12; continue; } if (a.water) { a.water.map.offset.x = t * 0.02; a.water.map.offset.y = t * 0.03; } if (a.fall) a.fall.map.offset.y = t * 1.5; }
     // itens
     for (let i = this.items.length - 1; i >= 0; i--) {
       const it = this.items[i];
@@ -411,6 +425,69 @@ export class Levels {
     }
   }
 
+  // morro de pedra arredondado (só visual): perfil girado, com a superfície levemente irregular
+  addMorro(o, track) {
+    const [x, y0, z] = o.p, pts = o.perfil.map(([r, h]) => new THREE.Vector2(r, h));
+    const geo = new THREE.LatheGeometry(pts, o.lados || 18);
+    const pos = geo.attributes.position, v = new THREE.Vector3();
+    for (let i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i); const rr = Math.hypot(v.x, v.z);
+      if (rr > 0.5 && v.y > 0.2 && v.y < o.perfil[o.perfil.length - 1][1] - 0.3) {
+        const n = 1 + 0.06 * Math.sin(v.y * 1.7 + Math.atan2(v.z, v.x) * 5) + 0.04 * Math.sin(v.y * 4.3 + Math.atan2(v.z, v.x) * 11);
+        pos.setXYZ(i, v.x * n, v.y, v.z * n);
+      }
+    }
+    geo.computeVertexNormals();
+    const mat = track(lambert(o.c || '#8c8478', o.tex));
+    const mesh = new THREE.Mesh(geo, mat); mesh.position.set(x, y0, z); mesh.castShadow = true; mesh.receiveShadow = true; this.group.add(mesh);
+    if (o.mata) {   // mata atlântica pelas encostas
+      const lm = track(lambert(o.mata, 'folha'));
+      for (let i = 0; i < (o.nMata || 26); i++) {
+        const k = (i * 0.7548777 + 0.13) % 1, a = i * 2.39996 + k * 1.3, seg = o.perfil.length - 2;
+        const j = Math.min(seg, Math.floor(k * seg)), f = k * seg - j, [r0, h0] = o.perfil[j], [r1, h1] = o.perfil[j + 1];
+        const rr = r0 + (r1 - r0) * f, hh = h0 + (h1 - h0) * f;
+        const b = new THREE.Mesh(new THREE.IcosahedronGeometry(0.9 + (i % 3) * 0.35, 0), lm);
+        b.position.set(x + Math.cos(a) * rr * 0.98, y0 + hh, z + Math.sin(a) * rr * 0.98); b.scale.y = 0.75; this.group.add(b);
+      }
+    }
+  }
+
+  // tufos de capim e florzinhas sobre os chãos de grama: um InstancedMesh só (uma chamada de desenho)
+  addTufos(data, W) {
+    const areas = data.objetos.filter(o => o.t === 'box' && o.tex === 'grama' && !o.yaw && o.s && o.s[0] * o.s[2] > 20);
+    if (!areas.length) return;
+    const cobre = data.objetos.filter(o => o.t === 'box' && (o.semColisao || o.invis === undefined && o.tex !== 'grama') && !o.yaw && o.s && o.s[1] < 1.5 && o.p[1] - o.s[1] / 2 > -0.5);
+    let seed = 12345; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const tot = areas.reduce((a, o) => a + o.s[0] * o.s[2], 0), N = Math.min(1600, Math.round(tot * 0.12));
+    const geo = new THREE.ConeGeometry(0.09, 0.42, 3); geo.translate(0, 0.21, 0);
+    const mat = new THREE.MeshLambertMaterial({ flatShading: true });
+    const im = new THREE.InstancedMesh(geo, mat, N * 3); im.receiveShadow = true;
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3(), ps = new THREE.Vector3(), col = new THREE.Color();
+    const verdes = ['#4f9e32', '#5cb83a', '#3f8a2a', '#6cc444'], flores = ['#ffd23f', '#ff6fa8', '#ffffff', '#b583ff'];
+    const fgeo = new THREE.IcosahedronGeometry(0.11, 0); fgeo.translate(0, 0.38, 0);
+    const fl = new THREE.InstancedMesh(fgeo, new THREE.MeshLambertMaterial({ flatShading: true, emissive: 0x222222 }), Math.ceil(N * 0.2)); let kf = 0;
+    let k = 0;
+    for (let i = 0; i < N * 4 && k < N * 3 - 3; i++) {
+      let r = rnd() * tot, o = areas[0]; for (const a of areas) { r -= a.s[0] * a.s[2]; if (r <= 0) { o = a; break; } }
+      const x = o.p[0] + (rnd() - 0.5) * o.s[0] * 0.96, z = o.p[2] + (rnd() - 0.5) * o.s[2] * 0.96, top = o.p[1] + o.s[1] / 2;
+      const gb = W.groundBelow(x, z, top + 0.6, 0.05); if (!gb.c || Math.abs(gb.y - top) > 0.02) continue;
+      if (cobre.some(b => Math.abs(x - b.p[0]) < b.s[0] / 2 + 0.3 && Math.abs(z - b.p[2]) < b.s[2] / 2 + 0.3 && b.p[1] + b.s[1] / 2 >= top - 0.05)) continue;   // rua, tapete, trilha
+      const flor = rnd() < 0.12, base = verdes[Math.floor(rnd() * 4)];
+      if (flor && kf < fl.count) { ps.set(x, top, z); q.identity(); sc.set(1, 0.9 + rnd() * 0.4, 1); fl.setMatrixAt(kf, m4.compose(ps, q, sc)); fl.setColorAt(kf, col.set(flores[Math.floor(rnd() * 4)])); kf++; }
+      for (let j = 0; j < 3; j++) {
+        ps.set(x + (rnd() - 0.5) * 0.25, top, z + (rnd() - 0.5) * 0.25);
+        e.set((rnd() - 0.5) * 0.5, rnd() * 6.3, (rnd() - 0.5) * 0.5); q.setFromEuler(e);
+        const h = 0.6 + rnd() * 0.8; sc.set(1, h, 1);
+        im.setMatrixAt(k, m4.compose(ps, q, sc)); im.setColorAt(k, col.set(base).offsetHSL(0, 0, (rnd() - 0.5) * 0.08)); k++;
+      }
+    }
+    im.count = k; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true;
+    fl.count = kf; fl.instanceMatrix.needsUpdate = true; if (fl.instanceColor) fl.instanceColor.needsUpdate = true;
+    this.group.add(im); if (kf) this.group.add(fl);
+    // guarda as cores para o casarão cinza ir ganhando cor junto com o resto
+    for (const m of [im, fl]) if (m.instanceColor) this.tufos.push({ m, base: Float32Array.from(m.instanceColor.array) });
+  }
+
   colorize(f) {
     // o mundo ganha cor conforme os Sóis voltam (0 = cinza, 1 = cor total)
     const gray = new THREE.Color();
@@ -418,6 +495,11 @@ export class Levels {
       const l = base.r * 0.3 + base.g * 0.59 + base.b * 0.11;
       gray.setRGB(l, l, l);
       m.color.copy(gray).lerp(base, f);
+    }
+    for (const { m, base } of this.tufos || []) {
+      const a = m.instanceColor.array;
+      for (let i = 0; i < a.length; i += 3) { const l = base[i] * 0.3 + base[i + 1] * 0.59 + base[i + 2] * 0.11; for (let c = 0; c < 3; c++) a[i + c] = l + (base[i + c] - l) * f; }
+      m.instanceColor.needsUpdate = true;
     }
   }
 }

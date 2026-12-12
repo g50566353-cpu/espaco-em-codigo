@@ -7,7 +7,7 @@ function canvasTex(key, size, draw) {
   const c = document.createElement('canvas'); c.width = c.height = size;
   const g = c.getContext('2d'); draw(g, size);
   const t = new THREE.CanvasTexture(c);
-  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.NearestFilter; t.minFilter = THREE.LinearMipMapLinearFilter;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipMapLinearFilter; t.anisotropy = 8;
   t.colorSpace = THREE.SRGBColorSpace;
   cache[key] = t; return t;
 }
@@ -22,7 +22,11 @@ function noise(g, s, base, var_, n = 400) {
 }
 
 export const TEX = {
-  grama: () => canvasTex('grama', 64, (g, s) => { noise(g, s, '#ffffff', 0.18, 500); }),
+  grama: () => canvasTex('grama', 128, (g, s) => {
+    noise(g, s, '#ffffff', 0.16, 1400);
+    g.strokeStyle = 'rgba(0,60,0,0.16)'; g.lineWidth = 1;   // fiapos de capim
+    for (let i = 0; i < 160; i++) { const x = Math.random() * s, y = Math.random() * s; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (Math.random() - 0.5) * 3, y - 3 - Math.random() * 3); g.stroke(); }
+  }),
   pedra: () => canvasTex('pedra', 64, (g, s) => {
     g.fillStyle = '#ffffff'; g.fillRect(0, 0, s, s);
     g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 2;
@@ -33,7 +37,7 @@ export const TEX = {
     g.fillStyle = '#ffffff'; g.fillRect(0, 0, s, s);
     for (let y = 0; y < s; y += 8) { g.fillStyle = `rgba(0,0,0,${0.08 + (y / 8 % 2) * 0.08})`; g.fillRect(0, y, s, 8); g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(0, y, s, 1); }
   }),
-  areia: () => canvasTex('areia', 64, (g, s) => noise(g, s, '#ffffff', 0.12, 700)),
+  areia: () => canvasTex('areia', 128, (g, s) => { noise(g, s, '#ffffff', 0.1, 2600); g.fillStyle = 'rgba(160,120,60,0.12)'; for (let i = 0; i < 40; i++) { g.beginPath(); g.ellipse(Math.random() * s, Math.random() * s, 6 + Math.random() * 10, 2, 0, 0, 6.3); g.fill(); } }),
   azulejo: () => canvasTex('azulejo', 64, (g, s) => {
     g.fillStyle = '#f4f1e8'; g.fillRect(0, 0, s, s);
     g.fillStyle = '#1d4ed8';
@@ -47,12 +51,15 @@ export const TEX = {
       g.strokeStyle = 'rgba(29,78,216,0.5)'; g.strokeRect(x + 0.5, y + 0.5, q - 1, q - 1);
     }
   }),
-  calcadao: () => canvasTex('calcadao', 64, (g, s) => {
-    g.fillStyle = '#f5f5f5'; g.fillRect(0, 0, s, s); g.fillStyle = '#111';
+  calcadao: () => canvasTex('calcadao', 256, (g, s) => {
+    // pedra portuguesa: fundo claro e onda preta, com os rejuntes das pedrinhas
+    g.fillStyle = '#f2efe8'; g.fillRect(0, 0, s, s); g.fillStyle = '#1b1b1b';
     g.beginPath(); g.moveTo(0, s * 0.3);
-    for (let x = 0; x <= s; x += 4) g.lineTo(x, s * 0.3 + Math.sin(x / s * Math.PI * 2) * s * 0.18);
-    for (let x = s; x >= 0; x -= 4) g.lineTo(x, s * 0.62 + Math.sin(x / s * Math.PI * 2) * s * 0.18);
+    for (let x = 0; x <= s; x += 2) g.lineTo(x, s * 0.3 + Math.sin(x / s * Math.PI * 2) * s * 0.18);
+    for (let x = s; x >= 0; x -= 2) g.lineTo(x, s * 0.62 + Math.sin(x / s * Math.PI * 2) * s * 0.18);
     g.fill();
+    g.strokeStyle = 'rgba(120,110,100,0.35)'; g.lineWidth = 1;
+    for (let y = 0; y < s; y += 8) for (let x = (y / 8) % 2 ? 4 : 0; x < s; x += 8) g.strokeRect(x + 0.5 + (Math.random() - 0.5), y + 0.5, 7, 7);
   }),
   folha: () => canvasTex('folha', 32, (g, s) => noise(g, s, '#ffffff', 0.3, 200)),
   agua: () => canvasTex('agua', 64, (g, s) => {

@@ -59,6 +59,9 @@ Feito:
 - Inimigos: caranguejo, Caranguejo-Rei, sapo-cururu, marimbondo, assombração cinza, Saci (rouba o boné). Curupira é aliado.
 - Poderes: pipa (planar) e berimbau dourado. Vida extra: cocar dourado.
 - HUD de sol com 8 pedaços, moedas, Raios, vidas, fitinhas, fôlego, barra do chefe e dicas do Juba.
+- Visual: céu em degradê com sol, nuvens fofas que andam devagar, água com brilho, tufos de capim e florzinhas
+  (um só desenho por fase), texturas mais nítidas (calçadão em pedra portuguesa), Pão de Açúcar de pedra
+  arredondada com mata nas encostas e sombra macia na qualidade alta.
 - Menus, 3 slots, abertura em cordel com xilogravuras, seleção de missão, pausa, opções, roupas desbloqueáveis,
   créditos e menu de depuração.
 
