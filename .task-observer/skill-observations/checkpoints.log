@@ -191,3 +191,4 @@
 2026-12-14 12:39 loaded task-observer — 4 open observations
 2026-12-14 12:39 [espaco-em-codigo] session-start scan: files=24 parsed=24 principles=0
 2026-12-14 12:50:04 [espaco-em-codigo] tarefa 'Entre dentro do jogo e encontre os erros' (commit 5897501): none logged — no user correction; incident: session-start scan piped through head after compaction, restates observation 0011 (same rule, same shape), not a new entry
+2026-12-14 13:05:02 [espaco-em-codigo] tarefa 'Edita esse video' (vídeo de cabelo, entregue): none logged — no user correction, no denial or workaround
