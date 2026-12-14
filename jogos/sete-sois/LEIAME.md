@@ -20,9 +20,9 @@ Depois abra `http://localhost:8000` nesta pasta.
 | `js/physics.js` | colisão própria: caixas giradas, rampas, cilindros, água, mastros, raio da câmera |
 | `js/player.js` | o Tico e o Juba: modelo, estados de movimento e animação |
 | `js/camera.js` | câmera orbital com colisão, recentrar, 3 zooms e zonas de câmera fixa |
-| `js/enemies.js` | sapo-cururu, marimbondo, assombração, Saci e o chefe Mapinguari |
+| `js/enemies.js` | sapo-cururu, marimbondo, assombração, Saci, caranguejo e os chefes Mapinguari, Caranguejo-Rei e Boneco Gigante |
 | `js/levels.js` | monta a fase a partir do JSON: itens, NPCs, painéis, missões |
-| `js/audio.js` | trilhas procedurais (choro, baião, samba, maracatu, mata) e efeitos |
+| `js/audio.js` | trilhas procedurais (choro, baião, samba, frevo, maracatu, mata) e efeitos |
 | `js/ui.js` | menus, slots, abertura em cordel, HUD, Juba, diálogo, depuração |
 | `js/save.js` | salvamento automático em localStorage, 3 slots |
 | `fases/*.json` | as fases (editáveis à mão) |
@@ -35,7 +35,7 @@ Teclado: WASD move, Espaço pula, Shift agacha, J ou clique ginga, mouse ou seta
 Q recentra, Z troca o zoom, E fala, Esc pausa, F1 abre a depuração (voar, ver colisões, pular de fase).
 Controle (Gamepad API) e toque (joystick virtual e botões) também funcionam.
 
-## Situação (Fase A, Fase B enxuta e a fase do Rio de Janeiro)
+## Situação (Fase A, Fase B enxuta, Rio de Janeiro e Carnaval)
 
 Feito:
 - Movimento completo do Tico, com teste automático em 60 Hz: pulo de altura variável (2,0 m cheio, 0,5 m toque),
@@ -56,7 +56,17 @@ Feito:
   5. Oito Fitinhas na Orla. 6. Cem Moedas do Calçadão. 7. Segredo: pular do bondinho na pedra no meio do caminho.
   Praia, mar, calçadão com ondas pretas e brancas, quiosques, coqueiros, guarda-sóis que são camas elásticas
   (segurar o pulo joga mais alto), morro com casinhas coloridas em terraços e samba original na trilha.
-- Inimigos: caranguejo, Caranguejo-Rei, sapo-cururu, marimbondo, assombração cinza, Saci (rouba o boné). Curupira é aliado.
+- Carnaval completo com 7 missões (o painel no hub abre com 8 Raios): carnaval de rua com praça do coreto,
+  avenida, casario colorido, ladeira até o Alto da Sé e o Largo do Boneco Gigante.
+  1. Topo do Alto da Sé: subir a ladeira e a torre do sino pelos degraus de madeira em volta dela.
+  2. Corrida do Passista: do pé da ladeira até a porta da igreja lá no alto.
+  3. Sombrinhas Contra o Relógio: tapete dourado, tambor e três sombrinhas de frevo (camas elásticas), 10 s até o alto da Torre do Som.
+  4. O Boneco Gigante: chefe que rodopia com os braços abertos; tonto, senta no chão e toma pisão na cabeça ou ginga.
+  5. Oito Fitinhas da Folia. 6. Cem Moedas da Folia (o trio elétrico passa por uma linha de moedas).
+  7. Segredo: atravessar o casario pelos telhados até um mirante escondido.
+  Trio elétrico é uma plataforma móvel que anda pela avenida (embarque no palanque; do palco dá para pular no camarote).
+  Frevo original na trilha.
+- Inimigos: caranguejo, Caranguejo-Rei, Boneco Gigante, sapo-cururu, marimbondo, assombração cinza, Saci (rouba o boné). Curupira é aliado.
 - Poderes: pipa (planar) e berimbau dourado. Vida extra: cocar dourado.
 - HUD de sol com 8 pedaços, moedas, Raios, vidas, fitinhas, fôlego, barra do chefe e dicas do Juba.
 - Visual: céu em degradê com sol, nuvens fofas que andam devagar, água com brilho, tufos de capim e florzinhas

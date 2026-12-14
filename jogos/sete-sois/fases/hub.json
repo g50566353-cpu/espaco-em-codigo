@@ -37,6 +37,14 @@
     -1.5
    ],
    "yaw": 0
+  },
+  "carnaval": {
+   "p": [
+    30.5,
+    0.1,
+    -1.5
+   ],
+   "yaw": 0
   }
  },
  "dicasLugar": [
@@ -1096,14 +1104,19 @@
     -4.8
    ],
    "yaw": 0,
-   "fase": "",
+   "fase": "carnaval",
    "titulo": "Carnaval",
    "precisa": 8,
    "icone": "🎭",
-   "emBreve": true,
+   "emBreve": false,
    "w": 2.8,
    "h": 3.5,
-   "cores": null
+   "cores": [
+    "#a855f7",
+    "#facc15",
+    "#ec4899",
+    "#22c55e"
+   ]
   },
   {
    "t": "painel",
@@ -1287,7 +1300,7 @@
    "chapeu": "#1f2937",
    "fala": [
     "Esse portão só abre pra quem trouxer um Raio de Sol.",
-    "Do outro lado ficam os painéis das regiões do Brasil: a Amazônia e o Rio de Janeiro já estão abertos. Os outros ainda estão sendo pintados!"
+    "Do outro lado ficam os painéis das regiões do Brasil: a Amazônia, o Rio de Janeiro e o Carnaval já estão abertos. Os outros ainda estão sendo pintados!"
    ]
   },
   {

@@ -10,6 +10,7 @@ const TRACKS = {
   amazonia: { bpm: 80, root: 57, scale: [0, 3, 5, 7, 10], style: 'mata', prog: [0, 0, 5, 3] },
   rio: { bpm: 100, root: 64, scale: [0, 2, 4, 5, 7, 9, 11], style: 'samba', prog: [0, 3, 1, 4, 0, 5, 1, 4] },
   treino: { bpm: 112, root: 60, scale: [0, 2, 4, 5, 7, 9, 10], style: 'baiao', prog: [0, 3, 4, 0] },
+  carnaval: { bpm: 140, root: 62, scale: [0, 2, 4, 5, 7, 9, 11], style: 'frevo', prog: [0, 4, 0, 4, 3, 0, 4, 0] },
   chefe: { bpm: 126, root: 55, scale: [0, 1, 4, 5, 7, 8, 10], style: 'maracatu', prog: [0, 1, 0, 5] },
 };
 // silêncio em WAV para destravar o som no iPhone com a chave de silêncio (observação 0009)
@@ -77,6 +78,11 @@ export class Audio {
       if ([0, 3, 6, 8, 10, 12, 14].includes(s)) this.drum('alfaia', t, s === 0 ? 1 : 0.6);
       if ([0, 2, 3, 5, 6, 8, 10, 11, 13, 14].includes(s)) this.drum('gongue', t, s % 4 === 0 ? 0.35 : 0.2, s % 4 === 0 ? 0 : 1);
       if (s % 2) this.drum('caixa', t, 0.2);
+    } else if (st === 'frevo') {
+      // frevo: surdo marcando, caixa repicando nas semicolcheias e pandeiro no contratempo
+      if (s === 0 || s === 8) this.drum('surdo', t, s === 0 ? 1 : 0.8);
+      if (s % 2 === 1 || s === 4 || s === 12) this.drum('caixa', t, s % 4 === 3 ? 0.32 : 0.2);
+      if ([2, 6, 10, 14].includes(s)) this.drum('pandeiro', t, 0.3);
     } else if (st === 'mata') {
       if (s === 0 || s === 10) this.drum('tambor', t, 0.5);
       if (s % 4 === 2) this.drum('chocalho', t, 0.18);
@@ -86,15 +92,15 @@ export class Audio {
     if (st === 'baiao' ? [0, 6, 8].includes(s) : st === 'mata' ? s === 0 : [0, 8].includes(s) || (st === 'choro' && [6, 14].includes(s)))
       this.tone(NOTE(chord[s === 8 && st !== 'mata' ? 2 : 0] - 24), t, spb * 3, st === 'mata' ? 'sine' : 'triangle', 0.32, this.mus);
     // --- harmonia (cavaquinho / sanfona) ---
-    const comp = st === 'choro' || st === 'samba' ? [2, 3, 6, 10, 11, 14] : st === 'baiao' ? [0, 4, 8, 12] : st === 'maracatu' ? [0, 8] : [0];
+    const comp = st === 'frevo' ? [0, 3, 6, 8, 11, 14] : st === 'choro' || st === 'samba' ? [2, 3, 6, 10, 11, 14] : st === 'baiao' ? [0, 4, 8, 12] : st === 'maracatu' ? [0, 8] : [0];
     if (comp.includes(s)) {
       const wave = st === 'baiao' ? 'square' : st === 'mata' ? 'sine' : 'sawtooth';
-      const len = st === 'mata' ? spb * 14 : st === 'baiao' ? spb * 3 : spb * 0.9;
+      const len = st === 'mata' ? spb * 14 : st === 'baiao' ? spb * 3 : st === 'frevo' ? spb * 0.6 : spb * 0.9;
       chord.forEach((n, i) => this.tone(NOTE(n), t + i * 0.008, len, wave, st === 'mata' ? 0.05 : 0.045, this.mus, st === 'baiao' ? 1800 : 2600));
     }
     // --- melodia (flauta) gerada por frase ---
     if (st !== 'maracatu' || bar % 2 === 1) {
-      const dens = st === 'mata' ? 0.18 : st === 'choro' ? 0.55 : 0.4;
+      const dens = st === 'mata' ? 0.18 : st === 'choro' || st === 'frevo' ? 0.55 : 0.4;
       const strong = s % 4 === 0;
       if (this.rnd() < (strong ? dens + 0.25 : dens)) {
         if (this.melDeg === undefined) this.melDeg = 7;

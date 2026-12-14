@@ -353,5 +353,110 @@ class CaranguejoRei extends Enemy {
   touchPlayer(dx, dz) { if (this.mode === 'flip' || this.mode === 'hurt') return; this.game.player.hurt(this.mode === 'charge' ? 2 : 1, this.pos.x, this.pos.z); }
 }
 
-const KINDS = { sapo: Sapo, marimbondo: Marimbondo, assombracao: Assombracao, saci: Saci, mapinguari: Mapinguari, caranguejo: Caranguejo, caranguejoRei: CaranguejoRei };
+// Chefe: Boneco Gigante enfeitiçado pela Cuca. Rodopia com os braços abertos (corra!), depois fica
+// tonto e senta no chão: é a hora de pular na cabeça dele (ou dar a ginga).
+class BonecoGigante extends Enemy {
+  constructor(g, d) {
+    super(g, d); this.r = 1.3; this.h = 4.8; this.hp = 3; this.coins = 0; this.stompable = false; this.boss = true; this.nome = 'Boneco Gigante';
+    const roupa = m(0x7c3aed), faixa = m(0xfacc15, 0x332200), pele = m(0xe0a878), cabelo = m(0x3b2414), branco = m(0xffffff), preto = m(0x111111);
+    const body = new THREE.Group(); this.root.add(body); this.bodyG = body;
+    // saia longa até o chão (quem carrega o boneco fica lá dentro) e tronco
+    body.add(mesh(new THREE.CylinderGeometry(0.95, 1.5, 2.6, 10), roupa, 0, 1.3, 0));
+    body.add(mesh(new THREE.CylinderGeometry(1.0, 1.0, 0.3, 10), faixa, 0, 2.55, 0));
+    body.add(mesh(new THREE.CylinderGeometry(0.75, 0.95, 0.9, 10), roupa, 0, 3.15, 0));
+    for (let i = 0; i < 5; i++) body.add(mesh(new THREE.BoxGeometry(0.16, 0.16, 0.05), faixa, -0.3 + i * 0.15, 3.25, 0.8));   // botões dourados
+    // cabeção de papel machê
+    const head = new THREE.Group(); head.position.y = 4.1; body.add(head); this.head = head;
+    head.add(mesh(new THREE.IcosahedronGeometry(0.95, 1), pele, 0, 0, 0));
+    head.add(mesh(new THREE.CylinderGeometry(0.98, 0.98, 0.35, 12), cabelo, 0, 0.62, 0));
+    head.add(mesh(new THREE.CylinderGeometry(1.35, 1.35, 0.08, 14), m(0xef4444), 0, 0.84, 0));   // chapéu
+    head.add(mesh(new THREE.CylinderGeometry(0.62, 0.7, 0.55, 12), m(0xef4444), 0, 1.15, 0));
+    for (const s of [-1, 1]) {
+      head.add(mesh(new THREE.SphereGeometry(0.2, 8, 6), branco, s * 0.34, 0.15, 0.8));
+      head.add(mesh(new THREE.SphereGeometry(0.1, 6, 4), preto, s * 0.34, 0.15, 0.97));
+      head.add(mesh(new THREE.SphereGeometry(0.14, 6, 4), m(0xf472b6), s * 0.55, -0.2, 0.72));   // bochecha
+    }
+    head.add(mesh(new THREE.BoxGeometry(0.5, 0.12, 0.1), m(0xb91c1c), 0, -0.38, 0.86));
+    // braços de pano: pivô no ombro, caídos ao lado do corpo
+    this.arms = [];
+    for (const s of [-1, 1]) {
+      const pv = new THREE.Group(); pv.position.set(s * 0.95, 3.45, 0); body.add(pv);
+      pv.add(mesh(new THREE.BoxGeometry(0.32, 2.2, 0.32), roupa, 0, -1.1, 0));
+      pv.add(mesh(new THREE.SphereGeometry(0.26, 6, 5), pele, 0, -2.3, 0));
+      this.arms.push({ pv, s });
+    }
+    // estrelinhas da tontura
+    const stars = new THREE.Group(); stars.visible = false; this.root.add(stars); this.stars = stars;
+    for (let i = 0; i < 4; i++) stars.add(mesh(new THREE.OctahedronGeometry(0.2, 0), m(0xffd23f, 0x886600), Math.cos(i * Math.PI / 2) * 0.9, 0, Math.sin(i * Math.PI / 2) * 0.9));
+    this.mode = 'walk'; this.mt = 0; this.active = false; this.sink = 0;
+  }
+  setArms(open) { for (const a of this.arms) a.pv.rotation.z = a.s * open * Math.PI / 2; }
+  think(dt) {
+    const { dx, dz, d } = this.toPlayer(); const pl = this.game.player;
+    if (!this.active) {
+      this.bodyG.rotation.z = Math.sin(this.t * 1.5) * 0.06;
+      if (d < 14 && Math.abs(pl.pos.y - this.pos.y) < 4) { this.active = true; this.game.emit('boss-start', { nome: this.nome, dica: 'A Cuca enfeitiçou o Boneco Gigante! Quando ele rodopiar, corre pra longe. Depois ele fica tonto e senta: pula na cabeça dele!' }); }
+      else { this.physics(dt); return; }
+    }
+    this.mt += dt;
+    const fury = 3 - this.hp;
+    let sinkTo = 0;
+    if (this.mode === 'walk') {
+      this.yaw += (Math.atan2(dx, dz) - this.yaw) * Math.min(1, dt * 3);
+      if (d > 2.5) { const sp = 1.6 + fury * 0.4; this.pos.x += Math.sin(this.yaw) * sp * dt; this.pos.z += Math.cos(this.yaw) * sp * dt; }
+      this.setArms(0.12 + Math.abs(Math.sin(this.t * 3)) * 0.15);
+      this.bodyG.rotation.z = Math.sin(this.t * 6) * 0.08;
+      if (this.mt > 2.4 - fury * 0.4) { this.mode = 'windup'; this.mt = 0; this.game.emit('rugido'); }
+    } else if (this.mode === 'windup') {
+      const k = Math.min(1, this.mt / 0.7); this.setArms(k);
+      this.bodyG.rotation.z = Math.sin(this.t * 25) * 0.05;
+      if (this.mt > 0.75) { this.mode = 'spin'; this.mt = 0; this.r = 3.0; }
+    } else if (this.mode === 'spin') {
+      // rodopio: gira rápido e vem atrás do Tico com os braços abertos
+      this.setArms(1); this.bodyG.rotation.z = 0;
+      this.yaw += dt * (9 + fury * 2);
+      const sp = 3.2 + fury * 0.7, dd = d || 1;
+      if (d > 0.5) { this.pos.x += dx / dd * sp * dt; this.pos.z += dz / dd * sp * dt; }
+      if (Math.floor(this.mt * 4) !== Math.floor((this.mt - dt) * 4)) this.game.puff(this.pos, 0xc4b5fd, 2, 2);
+      if (this.mt > 2.4 + fury * 0.4) {
+        this.mode = 'tonto'; this.mt = 0; this.r = 1.4; this.h = 2.2; this.stompable = true;
+        this.game.emit('juba', { txt: 'Ficou tonto e sentou! Pula na cabeça dele agora!' });
+      }
+    } else if (this.mode === 'tonto') {
+      sinkTo = 2.0; this.setArms(0.35);
+      this.bodyG.rotation.z = Math.sin(this.t * 3) * 0.18; this.bodyG.rotation.x = Math.sin(this.t * 2.3) * 0.1;
+      if (this.mt > 3.0) this.standUp();
+    } else if (this.mode === 'hurt') {
+      sinkTo = 2.0; this.bodyG.rotation.z = Math.sin(this.mt * 30) * 0.12;
+      if (this.mt > 0.9) this.standUp();
+    } else if (this.mode === 'levanta') {
+      // levantando: ainda não machuca, dá tempo do Tico se afastar
+      this.bodyG.rotation.z *= 0.9; this.setArms(0.2);
+      if (this.mt > 0.6) { this.mode = 'walk'; this.mt = 0; }
+    }
+    // senta e levanta devagar
+    this.sink += (sinkTo - this.sink) * Math.min(1, dt * 6);
+    this.bodyG.position.y = -this.sink; this.bodyG.scale.y = 1 - this.sink * 0.08;
+    this.stars.visible = this.mode === 'tonto';
+    if (this.stars.visible) { this.stars.position.y = 5.3 - this.sink; this.stars.rotation.y = this.t * 4; }
+    this.physics(dt);
+  }
+  standUp() { this.mode = 'levanta'; this.mt = 0; this.r = 1.3; this.h = 4.8; this.stompable = false; this.bodyG.rotation.x = 0; }
+  hit(dmg, kind) {
+    if (this.mode !== 'tonto') { if (this.hitCD <= 0) { this.hitCD = 0.4; this.game.emit('bonk'); } return false; }
+    if (this.hitCD > 0) return false;
+    this.hitCD = 0.5; this.hp -= 1; this.mode = 'hurt'; this.mt = 0; this.stompable = false;
+    this.game.emit('boss-hit', { hp: this.hp });
+    if (this.hp <= 0) { this.stars.visible = false; this.die(); this.game.emit('boss-die', { nome: this.nome, pos: this.pos.clone() }); }
+    return true;
+  }
+  touchPlayer(dx, dz) {
+    // sentado e tonto ele não empurra (senão o pisão na cabeça nunca acerta); levantando, empurra de leve
+    if (this.mode === 'tonto' || this.mode === 'hurt') return;
+    if (this.mode === 'levanta') { const pl = this.game.player; const d = Math.hypot(dx, dz) || 1; pl.vel.x += dx / d * 2; pl.vel.z += dz / d * 2; return; }
+    this.game.player.hurt(this.mode === 'spin' ? 2 : 1, this.pos.x, this.pos.z);
+  }
+}
+
+const KINDS = { sapo: Sapo, marimbondo: Marimbondo, assombracao: Assombracao, saci: Saci, mapinguari: Mapinguari, caranguejo: Caranguejo, caranguejoRei: CaranguejoRei, bonecoGigante: BonecoGigante };
 export function makeEnemy(game, d) { const K = KINDS[d.kind]; return K ? new K(game, d) : null; }

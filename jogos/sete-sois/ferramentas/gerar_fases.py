@@ -59,7 +59,7 @@ def hub():
     f = Fase(nome='Casarão dos Sete Sóis', musica='hub', ceu='#9fd8ff', neblina='#cfe9ff', fogNear=50, fogFar=160,
              inicio=[0, 0.1, 12], inicioYaw=PI, killY=-20,
              dicaInicial='Esse é o casarão! Pula dentro dos painéis de azulejo pra entrar nas fases.',
-             saidas={'treino': {'p': [-4, 0.1, -16.5], 'yaw': 0}, 'amazonia': {'p': [4, 0.1, -16.5], 'yaw': 0}, 'rio': {'p': [26, 0.1, -1.5], 'yaw': 0}},
+             saidas={'treino': {'p': [-4, 0.1, -16.5], 'yaw': 0}, 'amazonia': {'p': [4, 0.1, -16.5], 'yaw': 0}, 'rio': {'p': [26, 0.1, -1.5], 'yaw': 0}, 'carnaval': {'p': [30.5, 0.1, -1.5], 'yaw': 0}},
              dicasLugar=[
                  {'p': [-4, 0, -17], 'r': 5, 'txt': 'A Sala de Treino é ótima pra praticar os pulos do Tico!'},
                  {'p': [17, 0, 0], 'r': 5, 'txt': 'Esse portão abre com 1 Raio de Sol. Tem mais fases do outro lado!'},
@@ -134,9 +134,9 @@ def hub():
                 ('Pantanal', 30, '🐊'), ('Sertão e Caatinga', 40, '🌵'), ('Fernando de Noronha', 50, '🐢'), ('Brasília', 50, '🏛️'), ('Serra Gaúcha', 50, '🌲')]
     for i, (nome, need, ic) in enumerate(proximas[:4]):
         x = 26 + i * 4.5
-        pronta = {'Rio de Janeiro': 'rio'}.get(nome)
+        pronta = {'Rio de Janeiro': 'rio', 'Carnaval': 'carnaval'}.get(nome)
         f.add('painel', p=[x, 0, -4.8], yaw=0, fase=pronta or '', titulo=nome, precisa=need, icone=ic, emBreve=not pronta, w=2.8, h=3.5,
-              cores=['#1d4ed8', '#facc15', '#16a34a'] if pronta else None)
+              cores={'rio': ['#1d4ed8', '#facc15', '#16a34a'], 'carnaval': ['#a855f7', '#facc15', '#ec4899', '#22c55e']}.get(pronta))
     for i, (nome, need, ic) in enumerate(proximas[4:8]):
         x = 26 + i * 4.5
         f.add('painel', p=[x, 0, 4.8], yaw=PI, fase='', titulo=nome, precisa=need, icone=ic, emBreve=True, w=2.8, h=3.5)
@@ -150,7 +150,7 @@ def hub():
     f.add('npc', kind='menina', nome='Luana', p=[-6, 0, 10], yaw=PI / 2, roupa='#22c55e', pele='#a5673f',
           fala=['Sabia que dá pra pular três vezes seguidas? Pula de novo logo que encostar no chão!', 'E agachando parado e pulando sai um mortal pra trás!'])
     f.add('npc', kind='guarda', nome='Guarda do Portão', p=[19.5, 0, -3], yaw=-PI / 2, roupa='#7a5230', chapeu='#1f2937',
-          fala=['Esse portão só abre pra quem trouxer um Raio de Sol.', 'Do outro lado ficam os painéis das regiões do Brasil: a Amazônia e o Rio de Janeiro já estão abertos. Os outros ainda estão sendo pintados!'])
+          fala=['Esse portão só abre pra quem trouxer um Raio de Sol.', 'Do outro lado ficam os painéis das regiões do Brasil: a Amazônia, o Rio de Janeiro e o Carnaval já estão abertos. Os outros ainda estão sendo pintados!'])
     # limites invisíveis
     for p, s in [([0, 10, 27], [60, 30, 1]), ([0, 10, -31], [60, 30, 1]), ([-27, 10, 0], [1, 30, 60]), ([47, 10, 0], [1, 30, 20])]:
         f.box(p, s, '#000', invis=True, noCam=True)
@@ -290,7 +290,7 @@ def amazonia():
     f.add('anelMoedas', p=[-56, 0.8, 0], r=1.6, n=6)
     f.add('gatilho', p=[-56, 2, 0], s=[8, 4, 8], juba='Uma caverna atrás da cachoeira! Olha o brilho!')
     # limites invisíveis
-    for p, s in [([5, 10, 63], [120, 40, 1]), ([5, 10, -63], [120, 40, 1]), ([63, 10, 0], [1, 40, 130])]:
+    for p, s in [([5, 10, 62.5], [120, 40, 1]), ([5, 10, -62.5], [120, 40, 1]), ([62.5, 10, 0], [1, 40, 130])]:   # encostadas no chão (±62)
         f.box(p, s, '#000', invis=True, noCam=True)
     # ponte de madeira (x de -2 a 2)
     f.blk(-2, 2, -0.1, 0.25, -10, 10, mad, tex='madeira')
@@ -428,7 +428,8 @@ def rio():
     f.blk(-62, 62, -5, 0.05, 2, 8, calc, tex='calcadao', tile=3)
     f.blk(-62, 62, -5, 0, 8, 62, '#9bbf6a', tex='grama', tile=3)
     f.blk(-62, 62, 0, 0.02, 9, 13, rua, semColisao=True, noShadow=True)
-    for p, s in [([0, 10, 63], [130, 40, 1]), ([0, 10, -63], [130, 40, 1]), ([63, 10, 0], [1, 40, 130]), ([-63, 10, 0], [1, 40, 130])]:
+    # paredes encostadas na borda do chão (x, z = ±62): antes ficavam em ±63 e sobrava uma fresta de 0,5 m por onde o Tico caía
+    for p, s in [([0, 10, 62.5], [130, 40, 1]), ([0, 10, -62.5], [130, 40, 1]), ([62.5, 10, 0], [1, 40, 130]), ([-62.5, 10, 0], [1, 40, 130])]:
         f.box(p, s, '#000', invis=True, noCam=True)
     # quiosques no calçadão (o telhado é plataforma)
     for x in (-45, -15, 15, 45):
@@ -563,5 +564,237 @@ def rio():
     f.save('rio')
 
 
+# ======================================================================
+# CARNAVAL — carnaval de rua: praça do coreto, avenida com trio elétrico,
+# casario colorido, ladeira até o Alto da Sé e o Largo do Boneco Gigante
+# ======================================================================
+def carnaval():
+    f = Fase(nome='Carnaval', musica='carnaval', ceu='#8fc9ff', neblina='#ffe4cc', fogNear=60, fogFar=220, sol='#ffe2b8', chaoLuz='#c9a27a',
+             inicio=[0, 0.1, 55], inicioYaw=PI, killY=-20,
+             dicaInicial='Chegamos no Carnaval! A Cuca levou a cor da folia. Sobe a ladeira, pega o trio e acha os Raios!',
+             missoes=[
+                 {'nome': 'Topo do Alto da Sé', 'tipo': 'topo', 'dica': 'Suba a ladeira até o Alto da Sé e escale a torre do sino pelos degraus de madeira.'},
+                 {'nome': 'Corrida do Passista', 'tipo': 'corrida', 'dica': 'Fale com o Zé do Frevo no pé da ladeira e chegue antes dele na porta da igreja lá no alto.', 'inicio': [-2, 0.1, 6], 'inicioYaw': PI},
+                 {'nome': 'Sombrinhas Contra o Relógio', 'tipo': 'cronometro', 'dica': 'Pise no tapete dourado da praça, quique no tambor e nas sombrinhas e chegue no alto da Torre do Som antes do tempo acabar.'},
+                 {'nome': 'O Boneco Gigante', 'tipo': 'chefe', 'dica': 'A Cuca enfeitiçou o boneco gigante do Largo. Quando ele rodopiar, corre! Quando ficar tonto e sentar, pula na cabeça dele.', 'inicio': [-44, 0.1, 4], 'inicioYaw': PI},
+                 {'nome': 'Oito Fitinhas da Folia', 'tipo': 'fitas', 'dica': 'Ache as 8 fitinhas: no coreto, no tambor, na arquibancada, no camarote, no Largo, nos telhados e no Alto.'},
+                 {'nome': 'Cem Moedas da Folia', 'tipo': 'moedas', 'dica': 'Junte 100 moedas. Sobe no trio elétrico: tem moeda no caminho dele!'},
+                 {'nome': 'Pelos Telhados', 'tipo': 'segredo', 'dica': 'Dizem que dá pra atravessar o casario pelos telhados até um mirante escondido... a fitinha no pulso brilha perto de segredos.'},
+             ],
+             dicasLugar=[
+                 {'p': [-30, 0, 11], 'r': 5, 'txt': 'O trio elétrico! Sobe no palanque e pula no palco quando ele parar aqui.'},
+                 {'p': [10, 0, 47], 'r': 4, 'txt': 'Tambor e sombrinha de frevo são camas elásticas! Segura o pulo pra subir mais.'},
+                 {'p': [-40, 0, 0], 'r': 6, 'txt': 'Aquele boneco gigante tá enfeitiçado! Quando ele rodopiar, corre pra longe.'},
+                 {'p': [12, 9, -50], 'r': 5, 'txt': 'Os degraus de madeira dão a volta na torre do sino.'},
+             ])
+    folia = ['#ef4444', '#facc15', '#22c55e', '#3b82f6', '#a855f7', '#ec4899', '#f97316']
+    casas = ['#f87171', '#fbbf24', '#34d399', '#60a5fa', '#c084fc', '#f472b6', '#fb923c', '#a3e635', '#2dd4bf']
+    rua, branco = '#4b5563', '#f8fafc'
+
+    def bandeirola(a, b, n=8):
+        # cordão de bandeirinhas: um cabo e n bandeirinhas penduradas, alinhadas com o cabo
+        f.add('cabo', a=a, b=b)
+        ang = math.atan2(-(b[2] - a[2]), b[0] - a[0])
+        for i in range(n):
+            k = (i + 0.5) / n
+            p = [a[j] + (b[j] - a[j]) * k for j in range(3)]
+            p[1] -= 0.25 + 0.35 * math.sin(k * PI)   # o cordão faz barriga no meio
+            f.box(p, [0.34, 0.42, 0.03], folia[i % len(folia)], yaw=round(ang, 3), semColisao=True, noShadow=True)
+
+    def boneco_estatua(x, z, roupa, pele='#e0a878', chapeu='#ef4444'):
+        # boneco gigante parado (enfeite): saia, tronco, cabeção e chapéu
+        f.add('cyl', p=[x, 0, z], r=1.1, rTop=0.6, h=2.8, c=roupa, lados=10)
+        f.add('cyl', p=[x, 2.8, z], r=0.6, rTop=0.5, h=0.6, c=roupa, lados=10, semColisao=True)
+        f.add('flor', p=[x, 4.0, z], r=0.8, c=pele)
+        f.add('cyl', p=[x, 4.55, z], r=0.95, h=0.12, c=chapeu, lados=12, semColisao=True)
+        f.add('cyl', p=[x, 4.67, z], r=0.5, rTop=0.42, h=0.45, c=chapeu, lados=10, semColisao=True)
+        for s in (-1, 1):
+            f.add('flor', p=[x + s * 0.28, 4.15, z + 0.68], r=0.12, c='#111111')
+
+    # chão, limites
+    f.blk(-62, 62, -5, 0, -62, 62, '#cbb994', tex='pedra', tile=2)
+    # paredes encostadas na borda do chão (x, z = ±62): antes ficavam em ±63 e sobrava uma fresta de 0,5 m por onde o Tico caía
+    for p, s in [([0, 10, 62.5], [130, 40, 1]), ([0, 10, -62.5], [130, 40, 1]), ([62.5, 10, 0], [1, 40, 130]), ([-62.5, 10, 0], [1, 40, 130])]:
+        f.box(p, s, '#000', invis=True, noCam=True)
+    f.blk(-62, 62, 0, 0.02, 9.5, 22.5, rua, semColisao=True, noShadow=True)                       # avenida
+    f.blk(-40, 40, 0, 0.02, 30, 62, '#efe3c8', tex='calcadao', tile=3, semColisao=True, noShadow=True)   # praça
+    f.blk(-60, -28, 0, 0.02, -36, 6, '#e2d3b0', tex='pedra', tile=1.5, semColisao=True, noShadow=True)  # Largo
+
+    # ---------------- PRAÇA DO CORETO (início) ----------------
+    f.add('cyl', p=[0, 0, 42], r=4.5, h=1.0, c=branco, lados=8)
+    for k in range(8):
+        a = k * PI / 4 + PI / 8
+        f.add('cyl', p=[round(math.cos(a) * 4.0, 2), 1.0, round(42 + math.sin(a) * 4.0, 2)], r=0.12, h=3.2, c='#ffffff', lados=6, semColisao=True)
+    f.add('cyl', p=[0, 4.2, 42], r=5.0, rTop=0.4, h=1.6, c='#dc2626', lados=8)
+    f.add('flor', p=[0, 6.0, 42], r=0.35, c='#facc15')
+    for k in range(8):   # bandeirinhas do topo do coreto até os postes em volta da praça
+        a = k * PI / 4 + PI / 8   # fora do eixo do início, para nenhum poste ficar na frente da câmera
+        px, pz = round(math.cos(a) * 15, 2), round(42 + math.sin(a) * 15, 2)
+        f.add('cyl', p=[px, 0, pz], r=0.1, h=4.6, c='#78350f', lados=6, semColisao=True)
+        bandeirola([0, 5.6, 42], [px, 4.5, pz], 9)
+    f.add('fita', p=[0, 1.8, 42])
+    f.add('anelMoedas', p=[0, 1.6, 42], r=2.5, n=6)
+    f.add('anelMoedas', p=[0, 0.8, 42], r=6.2, n=10)
+    boneco_estatua(-14, 36, '#2563eb')
+    boneco_estatua(-22, 46, '#16a34a', pele='#8d5a3b', chapeu='#facc15')
+    boneco_estatua(-12, 56, '#db2777', chapeu='#7c3aed')
+    for x, z in [(-36, 34), (-36, 58), (36, 58), (24, 34)]:
+        f.add('arvore', p=[x, 0, z], h=7, tipo='palmeira', folha='#2f9e44')
+    f.add('npc', kind='baiana', nome='Dona Lourdes', p=[-4, 0, 52], yaw=PI, roupa='#ffffff', lenco='#ec4899', pele='#6b4226',
+          fala=['Ô, menino! A Cuca passou por aqui e levou a cor do Carnaval. Até os bonecos gigantes ficaram tristes.',
+                'Pra lá da avenida tem a ladeira que sobe até o Alto da Sé. No Largo, à esquerda, um boneco gigante ficou enfeitiçado!',
+                'E quando o trio elétrico parar no palanque, sobe nele. Ele leva a gente pela avenida inteira!'])
+    # tambor e sombrinhas de frevo até a Torre do Som (missão 3, contra o relógio)
+    f.box([8, 0.06, 46], [3, 0.04, 3], '#ffd23f', semColisao=True, noShadow=True)
+    # o gatilho e o alvo começam abaixo do piso: o teste de dentro é estrito, então um piso em y 0 não contaria
+    f.add('gatilho', p=[8, 0.8, 46], s=[3, 2, 3], repete=True,
+          cronometro={'seg': 10, 'flag': 'sombrinhas', 'alvo': {'p': [31.3, 10.2, 46], 's': [5, 3, 5]}})
+    f.add('cyl', p=[13, 0, 46], r=1.2, h=1.0, c='#dc2626', lados=14, mola=15)                       # surdo gigante
+    f.add('cyl', p=[13, 1.0, 46], r=1.15, h=0.04, c='#f5f5f4', lados=14, semColisao=True)
+    f.add('linhaMoedas', a=[13, 2.4, 46], b=[13, 3.4, 46], n=2)
+    f.add('fita', p=[13, 4.3, 46])
+    sombrinha = ['#ef4444', '#facc15', '#22c55e', '#3b82f6']
+    for i, (x, top) in enumerate([(17.4, 3.0), (21.8, 5.0), (26.2, 7.0)]):
+        f.add('guardasol', p=[x, 0, 46], h=round(top - 0.15, 2), r=1.5, cores=sombrinha[i:] + sombrinha[:i])
+        f.add('moeda', p=[x, top + 2.2, 46])
+    f.blk(28.8, 33.8, 0, 9.0, 43.5, 48.5, '#374151')                                                # Torre do Som
+    for y in (2.0, 4.5, 7.0):
+        for zz in (44.6, 47.4):
+            f.blk(28.7, 28.76, y - 0.9, y + 0.9, zz - 0.9, zz + 0.9, '#111111', semColisao=True, noShadow=True)
+    f.blk(28.8, 33.8, 8.7, 9.0, 43.4, 48.6, '#facc15', semColisao=True, noShadow=True)
+    f.add('placa', p=[27.6, 0, 50.2], texto='Torre do Som\nsó pelas\nsombrinhas!', yaw=-PI / 2)
+    f.add('raio', p=[31.3, 10.6, 46], missao=3, aparece='sombrinhas')
+    f.add('npc', kind='maestro', nome='Mestre Biu', p=[5, 0, 50], yaw=PI, roupa='#1d4ed8', chapeu='#facc15',
+          fala=['Sou o maestro da orquestra de frevo! O tambor e as sombrinhas são camas elásticas.',
+                'Pisa no tapete dourado e o tempo começa: tambor, três sombrinhas e o alto da Torre do Som.',
+                'Segura o pulo quando quicar, senão não sobe o bastante!'])
+    for p in [[-24, 0, 40], [22, 0, 56]]:
+        f.add('inimigo', kind='sapo', p=p, range=6)
+
+    # ---------------- AVENIDA, ARQUIBANCADA, TRIO ELÉTRICO ----------------
+    for i, y in enumerate([0.6, 1.2, 1.8, 2.4, 3.0]):
+        f.blk(-20, 20, 0, y, 23 + 1.2 * i, 29, ['#e5e7eb', '#3b82f6', '#e5e7eb', '#facc15', '#e5e7eb'][i])
+    f.add('linhaMoedas', a=[-16, 3.6, 28.4], b=[16, 3.6, 28.4], n=8)
+    f.add('fita', p=[-18.5, 3.9, 28.4])
+    f.blk(-35.5, -34, 0, 0.65, 10.2, 13.8, '#a16207', tex='madeira')                                  # palanque (embarque)
+    f.blk(-34, -26, 0, 1.3, 10.2, 13.8, '#a16207', tex='madeira')
+    f.add('placa', p=[-36.4, 0, 12], texto='Palanque\ndo Trio', yaw=-PI / 2)
+    sa, sb = [-30, 1.22, 16], [30, 1.22, 16]
+    f.add('mover', p=sa, s=[8, 2.4, 3.6], c='#ec4899', path=[sa, sb], vel=4, espera=4, trio=folia)
+    f.add('linhaMoedas', a=[-24, 3.3, 16], b=[24, 3.3, 16], n=12)
+    f.blk(26, 34, 0, 4.0, 18.6, 23.0, branco)                                                        # camarote
+    f.blk(26, 34, 4.0, 4.6, 22.8, 23.0, '#ec4899', semColisao=True)
+    f.add('fita', p=[30, 4.9, 20.6])
+    f.add('moeda', p=[32, 4.8, 21], v=5)
+    for x in (-45, -36, 40, 50):   # bandeirinhas atravessando a avenida
+        f.add('cyl', p=[x, 0, 23.2], r=0.1, h=6.2, c='#78350f', lados=6, semColisao=True)
+        bandeirola([x, 5.0, 7.0], [x, 6.0, 23.2], 10)
+    f.add('npc', kind='vendedor', nome='Seu Juca da pipoca', p=[-24, 0, 25], yaw=PI, roupa='#facc15', chapeu='#ef4444',
+          fala=['Olha a pipoca! Hoje é de graça, que a folia tá voltando!', 'Lá no fim da avenida tem o camarote. Do chão é alto demais... mas de cima do trio é um pulinho.'])
+
+    # ---------------- CASARIO (frente para a avenida) ----------------
+    def casa(x0, x1, z0, z1, h, cor, frente=True):
+        f.blk(x0, x1, 0, h, z0, z1, cor)
+        f.blk(x0 - 0.05, x1 + 0.05, h - 0.35, h, z1, z1 + 0.15, branco, semColisao=True, noShadow=True)   # cornija
+        if frente:
+            xc = (x0 + x1) / 2
+            f.blk(xc - 0.6, xc + 0.6, 0, 2.2, z1, z1 + 0.06, '#5b3a1a', semColisao=True, noShadow=True)
+            for dx in (-1.4, 1.4):
+                f.blk(xc + dx - 0.45, xc + dx + 0.45, 3.4, 4.6, z1, z1 + 0.06, '#1e3a8a', semColisao=True, noShadow=True)
+            f.blk(xc - 2.0, xc + 2.0, 3.0, 3.15, z1, z1 + 0.7, branco, semColisao=True)                  # sacada
+            f.blk(xc - 2.0, xc + 2.0, 3.15, 3.9, z1 + 0.66, z1 + 0.7, '#111827', semColisao=True, noShadow=True)
+    oeste = [(-26, -21, 6.0), (-21, -15.5, 7.2), (-15.5, -10, 5.4), (-10, -5, 6.6)]
+    for i, (x0, x1, h) in enumerate(oeste):
+        casa(x0, x1, 0, 7, h, casas[i % len(casas)])
+    leste_h = [5.6, 7.0, 6.2, 7.6, 5.4, 6.8, 7.2, 5.8, 6.6, 7.4]
+    for i in range(10):
+        x0 = 5 + i * 5.5
+        casa(x0, x0 + 5.5, 0, 7, leste_h[i], casas[(i + 4) % len(casas)])
+    for i in (1, 4, 8):
+        f.add('moeda', p=[5 + i * 5.5 + 2.75, leste_h[i] + 0.8, 3.5], v=5)
+
+    # ---------------- LADEIRA até o ALTO DA SÉ ----------------
+    f.add('ramp', p=[0, 0, -6], s=[10, 3, 8], c='#b8a07a', tex='pedra', tile=1.5, yaw=PI)
+    f.blk(-5, 5, 0, 3, -14, -10, '#c4ad85', tex='pedra', tile=1.5)
+    f.blk(-5, 5, 0, 3, -22, -14, '#a08a66')                     # enchimento embaixo da rampa
+    f.add('ramp', p=[0, 3, -18], s=[10, 3, 8], c='#b8a07a', tex='pedra', tile=1.5, yaw=PI)
+    f.blk(-5, 5, 0, 6, -26, -22, '#c4ad85', tex='pedra', tile=1.5)
+    f.blk(-5, 5, 0, 6, -34, -26, '#a08a66')
+    f.add('ramp', p=[0, 6, -30], s=[10, 3, 8], c='#b8a07a', tex='pedra', tile=1.5, yaw=PI)
+    f.add('linhaMoedas', a=[-3, 1.4, -3.5], b=[-3, 3.8, -9], n=5)
+    f.add('linhaMoedas', a=[3, 4.4, -15.5], b=[3, 6.8, -21], n=5)
+    f.add('linhaMoedas', a=[-3, 7.4, -27.5], b=[-3, 9.8, -33], n=5)
+    # casas dos dois lados da ladeira (oeste: enfeite e uma fitinha; leste: o caminho secreto pelos telhados)
+    casa(-12, -5.5, -12, -4, 4.3, '#fb923c', frente=False)
+    f.add('fita', p=[-9, 5.1, -8])
+    casa(-14, -5.5, -24, -16, 7.0, '#60a5fa', frente=False)
+    f.add('linhaMoedas', a=[-12, 7.8, -20], b=[-7.5, 7.8, -20], n=3)
+    casa(-14, -5.5, -33, -26, 10.0, '#f472b6', frente=False)
+    for i, z in enumerate((-6, -16, -26)):
+        bandeirola([-5.5, 4.0 + 3 * i, z], [5.5, 4.0 + 3 * i, z], 9)
+    telhados = [(5.5, 10.5, 4.3), (11.5, 16.5, 5.6), (17.5, 22.5, 6.9), (24, 29, 8.2), (30, 35, 9.5), (36.5, 41.5, 10.8), (43, 48, 12.1)]
+    for i, (x0, x1, h) in enumerate(telhados):
+        casa(x0, x1, -16, -8, h, casas[(i + 2) % len(casas)], frente=False)
+        f.add('moeda', p=[(x0 + x1) / 2, h + 0.8, -12], v=5 if i == 4 else 1)
+    f.blk(49.5, 53.5, 0, 13.4, -14, -10, '#fde68a')                                                  # mirante escondido
+    f.blk(49.4, 53.6, 13.4, 13.7, -14.1, -9.9, '#ef4444', semColisao=True, noShadow=True)
+    f.add('raio', p=[51.5, 14.9, -12], missao=7, secreto=True)
+    f.add('fita', p=[20, 7.9, -12])
+    f.add('cocar', p=[45.5, 12.8, -12])
+    f.add('inimigo', kind='saci', p=[26.5, 8.2, -12], range=2)
+    for p in [[-10, 6, -20], [10, 6, -30]]:
+        f.add('inimigo', kind='marimbondo', p=p, range=6)
+    f.add('npc', kind='passista', nome='Zé do Frevo', curto='o Zé', p=[2, 0, 4], yaw=PI, roupa='#facc15', chapeu='#ef4444', pele='#8d5a3b',
+          fala=['Ê, tá vendo a igreja lá no Alto da Sé? Duvido você chegar lá antes de mim!', 'Eu subo essa ladeira dançando frevo todo ano!', 'Valendo!'],
+          corrida={'vel': 6.3, 'caminho': [[0, 0, -2], [0, 3, -10], [0, 3, -14], [0, 6, -22], [0, 6, -26], [0, 9, -34], [0, 9, -45]], 'chegada': [0, 9, -45]})
+    f.add('raio', p=[0, 10.6, -44], missao=2, aparece='corrida')
+
+    # ---------------- ALTO DA SÉ ----------------
+    f.blk(-24, 30, 0, 9, -62, -34, '#b9a27a', tex='pedra', tile=1.5)
+    f.blk(-7, 7, 9, 16, -60, -48, branco)                                                            # igreja
+    f.blk(-1.2, 1.2, 9, 12, -48, -47.94, '#5b3a1a', semColisao=True, noShadow=True)
+    for dx in (-4.5, 4.5):
+        f.blk(dx - 0.6, dx + 0.6, 12, 14, -48, -47.94, '#1e3a8a', semColisao=True, noShadow=True)
+    f.blk(-7.05, 7.05, 15.6, 16, -60.05, -47.9, '#facc15', semColisao=True, noShadow=True)
+    f.blk(-0.15, 0.15, 16, 18, -49, -48.7, '#facc15', semColisao=True)
+    f.blk(-0.8, 0.8, 17.1, 17.4, -49, -48.7, '#facc15', semColisao=True)
+    f.blk(10, 14, 9, 19.8, -58, -54, '#f5f5f4')                                                      # torre do sino
+    f.add('cyl', p=[12, 18.1, -53.9], r=0.5, rTop=0.2, h=0.8, c='#d4a017', lados=10, semColisao=True)
+    for k in range(8):   # degraus de madeira de 2,2 m em volta da torre (sobem 1,2 m cada; nenhum fica embaixo de outro)
+        a = math.radians(90 - 45 * k)
+        x, z, top = 12 + math.cos(a) * 3.5, -56 + math.sin(a) * 3.5, 10.2 + 1.2 * k
+        f.box([round(x, 2), round(top - 0.2, 2), round(z, 2)], [2.2, 0.4, 2.2], '#8b5e34', tex='madeira')
+    f.add('raio', p=[12, 21.3, -56], missao=1)
+    f.add('anelMoedas', p=[12, 20.6, -56], r=1.3, n=6)
+    f.add('anelMoedas', p=[-14, 9.8, -44], r=3, n=8)
+    f.add('fita', p=[0, 10.0, -61])
+    f.add('inimigo', kind='assombracao', p=[-12, 9, -54], range=7)
+    for x, z in [(-22, -60), (-22, -38), (26, -60), (26, -38)]:
+        f.add('arvore', p=[x, 9, z], h=6, tipo='palmeira', folha='#2f9e44')
+    f.add('npc', kind='moradora', nome='Rita do bloco', p=[-6, 9, -42], yaw=PI, roupa='#a855f7', lenco='#facc15', pele='#a5673f',
+          fala=['Daqui do Alto da Sé dá pra ver o Carnaval inteiro!', 'Sabia que dá pra andar pelos telhados do casario? Começa ali do lado da ladeira, na primeira volta.',
+                'Lá no fim dos telhados tem um mirante amarelo que ninguém visita...'])
+
+    # ---------------- LARGO DO BONECO (chefe) ----------------
+    f.add('inimigo', kind='bonecoGigante', p=[-44, 0, -16], range=9)
+    f.add('raio', p=[-44, 1.6, -16], missao=4, aparece='chefe')
+    boneco_estatua(-58, -32, '#0ea5e9', chapeu='#22c55e')
+    boneco_estatua(-58, 0, '#f97316', pele='#8d5a3b')
+    f.add('anelMoedas', p=[-44, 0.8, -30], r=3.5, n=8)
+    f.add('fita', p=[-55, 1.0, -34])
+    f.add('npc', kind='bonequeiro', nome='Seu Chico, o bonequeiro', p=[-30, 0, 3], yaw=PI, roupa='#0f766e', chapeu='#78350f',
+          fala=['Eu que fiz aquele boneco gigante! A Cuca enfeitiçou ele e agora ninguém chega perto.', 'Ele rodopia com os braços abertos até ficar tonto. Aí senta no chão, coitado.',
+                'Quando ele sentar, pula na cabeça dele, que o feitiço sai!'])
+    for x, z in [(-60, -36), (-60, 6), (-30, -36)]:
+        f.add('arvore', p=[x, 0, z], h=7, tipo='palmeira', folha='#2f9e44')
+
+    # FITINHAS (missão 5) e CEM MOEDAS (missão 6): os Raios aparecem na praça
+    f.add('raio', p=[-6, 1.6, 50], missao=5, aparece='fitas')
+    f.add('raio', p=[6, 1.6, 54], missao=6, aparece='cem')
+    for x, y, z in [(-40, 34, -50), (10, 40, -55), (50, 38, 30), (-30, 36, 50)]:
+        f.add('nuvem', p=[x, y, z], r=5)
+    f.save('carnaval')
+
+
 if __name__ == '__main__':
-    hub(); treino(); amazonia(); rio()
+    hub(); treino(); amazonia(); rio(); carnaval()

@@ -70,6 +70,7 @@ export class Levels {
         c.mesh = mesh;
         if (o.grade) { c.ghost = false; c.grade = true; }
         if (t === 'mover' && o.cabine) this.addCabine(mesh, w, h, d, o.cabine);
+        if (t === 'mover' && o.trio) this.addTrio(mesh, w, h, d, o.trio);
         if (t === 'mover') this.movers.push({ c, mesh, path: o.path, speed: o.vel || 2, wait: o.espera || 0.6, i: 0, t: 0, waitT: 0, pos: new THREE.Vector3(x, y, z), rot: o.gira || 0 });
         if (t === 'crate') { c.crate = true; c.mark = o.marca; this.crates.push({ c, mesh, o }); if (o.marca) { const s = add(new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.07, 4, 12), new THREE.MeshBasicMaterial({ color: 0xffd23f }))); s.rotation.x = Math.PI / 2; s.position.set(x, y + h / 2 + 0.02, z); c.markMesh = s; } }
       } else if (t === 'ramp') {
@@ -173,6 +174,31 @@ export class Levels {
     const roof = new THREE.Mesh(new THREE.BoxGeometry(w + 0.2, 0.25, d + 0.2), red); roof.position.y = h / 2 + 2.3; mesh.add(roof);
     for (const sz of [-1, 1]) { const g = new THREE.Mesh(new THREE.PlaneGeometry(w, 1.2), glass); g.position.set(0, h / 2 + 1.5, sz * d / 2); mesh.add(g); }
     const hang = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.3, 0.12), new THREE.MeshLambertMaterial({ color: 0x333333 })); hang.position.y = h / 2 + 3.05; mesh.add(hang);
+  }
+  addTrio(mesh, w, h, d, cores) {
+    // trio elétrico: o colisor é só a caixa do caminhão (o topo é o palco); o resto é enfeite preso nela
+    const lam = c => new THREE.MeshLambertMaterial({ color: new THREE.Color(c), flatShading: true });
+    const preto = lam('#111111'), cinza = lam('#4b5563'), cone = lam('#9ca3af');
+    const add = (geo, mat, x, y, z) => { const o = new THREE.Mesh(geo, mat); o.position.set(x, y, z); mesh.add(o); return o; };
+    // caixas de som nas laterais, embaixo do palco
+    const nx = Math.max(1, Math.floor((w - 0.6) / 1.1));
+    for (const sz of [-1, 1]) for (let i = 0; i < nx; i++) {
+      const x = -w / 2 + 0.85 + i * ((w - 1.7) / Math.max(1, nx - 1));
+      for (const y of [-0.35, 0.55]) {
+        add(new THREE.BoxGeometry(0.95, 0.85, 0.08), preto, x, y, sz * (d / 2 + 0.04));
+        const c = add(new THREE.CircleGeometry(0.3, 12), cone, x, y, sz * (d / 2 + 0.09)); if (sz < 0) c.rotation.y = Math.PI;
+      }
+    }
+    // faixa de luzes coloridas na borda do palco
+    for (const sz of [-1, 1]) for (let i = 0; i < Math.floor(w / 0.5); i++) {
+      const c = new THREE.Color(cores[i % cores.length]);
+      add(new THREE.BoxGeometry(0.3, 0.14, 0.06), new THREE.MeshBasicMaterial({ color: c }), -w / 2 + 0.25 + i * 0.5, h / 2 - 0.12, sz * (d / 2 + 0.05));
+    }
+    // rodas e a cabine do motorista na frente
+    for (const sz of [-1, 1]) for (const fx of [-0.36, 0, 0.36]) { const r = add(new THREE.CylinderGeometry(0.45, 0.45, 0.3, 10), preto, fx * w, -h / 2 + 0.43, sz * (d / 2 + 0.12)); r.rotation.x = Math.PI / 2; }
+    add(new THREE.BoxGeometry(1.6, 1.7, d * 0.9), lam(cores[0]), w / 2 + 0.8, -h / 2 + 0.95, 0);
+    add(new THREE.BoxGeometry(0.06, 0.7, d * 0.7), lam('#bfe6ff'), w / 2 + 1.61, -h / 2 + 1.35, 0);
+    add(new THREE.BoxGeometry(w, 0.1, d), cinza, 0, h / 2 + 0.01, 0);
   }
   addGuardasol(o, track) {
     // guarda-sol de praia: a lona é uma cama elástica
