@@ -59,9 +59,9 @@ def hub():
     f = Fase(nome='Casarão dos Sete Sóis', musica='hub', ceu='#9fd8ff', neblina='#cfe9ff', fogNear=50, fogFar=160,
              inicio=[0, 0.1, 12], inicioYaw=PI, killY=-20,
              dicaInicial='Esse é o casarão! Pula dentro dos painéis de azulejo pra entrar nas fases.',
-             saidas={'treino': {'p': [-17, 0.1, 4], 'yaw': PI / 2}, 'amazonia': {'p': [-10, 0.1, -16], 'yaw': 0}, 'rio': {'p': [26, 0.1, -1.5], 'yaw': 0}},
+             saidas={'treino': {'p': [-4, 0.1, -16.5], 'yaw': 0}, 'amazonia': {'p': [4, 0.1, -16.5], 'yaw': 0}, 'rio': {'p': [26, 0.1, -1.5], 'yaw': 0}},
              dicasLugar=[
-                 {'p': [-17, 0, 4], 'r': 5, 'txt': 'A Sala de Treino é ótima pra praticar os pulos do Tico!'},
+                 {'p': [-4, 0, -17], 'r': 5, 'txt': 'A Sala de Treino é ótima pra praticar os pulos do Tico!'},
                  {'p': [17, 0, 0], 'r': 5, 'txt': 'Esse portão abre com 1 Raio de Sol. Tem mais fases do outro lado!'},
                  {'p': [-17, 4, -14], 'r': 4, 'txt': 'Daqui de cima dá pra ver o telhado. Será que tem algo lá?'},
              ])
@@ -115,11 +115,13 @@ def hub():
     for x, z, c in [(-6, -10, '#ff4fa3'), (6, -10, '#ffd23f'), (-4, 18, '#ef4444'), (4, 18, '#a855f7')]:
         f.add('flor', p=[x, 0.3, z], c=c)
     # PAINÉIS DE AZULEJO (portas das fases)
-    f.add('painel', p=[-21.8, 0, 4], yaw=PI / 2, fase='treino', titulo='Sala de Treino', precisa=0, icone='🤸', cores=['#1d4ed8', '#93c5fd'])
-    f.add('painel', p=[-12, 0, -21.8], yaw=0, fase='amazonia', titulo='Floresta Amazônica', precisa=0, icone='🌳', cores=['#15803d', '#1d4ed8', '#4ade80'])
+    # os dois primeiros ficam juntos, um de cada lado da porta da igreja, de frente para o início
+    # (antes ficavam um na parede oeste e outro meio enterrado no terraço de pedra)
+    f.add('painel', p=[-4, 0, -21.8], yaw=0, fase='treino', titulo='Sala de Treino', precisa=0, icone='🤸', cores=['#1d4ed8', '#93c5fd'])
+    f.add('painel', p=[4, 0, -21.8], yaw=0, fase='amazonia', titulo='Floresta Amazônica', precisa=0, icone='🌳', cores=['#15803d', '#1d4ed8', '#4ade80'])
     # portão leste (precisa de 1 Raio)
     f.box([23.5, 3, 0], [1, 6, 10], '#5b3a1a', porta=1, tex='madeira')
-    f.add('placa', p=[20.5, 0, 6], texto='Portão Leste\nPrecisa de 1 ☀', yaw=-PI / 2)
+    f.add('placa', p=[20.5, 0, 6], texto='Portão Leste\nRio de Janeiro\nPrecisa de 1 ☀', yaw=-PI / 2)
     # ala leste: corredor com os painéis das próximas fases
     f.blk(22, 44, -4, 0, -5, 5, pedra, tex='pedra')
     f.blk(22, 44, 0, 7, 5, 7, '#c8d7f5'); f.blk(22, 44, 0, 7, -7, -5, '#c8d7f5'); f.blk(44, 46, 0, 7, -7, 7, '#c8d7f5')
@@ -137,7 +139,7 @@ def hub():
     # moradores
     f.add('npc', kind='baiana', nome='Dona Benedita', p=[4, 0, 6], yaw=PI, roupa='#ffffff', lenco='#ffffff', pele='#6b4226',
           fala=['Ô, meu filho! A Cuca levou os Sete Sóis e o casarão ficou cinzento.', 'Cada Raio de Sol que você trouxer devolve um pouco de cor pra cá.',
-                'Começa pela Sala de Treino, ali no painel da parede oeste. Depois, a Floresta Amazônica!'])
+                'Os painéis de azulejo na frente da igreja são as portas: à esquerda a Sala de Treino, à direita a Floresta Amazônica!'])
     f.add('npc', kind='sineiro', nome='Seu Tonho, o sineiro', p=[10, 0, -18], yaw=PI, roupa='#3b5bdb', chapeu='#5b3a1a',
           fala=['Faz tempo que o sino não toca... a torre ficou alta demais pra mim.', 'Dizem que quem sobe na torre vê umas moedas brilhando lá no alto.', 'Usa os degraus de madeira do lado da igreja, menino.'])
     f.add('npc', kind='menina', nome='Luana', p=[-6, 0, 10], yaw=PI / 2, roupa='#22c55e', pele='#a5673f',

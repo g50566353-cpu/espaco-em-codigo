@@ -16,17 +16,17 @@
  "saidas": {
   "treino": {
    "p": [
-    -17,
+    -4,
     0.1,
-    4
+    -16.5
    ],
-   "yaw": 1.5707963267948966
+   "yaw": 0
   },
   "amazonia": {
    "p": [
-    -10,
+    4,
     0.1,
-    -16
+    -16.5
    ],
    "yaw": 0
   },
@@ -42,9 +42,9 @@
  "dicasLugar": [
   {
    "p": [
-    -17,
+    -4,
     0,
-    4
+    -17
    ],
    "r": 5,
    "txt": "A Sala de Treino é ótima pra praticar os pulos do Tico!"
@@ -937,11 +937,11 @@
   {
    "t": "painel",
    "p": [
-    -21.8,
+    -4,
     0,
-    4
+    -21.8
    ],
-   "yaw": 1.5707963267948966,
+   "yaw": 0,
    "fase": "treino",
    "titulo": "Sala de Treino",
    "precisa": 0,
@@ -954,7 +954,7 @@
   {
    "t": "painel",
    "p": [
-    -12,
+    4,
     0,
     -21.8
    ],
@@ -992,7 +992,7 @@
     0,
     6
    ],
-   "texto": "Portão Leste\nPrecisa de 1 ☀",
+   "texto": "Portão Leste\nRio de Janeiro\nPrecisa de 1 ☀",
    "yaw": -1.5707963267948966
   },
   {
@@ -1220,7 +1220,7 @@
    "fala": [
     "Ô, meu filho! A Cuca levou os Sete Sóis e o casarão ficou cinzento.",
     "Cada Raio de Sol que você trouxer devolve um pouco de cor pra cá.",
-    "Começa pela Sala de Treino, ali no painel da parede oeste. Depois, a Floresta Amazônica!"
+    "Os painéis de azulejo na frente da igreja são as portas: à esquerda a Sala de Treino, à direita a Floresta Amazônica!"
    ]
   },
   {
