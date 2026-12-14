@@ -8,6 +8,25 @@ import { R } from './physics.js';
 const rivalNome = n => (n.o && n.o.curto) || ('o ' + (n.nome || 'rival').split(',')[0]);
 const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
 
+// junta várias peças (geometria + matriz + cor) numa geometria só, com a cor nos vértices
+function mergeColored(parts) {
+  const pos = [], nor = [], col = [], idx = []; let off = 0; const c = new THREE.Color();
+  for (const { geo, m4, c: cor } of parts) {
+    geo.applyMatrix4(m4);
+    const P = geo.attributes.position.array, N = geo.attributes.normal.array, n = P.length / 3; c.set(cor);
+    for (let i = 0; i < P.length; i++) { pos.push(P[i]); nor.push(N[i]); }
+    for (let i = 0; i < n; i++) col.push(c.r, c.g, c.b);
+    if (geo.index) for (const k of geo.index.array) idx.push(k + off); else for (let i = 0; i < n; i++) idx.push(i + off);
+    off += n; geo.dispose();
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.setIndex(idx);
+  return g;
+}
+
 export class Levels {
   constructor(game) {
     this.game = game;
@@ -35,7 +54,7 @@ export class Levels {
     });
     if (this.group) { g.scene.remove(this.group); free(this.group); }
     for (const e of this.enemies) { g.scene.remove(e.root); free(e.root); if (e.ringM) { g.scene.remove(e.ringM); free(e.ringM); } }
-    this.items = []; this.enemies = []; this.npcs = []; this.movers = []; this.panels = []; this.lilies = []; this.crates = []; this.triggers = []; this.colorMats = []; this.anim = []; this.tufos = [];
+    this.items = []; this.enemies = []; this.npcs = []; this.movers = []; this.panels = []; this.lilies = []; this.crates = []; this.triggers = []; this.colorMats = []; this.anim = []; this.tufos = []; this.decorCols = [];
     g.world.clear(); g.cam.zones = [];
   }
 
@@ -54,9 +73,28 @@ export class Levels {
     this.flags = {};
     const add = (o) => { grp.add(o); return o; };
     const track = (mat) => { this.colorMats.push({ m: mat, base: mat.color.clone() }); return mat; };
+    const decor = [];
 
     for (const o of data.objetos) {
       const t = o.t;
+      if (t === 'box' && o.semColisao && !o.tex && !o.transp && !o.invis) {
+        // enfeite sem colisão: vai para uma malha só no fim (cada um sozinho era uma chamada de desenho)
+        const [w, h, d] = o.s || [1, 1, 1];
+        decor.push({ geo: new THREE.BoxGeometry(w, h, d), p: o.p, yaw: o.yaw || 0, c: o.c || '#cccccc', sombra: !o.noShadow });
+        continue;
+      }
+      if (t === 'box' && !o.semColisao && !o.tex && !o.transp && !o.invis && o.porta === undefined && !o.grade && !o.mola) {
+        // caixa sólida lisa (casas, muros): o colisor fica, o desenho vai para a malha juntada
+        const [x, y, z] = o.p, [w, h, d] = o.s || [1, 1, 1];
+        W.addBox(x, y, z, w, h, d, o.yaw || 0, { noCam: !!o.noCam });
+        decor.push({ geo: new THREE.BoxGeometry(w, h, d), p: o.p, yaw: o.yaw || 0, c: o.c || '#cccccc', sombra: !o.noShadow });
+        continue;
+      }
+      if (t === 'cyl' && o.semColisao && !o.tex && !o.invis) {
+        const [x, y0, z] = o.p;
+        decor.push({ geo: new THREE.CylinderGeometry(o.rTop ?? o.r, o.r, o.h, o.lados || 12), p: [x, y0 + o.h / 2, z], yaw: 0, c: o.c || '#bbbbbb', sombra: true });
+        continue;
+      }
       if (t === 'box' || t === 'mover' || t === 'crate') {
         const [x, y, z] = o.p, [w, h, d] = o.s || [1, 1, 1];
         const geo = new THREE.BoxGeometry(w, h, d); worldUVBox(geo, w, h, d, o.tile || 2);
@@ -123,11 +161,11 @@ export class Levels {
       else if (t === 'camzona') g.cam.zones.push(o);
       else if (t === 'placa') this.addSign(o);
       else if (t === 'casa') this.addHouse(o, track);
-      else if (t === 'flor') { const m = add(new THREE.Mesh(new THREE.IcosahedronGeometry(o.r || 0.3, 0), track(lambert(o.c || '#ff4fa3')))); m.position.set(...o.p); }
+      else if (t === 'flor') decor.push({ geo: new THREE.IcosahedronGeometry(o.r || 0.3, 0), p: o.p, yaw: 0, c: o.c || '#ff4fa3', sombra: false });
       else if (t === 'pedra') { const m = add(new THREE.Mesh(new THREE.DodecahedronGeometry(o.r || 1, 0), track(lambert(o.c || '#8d8d8d')))); m.position.set(...o.p); m.castShadow = true; if (!o.semColisao) W.addCyl(o.p[0], o.p[1] - (o.r || 1), o.p[2], (o.r || 1) * 0.85, o.p[1] + (o.r || 1) * 0.75); }
       else if (t === 'cachoeira') this.addFall(o, track);
       else if (t === 'guardasol') this.addGuardasol(o, track);
-      else if (t === 'cabo') { const a = new THREE.Vector3(...o.a), b = new THREE.Vector3(...o.b); const len = a.distanceTo(b); const m = add(new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, len, 4), new THREE.MeshBasicMaterial({ color: 0x222222 }))); m.position.copy(a).lerp(b, 0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); }
+      else if (t === 'cabo') { const a = new THREE.Vector3(...o.a), b = new THREE.Vector3(...o.b); const len = a.distanceTo(b); decor.push({ geo: new THREE.CylinderGeometry(0.04, 0.04, len, 4), m4: new THREE.Matrix4().compose(a.clone().lerp(b, 0.5), new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()), new THREE.Vector3(1, 1, 1)), c: '#222222', sombra: false }); }
       else if (t === 'nuvem') {
         // nuvem fofa: bolotas brancas que se sobrepõem, base achatada
         const r = o.r || 3, cg = new THREE.Group(); cg.position.set(...o.p); add(cg);
@@ -143,6 +181,7 @@ export class Levels {
       else if (t === 'morro') this.addMorro(o, track);
     }
     this.addTufos(data, W);
+    this.addDecor(decor);
     this.spawn = data.inicio; this.spawnYaw = data.inicioYaw || 0;
     if (mission && data.missoes) { const ms = data.missoes[mission - 1]; if (ms && ms.inicio) { this.spawn = ms.inicio; this.spawnYaw = ms.inicioYaw || 0; } }
     // raio da missão ativa ganha destaque; raios coletados ficam translúcidos (SM64 permite pegar de novo)
@@ -166,6 +205,18 @@ export class Levels {
       for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const st = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, o.palafita, 5), wall); st.position.set(sx * (w / 2 + 0.8), -o.palafita / 2, sz * (d / 2 + 0.8)); piv.add(st); }
     }
   }
+  addDecor(list) {
+    // junta os enfeites numa malha por tipo de sombra, com a cor de cada peça nos vértices
+    this.decorCols = [];
+    const q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1);
+    for (const sombra of [true, false]) {
+      const parts = list.filter(e => e.sombra === sombra); if (!parts.length) continue;
+      const geo = mergeColored(parts.map(e => ({ geo: e.geo, c: e.c, m4: e.m4 || new THREE.Matrix4().compose(new THREE.Vector3(...e.p), q.setFromAxisAngle(up, e.yaw), one) })));
+      const mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }));
+      mesh.castShadow = sombra; mesh.receiveShadow = true; this.group.add(mesh);
+      this.decorCols.push({ attr: geo.attributes.color, base: Float32Array.from(geo.attributes.color.array) });
+    }
+  }
   addCabine(mesh, w, h, d, cor) {
     // bondinho: piso com colisão, estrutura e teto só de enfeite (o Tico anda dentro)
     const red = new THREE.MeshLambertMaterial({ color: new THREE.Color(cor), flatShading: true });
@@ -176,29 +227,28 @@ export class Levels {
     const hang = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.3, 0.12), new THREE.MeshLambertMaterial({ color: 0x333333 })); hang.position.y = h / 2 + 3.05; mesh.add(hang);
   }
   addTrio(mesh, w, h, d, cores) {
-    // trio elétrico: o colisor é só a caixa do caminhão (o topo é o palco); o resto é enfeite preso nela
-    const lam = c => new THREE.MeshLambertMaterial({ color: new THREE.Color(c), flatShading: true });
-    const preto = lam('#111111'), cinza = lam('#4b5563'), cone = lam('#9ca3af');
-    const add = (geo, mat, x, y, z) => { const o = new THREE.Mesh(geo, mat); o.position.set(x, y, z); mesh.add(o); return o; };
+    // trio elétrico: o colisor é só a caixa do caminhão (o topo é o palco); o resto é enfeite preso nela,
+    // juntado em duas malhas (as peças sozinhas davam umas 90 chamadas de desenho)
+    const lam = [], luz = [], one = new THREE.Vector3(1, 1, 1), q = new THREE.Quaternion();
+    const put = (list, geo, c, x, y, z, rx = 0, ry = 0) => list.push({ geo, c, m4: new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), q.setFromEuler(new THREE.Euler(rx, ry, 0)), one) });
     // caixas de som nas laterais, embaixo do palco
     const nx = Math.max(1, Math.floor((w - 0.6) / 1.1));
     for (const sz of [-1, 1]) for (let i = 0; i < nx; i++) {
       const x = -w / 2 + 0.85 + i * ((w - 1.7) / Math.max(1, nx - 1));
       for (const y of [-0.35, 0.55]) {
-        add(new THREE.BoxGeometry(0.95, 0.85, 0.08), preto, x, y, sz * (d / 2 + 0.04));
-        const c = add(new THREE.CircleGeometry(0.3, 12), cone, x, y, sz * (d / 2 + 0.09)); if (sz < 0) c.rotation.y = Math.PI;
+        put(lam, new THREE.BoxGeometry(0.95, 0.85, 0.08), '#111111', x, y, sz * (d / 2 + 0.04));
+        put(lam, new THREE.CircleGeometry(0.3, 12), '#9ca3af', x, y, sz * (d / 2 + 0.09), 0, sz < 0 ? Math.PI : 0);
       }
     }
     // faixa de luzes coloridas na borda do palco
-    for (const sz of [-1, 1]) for (let i = 0; i < Math.floor(w / 0.5); i++) {
-      const c = new THREE.Color(cores[i % cores.length]);
-      add(new THREE.BoxGeometry(0.3, 0.14, 0.06), new THREE.MeshBasicMaterial({ color: c }), -w / 2 + 0.25 + i * 0.5, h / 2 - 0.12, sz * (d / 2 + 0.05));
-    }
+    for (const sz of [-1, 1]) for (let i = 0; i < Math.floor(w / 0.5); i++) put(luz, new THREE.BoxGeometry(0.3, 0.14, 0.06), cores[i % cores.length], -w / 2 + 0.25 + i * 0.5, h / 2 - 0.12, sz * (d / 2 + 0.05));
     // rodas e a cabine do motorista na frente
-    for (const sz of [-1, 1]) for (const fx of [-0.36, 0, 0.36]) { const r = add(new THREE.CylinderGeometry(0.45, 0.45, 0.3, 10), preto, fx * w, -h / 2 + 0.43, sz * (d / 2 + 0.12)); r.rotation.x = Math.PI / 2; }
-    add(new THREE.BoxGeometry(1.6, 1.7, d * 0.9), lam(cores[0]), w / 2 + 0.8, -h / 2 + 0.95, 0);
-    add(new THREE.BoxGeometry(0.06, 0.7, d * 0.7), lam('#bfe6ff'), w / 2 + 1.61, -h / 2 + 1.35, 0);
-    add(new THREE.BoxGeometry(w, 0.1, d), cinza, 0, h / 2 + 0.01, 0);
+    for (const sz of [-1, 1]) for (const fx of [-0.36, 0, 0.36]) put(lam, new THREE.CylinderGeometry(0.45, 0.45, 0.3, 10), '#111111', fx * w, -h / 2 + 0.43, sz * (d / 2 + 0.12), Math.PI / 2);
+    put(lam, new THREE.BoxGeometry(1.6, 1.7, d * 0.9), cores[0], w / 2 + 0.8, -h / 2 + 0.95, 0);
+    put(lam, new THREE.BoxGeometry(0.06, 0.7, d * 0.7), '#bfe6ff', w / 2 + 1.61, -h / 2 + 1.35, 0);
+    put(lam, new THREE.BoxGeometry(w, 0.1, d), '#4b5563', 0, h / 2 + 0.01, 0);
+    mesh.add(new THREE.Mesh(mergeColored(lam), new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true })));
+    mesh.add(new THREE.Mesh(mergeColored(luz), new THREE.MeshBasicMaterial({ vertexColors: true })));
   }
   addGuardasol(o, track) {
     // guarda-sol de praia: a lona é uma cama elástica
@@ -529,6 +579,11 @@ export class Levels {
       const l = base.r * 0.3 + base.g * 0.59 + base.b * 0.11;
       gray.setRGB(l, l, l);
       m.color.copy(gray).lerp(base, f);
+    }
+    for (const { attr, base } of this.decorCols || []) {
+      const a = attr.array;
+      for (let i = 0; i < a.length; i += 3) { const l = base[i] * 0.3 + base[i + 1] * 0.59 + base[i + 2] * 0.11; for (let c = 0; c < 3; c++) a[i + c] = l + (base[i + c] - l) * f; }
+      attr.needsUpdate = true;
     }
     for (const { m, base } of this.tufos || []) {
       const a = m.instanceColor.array;

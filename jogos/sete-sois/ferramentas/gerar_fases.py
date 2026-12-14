@@ -710,8 +710,8 @@ def carnaval():
     for i in range(10):
         x0 = 5 + i * 5.5
         casa(x0, x0 + 5.5, 0, 7, leste_h[i], casas[(i + 4) % len(casas)])
-    for i in (1, 4, 8):
-        f.add('moeda', p=[5 + i * 5.5 + 2.75, leste_h[i] + 0.8, 3.5], v=5)
+    for i in (1, 4, 8):   # na frente da fachada, ao alcance de um pulo (os telhados da frente não têm caminho)
+        f.add('moeda', p=[5 + i * 5.5 + 2.75, 2.4, 8.3], v=5)
 
     # ---------------- LADEIRA até o ALTO DA SÉ ----------------
     f.add('ramp', p=[0, 0, -6], s=[10, 3, 8], c='#b8a07a', tex='pedra', tile=1.5, yaw=PI)
