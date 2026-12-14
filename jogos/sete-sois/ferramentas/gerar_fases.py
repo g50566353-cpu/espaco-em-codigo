@@ -87,8 +87,13 @@ def hub():
         f.blk(sx - 2.5, sx + 2.5, 0, 16, -30, -25, '#fbf6ea')
         f.add('cyl', p=[sx, 16, -27.5], r=1.6, h=2.5, c=azul, lados=8, rTop=0.2)
     # degraus para escalar a torre do sino (área secreta)
-    for i, (x, y, z) in enumerate([(11.8, 1.2, -23.5), (12.6, 2.6, -21.5), (11.5, 4.0, -19.6), (13.8, 5.6, -20.4), (13.6, 7.3, -22.6), (12.4, 9.0, -24.2), (11.6, 10.8, -24.7), (11.7, 12.6, -24.7), (11.6, 14.4, -24.7)]):
-        f.box([x, y, z], [1.4, 0.4, 1.4], '#8b5e34', tex='madeira')
+    # antes: 3 degraus ficavam dentro do casarão e os 3 últimos empilhados um em cima do outro
+    # (o Tico batia a cabeça no de cima). Agora: 6 degraus na frente do casarão até o telhado (9,6 m)
+    # e 4 no telhado até a plataforma da torre; cada um 1,4 m acima do anterior, largos (2 m) para o pouso.
+    for i in range(6):
+        f.box([7.5 + i * 2.6, 1.2 + i * 1.4, -20.4], [2, 0.4, 2], '#8b5e34', tex='madeira')
+    for i in range(4):
+        f.box([18.9 - i * 2.3, 10.8 + i * 1.4, -23.6], [2, 0.4, 2], '#8b5e34', tex='madeira')
     f.box([8.5, 16.2, -24.4], [5, 0.4, 1.6], '#8b5e34', tex='madeira')
     f.add('linhaMoedas', a=[6.5, 17, -24.4], b=[10.5, 17, -24.4], n=6)   # em fila: o piso tem só 1,6 m de fundo
     f.add('placa', p=[8.5, 16.4, -24], texto='Torre do Sino\nOlha o Brasil!', yaw=0)
@@ -141,7 +146,7 @@ def hub():
           fala=['Ô, meu filho! A Cuca levou os Sete Sóis e o casarão ficou cinzento.', 'Cada Raio de Sol que você trouxer devolve um pouco de cor pra cá.',
                 'Os painéis de azulejo na frente da igreja são as portas: à esquerda a Sala de Treino, à direita a Floresta Amazônica!'])
     f.add('npc', kind='sineiro', nome='Seu Tonho, o sineiro', p=[10, 0, -18], yaw=PI, roupa='#3b5bdb', chapeu='#5b3a1a',
-          fala=['Faz tempo que o sino não toca... a torre ficou alta demais pra mim.', 'Dizem que quem sobe na torre vê umas moedas brilhando lá no alto.', 'Usa os degraus de madeira do lado da igreja, menino.'])
+          fala=['Faz tempo que o sino não toca... a torre ficou alta demais pra mim.', 'Dizem que quem sobe na torre vê umas moedas brilhando lá no alto.', 'Usa os degraus de madeira na frente do casarão amarelo, menino: sobem até o telhado e de lá até a torre.'])
     f.add('npc', kind='menina', nome='Luana', p=[-6, 0, 10], yaw=PI / 2, roupa='#22c55e', pele='#a5673f',
           fala=['Sabia que dá pra pular três vezes seguidas? Pula de novo logo que encostar no chão!', 'E agachando parado e pulando sai um mortal pra trás!'])
     f.add('npc', kind='guarda', nome='Guarda do Portão', p=[19.5, 0, -3], yaw=-PI / 2, roupa='#7a5230', chapeu='#1f2937',
@@ -231,13 +236,16 @@ def treino():
     f.add('inimigo', kind='sapo', p=[-12, 0, 2], range=5)
     # TORRE CENTRAL com o Raio de Sol
     f.blk(-2, 2, 0, 2, -2, 2, '#ef4444')
-    f.blk(-1.5, 1.5, 0, 4, 3, 5, '#ef4444')  # degrau alto (pule duplo)
+    # degraus de subida (antes só havia o de 4 m, que não dava para alcançar do chão)
+    f.blk(-1.5, 1.5, 0, 1.4, 7, 9, '#ef4444')
+    f.blk(-1.5, 1.5, 0, 2.7, 5, 7, '#ef4444')
+    f.blk(-1.5, 1.5, 0, 4, 3, 5, '#ef4444')  # degrau alto
     f.blk(-2, 2, 2, 6, -2, 2, '#f97316')
     f.add('poste', p=[3, 0, 0], h=8.5)
     f.blk(-2, 2, 6, 9, -2, 2, '#facc15')
     f.blk(-1.2, 1.2, 9, 9.4, -1.2, 1.2, '#fff')
     f.add('raio', p=[0, 10.6, 0], missao=1)
-    f.add('placa', p=[0, 0, 7], texto='Torre de Treino\nSuba até o topo!', yaw=0)
+    f.add('placa', p=[2.4, 0, 10.2], texto='Torre de Treino\nSuba até o topo!', yaw=0)
     f.save('treino')
 
 
