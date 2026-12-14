@@ -56,7 +56,15 @@ class Enemy {
   }
   physics(dt, grav = 30) {
     this.vel.y -= grav * dt;
+    const ox = this.pos.x, oz = this.pos.z, oy = this.pos.y;
     this.pos.addScaledVector(this.vel, dt);
+    if (!this.boss) {
+      // paredes: sem isto o inimigo atravessava muros, casas e o lado das rampas
+      const W = this.game.world;
+      W.pushOutXZ(this.pos, this.pos.y + 0.05, this.pos.y + this.h, oy);
+      const g = W.groundBelow(this.pos.x, this.pos.z, this.pos.y + this.h, 0.1);
+      if (g.c && g.y > Math.max(oy, this.pos.y) + 0.6) { this.pos.x = ox; this.pos.z = oz; this.vel.x = 0; this.vel.z = 0; }
+    }
     const gy = this.groundY();
     if (this.pos.y <= gy) { this.pos.y = gy; this.vel.y = 0; this.onGround = true; } else this.onGround = false;
     this.vel.x *= 0.92; this.vel.z *= 0.92;

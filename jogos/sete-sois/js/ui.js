@@ -55,7 +55,10 @@ export class UI {
     this.buildVida();
   }
 
-  show(id) { $(id).classList.add('on'); const s = $(id); const f = s.querySelector('button:not([disabled])'); if (f && id !== 'loading') setTimeout(() => f.focus({ preventScroll: true }), 30); }
+  show(id) {
+    // sem nenhum jogo salvo, Continuar levava a uma lista só de baús vazios
+    if (id === 'menu') { const c = $(id).querySelector('[data-act="continuar"]'); if (c) c.disabled = ![0, 1, 2].some(i => Save.peek(i)); }
+    $(id).classList.add('on'); const s = $(id); const f = s.querySelector('button:not([disabled])'); if (f && id !== 'loading') setTimeout(() => f.focus({ preventScroll: true }), 30); }
   hide(id) { $(id).classList.remove('on'); }
   loading(t) { $('loadTxt').textContent = t; this.show('loading'); }
   hudOn(v) { $('hud').classList.toggle('on', v); $('touch').classList.toggle('play', v); }
@@ -191,13 +194,16 @@ export class UI {
     const my = inp.move.y;
     if (Math.abs(my) > 0.6) { if (!this.navHeld) { this.navHeld = true; let i = btns.indexOf(document.activeElement); i = (i + (my > 0 ? 1 : -1) + btns.length) % btns.length; btns[i].focus({ preventScroll: true }); this.game.audio.sfxPlay('menu'); } }
     else this.navHeld = false;
-    const kbd = inp.keys.has('Space') || inp.keys.has('Enter');
+    const kbd = inp.codeDown('Space') || inp.codeDown('Enter');
     if (inp.pressed.jump || inp.pressed.interact) {
       const el = document.activeElement;
       if (el && btns.includes(el) && el.tagName === 'BUTTON' && !(kbd && inp.lastDevice === 'teclado')) { el.click(); }
+      // o mesmo aperto que fecha um menu não pode virar pulo ou conversa no jogo
+      inp.consume('jump'); inp.consume('interact');
     }
-    if (inp.pressed.pause && this.game.state === 'pause' && scr.id === 'pause') this.closePause();
-    else if (inp.pressed.pause && scr.id !== 'menu' && scr.id !== 'pause') { const back = scr.querySelector('.back'); if (back) back.click(); }
+    // consome o aperto: sem isso o tick que fecha a pausa (ou volta de um menu) já reabria a pausa no jogo
+    if (inp.pressed.pause && this.game.state === 'pause' && scr.id === 'pause') { inp.consume('pause'); this.closePause(); }
+    else if (inp.pressed.pause && scr.id !== 'menu' && scr.id !== 'pause') { inp.consume('pause'); const back = scr.querySelector('.back'); if (back) back.click(); }
     if ((inp.pressed.attack) && scr.id !== 'menu') { const back = scr.querySelector('.back'); if (back && inp.lastDevice === 'controle') back.click(); }
   }
 

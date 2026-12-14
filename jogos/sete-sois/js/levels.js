@@ -25,8 +25,16 @@ export class Levels {
   clear() {
     this.timer = null; this.finishMark = null; this.boss = null;
     const g = this.game;
-    if (this.group) { g.scene.remove(this.group); this.group.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
-    for (const e of this.enemies) { g.scene.remove(e.root); if (e.ringM) g.scene.remove(e.ringM); }
+    // libera geometrias, materiais e texturas da fase e dos inimigos (antes só as geometrias do grupo:
+    // a memória da placa de vídeo crescia a cada troca de fase). Material ou textura compartilhado
+    // que voltar a ser usado é reenviado à placa sozinho pelo three.js.
+    const free = root => root.traverse(o => {
+      if (o.geometry) o.geometry.dispose();
+      if (o.isInstancedMesh) o.dispose();
+      for (const m of [].concat(o.material || [])) { for (const k in m) { const v = m[k]; if (v && v.isTexture) v.dispose(); } m.dispose(); }
+    });
+    if (this.group) { g.scene.remove(this.group); free(this.group); }
+    for (const e of this.enemies) { g.scene.remove(e.root); free(e.root); if (e.ringM) { g.scene.remove(e.ringM); free(e.ringM); } }
     this.items = []; this.enemies = []; this.npcs = []; this.movers = []; this.panels = []; this.lilies = []; this.crates = []; this.triggers = []; this.colorMats = []; this.anim = []; this.tufos = [];
     g.world.clear(); g.cam.zones = [];
   }

@@ -90,15 +90,15 @@ def hub():
     for i, (x, y, z) in enumerate([(11.8, 1.2, -23.5), (12.6, 2.6, -21.5), (11.5, 4.0, -19.6), (13.8, 5.6, -20.4), (13.6, 7.3, -22.6), (12.4, 9.0, -24.2), (11.6, 10.8, -24.7), (11.7, 12.6, -24.7), (11.6, 14.4, -24.7)]):
         f.box([x, y, z], [1.4, 0.4, 1.4], '#8b5e34', tex='madeira')
     f.box([8.5, 16.2, -24.4], [5, 0.4, 1.6], '#8b5e34', tex='madeira')
-    f.add('anelMoedas', p=[8.5, 17, -24.4], r=1.2, n=6)
+    f.add('linhaMoedas', a=[6.5, 17, -24.4], b=[10.5, 17, -24.4], n=6)   # em fila: o piso tem só 1,6 m de fundo
     f.add('placa', p=[8.5, 16.4, -24], texto='Torre do Sino\nOlha o Brasil!', yaw=0)
     # ladeira de pedra até o terraço oeste
     f.add('ramp', p=[-17, 0, -2], s=[5, 4, 10], c=pedra, tex='pedra', yaw=PI)
     f.blk(-22, -12, 0, 4, -22, -7, pedra, tex='pedra')
     f.blk(-22, -12, 4, 4.6, -22, -21.6, '#7a5230', semColisao=True)  # gradil
-    f.add('linhaMoedas', a=[-17, 1, 1], b=[-17, 4.6, -6], n=5)
+    f.add('linhaMoedas', a=[-17, 1.4, 1], b=[-17, 5, -6], n=5)
     # telhado secreto: telhas (do terraço dá pra pular)
-    f.add('anelMoedas', p=[-15, 9.7, -24], r=1.5, n=8)
+    f.add('anelMoedas', p=[-15, 10.4, -24], r=1.5, n=8)
     # fonte (chafariz) no meio
     f.add('cyl', p=[0, 0, -4], r=3, h=0.8, c='#d8cbb0', lados=10)
     f.add('cyl', p=[0, 0.8, -4], r=0.5, h=1.6, c='#d8cbb0', lados=8)
@@ -143,7 +143,7 @@ def hub():
     f.add('npc', kind='menina', nome='Luana', p=[-6, 0, 10], yaw=PI / 2, roupa='#22c55e', pele='#a5673f',
           fala=['Sabia que dá pra pular três vezes seguidas? Pula de novo logo que encostar no chão!', 'E agachando parado e pulando sai um mortal pra trás!'])
     f.add('npc', kind='guarda', nome='Guarda do Portão', p=[19.5, 0, -3], yaw=-PI / 2, roupa='#7a5230', chapeu='#1f2937',
-          fala=['Esse portão só abre pra quem trouxer um Raio de Sol.', 'Do outro lado ficam os painéis das outras regiões do Brasil. Ainda estão sendo pintados!'])
+          fala=['Esse portão só abre pra quem trouxer um Raio de Sol.', 'Do outro lado ficam os painéis das regiões do Brasil: a Amazônia e o Rio de Janeiro já estão abertos. Os outros ainda estão sendo pintados!'])
     # limites invisíveis
     for p, s in [([0, 10, 27], [60, 30, 1]), ([0, 10, -31], [60, 30, 1]), ([-27, 10, 0], [1, 30, 60]), ([47, 10, 0], [1, 30, 20])]:
         f.box(p, s, '#000', invis=True, noCam=True)
@@ -396,7 +396,7 @@ def rio():
              inicio=[0, 0.15, 5], inicioYaw=PI, killY=-20,
              missoes=[
                  {'nome': 'Topo do Pão de Açúcar', 'tipo': 'topo', 'dica': 'Suba o morro da Urca pelas pedras e pegue o bondinho até o pico grande no mar.', 'inicio': [16, 0.1, 22], 'inicioYaw': PI * 0.75},
-                 {'nome': 'Corrida com o Surfista', 'tipo': 'corrida', 'dica': 'Fale com o surfista no posto de salva-vidas e chegue primeiro no quiosque do outro lado da praia.', 'inicio': [36, 0.1, -6], 'inicioYaw': PI},
+                 {'nome': 'Corrida com o Surfista', 'tipo': 'corrida', 'dica': 'Fale com o surfista no posto de salva-vidas e chegue primeiro no quiosque do outro lado da praia.', 'inicio': [38.5, 0.1, -5.5], 'inicioYaw': PI},
                  {'nome': 'Escadaria Contra o Relógio', 'tipo': 'cronometro', 'dica': 'Pise no tapete dourado no pé da escadaria colorida e chegue ao mirante antes do tempo acabar.'},
                  {'nome': 'O Caranguejo-Rei', 'tipo': 'chefe', 'dica': 'O Caranguejo-Rei vive na ponta leste da praia. Faça ele bater nas pedras!'},
                  {'nome': 'Oito Fitinhas na Orla', 'tipo': 'fitas', 'dica': 'Ache as 8 fitinhas: na areia, no mar, nos quiosques e na escadaria.'},
@@ -467,8 +467,8 @@ def rio():
           cronometro={'seg': 22, 'flag': 'escadaria', 'alvo': {'p': [-8, 13, 27.5], 's': [12, 3, 7]}})
     f.add('raio', p=[-5, 13.4, 28], missao=3, aparece='escadaria')
     f.add('linhaMoedas', a=[-22, 1, 15], b=[-22, 4.4, 24], n=5)
-    f.add('linhaMoedas', a=[-16, 4.6, 23], b=[-16, 8.2, 15], n=5)
-    f.add('linhaMoedas', a=[-10, 8.6, 15], b=[-10, 12.2, 24], n=5)
+    f.add('linhaMoedas', a=[-16, 5.2, 23], b=[-16, 8.8, 15], n=5)
+    f.add('linhaMoedas', a=[-10, 9.2, 15], b=[-10, 12.8, 24], n=5)
     # morro atrás do mirante: casinhas coloridas em terraços (as lajes são plataformas)
     f.blk(-44, 0, 0, 6, 31, 62, '#a3b86b', tex='grama')
     f.blk(-44, -16, 6, 11, 44, 62, '#95ab5f', tex='grama')
@@ -484,7 +484,7 @@ def rio():
         w, d, h = rnd.choice([3, 3.5, 4]), rnd.choice([3, 3.5]), rnd.choice([2.6, 3.0, 3.4])
         f.blk(x - w / 2, x + w / 2, base, base + h, z - d / 2, z + d / 2, casas[i % len(casas)])
         f.blk(x - w / 2 + 0.6, x - w / 2 + 1.5, base, base + 1.8, z - d / 2 - 0.05, z - d / 2, '#3b2414', semColisao=True)
-    f.add('inimigo', kind='saci', p=[-24, 6, 40], range=10)
+    f.add('inimigo', kind='saci', p=[-29, 6, 39], range=8)
     f.add('npc', kind='moradora', nome='Dona Glória', p=[-6, 11.7, 26], yaw=PI, roupa='#f472b6', pele='#6b4226', lenco='#facc15',
           fala=['Ô, meu anjo, que vista bonita daqui do mirante, né?', 'Lá no mar é o Pão de Açúcar. O bondinho sai do morro da Urca, à direita.', 'Dizem que tem uma pedra no meio do caminho do bondinho, com um brilho esquisito...'])
     # MORRO DA URCA: degraus de pedra até a estação do bondinho (topo y = 10)
@@ -532,12 +532,13 @@ def rio():
     f.add('raio', p=[0, 1.6, -2], missao=5, aparece='fitas')
     # CEM MOEDAS (missão 6)
     f.add('raio', p=[6, 1.6, -2], missao=6, aparece='cem')
-    f.add('linhaMoedas', a=[-55, 0.8, 5], b=[55, 0.8, 5], n=20)
+    f.add('linhaMoedas', a=[-55, 0.8, 1.2], b=[55, 0.8, 1.2], n=20)   # na frente dos quiosques
     f.add('anelMoedas', p=[-20, 0.8, -12], r=3, n=8)
     f.add('anelMoedas', p=[12, 0.8, -6], r=2.5, n=6)
     f.add('linhaMoedas', a=[-40, -3.5, -26], b=[20, -3.5, -26], n=8)
-    f.add('anelMoedas', p=[-25, 6.8, 48], r=2.5, n=6)
-    f.add('linhaMoedas', a=[ux - 9.5, 3.9, uz], b=[ux, 3.9, uz - 9.5], n=4)
+    f.add('anelMoedas', p=[-31, 6.8, 37], r=2, n=6)   # no terraço de baixo
+    for k in range(3):   # arco no primeiro degrau do morro (entre r 8 e r 10), longe das árvores (a cada 45°)
+        a = math.radians((237, 247, 258)[k]); f.add('moeda', p=[round(ux + math.cos(a) * 9, 2), 3.9, round(uz + math.sin(a) * 9, 2)])
     for x in (-45, -15, 15, 45):
         f.add('moeda', p=[x, 3.4, 5], v=5)
     f.add('moeda', p=[-58, 0.8, -18], v=10)

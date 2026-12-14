@@ -281,6 +281,8 @@ class Game {
     if (s.vidas < 0) { s.vidas = 4; this.save.write(); this.ui.toast('Fim de jogo', 'Voltando ao casarão…', 2.2); this.state = 'loading'; setTimeout(() => this.loadLevel('hub'), 2200); return; }
     this.save.write();
     if (this.levels.timer) { this.levels.timer = null; this.restoreObjetivo(); }
+    // corrida em andamento: o rival volta ao começo, senão ele ganhava sozinho enquanto o Tico renascia
+    for (const n of this.levels.npcs) if (n.raceState === 'run') { n.raceState = 'reset'; this.ui.juba('A corrida recomeçou do zero. Fala de novo para correr.', 3.5); }
     const p = this.player; p.spawn(this.levels.spawn, this.levels.spawnYaw); p.health = 8; p.capStolen = false; this.cam.snap(p); this.ui.hud();
     this.ui.toast(`Vidas: ${s.vidas}`, '', 1.2);
   }

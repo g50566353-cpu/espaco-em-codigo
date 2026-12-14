@@ -8,6 +8,8 @@ export class Input {
   constructor(canvas) {
     this.canvas = canvas;
     this.keys = new Set();
+    // toques curtos: tecla/botão apertado e solto antes do próximo tick contam como apertados nesse tick
+    this.tapKeys = new Set(); this.tapBtns = new Set(); this.mouseTap = false; this.polledTaps = new Set();
     this.mouseDX = 0; this.mouseDY = 0;
     this.mouseBtn = false;
     this.touch = { move: { x: 0, y: 0, id: null, ox: 0, oy: 0 }, cam: { id: null, x: 0, y: 0, dx: 0, dy: 0 }, btn: {} };
@@ -22,13 +24,13 @@ export class Input {
 
     addEventListener('keydown', e => {
       if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(e.code)) e.preventDefault();
-      this.keys.add(e.code); this.lastDevice = 'teclado';
+      this.keys.add(e.code); this.tapKeys.add(e.code); this.lastDevice = 'teclado';
     });
     addEventListener('keyup', e => this.keys.delete(e.code));
     addEventListener('blur', () => this.keys.clear());
     canvas.addEventListener('mousedown', e => {
       if (this.isTouchEvent) return;
-      if (e.button === 0) this.mouseBtn = true;
+      if (e.button === 0) { this.mouseBtn = true; this.mouseTap = true; }
       if (this.enabledPointerLock && !this.pointerLocked && canvas.requestPointerLock) {
         try { const r = canvas.requestPointerLock(); if (r && r.catch) r.catch(() => {}); } catch (_) {}
       }
@@ -55,7 +57,7 @@ export class Input {
       for (const tc of e.changedTouches) {
         const el = document.elementFromPoint(tc.clientX, tc.clientY);
         const b = el && el.closest && el.closest('[data-btn]');
-        if (b) { t.btn[tc.identifier] = b.dataset.btn; b.classList.add('down'); continue; }
+        if (b) { t.btn[tc.identifier] = b.dataset.btn; this.tapBtns.add(b.dataset.btn); b.classList.add('down'); continue; }
         if (tc.clientX < innerWidth * 0.45 && t.move.id === null) {
           t.move.id = tc.identifier; t.move.ox = tc.clientX; t.move.oy = tc.clientY;
           stick.style.left = (tc.clientX - 60) + 'px'; stick.style.top = (tc.clientY - 60) + 'px'; stick.classList.add('show');
@@ -99,7 +101,8 @@ export class Input {
 
   // chamado uma vez por tick de física
   poll(dt) {
-    const k = this.keys;
+    const taps = this.tapKeys; this.polledTaps = new Set(taps); taps.clear();
+    const k = { has: c => this.keys.has(c) || this.polledTaps.has(c) };
     let mx = 0, my = 0, cx = 0, cy = 0;
     if (k.has('KeyA')) mx -= 1; if (k.has('KeyD')) mx += 1;
     if (k.has('KeyW')) my -= 1; if (k.has('KeyS')) my += 1;
@@ -107,10 +110,10 @@ export class Input {
     if (k.has('ArrowUp')) cy -= 1; if (k.has('ArrowDown')) cy += 1;
     const h = {
       jump: k.has('Space'), crouch: k.has('ShiftLeft') || k.has('ShiftRight') || k.has('KeyC'),
-      attack: k.has('KeyJ') || this.mouseBtn, interact: k.has('KeyE'), pause: k.has('Escape') || k.has('KeyP'),
+      attack: k.has('KeyJ') || this.mouseBtn || this.mouseTap, interact: k.has('KeyE'), pause: k.has('Escape') || k.has('KeyP'),
       recenter: k.has('KeyQ') || k.has('KeyR'), zoom: k.has('KeyZ') || !!this.wheel,
     };
-    this.wheel = false;
+    this.wheel = false; this.mouseTap = false;
     if (mx || my) { const l = Math.hypot(mx, my); mx /= l; my /= l; }
 
     // gamepad
@@ -133,6 +136,8 @@ export class Input {
     const t = this.touch;
     if (t.move.id !== null) { mx = t.move.x; my = t.move.y; }
     for (const id in t.btn) h[t.btn[id]] = true;
+    for (const b of this.tapBtns) h[b] = true;
+    this.tapBtns.clear();
 
     const lm = Math.hypot(mx, my); if (lm > 1) { mx /= lm; my /= lm; }
     this.move.x = mx; this.move.y = my;
@@ -150,5 +155,7 @@ export class Input {
   }
 
   // botões para menus (fora do jogo)
+  // tecla apertada agora ou num toque curto desde o último tick
+  codeDown(c) { return this.keys.has(c) || this.polledTaps.has(c); }
   consume(b) { const v = this.pressed[b]; this.pressed[b] = false; return v; }
 }

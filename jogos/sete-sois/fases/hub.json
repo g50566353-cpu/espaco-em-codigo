@@ -619,13 +619,17 @@
    "tex": "madeira"
   },
   {
-   "t": "anelMoedas",
-   "p": [
-    8.5,
+   "t": "linhaMoedas",
+   "a": [
+    6.5,
     17,
     -24.4
    ],
-   "r": 1.2,
+   "b": [
+    10.5,
+    17,
+    -24.4
+   ],
    "n": 6
   },
   {
@@ -688,12 +692,12 @@
    "t": "linhaMoedas",
    "a": [
     -17,
-    1,
+    1.4,
     1
    ],
    "b": [
     -17,
-    4.6,
+    5,
     -6
    ],
    "n": 5
@@ -702,7 +706,7 @@
    "t": "anelMoedas",
    "p": [
     -15,
-    9.7,
+    10.4,
     -24
    ],
    "r": 1.5,
@@ -1268,7 +1272,7 @@
    "chapeu": "#1f2937",
    "fala": [
     "Esse portão só abre pra quem trouxer um Raio de Sol.",
-    "Do outro lado ficam os painéis das outras regiões do Brasil. Ainda estão sendo pintados!"
+    "Do outro lado ficam os painéis das regiões do Brasil: a Amazônia e o Rio de Janeiro já estão abertos. Os outros ainda estão sendo pintados!"
    ]
   },
   {
