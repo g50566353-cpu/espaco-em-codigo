@@ -45,6 +45,14 @@
     -1.5
    ],
    "yaw": 0
+  },
+  "lencois": {
+   "p": [
+    35,
+    0.1,
+    -1.5
+   ],
+   "yaw": 0
   }
  },
  "dicasLugar": [
@@ -1126,14 +1134,18 @@
     -4.8
    ],
    "yaw": 0,
-   "fase": "",
+   "fase": "lencois",
    "titulo": "Lençóis Maranhenses",
    "precisa": 12,
    "icone": "🏜️",
-   "emBreve": true,
+   "emBreve": false,
    "w": 2.8,
    "h": 3.5,
-   "cores": null
+   "cores": [
+    "#38bdf8",
+    "#f5f5f4",
+    "#22d3ee"
+   ]
   },
   {
    "t": "painel",
@@ -1300,7 +1312,7 @@
    "chapeu": "#1f2937",
    "fala": [
     "Esse portão só abre pra quem trouxer um Raio de Sol.",
-    "Do outro lado ficam os painéis das regiões do Brasil: a Amazônia, o Rio de Janeiro e o Carnaval já estão abertos. Os outros ainda estão sendo pintados!"
+    "Do outro lado ficam os painéis das regiões do Brasil: a Amazônia, o Rio de Janeiro, o Carnaval e os Lençóis Maranhenses já estão abertos. Os outros ainda estão sendo pintados!"
    ]
   },
   {

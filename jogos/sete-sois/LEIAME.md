@@ -20,9 +20,9 @@ Depois abra `http://localhost:8000` nesta pasta.
 | `js/physics.js` | colisão própria: caixas giradas, rampas, cilindros, água, mastros, raio da câmera |
 | `js/player.js` | o Tico e o Juba: modelo, estados de movimento e animação |
 | `js/camera.js` | câmera orbital com colisão, recentrar, 3 zooms e zonas de câmera fixa |
-| `js/enemies.js` | sapo-cururu, marimbondo, assombração, Saci, caranguejo e os chefes Mapinguari, Caranguejo-Rei e Boneco Gigante |
+| `js/enemies.js` | sapo-cururu, marimbondo, assombração, Saci, caranguejo e os chefes Mapinguari, Caranguejo-Rei, Boneco Gigante e Serpente das Dunas |
 | `js/levels.js` | monta a fase a partir do JSON: itens, NPCs, painéis, missões |
-| `js/audio.js` | trilhas procedurais (choro, baião, samba, frevo, maracatu, mata) e efeitos |
+| `js/audio.js` | trilhas procedurais (choro, baião, samba, frevo, maracatu, bumba-meu-boi, mata) e efeitos |
 | `js/ui.js` | menus, slots, abertura em cordel, HUD, Juba, diálogo, depuração |
 | `js/save.js` | salvamento automático em localStorage, 3 slots |
 | `fases/*.json` | as fases (editáveis à mão) |
@@ -35,7 +35,7 @@ Teclado: WASD move, Espaço pula, Shift agacha, J ou clique ginga, mouse ou seta
 Q recentra, Z troca o zoom, E fala, Esc pausa, F1 abre a depuração (voar, ver colisões, pular de fase).
 Controle (Gamepad API) e toque (joystick virtual e botões) também funcionam.
 
-## Situação (Fase A, Fase B enxuta, Rio de Janeiro e Carnaval)
+## Situação (Fase A, Fase B enxuta, Rio de Janeiro, Carnaval e Lençóis Maranhenses)
 
 Feito:
 - Movimento completo do Tico, com teste automático em 60 Hz: pulo de altura variável (2,0 m cheio, 0,5 m toque),
@@ -66,7 +66,18 @@ Feito:
   7. Segredo: atravessar o casario pelos telhados até um mirante escondido.
   Trio elétrico é uma plataforma móvel que anda pela avenida (embarque no palanque; do palco dá para pular no camarote).
   Frevo original na trilha.
-- Inimigos: caranguejo, Caranguejo-Rei, Boneco Gigante, sapo-cururu, marimbondo, assombração cinza, Saci (rouba o boné). Curupira é aliado.
+- Lençóis Maranhenses completo com 7 missões (o painel no hub abre com 12 Raios): dunas brancas com lagoas
+  de água da chuva entre elas, vila de pescadores, praia, mar e farol.
+  1. Topo da Grande Duna: subir pelo lado suave; o outro lado é um escorregador até a Lagoa do Norte.
+  2. Corrida até o Farol: contra o Cauã, da vila até o farol na praia, pela areia do leste.
+  3. Pipa sobre a Lagoa Grande: pegar a pipa no alto da Duna do Vento e planar até a ilhota no meio da lagoa.
+  4. A Serpente das Dunas: chefe que anda por baixo da areia como um monte; quando o monte para e treme ela
+     dá o bote, depois fica com a cabeça pra fora, cansada, e toma pisão na cabeça ou ginga.
+  5. Oito Fitinhas nas Dunas (duas no fundo das lagoas). 6. Cem Moedas de Areia (várias boiando nas lagoas).
+  7. Segredo: a Lagoa Escondida atrás da duna do oeste, funda, com o Raio lá no fundo.
+  Dá para mergulhar em todas as lagoas e sair pela prainha ou agarrando a beirada. Boi-bumbá na vila e
+  trilha original de bumba-meu-boi (zabumba, caixa e pandeiro).
+- Inimigos: caranguejo, Caranguejo-Rei, Boneco Gigante, Serpente das Dunas, sapo-cururu, marimbondo, assombração cinza, Saci (rouba o boné). Curupira é aliado.
 - Poderes: pipa (planar) e berimbau dourado. Vida extra: cocar dourado.
 - HUD de sol com 8 pedaços, moedas, Raios, vidas, fitinhas, fôlego, barra do chefe e dicas do Juba.
 - Visual: céu em degradê com sol, nuvens fofas que andam devagar, água com brilho, tufos de capim e florzinhas
@@ -76,7 +87,7 @@ Feito:
   créditos e menu de depuração.
 
 Falta:
-- Fases 3 a 10 e as fases bônus (os painéis já estão no hub, marcados "Em construção").
+- As fases a partir das Cataratas e as fases bônus (os painéis já estão no hub, marcados "Em construção").
 - Boitatá, os três encontros com a Cuca, o castelo e a festa do final.
 - Poderes Chinelo de Ferro e Abadá Fantasma; Iara, Boto, Mula sem cabeça, Capelobo e morcegos.
 - Porão do casarão, câmeras fixas usadas nas salas (o sistema existe, nenhuma fase usa ainda).

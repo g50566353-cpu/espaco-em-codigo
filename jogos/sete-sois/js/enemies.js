@@ -458,5 +458,93 @@ class BonecoGigante extends Enemy {
   }
 }
 
-const KINDS = { sapo: Sapo, marimbondo: Marimbondo, assombracao: Assombracao, saci: Saci, mapinguari: Mapinguari, caranguejo: Caranguejo, caranguejoRei: CaranguejoRei, bonecoGigante: BonecoGigante };
+// Chefe: Serpente das Dunas (da lenda da serpente que dorme debaixo da ilha). Anda por baixo da areia
+// como um monte que segue o Tico; o monte para, treme e ela sai de repente (sai de perto!). Depois fica
+// com a cabeça pra fora, cansada: é a hora do pisão na cabeça ou da ginga. Aí mergulha de novo.
+class SerpenteDasDunas extends Enemy {
+  constructor(g, d) {
+    super(g, d); this.r = 0.9; this.h = 0.5; this.hp = 3; this.coins = 0; this.stompable = false; this.boss = true; this.nome = 'Serpente das Dunas';
+    const areia = m(0xe9dcb8), escama = m(0xc89b3c), listra = m(0x5c3d12), olho = m(0xfff2a8, 0x886600), preto = m(0x111111);
+    // monte de areia (o que se vê quando ela está enterrada)
+    const monte = mesh(new THREE.IcosahedronGeometry(1.15, 1), areia, 0, 0.1, 0); monte.scale.set(1, 0.38, 1); this.root.add(monte); this.monte = monte;
+    // corpo: pescoço em pé saindo da areia, com a cabeça na frente (+z local), e o resto enrolado em S
+    // por cima da areia, para os lados, de modo que dá para ver o corpo mesmo de frente
+    const corpo = new THREE.Group(); this.root.add(corpo); this.corpo = corpo; corpo.visible = false;
+    const gomos = [[0, 0.12, -0.55, 0.52], [0, 0.42, -0.42, 0.48], [0, 0.7, -0.26, 0.45], [0, 0.92, -0.1, 0.43],
+      [0.95, 0.22, -1.0, 0.48], [1.55, 0.2, -1.8, 0.46], [1.15, 0.18, -2.6, 0.43], [0.2, 0.15, -3.0, 0.4], [-0.8, 0.12, -3.0, 0.37], [-1.5, 0.1, -2.4, 0.33]];
+    gomos.forEach(([x, y, z, r], i) => corpo.add(mesh(new THREE.IcosahedronGeometry(r, 1), i % 2 ? listra : escama, x, y, z)));
+    const rabo = mesh(new THREE.ConeGeometry(0.26, 0.9, 6), escama, -1.95, 0.1, -1.75); rabo.rotation.set(Math.PI / 2, 0, -0.9); corpo.add(rabo);
+    // cabeça de cobra: losango achatado, mais comprido que largo, com a faixa escura em cima
+    const cab = new THREE.Group(); cab.position.set(0, 1.15, 0.25); corpo.add(cab); this.cab = cab;
+    const crane = mesh(new THREE.IcosahedronGeometry(0.62, 1), escama, 0, 0, 0.15); crane.scale.set(1.0, 0.6, 1.3); cab.add(crane);
+    const faixa = mesh(new THREE.IcosahedronGeometry(0.5, 1), listra, 0, 0.2, 0.05); faixa.scale.set(0.8, 0.35, 1.15); cab.add(faixa);
+    for (const sx of [-1, 1]) {
+      cab.add(mesh(new THREE.SphereGeometry(0.14, 8, 6), olho, sx * 0.42, 0.16, 0.42));
+      cab.add(mesh(new THREE.SphereGeometry(0.065, 6, 4), preto, sx * 0.46, 0.17, 0.52));
+      const dente = mesh(new THREE.ConeGeometry(0.06, 0.22, 4), m(0xffffff), sx * 0.18, -0.3, 0.72); dente.rotation.x = Math.PI; cab.add(dente);
+    }
+    const lingua = mesh(new THREE.BoxGeometry(0.08, 0.04, 0.55), m(0xdc2626), 0, -0.12, 1.08); cab.add(lingua); this.lingua = lingua;
+    this.mode = 'idle'; this.mt = 0; this.active = false; this.subida = 0;
+  }
+  setExposed(on) { this.r = on ? 1.3 : 0.9; this.h = on ? 1.6 : 0.5; this.stompable = on; }
+  think(dt) {
+    const { dx, dz, d } = this.toPlayer(); const pl = this.game.player;
+    if (!this.active) {
+      if (Math.floor(this.t * 2) !== Math.floor((this.t - dt) * 2)) this.game.puff(this.pos, 0xf3e2b5, 2, 1);
+      if (d < 14 && Math.abs(pl.pos.y - this.pos.y) < 4) { this.active = true; this.mode = 'hunt'; this.mt = 0; this.game.emit('boss-start', { nome: this.nome, dica: 'É a Serpente das Dunas! Quando o monte de areia parar e tremer, sai de perto. Quando ela ficar com a cabeça pra fora, pula na cabeça dela!' }); }
+      else { this.physics(dt); this.pose(dt); return; }
+    }
+    this.mt += dt;
+    const fury = 3 - this.hp;
+    if (this.mode === 'hunt') {
+      // o monte persegue o Tico por baixo da areia
+      const sp = 3.6 + fury * 0.8, dd = d || 1;
+      if (d > 0.3) { this.pos.x += dx / dd * sp * dt; this.pos.z += dz / dd * sp * dt; this.yaw = Math.atan2(dx, dz); }
+      if (Math.floor(this.mt * 6) !== Math.floor((this.mt - dt) * 6)) this.game.puff(this.pos, 0xf3e2b5, 2, 1.5);
+      if (d < 0.9 || this.mt > 3.2 - fury * 0.4) { this.mode = 'warn'; this.mt = 0; this.game.emit('rugido'); }
+    } else if (this.mode === 'warn') {
+      // para e treme: aviso pra sair de perto
+      if (this.mt > 0.85 - fury * 0.1) { this.mode = 'emerge'; this.mt = 0; this.setExposed(true); this.stompable = false; this.yaw = Math.atan2(dx, dz); this.game.emit('slam', { pos: this.pos.clone() }); this.game.puff(this.pos, 0xf3e2b5, 14, 4); }
+    } else if (this.mode === 'emerge') {
+      if (this.mt > 0.35) { this.mode = 'exposed'; this.mt = 0; this.stompable = true; this.game.emit('juba', { txt: 'Ela ficou com a cabeça pra fora! Pula na cabeça dela!' }); }
+    } else if (this.mode === 'exposed') {
+      this.yaw += (Math.atan2(dx, dz) - this.yaw) * Math.min(1, dt * 2);
+      if (this.mt > 2.8 - fury * 0.3) this.mergulha();
+    } else if (this.mode === 'hurt') {
+      if (this.mt > 0.8) this.mergulha();
+    } else if (this.mode === 'dive') {
+      if (this.mt > 0.5) { this.mode = 'hunt'; this.mt = 0; this.setExposed(false); }
+    }
+    this.pose(dt);
+    this.physics(dt);
+  }
+  mergulha() { this.mode = 'dive'; this.mt = 0; this.stompable = false; this.game.puff(this.pos, 0xf3e2b5, 8, 3); }
+  pose(dt) {
+    const fora = this.mode === 'emerge' || this.mode === 'exposed' || this.mode === 'hurt' || this.mode === 'dive';
+    const alvo = this.mode === 'emerge' ? Math.min(1, this.mt / 0.3) : this.mode === 'dive' ? Math.max(0, 1 - this.mt / 0.45) : fora ? 1 : 0;
+    this.subida += (alvo - this.subida) * Math.min(1, dt * 20);
+    this.corpo.visible = this.subida > 0.02;
+    this.corpo.position.y = -2.6 * (1 - this.subida);
+    // fora da areia, o monte vira um anel de areia revirada em volta do pescoço
+    const anel = fora && this.mode !== 'dive';
+    this.monte.position.x = this.mode === 'warn' ? Math.sin(this.t * 60) * 0.12 : 0;
+    this.monte.scale.set(anel ? 1.5 : 1, this.mode === 'warn' ? 0.5 + Math.sin(this.t * 40) * 0.08 : anel ? 0.13 : 0.38, anel ? 1.5 : 1);
+    this.cab.rotation.x = this.mode === 'exposed' ? Math.sin(this.t * 3) * 0.12 : this.mode === 'hurt' ? Math.sin(this.mt * 30) * 0.3 : 0;
+    this.lingua.visible = Math.sin(this.t * 7) > 0.3;
+  }
+  hit(dmg, kind) {
+    if (this.mode !== 'exposed') { if (this.subida > 0.5 && this.hitCD <= 0) { this.hitCD = 0.4; this.game.emit('bonk'); } return false; }
+    if (this.hitCD > 0) return false;
+    this.hitCD = 0.5; this.hp -= 1; this.mode = 'hurt'; this.mt = 0; this.stompable = false;
+    this.game.emit('boss-hit', { hp: this.hp });
+    if (this.hp <= 0) { this.die(); this.game.emit('boss-die', { nome: this.nome, pos: this.pos.clone() }); }
+    return true;
+  }
+  touchPlayer() {
+    // só machuca no bote, quando sai da areia; enterrada ou cansada ela não faz nada
+    if (this.mode === 'emerge') this.game.player.hurt(2, this.pos.x, this.pos.z);
+  }
+}
+
+const KINDS = { serpente: SerpenteDasDunas, sapo: Sapo, marimbondo: Marimbondo, assombracao: Assombracao, saci: Saci, mapinguari: Mapinguari, caranguejo: Caranguejo, caranguejoRei: CaranguejoRei, bonecoGigante: BonecoGigante };
 export function makeEnemy(game, d) { const K = KINDS[d.kind]; return K ? new K(game, d) : null; }

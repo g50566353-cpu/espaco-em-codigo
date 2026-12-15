@@ -145,7 +145,8 @@ export class Player {
 
     const water = world.waterAt(this.pos.x, this.pos.y + 0.3, this.pos.z);
     const deep = water && this.pos.y < water.surface - 0.8 && !this.power.chinelo;
-    if (deep && !['swim', 'dead', 'hang', 'pole'].includes(this.state)) {
+    // 'climb' fica de fora: quem sobe pela beirada saindo da água começa abaixo da linha de nado e não pode voltar a nadar no meio da subida
+    if (deep && !['swim', 'dead', 'hang', 'pole', 'climb'].includes(this.state)) {
       this.state = 'swim'; this.t = 0; this.vel.y *= 0.3; this.game.emit('splash', this.pos);
     }
 

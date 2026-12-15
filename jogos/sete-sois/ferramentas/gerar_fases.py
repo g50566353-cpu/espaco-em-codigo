@@ -59,7 +59,7 @@ def hub():
     f = Fase(nome='Casarão dos Sete Sóis', musica='hub', ceu='#9fd8ff', neblina='#cfe9ff', fogNear=50, fogFar=160,
              inicio=[0, 0.1, 12], inicioYaw=PI, killY=-20,
              dicaInicial='Esse é o casarão! Pula dentro dos painéis de azulejo pra entrar nas fases.',
-             saidas={'treino': {'p': [-4, 0.1, -16.5], 'yaw': 0}, 'amazonia': {'p': [4, 0.1, -16.5], 'yaw': 0}, 'rio': {'p': [26, 0.1, -1.5], 'yaw': 0}, 'carnaval': {'p': [30.5, 0.1, -1.5], 'yaw': 0}},
+             saidas={'treino': {'p': [-4, 0.1, -16.5], 'yaw': 0}, 'amazonia': {'p': [4, 0.1, -16.5], 'yaw': 0}, 'rio': {'p': [26, 0.1, -1.5], 'yaw': 0}, 'carnaval': {'p': [30.5, 0.1, -1.5], 'yaw': 0}, 'lencois': {'p': [35, 0.1, -1.5], 'yaw': 0}},
              dicasLugar=[
                  {'p': [-4, 0, -17], 'r': 5, 'txt': 'A Sala de Treino é ótima pra praticar os pulos do Tico!'},
                  {'p': [17, 0, 0], 'r': 5, 'txt': 'Esse portão abre com 1 Raio de Sol. Tem mais fases do outro lado!'},
@@ -134,9 +134,9 @@ def hub():
                 ('Pantanal', 30, '🐊'), ('Sertão e Caatinga', 40, '🌵'), ('Fernando de Noronha', 50, '🐢'), ('Brasília', 50, '🏛️'), ('Serra Gaúcha', 50, '🌲')]
     for i, (nome, need, ic) in enumerate(proximas[:4]):
         x = 26 + i * 4.5
-        pronta = {'Rio de Janeiro': 'rio', 'Carnaval': 'carnaval'}.get(nome)
+        pronta = {'Rio de Janeiro': 'rio', 'Carnaval': 'carnaval', 'Lençóis Maranhenses': 'lencois'}.get(nome)
         f.add('painel', p=[x, 0, -4.8], yaw=0, fase=pronta or '', titulo=nome, precisa=need, icone=ic, emBreve=not pronta, w=2.8, h=3.5,
-              cores={'rio': ['#1d4ed8', '#facc15', '#16a34a'], 'carnaval': ['#a855f7', '#facc15', '#ec4899', '#22c55e']}.get(pronta))
+              cores={'rio': ['#1d4ed8', '#facc15', '#16a34a'], 'carnaval': ['#a855f7', '#facc15', '#ec4899', '#22c55e'], 'lencois': ['#38bdf8', '#f5f5f4', '#22d3ee']}.get(pronta))
     for i, (nome, need, ic) in enumerate(proximas[4:8]):
         x = 26 + i * 4.5
         f.add('painel', p=[x, 0, 4.8], yaw=PI, fase='', titulo=nome, precisa=need, icone=ic, emBreve=True, w=2.8, h=3.5)
@@ -150,7 +150,7 @@ def hub():
     f.add('npc', kind='menina', nome='Luana', p=[-6, 0, 10], yaw=PI / 2, roupa='#22c55e', pele='#a5673f',
           fala=['Sabia que dá pra pular três vezes seguidas? Pula de novo logo que encostar no chão!', 'E agachando parado e pulando sai um mortal pra trás!'])
     f.add('npc', kind='guarda', nome='Guarda do Portão', p=[19.5, 0, -3], yaw=-PI / 2, roupa='#7a5230', chapeu='#1f2937',
-          fala=['Esse portão só abre pra quem trouxer um Raio de Sol.', 'Do outro lado ficam os painéis das regiões do Brasil: a Amazônia, o Rio de Janeiro e o Carnaval já estão abertos. Os outros ainda estão sendo pintados!'])
+          fala=['Esse portão só abre pra quem trouxer um Raio de Sol.', 'Do outro lado ficam os painéis das regiões do Brasil: a Amazônia, o Rio de Janeiro, o Carnaval e os Lençóis Maranhenses já estão abertos. Os outros ainda estão sendo pintados!'])
     # limites invisíveis
     for p, s in [([0, 10, 27], [60, 30, 1]), ([0, 10, -31], [60, 30, 1]), ([-27, 10, 0], [1, 30, 60]), ([47, 10, 0], [1, 30, 20])]:
         f.box(p, s, '#000', invis=True, noCam=True)
@@ -796,5 +796,218 @@ def carnaval():
     f.save('carnaval')
 
 
+# ======================================================================
+# LENÇÓIS MARANHENSES — dunas brancas com lagoas de chuva entre elas,
+# vila de pescadores ao sul, praia, mar e farol ao norte
+# ======================================================================
+def lencois():
+    f = Fase(nome='Lençóis Maranhenses', musica='lencois', ceu='#7fd0ff', neblina='#dff4ff', fogNear=70, fogFar=240, sol='#fffbe8', chaoLuz='#e8dcc0',
+             inicio=[0, 0.1, 52], inicioYaw=PI, killY=-20,
+             dicaInicial='Os Lençóis Maranhenses! Dunas brancas e lagoas de água da chuva. Sobe nas dunas e escorrega do outro lado!',
+             missoes=[
+                 {'nome': 'Topo da Grande Duna', 'tipo': 'topo', 'dica': 'Suba a Grande Duna pelo lado mais suave, o que fica de frente pra vila. O outro lado é um escorregador!'},
+                 {'nome': 'Corrida até o Farol', 'tipo': 'corrida', 'dica': 'Fale com o Cauã na vila e chegue antes dele no farol, lá na praia do norte.', 'inicio': [3, 0.1, 43], 'inicioYaw': PI},
+                 {'nome': 'Pipa sobre a Lagoa Grande', 'tipo': 'topo', 'dica': 'Pegue a pipa no alto da Duna do Vento e plane até a ilhota no meio da Lagoa Grande. Segure o pulo caindo!'},
+                 {'nome': 'A Serpente das Dunas', 'tipo': 'chefe', 'dica': 'Lá no oeste, perto do Seu Raimundo, tem um monte de areia que anda sozinho. Quando ele tremer, sai de perto; quando a serpente botar a cabeça pra fora, pula nela!', 'inicio': [-44, 0.1, 30], 'inicioYaw': PI},
+                 {'nome': 'Oito Fitinhas nas Dunas', 'tipo': 'fitas', 'dica': 'Ache as 8 fitinhas: nas dunas, no fundo das lagoas, na praia e perto do farol.'},
+                 {'nome': 'Cem Moedas de Areia', 'tipo': 'moedas', 'dica': 'Junte 100 moedas. Tem muita moeda boiando nas lagoas!'},
+                 {'nome': 'A Lagoa Escondida', 'tipo': 'segredo', 'dica': 'Atrás da duna do oeste tem uma lagoa funda que ninguém vê... a fitinha no pulso brilha perto de segredos.'},
+             ],
+             dicasLugar=[
+                 {'p': [0, 0, 38], 'r': 5, 'txt': 'Dá pra mergulhar nas lagoas! Segura agachar ou a ginga pra descer.'},
+                 {'p': [34, 12, -6], 'r': 4, 'txt': 'Pega a pipa e pula daqui! Segurando o pulo caindo, a gente plana até a ilhota.'},
+                 {'p': [0, 16, -21], 'r': 4, 'txt': 'Do outro lado a duna é tão em pé que a gente escorrega até lá embaixo!'},
+                 {'p': [-40, 0, 16], 'r': 6, 'txt': 'Esse monte de areia andando sozinho... é a Serpente das Dunas!'},
+             ])
+    areia, fundo_c, agua_c = '#f3eee2', '#d9cfae', '#2ec4d6'
+
+    # LAGOAS (cavadas no chão): x0, x1, z0, z1, piso, lado da prainha, centro x da prainha.
+    # A prainha fica do lado que dá para chão livre (nunca no pé de um lado íngreme de duna).
+    lagoas = {
+        'azul': (-10, 10, 22, 34, -3, 'sul', 0),
+        'oeste': (-28, -14, 8, 18, -3, 'sul', -21),
+        'norte': (-12, 12, -42, -34, -3, 'norte', 0),
+        'grande': (18, 46, -40, -14, -3, 'sul', 21),
+        'escondida': (-32, -18, -40, -28, -9, 'norte', -25),
+    }
+    # chão de areia em blocos, deixando os buracos das lagoas (e indo de -10 a 0, para a lagoa funda ter parede)
+    xs = sorted({-62, 62} | {v for l in lagoas.values() for v in l[:2]})
+    zs = sorted({-47, 62} | {v for l in lagoas.values() for v in l[2:4]})
+    def buraco(x, z): return any(l[0] < x < l[1] and l[2] < z < l[3] for l in lagoas.values())
+    for j in range(len(zs) - 1):
+        za, zb = zs[j], zs[j + 1]; zm = (za + zb) / 2
+        i = 0
+        while i < len(xs) - 1:
+            if buraco((xs[i] + xs[i + 1]) / 2, zm): i += 1; continue
+            k = i
+            while k + 1 < len(xs) - 1 and not buraco((xs[k + 1] + xs[k + 2]) / 2, zm): k += 1
+            f.blk(xs[i], xs[k + 1], -10, 0, za, zb, areia, tex='areia', tile=3)
+            i = k + 1
+    for nome, (x0, x1, z0, z1, piso, lado, cx) in lagoas.items():
+        f.blk(x0, x1, piso - 2, piso, z0, z1, fundo_c, tex='areia', tile=2)
+        f.add('agua', a=[x0, z0], b=[x1, z1], y=-0.3, fundo=piso, c=agua_c)
+        # prainha: rampa do fundo até a borda, para sair andando (na funda, só de -3 até a borda, com apoio embaixo).
+        # Em qualquer outra borda o Tico também sai, agarrando a beirada.
+        w, base = 6, max(piso, -3)
+        zr = (z1 - 6, z1) if lado == 'sul' else (z0, z0 + 6)
+        f.add('ramp', p=[cx, base, (zr[0] + zr[1]) / 2], s=[w, -base, 6], c=fundo_c, tex='areia', tile=2, yaw=0 if lado == 'sul' else PI)
+        if piso < -3:
+            f.blk(cx - w / 2, cx + w / 2, piso, -3, zr[0], zr[1], fundo_c)
+    # mar ao norte (praia descendo para dentro d'água)
+    f.add('ramp', p=[0, -5, -52], s=[124, 5, 10], c='#e6dcc0', tex='areia', tile=3, yaw=0)   # inclinação 0,5: dá para subir andando
+    f.blk(-62, 62, -12, -5, -57, -47, fundo_c)
+    f.blk(-62, 62, -12, -5, -62, -57, '#c9bd98', tex='areia', tile=4)
+    f.add('agua', a=[-62, -62], b=[62, -47], y=-0.4, fundo=-5, c='#1f8fd6')
+    for p, s in [([0, 10, 62.5], [130, 40, 1]), ([0, 10, -62.5], [130, 40, 1]), ([62.5, 10, 0], [1, 40, 130]), ([-62.5, 10, 0], [1, 40, 130])]:
+        f.box(p, s, '#000', invis=True, noCam=True)
+
+    # DUNAS: lado suave ao sul (sobe andando), crista plana, lado íngreme ao norte (escorrega)
+    def duna(x0, x1, zs_, zc0, zc1, zn, h):
+        f.add('ramp', p=[(x0 + x1) / 2, 0, (zs_ + zc0) / 2], s=[x1 - x0, h, zs_ - zc0], c=areia, tex='areia', tile=3, yaw=PI)
+        f.blk(x0, x1, 0, h, zc1, zc0, areia, tex='areia', tile=3)
+        f.add('ramp', p=[(x0 + x1) / 2, 0, (zc1 + zn) / 2], s=[x1 - x0, h, zc1 - zn], c=areia, tex='areia', tile=3, yaw=0)
+    duna(-12, 12, 16, -18, -22, -32, 16)      # Grande Duna (subida 0,47; descida 1,6)
+    duna(24, 44, 18, -4, -8, -13, 12)         # Duna do Vento (subida 0,55)
+    duna(-34, -18, -8, -20, -22, -26, 6)      # duna do oeste, esconde a lagoa funda
+    duna(-56, -40, -26, -34, -36, -40, 4)     # dunazinha do canto
+
+    # ---------------- VILA (início) ----------------
+    for x, z, par, tel, yaw in [(-24, 50, '#d9a066', '#c9a24a', 0), (-14, 57, '#e8c48a', '#b98d3a', 0.3), (16, 52, '#d9a066', '#c9a24a', -0.2),
+                                (26, 58, '#e3b77a', '#c9a24a', 0), (-34, 58, '#d9a066', '#b98d3a', 0.2), (36, 50, '#e8c48a', '#c9a24a', 0)]:
+        f.add('casa', p=[x, 0, z], w=4, d=4, h=2.6, parede=par, telhado=tel, yaw=yaw)
+    for x, z in [(-40, 46), (-6, 60), (8, 60), (30, 44), (44, 56), (-18, 42)]:
+        f.add('arvore', p=[x, 0, z], h=7, tipo='palmeira', folha='#3f8f3a')
+    # boi-bumbá (enfeite com colisão simples): de lado para quem chega, cabeça virada para o leste,
+    # corpo de veludo preto bordado de lantejoulas e saia vermelha com fitas coloridas
+    bx, bz = -6, 46
+    f.add('cyl', p=[bx, 0, bz], r=1.2, h=2.0, c='#000', lados=8, invis=True)
+    f.add('cyl', p=[bx, 0.15, bz], r=1.35, rTop=1.05, h=1.05, c='#b91c1c', lados=12, semColisao=True)
+    fitas_boi = ['#facc15', '#22c55e', '#3b82f6', '#f5f5f4']
+    for k in range(10):
+        a = k * PI / 5
+        f.box([bx + math.cos(a) * 1.25, 0.62, bz + math.sin(a) * 1.25], [0.12, 0.95, 0.12], fitas_boi[k % 4], semColisao=True, noShadow=True)
+    f.box([bx, 1.5, bz], [2.5, 0.85, 1.45], '#111827', semColisao=True)
+    lantejoulas = ['#facc15', '#ef4444', '#22c55e', '#38bdf8', '#f5f5f4']
+    for k, (dx, dy) in enumerate([(-0.85, 1.55), (-0.3, 1.35), (0.25, 1.62), (0.8, 1.4), (-0.55, 1.78), (0.55, 1.8)]):
+        for sz in (-1, 1):
+            f.add('flor', p=[bx + dx, dy, bz + sz * 0.74], r=0.16, c=lantejoulas[(k + (sz > 0)) % 5])
+    f.add('flor', p=[bx, 1.98, bz], r=0.3, c='#facc15')
+    f.box([bx + 1.4, 1.85, bz], [0.5, 0.5, 0.6], '#111827', semColisao=True)          # pescoço
+    f.box([bx + 1.85, 2.05, bz], [0.75, 0.6, 0.7], '#111827', semColisao=True)        # cabeça
+    f.box([bx + 2.24, 1.98, bz], [0.06, 0.34, 0.36], '#f5f5f4', semColisao=True)      # estrela branca na testa
+    for sz in (-1, 1):
+        f.box([bx + 1.8, 2.5, bz + sz * 0.28], [0.12, 0.45, 0.12], '#f5f5f4', semColisao=True)   # chifres
+        f.add('flor', p=[bx + 2.05, 2.15, bz + sz * 0.36], r=0.09, c='#facc15')                 # olhos
+    f.box([bx - 1.45, 1.55, bz], [0.45, 0.1, 0.1], '#111827', semColisao=True)        # rabo
+    f.add('flor', p=[bx - 1.75, 1.5, bz], r=0.18, c='#ef4444')
+    f.add('anelMoedas', p=[bx, 0.8, bz], r=3, n=8)
+    f.add('npc', kind='rendeira', nome='Dona Socorro', p=[-2, 0, 50], yaw=PI, roupa='#f97316', lenco='#fde68a', pele='#8d5a3b',
+          fala=['Bem-vindo aos Lençóis, menino! A Cuca levou a cor daqui também: as lagoas ficaram cinzentas.',
+                'Lá na frente é a Grande Duna. Sobe pelo lado de cá, que é suave. Do outro lado a gente escorrega até a lagoa!',
+                'E cuidado no oeste: tem um monte de areia que anda sozinho. Dizem que é a serpente da lenda.'])
+    f.add('npc', kind='menino', nome='Cauã', curto='o Cauã', p=[6, 0, 41], yaw=PI, roupa='#0ea5e9', pele='#6b4226',
+          fala=['Ê, tá vendo o farol lá longe, na praia do norte?', 'Aposto que chego lá primeiro! Eu dou a volta pela areia do leste, que é mais rápido.', 'Valendo!'],
+          corrida={'vel': 6.6, 'caminho': [[52, 0, 30], [54, 0, -35]], 'chegada': [54, 0, -35]})
+    f.add('npc', kind='rendeira', nome='Dona Lia, a rendeira', p=[20, 0, 24], yaw=PI, roupa='#a855f7', lenco='#ffffff', pele='#a5673f',
+          fala=['O vento aqui não para, né? Lá em cima da Duna do Vento ele é tão forte que leva pipa longe.',
+                'Tem uma pipa presa lá no alto. Pega ela, pula e segura o pulo caindo: dá pra planar até a ilhota da Lagoa Grande!'])
+
+    # moitas de restinga na beira das lagoas e perto da vila (enfeite sem colisão)
+    verdes = ['#4d7c0f', '#3f8f3a', '#65a30d', '#3f6212']
+    k = 0
+    for nome, (x0, x1, z0, z1, piso, lado, cx) in lagoas.items():
+        zp = z1 if lado == 'sul' else z0
+        for t in range(9):
+            k += 1
+            lado_m = t % 4
+            u = ((k * 37) % 100) / 100
+            if lado_m == 0: x, z = x0 + (x1 - x0) * u, z0 - 0.9
+            elif lado_m == 1: x, z = x0 + (x1 - x0) * u, z1 + 0.9
+            elif lado_m == 2: x, z = x0 - 0.9, z0 + (z1 - z0) * u
+            else: x, z = x1 + 0.9, z0 + (z1 - z0) * u
+            if abs(z - zp) < 1.5 and abs(x - cx) < 4.5:
+                continue   # deixa a saída da prainha livre
+            rr = 0.4 + ((k * 53) % 30) / 100
+            f.add('flor', p=[round(x, 2), round(rr * 0.45, 2), round(z, 2)], r=rr, c=verdes[k % 4])
+    for x, z in [(-20, 44), (-28, 40), (12, 46), (22, 46), (30, 54), (-12, 50), (40, 44), (-38, 52)]:
+        f.add('flor', p=[x, 0.25, z], r=0.55, c=verdes[(x + z) % 4])
+
+    # ---------------- LAGOA AZUL (na frente da vila) ----------------
+    f.add('linhaMoedas', a=[-8, -0.55, 28], b=[8, -0.55, 28], n=6)
+    f.add('fita', p=[0, -2.2, 27])
+    f.add('moeda', p=[-6, -2.3, 30], v=5)
+    for p in [[-14, 0, 30], [14, 0, 28]]:
+        f.add('inimigo', kind='sapo', p=p, range=3)
+
+    # ---------------- GRANDE DUNA (missão 1) ----------------
+    for x in (-6, 6):   # o lado suave sobe 16 m em 34 m: y = 16 * (16 - z) / 34
+        f.add('linhaMoedas', a=[x, round(16 * (16 - 12) / 34 + 0.8, 2), 12], b=[x, round(16 * (16 + 14) / 34 + 0.8, 2), -14], n=8)
+    f.add('raio', p=[0, 17.6, -20], missao=1)
+    f.add('anelMoedas', p=[0, 16.8, -20], r=1.5, n=6)
+    f.add('fita', p=[-10, 17.2, -20])
+    f.add('moeda', p=[10, 16.9, -20], v=5)
+    f.add('inimigo', kind='saci', p=[4, 16, -20], range=3)
+    # lagoa do norte, ao pé do escorregador
+    f.add('linhaMoedas', a=[-9, -0.55, -38], b=[9, -0.55, -38], n=6)
+    f.add('fita', p=[-8, -2.2, -38])
+
+    # ---------------- DUNA DO VENTO, LAGOA GRANDE E ILHOTA (missão 3) ----------------
+    f.add('linhaMoedas', a=[30, round(12 * (18 - 14) / 22 + 0.8, 2), 14], b=[30, round(12 * (18 + 2) / 22 + 0.8, 2), -2], n=7)
+    f.add('linhaMoedas', a=[26, 12.8, -6], b=[32, 12.8, -6], n=4)
+    f.add('linhaMoedas', a=[36, 12.8, -6], b=[40, 12.8, -6], n=2)
+    f.add('poder', p=[34, 13.2, -6], tipo='pipa')
+    f.add('fita', p=[42.5, 13.2, -6])
+    f.add('moeda', p=[25, 12.9, -6], v=5)
+    f.blk(36, 42, -3, 5.5, -30, -24, '#e9dcb8', tex='areia', tile=2)        # ilhota alta: nadando não dá pra subir
+    f.add('arvore', p=[40.5, 5.5, -25.5], h=4, tipo='palmeira', folha='#3f8f3a')
+    f.add('raio', p=[39, 7.0, -27], missao=3)
+    f.add('anelMoedas', p=[39, 6.3, -27], r=1.8, n=6)
+    f.add('linhaMoedas', a=[22, -0.55, -20], b=[32, -0.55, -36], n=6)
+    f.add('inimigo', kind='saci', p=[34, 6, 8], range=4)
+
+    # ---------------- OESTE: lagoa pequena, Serpente (missão 4), duna e lagoa escondida (missão 7) ----------------
+    f.add('anelMoedas', p=[-21, -0.55, 13], r=2.5, n=6)
+    f.add('fita', p=[-21, -0.5, 13])
+    f.add('inimigo', kind='serpente', p=[-44, 0, 6], range=10)
+    f.add('raio', p=[-44, 1.6, 6], missao=4, aparece='chefe')
+    f.add('anelMoedas', p=[-48, 0.8, 20], r=3, n=8)
+    f.add('fita', p=[-57, 1.0, 22])
+    f.add('npc', kind='pescador', nome='Seu Raimundo, o pescador', p=[-30, 0, 32], yaw=PI, roupa='#1e3a8a', chapeu='#d9b45a', pele='#6b4226',
+          fala=['Meu avô contava da serpente que dorme debaixo da areia. A Cuca acordou ela!',
+                'Ela vem por baixo da areia, como um monte que anda. Quando o monte parar e tremer, corre que ela dá o bote.',
+                'Depois do bote ela fica com a cabeça pra fora, cansada. Aí é pular na cabeça dela!'])
+    f.add('linhaMoedas', a=[-26, round(6 * (-8 + 10) / 12 + 0.8, 2), -10], b=[-26, round(6 * (-8 + 18) / 12 + 0.8, 2), -18], n=6)
+    f.add('fita', p=[-32, 7.2, -21])
+    f.add('raio', p=[-25, -8.2, -31], missao=7, secreto=True)
+    f.add('cocar', p=[-48, 4.8, -35])
+
+    # ---------------- PRAIA E FAROL (missão 2) ----------------
+    fx, fz = 54, -40
+    f.add('cyl', p=[fx, 0, fz], r=2.4, rTop=1.8, h=16, c='#f8fafc', lados=14)
+    for y in (3, 8, 13):
+        f.add('cyl', p=[fx, y, fz], r=2.42 - y * 0.037, rTop=2.42 - (y + 2) * 0.037, h=2, c='#dc2626', lados=14, semColisao=True)
+    f.add('cyl', p=[fx, 16, fz], r=1.4, h=1.6, c='#fde68a', lados=10, semColisao=True)
+    f.add('cyl', p=[fx, 17.6, fz], r=1.7, rTop=0.3, h=1.2, c='#dc2626', lados=10, semColisao=True)
+    f.blk(fx - 0.6, fx + 0.6, 0, 2.0, fz + 2.3, fz + 2.36, '#5b3a1a', semColisao=True, noShadow=True)
+    f.add('placa', p=[fx - 3.5, 0, fz + 4], texto='Farol', yaw=PI)
+    f.add('raio', p=[54, 1.6, -33], missao=2, aparece='corrida')
+    f.add('anelMoedas', p=[fx, 0.8, fz], r=3.6, n=8)
+    f.add('fita', p=[58, 1.0, -44])
+    f.add('npc', kind='faroleiro', nome='Seu Zé, o faroleiro', p=[59, 0, -35], yaw=PI, roupa='#f5f5f4', chapeu='#1f2937',
+          fala=['Daqui do farol eu vejo as lagoas todas. Tem uma lá no oeste, atrás de uma duna, bem funda e escondida.', 'Quem mergulha até o fundo dela encontra um brilho...'])
+    f.add('linhaMoedas', a=[-40, 0.8, -45], b=[40, 0.8, -45], n=10)
+    for p in [[-22, 0, -45], [32, 0, -45]]:   # só dois: cada caranguejo custa 13 malhas, e a praia aparece inteira da vila
+        f.add('inimigo', kind='caranguejo', p=p, range=2.5)
+    # trilha de moedas mostrando o caminho da corrida pela areia do leste
+    f.add('linhaMoedas', a=[46, 0.8, 18], b=[50, 0.8, -12], n=6)
+
+    # Raios das fitinhas e das cem moedas aparecem na vila
+    f.add('raio', p=[4, 1.6, 55], missao=5, aparece='fitas')
+    f.add('raio', p=[9, 1.6, 55], missao=6, aparece='cem')
+    for x, y, z in [(-40, 36, -55), (10, 42, -58), (50, 38, 30), (-30, 36, 50)]:
+        f.add('nuvem', p=[x, y, z], r=5)
+    f.save('lencois')
+
+
 if __name__ == '__main__':
-    hub(); treino(); amazonia(); rio(); carnaval()
+    hub(); treino(); amazonia(); rio(); carnaval(); lencois()
