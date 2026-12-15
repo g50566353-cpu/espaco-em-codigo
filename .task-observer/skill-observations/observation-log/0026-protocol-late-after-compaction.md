@@ -1,0 +1,27 @@
+---
+id: 26
+title: "After a compaction, the summary's resume-directly instruction pulled two tool calls ahead of the Session Start Protocol, although the activation block was in context"
+status: open
+type: open-source
+skill: [task-observer]
+proposes_skill: []
+target_file: [".claude/settings.json"]
+siblings_checked: "none — no family registry (skill-observations/skill-families.md absent) and no installed sibling of task-observer; the fix proposed is a project hook, not skill text"
+area: "references/environments.md, Compaction behaviour (the barrier paragraph); the activation block in the project instruction file"
+date: 2026-12-15
+session_context: "Building a new level for a browser platformer, on the first turn after a context compaction"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: none
+next_actor: review
+use_evidence:
+escalated:
+---
+
+**Issue:** The first turn after a compaction opened with a task-list update and then a shell write that added the new level generator and regenerated every level file. The Session Start Protocol ran only after those two calls. Three texts in the resumed context pointed straight at the work: the summary's closing instruction to resume directly without any recap, its "next step" list naming the exact edits to make, and the harness block saying not to re-execute skills invoked earlier. The activation block in the project instruction file (which names the first turn after a compaction) arrived in the same message as a system reminder, and the skill's Compaction behaviour section already says the protocol runs again in full on that turn and that the block wins over the re-execute note. Protection in play: written down and loaded into context; no hook, no marker, no checkpoint. When it did run, the protocol ran in full (probe, full scan, workspace creation, per-skill lookups) and found nothing that changed the two calls already made, but the level-design lookup came after the level-design write it should have preceded.
+
+**Suggested improvement:** Install in this project the barrier that the Compaction behaviour section already describes: a session-start hook matched on compaction writes a per-session marker and injects one line naming the protocol; a pre-tool hook refuses tool calls while the marker exists (subagent calls, the deferred-tool loader and the task-list tool excepted); loading the task-observer skill clears the marker; after three refusals, or on any hook error, the call passes and the pass is logged. The activation block itself needs no new wording: it was loaded and still lost to the resume instruction.
+
+**Principle:** A resumed context carries its own instruction to resume work at once, and that instruction sits closer to the first tool call than any standing rule; a duty that must run before that call needs a barrier that refuses the call, not a sentence the resumed context has to weigh against "resume directly".

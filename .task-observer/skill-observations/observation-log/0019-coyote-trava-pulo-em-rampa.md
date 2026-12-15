@@ -17,6 +17,7 @@ reference:
 commands_verified: "run: grep -n -i -E 'slope|rampa|rising|velocity.y >= 0|last_ground_tick|refresh' on platformer SKILL.md and references -> the guard is at SKILL.md:91-92 and 136-137, the only slope mention is SKILL.md:121 (a pointer to godot-2d-movement for the body API), feel-tuning.md:194-195 refreshes on on_floor with no guard; NOT RUN: an engine reproduction (no Unity editor in the container, and the task was interrupted)"
 next_actor: review
 use_evidence:
+  - 2026-12-15 used — prompted a jump test while walking up a 0.47 dune face; this game's own controller jumped normally, so no evidence for or against the skill text
 escalated:
 ---
 

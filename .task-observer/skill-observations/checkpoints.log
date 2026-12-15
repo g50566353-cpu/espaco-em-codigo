@@ -199,3 +199,8 @@
 2026-12-14 19:51 [sete-sois] session-start scan: files=24 parsed=24 principles=0
 2026-12-14 20:10 [sete-sois] checkpoint (6 todo items completed this context, incl. 4 stale ones closed in one batch whose 3rd-item write was missed): logged 0025 level-design-no-simulated-trigger-and-edge-pass; no user corrections since last checkpoint; no memory/feedback files; no denial workarounds (bot failures were my own test harness, fixed in the harness)
 2026-12-14 20:29 [sete-sois] task done (Carnaval level, artifact v6): this session logged 0025 level-design-no-simulated-trigger-and-edge-pass; no user corrections; advisor finding (unreachable roof coins, high draw calls) fixed in-task, covered by 0025's simulated-pass principle, not a new observation
+2026-12-15 11:08 [sete-sois] session-start scan: files=25 parsed=25 principles=0
+2026-12-15 11:08 loaded level-design — 1 open observations
+2026-12-15 11:08 [sete-sois] session-start scan: files=25 parsed=25 principles=0
+2026-12-15 11:09 loaded platformer — 1 open observations
+2026-12-15 11:09 [sete-sois] workspace: created=none

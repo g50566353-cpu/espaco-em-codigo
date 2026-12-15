@@ -17,6 +17,7 @@ reference:
 commands_verified: "run — grep -n -i 'trigger|boundary|edge of|gap|volume|simulat|bot' .claude/skills/level-design/SKILL.md: hits only at lines 33, 102-103 and 192 (jump gaps) and 66, 104 (Godot WorldBoundaryShape names); no step exercises trigger volumes or map edges"
 next_actor:
 use_evidence:
+  - 2026-12-15 used — simulated-player pass on a second open level (dune climbs, slip-face slides, every lagoon exit, pipa glide, all four map edges, all 7 missions) found a real bug the static probe missed - a ledge climb out of water was cancelled by the deep-water check on its first frame
 escalated:
 ---
 

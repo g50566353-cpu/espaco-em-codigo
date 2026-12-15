@@ -523,3 +523,24 @@ next_actor:
 use_evidence:
 escalated:
 ---
+# 0025-level-design-no-simulated-trigger-and-edge-pass.md
+id: 25
+title: "level-design Check it has no simulated-player pass, so a trigger that never fired and a fall-through gap at the map edge passed the static checks"
+status: open
+type: open-source
+skill: [level-design]
+proposes_skill: []
+target_file: []
+siblings_checked: "no family registry in this workspace (skill-observations/skill-families.md absent); platformer excluded (assumed: it owns jump feel, not level verification); physics-tuning excluded (assumed: it owns solver feel, not authored volumes)"
+area: "Check it section (steps 1-4) and Gotchas"
+date: 2026-12-14
+session_context: "Building a new open 3D level (carnaval) for a browser platformer, generated from a Python script into JSON"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "run — grep -n -i 'trigger|boundary|edge of|gap|volume|simulat|bot' .claude/skills/level-design/SKILL.md: hits only at lines 33, 102-103 and 192 (jump gaps) and 66, 104 (Godot WorldBoundaryShape names); no step exercises trigger volumes or map edges"
+next_actor:
+use_evidence:
+escalated:
+---
