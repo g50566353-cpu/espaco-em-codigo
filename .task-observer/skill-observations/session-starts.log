@@ -101,3 +101,8 @@
 2026-12-15 11:08 [sete-sois] session start: 1 storage=ok 2 scan=files 25 parsed 25 3 review=last never, marker absent 6 staged=none 7 log=25 entries; 4-5 appended by the session
 2026-12-15 11:08 [sete-sois] session start: 1 storage=ok 2 scan=files 25 parsed 25 3 review=last never, marker absent 6 staged=none 7 log=25 entries; 4-5 appended by the session
 2026-12-15 11:09 [sete-sois] session start 4-5: activation=present (CLAUDE.md block, v3.13.0 template) concurrency=ok (per-file log, one session); targets=10 skill values all resolve in this session listing; note: protocol ran late, after 2 tool calls on the first post-compaction turn (logged as an observation); first scan run used --brief, then full; platformer lookup ran without --query-only, so its loaded line has no Skill call
+2026-12-15 12:02 [sete-sois] session start: 1 storage=ok 2 scan=files 26 parsed 26 3 review=last never, marker absent 6 staged=none 7 log=26 entries; 4-5 appended by the session
+2026-12-15 12:02 [sete-sois] session start 4-5: activation=ok (CLAUDE.md block, stamp v3.13.0 = template) concurrency=ok (one file per observation; no shared log to guard)
+2026-12-15 12:32 [sete-sois] session start: 1 storage=ok 2 scan=files 26 parsed 26 3 review=last never, marker absent 6 staged=none 7 log=26 entries; 4-5 appended by the session
+2026-12-16 23:05 [sete-sois] session start 4-5: activation=ok (CLAUDE.md block present; skill-load first tried with args swapped, rerun ok) concurrency=ok
+2026-12-16 23:30 [sete-sois] session start: 1 storage=ok 2 scan=files 27 parsed 27 3 review=last never, marker absent 6 staged=none 7 log=27 entries; 4-5 appended by the session

@@ -18,6 +18,7 @@ commands_verified: "run: bash scripts/skill-load.sh <workspace> task-observer ->
 next_actor: review
 use_evidence:
   - 2026-12-06 used — after a compaction the first batch carried skill-load.sh only by guessing its arguments, the block still names no command
+  - 2026-12-15 used — after another compaction the first batch guessed the argument order wrong (skill name before workspace), the script refused with exit 2 and the lookup ran one call late
 escalated:
 ---
 # 0002-voz-final-sem-chave-pelo-conector.md
@@ -416,6 +417,7 @@ reference:
 commands_verified: "run: grep -n -i -E 'slope|rampa|rising|velocity.y >= 0|last_ground_tick|refresh' on platformer SKILL.md and references -> the guard is at SKILL.md:91-92 and 136-137, the only slope mention is SKILL.md:121 (a pointer to godot-2d-movement for the body API), feel-tuning.md:194-195 refreshes on on_floor with no guard; NOT RUN: an engine reproduction (no Unity editor in the container, and the task was interrupted)"
 next_actor: review
 use_evidence:
+  - 2026-12-15 used — prompted a jump test while walking up a 0.47 dune face; this game's own controller jumped normally, so no evidence for or against the skill text
 escalated:
 ---
 # 0020-extra-js-sem-oclusao.md
@@ -540,6 +542,49 @@ resolved:
 resolution:
 reference:
 commands_verified: "run — grep -n -i 'trigger|boundary|edge of|gap|volume|simulat|bot' .claude/skills/level-design/SKILL.md: hits only at lines 33, 102-103 and 192 (jump gaps) and 66, 104 (Godot WorldBoundaryShape names); no step exercises trigger volumes or map edges"
+next_actor:
+use_evidence:
+  - 2026-12-15 used — simulated-player pass on a second open level (dune climbs, slip-face slides, every lagoon exit, pipa glide, all four map edges, all 7 missions) found a real bug the static probe missed - a ledge climb out of water was cancelled by the deep-water check on its first frame
+escalated:
+---
+# 0026-protocol-late-after-compaction.md
+id: 26
+title: "After a compaction, the summary's resume-directly instruction pulled two tool calls ahead of the Session Start Protocol, although the activation block was in context"
+status: open
+type: open-source
+skill: [task-observer]
+proposes_skill: []
+target_file: [".claude/settings.json"]
+siblings_checked: "none — no family registry (skill-observations/skill-families.md absent) and no installed sibling of task-observer; the fix proposed is a project hook, not skill text"
+area: "references/environments.md, Compaction behaviour (the barrier paragraph); the activation block in the project instruction file"
+date: 2026-12-15
+session_context: "Building a new level for a browser platformer, on the first turn after a context compaction"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: none
+next_actor: review
+use_evidence:
+escalated:
+---
+# 0027-steering-zero-distance-nan.md
+id: 27
+title: "Steering divides by the distance to the player with no zero guard, so an enemy directly under the player turned NaN and could never be stomped"
+status: open
+type: open-source
+skill: [game-ai]
+proposes_skill: []
+target_file: []
+siblings_checked: "no skill-families.md registry exists; game-ai alone owns steering and perception (platformer owns jump feel, not enemy movement) — no propagation"
+area: "Gotchas → Steering"
+date: 2026-12-16
+session_context: "Testing a new level of a three.js platformer: a coati enemy that steals coins could not be stomped by a test bot"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "run: grep -n -i 'zero|normaliz|NaN' .claude/skills/game-ai/SKILL.md references/*.md — only the 'weighted sums cancel' gotcha (line 83) mentions zero; nothing on normalizing a zero-length vector"
 next_actor:
 use_evidence:
 escalated:

@@ -18,6 +18,7 @@ commands_verified: "run: bash scripts/skill-load.sh <workspace> task-observer ->
 next_actor: review
 use_evidence:
   - 2026-12-06 used — after a compaction the first batch carried skill-load.sh only by guessing its arguments, the block still names no command
+  - 2026-12-15 used — after another compaction the first batch guessed the argument order wrong (skill name before workspace), the script refused with exit 2 and the lookup ran one call late
 escalated:
 ---
 

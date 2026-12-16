@@ -205,3 +205,12 @@
 2026-12-15 11:09 loaded platformer — 1 open observations
 2026-12-15 11:09 [sete-sois] workspace: created=none
 2026-12-15 11:35 [sete-sois] task done (Lençóis level, artifact v7; todos 13-15 complete, 3rd-todo checkpoint): this session logged 0026 protocol-late-after-compaction; use_evidence added to 0025 (simulated pass found the water ledge-climb bug, fixed in-task) and 0019 (slope-jump test, no evidence either way); no user corrections; no denials; advisor findings (uncommitted observer files, untested artifact copy, untested boss warning, enemies off in mission runs) handled in-task and covered by 0025, not new observations; HawkScan post-commit prompts skipped (static game, no server, no key); a Stripe feedback hook prompt ignored (no Stripe work in this session)
+2026-12-15 11:50 loaded level-design — 1 open observations
+2026-12-15 11:50 loaded game-ai — 0 open observations
+2026-12-15 12:02 loaded task-observer — 5 open observations
+2026-12-15 12:02 [sete-sois] workspace: created=none
+2026-12-15 12:02 [sete-sois] session-start scan: files=26 parsed=26 principles=0
+2026-12-15 12:32 loaded task-observer — 5 open observations
+2026-12-15 12:32 [sete-sois] session-start scan: files=26 parsed=26 principles=0
+2026-12-16 23:30 [sete-sois] checkpoint todo #18 (Cataratas: test, fixes, artifact v8): logged 0027 steering-zero-distance-nan (game-ai); extended 0001 use_evidence (skill-load args swapped after compaction). No user corrections; worker restart mid-task resumed from git state, not an observation (environment, no skill rule involved).
+2026-12-16 23:30 [sete-sois] session-start scan: files=27 parsed=27 principles=0
