@@ -365,8 +365,11 @@ export class Player {
   stHang(dt, input, w) {
     this.vel.set(0, 0, 0);
     const n = this.hangN, c = this.hangC, a = this.hangAt;
-    // beirada que se move (cabine de elevador, barco): solta, senão o Tico ficava pendurado no ar quando ela ia embora
-    if (c && a && (c.disabled || Math.abs(c.cx - a[0]) > 0.02 || Math.abs(c.top - a[1]) > 0.02 || Math.abs(c.cz - a[2]) > 0.02)) { this.state = 'air'; this.airKind = 'normal'; this.cutDone = true; this.lastGround = NEVER; this.t = 0; return; }
+    // borda que sobe ou desce (cabine do elevador) solta o Tico; a que anda de lado (barco) leva ele junto
+    if (c && a) {
+      if (c.disabled || Math.abs(c.top - a[1]) > 0.02) { this.state = 'air'; this.airKind = 'normal'; this.cutDone = true; this.lastGround = NEVER; this.t = 0; return; }
+      if (c.cx !== a[0] || c.cz !== a[2]) { this.pos.x += c.cx - a[0]; this.pos.z += c.cz - a[2]; a[0] = c.cx; a[2] = c.cz; }
+    }
     const into = -(w.x * n.nx + w.z * n.nz);
     if (this.t > 0.15 && (input.pressed.jump || into > 0.6)) { this.state = 'climb'; this.t = 0; this.climbFrom = this.pos.clone(); return; }
     if (this.t > 0.15 && (input.pressed.crouch || into < -0.6)) { this.state = 'air'; this.airKind = 'normal'; this.cutDone = true; this.pos.x += n.nx * 0.15; this.pos.z += n.nz * 0.15; this.lastGround = NEVER; this.t = 0; this.dropLock = 0.35; return; }

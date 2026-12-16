@@ -1134,14 +1134,15 @@ def cataratas():
 
     # ---------------- BEIRA DE CIMA AO SUL: entrada, hotel, mirante, trilha ----------------
     # hotel cor-de-rosa (caixas lisas: tudo na malha juntada), com varanda, ala baixa e um caixote para subir no telhado
-    rosa, branco, telha = '#f0a7b8', '#fafaf9', '#b4553c'
+    rosa, branco, telha = '#ff9fbc', '#fafaf9', '#b4553c'   # rosa forte: a fachada fica na sombra e o rosa claro virava cinza
     f.blk(-18, 6, 0, 6.5, 44, 52, rosa)
-    f.blk(-18.3, 6.3, 6.5, 7.5, 43.7, 52.3, telha)
+    f.blk(-18.3, 6, 6.5, 7.5, 44, 52.3, telha)        # sem beiral do lado da ala e da varanda: o beiral batia na cabeça de quem sobe
     f.blk(-9, -3, 0, 9.5, 42, 52, rosa)                                        # torre do meio
-    f.blk(-9.3, -2.7, 9.5, 10.4, 41.7, 52.3, telha)
+    f.blk(-9.3, -3, 9.5, 10.4, 42, 52.3, telha)
     f.blk(6, 12, 0, 3.0, 45, 51, rosa)                                         # ala baixa (telhado a 3,5 m)
     f.blk(5.8, 12.2, 3.0, 3.5, 44.8, 51.2, telha)
-    f.box([13.2, 0.6, 46.5], [1.2, 1.2, 1.2], '#a16207')                     # caixote: chão -> caixote -> ala -> telhado
+    f.box([13.2, 0.6, 46.5], [1.2, 1.2, 1.2], '#a16207')                     # caixote: chão -> caixote -> ala -> caixa d'água -> telhado -> torre
+    f.blk(6.6, 8.2, 3.5, 5.8, 46.8, 49.2, '#94a3b8')                          # caixa d'água na ala (cada degrau sobe até 2,3 m)
     f.blk(-18, 6, 3.2, 3.5, 42, 44, branco)                                    # varanda
     f.add('ramp', p=[-14, 0, 38.5], s=[3, 3.5, 7], c=branco, yaw=0)
     for x in range(-17, 7, 3):

@@ -35,7 +35,7 @@ Teclado: WASD move, Espaço pula, Shift agacha, J ou clique ginga, mouse ou seta
 Q recentra, Z troca o zoom, E fala, Esc pausa, F1 abre a depuração (voar, ver colisões, pular de fase).
 Controle (Gamepad API) e toque (joystick virtual e botões) também funcionam.
 
-## Situação (Fase A, Fase B enxuta, Rio de Janeiro, Carnaval e Lençóis Maranhenses)
+## Situação (Fase A, Fase B enxuta, Rio de Janeiro, Carnaval, Lençóis Maranhenses e Cataratas do Iguaçu)
 
 Feito:
 - Movimento completo do Tico, com teste automático em 60 Hz: pulo de altura variável (2,0 m cheio, 0,5 m toque),
@@ -77,7 +77,19 @@ Feito:
   7. Segredo: a Lagoa Escondida atrás da duna do oeste, funda, com o Raio lá no fundo.
   Dá para mergulhar em todas as lagoas e sair pela prainha ou agarrando a beirada. Boi-bumbá na vila e
   trilha original de bumba-meu-boi (zabumba, caixa e pandeiro).
-- Inimigos: caranguejo, Caranguejo-Rei, Boneco Gigante, Serpente das Dunas, sapo-cururu, marimbondo, assombração cinza, Saci (rouba o boné). Curupira é aliado.
+- Cataratas do Iguaçu completo com 7 missões (o painel no hub abre com 20 Raios): rio largo em cima, cânion
+  lá embaixo com cachoeiras em fila, a Garganta do Diabo, hotel cor-de-rosa, trilha, elevador e barco.
+  1. Passarela da Garganta: descer ao cânion (trilha ou elevador) e ir pela passarela de baixo até o mirante.
+  2. Corrida na Trilha: contra a Potira, da margem do cânion trilha acima até a chegada.
+  3. A Ilha do Cânion: nadar até a ilha e subir pelas pedras até o topo.
+  4. O Deus-Serpente M'Boi: chefe da lenda, um pescoço enorme que sai da Garganta. Anel azul no chão é
+     cuspe d'água; anel vermelho é o bote (corre que ele erra). Depois do bote fica tonto: pisão na cabeça.
+  5. Oito Fitinhas nas Cataratas (uma atrás de uma cachoeira, uma no fundo do rio). 6. Cem Moedas Molhadas.
+  7. Segredo: a Pedra de Naipi, lá embaixo na Garganta, alcançada pulando da ilhota do Tarobá.
+  A água tem correnteza: no rio de cima ela puxa para as quedas (cair nelas leva ao cânion sem machucar),
+  na Garganta e no cânion ela leva para a margem. Quati que rouba até 3 moedas e foge; a cada pouco ele para
+  e olha para trás, e pisão ou ginga devolvem as moedas. Trilha original de chamamé (sanfona em terças).
+- Inimigos: caranguejo, Caranguejo-Rei, Boneco Gigante, Serpente das Dunas, M'Boi, quati, sapo-cururu, marimbondo, assombração cinza, Saci (rouba o boné). Curupira é aliado.
 - Poderes: pipa (planar) e berimbau dourado. Vida extra: cocar dourado.
 - HUD de sol com 8 pedaços, moedas, Raios, vidas, fitinhas, fôlego, barra do chefe e dicas do Juba.
 - Visual: céu em degradê com sol, nuvens fofas que andam devagar, água com brilho, tufos de capim e florzinhas
@@ -87,9 +99,10 @@ Feito:
   créditos e menu de depuração.
 
 Falta:
-- As fases a partir das Cataratas e as fases bônus (os painéis já estão no hub, marcados "Em construção").
+- As fases depois das Cataratas e as fases bônus (os painéis já estão no hub, marcados "Em construção").
 - Boitatá, os três encontros com a Cuca, o castelo e a festa do final.
 - Poderes Chinelo de Ferro e Abadá Fantasma; Iara, Boto, Mula sem cabeça, Capelobo e morcegos.
 - Porão do casarão, câmeras fixas usadas nas salas (o sistema existe, nenhuma fase usa ainda).
-- Otimização para celular (juntar a geometria estática para reduzir as chamadas de desenho).
+- Otimização para celular: a geometria estática lisa, os Raios, as fitinhas e as árvores já são juntados;
+  falta juntar as caixas com textura (cada uma ainda é uma chamada de desenho).
 - Teste de desempenho em aparelho real: o teste automático roda sem GPU.

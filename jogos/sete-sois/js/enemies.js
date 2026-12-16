@@ -33,7 +33,8 @@ class Enemy {
     this.coins = 1; this.stompable = true; this.yaw = 0;
   }
   groundY(x = this.pos.x, z = this.pos.z) { const g = this.game.world.groundBelow(x, z, this.pos.y + 1.2, 0.1); return g.c ? g.y : this.home.y; }
-  toPlayer() { const p = this.game.player.pos; return { dx: p.x - this.pos.x, dz: p.z - this.pos.z, dy: p.y - this.pos.y, d: Math.hypot(p.x - this.pos.x, p.z - this.pos.z) }; }
+  // d nunca é 0: com o Tico bem em cima, dx / d dava NaN e o inimigo sumia do mapa (e o pisão nunca acertava)
+  toPlayer() { const p = this.game.player.pos; return { dx: p.x - this.pos.x, dz: p.z - this.pos.z, dy: p.y - this.pos.y, d: Math.hypot(p.x - this.pos.x, p.z - this.pos.z) || 1e-6 }; }
   update(dt) {
     this.t += dt; if (this.hitCD > 0) this.hitCD -= dt;
     if (!this.alive) { this.deadT += dt; this.root.scale.setScalar(Math.max(0.01, 1 - this.deadT * 3)); if (this.deadT > 0.4) { this.root.visible = false; } return; }
@@ -587,15 +588,16 @@ class Quati extends Enemy {
     const { dx, dz, d } = this.toPlayer(); const pl = this.game.player;
     if (this.cd > 0) this.cd -= dt;
     let vx, vz, sp;
-    if (this.roubo > 0) { vx = -dx / (d || 1); vz = -dz / (d || 1); sp = 5.0; }   // foge com as moedas (o Tico corre a 7,6)
-    else if (d < 7 && Math.abs(pl.pos.y - this.pos.y) < 2.5 && this.cd <= 0 && pl.state !== 'dead') { vx = dx / d; vz = dz / d; sp = 4.2; }
+    // foge com as moedas (o Tico corre a 7,6), mas a cada 2,4 s para 0,7 s e olha para trás: dá para pisar nele
+    if (this.roubo > 0) { this.fuga = (this.fuga || 0) + dt; vx = -dx / (d || 1); vz = -dz / (d || 1); sp = this.fuga % 2.4 > 1.7 ? 0 : 5.0; if (sp === 0) { vx = dx / (d || 1); vz = dz / (d || 1); } }
+    else if (d < 7 && Math.abs(pl.pos.y - this.pos.y) < 2.5 && this.cd <= 0 && pl.state !== 'dead') { vx = dx / (d || 1); vz = dz / (d || 1); sp = 4.2; }   // d 0 (Tico bem em cima) dava NaN e o quati sumia
     else { const a = this.t * 0.6; vx = Math.cos(a); vz = Math.sin(a); sp = 1.1; }   // fuça em volta de casa
     this.pos.x += vx * sp * dt; this.pos.z += vz * sp * dt; this.yaw = Math.atan2(vx, vz);
     this.physics(dt);
     if (!this.alive) { this.devolve(); return; }   // caiu de alguma beirada: as moedas voltam mesmo assim
-    const corre = sp > 2;
+    const corre = sp > 2, olha = this.roubo > 0 && sp === 0;
     this.body.position.y = Math.abs(Math.sin(this.t * (corre ? 16 : 7))) * (corre ? 0.06 : 0.02);
-    this.head.rotation.x = corre ? 0 : 0.35 + Math.sin(this.t * 5) * 0.15;   // fuçando o chão
+    this.head.rotation.x = corre || olha ? 0 : 0.35 + Math.sin(this.t * 5) * 0.15;   // fuçando o chão (parado com as moedas, só olha)
     this.rabo.rotation.z = Math.sin(this.t * (corre ? 10 : 3)) * 0.25;
     this.boca.visible = this.roubo > 0;
   }
@@ -604,7 +606,7 @@ class Quati extends Enemy {
     if (this.roubo > 0 || pl.invuln > 0) return;   // com as moedas na boca ele só quer fugir
     const n = Math.min(3, L.coinCount || 0);
     if (n <= 0) { pl.hurt(1, this.pos.x, this.pos.z); this.cd = 1.5; return; }
-    L.coinCount -= n; this.roubo = n;
+    L.coinCount -= n; this.roubo = n; this.fuga = 0;
     this.game.emit('roubo', { n });
     pl.invuln = 1.0; const d = Math.hypot(dx, dz) || 1; pl.vel.x += dx / d * 4; pl.vel.z += dz / d * 4;
   }
