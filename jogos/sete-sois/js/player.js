@@ -326,7 +326,8 @@ export class Player {
     const surfY = water.surface - 0.95;
     const atSurface = this.pos.y >= surfY - 0.15;
     const sp = 4.2;
-    const tx = w.x * sp, tz = w.z * sp;
+    // correnteza (água com 'corrente' [x, z] em m/s): soma ao alvo do nado, então contra ela sobra 4,2 - |c|
+    const cr = water.corrente, tx = w.x * sp + (cr ? cr[0] : 0), tz = w.z * sp + (cr ? cr[1] : 0);
     this.vel.x += (tx - this.vel.x) * Math.min(1, 4 * dt); this.vel.z += (tz - this.vel.z) * Math.min(1, 4 * dt);
     if (w.mag > 0.05) this.turnTo(Math.atan2(w.x, w.z), dt, 6);
     let vy;
@@ -356,14 +357,16 @@ export class Player {
     const tx = this.pos.x - n.nx * (R + 0.25), tz = this.pos.z - n.nz * (R + 0.25);
     const g = world.groundBelow(tx, tz, top + 1.4);
     if (g.c !== n.c && g.y > top + 0.05) return false;
-    this.state = 'hang'; this.t = 0; this.hangC = n.c; this.hangN = { nx: n.nx, nz: n.nz };
+    this.state = 'hang'; this.t = 0; this.hangC = n.c; this.hangN = { nx: n.nx, nz: n.nz }; this.hangAt = [n.c.cx, n.c.top, n.c.cz];
     this.pos.y = top - 1.12; this.vel.set(0, 0, 0); this.facing = Math.atan2(-n.nx, -n.nz);
     this.game.emit('grab');
     return true;
   }
   stHang(dt, input, w) {
     this.vel.set(0, 0, 0);
-    const n = this.hangN;
+    const n = this.hangN, c = this.hangC, a = this.hangAt;
+    // beirada que se move (cabine de elevador, barco): solta, senão o Tico ficava pendurado no ar quando ela ia embora
+    if (c && a && (c.disabled || Math.abs(c.cx - a[0]) > 0.02 || Math.abs(c.top - a[1]) > 0.02 || Math.abs(c.cz - a[2]) > 0.02)) { this.state = 'air'; this.airKind = 'normal'; this.cutDone = true; this.lastGround = NEVER; this.t = 0; return; }
     const into = -(w.x * n.nx + w.z * n.nz);
     if (this.t > 0.15 && (input.pressed.jump || into > 0.6)) { this.state = 'climb'; this.t = 0; this.climbFrom = this.pos.clone(); return; }
     if (this.t > 0.15 && (input.pressed.crouch || into < -0.6)) { this.state = 'air'; this.airKind = 'normal'; this.cutDone = true; this.pos.x += n.nx * 0.15; this.pos.z += n.nz * 0.15; this.lastGround = NEVER; this.t = 0; this.dropLock = 0.35; return; }

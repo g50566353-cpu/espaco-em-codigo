@@ -89,17 +89,37 @@ export function lambert(color, tex, extra = {}) {
   return m;
 }
 
+// junta peças que usam o mesmo material numa geometria só (cada peça com posição, giro e escala):
+// uma chamada de desenho em vez de uma por peça. Leva as coordenadas de textura quando todas têm.
+const _fv = new THREE.Vector3(), _fq = new THREE.Quaternion(), _fe = new THREE.Euler(), _fs = new THREE.Vector3();
+export function fundir(parts) {
+  const pos = [], nor = [], uv = [], idx = []; let off = 0;
+  const comUV = parts.every(([geo]) => geo.attributes.uv);
+  for (const [geo, p = [0, 0, 0], r = [0, 0, 0], sc = [1, 1, 1]] of parts) {
+    geo.applyMatrix4(new THREE.Matrix4().compose(_fv.set(...p), _fq.setFromEuler(_fe.set(...r)), _fs.set(...sc)));
+    const P = geo.attributes.position.array, N = geo.attributes.normal.array, n = P.length / 3;
+    for (let i = 0; i < P.length; i++) { pos.push(P[i]); nor.push(N[i]); }
+    if (comUV) { const U = geo.attributes.uv.array; for (let i = 0; i < U.length; i++) uv.push(U[i]); }
+    if (geo.index) for (const k of geo.index.array) idx.push(k + off); else for (let i = 0; i < n; i++) idx.push(i + off);
+    off += n; geo.dispose();
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  if (comUV) g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  return g;
+}
+
 // ---- peças ----
 export function makeRaio(color = 0xffc400) {
   const g = new THREE.Group();
   const m = new THREE.MeshLambertMaterial({ color, emissive: 0xff8a00, emissiveIntensity: 0.7, flatShading: true });
-  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.42, 0), m); g.add(core);
-  for (let i = 0; i < 8; i++) {
-    const ray = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.45, 4), m);
-    const a = i / 8 * Math.PI * 2; ray.position.set(Math.cos(a) * 0.6, Math.sin(a) * 0.6, 0); ray.rotation.z = a - Math.PI / 2; g.add(ray);
-  }
+  // miolo e os 8 raios numa malha; os dois olhos em outra (eram 11 malhas por Raio)
+  const pecas = [[new THREE.IcosahedronGeometry(0.42, 0)]];
+  for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; pecas.push([new THREE.ConeGeometry(0.12, 0.45, 4), [Math.cos(a) * 0.6, Math.sin(a) * 0.6, 0], [0, 0, a - Math.PI / 2]]); }
+  g.add(new THREE.Mesh(fundir(pecas), m));
   const face = new THREE.MeshBasicMaterial({ color: 0x7a3b00 });
-  for (const sx of [-0.13, 0.13]) { const e = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.1, 0.05), face); e.position.set(sx, 0.08, 0.38); g.add(e); }
+  g.add(new THREE.Mesh(fundir([-0.13, 0.13].map(sx => [new THREE.BoxGeometry(0.06, 0.1, 0.05), [sx, 0.08, 0.38]])), face));
   return g;
 }
 export function makeCoin(v) {
@@ -111,8 +131,8 @@ export function makeCoin(v) {
 export function makeFita() {
   const g = new THREE.Group();
   const m = new THREE.MeshLambertMaterial({ color: 0xe11d2e, emissive: 0x550000, flatShading: true, side: THREE.DoubleSide });
-  const loop = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.05, 4, 10), m); g.add(loop);
-  for (const s of [-1, 1]) { const tail = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.5, 0.02), m); tail.position.set(s * 0.1, -0.35, 0); tail.rotation.z = s * 0.25; g.add(tail); }
+  // laço e as duas pontas numa malha só
+  g.add(new THREE.Mesh(fundir([[new THREE.TorusGeometry(0.22, 0.05, 4, 10)], ...[-1, 1].map(s => [new THREE.BoxGeometry(0.06, 0.5, 0.02), [s * 0.1, -0.35, 0], [0, 0, s * 0.25]])]), m));
   return g;
 }
 export function makeCocar() {
@@ -139,25 +159,27 @@ export function tree(kind, h, leafColor = 0x2f9e44) {
   const trunkM = lambert(0x6b4226, 'madeira');
   if (kind === 'palmeira') {
     const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.28, h, 6), trunkM); tr.position.y = h / 2; tr.rotation.z = 0.08; g.add(tr);
-    for (let i = 0; i < 7; i++) {
-      const f = new THREE.Mesh(new THREE.ConeGeometry(0.35, 2.4, 3), lambert(leafColor));
-      const a = i / 7 * Math.PI * 2; f.position.set(Math.cos(a) * 1, h - 0.2, Math.sin(a) * 1); f.rotation.set(Math.sin(a) * 1.2, 0, -Math.cos(a) * 1.2); g.add(f);
-    }
+    // as 7 folhas numa malha só
+    const folhas = [];
+    for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2; folhas.push([new THREE.ConeGeometry(0.35, 2.4, 3), [Math.cos(a) * 1, h - 0.2, Math.sin(a) * 1], [Math.sin(a) * 1.2, 0, -Math.cos(a) * 1.2]]); }
+    g.add(new THREE.Mesh(fundir(folhas), lambert(leafColor)));
   } else {
     const r = kind === 'sumauma' ? 1.3 : 0.35;
     const tr = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.7, r * 1.2, h, 7), trunkM); tr.position.y = h / 2; tr.castShadow = true; g.add(tr);
     if (kind === 'sumauma') {
-      for (let i = 0; i < 5; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.3, 1.6, 1.8), trunkM); const a = i / 5 * Math.PI * 2; b.position.set(Math.cos(a) * r, 0.8, Math.sin(a) * r); b.rotation.y = -a; g.add(b); }
+      const raizes = [];
+      for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; raizes.push([new THREE.BoxGeometry(0.3, 1.6, 1.8), [Math.cos(a) * r, 0.8, Math.sin(a) * r], [0, -a, 0]]); }
+      g.add(new THREE.Mesh(fundir(raizes), trunkM));
     }
-    const crowns = kind === 'sumauma' ? 7 : 3;
+    // as bolas da copa numa malha só
+    const crowns = kind === 'sumauma' ? 7 : 3, copa = [];
     for (let i = 0; i < crowns; i++) {
       const s = (kind === 'sumauma' ? 3.2 : 1.4) * (1 - i * 0.12);
-      const c = new THREE.Mesh(new THREE.IcosahedronGeometry(s, 0), lambert(leafColor, 'folha'));
       const a = i * 2.3;
-      if (kind === 'sumauma') { if (!i) continue; c.position.set(Math.cos(a) * 5, h - 1.5 + i * 0.4, Math.sin(a) * 5); }  // copa em anel: o topo fica livre para subir
-      else c.position.set(i ? Math.cos(a) * s * 0.7 : 0, h + (i ? -s * 0.2 : s * 0.3), i ? Math.sin(a) * s * 0.7 : 0);
-      c.castShadow = true; g.add(c);
+      if (kind === 'sumauma') { if (!i) continue; copa.push([new THREE.IcosahedronGeometry(s, 0), [Math.cos(a) * 5, h - 1.5 + i * 0.4, Math.sin(a) * 5]]); }  // copa em anel: o topo fica livre para subir
+      else copa.push([new THREE.IcosahedronGeometry(s, 0), [i ? Math.cos(a) * s * 0.7 : 0, h + (i ? -s * 0.2 : s * 0.3), i ? Math.sin(a) * s * 0.7 : 0]]);
     }
+    const cm = new THREE.Mesh(fundir(copa), lambert(leafColor, 'folha')); cm.castShadow = true; g.add(cm);
   }
   return g;
 }

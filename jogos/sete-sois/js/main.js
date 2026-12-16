@@ -126,9 +126,11 @@ class Game {
       case 'rugido': A.sfxPlay('rugido'); break;
       case 'juba': ui.juba(d.txt, 4); break;
       case 'boné': if (d.roubado) ui.juba('O Saci levou teu boné! Pega ele de volta!', 3.5); else ui.juba('Boné de volta, que alívio!', 2.5); break;
-      case 'corrida-inicio': ui.toast('Valendo!', 'Chegue antes ' + (d && d.rival ? d.rival.replace(/^o /, 'do ') : 'dele'), 1.6); break;
+      case 'corrida-inicio': ui.toast('Valendo!', 'Chegue antes ' + (d && d.rival ? d.rival.replace(/^(o|a) /, (m0, a) => a === 'o' ? 'do ' : 'da ') : 'dele'), 1.6); break;
       case 'corrida': break;
       case 'sapo': break;
+      case 'roubo': A.sfxPlay('roubo'); ui.hud(); ui.juba(`Um quati roubou ${d.n} moeda${d.n > 1 ? 's' : ''}! Pega ele que elas voltam!`, 3.5); break;
+      case 'cuspe': A.sfxPlay('cuspe'); break;
     }
   }
 

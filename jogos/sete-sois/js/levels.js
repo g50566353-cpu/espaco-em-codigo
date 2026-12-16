@@ -133,14 +133,16 @@ export class Levels {
         W.addCyl(x, y, z, r, y + h);
         if (o.copa) W.addCyl(x, y + h - 0.2, z, o.copa, y + h + 0.6, { noCam: true });
       } else if (t === 'agua') {
+        // 'invis': só a física (zona de correnteza); 'semFisica': só o desenho (um plano grande cobrindo várias zonas)
         const [x0, z0] = o.a, [x1, z1] = o.b;
+        if (!o.semFisica) W.addWater(x0, z0, x1, z1, o.fundo ?? (o.y - 8), o.y, { corrente: o.corrente });
+        if (o.invis) continue;
         const mat = new THREE.MeshPhongMaterial({ color: new THREE.Color(o.c || '#2b8fd6'), specular: 0xcfe8ff, shininess: 70, transparent: true, opacity: 0.78, map: TEX.agua(), depthWrite: false });
         mat.map = mat.map.clone(); mat.map.needsUpdate = true; mat.map.repeat.set(Math.abs(x1 - x0) / 6, Math.abs(z1 - z0) / 6);
         track(mat);
         const mesh = add(new THREE.Mesh(new THREE.PlaneGeometry(Math.abs(x1 - x0), Math.abs(z1 - z0)), mat));
         mesh.rotation.x = -Math.PI / 2; mesh.position.set((x0 + x1) / 2, o.y, (z0 + z1) / 2); mesh.renderOrder = 2;
         this.anim.push({ water: mat });
-        W.addWater(x0, z0, x1, z1, o.fundo ?? (o.y - 8), o.y, { corrente: o.corrente });
       } else if (t === 'poste' || t === 'cipo') {
         const [x, y0, z] = o.p, h = o.h;
         const mat = track(lambert(t === 'cipo' ? '#3f7d20' : '#8b5e34'));
@@ -263,7 +265,8 @@ export class Levels {
   }
   addFall(o, track) {
     const [x, y, z] = o.p, w = o.w || 6, h = o.h || 10;
-    const mat = new THREE.MeshLambertMaterial({ color: 0xcfefff, transparent: true, opacity: 0.78, map: TEX.agua().clone(), depthWrite: false, side: THREE.DoubleSide });
+    // 'c' e 'op' mudam a cor e a opacidade (nas Cataratas a água cai branca e quase opaca)
+    const mat = new THREE.MeshLambertMaterial({ color: new THREE.Color(o.c || '#cfefff'), transparent: true, opacity: o.op ?? 0.78, map: TEX.agua().clone(), depthWrite: false, side: THREE.DoubleSide });
     mat.map.needsUpdate = true; mat.map.repeat.set(w / 3, h / 3);
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(x, y + h / 2, z); m.rotation.y = o.yaw || 0; this.group.add(m);
     this.anim.push({ fall: mat });
@@ -449,14 +452,14 @@ export class Levels {
       const wp = r.caminho[n.wi];
       const dx = wp[0] - n.pos.x, dy = wp[1] - n.pos.y, dz = wp[2] - n.pos.z, d = Math.hypot(dx, dy, dz);
       const sp = r.vel * dt;
-      if (d < sp) { n.pos.set(...wp); n.wi++; if (n.wi >= r.caminho.length) { n.raceState = 'done'; g.emit('juba', { txt: `${cap(rivalNome(n))} chegou primeiro! Fala com ele de novo para revanche.` }); g.emit('corrida', { venceu: false }); n.raceState = 'reset'; } }
+      if (d < sp) { n.pos.set(...wp); n.wi++; if (n.wi >= r.caminho.length) { n.raceState = 'done'; g.emit('juba', { txt: `${cap(rivalNome(n))} chegou primeiro! Fala com ${n.o && n.o.fem ? 'ela' : 'ele'} de novo para revanche.` }); g.emit('corrida', { venceu: false }); n.raceState = 'reset'; } }
       else { n.pos.x += dx / d * sp; n.pos.y += dy / d * sp; n.pos.z += dz / d * sp; n.mesh.rotation.y = Math.atan2(dx, dz); }
       n.mesh.position.copy(n.pos); n.mesh.position.y += Math.abs(Math.sin(g.time * 14)) * 0.15;
       // jogador chegou?
       const f = r.chegada;
       if (Math.hypot(pl.pos.x - f[0], pl.pos.z - f[2]) < 2.5 && Math.abs(pl.pos.y - f[1]) < 2.5) {
         n.raceState = 'won'; this.flag('corrida'); g.emit('corrida', { venceu: true });
-        g.emit('juba', { txt: `Ganhamos ${rivalNome(n).replace(/^o /, 'do ')}! Olha o Raio de Sol!` });
+        g.emit('juba', { txt: `Ganhamos ${rivalNome(n).replace(/^(o|a) /, (m0, a) => a === 'o' ? 'do ' : 'da ')}! Olha o Raio de Sol!` });
       }
     } else if (n.raceState === 'reset') {
       n.pos.copy(n.home); n.mesh.position.copy(n.pos); n.raceState = 'idle';

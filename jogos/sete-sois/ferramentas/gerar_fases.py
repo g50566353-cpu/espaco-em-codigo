@@ -40,7 +40,7 @@ class Fase:
             if d['t'] == 'moeda': v += d.get('v', 1)
             elif d['t'] in ('anelMoedas', 'linhaMoedas'): v += d['n'] * d.get('v', 1)
             elif d['t'] == 'crate': v += 5 if d.get('marca') else 1
-            elif d['t'] == 'inimigo': v += {'sapo': 1, 'marimbondo': 1, 'assombracao': 2, 'saci': 5}.get(d['kind'], 0)
+            elif d['t'] == 'inimigo': v += {'sapo': 1, 'marimbondo': 1, 'assombracao': 2, 'saci': 5, 'quati': 2}.get(d['kind'], 0)
         return v
 
     def save(self, nome):
@@ -59,7 +59,7 @@ def hub():
     f = Fase(nome='Casarão dos Sete Sóis', musica='hub', ceu='#9fd8ff', neblina='#cfe9ff', fogNear=50, fogFar=160,
              inicio=[0, 0.1, 12], inicioYaw=PI, killY=-20,
              dicaInicial='Esse é o casarão! Pula dentro dos painéis de azulejo pra entrar nas fases.',
-             saidas={'treino': {'p': [-4, 0.1, -16.5], 'yaw': 0}, 'amazonia': {'p': [4, 0.1, -16.5], 'yaw': 0}, 'rio': {'p': [26, 0.1, -1.5], 'yaw': 0}, 'carnaval': {'p': [30.5, 0.1, -1.5], 'yaw': 0}, 'lencois': {'p': [35, 0.1, -1.5], 'yaw': 0}},
+             saidas={'treino': {'p': [-4, 0.1, -16.5], 'yaw': 0}, 'amazonia': {'p': [4, 0.1, -16.5], 'yaw': 0}, 'rio': {'p': [26, 0.1, -1.5], 'yaw': 0}, 'carnaval': {'p': [30.5, 0.1, -1.5], 'yaw': 0}, 'lencois': {'p': [35, 0.1, -1.5], 'yaw': 0}, 'cataratas': {'p': [39.5, 0.1, -1.5], 'yaw': 0}},
              dicasLugar=[
                  {'p': [-4, 0, -17], 'r': 5, 'txt': 'A Sala de Treino é ótima pra praticar os pulos do Tico!'},
                  {'p': [17, 0, 0], 'r': 5, 'txt': 'Esse portão abre com 1 Raio de Sol. Tem mais fases do outro lado!'},
@@ -134,9 +134,9 @@ def hub():
                 ('Pantanal', 30, '🐊'), ('Sertão e Caatinga', 40, '🌵'), ('Fernando de Noronha', 50, '🐢'), ('Brasília', 50, '🏛️'), ('Serra Gaúcha', 50, '🌲')]
     for i, (nome, need, ic) in enumerate(proximas[:4]):
         x = 26 + i * 4.5
-        pronta = {'Rio de Janeiro': 'rio', 'Carnaval': 'carnaval', 'Lençóis Maranhenses': 'lencois'}.get(nome)
+        pronta = {'Rio de Janeiro': 'rio', 'Carnaval': 'carnaval', 'Lençóis Maranhenses': 'lencois', 'Cataratas do Iguaçu': 'cataratas'}.get(nome)
         f.add('painel', p=[x, 0, -4.8], yaw=0, fase=pronta or '', titulo=nome, precisa=need, icone=ic, emBreve=not pronta, w=2.8, h=3.5,
-              cores={'rio': ['#1d4ed8', '#facc15', '#16a34a'], 'carnaval': ['#a855f7', '#facc15', '#ec4899', '#22c55e'], 'lencois': ['#38bdf8', '#f5f5f4', '#22d3ee']}.get(pronta))
+              cores={'rio': ['#1d4ed8', '#facc15', '#16a34a'], 'carnaval': ['#a855f7', '#facc15', '#ec4899', '#22c55e'], 'lencois': ['#38bdf8', '#f5f5f4', '#22d3ee'], 'cataratas': ['#16a34a', '#f8fafc', '#0ea5e9', '#f0a7b8']}.get(pronta))
     for i, (nome, need, ic) in enumerate(proximas[4:8]):
         x = 26 + i * 4.5
         f.add('painel', p=[x, 0, 4.8], yaw=PI, fase='', titulo=nome, precisa=need, icone=ic, emBreve=True, w=2.8, h=3.5)
@@ -150,7 +150,7 @@ def hub():
     f.add('npc', kind='menina', nome='Luana', p=[-6, 0, 10], yaw=PI / 2, roupa='#22c55e', pele='#a5673f',
           fala=['Sabia que dá pra pular três vezes seguidas? Pula de novo logo que encostar no chão!', 'E agachando parado e pulando sai um mortal pra trás!'])
     f.add('npc', kind='guarda', nome='Guarda do Portão', p=[19.5, 0, -3], yaw=-PI / 2, roupa='#7a5230', chapeu='#1f2937',
-          fala=['Esse portão só abre pra quem trouxer um Raio de Sol.', 'Do outro lado ficam os painéis das regiões do Brasil: a Amazônia, o Rio de Janeiro, o Carnaval e os Lençóis Maranhenses já estão abertos. Os outros ainda estão sendo pintados!'])
+          fala=['Esse portão só abre pra quem trouxer um Raio de Sol.', 'Do outro lado ficam os painéis das regiões do Brasil: a Amazônia, o Rio de Janeiro, o Carnaval, os Lençóis Maranhenses e as Cataratas do Iguaçu já estão abertos. Os outros ainda estão sendo pintados!'])
     # limites invisíveis
     for p, s in [([0, 10, 27], [60, 30, 1]), ([0, 10, -31], [60, 30, 1]), ([-27, 10, 0], [1, 30, 60]), ([47, 10, 0], [1, 30, 20])]:
         f.box(p, s, '#000', invis=True, noCam=True)
@@ -1009,5 +1009,297 @@ def lencois():
     f.save('lencois')
 
 
+
+# ======================================================================
+# CATARATAS DO IGUAÇU — rio de cima com correnteza, quedas, cânion e a Garganta do Diabo
+# ======================================================================
+def cataratas():
+    f = Fase(nome='Cataratas do Iguaçu', musica='cataratas', ceu='#8fd3ff', neblina='#e6f4fb', fogNear=60, fogFar=210, sol='#fff7e0', chaoLuz='#5b7f3a',
+             inicio=[-4, 0.1, 26], inicioYaw=PI, killY=-28,
+             dicaInicial='As Cataratas do Iguaçu! Lá na frente o rio despenca em mais de duzentas quedas. Desce a trilha até o cânion, e cuidado com os quatis: eles roubam moedas!',
+             missoes=[
+                 {'nome': 'Passarela da Garganta', 'tipo': 'topo', 'dica': 'Desça até o fundo do cânion (pela trilha ou pelo elevador) e siga a passarela por cima da água até o mirante da Garganta do Diabo.'},
+                 {'nome': 'Corrida na Trilha', 'tipo': 'corrida', 'dica': 'A Potira está lá embaixo, no começo da trilha. Fale com ela e chegue antes dela lá em cima!', 'inicio': [-20.5, -11.4, -15.5], 'inicioYaw': -PI / 2},
+                 {'nome': 'A Ilha do Cânion', 'tipo': 'topo', 'dica': 'Nade até o cais da ilha no meio do cânion e suba pelas pedras até o topo. Segura o pulo para agarrar a beirada!', 'inicio': [-38, -11.4, -15.5], 'inicioYaw': PI},
+                 {'nome': "O Deus-Serpente M'Boi", 'tipo': 'chefe', 'dica': "Vá pela passarela de cima até o mirante da Garganta. O M'Boi cospe água: sai de baixo do anel azul. Deixa ele errar o bote e pula na cabeça dele!", 'inicio': [60.5, 0.1, -4], 'inicioYaw': PI},
+                 {'nome': 'Oito Fitinhas nas Cataratas', 'tipo': 'fitas', 'dica': 'Ache as 8 fitinhas: na mata do outro lado do rio, nas ilhotas, atrás de uma cachoeira, na ilha do cânion, no fundo do rio, no telhado do hotel, na trilha e na Garganta.'},
+                 {'nome': 'Cem Moedas Molhadas', 'tipo': 'moedas', 'dica': 'Junte 100 moedas. Se um quati roubar, corre atrás dele que as moedas voltam!'},
+                 {'nome': 'A Pedra de Naipi', 'tipo': 'segredo', 'dica': 'A Vovó Jaci conta que a Naipi virou pedra no fundo da Garganta e o Tarobá virou palmeira lá em cima, na beira da queda... a fitinha no pulso brilha perto de segredos.'},
+             ],
+             dicasLugar=[
+                 {'p': [-26, 0, 11], 'r': 4, 'txt': 'A trilha desce até o fundo do cânion. Lá embaixo dá pra pegar o barco e ir até atrás de uma cachoeira!'},
+                 {'p': [10, 0, -15.5], 'r': 3, 'txt': 'O elevador sobe e desce sozinho. É só esperar ele chegar!'},
+                 {'p': [-20, -0.5, -40], 'r': 7, 'txt': 'A correnteza puxa pra queda! Nada pro lado das ilhotas se não quiser cair lá embaixo.'},
+                 {'p': [39, 0, -43.5], 'r': 3.5, 'txt': 'Essa palmeira sozinha, olhando lá pra baixo da Garganta... dizem que é o Tarobá.'},
+                 {'p': [60.5, 0, -12], 'r': 3, 'txt': 'Lá no mirante da Garganta mora o M\'Boi, o deus-serpente. Ele acordou com a Cuca!'},
+             ])
+    S_UP, B_UP = -0.4, -3                  # rio de cima: superfície e fundo
+    S_CA, B_CA, B_GA = -12, -15, -16       # cânion e Garganta: superfície, fundo do cânion, fundo da Garganta
+    BANCO = -11.5                          # margem de pedra no fundo do cânion
+    rocha, rocha2, grama, barro = '#6b5f50', '#5a4f43', '#4f8a3a', '#a8805a'   # basalto escuro dos paredões
+    agua_c, rio_c = '#2f9fd8', '#3aa6c9'
+
+    def corrimao(x0, x1, z0, z1, y=0.0, h=1.0, c='#e7e5e4'):
+        # guarda-corpo ao longo de uma borda: colisor invisível (não segura a câmera) + corrimão e postes de enfeite
+        f.box([(x0 + x1) / 2, y + h / 2, (z0 + z1) / 2], [x1 - x0, h, z1 - z0], '#000', invis=True, noCam=True)
+        f.blk(x0, x1, y + h - 0.12, y + h, z0, z1, c, semColisao=True, noShadow=True)
+        f.blk(x0, x1, y + 0.45, y + 0.55, z0, z1, c, semColisao=True, noShadow=True)
+        ao_x = (x1 - x0) >= (z1 - z0)
+        comp = (x1 - x0) if ao_x else (z1 - z0)
+        n = max(2, int(comp / 2) + 1)
+        for i in range(n):
+            k = i / (n - 1)
+            px = x0 + 0.07 + (x1 - x0 - 0.14) * k if ao_x else (x0 + x1) / 2
+            pz = (z0 + z1) / 2 if ao_x else z0 + 0.07 + (z1 - z0 - 0.14) * k
+            f.box([px, y + h / 2, pz], [0.14, h, 0.14], c, semColisao=True, noShadow=True)
+
+    def arvore(x, z, h=6.0, copa='#2f7d32', y=0.0):
+        # árvore barata da mata atlântica: tronco e copa vão para a malha juntada; o colisor é um cilindro invisível
+        f.add('cyl', p=[x, y, z], r=0.32, rTop=0.22, h=h, c='#6b4226', lados=6, semColisao=True)
+        f.add('cyl', p=[x, y + h - 1.6, z], r=2.0, rTop=1.1, h=1.8, c=copa, lados=7, semColisao=True)
+        f.add('flor', p=[x + 0.4, y + h + 0.5, z - 0.3], r=1.5, c=copa)
+        f.add('flor', p=[x - 0.7, y + h - 0.1, z + 0.6], r=1.2, c=copa)
+        f.add('cyl', p=[x, y, z], r=0.4, h=h, c='#000', invis=True)
+
+    # ---------------- CHÃO ----------------
+    # beira de cima ao sul (y 0): grama por cima, rocha no paredão. A trilha corta um vale em x -30..-22.
+    for x0, x1, z0, z1 in [(-62, -30, -14, 62), (-30, -22, 9, 62), (-22, 28, -14, 62), (28, 62, -8, 62)]:
+        # um colisor só até y 0 (com duas caixas empilhadas a beirada não dava para agarrar saindo da água)
+        # e a grama por cima como capa sem colisão, 2 cm acima
+        f.blk(x0, x1, -28, 0, z0, z1, rocha)
+        f.blk(x0, x1, 0, 0.02, z0, z1, grama, tex='grama', tile=3, semColisao=True, noShadow=True)
+    f.blk(-62, 62, -28, 0, -62, -56, rocha)                                   # margem de lá (norte)
+    f.blk(-62, 62, 0, 0.02, -62, -56, grama, tex='grama', tile=3, semColisao=True, noShadow=True)
+    # fundo do rio de cima; a beira sul dele é o alto da queda para o cânion (z -36) e para a Garganta (z -42 e x 50)
+    f.blk(-62, 28, -28, B_UP, -56, -36, rocha2)
+    f.blk(28, 50, -28, B_UP, -56, -42, rocha2)
+    f.blk(50, 62, -28, B_UP, -56, -8, rocha2)
+    # cânion: fundo, margem de pedra ao pé do paredão sul; Garganta: poço mais fundo
+    f.blk(-62, 28, -28, B_CA, -36, -14, rocha2)
+    f.blk(-62, 28, B_CA, BANCO, -17, -14, '#8d7a62')
+    f.blk(28, 50, -28, B_GA, -42, -8, rocha2)
+    # trilha: rampa no vale, do fundo do cânion (z -14) até a beira de cima (z 9); inclinação 0,5 dá para subir andando
+    f.blk(-30, -22, -28, BANCO, -14, 9, rocha2)
+    f.add('ramp', p=[-26, BANCO, -2.5], s=[8, -BANCO, 23], c=barro, tex='pedra', tile=2, yaw=0)
+    f.blk(-30, -29, -3.6, -3.0, -4, -1, rocha, noShadow=True)                   # degrau na parede do vale, 2 a 3,5 m acima da rampa (fitinha)
+    for p, sz in [([0, 6, 62.5], [130, 70, 1]), ([0, 6, -62.5], [130, 70, 1]), ([62.5, 6, 0], [1, 70, 130]), ([-62.5, 6, 0], [1, 70, 130])]:
+        f.box(p, sz, '#000', invis=True, noCam=True)
+
+    # ---------------- ÁGUA ----------------
+    # desenho: poucos planos grandes; física: zonas invisíveis com a correnteza de cada trecho (m/s)
+    for a, b, y, c in [((-62, -56), (28, -36), S_UP, rio_c), ((28, -56), (59, -42), S_UP, rio_c), ((50, -42), (59, -8), S_UP, rio_c),
+                       ((-62, -36), (28, -17), S_CA, agua_c), ((28, -42), (50, -8), S_CA, agua_c)]:
+        f.add('agua', a=list(a), b=list(b), y=y, c=c, semFisica=True)
+    zonas = [
+        # rio de cima, a oeste da Garganta: corre para o sul e acelera perto da queda
+        ((-62, -56), (28, -46), S_UP, B_UP, [0, 0.7]), ((-62, -46), (28, -40), S_UP, B_UP, [0, 1.2]), ((-62, -40), (28, -36), S_UP, B_UP, [0, 1.9]),
+        # rio de cima, por cima da Garganta
+        ((28, -56), (50, -49), S_UP, B_UP, [0, 0.7]), ((28, -49), (50, -45), S_UP, B_UP, [0, 1.2]), ((28, -45), (50, -42), S_UP, B_UP, [0, 1.9]),
+        # braço leste: corre para oeste, para a beira da Garganta (x 50)
+        ((50, -56), (59, -42), S_UP, B_UP, [-0.5, 0.4]), ((53, -42), (59, -8), S_UP, B_UP, [-1.0, 0]), ((50, -42), (53, -8), S_UP, B_UP, [-1.9, 0]),
+        # cânion: perto das quedas a água empurra para longe delas; no resto corre de leve para oeste
+        ((-62, -36), (28, -31), S_CA, B_CA, [0, 1.0]), ((-62, -31), (28, -17), S_CA, B_CA, [-0.6, 0]),
+        # Garganta: a água sai para oeste, para o cânion
+        ((28, -42), (50, -8), S_CA, B_GA, [-1.4, 0]),
+    ]
+    for a, b, y, fundo, cor in zonas:
+        f.add('agua', a=list(a), b=list(b), y=y, fundo=fundo, corrente=cor, invis=True)
+
+    # ---------------- QUEDAS ----------------
+    # pedras na beira da queda do cânion (entre uma cachoeira e outra); dá para subir nelas saindo da água
+    for x0, x1 in [(-62, -54), (-44, -38), (-26, -20), (-8, -3), (9, 13), (23, 28)]:
+        f.blk(x0, x1, B_UP, 0.3, -38.5, -36, rocha)
+    for x0, x1 in [(-54, -44), (-38, -26), (-20, -8), (-3, 9), (13, 23)]:
+        z = -34.25 if x0 == -20 else -35.85     # a do barco cai na frente da laje: dá para passar por trás dela
+        f.add('cachoeira', p=[(x0 + x1) / 2, S_CA, z], w=x1 - x0, h=S_UP - S_CA, yaw=0, c='#f1f9ff', op=0.92)
+        if x0 != -20:   # na do barco o cais fica bem no pé da queda
+            f.blk(x0 + 0.3, x1 - 0.3, S_CA - 0.05, S_CA + 0.08, z + 0.1, z + 2.6, '#f8fafc', semColisao=True, noShadow=True)   # espuma
+        f.blk(x0, x1, S_UP - 0.02, S_UP + 0.1, -37.2, -36.05, '#f8fafc', semColisao=True, noShadow=True)                     # água branca na beira
+    f.add('cachoeira', p=[39, S_CA, -41.85], w=22, h=S_UP - S_CA, yaw=0, c='#f1f9ff', op=0.92)          # Garganta: parede norte
+    f.add('cachoeira', p=[49.85, S_CA, -25], w=34, h=S_UP - S_CA, yaw=PI / 2, c='#f1f9ff', op=0.92)     # Garganta: parede leste
+    f.blk(28.3, 35.8, S_CA - 0.05, S_CA + 0.08, -41.8, -39, '#f8fafc', semColisao=True, noShadow=True)   # espuma (a Pedra de Naipi fica no meio)
+    f.blk(42.2, 49.7, S_CA - 0.05, S_CA + 0.08, -41.8, -39, '#f8fafc', semColisao=True, noShadow=True)
+    f.blk(47, 49.8, S_CA - 0.05, S_CA + 0.08, -39, -8.3, '#f8fafc', semColisao=True, noShadow=True)
+    f.blk(28, 50, S_UP - 0.02, S_UP + 0.1, -43.2, -42.05, '#f8fafc', semColisao=True, noShadow=True)
+    f.blk(50.05, 51.2, S_UP - 0.02, S_UP + 0.1, -42, -8, '#f8fafc', semColisao=True, noShadow=True)
+    # plantas penduradas nos paredões (enfeite juntado)
+    verdes = ['#2f7d32', '#3f8f3a', '#4d7c0f', '#356b2d']
+    for i in range(26):
+        x = -60 + i * 3.4
+        if -30.5 < x < -21.5: continue   # vale da trilha
+        f.add('flor', p=[x, -0.4 - (i % 3) * 2.6, -14.35], r=0.7 + (i % 4) * 0.2, c=verdes[i % 4])
+        f.add('flor', p=[x + 1.3, -3.2 - (i % 4) * 0.9, -35.65], r=0.6 + (i % 3) * 0.2, c=verdes[(i + 1) % 4])
+    for i in range(7):
+        f.add('flor', p=[29 + i * 3.1, -0.5 - (i % 3) * 3, -8.35], r=0.8, c=verdes[i % 4])
+
+    # ---------------- BEIRA DE CIMA AO SUL: entrada, hotel, mirante, trilha ----------------
+    # hotel cor-de-rosa (caixas lisas: tudo na malha juntada), com varanda, ala baixa e um caixote para subir no telhado
+    rosa, branco, telha = '#f0a7b8', '#fafaf9', '#b4553c'
+    f.blk(-18, 6, 0, 6.5, 44, 52, rosa)
+    f.blk(-18.3, 6.3, 6.5, 7.5, 43.7, 52.3, telha)
+    f.blk(-9, -3, 0, 9.5, 42, 52, rosa)                                        # torre do meio
+    f.blk(-9.3, -2.7, 9.5, 10.4, 41.7, 52.3, telha)
+    f.blk(6, 12, 0, 3.0, 45, 51, rosa)                                         # ala baixa (telhado a 3,5 m)
+    f.blk(5.8, 12.2, 3.0, 3.5, 44.8, 51.2, telha)
+    f.box([13.2, 0.6, 46.5], [1.2, 1.2, 1.2], '#a16207')                     # caixote: chão -> caixote -> ala -> telhado
+    f.blk(-18, 6, 3.2, 3.5, 42, 44, branco)                                    # varanda
+    f.add('ramp', p=[-14, 0, 38.5], s=[3, 3.5, 7], c=branco, yaw=0)
+    for x in range(-17, 7, 3):
+        f.box([x, 1.6, 42.15], [0.2, 3.2, 0.2], branco, semColisao=True)          # colunas da varanda
+        for yy in (1.2, 4.6):
+            f.box([x + 1.5, yy + 0.7, 43.94], [1.0, 1.4, 0.1], '#7c2d12', semColisao=True, noShadow=True)   # janelas
+    corrimao(-12.3, -9, 42, 42.15, y=3.5); corrimao(-3, 6, 42, 42.15, y=3.5)   # a rampa chega em x -15,5..-12,5
+    f.add('arvore', p=[-22, 0, 40], h=8, tipo='palmeira', folha='#3f8f3a')
+    f.add('arvore', p=[10, 0, 40], h=7, tipo='palmeira', folha='#3f8f3a')
+    # mirante principal na beira do cânion, com quiosque
+    corrimao(-10, 4, -14, -13.85)
+    for x in (-9.5, 3.5):
+        f.box([x, 1.6, -12.5], [0.25, 3.2, 0.25], '#8b5e34', semColisao=True)
+    f.blk(-10.2, 4.2, 3.2, 3.5, -14.2, -10.8, telha, semColisao=True)
+    # elevador: cabine que sobe e desce pelo lado de fora do paredão; varanda lá em cima
+    f.blk(8.5, 11.5, -0.3, 0, -17, -14, branco)
+    corrimao(8.35, 8.5, -17, -14); corrimao(11.5, 11.65, -17, -14)
+    f.add('mover', p=[10, BANCO - 0.15, -18.5], s=[3, 0.3, 3], c='#9ca3af', cabine='#b91c1c', path=[[10, BANCO - 0.15, -18.5], [10, -0.15, -18.5]], vel=2.6, espera=1.8)
+    for x, z in [(8.25, -20.25), (11.75, -20.25), (8.25, -16.75), (11.75, -16.75)]:
+        f.add('cyl', p=[x, S_CA - 0.5, z], r=0.14, h=16.5, c='#57534e', lados=6, semColisao=True)
+    f.blk(8.1, 11.9, 4.0, 4.3, -20.4, -16.6, '#57534e', semColisao=True)
+    f.add('placa', p=[13, 0, -12.5], texto='Elevador', yaw=PI)
+    # cabeça da trilha
+    f.add('placa', p=[-20.5, 0, 12], texto='Trilha das\nCataratas', yaw=PI, leitura='Trilha das Cataratas: desce até o fundo do cânion. Lá embaixo tem barco e a passarela da Garganta.')
+    f.add('linhaMoedas', a=[-28, round(BANCO + 11.5 * 2 / 23 + 0.8, 2), -12], b=[-28, round(BANCO + 11.5 * 21 / 23 + 0.8, 2), 7], n=8)   # altura da rampa: BANCO + 11,5 * (z + 14) / 23
+    f.add('linhaMoedas', a=[-24, round(BANCO + 11.5 * 4 / 23 + 0.8, 2), -10], b=[-24, round(BANCO + 11.5 * 19 / 23 + 0.8, 2), 5], n=6)
+    f.add('fita', p=[-29.5, -2.3, -2.5])
+    # mirante da Garganta (beira sul dela) e o começo da passarela de cima
+    corrimao(28, 50, -8, -7.85)
+    f.add('placa', p=[57.5, 0, -5], texto='Garganta\ndo Diabo', yaw=PI)
+    # mata e caminho na beira de cima
+    for x, z in [(-50, 30), (-44, 12), (-56, 0), (-40, -4), (-48, 46), (-36, 30), (-14, 6), (-6, 14), (20, 22), (28, 8), (36, 22), (44, 34),
+                 (52, 14), (24, 36), (-56, 52), (36, 50), (50, 50), (-32, 50), (16, 4), (40, 6)]:
+        arvore(x, z, 5.5 + ((x * 7 + z * 3) % 5) * 0.5, ['#2f7d32', '#3f8f3a', '#356b2d'][(x + z) % 3])
+    for x, z in [(-12, 20), (2, 18), (8, 28), (-20, 28), (30, 30), (46, 26), (-46, 22), (40, 42)]:
+        f.add('flor', p=[x, 0.3, z], r=0.6, c=['#4d7c0f', '#65a30d', '#3f6212'][(x + z) % 3])
+        f.add('flor', p=[x + 0.5, 0.65, z + 0.2], r=0.2, c=['#f472b6', '#facc15', '#f97316'][(x * 3 + z) % 3])
+    f.add('linhaMoedas', a=[-4, 0.8, 20], b=[-4, 0.8, -8], n=8)
+    f.add('linhaMoedas', a=[14, 0.8, 0], b=[52, 0.8, 0], n=10)
+    f.add('anelMoedas', p=[-6, 0.8, 34], r=3.5, n=8)
+    f.add('moeda', p=[9, 4.3, 48], v=5)
+    f.add('fita', p=[-6, 11.2, 47])
+    for p, r in [([-20, 0, 20], 4), ([20, 0, 12], 4), ([44, 0, 4], 4)]:
+        f.add('inimigo', kind='quati', p=p, range=r)
+    f.add('inimigo', kind='marimbondo', p=[34, 0, 26], range=6)
+    f.add('npc', kind='ancia', nome='Vovó Jaci', p=[-2, 0, -11], yaw=PI, roupa='#c2410c', lenco='#fde68a', pele='#8d5a3b',
+          fala=['Bem-vindo às Cataratas, menino. Meu povo guarani conta uma história deste rio.',
+                "O M'Boi, o deus-serpente, ia se casar com a Naipi. Mas ela fugiu de canoa com o Tarobá.",
+                "Com raiva, o M'Boi rachou o rio e fez as quedas. A Naipi virou pedra lá no fundo, e o Tarobá virou palmeira lá em cima, olhando pra ela pra sempre.",
+                "A Cuca acordou o M'Boi. Ele está lá na Garganta do Diabo, no fim da passarela de cima."])
+    f.add('npc', kind='guarda', nome='Lúcia, a guarda-parque', p=[-20, 0, 15], yaw=PI, roupa='#3f6212', chapeu='#a16207', pele='#e0a878',
+          fala=['Oi! Essa é a trilha que desce até o fundo do cânion. Lá embaixo tem a passarela e o barco.',
+                'Quem não quiser descer a pé, pega o elevador lá no leste.',
+                'E não dá comida pros quatis, viu? Eles ficam espertos e roubam tudo!'])
+
+    # ---------------- FUNDO DO CÂNION: margem, barco, cachoeira, ilha, passarela de baixo ----------------
+    f.add('linhaMoedas', a=[-58, BANCO + 0.8, -15.5], b=[-32, BANCO + 0.8, -15.5], n=6)
+    f.add('linhaMoedas', a=[-6, BANCO + 0.8, -15.5], b=[18, BANCO + 0.8, -15.5], n=6)
+    f.add('npc', kind='menina', nome='Potira', curto='a Potira', fem=True, p=[-24, BANCO, -15.5], yaw=PI / 2, roupa='#db2777', pele='#8d5a3b',
+          fala=['Oi! Eu subo essa trilha todo dia.', 'Aposto que chego lá em cima antes de você!', 'Valendo!'],
+          corrida={'vel': 6.4, 'caminho': [[-26, BANCO, -14.5], [-26, 0, 9], [-26, 0, 16]], 'chegada': [-26, 0, 16]})
+    f.add('placa', p=[-26, 0, 17.5], texto='Chegada', yaw=PI)
+    f.add('raio', p=[-23, 1.6, 16], missao=2, aparece='corrida')
+    # barco: do cais na margem até a laje atrás da cachoeira, no pé do paredão norte
+    # casco de 0,6 m: entra na água, então quem nada bate nele e sobe pela borda (fino, o nadador passava por baixo)
+    f.add('mover', p=[-13, BANCO - 0.3, -18.5], s=[3, 0.6, 3], c='#7c4a2a', tex='madeira', cabine='#f59e0b',
+          path=[[-13, BANCO - 0.3, -18.5], [-13, BANCO - 0.3, -32.9]], vel=2.4, espera=2.0)
+    f.blk(-16, -10, B_CA, BANCO, -36, -34.4, rocha)
+    f.add('fita', p=[-11, BANCO + 0.7, -35.2])
+    f.add('linhaMoedas', a=[-15.2, BANCO + 0.8, -35.2], b=[-13, BANCO + 0.8, -35.2], n=2)
+    f.add('linhaMoedas', a=[-13, BANCO + 1.6, -21], b=[-13, BANCO + 1.6, -31], n=5)
+    f.add('npc', kind='barqueiro', nome='Seu Bento, o barqueiro', p=[-16.5, BANCO, -15.5], yaw=PI, roupa='#1e40af', chapeu='#fde68a', pele='#a5673f',
+          fala=['O barco vai sozinho até atrás da cachoeira! É só subir e esperar.', 'Atrás da água tem uma laje de pedra. Dizem que tem uma fitinha lá.'])
+    # ilha alta no meio do cânion: paredões lisos, só sobe pelas pedras do lado sul e oeste
+    f.blk(-50, -42, B_CA, -2, -31, -25, rocha)
+    f.blk(-46, -42, B_CA, BANCO, -25, -23.5, barro)                            # cais
+    f.blk(-49.5, -47, B_CA, -9, -25, -23.5, rocha)                             # pedra 1
+    f.blk(-51.5, -50, B_CA, -6.5, -27.5, -24.5, rocha)                         # pedra 2
+    f.blk(-51.5, -50, B_CA, -4.2, -31, -28.5, rocha)                           # pedra 3
+    f.add('linhaMoedas', a=[-49, -8.2, -24.2], b=[-47.5, -8.2, -24.2], n=2)
+    f.add('linhaMoedas', a=[-50.75, -5.7, -25.2], b=[-50.75, -5.7, -26.8], n=2)
+    f.add('linhaMoedas', a=[-50.75, -3.4, -29.2], b=[-50.75, -3.4, -30.4], n=2)
+    f.add('fita', p=[-50.75, -5.6, -26])
+    arvore(-44, -29.5, 4.5, '#3f8f3a', y=-2)
+    f.add('raio', p=[-46.5, -0.4, -27], missao=3)
+    f.add('anelMoedas', p=[-46.5, -1.2, -27], r=2.2, n=6)
+    f.add('moeda', p=[-49, -1.1, -30], v=5)
+    f.add('fita', p=[-36, -14.2, -28])                                         # no fundo do cânion, perto da ilha (mergulho)
+    f.add('linhaMoedas', a=[-40, -14.2, -21], b=[-30, -14.2, -21], n=4)
+    # passarela de baixo: sai da margem, tem um trecho quebrado e termina no mirante da boca da Garganta
+    PB = BANCO
+    f.blk(20, 23, PB - 0.3, PB, -20.5, -17, '#a16207', tex='madeira', tile=2)
+    f.blk(20, 23, PB - 0.3, PB, -27, -22.6, '#a16207', tex='madeira', tile=2)
+    f.blk(23, 31, PB - 0.3, PB, -27, -24.5, '#a16207', tex='madeira', tile=2)
+    f.blk(31, 36, PB - 0.3, PB, -29, -22.5, '#a16207', tex='madeira', tile=2)
+    for x, z in [(20.2, -18), (22.8, -18), (20.2, -26.8), (22.8, -24.7), (27, -26.8), (27, -24.7), (31.2, -28.8), (35.8, -28.8), (31.2, -22.7), (35.8, -22.7)]:
+        f.add('cyl', p=[x, B_CA, z], r=0.15, h=PB - 0.3 - B_CA, c='#78350f', lados=5, semColisao=True)
+    corrimao(19.85, 20, -20.5, -17, y=PB); corrimao(23, 23.15, -20.5, -17, y=PB)
+    corrimao(19.85, 20, -27, -22.6, y=PB); corrimao(23, 23.15, -24.5, -22.6, y=PB)
+    corrimao(20, 31, -27.15, -27, y=PB); corrimao(23, 31, -24.5, -24.35, y=PB)
+    corrimao(31, 36, -29.15, -29, y=PB); corrimao(36, 36.15, -29, -22.5, y=PB); corrimao(31, 36, -22.5, -22.35, y=PB)
+    corrimao(30.85, 31, -29, -27, y=PB); corrimao(30.85, 31, -24.5, -22.5, y=PB)
+    f.add('linhaMoedas', a=[21.5, PB + 0.8, -18], b=[21.5, PB + 0.8, -26], n=5)
+    f.add('linhaMoedas', a=[24, PB + 0.8, -25.75], b=[30, PB + 0.8, -25.75], n=4)
+    f.add('raio', p=[34.5, PB + 1.6, -25.75], missao=1)
+    f.add('inimigo', kind='marimbondo', p=[26, PB, -25.75], range=4)
+    f.add('linhaMoedas', a=[32, S_CA - 0.25, -12], b=[46, S_CA - 0.25, -12], n=5)   # moedas boiando no canto sul da Garganta
+    f.add('fita', p=[47, S_CA + 0.4, -10.5])
+
+    # ---------------- RIO DE CIMA: ilhotas, palmeira do Tarobá e a margem de lá ----------------
+    for x0, x1, z0, z1 in [(-46, -40, -52, -47), (-14, -9, -50, -46), (6, 12, -53, -48)]:
+        f.blk(x0, x1, B_UP, 0, z0, z1, rocha)
+    arvore(-43, -49.5, 4.5, '#3f8f3a')
+    f.add('fita', p=[9, 0.9, -50.5])
+    f.add('anelMoedas', p=[-11.5, 0.8, -48], r=1.4, n=5)
+    f.add('linhaMoedas', a=[-38, S_UP - 0.25, -50], b=[-17, S_UP - 0.25, -49], n=6)
+    f.add('linhaMoedas', a=[-6, S_UP - 0.25, -49], b=[3, S_UP - 0.25, -51], n=4)
+    f.add('linhaMoedas', a=[15, S_UP - 0.25, -52], b=[48, S_UP - 0.25, -53], n=8)
+    f.blk(37, 41, B_UP, 0, -45, -42, rocha)                                   # ilhota do Tarobá, na beira da Garganta
+    f.add('arvore', p=[40.3, 0, -44.3], h=7, tipo='palmeira', folha='#3f8f3a')   # de lado: o caminho até a beira fica livre
+    f.add('moeda', p=[38, 0.9, -42.8], v=5)
+    # Pedra de Naipi: no poço da Garganta, embaixo da palmeira. Da água não dá para subir: só caindo lá de cima.
+    f.blk(36, 42, B_GA, -10.5, -41, -36, '#9a8c7a')
+    f.add('raio', p=[39, -8.9, -38.5], missao=7, secreto=True)
+    # margem de lá: mata
+    for x in range(-58, 56, 9):   # para antes de x 59: a passarela chega na margem em x 59..62
+        arvore(x + ((x * 7) % 3), -59 + ((x * 5) % 3) * 0.6, 5 + (x % 3) * 0.7, ['#2f7d32', '#3f8f3a', '#356b2d'][(x // 9) % 3])
+    f.add('fita', p=[-30, 0.9, -58])
+    f.add('linhaMoedas', a=[-20, 0.8, -56.8], b=[20, 0.8, -56.8], n=8)
+    f.add('moeda', p=[-52, 0.9, -58], v=5)
+    f.add('inimigo', kind='marimbondo', p=[0, 0, -59], range=6)
+
+    # ---------------- PASSARELA DE CIMA E MIRANTE DA GARGANTA (chefe) ----------------
+    tab = '#d6c7a8'
+    f.blk(59, 62, -0.3, 0, -56, -8, tab, tex='madeira', tile=2)                 # passarela: da beira sul até a margem de lá
+    f.blk(44, 56, -0.3, 0, -28, -18, tab, tex='madeira', tile=2)                # mirante (arena)
+    f.blk(56, 59, -0.3, 0, -24.5, -21.5, tab, tex='madeira', tile=2)            # ponte do mirante até a passarela
+    corrimao(58.85, 59, -56, -24.5); corrimao(58.85, 59, -21.5, -8); corrimao(61.85, 62, -56, -8)
+    corrimao(44, 56, -28.15, -28); corrimao(44, 56, -18, -17.85); corrimao(43.85, 44, -28, -18)
+    corrimao(56, 56.15, -28, -24.5); corrimao(56, 56.15, -21.5, -18)
+    corrimao(56, 59, -24.65, -24.5); corrimao(56, 59, -21.5, -21.35)
+    for z in range(-54, -8, 6):
+        for x in (59.2, 61.8):
+            f.add('cyl', p=[x, B_UP, z], r=0.15, h=B_UP * -1 - 0.3, c='#78350f', lados=5, semColisao=True)
+    for x, z in [(44.2, -27.8), (44.2, -18.2), (50, -27.8), (50, -18.2), (55.8, -27.8), (55.8, -18.2)]:
+        f.add('cyl', p=[x, B_GA if x < 50 else B_UP, z], r=0.18, h=(-0.3 - B_GA) if x < 50 else (-0.3 - B_UP), c='#78350f', lados=5, semColisao=True)
+    f.add('linhaMoedas', a=[60.5, 0.8, -12], b=[60.5, 0.8, -52], n=10)
+    f.add('inimigo', kind='mboi', p=[38.5, S_CA, -23], palco=[44, -28, 56, -18, 0])
+    f.add('raio', p=[50, 1.6, -23], missao=4, aparece='chefe')
+    f.add('cocar', p=[57.5, 0.9, -23])
+
+    # Raios das fitinhas e das cem moedas aparecem na entrada
+    f.add('raio', p=[0, 1.6, 30], missao=5, aparece='fitas')
+    f.add('raio', p=[-8, 1.6, 30], missao=6, aparece='cem')
+    for x, y, z in [(-30, 30, -48), (30, 34, 40)]:
+        f.add('nuvem', p=[x, y, z], r=5)
+    f.save('cataratas')
+
+
 if __name__ == '__main__':
-    hub(); treino(); amazonia(); rio(); carnaval(); lencois()
+    hub(); treino(); amazonia(); rio(); carnaval(); lencois(); cataratas()
