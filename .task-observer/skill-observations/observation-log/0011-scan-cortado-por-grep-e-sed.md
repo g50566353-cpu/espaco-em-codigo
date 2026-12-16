@@ -17,6 +17,7 @@ reference:
 commands_verified: "run: bash session-start-scan.sh --brief <workspace> piped to grep -v '^$' and sed -n '1,40p' -> the end-of-scan line and all 10 entries came through, only blank lines were removed; nothing was lost this time"
 next_actor: review
 use_evidence:
+  - 2026-12-16 used — second occurrence: a --brief re-run of the scan was piped through grep -v in a chained commit command; the rule was in context (loaded skill) and no hook refused it, so the fix must be a barrier (a PreToolUse hook that refuses a pipe after session-start-scan.sh), not reworded text
 escalated:
 ---
 
