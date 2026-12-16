@@ -382,6 +382,11 @@ export class Levels {
       }
       g.world.moveSolid(mv.c, cur.x, cur.y, cur.z);
       mv.c.delta = [cur.x - old.x, cur.y - old.y, cur.z - old.z];
+      // quem nada ou está pendurado e fica espremido entre o barco e a margem sobe para o convés (antes ficava dentro da pedra)
+      const c = mv.c, pp = pl.pos;
+      if (c.kind === 'box' && (pl.state === 'swim' || pl.state === 'hang' || pl.state === 'air') && Math.abs(pp.x - c.cx) < c.hx + 0.16 && Math.abs(pp.z - c.cz) < c.hz + 0.16 && pp.y + 1.15 > c.bottom && pp.y < c.top) {
+        pp.y = c.top + 0.02; pl.vel.set(0, 0, 0); pl.state = 'air'; pl.t = 0;
+      }
       mv.mesh.position.copy(cur);
     }
     // vitórias-régias afundam um pouco com o peso

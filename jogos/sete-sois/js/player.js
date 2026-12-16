@@ -368,7 +368,13 @@ export class Player {
     // borda que sobe ou desce (cabine do elevador) solta o Tico; a que anda de lado (barco) leva ele junto
     if (c && a) {
       if (c.disabled || Math.abs(c.top - a[1]) > 0.02) { this.state = 'air'; this.airKind = 'normal'; this.cutDone = true; this.lastGround = NEVER; this.t = 0; return; }
-      if (c.cx !== a[0] || c.cz !== a[2]) { this.pos.x += c.cx - a[0]; this.pos.z += c.cz - a[2]; a[0] = c.cx; a[2] = c.cz; }
+      if (c.cx !== a[0] || c.cz !== a[2]) {
+        this.pos.x += c.cx - a[0]; this.pos.z += c.cz - a[2]; a[0] = c.cx; a[2] = c.cz;
+        // levado contra outra parede (o barco chegando na laje): solta na água em vez de atravessar a pedra
+        const q = { x: this.pos.x, z: this.pos.z }, g0 = c.ghost; c.ghost = true;   // o próprio barco não conta
+        const bateu = this.game.world.pushOutXZ(q, this.pos.y, this.pos.y + H, this.pos.y); c.ghost = g0;
+        if (bateu) { this.pos.x = q.x; this.pos.z = q.z; this.state = 'air'; this.airKind = 'normal'; this.cutDone = true; this.lastGround = NEVER; this.t = 0; return; }
+      }
     }
     const into = -(w.x * n.nx + w.z * n.nz);
     if (this.t > 0.15 && (input.pressed.jump || into > 0.6)) { this.state = 'climb'; this.t = 0; this.climbFrom = this.pos.clone(); return; }

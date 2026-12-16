@@ -1134,7 +1134,7 @@ def cataratas():
 
     # ---------------- BEIRA DE CIMA AO SUL: entrada, hotel, mirante, trilha ----------------
     # hotel cor-de-rosa (caixas lisas: tudo na malha juntada), com varanda, ala baixa e um caixote para subir no telhado
-    rosa, branco, telha = '#ff9fbc', '#fafaf9', '#b4553c'   # rosa forte: a fachada fica na sombra e o rosa claro virava cinza
+    rosa, branco, telha = '#ff9fbc', '#fafaf9', '#b4553c'   # rosa mais forte (a fachada fica na sombra e ainda puxa para o lilás)
     f.blk(-18, 6, 0, 6.5, 44, 52, rosa)
     f.blk(-18.3, 6, 6.5, 7.5, 44, 52.3, telha)        # sem beiral do lado da ala e da varanda: o beiral batia na cabeça de quem sobe
     f.blk(-9, -3, 0, 9.5, 42, 52, rosa)                                        # torre do meio
@@ -1203,7 +1203,7 @@ def cataratas():
     f.add('linhaMoedas', a=[-6, BANCO + 0.8, -15.5], b=[18, BANCO + 0.8, -15.5], n=6)
     f.add('npc', kind='menina', nome='Potira', curto='a Potira', fem=True, p=[-24, BANCO, -15.5], yaw=PI / 2, roupa='#db2777', pele='#8d5a3b',
           fala=['Oi! Eu subo essa trilha todo dia.', 'Aposto que chego lá em cima antes de você!', 'Valendo!'],
-          corrida={'vel': 6.4, 'caminho': [[-26, BANCO, -14.5], [-26, 0, 9], [-26, 0, 16]], 'chegada': [-26, 0, 16]})
+          corrida={'vel': 6.0, 'caminho': [[-26, BANCO, -14.5], [-26, 0, 9], [-26, 0, 16]], 'chegada': [-26, 0, 16]})
     f.add('placa', p=[-26, 0, 17.5], texto='Chegada', yaw=PI)
     f.add('raio', p=[-23, 1.6, 16], missao=2, aparece='corrida')
     # barco: do cais na margem até a laje atrás da cachoeira, no pé do paredão norte
