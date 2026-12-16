@@ -131,6 +131,7 @@ class Game {
       case 'sapo': break;
       case 'roubo': A.sfxPlay('roubo'); ui.hud(); ui.juba(`Um quati roubou ${d.n} moeda${d.n > 1 ? 's' : ''}! Pega ele que elas voltam!`, 3.5); break;
       case 'cuspe': A.sfxPlay('cuspe'); break;
+      case 'bocada': A.sfxPlay('bocada'); break;
     }
   }
 

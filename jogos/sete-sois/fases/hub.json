@@ -61,6 +61,14 @@
     -1.5
    ],
    "yaw": 0
+  },
+  "pantanal": {
+   "p": [
+    26,
+    0.1,
+    1.5
+   ],
+   "yaw": 3.141592653589793
   }
  },
  "dicasLugar": [
@@ -1185,13 +1193,19 @@
     4.8
    ],
    "yaw": 3.141592653589793,
-   "fase": "",
+   "fase": "pantanal",
    "titulo": "Pantanal",
    "precisa": 30,
    "icone": "🐊",
-   "emBreve": true,
+   "emBreve": false,
    "w": 2.8,
-   "h": 3.5
+   "h": 3.5,
+   "cores": [
+    "#65a30d",
+    "#0e7490",
+    "#ec4899",
+    "#a16207"
+   ]
   },
   {
    "t": "painel",
@@ -1325,7 +1339,7 @@
    "chapeu": "#1f2937",
    "fala": [
     "Esse portão só abre pra quem trouxer um Raio de Sol.",
-    "Do outro lado ficam os painéis das regiões do Brasil: a Amazônia, o Rio de Janeiro, o Carnaval, os Lençóis Maranhenses e as Cataratas do Iguaçu já estão abertos. Os outros ainda estão sendo pintados!"
+    "Do outro lado ficam os painéis das regiões do Brasil: a Amazônia, o Rio de Janeiro, o Carnaval, os Lençóis Maranhenses, as Cataratas do Iguaçu e o Pantanal já estão abertos. Os outros ainda estão sendo pintados!"
    ]
   },
   {

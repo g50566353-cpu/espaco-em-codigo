@@ -13,6 +13,7 @@ const TRACKS = {
   carnaval: { bpm: 140, root: 62, scale: [0, 2, 4, 5, 7, 9, 11], style: 'frevo', prog: [0, 4, 0, 4, 3, 0, 4, 0] },
   lencois: { bpm: 116, root: 57, scale: [0, 2, 4, 5, 7, 9, 10], style: 'boi', prog: [0, 6, 0, 4, 0, 6, 3, 4] },
   // chamamé da fronteira (Foz do Iguaçu): compasso de três tempos, 12 semicolcheias ('passos')
+  pantanal: { bpm: 108, root: 62, scale: [0, 2, 4, 5, 7, 9, 11], style: 'cururu', passos: 12, prog: [0, 3, 4, 0, 0, 3, 4, 4] },
   cataratas: { bpm: 138, root: 65, scale: [0, 2, 4, 5, 7, 9, 11], style: 'chamame', passos: 12, prog: [0, 4, 4, 0, 3, 0, 4, 0] },
   chefe: { bpm: 126, root: 55, scale: [0, 1, 4, 5, 7, 8, 10], style: 'maracatu', prog: [0, 1, 0, 5] },
 };
@@ -96,16 +97,21 @@ export class Audio {
       if (s === 0) this.drum('zabumba', t, 0.5);
       if (s === 4 || s === 8) this.drum('caixa', t, 0.14);
       if (s === 10) this.drum('pandeiro', t, 0.22);
+    } else if (st === 'cururu') {
+      // cururu e siriri do Pantanal: mocho (tamborzinho de couro) no 1 e no 4, ganzá raspando e viola de cocho dedilhada
+      if (s === 0 || s === 6) this.drum('tambor', t, s === 0 ? 0.6 : 0.4);
+      if ([0, 2, 3, 5, 6, 8, 9, 11].includes(s)) this.drum('chocalho', t, s % 3 === 0 ? 0.16 : 0.09);
+      if (s % 2 === 0) this.tone(NOTE(chord[(s / 2) % 3] + (s >= 6 ? 12 : 0)), t, spb * 2.6, 'triangle', 0.075, this.mus, 2400);
     } else if (st === 'mata') {
       if (s === 0 || s === 10) this.drum('tambor', t, 0.5);
       if (s % 4 === 2) this.drum('chocalho', t, 0.18);
       if (this.rnd() < 0.04) this.bird(t);
     }
     // --- baixo ---
-    if (st === 'baiao' || st === 'boi' ? [0, 6, 8].includes(s) : st === 'mata' ? s === 0 : st === 'chamame' ? s === 0 || s === 8 : [0, 8].includes(s) || (st === 'choro' && [6, 14].includes(s)))
+    if (st === 'baiao' || st === 'boi' ? [0, 6, 8].includes(s) : st === 'mata' ? s === 0 : st === 'chamame' ? s === 0 || s === 8 : st === 'cururu' ? s === 0 || s === 6 : [0, 8].includes(s) || (st === 'choro' && [6, 14].includes(s)))
       this.tone(NOTE(chord[s === 8 && st !== 'mata' ? 2 : 0] - 24), t, spb * 3, st === 'mata' ? 'sine' : 'triangle', 0.32, this.mus);
     // --- harmonia (cavaquinho / sanfona) ---
-    const comp = st === 'frevo' ? [0, 3, 6, 8, 11, 14] : st === 'boi' ? [0, 6, 8, 14] : st === 'chamame' ? [4, 6, 8] : st === 'choro' || st === 'samba' ? [2, 3, 6, 10, 11, 14] : st === 'baiao' ? [0, 4, 8, 12] : st === 'maracatu' ? [0, 8] : [0];
+    const comp = st === 'cururu' ? [] : st === 'frevo' ? [0, 3, 6, 8, 11, 14] : st === 'boi' ? [0, 6, 8, 14] : st === 'chamame' ? [4, 6, 8] : st === 'choro' || st === 'samba' ? [2, 3, 6, 10, 11, 14] : st === 'baiao' ? [0, 4, 8, 12] : st === 'maracatu' ? [0, 8] : [0];
     if (comp.includes(s)) {
       const fole = st === 'baiao' || st === 'boi' || st === 'chamame';   // sanfona: onda quadrada abafada
       const wave = fole ? 'square' : st === 'mata' ? 'sine' : 'sawtooth';
@@ -210,6 +216,7 @@ export class Audio {
       case 'quebra': this.noise(t, 0.2, 0.5, 900, 0.8, 'bandpass', this.sfx); break;
       case 'vida': [0, 4, 7, 12].forEach((n, i) => this.tone(NOTE(76 + n), t + i * 0.1, 0.3, 'triangle', 0.15, this.sfx)); break;
       case 'poder': [0, 5, 9, 12, 17].forEach((n, i) => this.tone(NOTE(70 + n), t + i * 0.06, 0.25, 'sawtooth', 0.06, this.sfx)); break;
+      case 'bocada': this.noise(t, 0.06, 0.45, 900, 1.5, 'bandpass', this.sfx); sweep(260, 70, 0.12, 'square', 0.14); break;   // jacaré batendo a boca
       case 'bonk': sweep(250, 90, 0.15, 'square', 0.15); break;
       case 'roubo': [1760, 1318, 1046].forEach((f, i) => this.tone(f, t + i * 0.07, 0.12, 'square', 0.1, this.sfx)); break;   // moedas indo embora
       case 'cuspe': this.noise(t, 0.2, 0.35, 1800, 1.2, 'bandpass', this.sfx); sweep(700, 260, 0.16, 'sine', 0.12); break;

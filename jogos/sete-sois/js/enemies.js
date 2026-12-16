@@ -692,9 +692,9 @@ class MBoi extends Enemy {
   }
   think(dt) {
     const pl = this.game.player, P = this.palco, perto = this.noPalco();
-    if (Math.floor(this.t * 2) !== Math.floor((this.t - dt) * 2)) this.game.puff(this.base, 0xcfefff, 3, 2);   // espuma onde o corpo sai da água
+    if (Math.floor(this.t * 2) !== Math.floor((this.t - dt) * 2)) this.game.puff(this.base, this.espuma || 0xcfefff, 3, 2);   // espuma onde o corpo sai da água
     if (!this.active) {
-      if (perto) { this.active = true; this.mode = 'cuspe'; this.mt = 0; this.volleys = 0; this.disparos = 0; this.game.emit('boss-start', { nome: this.nome, dica: "É o M'Boi, o deus-serpente da lenda! Anel azul no chão: sai de baixo, é cuspe d'água. Anel vermelho te seguindo: corre e deixa ele errar o bote. Aí ele fica tonto: pula na cabeça dele!" }); }
+      if (perto) { this.active = true; this.mode = 'cuspe'; this.mt = 0; this.volleys = 0; this.disparos = 0; this.game.emit('boss-start', { nome: this.nome, dica: this.dicaChefe || "É o M'Boi, o deus-serpente da lenda! Anel azul no chão: sai de baixo, é cuspe d'água. Anel vermelho te seguindo: corre e deixa ele errar o bote. Aí ele fica tonto: pula na cabeça dele!" }); }
       else { this.cabAlvo.copy(this.descanso); this.cabAlvo.y += Math.sin(this.t * 1.3) * 0.4; this.cabAlvo.z += Math.sin(this.t * 0.7) * 1.2; this.segue(dt, 2); this.pose(dt); return; }
     }
     this.mt += dt;
@@ -816,5 +816,90 @@ class MBoi extends Enemy {
   }
 }
 
-const KINDS = { serpente: SerpenteDasDunas, sapo: Sapo, marimbondo: Marimbondo, assombracao: Assombracao, saci: Saci, mapinguari: Mapinguari, caranguejo: Caranguejo, caranguejoRei: CaranguejoRei, bonecoGigante: BonecoGigante, quati: Quati, mboi: MBoi };
+// Jacaré do Pantanal: anda devagar no alagado e dá uma bocada quando o Tico chega perto. Pisão nas costas derruba.
+class Jacare extends Enemy {
+  constructor(g, d) {
+    super(g, d); this.r = 0.7; this.h = 0.45; this.coins = 3; this.stompable = true; this.cd = 0; this.boca = 0;
+    const verde = 0x4a6b2c, escuro = 0x2c3f1a, claro = 0xc9c48f;
+    const corpo = [[new THREE.BoxGeometry(0.72, 0.32, 1.5), verde, [0, 0.2, 0]], [new THREE.BoxGeometry(0.46, 0.26, 1.1), verde, [0, 0.17, -1.2]],
+      [new THREE.ConeGeometry(0.22, 1.0, 4), verde, [0, 0.15, -2.2], [-Math.PI / 2, Math.PI / 4, 0]]];
+    for (let i = 0; i < 6; i++) corpo.push([new THREE.ConeGeometry(0.07, 0.16, 3), escuro, [i % 2 ? 0.16 : -0.16, 0.42, 0.6 - i * 0.4]]);   // escamas das costas
+    for (const sx of [-1, 1]) for (const sz of [0.45, -0.45]) corpo.push([new THREE.BoxGeometry(0.18, 0.14, 0.32), verde, [sx * 0.44, 0.08, sz]]);   // patas
+    this.root.add(juntar(corpo));
+    const cab = new THREE.Group(); cab.position.set(0, 0.24, 0.72); this.root.add(cab);
+    const sup = [[new THREE.BoxGeometry(0.5, 0.16, 0.95), verde, [0, 0.05, 0.48]]];
+    for (const sx of [-1, 1]) {
+      sup.push([new THREE.SphereGeometry(0.09, 6, 5), 0xfacc15, [sx * 0.17, 0.17, 0.12]], [new THREE.BoxGeometry(0.03, 0.08, 0.03), 0x111111, [sx * 0.17, 0.18, 0.2]]);
+      for (let i = 0; i < 3; i++) sup.push([new THREE.ConeGeometry(0.03, 0.08, 3), 0xffffff, [sx * 0.22, -0.06, 0.35 + i * 0.22], [Math.PI, 0, 0]]);
+    }
+    cab.add(juntar(sup));
+    this.jaw = new THREE.Group(); this.jaw.position.set(0, -0.04, 0.02); cab.add(this.jaw);
+    this.jaw.add(mesh(new THREE.BoxGeometry(0.46, 0.08, 0.9), m(claro), 0, -0.02, 0.45));
+  }
+  think(dt) {
+    const { dx, dz, d } = this.toPlayer(); const pl = this.game.player;
+    if (this.cd > 0) this.cd -= dt; if (this.boca > 0) this.boca -= dt;
+    const perto = d < 7 && Math.abs(pl.pos.y - this.pos.y) < 2 && pl.state !== 'dead';
+    if (perto && this.cd <= 0 && d < 2.2) { this.boca = 0.45; this.cd = 1.8; this.game.emit('bocada'); }
+    let vx, vz, sp;
+    if (this.boca > 0) { vx = dx / d; vz = dz / d; sp = 4.2; }                // bocada: avança de boca aberta
+    else if (perto) { vx = dx / d; vz = dz / d; sp = 1.5; }
+    else { const a = this.t * 0.25; vx = Math.cos(a); vz = Math.sin(a); sp = 0.6; }
+    this.pos.x += vx * sp * dt; this.pos.z += vz * sp * dt;
+    let dy = Math.atan2(vx, vz) - this.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); this.yaw += dy * Math.min(1, dt * (this.boca > 0 ? 10 : 3));
+    this.physics(dt);
+    // boia: na água ele fica com as costas e os olhos de fora (e é aí que o pisão acerta)
+    const w = this.game.world.waterAt(this.pos.x, this.pos.y + 0.1, this.pos.z);
+    if (w && this.pos.y < w.surface - 0.25) { this.pos.y = w.surface - 0.25; this.vel.y = 0; }
+    this.jaw.rotation.x = this.boca > 0 ? 0.55 * Math.min(1, Math.sin(this.boca / 0.45 * Math.PI) * 2) : 0;
+  }
+}
+
+// Minhocão do Pantanal: a minhoca gigante da lenda, que derruba barrancos. Mora no barreiro da ilha da baía:
+// sai de uma toca, cospe lama e dá o bote; depois de tonto, afunda e sai por outra toca (o resto é o M'Boi).
+class Minhocao extends MBoi {
+  constructor(g, d) {
+    super(g, d); this.nome = 'Minhocão'; this.espuma = 0x8b5a2b;
+    this.dicaChefe = 'É o Minhocão do Pantanal! Anel no chão é lama que ele cospe: sai de baixo. Anel vermelho é o bote: corre, que ele erra e fica tonto. Aí, pisão na cabeça! Depois ele some e sai por outra toca.';
+    this.tocas = d.tocas.map(([x, z]) => new THREE.Vector3(x, this.palco.y, z)); this.sink = 0; this.prox = 0;
+    const cs = [new THREE.Color(0xc98b6b), new THREE.Color(0xa86a50), new THREE.Color(0x6b3f2a)];
+    for (let i = 0; i < this.N; i++) this.neck.setColorAt(i, cs[i % 5 === 4 ? 2 : i % 2]);
+    this.neck.instanceColor.needsUpdate = true;
+    this.cab.remove(this.cab.children[0]);
+    const pele = 0xc98b6b, escura = 0x6b3f2a, pecas = [[new THREE.IcosahedronGeometry(0.95, 1), pele, [0, 0.1, 0.15], [0, 0, 0], [1.0, 0.85, 1.35]],
+      [new THREE.TorusGeometry(0.62, 0.16, 6, 14), escura, [0, 0.05, 1.2]], [new THREE.IcosahedronGeometry(0.75, 1), escura, [0, 0.05, -0.75], [0, 0, 0], [1.05, 0.95, 0.5]]];
+    for (const sx of [-1, 1]) pecas.push([new THREE.SphereGeometry(0.13, 6, 5), 0x111111, [sx * 0.5, 0.45, 0.75]], [new THREE.ConeGeometry(0.1, 0.5, 4), 0xe7d3b0, [sx * 0.35, -0.25, 1.25], [Math.PI * 0.6, 0, sx * 0.3]]);
+    this.cab.add(juntar(pecas));
+    this.jaw.children[0].material.color.setHex(0xe7a08a);
+    this.balas[0].mesh.material.color.setHex(0x7c5230); this.balas[0].mesh.material.emissive.setHex(0x2a1a0a); this.balas[0].anel.material.color.setHex(0xa16207);
+    this.vaiPara(0);
+  }
+  vaiPara(i) {
+    const T = this.tocas[i], P = this.palco, cx = (P.x0 + P.x1) / 2, cz = (P.z0 + P.z1) / 2, dx = cx - T.x, dz = cz - T.z, d = Math.hypot(dx, dz) || 1;
+    this.toca = i; this.base.copy(T); this.root.position.copy(T);
+    this.descanso.set(T.x + dx / d * 1.2, P.y + 3.4, T.z + dz / d * 1.2); this.pos.copy(this.descanso); this.cabAlvo.copy(this.descanso);
+  }
+  escolhe() {
+    const pl = this.game.player.pos, ok = [];
+    this.tocas.forEach((T, i) => { if (i !== this.toca && Math.hypot(T.x - pl.x, T.z - pl.z) > 3) ok.push(i); });
+    this.prox = ok.length ? ok[Math.floor(Math.random() * ok.length)] : (this.toca + 1) % this.tocas.length;
+  }
+  think(dt) {
+    if (this.mode === 'desce' || this.mode === 'escava' || this.mode === 'sobe') {
+      this.mt += dt;
+      if (this.mode === 'desce') { this.sink = Math.min(7, this.mt * 10); if (this.mt > 0.7) { this.mode = 'escava'; this.mt = 0; this.root.visible = false; this.escolhe(); } }
+      else if (this.mode === 'escava') {
+        if (Math.floor(this.mt * 4) !== Math.floor((this.mt - dt) * 4)) this.game.puff(this.tocas[this.prox], 0x8b5a2b, 6, 3);   // a terra treme na toca de onde ele vai sair
+        if (this.mt > 1.1) { this.vaiPara(this.prox); this.root.visible = true; this.mode = 'sobe'; this.mt = 0; this.sink = 7; this.game.emit('rugido'); }
+      } else { this.sink = Math.max(0, 7 - this.mt * 11); if (this.mt > 0.7) { this.sink = 0; this.mode = 'cuspe'; this.mt = 0; this.volleys = 0; this.disparos = 0; } }
+      this.root.position.set(this.base.x, this.base.y - this.sink, this.base.z);
+      this.olhar.copy(this.game.player.pos); this.pose(dt); return;
+    }
+    const antes = this.mode; super.think(dt);
+    if (antes === 'volta' && (this.mode === 'cuspe' || this.mode === 'espera')) { this.mode = 'desce'; this.mt = 0; }
+  }
+  contact() { if (this.mode === 'desce' || this.mode === 'escava' || this.mode === 'sobe') return; super.contact(); }
+}
+
+const KINDS = { serpente: SerpenteDasDunas, sapo: Sapo, marimbondo: Marimbondo, assombracao: Assombracao, saci: Saci, mapinguari: Mapinguari, caranguejo: Caranguejo, caranguejoRei: CaranguejoRei, bonecoGigante: BonecoGigante, quati: Quati, mboi: MBoi, jacare: Jacare, minhocao: Minhocao };
 export function makeEnemy(game, d) { const K = KINDS[d.kind]; return K ? new K(game, d) : null; }
