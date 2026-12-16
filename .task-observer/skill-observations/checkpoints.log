@@ -215,3 +215,4 @@
 2026-12-16 23:30 [sete-sois] checkpoint todo #18 (Cataratas: test, fixes, artifact v8): logged 0027 steering-zero-distance-nan (game-ai); extended 0001 use_evidence (skill-load args swapped after compaction). No user corrections; worker restart mid-task resumed from git state, not an observation (environment, no skill rule involved).
 2026-12-16 23:30 [sete-sois] session-start scan: files=27 parsed=27 principles=0
 2026-12-16 23:30 [sete-sois] incident: scan --brief piped through grep -v (rule violation, 2nd time) — recorded as use_evidence on 0011 (restatement, barrier proposal)
+2026-12-16 23:41 [sete-sois] task end (Cataratas, artifact v9): observations this task 0027 (game-ai); use_evidence on 0001 and 0011. Advisor findings (boat carry into walls, quati chase unverified, Potira margin, hotel comment) fixed as task work, not observations: instance-specific level/test issues.
