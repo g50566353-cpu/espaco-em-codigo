@@ -262,7 +262,7 @@
    "de": "B1.2",
    "novo": "o magnetron acende no canto",
    "longo": true,
-   "continuo": true,
+   "continuo": false,
    "compo": {
     "x": 0.46,
     "y": 0.37
@@ -270,13 +270,13 @@
    "camera": {
     "de": {
      "alvo": [
-      0,
-      -0.6,
-      0.2
+      2.3,
+      -0.1,
+      -0.2
      ],
-     "az": 8,
-     "el": 20,
-     "dist": 5.2,
+     "az": 9,
+     "el": 9,
+     "dist": 5.6,
      "mm": 35
     },
     "para": {

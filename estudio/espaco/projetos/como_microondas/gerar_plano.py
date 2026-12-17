@@ -31,7 +31,7 @@ PLANOS = [
     ('A2.2', 'as paredes chegam e fecham o forno em volta', 'caixa', cam((1.4, -0.1, 0.3), 16, 12, 17), 'parte', {}),
     ('A2.3', 'o forno inteiro, a porta aberta, o prato desce', 'caixa', cam((1.3, -0.1, 0.3), 12, 14, 17), 'suave', {}),
     ('A2.4', 'a comida no prato, soltando vapor, sem chama nenhuma', 'comida', cam((0, -0.6, 0.2), 8, 20, 5.2), 'suave', {}),
-    ('B1.2', 'o magnetron acende no canto', 'magnetron', cam((2.3, -0.1, -0.2), 7, 8, 5.0), 'suave', {}),
+    ('B1.2', 'o magnetron acende no canto', 'magnetron', cam((2.3, -0.1, -0.2), 7, 8, 5.0), 'suave', {'cam_de': cam((2.3, -0.1, -0.2), 9, 9, 5.6)}),
     ('B1.3', 'a onda nasce na antena e sobe pelo guia', 'ondas', cam((2.1, 0.35, -0.3), 5, 8, 5.2), 'suave', {}),
     ('B1.4', 'as ondas entram na cavidade', 'ondas', cam((0.4, 0.1, 0.0), 10, 12, 12.5), 'suave', {}),
     ('B2', 'a seta do campo vira de um lado para o outro', 'ondas', cam((-0.4, 0.35, 0.7), 8, 8, 7.0), 'suave', {}),
