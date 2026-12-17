@@ -1011,14 +1011,15 @@ class MulaSemCabeca extends Enemy {
       if ((this.fogoT -= dt) <= 0) { this.fogoT = 0.4; this.game.puff({ x: this.pos.x + Math.sin(this.yaw) * 1.4, y: P.y + 1.9, z: this.pos.z + Math.cos(this.yaw) * 1.4 }, 0xff7a1a, 3, 1.2); }
       if (this.mt > 2.4 - fury * 0.35 && this.noPalco()) { this.mode = 'mira'; this.mt = 0; this.game.emit('relincho'); }
     } else if (this.mode === 'mira') {
-      const dur = 1.15 - fury * 0.12;
-      if (this.mt < dur - 0.35) this.vira(Math.atan2(dx, dz), dt, 10);
+      // trava a mira meio segundo antes de disparar: dá tempo de pular para o lado
+      const dur = 1.35 - fury * 0.12;
+      if (this.mt < dur - 0.5) this.vira(Math.atan2(dx, dz), dt, 10);
       this.seta.visible = true; this.seta.material.opacity = 0.3 + 0.3 * Math.abs(Math.sin(this.mt * 12));
       this.corpo.rotation.x = -Math.sin(Math.min(1, this.mt / dur) * Math.PI) * 0.35;     // empina
       if (!this.noPalco()) { this.mode = 'trote'; this.mt = 0; this.seta.visible = false; this.corpo.rotation.x = 0; }
       else if (this.mt > dur) { this.mode = 'carga'; this.mt = 0; this.seta.visible = false; this.corpo.rotation.x = 0; this.dir = [Math.sin(this.yaw), Math.cos(this.yaw)]; this.fogoT = 0; this.game.emit('fogo'); }
     } else if (this.mode === 'carga') {
-      const sp = 12 + fury * 2;
+      const sp = (12 + fury * 2) * Math.min(1, 0.3 + this.mt / 0.5);   // arranca devagar e acelera: quem pula para o lado logo no começo escapa
       this.pos.x += this.dir[0] * sp * dt; this.pos.z += this.dir[1] * sp * dt; passo = 22;
       if ((this.fogoT -= dt) <= 0) { this.fogoT = 0.16; this.solta(this.pos.x - this.dir[0] * 1.2, this.pos.z - this.dir[1] * 1.2); }
       for (const p of this.pedras) {

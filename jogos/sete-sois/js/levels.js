@@ -301,7 +301,7 @@ export class Levels {
       const k = i / (n - 1), rb = r * (0.45 + k * 0.75), rt = r * (0.5 + (k + 1 / n) * 0.75), hh = h / n;
       const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, hh * 1.05, 9, 1, true), mat); m.position.y = hh * (i + 0.5); grp.add(m); aneis.push(m);
     }
-    this.redemoinhos.push({ x, y, z, r, h, sobe: o.sobe || 9, grp, aneis, dentro: false, t: Math.random() * 6 });
+    this.redemoinhos.push({ x, y, z, r, h, sobe: o.sobe || 9, saida: o.saida, grp, aneis, dentro: false, t: Math.random() * 6 });
   }
   addFall(o, track) {
     const [x, y, z] = o.p, w = o.w || 6, h = o.h || 10;
@@ -443,6 +443,8 @@ export class Levels {
         p.x = rd.x + Math.cos(ang) * d; p.z = rd.z + Math.sin(ang) * d;
         if (p.y < rd.y + rd.h - 1.2) { const fr = Math.max(0, 1 - dt * 5); pl.vel.x = pl.vel.x * fr + (rd.x - p.x) * dt * 8; pl.vel.z = pl.vel.z * fr + (rd.z - p.z) * dt * 8; }
       }
+      // saindo pelo alto sem mexer o direcional: o vento solta o Tico para o lado da 'saida' (senão ele sobe e cai de volta para sempre)
+      if (rd.dentro && !dentro && rd.saida && p.y >= rd.y + rd.h - 0.3 && Math.hypot(pl.vel.x, pl.vel.z) < 1.5) { pl.vel.x = rd.saida[0] * 3; pl.vel.z = rd.saida[1] * 3; }
       rd.dentro = dentro;
       if (Math.floor(rd.t * 3) !== Math.floor((rd.t - dt) * 3)) g.puff({ x: rd.x + (Math.random() - 0.5) * rd.r, y: rd.y + 0.2, z: rd.z + (Math.random() - 0.5) * rd.r }, 0xd9b77a, 2, 1.5);
     }

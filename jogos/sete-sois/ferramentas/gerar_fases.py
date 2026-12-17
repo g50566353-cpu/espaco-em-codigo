@@ -1717,6 +1717,9 @@ def sertao():
     f.add('cocar', p=[-52, 1.0, 40])
     f.add('linhaMoedas', a=[8, 1.0, 0], b=[26, 1.0, 0], n=6)
     f.add('linhaMoedas', a=[-56, 0.8, 20], b=[-56, 0.8, -10], n=6)
+    f.add('linhaMoedas', a=[-34, 0.8, 0], b=[-34, 0.8, -14], n=5)
+    f.add('linhaMoedas', a=[16, 0.8, 4], b=[24, 0.8, 14], n=5)
+    f.add('anelMoedas', p=[-46, 0.8, 36], r=2.2, n=6)
     # lajedo: pedras empilhadas no meio da caatinga (fitinha no alto)
     for x0, x1, z0, z1, top in [(-25, -19, -24, -18, 1.4), (-24, -20, -23.5, -20.5, 2.8), (-23, -20.5, -23, -21, 4.2)]:
         f.blk(x0, x1, 0, top, z0, z1, pedra, tex='rocha', tile=3)
@@ -1736,7 +1739,7 @@ def sertao():
     f.box([-40, 1.7, 11.3], [0.15, 1.8, 0.15], madeira, semColisao=True)
     f.box([-40, 2.6, 10], [0.15, 0.15, 2.8], madeira, semColisao=True)
     # a saída é pela fenda: um redemoinho mora embaixo dela e joga o Tico de volta para cima
-    f.add('redemoinho', p=[-36, -8, 6], r=0.95, h=8.8, sobe=9)
+    f.add('redemoinho', p=[-36, -8, 6], r=0.95, h=8.8, sobe=9, saida=[0, 1])
     for x, z, r in [(-37.6, 4.6, 0.6), (-34.3, 7.5, 0.5), (-34.6, 4.4, 0.45)]:
         f.add('pedra', p=[x, 0.2, z], r=r, c=pedra2)
     f.box([-44, -7.5, 6], [1.4, 1.0, 1.0], '#7c2d12')                                    # baú do cangaceiro
@@ -1768,9 +1771,9 @@ def sertao():
     f.blk(28, 60, -6, 14, -60, -40, pedra, tex='rocha', tile=5)                          # paredão
     f.blk(32, 38, 3.6, 4.5, -40, -37.5, pedra2, tex='rocha', tile=3)                      # beirada 1
     f.blk(40, 48, 8.1, 9.0, -40, -37.5, pedra2, tex='rocha', tile=3)                      # beirada 2
-    f.add('redemoinho', p=[35, 0, -35.9], r=1.25, h=6.0, sobe=9)
-    f.add('redemoinho', p=[43, 0, -35.9], r=1.25, h=10.5, sobe=9.5)
-    f.add('redemoinho', p=[46.6, 9.0, -39.0], r=0.9, h=5.6, sobe=9)
+    f.add('redemoinho', p=[35, 0, -35.9], r=1.25, h=6.0, sobe=9, saida=[0, -1])
+    f.add('redemoinho', p=[43, 0, -35.9], r=1.25, h=10.5, sobe=9.5, saida=[0, -1])
+    f.add('redemoinho', p=[46.6, 9.0, -39.0], r=0.9, h=4.9, sobe=10, saida=[0, -1])   # topo 13,9: quem anda na borda do paredão (14) não é pego
     f.add('fita', p=[33.5, 5.3, -38.8])
     f.add('linhaMoedas', a=[36, 5.3, -38.8], b=[37.5, 5.3, -38.8], n=2)
     f.add('linhaMoedas', a=[41, 9.8, -38.8], b=[45, 9.8, -38.8], n=3)
