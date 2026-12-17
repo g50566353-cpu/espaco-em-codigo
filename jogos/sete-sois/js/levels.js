@@ -31,7 +31,7 @@ export class Levels {
   constructor(game) {
     this.game = game;
     this.group = null;
-    this.items = []; this.enemies = []; this.npcs = []; this.movers = []; this.panels = []; this.lilies = []; this.crates = []; this.decor = []; this.triggers = [];
+    this.items = []; this.enemies = []; this.npcs = []; this.movers = []; this.panels = []; this.lilies = []; this.crates = []; this.decor = []; this.triggers = []; this.redemoinhos = [];
     this.colorMats = [];
   }
 
@@ -53,8 +53,8 @@ export class Levels {
       for (const m of [].concat(o.material || [])) { for (const k in m) { const v = m[k]; if (v && v.isTexture) v.dispose(); } m.dispose(); }
     });
     if (this.group) { g.scene.remove(this.group); free(this.group); }
-    for (const e of this.enemies) { g.scene.remove(e.root); free(e.root); if (e.ringM) { g.scene.remove(e.ringM); free(e.ringM); } }
-    this.items = []; this.enemies = []; this.npcs = []; this.movers = []; this.panels = []; this.lilies = []; this.crates = []; this.triggers = []; this.colorMats = []; this.anim = []; this.tufos = []; this.decorCols = [];
+    for (const e of this.enemies) { g.scene.remove(e.root); free(e.root); if (e.ringM) { g.scene.remove(e.ringM); free(e.ringM); } if (e.extra) { g.scene.remove(e.extra); free(e.extra); } }
+    this.items = []; this.enemies = []; this.npcs = []; this.movers = []; this.panels = []; this.lilies = []; this.crates = []; this.triggers = []; this.redemoinhos = []; this.colorMats = []; this.anim = []; this.tufos = []; this.decorCols = [];
     g.world.clear(); g.cam.zones = [];
   }
 
@@ -181,6 +181,8 @@ export class Levels {
         this.anim.push({ cloud: cg, x0: o.p[0], sp: 0.3 + (seed % 5) * 0.08 });
       }
       else if (t === 'morro') this.addMorro(o, track);
+      else if (t === 'mandacaru' || t === 'xiquexique') this.addCacto(o, decor);
+      else if (t === 'redemoinho') this.addRedemoinho(o);
     }
     this.addTufos(data, W);
     this.addDecor(decor);
@@ -262,6 +264,44 @@ export class Levels {
       seg.position.set(x, y + h, z); seg.castShadow = true; this.group.add(seg);
     }
     this.game.world.addCyl(x, y + h - 0.3, z, r * 0.9, y + h + 0.15, { mola: o.mola ?? 15, noCam: true });
+  }
+  addCacto(o, decor) {
+    // mandacaru (tronco alto com braços que sobem) e xique-xique (moita baixa de gomos): tudo na malha juntada; o colisor espeta
+    const [x, y, z] = o.p, W = this.game.world, verde = o.c || '#4d7c3a', claro = '#6b9a4a';
+    const ped = (geo, px, py, pz, yaw = 0, c = verde) => decor.push({ geo, p: [px, py, pz], yaw, c, sombra: true });
+    if (o.t === 'mandacaru') {
+      const h = o.h || 4, yaw0 = o.yaw ?? ((x * 3.7 + z * 1.3) % 6.28);
+      ped(new THREE.CylinderGeometry(0.28, 0.36, h, 8), x, y + h / 2, z);
+      ped(new THREE.SphereGeometry(0.28, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2), x, y + h, z);
+      const bracos = o.bracos ?? 2;
+      for (let i = 0; i < bracos; i++) {
+        const a = yaw0 + i * (Math.PI * 2 / bracos) + (i % 2 ? 0.4 : 0), ca = Math.sin(a), sa = Math.cos(a);
+        const by = y + h * (0.38 + (i % 2) * 0.14), bh = h * (0.42 - (i % 2) * 0.08);
+        ped(new THREE.BoxGeometry(0.62, 0.38, 0.38), x + ca * 0.5, by, z + sa * 0.5, a + Math.PI / 2);
+        ped(new THREE.CylinderGeometry(0.2, 0.24, bh, 7), x + ca * 0.82, by + bh / 2 - 0.1, z + sa * 0.82);
+        ped(new THREE.SphereGeometry(0.2, 7, 3, 0, Math.PI * 2, 0, Math.PI / 2), x + ca * 0.82, by + bh - 0.1, z + sa * 0.82);
+      }
+      if (o.flor) ped(new THREE.IcosahedronGeometry(0.16, 0), x, y + h + 0.22, z, 0, '#f5f5f4');
+      W.addCyl(x, y, z, 0.42, y + h + 0.2, { espinho: true });
+    } else {
+      const n = o.n || 5, r = o.r || 0.7;
+      for (let i = 0; i < n; i++) {
+        const a = i / n * Math.PI * 2 + x, rr = i ? r * 0.55 : 0, hh = (o.h || 1.1) * (i ? 0.6 + (i % 3) * 0.15 : 1);
+        ped(new THREE.CylinderGeometry(0.15, 0.18, hh, 6), x + Math.cos(a) * rr, y + hh / 2, z + Math.sin(a) * rr, 0, i % 2 ? claro : verde);
+      }
+      W.addCyl(x, y, z, r, y + (o.h || 1.1), { espinho: true });
+    }
+  }
+  addRedemoinho(o) {
+    // redemoinho de poeira: coluna que gira e leva o Tico para cima ('sobe' m/s enquanto ele estiver dentro)
+    const [x, y, z] = o.p, h = o.h || 8, r = o.r || 1.3, grp = new THREE.Group(); grp.position.set(x, y, z); this.group.add(grp);
+    const mat = new THREE.MeshLambertMaterial({ color: new THREE.Color(o.c || '#d9b77a'), transparent: true, opacity: 0.32, depthWrite: false, side: THREE.DoubleSide, flatShading: true });
+    const n = Math.max(4, Math.round(h / 1.6)), aneis = [];
+    for (let i = 0; i < n; i++) {
+      const k = i / (n - 1), rb = r * (0.45 + k * 0.75), rt = r * (0.5 + (k + 1 / n) * 0.75), hh = h / n;
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, hh * 1.05, 9, 1, true), mat); m.position.y = hh * (i + 0.5); grp.add(m); aneis.push(m);
+    }
+    this.redemoinhos.push({ x, y, z, r, h, sobe: o.sobe || 9, grp, aneis, dentro: false, t: Math.random() * 6 });
   }
   addFall(o, track) {
     const [x, y, z] = o.p, w = o.w || 6, h = o.h || 10;
@@ -388,6 +428,21 @@ export class Levels {
         pp.y = c.top + 0.02; pl.vel.set(0, 0, 0); pl.state = 'air'; pl.t = 0;
       }
       mv.mesh.position.copy(cur);
+    }
+    // redemoinhos: giram, balançam e levam quem entrar para o alto
+    for (const rd of this.redemoinhos) {
+      rd.t += dt;
+      rd.aneis.forEach((m, i) => { m.rotation.y = rd.t * (5 + i * 0.6); m.position.x = Math.sin(rd.t * 1.7 + i * 0.7) * 0.12 * i; m.position.z = Math.cos(rd.t * 1.3 + i * 0.9) * 0.12 * i; });
+      const p = pl.pos, d = Math.hypot(p.x - rd.x, p.z - rd.z);
+      const dentro = d < rd.r && p.y > rd.y - 0.4 && p.y < rd.y + rd.h;
+      if (dentro) {
+        if (pl.sopro(rd.sobe) && !rd.dentro) g.emit('sopro');
+        // gira o Tico de leve em volta do eixo
+        const ang = Math.atan2(p.z - rd.z, p.x - rd.x) + dt * 1.2;
+        p.x = rd.x + Math.cos(ang) * d; p.z = rd.z + Math.sin(ang) * d;
+      }
+      rd.dentro = dentro;
+      if (Math.floor(rd.t * 3) !== Math.floor((rd.t - dt) * 3)) g.puff({ x: rd.x + (Math.random() - 0.5) * rd.r, y: rd.y + 0.2, z: rd.z + (Math.random() - 0.5) * rd.r }, 0xd9b77a, 2, 1.5);
     }
     // vitórias-régias afundam um pouco com o peso
     for (const l of this.lilies) {

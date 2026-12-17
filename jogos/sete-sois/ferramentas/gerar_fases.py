@@ -40,7 +40,7 @@ class Fase:
             if d['t'] == 'moeda': v += d.get('v', 1)
             elif d['t'] in ('anelMoedas', 'linhaMoedas'): v += d['n'] * d.get('v', 1)
             elif d['t'] == 'crate': v += 5 if d.get('marca') else 1
-            elif d['t'] == 'inimigo': v += {'sapo': 1, 'marimbondo': 1, 'assombracao': 2, 'saci': 5, 'quati': 2, 'jacare': 3}.get(d['kind'], 0)
+            elif d['t'] == 'inimigo': v += {'sapo': 1, 'marimbondo': 1, 'assombracao': 2, 'saci': 5, 'quati': 2, 'jacare': 3, 'calango': 1}.get(d['kind'], 0)
         return v
 
     def save(self, nome):
@@ -59,7 +59,7 @@ def hub():
     f = Fase(nome='Casarão dos Sete Sóis', musica='hub', ceu='#9fd8ff', neblina='#cfe9ff', fogNear=50, fogFar=160,
              inicio=[0, 0.1, 12], inicioYaw=PI, killY=-20,
              dicaInicial='Esse é o casarão! Pula dentro dos painéis de azulejo pra entrar nas fases.',
-             saidas={'treino': {'p': [-4, 0.1, -16.5], 'yaw': 0}, 'amazonia': {'p': [4, 0.1, -16.5], 'yaw': 0}, 'rio': {'p': [26, 0.1, -1.5], 'yaw': 0}, 'carnaval': {'p': [30.5, 0.1, -1.5], 'yaw': 0}, 'lencois': {'p': [35, 0.1, -1.5], 'yaw': 0}, 'cataratas': {'p': [39.5, 0.1, -1.5], 'yaw': 0}, 'pantanal': {'p': [26, 0.1, 1.5], 'yaw': PI}},
+             saidas={'treino': {'p': [-4, 0.1, -16.5], 'yaw': 0}, 'amazonia': {'p': [4, 0.1, -16.5], 'yaw': 0}, 'rio': {'p': [26, 0.1, -1.5], 'yaw': 0}, 'carnaval': {'p': [30.5, 0.1, -1.5], 'yaw': 0}, 'lencois': {'p': [35, 0.1, -1.5], 'yaw': 0}, 'cataratas': {'p': [39.5, 0.1, -1.5], 'yaw': 0}, 'sertao': {'p': [30.5, 0.1, 1.5], 'yaw': PI}, 'pantanal': {'p': [26, 0.1, 1.5], 'yaw': PI}},
              dicasLugar=[
                  {'p': [-4, 0, -17], 'r': 5, 'txt': 'A Sala de Treino é ótima pra praticar os pulos do Tico!'},
                  {'p': [17, 0, 0], 'r': 5, 'txt': 'Esse portão abre com 1 Raio de Sol. Tem mais fases do outro lado!'},
@@ -139,9 +139,9 @@ def hub():
               cores={'rio': ['#1d4ed8', '#facc15', '#16a34a'], 'carnaval': ['#a855f7', '#facc15', '#ec4899', '#22c55e'], 'lencois': ['#38bdf8', '#f5f5f4', '#22d3ee'], 'cataratas': ['#16a34a', '#f8fafc', '#0ea5e9', '#f0a7b8']}.get(pronta))
     for i, (nome, need, ic) in enumerate(proximas[4:8]):
         x = 26 + i * 4.5
-        pronta = {'Pantanal': 'pantanal'}.get(nome)
+        pronta = {'Pantanal': 'pantanal', 'Sertão e Caatinga': 'sertao'}.get(nome)
         f.add('painel', p=[x, 0, 4.8], yaw=PI, fase=pronta or '', titulo=nome, precisa=need, icone=ic, emBreve=not pronta, w=2.8, h=3.5,
-              **({'cores': {'pantanal': ['#65a30d', '#0e7490', '#ec4899', '#a16207']}[pronta]} if pronta else {}))
+              **({'cores': {'pantanal': ['#65a30d', '#0e7490', '#ec4899', '#a16207'], 'sertao': ['#c2410c', '#ca8a04', '#4d7c3a', '#78350f']}[pronta]} if pronta else {}))
     f.add('painel', p=[43.8, 0, 0], yaw=-PI / 2, fase='', titulo=proximas[8][0], precisa=50, icone=proximas[8][2], emBreve=True, w=2.8, h=3.5)
     # moradores
     f.add('npc', kind='baiana', nome='Dona Benedita', p=[4, 0, 6], yaw=PI, roupa='#ffffff', lenco='#ffffff', pele='#6b4226',
@@ -152,7 +152,7 @@ def hub():
     f.add('npc', kind='menina', nome='Luana', p=[-6, 0, 10], yaw=PI / 2, roupa='#22c55e', pele='#a5673f',
           fala=['Sabia que dá pra pular três vezes seguidas? Pula de novo logo que encostar no chão!', 'E agachando parado e pulando sai um mortal pra trás!'])
     f.add('npc', kind='guarda', nome='Guarda do Portão', p=[19.5, 0, -3], yaw=-PI / 2, roupa='#7a5230', chapeu='#1f2937',
-          fala=['Esse portão só abre pra quem trouxer um Raio de Sol.', 'Do outro lado ficam os painéis das regiões do Brasil: a Amazônia, o Rio de Janeiro, o Carnaval, os Lençóis Maranhenses, as Cataratas do Iguaçu e o Pantanal já estão abertos. Os outros ainda estão sendo pintados!'])
+          fala=['Esse portão só abre pra quem trouxer um Raio de Sol.', 'Do outro lado ficam os painéis das regiões do Brasil: a Amazônia, o Rio de Janeiro, o Carnaval, os Lençóis Maranhenses, as Cataratas do Iguaçu, o Pantanal e o Sertão já estão abertos. Os outros ainda estão sendo pintados!'])
     # limites invisíveis
     for p, s in [([0, 10, 27], [60, 30, 1]), ([0, 10, -31], [60, 30, 1]), ([-27, 10, 0], [1, 30, 60]), ([47, 10, 0], [1, 30, 20])]:
         f.box(p, s, '#000', invis=True, noCam=True)
@@ -1567,5 +1567,253 @@ def pantanal():
         f.add('nuvem', p=[x * 2, 30 + y, z * 2], r=5)
     f.save('pantanal')
 
+def retangulos_menos(x0, x1, z0, z1, buracos):
+    # divide o retângulo em pedaços que não cobrem os buracos (para o chão ter o açude e a cacimba abertos)
+    xs = sorted({x0, x1, *[min(max(v, x0), x1) for b in buracos for v in (b[0], b[1])]})
+    zs = sorted({z0, z1, *[min(max(v, z0), z1) for b in buracos for v in (b[2], b[3])]})
+    faixas = []
+    for za, zb in zip(zs, zs[1:]):
+        spans, ini = [], None
+        for xa, xb in zip(xs, xs[1:]):
+            mx, mz = (xa + xb) / 2, (za + zb) / 2
+            livre = not any(b[0] < mx < b[1] and b[2] < mz < b[3] for b in buracos)
+            if livre and ini is None: ini = xa
+            if not livre and ini is not None: spans.append((ini, xa)); ini = None
+        if ini is not None: spans.append((ini, xs[-1]))
+        if faixas and faixas[-1][2] == spans and faixas[-1][1] == za: faixas[-1][1] = zb
+        else: faixas.append([za, zb, spans])
+    return [(a, b, za, zb) for za, zb, spans in faixas for a, b in spans]
+
+
+def sertao():
+    f = Fase(nome='Sertão e Caatinga', musica='sertao', ceu='#8ec5ea', neblina='#f3e3c3', fogNear=60, fogFar=210, sol='#fff0c8', chaoLuz='#a0784a',
+             inicio=[-4, 0.1, 40], inicioYaw=PI, killY=-16,
+             dicaInicial='O sertão! Terra seca, sol forte e a caatinga cheia de mandacaru. Cuidado com os espinhos, e dizem que a Cuca soltou a Mula sem Cabeça por aqui...',
+             missoes=[
+                 {'nome': 'O Cruzeiro da Serra', 'tipo': 'topo', 'dica': 'Siga a estrada de terra para o norte até a serra e suba pelas pedras, em volta do morro, até o cruzeiro lá no alto.'},
+                 {'nome': 'Corrida do Vaqueiro', 'tipo': 'corrida', 'dica': 'O vaqueiro Chico está na saída da vila. Fale com ele e chegue antes dele no pé da serra!', 'inicio': [-3, 0.1, 31], 'inicioYaw': PI},
+                 {'nome': 'Os Redemoinhos do Paredão', 'tipo': 'topo', 'dica': 'No cânion do nordeste, entre nos redemoinhos de poeira: eles levam o Tico pra cima, de beirada em beirada, até a toca das pinturas no alto do paredão.'},
+                 {'nome': 'A Mula sem Cabeça', 'tipo': 'chefe', 'dica': 'Entre no terreiro de pedra. Quando a Mula relinchar e aparecer a seta vermelha, fique na frente de uma pedra grande e pule pro lado: ela bate e fica tonta. Aí pule nas costas dela!', 'inicio': [24, 0.1, 0], 'inicioYaw': PI / 2},
+                 {'nome': 'Oito Fitinhas do Sertão', 'tipo': 'fitas', 'dica': 'Ache as 8 fitinhas: na serra, no fundo do açude, no telhado da igreja, numa beirada do paredão, no catavento, numa pedra do terreiro, na casa de farinha e no alto do lajedo.'},
+                 {'nome': 'Cem Moedas do Sertão', 'tipo': 'moedas', 'dica': 'Junte 100 moedas. Os calangos também deixam moeda quando o Tico pula neles!'},
+                 {'nome': 'A Cacimba do Cangaceiro', 'tipo': 'segredo', 'dica': 'O Seu Januário conta que um cangaceiro escondeu um tesouro numa cacimba seca no meio da caatinga... e que um redemoinho mora lá dentro.'},
+             ],
+             dicasLugar=[
+                 {'p': [-3, 0, 26], 'r': 4, 'txt': 'Essa estrada de terra vai até a serra do cruzeiro, lá no norte.'},
+                 {'p': [40, 0, -32], 'r': 5, 'txt': 'Redemoinho de poeira! Entra nele que ele te leva pra cima. Depois anda pro lado da parede.'},
+                 {'p': [26, 0, 0], 'r': 4, 'txt': 'O terreiro de pedra... ouviu um relincho? Lá dentro mora a Mula sem Cabeça.'},
+                 {'p': [-20, 0, -4], 'r': 5, 'txt': 'Mandacaru tem espinho! Pule por cima ou passe longe.'},
+                 {'p': [30, 0, 30], 'r': 5, 'txt': 'O açude guarda a água da chuva pro ano todo. Dá pra nadar!'},
+             ])
+    terra, terra2, estrada, pedra, pedra2, taipa, telha, madeira = '#c79a5f', '#b98a50', '#d9b27a', '#a8896a', '#8f7357', '#d9a066', '#b45309', '#8b5e34'
+    SUP = -0.6
+
+    def juazeiro(x, z, h=4.0, y=0.0):
+        # juazeiro: a árvore que fica verde mesmo na seca
+        f.add('cyl', p=[x, y, z], r=0.3, rTop=0.22, h=h, c='#5b3a1a', lados=6, semColisao=True)
+        f.add('flor', p=[x, y + h + 0.3, z], r=1.9, c='#4d7c2a')
+        f.add('flor', p=[x + 1.0, y + h - 0.2, z + 0.4], r=1.3, c='#5f8f34')
+        f.add('cyl', p=[x, y, z], r=0.4, h=h, c='#000', invis=True)
+
+    def seca(x, z, h=3.5, y=0.0):
+        # árvore seca da caatinga: galhos cinzentos sem folha
+        f.add('cyl', p=[x, y, z], r=0.18, rTop=0.1, h=h, c='#9ca3af', lados=5, semColisao=True)
+        for i, (dx, dz) in enumerate([(0.6, 0.2), (-0.5, 0.4), (0.1, -0.6)]):
+            f.add('cyl', p=[x + dx * 0.5, y + h * (0.55 + i * 0.12), z + dz * 0.5], r=0.06, rTop=0.03, h=1.2, c='#9ca3af', lados=4, semColisao=True)
+
+    # ---------------- CHÃO ----------------
+    ACUDE = (32, 54, 24, 46)
+    GRUTA = (-46, -34, 4, 16)
+    for x0, x1, z0, z1 in retangulos_menos(-60, 60, -60, 60, [ACUDE, GRUTA]):
+        f.blk(x0, x1, -6, 0, z0, z1, terra, tex='areia', tile=4)
+    for x, z in [(-60.5, 0), (60.5, 0)]:
+        f.box([x, 6, z], [1, 24, 122], '#000', invis=True, noCam=True)
+    for x, z in [(0, -60.5), (0, 60.5)]:
+        f.box([x, 6, z], [122, 24, 1], '#000', invis=True, noCam=True)
+    # capim seco em manchas
+    for x0, x1, z0, z1 in [(-56, -44, -24, -12), (-30, -16, 14, 24), (6, 18, -24, -14), (-56, -48, 30, 44)]:
+        f.blk(x0, x1, -0.4, 0.02, z0, z1, '#a8a14a', tex='grama', tile=3)
+    # estrada da vila até a serra e o ramal do terreiro
+    f.blk(-6, 0, -0.2, 0.04, -26, 30, estrada, tex='areia', tile=4)
+    f.blk(-30, -6, -0.2, 0.04, -32, -26, estrada, tex='areia', tile=4)
+    f.blk(0, 30, -0.2, 0.04, -2, 2, estrada, tex='areia', tile=4)
+
+    # ---------------- VILA (sul) ----------------
+    f.add('placa', p=[2, 0, 30], texto='Vila de\nSão João', yaw=PI)
+    # igreja branca com torre: casa ao lado e a lona da barraca levam ao telhado (fitinha)
+    f.blk(-10, -2, 0, 5.0, 46, 56, '#f5f5f4')
+    f.blk(-10.3, -1.7, 5.0, 5.4, 45.7, 56.3, telha)
+    f.blk(-7.5, -4.5, 0, 9.0, 43.5, 46, '#f5f5f4')
+    f.blk(-7.8, -4.2, 9.0, 9.4, 43.2, 46.3, telha)
+    f.box([-6, 10.4, 44.7], [0.25, 2.0, 0.25], '#3b2414', semColisao=True)
+    f.box([-6, 10.8, 44.7], [1.2, 0.25, 0.25], '#3b2414', semColisao=True)
+    f.box([-6, 2.0, 43.45], [1.6, 2.8, 0.1], '#7c3a12', semColisao=True, noShadow=True)
+    f.box([-6, 7.2, 43.45], [1.0, 1.0, 0.1], '#1e3a8a', semColisao=True, noShadow=True)
+    f.add('casa', p=[1, 0, 51], w=5, d=5, h=2.6, parede=taipa, telhado=telha)       # telhado: colisor até 3,3
+    f.box([4.4, 0.75, 47.8], [1.4, 1.5, 1.4], madeira)                                # caixote: chão -> 1,5 -> telhado da casa
+    f.add('fita', p=[-6, 6.2, 52])
+    f.add('linhaMoedas', a=[-9, 6.0, 49], b=[-3, 6.0, 49], n=4)
+    for x, z, w in [(-20, 50, 5), (-20, 40, 4), (12, 34, 4)]:
+        f.add('casa', p=[x, 0, z], w=w, d=4, h=2.5, parede=taipa, telhado=telha)
+    # feira: barracas com lona que pula
+    for x, z, cores in [(-14, 33, ['#dc2626', '#facc15']), (-9, 33, ['#2563eb', '#ffffff']), (8, 44, ['#16a34a', '#facc15'])]:
+        f.add('guardasol', p=[x, 0, z], h=2.3, r=1.4, cores=cores)
+    f.add('linhaMoedas', a=[-14, 4.2, 33], b=[-9, 4.2, 33], n=3)
+    # catavento: caixotes -> caixa d'água -> plataforma (fitinha)
+    for x, z in [(13.2, 39.2), (16.8, 39.2), (13.2, 42.8), (16.8, 42.8)]:
+        f.box([x, 2.2, z], [0.25, 4.4, 0.25], '#6b7280', semColisao=True)
+    f.blk(12.8, 17.2, 4.1, 4.4, 38.8, 43.2, '#6b7280')
+    f.add('cyl', p=[15, 4.4, 41], r=0.12, h=3.2, c='#4b5563', lados=5, semColisao=True)
+    for i in range(6):
+        a = i / 6 * 2 * PI
+        f.box([15 + math.cos(a) * 0.9, 7.6 + math.sin(a) * 0.9, 40.6], [0.25, 1.6, 0.05], '#e5e7eb', semColisao=True, yaw=0)
+    f.box([19.2, 0.75, 41], [1.5, 1.5, 1.5], madeira)
+    f.box([19.2, 2.25, 41], [1.5, 1.5, 1.5], madeira)
+    f.add('fita', p=[15, 5.2, 41])
+    # casa de farinha: galpão aberto, fardos até o telhado (fitinha)
+    for x, z in [(8.2, 48.2), (17.8, 48.2), (8.2, 55.8), (17.8, 55.8)]:
+        f.box([x, 1.5, z], [0.3, 3.0, 0.3], madeira, semColisao=True)
+    f.blk(8, 18, 3.0, 3.4, 48, 56, telha)
+    f.box([19.4, 0.8, 52], [1.6, 1.6, 1.6], '#d6b45a')
+    f.box([21.0, 0.8, 52], [1.6, 1.6, 1.6], '#d6b45a')
+    f.box([21.0, 2.4, 52], [1.6, 1.6, 1.6], '#d6b45a')
+    f.blk(11, 15, 0, 0.9, 50, 54, '#9a7650')                                          # forno de farinha
+    f.add('fita', p=[13, 4.2, 52])
+    f.add('raio', p=[-12, 1.6, 40], missao=5, aparece='fitas')
+    f.add('raio', p=[4, 1.6, 40], missao=6, aparece='cem')
+    f.add('npc', kind='ancia', nome='Seu Januário, o sanfoneiro', curto='o Seu Januário', p=[-8, 0, 38], yaw=PI, roupa='#7c2d12', chapeu='#a16207', pele='#8d5a3b',
+          fala=['Ô, menino! Seja bem-vindo ao sertão. Aqui a chuva é pouca, mas o povo é festeiro!',
+                'Quando a Cuca passou, soltou a Mula sem Cabeça no terreiro de pedra, a leste. De noite ela corre soltando fogo pelo pescoço!',
+                'Ela é ligeira mas é cega: se correr direto numa pedra, fica zonza.',
+                'E dizem que um cangaceiro escondeu um tesouro numa cacimba seca, no meio da caatinga a oeste. Quem cair lá dentro... só sai se o vento ajudar.'])
+    for x, z in [(-26, 56), (22, 58), (-28, 32)]:
+        juazeiro(x, z, 4.5)
+    f.add('linhaMoedas', a=[-18, 0.8, 45], b=[-12, 0.8, 45], n=4)
+    f.add('linhaMoedas', a=[6, 0.8, 30], b=[18, 0.8, 30], n=5)
+
+    # ---------------- ESTRADA E CAATINGA ----------------
+    f.add('npc', kind='guarda', nome='Chico, o vaqueiro', curto='o Chico', p=[-1, 0, 30.5], yaw=PI, roupa='#92400e', chapeu='#78350f', pele='#a5673f',
+          fala=['Ê, boiada! Sou vaqueiro, conheço essa caatinga de cor.', 'Aposta uma carreira até o pé da serra?', 'Valendo!'],
+          corrida={'vel': 6.2, 'caminho': [[-3, 0, 27], [-3, 0, -28], [-26, 0, -29]], 'chegada': [-26, 0, -29]})
+    for z0, z1 in [(24, 10), (4, -10), (-14, -24)]:
+        f.add('linhaMoedas', a=[-3, 1.0, z0], b=[-3, 1.0, z1], n=5)
+    f.add('placa', p=[-24, 0, -31.5], texto='Chegada', yaw=PI)
+    f.add('raio', p=[-26, 1.6, -29], missao=2, aparece='corrida')
+    # mandacarus e xique-xiques espalhados (longe da estrada)
+    for x, z, h in [(-14, 20, 4.5), (-22, 8, 3.8), (-12, -2, 4.2), (-28, -10, 5.0), (-16, -18, 3.6), (8, 22, 4.0), (14, 8, 4.8), (10, -8, 3.8),
+                    (20, 18, 4.2), (-50, 0, 4.4), (-54, -30, 4.0), (-48, 24, 4.6), (24, 32, 3.8), (-36, 30, 4.0), (6, -26, 4.4), (-20, -44, 4.0)]:
+        f.add('mandacaru', p=[x, 0, z], h=h, bracos=2 + int(h * 10) % 2, flor=int(h * 10) % 3 == 0)
+    for x, z in [(-10, 14), (-18, 0), (12, 16), (16, -2), (-34, -18), (-44, 30), (20, -22), (-26, 26), (-8, -14), (6, 12)]:
+        f.add('xiquexique', p=[x, 0, z], h=1.0, r=0.7)
+    for x, z in [(-40, -6), (22, -16), (-18, 30), (-50, 46)]:
+        seca(x, z, 3.6)
+    for x, z in [(-30, 16), (18, 24), (-46, -46)]:
+        juazeiro(x, z, 4.2)
+    for x, z in [(-24, 18), (-14, -8), (10, 0), (-40, 22), (16, -12), (-36, -24), (-52, 10)]:
+        f.add('inimigo', kind='calango', p=[x, 0, z], range=6)
+    for p_, r in [((-22, 0.0, 12), 2.0), ((12, 0.0, -18), 2.0), ((-44, 0.0, -14), 2.0)]:
+        f.add('anelMoedas', p=[p_[0], 0.8, p_[2]], r=r, n=6)
+    f.add('cocar', p=[-52, 1.0, 40])
+    f.add('linhaMoedas', a=[8, 1.0, 0], b=[26, 1.0, 0], n=6)
+    f.add('linhaMoedas', a=[-56, 0.8, 20], b=[-56, 0.8, -10], n=6)
+    # lajedo: pedras empilhadas no meio da caatinga (fitinha no alto)
+    for x0, x1, z0, z1, top in [(-25, -19, -24, -18, 1.4), (-24, -20, -23.5, -20.5, 2.8), (-23, -20.5, -23, -21, 4.2)]:
+        f.blk(x0, x1, 0, top, z0, z1, pedra, tex='pedra', tile=2)
+    f.add('fita', p=[-21.8, 5.0, -22])
+    f.add('linhaMoedas', a=[-24, 2.2, -19.5], b=[-22, 3.6, -21.5], n=2)
+
+    # ---------------- CACIMBA SECA E A GRUTA DO CANGACEIRO (segredo) ----------------
+    gx0, gx1, gz0, gz1 = GRUTA
+    for x0, x1, z0, z1 in retangulos_menos(gx0, gx1, gz0, gz1, [(-41, -39, 9, 11)]):
+        f.blk(x0, x1, -1.2, 0, z0, z1, terra, tex='areia', tile=4)                       # teto da gruta (o chão por cima)
+    f.blk(gx0, gx1, -10, -8, gz0, gz1, '#6b5640', tex='pedra', tile=2)                     # chão da gruta
+    for x0, x1, z0, z1 in [(gx0, gx0 + 1, gz0, gz1), (gx1 - 1, gx1, gz0, gz1), (gx0, gx1, gz0, gz0 + 1), (gx0, gx1, gz1 - 1, gz1)]:
+        f.blk(x0, x1, -8, -1.2, z0, z1, '#7a6148', tex='pedra', tile=2)
+    for x0, x1, z0, z1 in [(-41.6, -38.4, 8.4, 9), (-41.6, -38.4, 11, 11.6), (-41.6, -41, 9, 11), (-39, -38.4, 9, 11)]:
+        f.blk(x0, x1, 0, 0.8, z0, z1, pedra2, tex='pedra', tile=1)                     # boca da cacimba
+    f.box([-40, 1.7, 8.7], [0.15, 1.8, 0.15], madeira, semColisao=True)
+    f.box([-40, 1.7, 11.3], [0.15, 1.8, 0.15], madeira, semColisao=True)
+    f.box([-40, 2.6, 10], [0.15, 0.15, 2.8], madeira, semColisao=True)
+    f.add('redemoinho', p=[-40, -8, 10], r=0.95, h=8.8, sobe=9)                         # sobe pela boca da cacimba
+    f.box([-44, -7.5, 6], [1.4, 1.0, 1.0], '#7c2d12')                                    # baú do cangaceiro
+    f.box([-44, -6.95, 6], [1.45, 0.1, 1.05], '#ca8a04', semColisao=True)
+    f.add('raio', p=[-44, -5.8, 6], missao=7, secreto=True)
+    f.add('anelMoedas', p=[-38, -7.2, 13], r=1.4, n=5)
+
+    # ---------------- SERRA DO CRUZEIRO (noroeste) ----------------
+    SX, SZ = -36, -40
+    f.add('cyl', p=[SX, 0, SZ], r=5.0, rTop=4.2, h=16, c=pedra, tex='pedra', lados=9, tile=3)
+    ang = math.radians(60)
+    for k in range(1, 10):
+        top = 1.6 * k
+        bx, bz = SX + math.cos(ang) * 6.6, SZ + math.sin(ang) * 6.6
+        f.blk(bx - 1.2, bx + 1.2, top - 1.0, top, bz - 1.2, bz + 1.2, pedra2, tex='pedra', tile=2)
+        if k in (2, 4, 6, 8):
+            f.add('linhaMoedas', a=[bx, top + 0.9, bz], b=[bx, top + 0.9, bz], n=1)
+        if k == 5:
+            f.add('fita', p=[bx, top + 0.9, bz])
+        ang -= 0.56
+    f.box([SX, 17.2, SZ], [0.35, 2.4, 0.35], '#f5f5f4', semColisao=True)            # cruzeiro
+    f.box([SX, 17.8, SZ], [1.6, 0.3, 0.3], '#f5f5f4', semColisao=True)
+    f.add('raio', p=[SX + 1.6, 17.6, SZ], missao=1)
+    f.add('inimigo', kind='marimbondo', p=[-28, 0, -44], range=5)
+    for x, z in [(-46, -32), (-44, -52), (-26, -50)]:
+        f.add('mandacaru', p=[x, 0, z], h=4.6, bracos=3)
+
+    # ---------------- CÂNION E PAREDÃO (nordeste): redemoinhos até a toca das pinturas ----------------
+    f.blk(28, 60, -6, 14, -60, -40, pedra, tex='pedra', tile=3)                          # paredão
+    f.blk(32, 38, 3.6, 4.5, -40, -37.5, pedra2, tex='pedra', tile=2)                      # beirada 1
+    f.blk(40, 48, 8.1, 9.0, -40, -37.5, pedra2, tex='pedra', tile=2)                      # beirada 2
+    f.add('redemoinho', p=[35, 0, -35.9], r=1.25, h=6.0, sobe=9)
+    f.add('redemoinho', p=[43, 0, -35.9], r=1.25, h=10.5, sobe=9.5)
+    f.add('redemoinho', p=[46.6, 9.0, -39.0], r=0.9, h=5.6, sobe=9)
+    f.add('fita', p=[33.5, 5.3, -38.8])
+    f.add('linhaMoedas', a=[36, 5.3, -38.8], b=[37.5, 5.3, -38.8], n=2)
+    f.add('linhaMoedas', a=[41, 9.8, -38.8], b=[45, 9.8, -38.8], n=3)
+    f.add('linhaMoedas', a=[35, 1.0, -30], b=[52, 1.0, -30], n=6)
+    # toca das pinturas: rocha com aba por cima e os desenhos de ocre na parede
+    f.blk(46, 56, 14, 19, -59, -56, pedra2, tex='pedra', tile=2)
+    f.blk(46, 56, 18, 19, -56, -52.5, pedra2, tex='pedra', tile=2)
+    for x, y, w, h in [(48, 15.6, 0.12, 0.8), (48, 16.2, 0.6, 0.1), (48.3, 15.1, 0.1, 0.5), (47.7, 15.1, 0.1, 0.5),          # gente
+                       (50, 15.7, 1.0, 0.3), (49.6, 15.25, 0.1, 0.5), (50.4, 15.25, 0.1, 0.5), (50.6, 16.05, 0.12, 0.4),     # veado
+                       (52.4, 15.6, 0.12, 0.8), (52.4, 16.2, 0.6, 0.1), (53.6, 15.9, 0.8, 0.8), (54.8, 15.4, 0.12, 0.9)]:
+        f.box([x, y, -55.96], [w, h, 0.06], '#b4441c', semColisao=True, noShadow=True)
+    f.add('raio', p=[51, 15.6, -54], missao=3)
+    f.add('linhaMoedas', a=[32, 14.8, -50], b=[44, 14.8, -50], n=5)
+    for x, z in [(34, -56), (58, -44), (40, -46)]:
+        f.add('mandacaru', p=[x, 14, z], h=3.8)
+    f.add('placa', p=[38, 0, -25], texto='Cânion do\nParedão', yaw=PI)
+
+    # ---------------- TERREIRO DA MULA (leste) ----------------
+    f.blk(30, 54, -6, 0.3, -12, 12, '#b5a48a', tex='pedra', tile=3)
+    for x0, x1, z0, z1 in [(30, 54, -12.6, -12), (30, 54, 12, 12.6), (54, 54.6, -12.6, 12.6), (29.4, 30, -12.6, -3), (29.4, 30, 3, 12.6)]:
+        f.blk(x0, x1, 0.3, 1.3, z0, z1, pedra2, tex='pedra', tile=1)
+    pedras = [(37.5, -4.5), (46.5, -4.5), (37.5, 4.5), (46.5, 4.5)]
+    for x, z in pedras:
+        f.add('cyl', p=[x, 0.3, z], r=1.3, rTop=1.0, h=2.4, c=pedra2, tex='pedra', lados=7)
+    f.add('inimigo', kind='mula', p=[42, 0.3, -9], palco=[30, -12, 54, 12, 0.3], pedras=[[x, z, 1.3] for x, z in pedras])
+    f.add('raio', p=[42, 1.9, 0], missao=4, aparece='chefe')
+    f.add('fita', p=[46.5, 3.5, 4.5])
+    f.add('anelMoedas', p=[42, 1.1, 0], r=10.5, n=10)
+    f.add('placa', p=[27.5, 0, -3.6], texto='Terreiro', yaw=-PI / 2)
+    f.add('cocar', p=[57, 1.0, 8])
+
+    # ---------------- AÇUDE (sudeste) ----------------
+    ax0, ax1, az0, az1 = ACUDE
+    f.blk(ax0, ax1, -6, -4.0, az0, az1, '#6b5a40')
+    f.add('agua', a=[ax0, az0], b=[ax1, az1], y=SUP, fundo=-4.0, c='#5b8fa8')
+    f.blk(30, 56, 0, 1.2, 46, 48, '#9ca3af', tex='pedra', tile=2)                       # barragem
+    f.add('fita', p=[43, -3.4, 36])
+    f.add('linhaMoedas', a=[34, 0.6, 35], b=[52, 0.6, 35], n=7)
+    f.add('linhaMoedas', a=[32, 2.0, 47], b=[54, 2.0, 47], n=6)
+    f.add('npc', kind='ancia', nome='Dona Zefa', p=[29, 0, 40], yaw=PI / 2, roupa='#be185d', lenco='#fef3c7', pele='#8d5a3b',
+          fala=['Esse açude foi a salvação da vila na seca grande.', 'Dizem que tem uma fitinha brilhando lá no fundo. Mergulha que tu acha!'])
+    for x, z in [(56, 30), (58, 50), (28, 50)]:
+        juazeiro(x, z, 4.4)
+
+    for x, y, z in [(-36, 2, 10), (10, 2, -46), (-50, 3, 40), (40, 4, 20)]:
+        f.add('nuvem', p=[x * 2, 34 + y, z * 2], r=5)
+    f.save('sertao')
+
 if __name__ == '__main__':
-    hub(); treino(); amazonia(); rio(); carnaval(); lencois(); cataratas(); pantanal()
+    hub(); treino(); amazonia(); rio(); carnaval(); lencois(); cataratas(); pantanal(); sertao()

@@ -902,5 +902,194 @@ class Minhocao extends MBoi {
   contact() { if (this.mode === 'desce' || this.mode === 'escava' || this.mode === 'sobe') return; super.contact(); }
 }
 
-const KINDS = { serpente: SerpenteDasDunas, sapo: Sapo, marimbondo: Marimbondo, assombracao: Assombracao, saci: Saci, mapinguari: Mapinguari, caranguejo: Caranguejo, caranguejoRei: CaranguejoRei, bonecoGigante: BonecoGigante, quati: Quati, mboi: MBoi, jacare: Jacare, minhocao: Minhocao };
+// Calango do sertão: lagarto rapidinho. Fica parado fazendo flexão (o calango "balança a cabeça") e dispara
+// em linha reta em pequenas corridas; quando o Tico está perto, as corridas vêm na direção dele.
+class Calango extends Enemy {
+  constructor(g, d) {
+    super(g, d); this.r = 0.38; this.h = 0.32; this.coins = 1; this.stompable = true; this.mode = 'parado'; this.mt = Math.random(); this.dir = [0, 1]; this.parado = 0.8;
+    const areia = 0xb98d52, escuro = 0x6b4a2a, cor = [[new THREE.BoxGeometry(0.24, 0.12, 0.52), areia, [0, 0.12, 0]], [new THREE.BoxGeometry(0.17, 0.1, 0.22), areia, [0, 0.15, 0.34]],
+      [new THREE.ConeGeometry(0.07, 0.62, 4), escuro, [0, 0.1, -0.55], [-Math.PI / 2, Math.PI / 4, 0]]];
+    for (const sx of [-1, 1]) {
+      cor.push([new THREE.BoxGeometry(0.035, 0.035, 0.035), 0x111111, [sx * 0.07, 0.2, 0.42]]);
+      for (const sz of [0.16, -0.16]) cor.push([new THREE.BoxGeometry(0.16, 0.05, 0.06), areia, [sx * 0.17, 0.05, sz], [0, 0, sx * 0.5]]);
+    }
+    for (let i = 0; i < 4; i++) cor.push([new THREE.BoxGeometry(0.2, 0.02, 0.06), escuro, [0, 0.185, 0.18 - i * 0.12]]);   // listras das costas
+    this.corpo = juntar(cor); this.root.add(this.corpo);
+  }
+  think(dt) {
+    const { dx, dz, d } = this.toPlayer(); const pl = this.game.player;
+    const perto = d < 6 && Math.abs(pl.pos.y - this.pos.y) < 1.5 && pl.state !== 'dead';
+    this.mt += dt;
+    if (this.mode === 'parado') {
+      this.corpo.position.y = Math.max(0, Math.sin(this.mt * 14)) * 0.07;      // flexão
+      if (this.mt > this.parado) {
+        this.mode = 'corre'; this.mt = 0;
+        if (perto) this.dir = [dx / d, dz / d];
+        else { const a = Math.random() * Math.PI * 2; this.dir = [Math.cos(a), Math.sin(a)]; }
+        this.yaw = Math.atan2(this.dir[0], this.dir[1]);
+      }
+    } else {
+      this.corpo.position.y = 0;
+      const sp = perto ? 6.5 : 3.0;
+      this.pos.x += this.dir[0] * sp * dt; this.pos.z += this.dir[1] * sp * dt;
+      if (this.mt > (perto ? 0.32 : 0.45)) { this.mode = 'parado'; this.mt = 0; this.parado = perto ? 0.7 + Math.random() * 0.4 : 1.2 + Math.random() * 1.2; }
+    }
+    this.physics(dt);
+  }
+}
+
+// Chefe: Mula sem Cabeça (da lenda do sertão). Trota em volta do terreiro soltando fogo pelo pescoço;
+// para, relincha e mira no Tico (a seta vermelha no chão) e dispara em linha reta deixando fogo no rastro.
+// Se der de cara numa das pedras grandes do terreiro, fica tonta: é a hora de pular nas costas dela.
+class MulaSemCabeca extends Enemy {
+  constructor(g, d) {
+    super(g, d); this.r = 1.0; this.h = 1.7; this.hp = 3; this.coins = 0; this.stompable = false; this.boss = true; this.nome = 'Mula sem Cabeça';
+    const [x0, z0, x1, z1, y] = d.palco; this.palco = { x0, z0, x1, z1, y, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2 };
+    this.pedras = (d.pedras || []).map(([x, z, r]) => ({ x, z, r }));
+    const marrom = 0x4a2e19, ferro = 0x9ca3af, sela = 0x9a3412;
+    const corpo = new THREE.Group(); this.root.add(corpo); this.corpo = corpo;
+    corpo.add(juntar([[new THREE.BoxGeometry(0.95, 0.85, 2.0), marrom, [0, 1.3, 0]], [new THREE.BoxGeometry(0.7, 0.75, 0.75), marrom, [0, 1.8, 1.05], [-0.65, 0, 0]],
+      [new THREE.BoxGeometry(1.0, 0.14, 0.8), sela, [0, 1.78, -0.1]], [new THREE.BoxGeometry(0.06, 0.5, 0.06), ferro, [0.52, 1.5, -0.1]], [new THREE.BoxGeometry(0.06, 0.5, 0.06), ferro, [-0.52, 1.5, -0.1]],
+      [new THREE.BoxGeometry(0.58, 0.12, 0.5), 0x1f1309, [0, 2.12, 1.28], [-0.65, 0, 0]]]));
+    const rabo = new THREE.Group(); rabo.position.set(0, 1.55, -1.0); corpo.add(rabo); this.rabo = rabo;
+    rabo.add(mesh(new THREE.ConeGeometry(0.16, 1.1, 5), m(0x1f1309), 0, -0.45, -0.15));
+    rabo.children[0].rotation.x = -0.4;
+    this.pernas = [];
+    for (const sx of [-1, 1]) for (const sz of [0.72, -0.72]) {
+      const pv = new THREE.Group(); pv.position.set(sx * 0.32, 0.95, sz); corpo.add(pv);
+      pv.add(mesh(new THREE.BoxGeometry(0.2, 0.85, 0.22), m(marrom), 0, -0.42, 0));
+      pv.add(mesh(new THREE.BoxGeometry(0.24, 0.12, 0.26), m(ferro, 0x222222), 0, -0.88, 0));     // ferradura de ferro
+      this.pernas.push({ pv, fase: (sx > 0 ? 0 : Math.PI) + (sz > 0 ? 0 : Math.PI / 2) });
+    }
+    // fogo no lugar da cabeça
+    const fogo = new THREE.Group(); fogo.position.set(0, 2.25, 1.38); corpo.add(fogo); this.fogo = fogo;
+    for (const [r, h, c, e] of [[0.36, 1.1, 0xff5a00, 0xff3300], [0.25, 0.9, 0xffb020, 0xff8800], [0.13, 0.6, 0xfff1a0, 0xffdd55]]) {
+      const f = new THREE.Mesh(new THREE.ConeGeometry(r, h, 6), new THREE.MeshLambertMaterial({ color: c, emissive: e, flatShading: true })); f.position.y = h / 2 - 0.1; fogo.add(f);
+    }
+    // seta vermelha no chão na hora da mira
+    const seta = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.04, 7), new THREE.MeshBasicMaterial({ color: 0xff2222, transparent: true, opacity: 0.5, depthWrite: false }));
+    seta.position.set(0, 0.07, 4.5); seta.visible = false; this.root.add(seta); this.seta = seta;
+    const stars = new THREE.Group(); stars.visible = false; this.root.add(stars); this.stars = stars;
+    for (let i = 0; i < 4; i++) stars.add(mesh(new THREE.OctahedronGeometry(0.2, 0), m(0xffd23f, 0x886600), Math.cos(i * Math.PI / 2) * 0.8, 0, Math.sin(i * Math.PI / 2) * 0.8));
+    // fogo no rastro da carga
+    this.chamas = [];
+    const cm = new THREE.MeshLambertMaterial({ color: 0xff7a1a, emissive: 0xff4400, transparent: true, opacity: 0.85, flatShading: true });
+    this.extra = new THREE.Group(); g.scene.add(this.extra);   // fora do root: o fogo fica parado onde caiu (a fase limpa este grupo)
+    for (let i = 0; i < 16; i++) { const f = new THREE.Mesh(new THREE.ConeGeometry(0.45, 0.9, 6), cm); f.visible = false; this.extra.add(f); this.chamas.push({ mesh: f, on: false, t: 0, x: 0, z: 0 }); }
+    this.mode = 'espera'; this.mt = 0; this.active = false; this.ang = 0; this.dir = [0, 1]; this.fogoT = 0; this.sink = 0;
+    this.pos.y = this.palco.y;
+  }
+  noPalco() {
+    const p = this.game.player.pos, P = this.palco;
+    return this.game.player.state !== 'dead' && p.x > P.x0 - 0.6 && p.x < P.x1 + 0.6 && p.z > P.z0 - 0.6 && p.z < P.z1 + 0.6 && p.y > P.y - 1.5 && p.y < P.y + 6;
+  }
+  solta(x, z) {
+    const c = this.chamas.find(q => !q.on) || this.chamas[0];
+    c.on = true; c.t = 0; c.x = x; c.z = z; c.mesh.visible = true; c.mesh.position.set(x, this.palco.y + 0.45, z);
+  }
+  think(dt) {
+    const P = this.palco, pl = this.game.player, { dx, dz, d } = this.toPlayer();
+    const fury = 3 - this.hp;
+    if (!this.active) {
+      this.corpo.rotation.z = Math.sin(this.t * 1.5) * 0.03; this.anima(dt, 0);
+      if (this.noPalco()) {
+        this.active = true; this.mode = 'trote'; this.mt = 0; this.ang = Math.atan2(this.pos.z - P.cz, this.pos.x - P.cx);
+        this.game.emit('boss-start', { nome: this.nome, dica: 'É a Mula sem Cabeça! Quando ela relinchar e aparecer a seta vermelha, fica na frente de uma pedra grande e pula pro lado na hora: ela bate na pedra e fica tonta. Aí pula nas costas dela!' });
+        this.game.emit('relincho');
+      }
+      this.chamasUpdate(dt); return;
+    }
+    this.mt += dt;
+    let passo = 0, sinkTo = 0;
+    if (this.mode === 'trote') {
+      const R = Math.min(P.x1 - P.x0, P.z1 - P.z0) / 2 - 2.6;
+      this.ang += dt * (0.5 + fury * 0.15);
+      const tx = P.cx + Math.cos(this.ang) * R, tz = P.cz + Math.sin(this.ang) * R;
+      const ex = tx - this.pos.x, ez = tz - this.pos.z, ed = Math.hypot(ex, ez) || 1e-6, sp = Math.min(6, ed * 4);
+      this.pos.x += ex / ed * sp * dt; this.pos.z += ez / ed * sp * dt;
+      this.vira(Math.atan2(ex, ez), dt, 6); passo = 9;
+      if ((this.fogoT -= dt) <= 0) { this.fogoT = 0.4; this.game.puff({ x: this.pos.x + Math.sin(this.yaw) * 1.4, y: P.y + 1.9, z: this.pos.z + Math.cos(this.yaw) * 1.4 }, 0xff7a1a, 3, 1.2); }
+      if (this.mt > 2.4 - fury * 0.35 && this.noPalco()) { this.mode = 'mira'; this.mt = 0; this.game.emit('relincho'); }
+    } else if (this.mode === 'mira') {
+      const dur = 1.15 - fury * 0.12;
+      if (this.mt < dur - 0.35) this.vira(Math.atan2(dx, dz), dt, 10);
+      this.seta.visible = true; this.seta.material.opacity = 0.3 + 0.3 * Math.abs(Math.sin(this.mt * 12));
+      this.corpo.rotation.x = -Math.sin(Math.min(1, this.mt / dur) * Math.PI) * 0.35;     // empina
+      if (!this.noPalco()) { this.mode = 'trote'; this.mt = 0; this.seta.visible = false; this.corpo.rotation.x = 0; }
+      else if (this.mt > dur) { this.mode = 'carga'; this.mt = 0; this.seta.visible = false; this.corpo.rotation.x = 0; this.dir = [Math.sin(this.yaw), Math.cos(this.yaw)]; this.fogoT = 0; this.game.emit('fogo'); }
+    } else if (this.mode === 'carga') {
+      const sp = 12 + fury * 2;
+      this.pos.x += this.dir[0] * sp * dt; this.pos.z += this.dir[1] * sp * dt; passo = 22;
+      if ((this.fogoT -= dt) <= 0) { this.fogoT = 0.16; this.solta(this.pos.x - this.dir[0] * 1.2, this.pos.z - this.dir[1] * 1.2); }
+      for (const p of this.pedras) {
+        const ex = this.pos.x - p.x, ez = this.pos.z - p.z, ed = Math.hypot(ex, ez) || 1e-6;
+        if (ed < p.r + 0.9) {
+          this.pos.x = p.x + ex / ed * (p.r + 0.95); this.pos.z = p.z + ez / ed * (p.r + 0.95);
+          this.mode = 'tonto'; this.mt = 0; this.stompable = true; this.h = 1.35;
+          this.game.emit('slam'); this.game.puff({ x: p.x, y: P.y + 1, z: p.z }, 0xb08850, 14, 4);
+          this.game.emit('juba', { txt: 'Bateu na pedra e ficou tonta! Pula nas costas dela agora!' });
+          break;
+        }
+      }
+      const m = 1.2;
+      if (this.mode === 'carga' && (this.pos.x < P.x0 + m || this.pos.x > P.x1 - m || this.pos.z < P.z0 + m || this.pos.z > P.z1 - m || this.mt > 2.5)) {
+        this.pos.x = Math.max(P.x0 + m, Math.min(P.x1 - m, this.pos.x)); this.pos.z = Math.max(P.z0 + m, Math.min(P.z1 - m, this.pos.z));
+        this.mode = 'freia'; this.mt = 0; this.game.puff({ x: this.pos.x, y: P.y, z: this.pos.z }, 0xd9b77a, 10, 3);
+      }
+    } else if (this.mode === 'freia') {
+      this.corpo.rotation.x = Math.sin(Math.min(1, this.mt / 0.6) * Math.PI) * 0.2; passo = 4;
+      if (this.mt > 0.6) { this.mode = 'trote'; this.mt = 0; this.corpo.rotation.x = 0; this.ang = Math.atan2(this.pos.z - P.cz, this.pos.x - P.cx); }
+    } else if (this.mode === 'tonto') {
+      sinkTo = 0.4; this.corpo.rotation.z = Math.sin(this.t * 3) * 0.12;
+      if (this.mt > 3.4 - fury * 0.3) this.levanta();
+    } else if (this.mode === 'hurt') {
+      sinkTo = 0.4; this.corpo.rotation.z = Math.sin(this.mt * 30) * 0.1;
+      if (this.mt > 0.9) this.levanta();
+    } else if (this.mode === 'levanta') {
+      this.corpo.rotation.z *= 0.9;
+      if (this.mt > 0.6) { this.mode = 'trote'; this.mt = 0; this.ang = Math.atan2(this.pos.z - P.cz, this.pos.x - P.cx); }
+    }
+    this.sink += (sinkTo - this.sink) * Math.min(1, dt * 6);
+    this.corpo.position.y = -this.sink;
+    this.stars.visible = this.mode === 'tonto';
+    if (this.stars.visible) { this.stars.position.y = 2.4 - this.sink; this.stars.rotation.y = this.t * 4; }
+    this.anima(dt, passo);
+    this.pos.y = P.y;
+    this.chamasUpdate(dt);
+  }
+  vira(alvo, dt, k) { let dy = alvo - this.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); this.yaw += dy * Math.min(1, dt * k); }
+  anima(dt, passo) {
+    this.passoT = (this.passoT || 0) + dt * passo;
+    for (const p of this.pernas) p.pv.rotation.x = passo ? Math.sin(this.passoT + p.fase) * 0.6 : 0;
+    this.rabo.rotation.x = Math.sin(this.t * 4) * 0.25;
+    const fl = 1 + Math.sin(this.t * 23) * 0.12 + Math.sin(this.t * 37) * 0.08;
+    this.fogo.scale.set(1, fl * (this.mode === 'carga' ? 1.4 : 1), 1); this.fogo.rotation.x = this.mode === 'carga' ? -0.6 : -0.2;
+  }
+  chamasUpdate(dt) {
+    const pl = this.game.player, P = this.palco;
+    for (const c of this.chamas) {
+      if (!c.on) continue;
+      c.t += dt; const k = c.t < 1.8 ? 1 : Math.max(0, 1 - (c.t - 1.8) / 0.5);
+      c.mesh.scale.set(k, k * (0.85 + Math.sin(c.t * 20 + c.x) * 0.15), k);
+      if (k <= 0) { c.on = false; c.mesh.visible = false; continue; }
+      if (k > 0.4 && Math.hypot(pl.pos.x - c.x, pl.pos.z - c.z) < 0.75 && pl.pos.y < P.y + 0.7) pl.hurt(1, c.x, c.z);
+    }
+  }
+  levanta() { this.mode = 'levanta'; this.mt = 0; this.stompable = false; this.h = 1.7; }
+  hit(dmg, kind) {
+    if (this.mode !== 'tonto') { if (this.hitCD <= 0) { this.hitCD = 0.4; this.game.emit('bonk'); } return false; }
+    if (this.hitCD > 0) return false;
+    this.hitCD = 0.5; this.hp -= 1; this.mode = 'hurt'; this.mt = 0; this.stompable = false;
+    this.game.emit('boss-hit', { hp: this.hp });
+    if (this.hp <= 0) { this.stars.visible = false; for (const c of this.chamas) { c.on = false; c.mesh.visible = false; } this.die(); this.game.emit('boss-die', { nome: this.nome, pos: this.pos.clone() }); }
+    return true;
+  }
+  touchPlayer(dx, dz) {
+    if (this.mode === 'tonto' || this.mode === 'hurt' || this.mode === 'espera') return;
+    if (this.mode === 'levanta' || this.mode === 'freia') { const pl = this.game.player, dd = Math.hypot(dx, dz) || 1; pl.vel.x += dx / dd * 2; pl.vel.z += dz / dd * 2; return; }
+    this.game.player.hurt(this.mode === 'carga' ? 2 : 1, this.pos.x, this.pos.z);
+  }
+}
+
+const KINDS = { serpente: SerpenteDasDunas, sapo: Sapo, marimbondo: Marimbondo, assombracao: Assombracao, saci: Saci, mapinguari: Mapinguari, caranguejo: Caranguejo, caranguejoRei: CaranguejoRei, bonecoGigante: BonecoGigante, quati: Quati, mboi: MBoi, jacare: Jacare, minhocao: Minhocao, calango: Calango, mula: MulaSemCabeca };
 export function makeEnemy(game, d) { const K = KINDS[d.kind]; return K ? new K(game, d) : null; }

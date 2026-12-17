@@ -117,6 +117,16 @@ export class Player {
     return true;
   }
 
+  // redemoinho do sertão: empurra o Tico para cima enquanto ele estiver dentro da coluna de poeira
+  sopro(vy) {
+    if (this.state === 'hang' || this.state === 'climb' || this.state === 'swim' || this.state === 'dead' || this.state === 'pole' || this.state === 'hurt') return false;
+    const novo = this.state !== 'air';
+    if (novo) { this.state = 'air'; this.ground = null; this.lastGround = NEVER; this.t = 0; }
+    this.airKind = 'mola'; this.cutDone = true;
+    this.vel.y = Math.max(this.vel.y, vy);
+    return novo;
+  }
+
   // vetor de entrada relativo à câmera
   wish(input, camYaw) {
     const mx = input.move.x, my = input.move.y;
@@ -455,6 +465,8 @@ export class Player {
         if (this.state === 'dive' && into < -6) { this.state = 'hurt'; this.t = 0; this.vel.set(wall.nx * 3, 4, wall.nz * 3); this.game.emit('bonk'); }
       }
       if ((this.state === 'air' || this.state === 'swim') && !this.dropLock) this.wallForLedge = wall;
+      // mandacaru e xique-xique espetam: machuca e joga o Tico para longe do espinho
+      if (wall.c && wall.c.espinho && this.hurt(1, this.pos.x - wall.nx, this.pos.z - wall.nz)) this.game.emit('espinho');
     } else this.wallForLedge = null;
     // vertical
     const wasGround = this.state === 'ground' || this.state === 'crouch' || this.state === 'slide' || (this.state === 'attack' && this.ground);
@@ -467,6 +479,7 @@ export class Player {
     const g = world.groundBelow(this.pos.x, this.pos.z, Math.max(prevFeet, this.pos.y) + (wasGround ? 0.34 : 0.06)); // degrau sobe andando
     if (this.vel.y <= 0.01 && g.c && g.y >= this.pos.y - snap) {
       const landing = !wasGround;
+      if (landing && g.c.espinho && this.hurt(1, g.c.cx ?? this.pos.x, (g.c.cz ?? this.pos.z) - 0.01)) { this.game.emit('espinho'); return; }
       this.pos.y = g.y; this.ground = g.c; this.lastGround = this.tick;
       if (landing) this.land(g.c);
       else if (this.state === 'swim') { /* fundo da água */ }

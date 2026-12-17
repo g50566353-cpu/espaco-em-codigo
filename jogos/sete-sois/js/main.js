@@ -132,6 +132,10 @@ class Game {
       case 'roubo': A.sfxPlay('roubo'); ui.hud(); ui.juba(`Um quati roubou ${d.n} moeda${d.n > 1 ? 's' : ''}! Pega ele que elas voltam!`, 3.5); break;
       case 'cuspe': A.sfxPlay('cuspe'); break;
       case 'bocada': A.sfxPlay('bocada'); break;
+      case 'relincho': A.sfxPlay('relincho'); this.shake = 0.15; break;
+      case 'sopro': A.sfxPlay('sopro'); break;
+      case 'fogo': A.sfxPlay('fogo'); break;
+      case 'espinho': ui.juba('Ai! Mandacaru tem espinho! Passa longe dele.', 2.5, 'espinho'); break;
     }
   }
 

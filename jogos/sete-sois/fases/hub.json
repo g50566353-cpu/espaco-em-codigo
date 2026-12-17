@@ -62,6 +62,14 @@
    ],
    "yaw": 0
   },
+  "sertao": {
+   "p": [
+    30.5,
+    0.1,
+    1.5
+   ],
+   "yaw": 3.141592653589793
+  },
   "pantanal": {
    "p": [
     26,
@@ -1215,13 +1223,19 @@
     4.8
    ],
    "yaw": 3.141592653589793,
-   "fase": "",
+   "fase": "sertao",
    "titulo": "Sertão e Caatinga",
    "precisa": 40,
    "icone": "🌵",
-   "emBreve": true,
+   "emBreve": false,
    "w": 2.8,
-   "h": 3.5
+   "h": 3.5,
+   "cores": [
+    "#c2410c",
+    "#ca8a04",
+    "#4d7c3a",
+    "#78350f"
+   ]
   },
   {
    "t": "painel",
@@ -1339,7 +1353,7 @@
    "chapeu": "#1f2937",
    "fala": [
     "Esse portão só abre pra quem trouxer um Raio de Sol.",
-    "Do outro lado ficam os painéis das regiões do Brasil: a Amazônia, o Rio de Janeiro, o Carnaval, os Lençóis Maranhenses, as Cataratas do Iguaçu e o Pantanal já estão abertos. Os outros ainda estão sendo pintados!"
+    "Do outro lado ficam os painéis das regiões do Brasil: a Amazônia, o Rio de Janeiro, o Carnaval, os Lençóis Maranhenses, as Cataratas do Iguaçu, o Pantanal e o Sertão já estão abertos. Os outros ainda estão sendo pintados!"
    ]
   },
   {
