@@ -121,7 +121,7 @@ class Game {
       case 'quebra': A.sfxPlay('quebra'); this.puff(d.pos, 0xb08850, 12, 4); break;
       case 'boss-start': A.play('chefe'); ui.boss(d.nome, 1); ui.juba(d.dica || 'É o Mapinguari! Espera ele bater no chão e ficar preso. Pula a onda de choque!', 5); break;
       case 'boss-hit': ui.boss(null, d.hp / 3); this.shake = 0.3; break;
-      case 'boss-die': ui.boss(null, 0); setTimeout(() => ui.boss(null, -1), 1500); A.play(this.levelData.musica); this.puff(d.pos, 0xffd23f, 30, 6); break;
+      case 'boss-die': ui.boss(null, 0); setTimeout(() => ui.boss(null, -1), 1500); A.play(this.levelName === 'castelo' ? 'festa' : this.levelData.musica); this.puff(d.pos, 0xffd23f, 30, 6); break;
       case 'slam': A.sfxPlay('slam'); this.shake = 0.5; break;
       case 'rugido': A.sfxPlay('rugido'); break;
       case 'juba': ui.juba(d.txt, 4); break;
@@ -135,7 +135,7 @@ class Game {
       case 'relincho': A.sfxPlay('relincho'); this.shake = 0.15; break;
       case 'sopro': A.sfxPlay('sopro'); break;
       case 'fogo': A.sfxPlay('fogo'); break;
-      case 'espinho': ui.juba('Ai! Mandacaru tem espinho! Passa longe dele.', 2.5, 'espinho'); break;
+      case 'espinho': ui.juba(this.levelName === 'castelo' ? 'Ai! A cerca da Cuca é toda de espinho! Passa longe dela.' : 'Ai! Mandacaru tem espinho! Passa longe dele.', 2.5, 'espinho'); break;
     }
   }
 
@@ -182,7 +182,7 @@ class Game {
     for (const k in this.player.power) this.player.power[k] = 0;
     this.player.setOutfit(this.save.data.roupa);
     this.cam.snap(this.player);
-    this.audio.play(data.musica || 'hub');
+    this.audio.play(name === 'hub' && this.save.data && this.save.data.zerou ? 'festa' : data.musica || 'hub');   // depois do final o casarão fica em festa
     this.ui.hudOn(true); this.ui.hud(); this.ui.boss(null, -1);
     this.restoreObjetivo();
     this.ui.hide('loading');
@@ -195,16 +195,39 @@ class Game {
   restoreObjetivo() { const d = this.levelData; this.ui.objetivo(this.levelName !== 'hub' && d.missoes ? `${d.nome} — ${d.missoes[this.mission - 1].nome}` : ''); }
 
   collectRaio(m) {
+    // o Raio da Cuca leva ao final (só na primeira vez: depois de zerado o jogo volta ao casarão como as outras fases)
+    const tipo = this.levelData.missoes && this.levelData.missoes[m - 1] ? this.levelData.missoes[m - 1].tipo : '';
+    this.finalPendente = this.levelName === 'castelo' && tipo === 'chefe' && !this.save.data.zerou;
     const novo = this.save.setRaio(this.levelName, m);
     this.audio.sfxPlay('raio');
     const nome = this.levelData.missoes ? this.levelData.missoes[m - 1].nome : '';
-    this.ui.toast('Raio de Sol!', novo ? nome : `${nome} (de novo)`, 3);
+    if (this.finalPendente) this.ui.toast('Os Sete Sóis estão livres!', 'A Cuca foi vencida!', 3);
+    else this.ui.toast('Raio de Sol!', novo ? nome : `${nome} (de novo)`, 3);
     this.raioT = 3.2; this.state = 'cutscene';
     this.puff(this.player.pos, 0xffd23f, 30, 5);
     const t = this.save.totalRaios();
     const roupas = { 2: 'futebol', 4: 'quadrilha', 6: 'carnaval' };
     if (novo && roupas[t]) setTimeout(() => this.ui.juba(`Nova roupa liberada: ${OUTFITS[roupas[t]].nome}! Veja na pausa.`, 4), 3400);
     this.ui.hud();
+  }
+
+  // ---------- final do jogo ----------
+  // grava 'zerou' primeiro (se a página fechar no meio, o casarão já volta em festa), carrega o casarão colorido
+  // e passa o cordel do final por cima dele, depois os créditos, e devolve o jogador ao casarão
+  async startFinal() {
+    this.finalPendente = false;
+    this.save.data.zerou = true; this.save.write();
+    this.state = 'loading';
+    await this.loadLevel('hub', 1, 'castelo');
+    this.state = 'intro'; this.ui.hudOn(false); this.ui.objetivo('');
+    this.audio.play('festa');
+    this.ui.finalStart(() => this.ui.openCreditosFinal());
+  }
+  voltaDaFesta() {
+    this.ui.closeAll(); this.ui.hudOn(true); this.ui.hud();
+    this.player.root.visible = true; this.player.blob.visible = true;
+    this.cam.snap(this.player); this.state = 'play'; this.panelCD = 1.5;
+    setTimeout(() => this.ui.juba('O casarão está em festa! Conversa com todo mundo. E ainda tem Raio de Sol escondido pelas fases...', 5), 600);
   }
 
   enterPanel(p) {
@@ -244,7 +267,7 @@ class Game {
       this.time += dt; this.raioT -= dt;
       const p = this.player; p.vel.set(0, 0, 0); p.state = 'ground'; p.facing += dt * 4; p.updateVisual(dt);
       this.levels.update(dt); this.cam.update(dt, { cam: { x: dt * 0.6, y: 0 }, pressed: {}, held: {} }, p, this.world);
-      if (this.raioT <= 0) this.loadLevel('hub', 1, this.levelName);
+      if (this.raioT <= 0) { if (this.finalPendente) this.startFinal(); else this.loadLevel('hub', 1, this.levelName); }
       this.ui.hudTick(dt);
     }
     for (const q of this.particles) if (q.alive) { q.life -= dt; q.vel.y -= 12 * dt; q.mesh.position.addScaledVector(q.vel, dt); q.mesh.rotation.x += dt * 8; if (q.life <= 0) { q.alive = false; q.mesh.visible = false; } }

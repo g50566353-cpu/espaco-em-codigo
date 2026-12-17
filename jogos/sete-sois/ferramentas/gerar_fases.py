@@ -55,11 +55,14 @@ class Fase:
 # ======================================================================
 # HUB — casarão colonial (Ouro Preto / Pelourinho)
 # ======================================================================
+CASTELO_PRECISA = 42
+
+
 def hub():
     f = Fase(nome='Casarão dos Sete Sóis', musica='hub', ceu='#9fd8ff', neblina='#cfe9ff', fogNear=50, fogFar=160,
              inicio=[0, 0.1, 12], inicioYaw=PI, killY=-20,
              dicaInicial='Esse é o casarão! Pula dentro dos painéis de azulejo pra entrar nas fases.',
-             saidas={'treino': {'p': [-4, 0.1, -16.5], 'yaw': 0}, 'amazonia': {'p': [4, 0.1, -16.5], 'yaw': 0}, 'rio': {'p': [26, 0.1, -1.5], 'yaw': 0}, 'carnaval': {'p': [30.5, 0.1, -1.5], 'yaw': 0}, 'lencois': {'p': [35, 0.1, -1.5], 'yaw': 0}, 'cataratas': {'p': [39.5, 0.1, -1.5], 'yaw': 0}, 'sertao': {'p': [30.5, 0.1, 1.5], 'yaw': PI}, 'pantanal': {'p': [26, 0.1, 1.5], 'yaw': PI}},
+             saidas={'treino': {'p': [-4, 0.1, -16.5], 'yaw': 0}, 'amazonia': {'p': [4, 0.1, -16.5], 'yaw': 0}, 'rio': {'p': [26, 0.1, -1.5], 'yaw': 0}, 'carnaval': {'p': [30.5, 0.1, -1.5], 'yaw': 0}, 'lencois': {'p': [35, 0.1, -1.5], 'yaw': 0}, 'cataratas': {'p': [39.5, 0.1, -1.5], 'yaw': 0}, 'sertao': {'p': [30.5, 0.1, 1.5], 'yaw': PI}, 'pantanal': {'p': [26, 0.1, 1.5], 'yaw': PI}, 'castelo': {'p': [40.5, 0.1, 0], 'yaw': -PI / 2}},
              dicasLugar=[
                  {'p': [-4, 0, -17], 'r': 5, 'txt': 'A Sala de Treino é ótima pra praticar os pulos do Tico!'},
                  {'p': [17, 0, 0], 'r': 5, 'txt': 'Esse portão abre com 1 Raio de Sol. Tem mais fases do outro lado!'},
@@ -131,18 +134,26 @@ def hub():
     f.blk(22, 44, -4, 0, -5, 5, pedra, tex='pedra')
     f.blk(22, 44, 0, 7, 5, 7, '#c8d7f5'); f.blk(22, 44, 0, 7, -7, -5, '#c8d7f5'); f.blk(44, 46, 0, 7, -7, 7, '#c8d7f5')
     proximas = [('Rio de Janeiro', 3, '🏖️'), ('Carnaval', 8, '🎭'), ('Lençóis Maranhenses', 12, '🏜️'), ('Cataratas do Iguaçu', 20, '💧'),
-                ('Pantanal', 30, '🐊'), ('Sertão e Caatinga', 40, '🌵'), ('Fernando de Noronha', 50, '🐢'), ('Brasília', 50, '🏛️'), ('Serra Gaúcha', 50, '🌲')]
+                ('Pantanal', 30, '🐊'), ('Sertão e Caatinga', 40, '🌵')]
     for i, (nome, need, ic) in enumerate(proximas[:4]):
         x = 26 + i * 4.5
         pronta = {'Rio de Janeiro': 'rio', 'Carnaval': 'carnaval', 'Lençóis Maranhenses': 'lencois', 'Cataratas do Iguaçu': 'cataratas'}.get(nome)
         f.add('painel', p=[x, 0, -4.8], yaw=0, fase=pronta or '', titulo=nome, precisa=need, icone=ic, emBreve=not pronta, w=2.8, h=3.5,
               cores={'rio': ['#1d4ed8', '#facc15', '#16a34a'], 'carnaval': ['#a855f7', '#facc15', '#ec4899', '#22c55e'], 'lencois': ['#38bdf8', '#f5f5f4', '#22d3ee'], 'cataratas': ['#16a34a', '#f8fafc', '#0ea5e9', '#f0a7b8']}.get(pronta))
-    for i, (nome, need, ic) in enumerate(proximas[4:8]):
+    for i, (nome, need, ic) in enumerate(proximas[4:6]):
         x = 26 + i * 4.5
         pronta = {'Pantanal': 'pantanal', 'Sertão e Caatinga': 'sertao'}.get(nome)
         f.add('painel', p=[x, 0, 4.8], yaw=PI, fase=pronta or '', titulo=nome, precisa=need, icone=ic, emBreve=not pronta, w=2.8, h=3.5,
               **({'cores': {'pantanal': ['#65a30d', '#0e7490', '#ec4899', '#a16207'], 'sertao': ['#c2410c', '#ca8a04', '#4d7c3a', '#78350f']}[pronta]} if pronta else {}))
-    f.add('painel', p=[43.8, 0, 0], yaw=-PI / 2, fase='', titulo=proximas[8][0], precisa=50, icone=proximas[8][2], emBreve=True, w=2.8, h=3.5)
+    # a última porta, no fim do corredor: o Castelo da Cuca (antes ficavam ali três painéis 'em construção')
+    f.add('painel', p=[43.8, 0, 0], yaw=-PI / 2, fase='castelo', titulo='Castelo da Cuca', precisa=CASTELO_PRECISA, icone='🏰', w=2.8, h=3.5,
+          cores=['#581c87', '#1f2937', '#a3e635', '#7c3aed'])
+    f.add('placa', p=[41.5, 0, 3.6], texto='Castelo da Cuca\nPrecisa de %d ☀' % CASTELO_PRECISA, yaw=-PI / 2)
+    # festa do final: bandeirinhas e fogueira só aparecem depois de vencer a Cuca ('soZerou')
+    cores_band = ['#ef4444', '#facc15', '#22c55e', '#3b82f6', '#ec4899', '#f97316']
+    for (ax, az), (bx, bz) in [((-21, -20), (21, 20)), ((-21, 20), (21, -20)), ((-21, 0), (21, 0)), ((0, -21), (0, 21))]:
+        f.add('bandeirinhas', a=[ax, 6.5, az], b=[bx, 6.5, bz], cores=cores_band, soZerou=True)
+    f.add('fogueira', p=[0, 0, 8], soZerou=True)
     # moradores
     f.add('npc', kind='baiana', nome='Dona Benedita', p=[4, 0, 6], yaw=PI, roupa='#ffffff', lenco='#ffffff', pele='#6b4226',
           fala=['Ô, meu filho! A Cuca levou os Sete Sóis e o casarão ficou cinzento.', 'Cada Raio de Sol que você trouxer devolve um pouco de cor pra cá.',
@@ -152,7 +163,7 @@ def hub():
     f.add('npc', kind='menina', nome='Luana', p=[-6, 0, 10], yaw=PI / 2, roupa='#22c55e', pele='#a5673f',
           fala=['Sabia que dá pra pular três vezes seguidas? Pula de novo logo que encostar no chão!', 'E agachando parado e pulando sai um mortal pra trás!'])
     f.add('npc', kind='guarda', nome='Guarda do Portão', p=[19.5, 0, -3], yaw=-PI / 2, roupa='#7a5230', chapeu='#1f2937',
-          fala=['Esse portão só abre pra quem trouxer um Raio de Sol.', 'Do outro lado ficam os painéis das regiões do Brasil: a Amazônia, o Rio de Janeiro, o Carnaval, os Lençóis Maranhenses, as Cataratas do Iguaçu, o Pantanal e o Sertão já estão abertos. Os outros ainda estão sendo pintados!'])
+          fala=['Esse portão só abre pra quem trouxer um Raio de Sol.', 'Do outro lado ficam os painéis das regiões do Brasil: a Amazônia, o Rio de Janeiro, o Carnaval, os Lençóis Maranhenses, as Cataratas do Iguaçu, o Pantanal e o Sertão já estão abertos.', 'Lá no fim do corredor fica a porta do Castelo da Cuca. Só entra quem tiver %d Raios de Sol. É lá que ela guarda os Sete Sóis!' % CASTELO_PRECISA])
     # limites invisíveis
     for p, s in [([0, 10, 27], [60, 30, 1]), ([0, 10, -31], [60, 30, 1]), ([-27, 10, 0], [1, 30, 60]), ([47, 10, 0], [1, 30, 20])]:
         f.box(p, s, '#000', invis=True, noCam=True)
@@ -1825,5 +1836,99 @@ def sertao():
         f.add('nuvem', p=[x * 2, 34 + y, z * 2], r=5)
     f.save('sertao')
 
+# ======================================================================
+# CASTELO DA CUCA — a última fase: a subida das muralhas e a luta com a Cuca
+# Só usa peças já testadas nas outras fases: plataforma que anda, guarda-chuva elástico,
+# plataforma-elevador, redemoinho (aqui um vento roxo de feitiço) e espinhos.
+# ======================================================================
+def castelo():
+    TOPO = 14.0   # altura da muralha e da arena
+    f = Fase(nome='Castelo da Cuca', musica='castelo', ceu='#4c2f7a', neblina='#8e6fb8', fogNear=55, fogFar=190, sol='#ffd9f0', chaoLuz='#4a3566',
+             inicio=[0, 0.1, 30], inicioYaw=PI, killY=-20,
+             dicaInicial='O Castelo da Cuca! Os Sete Sóis estão presos lá em cima. Atravessa a ponte que anda, passa pelo jardim de espinhos e sobe a muralha.',
+             missoes=[
+                 {'nome': 'As Muralhas do Castelo', 'tipo': 'topo', 'dica': 'Atravesse o abismo na plataforma que anda, passe pelo jardim de espinhos e suba a muralha: o guarda-chuva da bruxa, o elevador e o vento roxo levam o Tico lá pra cima. O Raio está no alto da torrinha.'},
+                 {'nome': 'A Cuca', 'tipo': 'chefe', 'dica': 'Entre no pátio da Cuca. Quando cair um anel vermelho no chão, sai de baixo: é poção. Quando o anel grande te seguir, corre pra longe antes dela mergulhar: ela crava a vassoura no chão e fica tonta. Aí pula na cabeça dela!',
+                  'inicio': [0, TOPO + 0.1, -16.5], 'inicioYaw': PI},
+             ],
+             dicasLugar=[
+                 {'p': [0, 0, 21], 'r': 4, 'txt': 'Essa plataforma vai e volta sobre o abismo. Pula nela quando ela chegar perto!'},
+                 {'p': [0, 0, 3], 'r': 4, 'txt': 'O jardim da Cuca é todo de espinho. Contorna as cercas, não encosta nelas!'},
+                 {'p': [-6, 0, -8], 'r': 3.5, 'txt': 'O guarda-chuva da bruxa é elástico: pula em cima dele pra alcançar a primeira beirada!'},
+                 {'p': [10, 9.5, -12.8], 'r': 3, 'txt': 'Vento de feitiço! Entra nele que ele te leva até o alto da muralha.'},
+             ])
+    pedra, pedra2, roxo, telha, espinho, madeira = '#6b6478', '#57506a', '#581c87', '#3b0764', '#1f3b2a', '#5b3a1a'
+
+    # --- ilha da chegada (sul) ---
+    f.blk(-9, 9, -6, 0, 20, 36, pedra, tex='pedra', tile=3)
+    for x0, x1 in [(-9, -8.6), (8.6, 9)]:
+        f.blk(x0, x1, 0, 0.9, 20, 36, pedra2, tex='pedra')
+    f.blk(-9, 9, 0, 0.9, 35.6, 36, pedra2, tex='pedra')
+    f.blk(-9, -2, 0, 0.9, 20, 20.4, pedra2, tex='pedra'); f.blk(2, 9, 0, 0.9, 20, 20.4, pedra2, tex='pedra')
+    f.add('npc', kind='curupira', nome='Curupira', p=[4, 0, 27], yaw=-PI / 2,
+          fala=['Tico! Eu vim da mata pra te avisar: a Cuca guarda os Sete Sóis lá no alto do castelo.', 'Ela joga poção do alto, e quando fica com raiva mergulha na vassoura. Depois do mergulho ela fica tonta: aí é a tua vez!', 'Vai lá, menino. O Brasil inteiro tá torcendo!'])
+    f.add('placa', p=[-4, 0, 23], texto='Castelo da Cuca\nEntrada proibida!', yaw=PI)
+    f.add('linhaMoedas', a=[0, 0.6, 32], b=[0, 0.6, 24], n=5)
+    # --- ponte que anda sobre o abismo ---
+    f.add('mover', p=[0, -0.25, 17.5], s=[3, 0.5, 3], c='#7c3aed', path=[[0, -0.25, 17.5], [0, -0.25, 7.5]], vel=2.6, espera=1.2)
+    f.add('linhaMoedas', a=[0, 1.2, 16], b=[0, 1.2, 9], n=4)
+    # --- jardim de espinhos (pátio de baixo) ---
+    f.blk(-12, 12, -6, 0, -14, 6, pedra, tex='pedra', tile=3)
+    for x0, x1 in [(-12, -11.6), (11.6, 12)]:
+        f.blk(x0, x1, 0, 0.9, -14, 6, pedra2, tex='pedra')
+    f.blk(-12, -2, 0, 0.9, 5.6, 6, pedra2, tex='pedra'); f.blk(2, 12, 0, 0.9, 5.6, 6, pedra2, tex='pedra')
+    # cercas de espinho: altas demais para pular, então o caminho faz zigue-zague
+    f.blk(-11.6, 4, 0, 2.6, -1.6, -0.6, espinho, espinho=True)
+    f.blk(-4, 11.6, 0, 2.6, -7.6, -6.6, espinho, espinho=True)
+    for x in range(-10, 5, 2):
+        f.add('flor', p=[x, 2.7, -1.1], r=0.22, c='#be123c')
+    for x in range(-3, 12, 2):
+        f.add('flor', p=[x, 2.7, -7.1], r=0.22, c='#be123c')
+    f.add('linhaMoedas', a=[8, 0.6, 3], b=[8, 0.6, -4], n=4)
+    f.add('linhaMoedas', a=[-8, 0.6, -4], b=[-8, 0.6, -11], n=4)
+    f.add('inimigo', kind='assombracao', p=[7, 0, 1], range=4)
+    f.add('inimigo', kind='assombracao', p=[-7, 0, -10], range=4)
+    f.add('inimigo', kind='sapo', p=[0, 0, -4], range=4)
+    f.add('cocar', p=[10.5, 0.8, -12.5])
+    # --- a muralha: guarda-chuva, beirada, elevador, beirada, vento ---
+    f.blk(-14, 14, 0, TOPO, -20, -14, pedra2, tex='pedra', tile=3)
+    for x in range(-13, 14, 3):   # ameias
+        f.blk(x - 0.6, x + 0.6, TOPO, TOPO + 1.0, -20, -19.4, pedra2, tex='pedra', noCam=True)
+    f.add('guardasol', p=[-6, 0, -9.5], h=2.3, r=1.4, cores=['#581c87', '#1f2937'])
+    f.blk(-12, -4, 0, 4.5, -14, -12, pedra, tex='pedra')            # beirada A
+    f.add('mover', p=[-2, 4.25, -13], s=[2.5, 0.5, 2.5], c='#a3e635', path=[[-2, 4.25, -13], [-2, 9.25, -13]], vel=1.8, espera=1.4)
+    f.blk(0.5, 12, 0, 9.5, -14, -12, pedra, tex='pedra')            # beirada B
+    f.add('linhaMoedas', a=[-11, 5.1, -13], b=[-5, 5.1, -13], n=4)
+    f.add('linhaMoedas', a=[2, 10.1, -13], b=[8, 10.1, -13], n=4)
+    f.add('redemoinho', p=[10.5, 9.5, -12.8], r=1.2, h=6.5, sobe=9, saida=[0, -1], c='#c084fc')
+    # torrinha no alto da muralha com o Raio da missão 1
+    f.blk(-6, -4, TOPO, TOPO + 1.4, -18, -16, pedra, tex='pedra')
+    f.add('cyl', p=[-9, TOPO, -17], r=1.8, h=2.8, c=pedra, lados=8, tex='pedra')
+    f.add('raio', p=[-9, TOPO + 4.4, -17], missao=1)
+    # --- o pátio da Cuca (arena) ---
+    f.blk(-14, 14, 0, TOPO, -46, -20, pedra2, tex='pedra', tile=3)
+    for x0, x1, z0, z1 in [(-14, -13.4, -46, -20), (13.4, 14, -46, -20), (-14, 14, -46, -45.4)]:
+        f.blk(x0, x1, TOPO, TOPO + 1.2, z0, z1, pedra, tex='pedra')
+    # piso da arena em xadrez roxo (só desenho)
+    for i in range(-5, 5):
+        for j in range(10):
+            if (i + j) % 2 == 0:
+                f.blk(i * 2, i * 2 + 2, TOPO, TOPO + 0.02, -42 + j * 2, -40 + j * 2, '#3b2a55', semColisao=True, noShadow=True)
+    for x, z in [(-12, -22), (12, -22), (-12, -44), (12, -44)]:   # tochas
+        f.add('cyl', p=[x, TOPO, z], r=0.25, h=2.2, c=madeira, lados=6)
+        f.add('flor', p=[x, TOPO + 2.4, z], r=0.35, c='#a3e635')
+    f.add('inimigo', kind='cuca', p=[0, TOPO, -36], palco=[-11, -43, 11, -22.5, TOPO])
+    f.add('raio', p=[0, TOPO + 1.9, -32], missao=2, aparece='chefe')
+    # torre de menagem ao fundo e torres dos cantos (cenário)
+    f.blk(-9, 9, 0, 32, -56, -46, pedra2, tex='pedra', tile=3, noCam=True)
+    f.add('cyl', p=[0, 32, -51], r=6.5, h=7, c=telha, lados=8, rTop=0.3, semColisao=True)
+    for x, z in [(-14, -17), (14, -17), (-14, -46), (14, -46)]:
+        f.add('cyl', p=[x, 0, z], r=2.4, h=TOPO + 5, c=pedra, lados=10, tex='pedra')
+        f.add('cyl', p=[x, TOPO + 5, z], r=2.9, h=4, c=telha, lados=10, rTop=0.2, semColisao=True)
+    for x, y, z in [(-40, 10, -20), (40, 6, 10), (-30, 4, 40), (30, 14, -60), (0, 20, 70)]:
+        f.add('nuvem', p=[x, y, z], r=6)
+    f.save('castelo')
+
+
 if __name__ == '__main__':
-    hub(); treino(); amazonia(); rio(); carnaval(); lencois(); cataratas(); pantanal(); sertao()
+    hub(); treino(); amazonia(); rio(); carnaval(); lencois(); cataratas(); pantanal(); sertao(); castelo()

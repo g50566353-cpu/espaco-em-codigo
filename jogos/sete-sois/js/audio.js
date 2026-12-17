@@ -17,6 +17,10 @@ const TRACKS = {
   cataratas: { bpm: 138, root: 65, scale: [0, 2, 4, 5, 7, 9, 11], style: 'chamame', passos: 12, prog: [0, 4, 4, 0, 3, 0, 4, 0] },
   // xaxado do sertão: zabumba, triângulo, a pisada das alpercatas e o pífano em modo nordestino (quarta aumentada e sétima menor)
   sertao: { bpm: 126, root: 57, scale: [0, 2, 4, 6, 7, 9, 10], style: 'xaxado', prog: [0, 0, 6, 0, 3, 6, 4, 0] },
+  // castelo da Cuca: modo frígio com terça maior (soa misterioso), andamento lento de mata fechada
+  castelo: { bpm: 90, root: 50, scale: [0, 1, 4, 5, 7, 8, 10], style: 'mata', prog: [0, 1, 0, 5, 0, 1, 6, 0] },
+  // festa do final: baião de São João, maior e animado
+  festa: { bpm: 128, root: 64, scale: [0, 2, 4, 5, 7, 9, 10], style: 'baiao', prog: [0, 3, 4, 0, 0, 3, 4, 0] },
   chefe: { bpm: 126, root: 55, scale: [0, 1, 4, 5, 7, 8, 10], style: 'maracatu', prog: [0, 1, 0, 5] },
 };
 // silêncio em WAV para destravar o som no iPhone com a chave de silêncio (observação 0009)

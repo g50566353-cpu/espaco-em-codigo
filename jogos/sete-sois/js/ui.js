@@ -40,10 +40,30 @@ const XILO = {
 };
 const INTRO = [
   { x: 'sois', t: 'Lá no alto, sete sóis\nesquentam festa e canção:\ndeles nascem cor e ritmo\npor todo o nosso chão.' },
-  { x: 'cuca', t: 'Mas a Cuca, bruxa velha,\nde inveja e de rancor,\nroubou os Sete Sóis\ne espalhou setenta Raios de cor.' },
+  { x: 'cuca', t: 'Mas a Cuca, bruxa velha,\nde inveja e de rancor,\nroubou os Sete Sóis\ne espalhou seus Raios de cor.' },
   { x: 'cinza', t: 'Sem os sóis o Brasil\nfoi ficando cinza e mudo:\nsem forró, sem samba-enredo,\nsem fitinha, sem nada, sem tudo.' },
   { x: 'tico', t: 'Mas o Tico, entregador,\ncom o Juba no ombro a pular,\njurou buscar cada Raio\npra cor e a música voltar!' },
 ];
+
+// cordel do final (depois de vencer a Cuca)
+const FINAL = [
+  { x: 'cuca', t: 'E a Cuca, derrotada,\nfoi-se embora num tufão:\nmontou na sua vassoura\ne sumiu na escuridão.' },
+  { x: 'sois', t: 'Os Sete Sóis, libertos,\nvoltaram pro seu lugar:\nbrilhou de novo o Brasil\ndo sertão até o mar.' },
+  { x: 'festa', t: 'Voltou a cor e a música,\nvoltou forró e baião,\nbandeirinha no casarão\ne fogueira de São João.' },
+  { x: 'tico', t: 'E o Tico, com o Juba,\nvirou herói do lugar.\nAqui termina o cordel…\nmas ainda tem muito a brincar!' },
+];
+XILO.festa = `<svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#efdcae"/><g fill="#1b120a">
+    <path d="M0 30 Q75 70 150 30 T300 30" stroke="#1b120a" stroke-width="2" fill="none"/>
+    ${Array.from({ length: 11 }, (_, i) => { const x = 10 + i * 27, y = 30 + 20 * Math.sin(Math.PI * x / 150); /* segue a curva do cordão */ return `<path d="M${x - 8} ${y} l16 0 l-8 14z"/>`; }).join('')}
+    <path d="M0 200 L0 168 L300 168 L300 200Z"/>
+    <path d="M140 168 l10 -34 l10 34z M132 168 l18 -12 l18 12z" />
+    <path d="M150 134 q-8 -14 0 -26 q8 12 0 26z" fill="#efdcae" stroke="#1b120a" stroke-width="3"/>
+    <circle cx="60" cy="98" r="10"/><path d="M60 108 l0 30 M60 116 l-16 -10 M60 116 l16 -14 M60 138 l-12 26 M60 138 l14 24" stroke="#1b120a" stroke-width="6"/>
+    <path d="M44 132 q16 18 32 0z"/>
+    <circle cx="240" cy="96" r="10"/><path d="M240 106 l0 30 M240 114 l-18 -12 M240 114 l14 -12 M240 136 l-14 24 M240 136 l10 26" stroke="#1b120a" stroke-width="6"/>
+    <circle cx="100" cy="112" r="8"/><path d="M100 120 l0 24 M100 126 l-12 -8 M100 126 l12 6 M100 144 l-8 22 M100 144 l10 22" stroke="#1b120a" stroke-width="5"/>
+    <circle cx="200" cy="112" r="8"/><path d="M200 120 l0 24 M200 126 l12 -8 M200 126 l-12 6 M200 144 l8 22 M200 144 l-10 22" stroke="#1b120a" stroke-width="5"/>
+    </g></svg>`;
 
 export class UI {
   constructor(game) {
@@ -86,6 +106,7 @@ export class UI {
     $('dbgCataratas').onclick = () => this.warp('cataratas');
     $('dbgPantanal').onclick = () => this.warp('pantanal');
     $('dbgSertao').onclick = () => this.warp('sertao');
+    $('dbgCastelo').onclick = () => this.warp('castelo');
     $('dbgRaio').onclick = () => { const g = this.game; if (!g.save.data) return; const l = g.save.level(g.levelName || 'treino'); const i = l.indexOf(false); if (i >= 0) g.save.setRaio(g.levelName || 'treino', i + 1); this.hud(); };
     $('dbgRaioAll').onclick = () => { const g = this.game; if (!g.save.data || !g.levelName) return; for (let i = 1; i <= 7; i++) g.save.setRaio(g.levelName, i); this.hud(); };
     $('dialog').addEventListener('pointerdown', () => this.dialogNext());
@@ -99,10 +120,14 @@ export class UI {
       case 'novo': this.openSlots(true); break;
       case 'continuar': this.openSlots(false); break;
       case 'opcoes': this.push('opcoes'); break;
-      case 'creditos': this.push('creditos'); break;
+      case 'creditos': $('creditosFim').style.display = 'none'; this.push('creditos'); break;
       case 'voltar': this.hide('slots'); this.show('menu'); g.state = 'menu'; break;
       case 'fecharOpcoes': this.pop('opcoes'); break;
-      case 'fecharCreditos': this.pop('creditos'); break;
+      case 'fecharCreditos':
+        // créditos do final: ao fechar, o jogador volta ao casarão em festa (e não ao menu)
+        if (this.creditosFinal) { this.creditosFinal = false; $('creditosFim').style.display = 'none'; g.voltaDaFesta(); }
+        else this.pop('creditos');
+        break;
       case 'fecharAjuda': this.pop('ajuda'); break;
       case 'fecharRoupas': this.pop('roupas'); break;
       case 'ajuda': this.push('ajuda'); break;
@@ -126,7 +151,7 @@ export class UI {
       const d = Save.peek(i);
       const row = document.createElement('div'); row.className = 'slot';
       const b = document.createElement('button'); b.className = 'main';
-      b.innerHTML = d ? `Baú ${i + 1} — ☀ ${Save.total(d)} · vidas ${d.vidas}<br><small>${new Date(d.atualizado).toLocaleString('pt-BR')}</small>` : `Baú ${i + 1} — vazio`;
+      b.innerHTML = d ? `Baú ${i + 1} — ☀ ${Save.total(d)} · vidas ${d.vidas}${d.zerou ? ' · 🏆 zerado' : ''}<br><small>${new Date(d.atualizado).toLocaleString('pt-BR')}</small>` : `Baú ${i + 1} — vazio`;
       if (!novo && !d) b.disabled = true;
       b.onclick = () => {
         if (novo && d && !b.dataset.ok) { b.dataset.ok = '1'; b.innerHTML = `Baú ${i + 1}: clique de novo para apagar e começar do zero`; return; }
@@ -139,16 +164,21 @@ export class UI {
     }
   }
 
-  introStart() { this.game.state = 'intro'; this.introI = -1; this.show('intro'); this.introStep(1); }
+  introStart(slides = INTRO, onEnd = null, ultimo = 'Começar!') { this.game.state = 'intro'; this.slides = slides; this.onIntroEnd = onEnd; this.ultimo = ultimo; this.introI = -1; this.show('intro'); this.introStep(1); }
+  finalStart(onEnd) { this.introStart(FINAL, onEnd, 'Fim!'); }
+  openCreditosFinal() { this.closeAll(); this.creditosFinal = true; $('creditosFim').style.display = 'block'; this.show('creditos'); }
   introStep(d) {
     this.introI += d;
-    if (this.introI >= INTRO.length) return this.introEnd();
-    const p = INTRO[this.introI];
+    const sl = this.slides || INTRO;
+    if (this.introI >= sl.length) return this.introEnd();
+    const p = sl[this.introI];
     $('xilo').innerHTML = XILO[p.x]; $('introTxt').textContent = p.t;
-    $('introNext').textContent = this.introI === INTRO.length - 1 ? 'Começar!' : 'Continuar ›';
+    $('introNext').textContent = this.introI === sl.length - 1 ? (this.ultimo || 'Começar!') : 'Continuar ›';
     $('introNext').focus({ preventScroll: true });
   }
-  introEnd() { const g = this.game; this.hide('intro'); g.save.data.introVista = true; g.save.write(); g.loadLevel('hub'); }
+  introEnd() {
+    if (this.onIntroEnd) { const f = this.onIntroEnd; this.onIntroEnd = null; this.slides = null; this.hide('intro'); f(); return; }
+    const g = this.game; this.hide('intro'); g.save.data.introVista = true; g.save.write(); g.loadLevel('hub'); }
 
   openMissions(fase, titulo) {
     const g = this.game; g.state = 'missoes';

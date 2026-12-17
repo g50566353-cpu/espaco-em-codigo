@@ -74,16 +74,19 @@ export class Levels {
     const add = (o) => { grp.add(o); return o; };
     const track = (mat) => { this.colorMats.push({ m: mat, base: mat.color.clone() }); return mat; };
     const decor = [];
+    // depois de vencer a Cuca o casarão ganha festa (objetos 'soZerou') e os moradores falam outra coisa ('falaZerou')
+    this.zerou = !!(g.save && g.save.data && g.save.data.zerou);
 
     for (const o of data.objetos) {
       const t = o.t;
+      if (o.soZerou && !this.zerou) continue;
       if (t === 'box' && o.semColisao && !o.tex && !o.transp && !o.invis) {
         // enfeite sem colisão: vai para uma malha só no fim (cada um sozinho era uma chamada de desenho)
         const [w, h, d] = o.s || [1, 1, 1];
         decor.push({ geo: new THREE.BoxGeometry(w, h, d), p: o.p, yaw: o.yaw || 0, c: o.c || '#cccccc', sombra: !o.noShadow });
         continue;
       }
-      if (t === 'box' && !o.semColisao && !o.tex && !o.transp && !o.invis && o.porta === undefined && !o.grade && !o.mola) {
+      if (t === 'box' && !o.semColisao && !o.tex && !o.transp && !o.invis && o.porta === undefined && !o.grade && !o.mola && !o.espinho) {
         // caixa sólida lisa (casas, muros): o colisor fica, o desenho vai para a malha juntada
         const [x, y, z] = o.p, [w, h, d] = o.s || [1, 1, 1];
         W.addBox(x, y, z, w, h, d, o.yaw || 0, { noCam: !!o.noCam });
@@ -104,7 +107,7 @@ export class Levels {
         mesh.castShadow = !o.noShadow; mesh.receiveShadow = true;
         if (o.invis) mesh.visible = false;
         if (o.semColisao) continue;
-        const c = W.addBox(x, y, z, w, h, d, o.yaw || 0, { ghost: !!o.grade, grade: !!o.grade, noCam: !!o.noCam, porta: o.porta, mola: o.mola });
+        const c = W.addBox(x, y, z, w, h, d, o.yaw || 0, { ghost: !!o.grade, grade: !!o.grade, noCam: !!o.noCam, porta: o.porta, mola: o.mola, espinho: !!o.espinho });
         c.mesh = mesh;
         if (o.grade) { c.ghost = false; c.grade = true; }
         if (t === 'mover' && o.cabine) this.addCabine(mesh, w, h, d, o.cabine);
@@ -183,6 +186,8 @@ export class Levels {
       else if (t === 'morro') this.addMorro(o, track);
       else if (t === 'mandacaru' || t === 'xiquexique') this.addCacto(o, decor);
       else if (t === 'redemoinho') this.addRedemoinho(o);
+      else if (t === 'bandeirinhas') this.addBandeirinhas(o, decor);
+      else if (t === 'fogueira') this.addFogueira(o);
     }
     this.addTufos(data, W);
     this.addDecor(decor);
@@ -303,6 +308,35 @@ export class Levels {
     }
     this.redemoinhos.push({ x, y, z, r, h, sobe: o.sobe || 9, saida: o.saida, grp, aneis, dentro: false, t: Math.random() * 6 });
   }
+  addBandeirinhas(o, decor) {
+    // varal de bandeirinhas de festa: um cordão e triângulos coloridos pendurados (só desenho)
+    const a = new THREE.Vector3(...o.a), b = new THREE.Vector3(...o.b), len = a.distanceTo(b), n = Math.floor(len / 0.9);
+    const cores = o.cores || ['#ef4444', '#facc15', '#22c55e', '#3b82f6'];
+    const yaw = Math.atan2(b.x - a.x, b.z - a.z);
+    for (let i = 1; i < n; i++) {
+      const k = i / n, sag = Math.sin(k * Math.PI) * 1.2;
+      const geo = new THREE.ConeGeometry(0.28, 0.55, 3); geo.rotateX(Math.PI); geo.scale(1, 1, 0.12);
+      decor.push({ geo, p: [a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k - sag - 0.3, a.z + (b.z - a.z) * k], yaw: yaw + Math.PI / 2, c: cores[i % cores.length], sombra: false });
+    }
+    for (let i = 0; i < n; i++) {
+      const k0 = i / n, k1 = (i + 1) / n;
+      const p0 = a.clone().lerp(b, k0); p0.y -= Math.sin(k0 * Math.PI) * 1.2;
+      const p1 = a.clone().lerp(b, k1); p1.y -= Math.sin(k1 * Math.PI) * 1.2;
+      const l = p0.distanceTo(p1);
+      decor.push({ geo: new THREE.CylinderGeometry(0.02, 0.02, l, 3), m4: new THREE.Matrix4().compose(p0.clone().lerp(p1, 0.5), new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), p1.clone().sub(p0).normalize()), new THREE.Vector3(1, 1, 1)), c: '#f5f5f4', sombra: false });
+    }
+  }
+  addFogueira(o) {
+    // fogueira de festa junina: lenha cruzada e chamas que tremem (sem colisão de dano: é só festa)
+    const [x, y, z] = o.p, grp = new THREE.Group(); grp.position.set(x, y, z); this.group.add(grp);
+    for (let i = 0; i < 4; i++) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.6, 6), lambert('#5b3a1a')); l.rotation.z = Math.PI / 2 - 0.5; l.rotation.y = i * Math.PI / 4; l.position.y = 0.45; grp.add(l); }
+    const chamas = new THREE.Group(); chamas.position.y = 0.4; grp.add(chamas);
+    for (const [r, h, c, e] of [[0.55, 1.6, 0xff5a00, 0xff3300], [0.38, 1.3, 0xffb020, 0xff8800], [0.2, 0.9, 0xfff1a0, 0xffdd55]]) {
+      const f = new THREE.Mesh(new THREE.ConeGeometry(r, h, 6), new THREE.MeshLambertMaterial({ color: c, emissive: e, flatShading: true })); f.position.y = h / 2; chamas.add(f);
+    }
+    this.game.world.addCyl(x, y, z, 0.8, y + 0.8);
+    this.anim.push({ fogo: chamas });
+  }
   addFall(o, track) {
     const [x, y, z] = o.p, w = o.w || 6, h = o.h || 10;
     // 'c' e 'op' mudam a cor e a opacidade (nas Cataratas a água cai branca e quase opaca)
@@ -363,7 +397,7 @@ export class Levels {
       if (o.lenco) { const sc = new THREE.Mesh(new THREE.IcosahedronGeometry(0.27, 0), lambert(o.lenco)); sc.position.set(0, 1.4, -0.05); sc.scale.set(1, 0.7, 1); g.add(sc); }
     }
     this.game.world.addCyl(o.p[0], o.p[1], o.p[2], 0.35, o.p[1] + 1.5, { noCam: true });
-    const npc = { kind: o.kind, nome: o.nome, fala: o.fala, pos: new THREE.Vector3(...o.p), mesh: g, o };
+    const npc = { kind: o.kind, nome: o.nome, fala: (this.zerou && o.falaZerou) || o.fala, pos: new THREE.Vector3(...o.p), mesh: g, o };
     if (o.corrida) { npc.corrida = o.corrida; npc.raceState = 'idle'; npc.home = npc.pos.clone(); }
     this.npcs.push(npc);
   }
@@ -457,7 +491,7 @@ export class Levels {
       l.c.bottom = ny; l.c.top = ny + l.h; l.c.delta = [0, dy, 0];
       l.mesh.position.y = ny + l.h / 2;
     }
-    for (const a of this.anim) { if (a.cloud) { a.cloud.position.x = a.x0 + Math.sin(t * 0.02 * a.sp) * 12; continue; } if (a.water) { a.water.map.offset.x = t * 0.02; a.water.map.offset.y = t * 0.03; } if (a.fall) a.fall.map.offset.y = t * 1.5; }
+    for (const a of this.anim) { if (a.cloud) { a.cloud.position.x = a.x0 + Math.sin(t * 0.02 * a.sp) * 12; continue; } if (a.water) { a.water.map.offset.x = t * 0.02; a.water.map.offset.y = t * 0.03; } if (a.fall) a.fall.map.offset.y = t * 1.5; if (a.fogo) { a.fogo.scale.set(1, 1 + Math.sin(t * 19) * 0.12 + Math.sin(t * 31) * 0.08, 1); a.fogo.rotation.y = t * 0.7; } }
     // itens
     for (let i = this.items.length - 1; i >= 0; i--) {
       const it = this.items[i];

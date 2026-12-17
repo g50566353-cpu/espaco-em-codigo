@@ -1092,5 +1092,180 @@ class MulaSemCabeca extends Enemy {
   }
 }
 
-const KINDS = { serpente: SerpenteDasDunas, sapo: Sapo, marimbondo: Marimbondo, assombracao: Assombracao, saci: Saci, mapinguari: Mapinguari, caranguejo: Caranguejo, caranguejoRei: CaranguejoRei, bonecoGigante: BonecoGigante, quati: Quati, mboi: MBoi, jacare: Jacare, minhocao: Minhocao, calango: Calango, mula: MulaSemCabeca };
+// A Cuca: a bruxa-jacaré que roubou os Sete Sóis. Chefe final, no pátio do castelo.
+// Ciclo: voa em roda → joga poções (anel vermelho no chão onde vai cair) → mira (anel grande que segue o Tico
+// e trava meio segundo antes) → mergulha na vassoura → crava no chão e fica tonta (pisão!) → levanta e voa.
+// A cada golpe ela fica mais rápida, joga mais poções e chama dois sapos para ajudar.
+class Cuca extends Enemy {
+  constructor(g, d) {
+    super(g, d); this.r = 0.95; this.h = 2.3; this.hp = 3; this.coins = 0; this.stompable = false; this.boss = true; this.nome = 'Cuca';
+    const [x0, z0, x1, z1, y] = d.palco; this.palco = { x0, z0, x1, z1, y, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2 };
+    const verde = 0x3f7d3a, verde2 = 0x2f5f2c, roxo = 0x6b21a8, roxo2 = 0x3b0764, dente = 0xf5f5f4, cabelo = 0xd6d3d1, olho = 0xfde047;
+    const corpo = new THREE.Group(); this.root.add(corpo); this.corpo = corpo;
+    // vestido comprido e xale
+    corpo.add(juntar([[new THREE.ConeGeometry(0.85, 1.6, 8), roxo, [0, 0.8, 0]], [new THREE.CylinderGeometry(0.5, 0.62, 0.5, 8), roxo2, [0, 1.55, 0]],
+      [new THREE.BoxGeometry(0.22, 0.75, 0.22), verde, [0.62, 1.35, 0.05], [0, 0, 0.5]], [new THREE.BoxGeometry(0.22, 0.75, 0.22), verde, [-0.62, 1.35, 0.05], [0, 0, -0.5]],
+      // cabeça de jacaré: crânio, focinho comprido, dentes, olhos amarelos, cabelo branco espetado
+      [new THREE.BoxGeometry(0.7, 0.5, 0.6), verde, [0, 2.0, 0]], [new THREE.BoxGeometry(0.5, 0.26, 0.85), verde2, [0, 1.92, 0.68]],
+      [new THREE.BoxGeometry(0.52, 0.06, 0.7), dente, [0, 1.8, 0.7]],
+      [new THREE.BoxGeometry(0.14, 0.14, 0.1), olho, [0.2, 2.22, 0.28]], [new THREE.BoxGeometry(0.14, 0.14, 0.1), olho, [-0.2, 2.22, 0.28]],
+      [new THREE.ConeGeometry(0.16, 0.55, 4), cabelo, [0.25, 2.4, -0.15], [-0.4, 0, -0.5]], [new THREE.ConeGeometry(0.16, 0.6, 4), cabelo, [-0.25, 2.42, -0.15], [-0.4, 0, 0.5]],
+      [new THREE.ConeGeometry(0.18, 0.7, 4), cabelo, [0, 2.48, -0.25], [-0.6, 0, 0]]]));
+    // vassoura (fica embaixo dela quando voa e crava no chão no mergulho)
+    const vassoura = new THREE.Group(); vassoura.position.set(0, 0.55, 0); corpo.add(vassoura); this.vassoura = vassoura;
+    vassoura.add(mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.6, 5), m(0x8b5e34), 0, 0, 0)); vassoura.children[0].rotation.x = Math.PI / 2;
+    vassoura.add(mesh(new THREE.ConeGeometry(0.32, 0.8, 7), m(0xd6a84a), 0, 0, -1.55)); vassoura.children[1].rotation.x = -Math.PI / 2;
+    // poções: garrafa verde que voa em arco; o anel vermelho marca onde cai
+    this.extra = new THREE.Group(); g.scene.add(this.extra);   // fora do root (a fase limpa este grupo)
+    const anelM = new THREE.MeshBasicMaterial({ color: 0xff2a2a, transparent: true, opacity: 0.55, depthWrite: false });
+    const garrafaM = new THREE.MeshLambertMaterial({ color: 0x84cc16, emissive: 0x3f6212, flatShading: true });
+    this.pocoes = [];
+    for (let i = 0; i < 7; i++) {
+      const anel = new THREE.Mesh(new THREE.RingGeometry(1.0, 1.3, 20), anelM); anel.rotation.x = -Math.PI / 2; anel.visible = false; this.extra.add(anel);
+      const gf = new THREE.Mesh(new THREE.IcosahedronGeometry(0.26, 0), garrafaM); gf.visible = false; this.extra.add(gf);
+      this.pocoes.push({ on: false, anel, gf, t: 0, dur: 1, a: new THREE.Vector3(), b: new THREE.Vector3() });
+    }
+    // anel grande do mergulho
+    const alvo = new THREE.Mesh(new THREE.RingGeometry(1.5, 1.95, 28), new THREE.MeshBasicMaterial({ color: 0xff2222, transparent: true, opacity: 0.6, depthWrite: false }));
+    alvo.rotation.x = -Math.PI / 2; alvo.visible = false; this.extra.add(alvo); this.alvo = alvo; this.alvoP = new THREE.Vector3();
+    const stars = new THREE.Group(); stars.visible = false; this.root.add(stars); this.stars = stars;
+    for (let i = 0; i < 4; i++) stars.add(mesh(new THREE.OctahedronGeometry(0.2, 0), m(0xffd23f, 0x886600), Math.cos(i * Math.PI / 2) * 0.8, 0, Math.sin(i * Math.PI / 2) * 0.8));
+    this.mode = 'espera'; this.mt = 0; this.active = false; this.ang = Math.PI / 2; this.alt = 0; this.jogadas = 0; this.jogaT = 0; this.ajudantes = [];
+    this.pos.y = this.palco.y;
+  }
+  noPalco() {
+    const p = this.game.player.pos, P = this.palco;
+    return this.game.player.state !== 'dead' && p.x > P.x0 - 0.6 && p.x < P.x1 + 0.6 && p.z > P.z0 - 0.6 && p.z < P.z1 + 0.6 && p.y > P.y - 1.5 && p.y < P.y + 8;
+  }
+  dentro(x, z, m = 1.5) { const P = this.palco; return [Math.max(P.x0 + m, Math.min(P.x1 - m, x)), Math.max(P.z0 + m, Math.min(P.z1 - m, z))]; }
+  vira(alvo, dt, k) { let dy = alvo - this.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); this.yaw += dy * Math.min(1, dt * k); }
+  joga() {
+    const P = this.palco, pl = this.game.player, p = this.pocoes.find(q => !q.on); if (!p) return;
+    // mira um pouco à frente de quem corre (nem tanto: dá para fugir)
+    const [bx, bz] = this.dentro(pl.pos.x + pl.vel.x * 0.35, pl.pos.z + pl.vel.z * 0.35, 1.0);
+    p.on = true; p.t = 0; p.dur = 1.05 - (3 - this.hp) * 0.08;
+    p.a.set(this.pos.x + Math.sin(this.yaw) * 0.6, this.pos.y + 1.6, this.pos.z + Math.cos(this.yaw) * 0.6); p.b.set(bx, P.y, bz);
+    p.anel.visible = true; p.anel.position.set(bx, P.y + 0.05, bz); p.gf.visible = true;
+    this.game.emit('cuspe');
+  }
+  pocoesUpdate(dt) {
+    const pl = this.game.player, P = this.palco;
+    for (const p of this.pocoes) {
+      if (!p.on) continue;
+      p.t += dt; const k = Math.min(1, p.t / p.dur);
+      p.gf.position.lerpVectors(p.a, p.b, k); p.gf.position.y += Math.sin(k * Math.PI) * 3.2; p.gf.rotation.x += dt * 9;
+      p.anel.material.opacity = 0.35 + 0.3 * Math.abs(Math.sin(p.t * 10));
+      if (k >= 1) {
+        p.on = false; p.anel.visible = false; p.gf.visible = false;
+        this.game.puff({ x: p.b.x, y: P.y, z: p.b.z }, 0x84cc16, 12, 3); this.game.emit('splash', new THREE.Vector3(p.b.x, P.y, p.b.z));
+        if (pl.state !== 'dead' && Math.hypot(pl.pos.x - p.b.x, pl.pos.z - p.b.z) < 1.35 && pl.pos.y < P.y + 1.2) pl.hurt(1, p.b.x, p.b.z);
+      }
+    }
+  }
+  apaga() { for (const p of this.pocoes) { p.on = false; p.anel.visible = false; p.gf.visible = false; } this.alvo.visible = false; }
+  chamaAjuda() {
+    // dois sapos nos cantos do pátio (no máximo quatro ajudantes vivos de uma vez)
+    const L = this.game.levels, P = this.palco;
+    this.ajudantes = this.ajudantes.filter(e => e.alive);
+    for (const [x, z] of [[P.x0 + 2.5, P.z1 - 2.5], [P.x1 - 2.5, P.z1 - 2.5]]) {
+      if (this.ajudantes.length >= 4) break;
+      const e = makeEnemy(this.game, { kind: 'sapo', p: [x, P.y, z], range: 6 }); if (!e) continue;
+      L.enemies.push(e); this.ajudantes.push(e); this.game.puff({ x, y: P.y, z }, 0xa855f7, 12, 3);
+    }
+  }
+  think(dt) {
+    const P = this.palco, pl = this.game.player, { dx, dz, d } = this.toPlayer();
+    const fury = 3 - this.hp;
+    this.pocoesUpdate(dt);
+    if (!this.active) {
+      this.corpo.rotation.z = Math.sin(this.t * 1.5) * 0.04; this.vira(Math.atan2(dx, dz), dt, 2);
+      if (this.noPalco()) {
+        this.active = true; this.mode = 'sobe'; this.mt = 0;
+        this.game.emit('boss-start', { nome: this.nome, dica: 'É a Cuca! Anel vermelho pequeno no chão: sai de baixo, é poção. Anel grande te seguindo: corre pra longe antes do mergulho. Ela crava a vassoura e fica tonta: pula na cabeça dela!' });
+        this.game.emit('rugido');
+      }
+      return;
+    }
+    this.mt += dt;
+    let altAlvo = 4.2, sinkTo = 0;
+    if (this.mode === 'sobe') {
+      if (this.mt > 0.9) { this.mode = 'voa'; this.mt = 0; this.ang = Math.atan2(this.pos.z - P.cz, this.pos.x - P.cx); }
+    } else if (this.mode === 'voa') {
+      const R = Math.min(P.x1 - P.x0, P.z1 - P.z0) / 2 - 3;
+      this.ang += dt * (0.7 + fury * 0.2);
+      const tx = P.cx + Math.cos(this.ang) * R, tz = P.cz + Math.sin(this.ang) * R;
+      const ex = tx - this.pos.x, ez = tz - this.pos.z, ed = Math.hypot(ex, ez) || 1e-6, sp = Math.min(7, ed * 3);
+      this.pos.x += ex / ed * sp * dt; this.pos.z += ez / ed * sp * dt;
+      this.vira(Math.atan2(dx, dz), dt, 4);
+      if (this.mt > 2.2 - fury * 0.4 && this.noPalco()) { this.mode = 'feitico'; this.mt = 0; this.jogadas = 0; this.jogaT = 0.3; this.game.emit('rugido'); }
+    } else if (this.mode === 'feitico') {
+      this.vira(Math.atan2(dx, dz), dt, 6);
+      const total = 3 + fury;
+      if ((this.jogaT -= dt) <= 0 && this.jogadas < total) { this.joga(); this.jogadas++; this.jogaT = 0.6 - fury * 0.06; }
+      if (this.jogadas >= total && !this.pocoes.some(p => p.on)) {
+        if (this.noPalco()) { this.mode = 'mira'; this.mt = 0; this.alvo.visible = true; this.alvoP.set(pl.pos.x, P.y, pl.pos.z); this.game.emit('relincho'); }
+        else { this.mode = 'voa'; this.mt = 0; }
+      }
+    } else if (this.mode === 'mira') {
+      // o anel segue o Tico e trava meio segundo antes do mergulho: dá tempo de correr para fora
+      const dur = 1.5 - fury * 0.15;
+      if (this.mt < dur - 0.55) { const [ax, az] = this.dentro(pl.pos.x, pl.pos.z, 1.2); this.alvoP.x += (ax - this.alvoP.x) * Math.min(1, dt * 6); this.alvoP.z += (az - this.alvoP.z) * Math.min(1, dt * 6); }
+      this.alvo.position.set(this.alvoP.x, P.y + 0.06, this.alvoP.z);
+      this.alvo.material.opacity = this.mt < dur - 0.55 ? 0.45 : 0.4 + 0.4 * Math.abs(Math.sin(this.mt * 16));
+      this.vira(Math.atan2(this.alvoP.x - this.pos.x, this.alvoP.z - this.pos.z), dt, 8);
+      this.corpo.rotation.x = -Math.min(1, this.mt / dur) * 0.4;
+      altAlvo = 5;
+      if (this.mt > dur) { this.mode = 'mergulho'; this.mt = 0; this.de = this.pos.clone(); this.game.emit('fogo'); }
+    } else if (this.mode === 'mergulho') {
+      const k = Math.min(1, this.mt / 0.45), kk = k * k;
+      this.pos.x = this.de.x + (this.alvoP.x - this.de.x) * kk; this.pos.z = this.de.z + (this.alvoP.z - this.de.z) * kk;
+      this.alt = (this.de.y - P.y) * (1 - kk); altAlvo = null;
+      this.corpo.rotation.x = 0.6;
+      if (k >= 1) {
+        this.mode = 'tonta'; this.mt = 0; this.alt = 0; this.stompable = true; this.h = 1.7; this.alvo.visible = false; this.corpo.rotation.x = 0;
+        this.game.emit('slam', { pos: this.pos.clone() }); this.game.puff({ x: this.pos.x, y: P.y + 0.3, z: this.pos.z }, 0x6b6478, 16, 4);
+        this.game.emit('juba', { txt: 'Ela cravou a vassoura no chão e ficou tonta! Pula na cabeça dela!' });
+      }
+    } else if (this.mode === 'tonta') {
+      altAlvo = 0; sinkTo = 0.35; this.corpo.rotation.z = Math.sin(this.t * 3) * 0.15;
+      if (this.mt > 3.3 - fury * 0.35) this.levanta();
+    } else if (this.mode === 'hurt') {
+      altAlvo = 0; sinkTo = 0.35; this.corpo.rotation.z = Math.sin(this.mt * 30) * 0.12;
+      if (this.mt > 0.9) { this.chamaAjuda(); this.levanta(); }
+    } else if (this.mode === 'levanta') {
+      altAlvo = 0; this.corpo.rotation.z *= 0.9;
+      if (this.mt > 0.6) { this.mode = 'sobe'; this.mt = 0; }
+    }
+    if (altAlvo !== null) this.alt += (altAlvo - this.alt) * Math.min(1, dt * 2.5);
+    this.sink = (this.sink || 0) + (sinkTo - (this.sink || 0)) * Math.min(1, dt * 6);
+    // nunca sai do pátio (o chefe não é empurrado pelas paredes)
+    const [cx, cz] = this.dentro(this.pos.x, this.pos.z, 1.0); this.pos.x = cx; this.pos.z = cz;
+    this.pos.y = P.y + this.alt;
+    this.corpo.position.y = -this.sink + (this.alt > 0.5 ? Math.sin(this.t * 3) * 0.15 : 0);
+    this.vassoura.rotation.x = this.mode === 'tonta' || this.mode === 'hurt' ? -1.1 : 0;
+    this.vassoura.position.z = this.mode === 'tonta' || this.mode === 'hurt' ? 0.9 : 0;
+    this.stars.visible = this.mode === 'tonta';
+    if (this.stars.visible) { this.stars.position.y = 2.7 - this.sink; this.stars.rotation.y = this.t * 4; }
+  }
+  levanta() { this.mode = 'levanta'; this.mt = 0; this.stompable = false; this.h = 2.3; }
+  hit(dmg, kind) {
+    if (this.mode !== 'tonta') { if (this.hitCD <= 0 && this.alt < 1) { this.hitCD = 0.4; this.game.emit('bonk'); } return false; }
+    if (this.hitCD > 0) return false;
+    this.hitCD = 0.5; this.hp -= 1; this.mode = 'hurt'; this.mt = 0; this.stompable = false;
+    this.game.emit('boss-hit', { hp: this.hp }); this.game.emit('rugido');
+    if (this.hp <= 0) {
+      this.stars.visible = false; this.apaga();
+      for (const e of this.ajudantes) if (e.alive) e.die();
+      this.die(); this.game.emit('boss-die', { nome: this.nome, pos: this.pos.clone() });
+    }
+    return true;
+  }
+  touchPlayer(dx, dz) {
+    if (this.mode === 'tonta' || this.mode === 'hurt' || this.mode === 'espera') return;
+    if (this.mode === 'levanta' || this.mode === 'sobe') { const pl = this.game.player, dd = Math.hypot(dx, dz) || 1; pl.vel.x += dx / dd * 2; pl.vel.z += dz / dd * 2; return; }
+    this.game.player.hurt(this.mode === 'mergulho' ? 2 : 1, this.pos.x, this.pos.z);
+  }
+}
+
+const KINDS = { serpente: SerpenteDasDunas, sapo: Sapo, marimbondo: Marimbondo, assombracao: Assombracao, saci: Saci, mapinguari: Mapinguari, caranguejo: Caranguejo, caranguejoRei: CaranguejoRei, bonecoGigante: BonecoGigante, quati: Quati, mboi: MBoi, jacare: Jacare, minhocao: Minhocao, calango: Calango, mula: MulaSemCabeca, cuca: Cuca };
 export function makeEnemy(game, d) { const K = KINDS[d.kind]; return K ? new K(game, d) : null; }

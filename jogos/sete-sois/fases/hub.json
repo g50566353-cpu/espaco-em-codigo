@@ -77,6 +77,14 @@
     1.5
    ],
    "yaw": 3.141592653589793
+  },
+  "castelo": {
+   "p": [
+    40.5,
+    0.1,
+    0
+   ],
+   "yaw": -1.5707963267948966
   }
  },
  "dicasLugar": [
@@ -1240,50 +1248,130 @@
   {
    "t": "painel",
    "p": [
-    35.0,
-    0,
-    4.8
-   ],
-   "yaw": 3.141592653589793,
-   "fase": "",
-   "titulo": "Fernando de Noronha",
-   "precisa": 50,
-   "icone": "🐢",
-   "emBreve": true,
-   "w": 2.8,
-   "h": 3.5
-  },
-  {
-   "t": "painel",
-   "p": [
-    39.5,
-    0,
-    4.8
-   ],
-   "yaw": 3.141592653589793,
-   "fase": "",
-   "titulo": "Brasília",
-   "precisa": 50,
-   "icone": "🏛️",
-   "emBreve": true,
-   "w": 2.8,
-   "h": 3.5
-  },
-  {
-   "t": "painel",
-   "p": [
     43.8,
     0,
     0
    ],
    "yaw": -1.5707963267948966,
-   "fase": "",
-   "titulo": "Serra Gaúcha",
-   "precisa": 50,
-   "icone": "🌲",
-   "emBreve": true,
+   "fase": "castelo",
+   "titulo": "Castelo da Cuca",
+   "precisa": 42,
+   "icone": "🏰",
    "w": 2.8,
-   "h": 3.5
+   "h": 3.5,
+   "cores": [
+    "#581c87",
+    "#1f2937",
+    "#a3e635",
+    "#7c3aed"
+   ]
+  },
+  {
+   "t": "placa",
+   "p": [
+    41.5,
+    0,
+    3.6
+   ],
+   "texto": "Castelo da Cuca\nPrecisa de 42 ☀",
+   "yaw": -1.5707963267948966
+  },
+  {
+   "t": "bandeirinhas",
+   "a": [
+    -21,
+    6.5,
+    -20
+   ],
+   "b": [
+    21,
+    6.5,
+    20
+   ],
+   "cores": [
+    "#ef4444",
+    "#facc15",
+    "#22c55e",
+    "#3b82f6",
+    "#ec4899",
+    "#f97316"
+   ],
+   "soZerou": true
+  },
+  {
+   "t": "bandeirinhas",
+   "a": [
+    -21,
+    6.5,
+    20
+   ],
+   "b": [
+    21,
+    6.5,
+    -20
+   ],
+   "cores": [
+    "#ef4444",
+    "#facc15",
+    "#22c55e",
+    "#3b82f6",
+    "#ec4899",
+    "#f97316"
+   ],
+   "soZerou": true
+  },
+  {
+   "t": "bandeirinhas",
+   "a": [
+    -21,
+    6.5,
+    0
+   ],
+   "b": [
+    21,
+    6.5,
+    0
+   ],
+   "cores": [
+    "#ef4444",
+    "#facc15",
+    "#22c55e",
+    "#3b82f6",
+    "#ec4899",
+    "#f97316"
+   ],
+   "soZerou": true
+  },
+  {
+   "t": "bandeirinhas",
+   "a": [
+    0,
+    6.5,
+    -21
+   ],
+   "b": [
+    0,
+    6.5,
+    21
+   ],
+   "cores": [
+    "#ef4444",
+    "#facc15",
+    "#22c55e",
+    "#3b82f6",
+    "#ec4899",
+    "#f97316"
+   ],
+   "soZerou": true
+  },
+  {
+   "t": "fogueira",
+   "p": [
+    0,
+    0,
+    8
+   ],
+   "soZerou": true
   },
   {
    "t": "npc",
@@ -1353,7 +1441,8 @@
    "chapeu": "#1f2937",
    "fala": [
     "Esse portão só abre pra quem trouxer um Raio de Sol.",
-    "Do outro lado ficam os painéis das regiões do Brasil: a Amazônia, o Rio de Janeiro, o Carnaval, os Lençóis Maranhenses, as Cataratas do Iguaçu, o Pantanal e o Sertão já estão abertos. Os outros ainda estão sendo pintados!"
+    "Do outro lado ficam os painéis das regiões do Brasil: a Amazônia, o Rio de Janeiro, o Carnaval, os Lençóis Maranhenses, as Cataratas do Iguaçu, o Pantanal e o Sertão já estão abertos.",
+    "Lá no fim do corredor fica a porta do Castelo da Cuca. Só entra quem tiver 42 Raios de Sol. É lá que ela guarda os Sete Sóis!"
    ]
   },
   {
