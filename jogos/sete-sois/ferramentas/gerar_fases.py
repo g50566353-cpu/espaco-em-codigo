@@ -1438,7 +1438,7 @@ def pantanal():
         f.add('linhaMoedas', a=[-23, 1.1, z0], b=[-23, 1.1, z1], n=6)
     f.add('npc', kind='guarda', nome='Zé, o peão', curto='o Zé', p=[-21, 0.3, 33.5], yaw=PI, roupa='#b45309', chapeu='#3f2a14', pele='#a5673f',
           fala=['Ê, boi! Sou peão de comitiva, conheço essa estrada de cor.', 'Aposta uma corrida até a piúva lá no fim?', 'Valendo!'],
-          corrida={'vel': 6.6, 'caminho': [[-23, 0.3, 30], [-23, 0.3, -42], [-30, 0.3, -45]], 'chegada': [-30, 0.3, -45]})
+          corrida={'vel': 6.2, 'caminho': [[-23, 0.3, 30], [-23, 0.3, -42], [-30, 0.3, -45]], 'chegada': [-30, 0.3, -45]})
     for z in range(30, -42, -9):
         for x in (-26.6, -19.4):
             if -4 < z < 4: continue
@@ -1534,9 +1534,11 @@ def pantanal():
     f.add('npc', kind='barqueiro', nome='Seu Neco, o chalaneiro', p=[31, 0, 24], yaw=PI / 2, roupa='#065f46', chapeu='#fde68a', pele='#a5673f',
           fala=['A chalana sobe o rio sozinha até o porto de cima. Sobe nela!', 'No meio do rio tem uma prainha. Nadando ninguém sobe nela, é alta demais...',
                 'Mas de cima da chalana, passando do lado, quem sabe um pulo bem dado?'])
-    # prainha no meio do rio (segredo): alta demais para subir nadando
-    seco(40.6, 44.4, -14, -8, 0.7, c=areia, tex='areia', base=FUNDO)
-    f.add('raio', p=[42.5, 2.3, -11], missao=7, secreto=True)
+    # prainha no meio do rio (segredo): barranco de areia de 2 m, alto demais para subir nadando
+    # (saindo da água o pulo só agarra beirada até uns 1,3 m) e longe demais da margem leste (4,4 m);
+    # da chalana, que passa a 1,1 m, é um pulo com agarrada na beirada
+    seco(40.6, 43.6, -14, -8, 2.0, c=areia, tex='areia', base=FUNDO)
+    f.add('raio', p=[42.1, 3.6, -11], missao=7, secreto=True)
     # barranco do outro lado: cupinzeiros e tuiuiús
     for i, (x, z, h) in enumerate([(52, 10, 1.7), (55, -5, 1.2), (53, -25, 1.7), (57, 30, 1.4)]):
         f.add('cyl', p=[x, 0, z], r=1.0, rTop=0.45, h=h, c='#b45309', lados=7)

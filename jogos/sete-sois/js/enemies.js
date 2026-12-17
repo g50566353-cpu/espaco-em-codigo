@@ -675,7 +675,7 @@ class MBoi extends Enemy {
     const pl = this.game.player, p = pl.pos, P = this.palco;
     return pl.state !== 'dead' && p.x > P.x0 - 0.6 && p.x < P.x1 + 0.6 && p.z > P.z0 - 0.6 && p.z < P.z1 + 0.6 && p.y > P.y - 1.5 && p.y < P.y + 5;
   }
-  prende(v) { const P = this.palco; v.x = Math.max(P.x0 + 0.9, Math.min(P.x1 - 0.9, v.x)); v.z = Math.max(P.z0 + 0.9, Math.min(P.z1 - 0.9, v.z)); v.y = P.y; return v; }
+  prende(v) { const P = this.palco, m = this.margem || 0.9; v.x = Math.max(P.x0 + m, Math.min(P.x1 - m, v.x)); v.z = Math.max(P.z0 + m, Math.min(P.z1 - m, v.z)); v.y = P.y; return v; }
   update(dt) {
     this.t += dt; if (this.hitCD > 0) this.hitCD -= dt;
     if (!this.alive) {
@@ -861,6 +861,7 @@ class Minhocao extends MBoi {
   constructor(g, d) {
     super(g, d); this.nome = 'Minhocão'; this.espuma = 0x8b5a2b;
     this.dicaChefe = 'É o Minhocão do Pantanal! Anel no chão é lama que ele cospe: sai de baixo. Anel vermelho é o bote: corre, que ele erra e fica tonto. Aí, pisão na cabeça! Depois ele some e sai por outra toca.';
+    this.margem = 1.8; // a cabeça tonta cai longe da beira da ilha, para o pisão não ser sobre a água
     this.tocas = d.tocas.map(([x, z]) => new THREE.Vector3(x, this.palco.y, z)); this.sink = 0; this.prox = 0;
     const cs = [new THREE.Color(0xc98b6b), new THREE.Color(0xa86a50), new THREE.Color(0x6b3f2a)];
     for (let i = 0; i < this.N; i++) this.neck.setColorAt(i, cs[i % 5 === 4 ? 2 : i % 2]);
