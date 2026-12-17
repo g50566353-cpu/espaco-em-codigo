@@ -89,7 +89,7 @@ Feito:
   A água tem correnteza: no rio de cima ela puxa para as quedas (cair nelas leva ao cânion sem machucar),
   na Garganta e no cânion ela leva para a margem. Quati que rouba até 3 moedas e foge; a cada pouco ele para
   e olha para trás, e pisão ou ginga devolvem as moedas. Trilha original de chamamé (sanfona em terças).
-- Pantanal completo com 7 missões (o painel no hub abre com 25 Raios): campo alagado com água rasa por toda
+- Pantanal completo com 7 missões (o painel no hub abre com 20 Raios): campo alagado com água rasa por toda
   parte (dá para andar), corixos e baía fundos (tem que nadar), fazenda de palafita, a Transpantaneira com
   ponte de madeira, capões de mata, rio com porto dos dois lados e a chalana que vai e volta.
   1. O Ninho do Tuiuiú: pela estrada até o capão da piúva e galho a galho até o ninho no alto.
