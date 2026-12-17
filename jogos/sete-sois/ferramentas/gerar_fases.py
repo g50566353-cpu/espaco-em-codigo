@@ -1535,8 +1535,8 @@ def pantanal():
           fala=['A chalana sobe o rio sozinha até o porto de cima. Sobe nela!', 'No meio do rio tem uma prainha. Nadando ninguém sobe nela, é alta demais...',
                 'Mas de cima da chalana, passando do lado, quem sabe um pulo bem dado?'])
     # prainha no meio do rio (segredo): alta demais para subir nadando
-    seco(41.2, 45, -14, -8, 0.7, c=areia, tex='areia', base=FUNDO)
-    f.add('raio', p=[43, 2.3, -11], missao=7, secreto=True)
+    seco(40.6, 44.4, -14, -8, 0.7, c=areia, tex='areia', base=FUNDO)
+    f.add('raio', p=[42.5, 2.3, -11], missao=7, secreto=True)
     # barranco do outro lado: cupinzeiros e tuiuiús
     for i, (x, z, h) in enumerate([(52, 10, 1.7), (55, -5, 1.2), (53, -25, 1.7), (57, 30, 1.4)]):
         f.add('cyl', p=[x, 0, z], r=1.0, rTop=0.45, h=h, c='#b45309', lados=7)

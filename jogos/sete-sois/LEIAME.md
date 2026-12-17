@@ -35,7 +35,7 @@ Teclado: WASD move, Espaço pula, Shift agacha, J ou clique ginga, mouse ou seta
 Q recentra, Z troca o zoom, E fala, Esc pausa, F1 abre a depuração (voar, ver colisões, pular de fase).
 Controle (Gamepad API) e toque (joystick virtual e botões) também funcionam.
 
-## Situação (Fase A, Fase B enxuta, Rio de Janeiro, Carnaval, Lençóis Maranhenses e Cataratas do Iguaçu)
+## Situação (Fase A, Fase B enxuta, Rio de Janeiro, Carnaval, Lençóis Maranhenses, Cataratas do Iguaçu e Pantanal)
 
 Feito:
 - Movimento completo do Tico, com teste automático em 60 Hz: pulo de altura variável (2,0 m cheio, 0,5 m toque),
@@ -89,7 +89,20 @@ Feito:
   A água tem correnteza: no rio de cima ela puxa para as quedas (cair nelas leva ao cânion sem machucar),
   na Garganta e no cânion ela leva para a margem. Quati que rouba até 3 moedas e foge; a cada pouco ele para
   e olha para trás, e pisão ou ginga devolvem as moedas. Trilha original de chamamé (sanfona em terças).
-- Inimigos: caranguejo, Caranguejo-Rei, Boneco Gigante, Serpente das Dunas, M'Boi, quati, sapo-cururu, marimbondo, assombração cinza, Saci (rouba o boné). Curupira é aliado.
+- Pantanal completo com 7 missões (o painel no hub abre com 30 Raios): campo alagado com água rasa por toda
+  parte (dá para andar), corixos e baía fundos (tem que nadar), fazenda de palafita, a Transpantaneira com
+  ponte de madeira, capões de mata, rio com porto dos dois lados e a chalana que vai e volta.
+  1. O Ninho do Tuiuiú: pela estrada até o capão da piúva e galho a galho até o ninho no alto.
+  2. Corrida na Transpantaneira: contra o Zé, o peão, da fazenda até a chegada no capão.
+  3. Vitórias-Régias da Baía: pulando de folha em folha (elas afundam um pouco) até o capão alto.
+  4. O Minhocão do Pantanal: chefe da lenda que a Dona Rosa conta. Some num buraco, cava por baixo da ilha
+     (a lama borbulha onde ele vai sair) e aparece em outra toca. Anel azul é cuspe de lama, anel vermelho é
+     o bote; depois do bote fica tonto: pisão na cabeça.
+  5. Oito Fitinhas no Pantanal (uma embaixo da ponte, uma no fundo da baía, uma na caixa-d'água da fazenda).
+  6. Cem Moedas do Pantanal. 7. Segredo: a prainha no meio do rio, só alcançada pulando da chalana.
+  Jacaré que boia na água, persegue de perto e dá bocada; pisão na cabeça vale 3 moedas.
+  Trilha original de cururu (viola dedilhada, tambor e chocalho).
+- Inimigos: caranguejo, Caranguejo-Rei, Boneco Gigante, Serpente das Dunas, M'Boi, Minhocão, quati, jacaré, sapo-cururu, marimbondo, assombração cinza, Saci (rouba o boné). Curupira é aliado.
 - Poderes: pipa (planar) e berimbau dourado. Vida extra: cocar dourado.
 - HUD de sol com 8 pedaços, moedas, Raios, vidas, fitinhas, fôlego, barra do chefe e dicas do Juba.
 - Visual: céu em degradê com sol, nuvens fofas que andam devagar, água com brilho, tufos de capim e florzinhas
@@ -99,7 +112,7 @@ Feito:
   créditos e menu de depuração.
 
 Falta:
-- As fases depois das Cataratas e as fases bônus (os painéis já estão no hub, marcados "Em construção").
+- As fases depois do Pantanal e as fases bônus (os painéis já estão no hub, marcados "Em construção").
 - Boitatá, os três encontros com a Cuca, o castelo e a festa do final.
 - Poderes Chinelo de Ferro e Abadá Fantasma; Iara, Boto, Mula sem cabeça, Capelobo e morcegos.
 - Porão do casarão, câmeras fixas usadas nas salas (o sistema existe, nenhuma fase usa ainda).
