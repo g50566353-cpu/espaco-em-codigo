@@ -56,7 +56,7 @@ Feito:
   5. Oito Fitinhas na Orla. 6. Cem Moedas do Calçadão. 7. Segredo: pular do bondinho na pedra no meio do caminho.
   Praia, mar, calçadão com ondas pretas e brancas, quiosques, coqueiros, guarda-sóis que são camas elásticas
   (segurar o pulo joga mais alto), morro com casinhas coloridas em terraços e samba original na trilha.
-- Carnaval completo com 7 missões (o painel no hub abre com 8 Raios): carnaval de rua com praça do coreto,
+- Carnaval completo com 7 missões (o painel no hub abre com 6 Raios): carnaval de rua com praça do coreto,
   avenida, casario colorido, ladeira até o Alto da Sé e o Largo do Boneco Gigante.
   1. Topo do Alto da Sé: subir a ladeira e a torre do sino pelos degraus de madeira em volta dela.
   2. Corrida do Passista: do pé da ladeira até a porta da igreja lá no alto.

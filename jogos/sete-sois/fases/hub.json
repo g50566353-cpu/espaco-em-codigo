@@ -1146,7 +1146,7 @@
    "yaw": 0,
    "fase": "carnaval",
    "titulo": "Carnaval",
-   "precisa": 8,
+   "precisa": 6,
    "icone": "🎭",
    "emBreve": false,
    "w": 2.8,
