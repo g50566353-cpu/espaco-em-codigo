@@ -77,7 +77,7 @@ Feito:
   7. Segredo: a Lagoa Escondida atrás da duna do oeste, funda, com o Raio lá no fundo.
   Dá para mergulhar em todas as lagoas e sair pela prainha ou agarrando a beirada. Boi-bumbá na vila e
   trilha original de bumba-meu-boi (zabumba, caixa e pandeiro).
-- Cataratas do Iguaçu completo com 7 missões (o painel no hub abre com 20 Raios): rio largo em cima, cânion
+- Cataratas do Iguaçu completo com 7 missões (o painel no hub abre com 18 Raios): rio largo em cima, cânion
   lá embaixo com cachoeiras em fila, a Garganta do Diabo, hotel cor-de-rosa, trilha, elevador e barco.
   1. Passarela da Garganta: descer ao cânion (trilha ou elevador) e ir pela passarela de baixo até o mirante.
   2. Corrida na Trilha: contra a Potira, da margem do cânion trilha acima até a chegada.
