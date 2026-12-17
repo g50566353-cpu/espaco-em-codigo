@@ -35,7 +35,7 @@ Teclado: WASD move, Espaço pula, Shift agacha, J ou clique ginga, mouse ou seta
 Q recentra, Z troca o zoom, E fala, Esc pausa, F1 abre a depuração (voar, ver colisões, pular de fase).
 Controle (Gamepad API) e toque (joystick virtual e botões) também funcionam.
 
-## Situação (Fase A, Fase B enxuta, Rio de Janeiro, Carnaval, Lençóis Maranhenses, Cataratas do Iguaçu, Pantanal e Sertão e Caatinga)
+## Situação (Fase A, Fase B enxuta, Rio de Janeiro, Carnaval, Lençóis Maranhenses, Cataratas do Iguaçu, Pantanal, Sertão e Caatinga e o Castelo da Cuca: o jogo tem começo, meio e fim)
 
 Feito:
 - Movimento completo do Tico, com teste automático em 60 Hz: pulo de altura variável (2,0 m cheio, 0,5 m toque),
@@ -117,7 +117,19 @@ Feito:
      redemoinho que mora embaixo de uma fenda.
   Calango que fica fazendo flexão e dispara em corridinhas. Trilha original de xaxado (zabumba, triângulo,
   a pisada das alpercatas e pífano).
-- Inimigos: caranguejo, Caranguejo-Rei, Boneco Gigante, Serpente das Dunas, M'Boi, Minhocão, Mula sem Cabeça, quati, jacaré, calango, sapo-cururu, marimbondo, assombração cinza, Saci (rouba o boné). Curupira é aliado.
+- Castelo da Cuca, a última fase (o painel no fim do corredor do hub abre com 42 Raios; há 50 nas outras fases):
+  ilha de pedra no céu roxo, ponte que anda sobre o abismo, jardim com cercas de espinho, muralha e o pátio da Cuca.
+  1. As Muralhas do Castelo: guarda-chuva elástico da bruxa, elevador, vento roxo de feitiço (o redemoinho)
+     até o alto da muralha e a torrinha com o Raio.
+  2. A Cuca (chefe final, começa na porta do pátio): voa em roda, joga poções (anel vermelho no chão onde
+     cada uma cai), depois mira com um anel grande que segue o Tico e trava meio segundo antes do mergulho.
+     No mergulho ela crava a vassoura no chão e fica tonta: pulo na cabeça. A cada golpe fica mais rápida,
+     joga mais poções e chama dois sapos.
+  O Raio da Cuca leva ao final: cordel com xilogravuras (a Cuca foge, os Sete Sóis voltam, a festa),
+  créditos e a volta ao casarão em festa (bandeirinhas, fogueira, trilha de baião e falas novas dos moradores).
+  O save guarda `zerou`; o baú mostra "🏆 zerado". Vencer a Cuca de novo volta ao casarão sem repetir o final.
+  Trilhas originais: castelo (modo frígio, lento) e festa (baião).
+- Inimigos: caranguejo, Caranguejo-Rei, Boneco Gigante, Serpente das Dunas, M'Boi, Minhocão, Mula sem Cabeça, Cuca, quati, jacaré, calango, sapo-cururu, marimbondo, assombração cinza, Saci (rouba o boné). Curupira é aliado.
 - Poderes: pipa (planar) e berimbau dourado. Vida extra: cocar dourado.
 - HUD de sol com 8 pedaços, moedas, Raios, vidas, fitinhas, fôlego, barra do chefe e dicas do Juba.
 - Visual: céu em degradê com sol, nuvens fofas que andam devagar, água com brilho, tufos de capim e florzinhas
@@ -127,8 +139,8 @@ Feito:
   créditos e menu de depuração.
 
 Falta:
-- As fases depois do Sertão (Fernando de Noronha, Brasília e Serra Gaúcha) e as fases bônus (os painéis já estão no hub, marcados "Em construção").
-- Boitatá, os três encontros com a Cuca, o castelo e a festa do final.
+- Ficaram de fora do plano original, para fechar o jogo: Fernando de Noronha, Brasília, Serra Gaúcha, as fases
+  bônus, o Boitatá e os encontros com a Cuca antes do castelo (os painéis "Em construção" saíram do hub).
 - Poderes Chinelo de Ferro e Abadá Fantasma; Iara, Boto, Mula sem cabeça, Capelobo e morcegos.
 - Porão do casarão, câmeras fixas usadas nas salas (o sistema existe, nenhuma fase usa ainda).
 - Otimização para celular: a geometria estática lisa, os Raios, as fitinhas e as árvores já são juntados;

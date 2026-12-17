@@ -1390,6 +1390,10 @@
     "Ô, meu filho! A Cuca levou os Sete Sóis e o casarão ficou cinzento.",
     "Cada Raio de Sol que você trouxer devolve um pouco de cor pra cá.",
     "Os painéis de azulejo na frente da igreja são as portas: à esquerda a Sala de Treino, à direita a Floresta Amazônica!"
+   ],
+   "falaZerou": [
+    "Ô, meu filho, que festa! Os Sete Sóis voltaram e o casarão nunca foi tão colorido.",
+    "Pega uma cocada e vai dançar perto da fogueira. Hoje a festa é sua!"
    ]
   },
   {
@@ -1408,6 +1412,10 @@
     "Faz tempo que o sino não toca... a torre ficou alta demais pra mim.",
     "Dizem que quem sobe na torre vê umas moedas brilhando lá no alto.",
     "Usa os degraus de madeira na frente do casarão amarelo, menino: sobem até o telhado e de lá até a torre."
+   ],
+   "falaZerou": [
+    "Escuta o sino! Voltei a tocar desde que os Sete Sóis voltaram.",
+    "Pode subir na torre quando quiser: lá de cima dá pra ver as bandeirinhas todas."
    ]
   },
   {
@@ -1425,6 +1433,10 @@
    "fala": [
     "Sabia que dá pra pular três vezes seguidas? Pula de novo logo que encostar no chão!",
     "E agachando parado e pulando sai um mortal pra trás!"
+   ],
+   "falaZerou": [
+    "Tico, você venceu a Cuca! Eu vi tudo lá do Castelo, quer dizer, me contaram!",
+    "Agora vamos dançar quadrilha em volta da fogueira?"
    ]
   },
   {
@@ -1443,6 +1455,10 @@
     "Esse portão só abre pra quem trouxer um Raio de Sol.",
     "Do outro lado ficam os painéis das regiões do Brasil: a Amazônia, o Rio de Janeiro, o Carnaval, os Lençóis Maranhenses, as Cataratas do Iguaçu, o Pantanal e o Sertão já estão abertos.",
     "Lá no fim do corredor fica a porta do Castelo da Cuca. Só entra quem tiver 42 Raios de Sol. É lá que ela guarda os Sete Sóis!"
+   ],
+   "falaZerou": [
+    "Nunca vi o casarão tão bonito! Obrigado, Tico.",
+    "Ainda tem Raio de Sol escondido nas fases. Quem quiser juntar todos, os portões continuam abertos."
    ]
   },
   {

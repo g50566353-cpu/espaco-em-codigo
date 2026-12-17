@@ -157,13 +157,17 @@ def hub():
     # moradores
     f.add('npc', kind='baiana', nome='Dona Benedita', p=[4, 0, 6], yaw=PI, roupa='#ffffff', lenco='#ffffff', pele='#6b4226',
           fala=['Ô, meu filho! A Cuca levou os Sete Sóis e o casarão ficou cinzento.', 'Cada Raio de Sol que você trouxer devolve um pouco de cor pra cá.',
-                'Os painéis de azulejo na frente da igreja são as portas: à esquerda a Sala de Treino, à direita a Floresta Amazônica!'])
+                'Os painéis de azulejo na frente da igreja são as portas: à esquerda a Sala de Treino, à direita a Floresta Amazônica!'],
+          falaZerou=['Ô, meu filho, que festa! Os Sete Sóis voltaram e o casarão nunca foi tão colorido.', 'Pega uma cocada e vai dançar perto da fogueira. Hoje a festa é sua!'])
     f.add('npc', kind='sineiro', nome='Seu Tonho, o sineiro', p=[10, 0, -18], yaw=PI, roupa='#3b5bdb', chapeu='#5b3a1a',
-          fala=['Faz tempo que o sino não toca... a torre ficou alta demais pra mim.', 'Dizem que quem sobe na torre vê umas moedas brilhando lá no alto.', 'Usa os degraus de madeira na frente do casarão amarelo, menino: sobem até o telhado e de lá até a torre.'])
+          fala=['Faz tempo que o sino não toca... a torre ficou alta demais pra mim.', 'Dizem que quem sobe na torre vê umas moedas brilhando lá no alto.', 'Usa os degraus de madeira na frente do casarão amarelo, menino: sobem até o telhado e de lá até a torre.'],
+          falaZerou=['Escuta o sino! Voltei a tocar desde que os Sete Sóis voltaram.', 'Pode subir na torre quando quiser: lá de cima dá pra ver as bandeirinhas todas.'])
     f.add('npc', kind='menina', nome='Luana', p=[-6, 0, 10], yaw=PI / 2, roupa='#22c55e', pele='#a5673f',
-          fala=['Sabia que dá pra pular três vezes seguidas? Pula de novo logo que encostar no chão!', 'E agachando parado e pulando sai um mortal pra trás!'])
+          fala=['Sabia que dá pra pular três vezes seguidas? Pula de novo logo que encostar no chão!', 'E agachando parado e pulando sai um mortal pra trás!'],
+          falaZerou=['Tico, você venceu a Cuca! Eu vi tudo lá do Castelo, quer dizer, me contaram!', 'Agora vamos dançar quadrilha em volta da fogueira?'])
     f.add('npc', kind='guarda', nome='Guarda do Portão', p=[19.5, 0, -3], yaw=-PI / 2, roupa='#7a5230', chapeu='#1f2937',
-          fala=['Esse portão só abre pra quem trouxer um Raio de Sol.', 'Do outro lado ficam os painéis das regiões do Brasil: a Amazônia, o Rio de Janeiro, o Carnaval, os Lençóis Maranhenses, as Cataratas do Iguaçu, o Pantanal e o Sertão já estão abertos.', 'Lá no fim do corredor fica a porta do Castelo da Cuca. Só entra quem tiver %d Raios de Sol. É lá que ela guarda os Sete Sóis!' % CASTELO_PRECISA])
+          fala=['Esse portão só abre pra quem trouxer um Raio de Sol.', 'Do outro lado ficam os painéis das regiões do Brasil: a Amazônia, o Rio de Janeiro, o Carnaval, os Lençóis Maranhenses, as Cataratas do Iguaçu, o Pantanal e o Sertão já estão abertos.', 'Lá no fim do corredor fica a porta do Castelo da Cuca. Só entra quem tiver %d Raios de Sol. É lá que ela guarda os Sete Sóis!' % CASTELO_PRECISA],
+          falaZerou=['Nunca vi o casarão tão bonito! Obrigado, Tico.', 'Ainda tem Raio de Sol escondido nas fases. Quem quiser juntar todos, os portões continuam abertos.'])
     # limites invisíveis
     for p, s in [([0, 10, 27], [60, 30, 1]), ([0, 10, -31], [60, 30, 1]), ([-27, 10, 0], [1, 30, 60]), ([47, 10, 0], [1, 30, 20])]:
         f.box(p, s, '#000', invis=True, noCam=True)
@@ -1870,7 +1874,8 @@ def castelo():
     f.add('placa', p=[-4, 0, 23], texto='Castelo da Cuca\nEntrada proibida!', yaw=PI)
     f.add('linhaMoedas', a=[0, 0.6, 32], b=[0, 0.6, 24], n=5)
     # --- ponte que anda sobre o abismo ---
-    f.add('mover', p=[0, -0.25, 17.5], s=[3, 0.5, 3], c='#7c3aed', path=[[0, -0.25, 17.5], [0, -0.25, 7.5]], vel=2.6, espera=1.2)
+    # as pontas do caminho encostam nas duas beiradas: dá para entrar e sair andando, sem vão
+    f.add('mover', p=[0, -0.25, 18.4], s=[3, 0.5, 3], c='#7c3aed', path=[[0, -0.25, 18.4], [0, -0.25, 7.6]], vel=2.6, espera=1.4)
     f.add('linhaMoedas', a=[0, 1.2, 16], b=[0, 1.2, 9], n=4)
     # --- jardim de espinhos (pátio de baixo) ---
     f.blk(-12, 12, -6, 0, -14, 6, pedra, tex='pedra', tile=3)
@@ -1894,11 +1899,12 @@ def castelo():
     f.blk(-14, 14, 0, TOPO, -20, -14, pedra2, tex='pedra', tile=3)
     for x in range(-13, 14, 3):   # ameias
         f.blk(x - 0.6, x + 0.6, TOPO, TOPO + 1.0, -20, -19.4, pedra2, tex='pedra', noCam=True)
-    f.add('guardasol', p=[-6, 0, -9.5], h=2.3, r=1.4, cores=['#581c87', '#1f2937'])
-    f.blk(-12, -4, 0, 4.5, -14, -12, pedra, tex='pedra')            # beirada A
-    f.add('mover', p=[-2, 4.25, -13], s=[2.5, 0.5, 2.5], c='#a3e635', path=[[-2, 4.25, -13], [-2, 9.25, -13]], vel=1.8, espera=1.4)
+    # baixo o bastante para um pulo simples (topo 1,65 m) e forte o bastante para chegar à beirada A mesmo soltando o pulo
+    f.add('guardasol', p=[-6, 0, -9.5], h=1.5, r=1.4, mola=17, cores=['#581c87', '#1f2937'])
+    f.blk(-12, -4, 0, 3.6, -14, -12, pedra, tex='pedra')            # beirada A
+    f.add('mover', p=[-2, 3.35, -13], s=[2.5, 0.5, 2.5], c='#a3e635', path=[[-2, 3.35, -13], [-2, 9.25, -13]], vel=1.8, espera=1.4)
     f.blk(0.5, 12, 0, 9.5, -14, -12, pedra, tex='pedra')            # beirada B
-    f.add('linhaMoedas', a=[-11, 5.1, -13], b=[-5, 5.1, -13], n=4)
+    f.add('linhaMoedas', a=[-11, 4.2, -13], b=[-5, 4.2, -13], n=4)
     f.add('linhaMoedas', a=[2, 10.1, -13], b=[8, 10.1, -13], n=4)
     f.add('redemoinho', p=[10.5, 9.5, -12.8], r=1.2, h=6.5, sobe=9, saida=[0, -1], c='#c084fc')
     # torrinha no alto da muralha com o Raio da missão 1
