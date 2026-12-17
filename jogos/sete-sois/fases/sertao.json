@@ -8,9 +8,9 @@
  "sol": "#fff0c8",
  "chaoLuz": "#a0784a",
  "inicio": [
-  -4,
+  -3,
   0.1,
-  40
+  35
  ],
  "inicioYaw": 3.141592653589793,
  "killY": -16,
@@ -51,7 +51,7 @@
   {
    "nome": "Oito Fitinhas do Sertão",
    "tipo": "fitas",
-   "dica": "Ache as 8 fitinhas: na serra, no fundo do açude, no telhado da igreja, numa beirada do paredão, no catavento, numa pedra do terreiro, na casa de farinha e no alto do lajedo."
+   "dica": "Ache as 8 fitinhas: na serra, no fundo do açude, no telhado da igreja, numa beirada do paredão, no catavento, no portão do terreiro, na casa de farinha e no alto do lajedo."
   },
   {
    "nome": "Cem Moedas do Sertão",
@@ -854,6 +854,20 @@
    "c": "#e5e7eb",
    "semColisao": true,
    "yaw": 0
+  },
+  {
+   "t": "box",
+   "p": [
+    20.7,
+    0.75,
+    41
+   ],
+   "s": [
+    1.5,
+    1.5,
+    1.5
+   ],
+   "c": "#8b5e34"
   },
   {
    "t": "box",
@@ -2130,8 +2144,8 @@
     6
    ],
    "c": "#a8896a",
-   "tex": "pedra",
-   "tile": 2
+   "tex": "rocha",
+   "tile": 3
   },
   {
    "t": "box",
@@ -2146,8 +2160,8 @@
     3.0
    ],
    "c": "#a8896a",
-   "tex": "pedra",
-   "tile": 2
+   "tex": "rocha",
+   "tile": 3
   },
   {
    "t": "box",
@@ -2162,8 +2176,8 @@
     2
    ],
    "c": "#a8896a",
-   "tex": "pedra",
-   "tile": 2
+   "tex": "rocha",
+   "tile": 3
   },
   {
    "t": "fita",
@@ -2176,14 +2190,14 @@
   {
    "t": "linhaMoedas",
    "a": [
-    -24,
+    -24.5,
     2.2,
-    -19.5
+    -19
    ],
    "b": [
-    -22,
+    -23.5,
     3.6,
-    -21.5
+    -21
    ],
    "n": 2
   },
@@ -2192,12 +2206,60 @@
    "p": [
     -40.0,
     -0.6,
-    6.5
+    4.5
    ],
    "s": [
     12,
     1.2,
-    5
+    1
+   ],
+   "c": "#c79a5f",
+   "tex": "areia",
+   "tile": 4
+  },
+  {
+   "t": "box",
+   "p": [
+    -41.5,
+    -0.6,
+    6.0
+   ],
+   "s": [
+    9,
+    1.2,
+    2
+   ],
+   "c": "#c79a5f",
+   "tex": "areia",
+   "tile": 4
+  },
+  {
+   "t": "box",
+   "p": [
+    -34.5,
+    -0.6,
+    6.0
+   ],
+   "s": [
+    1,
+    1.2,
+    2
+   ],
+   "c": "#c79a5f",
+   "tex": "areia",
+   "tile": 4
+  },
+  {
+   "t": "box",
+   "p": [
+    -40.0,
+    -0.6,
+    8.0
+   ],
+   "s": [
+    12,
+    1.2,
+    2
    ],
    "c": "#c79a5f",
    "tex": "areia",
@@ -2264,8 +2326,8 @@
     12
    ],
    "c": "#6b5640",
-   "tex": "pedra",
-   "tile": 2
+   "tex": "rocha",
+   "tile": 3
   },
   {
    "t": "box",
@@ -2280,8 +2342,8 @@
     12
    ],
    "c": "#7a6148",
-   "tex": "pedra",
-   "tile": 2
+   "tex": "rocha",
+   "tile": 3
   },
   {
    "t": "box",
@@ -2296,8 +2358,8 @@
     12
    ],
    "c": "#7a6148",
-   "tex": "pedra",
-   "tile": 2
+   "tex": "rocha",
+   "tile": 3
   },
   {
    "t": "box",
@@ -2312,8 +2374,8 @@
     1
    ],
    "c": "#7a6148",
-   "tex": "pedra",
-   "tile": 2
+   "tex": "rocha",
+   "tile": 3
   },
   {
    "t": "box",
@@ -2328,8 +2390,8 @@
     1
    ],
    "c": "#7a6148",
-   "tex": "pedra",
-   "tile": 2
+   "tex": "rocha",
+   "tile": 3
   },
   {
    "t": "box",
@@ -2443,13 +2505,43 @@
   {
    "t": "redemoinho",
    "p": [
-    -40,
+    -36,
     -8,
-    10
+    6
    ],
    "r": 0.95,
    "h": 8.8,
    "sobe": 9
+  },
+  {
+   "t": "pedra",
+   "p": [
+    -37.6,
+    0.2,
+    4.6
+   ],
+   "r": 0.6,
+   "c": "#8f7357"
+  },
+  {
+   "t": "pedra",
+   "p": [
+    -34.3,
+    0.2,
+    7.5
+   ],
+   "r": 0.5,
+   "c": "#8f7357"
+  },
+  {
+   "t": "pedra",
+   "p": [
+    -34.6,
+    0.2,
+    4.4
+   ],
+   "r": 0.45,
+   "c": "#8f7357"
   },
   {
    "t": "box",
@@ -2484,7 +2576,7 @@
    "t": "raio",
    "p": [
     -44,
-    -5.8,
+    -6.4,
     6
    ],
    "missao": 7,
@@ -2511,9 +2603,9 @@
    "rTop": 4.2,
    "h": 16,
    "c": "#a8896a",
-   "tex": "pedra",
+   "tex": "rocha",
    "lados": 9,
-   "tile": 3
+   "tile": 4
   },
   {
    "t": "box",
@@ -2528,8 +2620,8 @@
     2.4
    ],
    "c": "#8f7357",
-   "tex": "pedra",
-   "tile": 2
+   "tex": "rocha",
+   "tile": 3
   },
   {
    "t": "box",
@@ -2544,8 +2636,8 @@
     2.4
    ],
    "c": "#8f7357",
-   "tex": "pedra",
-   "tile": 2
+   "tex": "rocha",
+   "tile": 3
   },
   {
    "t": "linhaMoedas",
@@ -2574,8 +2666,8 @@
     2.4
    ],
    "c": "#8f7357",
-   "tex": "pedra",
-   "tile": 2
+   "tex": "rocha",
+   "tile": 3
   },
   {
    "t": "box",
@@ -2590,8 +2682,8 @@
     2.4
    ],
    "c": "#8f7357",
-   "tex": "pedra",
-   "tile": 2
+   "tex": "rocha",
+   "tile": 3
   },
   {
    "t": "linhaMoedas",
@@ -2620,8 +2712,8 @@
     2.4
    ],
    "c": "#8f7357",
-   "tex": "pedra",
-   "tile": 2
+   "tex": "rocha",
+   "tile": 3
   },
   {
    "t": "fita",
@@ -2644,8 +2736,8 @@
     2.4
    ],
    "c": "#8f7357",
-   "tex": "pedra",
-   "tile": 2
+   "tex": "rocha",
+   "tile": 3
   },
   {
    "t": "linhaMoedas",
@@ -2674,8 +2766,8 @@
     2.4
    ],
    "c": "#8f7357",
-   "tex": "pedra",
-   "tile": 2
+   "tex": "rocha",
+   "tile": 3
   },
   {
    "t": "box",
@@ -2690,8 +2782,8 @@
     2.4
    ],
    "c": "#8f7357",
-   "tex": "pedra",
-   "tile": 2
+   "tex": "rocha",
+   "tile": 3
   },
   {
    "t": "linhaMoedas",
@@ -2720,8 +2812,8 @@
     2.4
    ],
    "c": "#8f7357",
-   "tex": "pedra",
-   "tile": 2
+   "tex": "rocha",
+   "tile": 3
   },
   {
    "t": "box",
@@ -2815,8 +2907,8 @@
     20
    ],
    "c": "#a8896a",
-   "tex": "pedra",
-   "tile": 3
+   "tex": "rocha",
+   "tile": 5
   },
   {
    "t": "box",
@@ -2831,8 +2923,8 @@
     2.5
    ],
    "c": "#8f7357",
-   "tex": "pedra",
-   "tile": 2
+   "tex": "rocha",
+   "tile": 3
   },
   {
    "t": "box",
@@ -2847,8 +2939,8 @@
     2.5
    ],
    "c": "#8f7357",
-   "tex": "pedra",
-   "tile": 2
+   "tex": "rocha",
+   "tile": 3
   },
   {
    "t": "redemoinho",
@@ -2946,8 +3038,8 @@
     3
    ],
    "c": "#8f7357",
-   "tex": "pedra",
-   "tile": 2
+   "tex": "rocha",
+   "tile": 3
   },
   {
    "t": "box",
@@ -2962,8 +3054,8 @@
     3.5
    ],
    "c": "#8f7357",
-   "tex": "pedra",
-   "tile": 2
+   "tex": "rocha",
+   "tile": 3
   },
   {
    "t": "box",
@@ -3324,7 +3416,7 @@
    "rTop": 1.0,
    "h": 2.4,
    "c": "#8f7357",
-   "tex": "pedra",
+   "tex": "rocha",
    "lados": 7
   },
   {
@@ -3338,7 +3430,7 @@
    "rTop": 1.0,
    "h": 2.4,
    "c": "#8f7357",
-   "tex": "pedra",
+   "tex": "rocha",
    "lados": 7
   },
   {
@@ -3352,7 +3444,7 @@
    "rTop": 1.0,
    "h": 2.4,
    "c": "#8f7357",
-   "tex": "pedra",
+   "tex": "rocha",
    "lados": 7
   },
   {
@@ -3366,7 +3458,7 @@
    "rTop": 1.0,
    "h": 2.4,
    "c": "#8f7357",
-   "tex": "pedra",
+   "tex": "rocha",
    "lados": 7
   },
   {
@@ -3418,11 +3510,43 @@
    "aparece": "chefe"
   },
   {
+   "t": "box",
+   "p": [
+    29.7,
+    1.6,
+    -3.45
+   ],
+   "s": [
+    0.9,
+    2.6,
+    0.9
+   ],
+   "c": "#8f7357",
+   "tex": "rocha",
+   "tile": 2
+  },
+  {
+   "t": "box",
+   "p": [
+    29.7,
+    1.6,
+    3.45
+   ],
+   "s": [
+    0.9,
+    2.6,
+    0.9
+   ],
+   "c": "#8f7357",
+   "tex": "rocha",
+   "tile": 2
+  },
+  {
    "t": "fita",
    "p": [
-    46.5,
-    3.5,
-    4.5
+    29.7,
+    3.7,
+    3.45
    ]
   },
   {

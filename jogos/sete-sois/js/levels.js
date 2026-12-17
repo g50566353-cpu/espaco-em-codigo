@@ -434,12 +434,14 @@ export class Levels {
       rd.t += dt;
       rd.aneis.forEach((m, i) => { m.rotation.y = rd.t * (5 + i * 0.6); m.position.x = Math.sin(rd.t * 1.7 + i * 0.7) * 0.12 * i; m.position.z = Math.cos(rd.t * 1.3 + i * 0.9) * 0.12 * i; });
       const p = pl.pos, d = Math.hypot(p.x - rd.x, p.z - rd.z);
-      const dentro = d < rd.r && p.y > rd.y - 0.4 && p.y < rd.y + rd.h;
+      // só pega quem está no chão ou subindo: quem cai de cima atravessa a coluna e entra pelo pé, como no chão
+      const dentro = d < rd.r && p.y > rd.y - 0.4 && p.y < rd.y + rd.h && (pl.state === 'ground' || pl.vel.y > -3 || rd.dentro);
       if (dentro) {
         if (pl.sopro(rd.sobe) && !rd.dentro) g.emit('sopro');
-        // gira o Tico de leve em volta do eixo
+        // gira o Tico de leve em volta do eixo, freia quem entra correndo e puxa para o meio (sem isso ele atravessava a coluna e caía do outro lado)
         const ang = Math.atan2(p.z - rd.z, p.x - rd.x) + dt * 1.2;
         p.x = rd.x + Math.cos(ang) * d; p.z = rd.z + Math.sin(ang) * d;
+        if (p.y < rd.y + rd.h - 1.2) { const fr = Math.max(0, 1 - dt * 5); pl.vel.x = pl.vel.x * fr + (rd.x - p.x) * dt * 8; pl.vel.z = pl.vel.z * fr + (rd.z - p.z) * dt * 8; }
       }
       rd.dentro = dentro;
       if (Math.floor(rd.t * 3) !== Math.floor((rd.t - dt) * 3)) g.puff({ x: rd.x + (Math.random() - 0.5) * rd.r, y: rd.y + 0.2, z: rd.z + (Math.random() - 0.5) * rd.r }, 0xd9b77a, 2, 1.5);

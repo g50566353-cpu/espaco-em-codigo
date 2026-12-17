@@ -33,6 +33,15 @@ export const TEX = {
     for (let y = 0; y < s; y += 16) for (let x = (y / 16) % 2 ? -8 : 0; x < s; x += 16) { g.strokeRect(x + 1, y + 1, 14, 14); }
     noise(g, s, 'rgba(0,0,0,0)', 0.15, 200);
   }),
+  rocha: () => canvasTex('rocha', 128, (g, s) => {
+    // rocha do sertão: camadas deitadas de arenito, rachaduras e manchas
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, s, s);
+    let y = 0;
+    while (y < s) { const h = 6 + Math.random() * 14; g.fillStyle = `rgba(${Math.random() < 0.5 ? '120,70,30' : '0,0,0'},${0.04 + Math.random() * 0.1})`; g.fillRect(0, y, s, h); g.fillStyle = 'rgba(0,0,0,0.16)'; g.fillRect(0, y, s, 1); y += h; }
+    g.strokeStyle = 'rgba(0,0,0,0.22)'; g.lineWidth = 1;
+    for (let i = 0; i < 10; i++) { let x = Math.random() * s, yy = Math.random() * s; g.beginPath(); g.moveTo(x, yy); for (let k = 0; k < 4; k++) { x += (Math.random() - 0.5) * 8; yy += 4 + Math.random() * 6; g.lineTo(x, yy); } g.stroke(); }
+    noise(g, s, 'rgba(0,0,0,0)', 0.14, 900);
+  }),
   madeira: () => canvasTex('madeira', 64, (g, s) => {
     g.fillStyle = '#ffffff'; g.fillRect(0, 0, s, s);
     for (let y = 0; y < s; y += 8) { g.fillStyle = `rgba(0,0,0,${0.08 + (y / 8 % 2) * 0.08})`; g.fillRect(0, y, s, 8); g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(0, y, s, 1); }

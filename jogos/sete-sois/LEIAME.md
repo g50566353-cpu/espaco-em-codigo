@@ -35,7 +35,7 @@ Teclado: WASD move, Espaço pula, Shift agacha, J ou clique ginga, mouse ou seta
 Q recentra, Z troca o zoom, E fala, Esc pausa, F1 abre a depuração (voar, ver colisões, pular de fase).
 Controle (Gamepad API) e toque (joystick virtual e botões) também funcionam.
 
-## Situação (Fase A, Fase B enxuta, Rio de Janeiro, Carnaval, Lençóis Maranhenses, Cataratas do Iguaçu e Pantanal)
+## Situação (Fase A, Fase B enxuta, Rio de Janeiro, Carnaval, Lençóis Maranhenses, Cataratas do Iguaçu, Pantanal e Sertão e Caatinga)
 
 Feito:
 - Movimento completo do Tico, com teste automático em 60 Hz: pulo de altura variável (2,0 m cheio, 0,5 m toque),
@@ -102,7 +102,22 @@ Feito:
   6. Cem Moedas do Pantanal. 7. Segredo: a prainha no meio do rio, só alcançada pulando da chalana.
   Jacaré que boia na água, persegue de perto e dá bocada; pisão na cabeça vale 3 moedas.
   Trilha original de cururu (viola dedilhada, tambor e chocalho).
-- Inimigos: caranguejo, Caranguejo-Rei, Boneco Gigante, Serpente das Dunas, M'Boi, Minhocão, quati, jacaré, sapo-cururu, marimbondo, assombração cinza, Saci (rouba o boné). Curupira é aliado.
+- Sertão e Caatinga completo com 7 missões (o painel no hub abre com 40 Raios): vila com igreja, feira,
+  catavento e casa de farinha, estrada de terra, caatinga cheia de mandacaru e xique-xique (os espinhos
+  machucam), a serra do cruzeiro, o cânion com o paredão, o terreiro de pedra e o açude.
+  1. O Cruzeiro da Serra: pedra a pedra em volta do morro até o cruzeiro no alto.
+  2. Corrida do Vaqueiro: contra o Chico, da saída da vila até o pé da serra.
+  3. Os Redemoinhos do Paredão: os redemoinhos de poeira levam o Tico para cima, de beirada em beirada,
+     até a toca das pinturas no alto do paredão (sem eles não dá para subir).
+  4. A Mula sem Cabeça: chefe da lenda, trota soltando fogo pelo pescoço. Quando relincha aparece a seta
+     vermelha e ela dispara em linha reta, deixando fogo no rastro; quem fica na frente de uma pedra grande
+     e pula para o lado faz ela bater e ficar tonta: pulo nas costas dela.
+  5. Oito Fitinhas do Sertão. 6. Cem Moedas do Sertão.
+  7. Segredo: a cacimba seca do cangaceiro. Quem pula nela cai numa gruta com o baú; a saída é pelo
+     redemoinho que mora embaixo de uma fenda.
+  Calango que fica fazendo flexão e dispara em corridinhas. Trilha original de xaxado (zabumba, triângulo,
+  a pisada das alpercatas e pífano).
+- Inimigos: caranguejo, Caranguejo-Rei, Boneco Gigante, Serpente das Dunas, M'Boi, Minhocão, Mula sem Cabeça, quati, jacaré, calango, sapo-cururu, marimbondo, assombração cinza, Saci (rouba o boné). Curupira é aliado.
 - Poderes: pipa (planar) e berimbau dourado. Vida extra: cocar dourado.
 - HUD de sol com 8 pedaços, moedas, Raios, vidas, fitinhas, fôlego, barra do chefe e dicas do Juba.
 - Visual: céu em degradê com sol, nuvens fofas que andam devagar, água com brilho, tufos de capim e florzinhas
@@ -112,7 +127,7 @@ Feito:
   créditos e menu de depuração.
 
 Falta:
-- As fases depois do Pantanal e as fases bônus (os painéis já estão no hub, marcados "Em construção").
+- As fases depois do Sertão (Fernando de Noronha, Brasília e Serra Gaúcha) e as fases bônus (os painéis já estão no hub, marcados "Em construção").
 - Boitatá, os três encontros com a Cuca, o castelo e a festa do final.
 - Poderes Chinelo de Ferro e Abadá Fantasma; Iara, Boto, Mula sem cabeça, Capelobo e morcegos.
 - Porão do casarão, câmeras fixas usadas nas salas (o sistema existe, nenhuma fase usa ainda).

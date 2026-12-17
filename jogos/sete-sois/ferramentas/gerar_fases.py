@@ -1587,14 +1587,14 @@ def retangulos_menos(x0, x1, z0, z1, buracos):
 
 def sertao():
     f = Fase(nome='Sertão e Caatinga', musica='sertao', ceu='#8ec5ea', neblina='#f3e3c3', fogNear=60, fogFar=210, sol='#fff0c8', chaoLuz='#a0784a',
-             inicio=[-4, 0.1, 40], inicioYaw=PI, killY=-16,
+             inicio=[-3, 0.1, 35], inicioYaw=PI, killY=-16,
              dicaInicial='O sertão! Terra seca, sol forte e a caatinga cheia de mandacaru. Cuidado com os espinhos, e dizem que a Cuca soltou a Mula sem Cabeça por aqui...',
              missoes=[
                  {'nome': 'O Cruzeiro da Serra', 'tipo': 'topo', 'dica': 'Siga a estrada de terra para o norte até a serra e suba pelas pedras, em volta do morro, até o cruzeiro lá no alto.'},
                  {'nome': 'Corrida do Vaqueiro', 'tipo': 'corrida', 'dica': 'O vaqueiro Chico está na saída da vila. Fale com ele e chegue antes dele no pé da serra!', 'inicio': [-3, 0.1, 31], 'inicioYaw': PI},
                  {'nome': 'Os Redemoinhos do Paredão', 'tipo': 'topo', 'dica': 'No cânion do nordeste, entre nos redemoinhos de poeira: eles levam o Tico pra cima, de beirada em beirada, até a toca das pinturas no alto do paredão.'},
                  {'nome': 'A Mula sem Cabeça', 'tipo': 'chefe', 'dica': 'Entre no terreiro de pedra. Quando a Mula relinchar e aparecer a seta vermelha, fique na frente de uma pedra grande e pule pro lado: ela bate e fica tonta. Aí pule nas costas dela!', 'inicio': [24, 0.1, 0], 'inicioYaw': PI / 2},
-                 {'nome': 'Oito Fitinhas do Sertão', 'tipo': 'fitas', 'dica': 'Ache as 8 fitinhas: na serra, no fundo do açude, no telhado da igreja, numa beirada do paredão, no catavento, numa pedra do terreiro, na casa de farinha e no alto do lajedo.'},
+                 {'nome': 'Oito Fitinhas do Sertão', 'tipo': 'fitas', 'dica': 'Ache as 8 fitinhas: na serra, no fundo do açude, no telhado da igreja, numa beirada do paredão, no catavento, no portão do terreiro, na casa de farinha e no alto do lajedo.'},
                  {'nome': 'Cem Moedas do Sertão', 'tipo': 'moedas', 'dica': 'Junte 100 moedas. Os calangos também deixam moeda quando o Tico pula neles!'},
                  {'nome': 'A Cacimba do Cangaceiro', 'tipo': 'segredo', 'dica': 'O Seu Januário conta que um cangaceiro escondeu um tesouro numa cacimba seca no meio da caatinga... e que um redemoinho mora lá dentro.'},
              ],
@@ -1667,6 +1667,7 @@ def sertao():
     for i in range(6):
         a = i / 6 * 2 * PI
         f.box([15 + math.cos(a) * 0.9, 7.6 + math.sin(a) * 0.9, 40.6], [0.25, 1.6, 0.05], '#e5e7eb', semColisao=True, yaw=0)
+    f.box([20.7, 0.75, 41], [1.5, 1.5, 1.5], madeira)                                # caixotes: chão -> 1,5 -> 3,0 -> plataforma (4,4)
     f.box([19.2, 0.75, 41], [1.5, 1.5, 1.5], madeira)
     f.box([19.2, 2.25, 41], [1.5, 1.5, 1.5], madeira)
     f.add('fita', p=[15, 5.2, 41])
@@ -1718,36 +1719,39 @@ def sertao():
     f.add('linhaMoedas', a=[-56, 0.8, 20], b=[-56, 0.8, -10], n=6)
     # lajedo: pedras empilhadas no meio da caatinga (fitinha no alto)
     for x0, x1, z0, z1, top in [(-25, -19, -24, -18, 1.4), (-24, -20, -23.5, -20.5, 2.8), (-23, -20.5, -23, -21, 4.2)]:
-        f.blk(x0, x1, 0, top, z0, z1, pedra, tex='pedra', tile=2)
+        f.blk(x0, x1, 0, top, z0, z1, pedra, tex='rocha', tile=3)
     f.add('fita', p=[-21.8, 5.0, -22])
-    f.add('linhaMoedas', a=[-24, 2.2, -19.5], b=[-22, 3.6, -21.5], n=2)
+    f.add('linhaMoedas', a=[-24.5, 2.2, -19], b=[-23.5, 3.6, -21], n=2)
 
     # ---------------- CACIMBA SECA E A GRUTA DO CANGACEIRO (segredo) ----------------
     gx0, gx1, gz0, gz1 = GRUTA
-    for x0, x1, z0, z1 in retangulos_menos(gx0, gx1, gz0, gz1, [(-41, -39, 9, 11)]):
+    for x0, x1, z0, z1 in retangulos_menos(gx0, gx1, gz0, gz1, [(-41, -39, 9, 11), (-37, -35, 5, 7)]):
         f.blk(x0, x1, -1.2, 0, z0, z1, terra, tex='areia', tile=4)                       # teto da gruta (o chão por cima)
-    f.blk(gx0, gx1, -10, -8, gz0, gz1, '#6b5640', tex='pedra', tile=2)                     # chão da gruta
+    f.blk(gx0, gx1, -10, -8, gz0, gz1, '#6b5640', tex='rocha', tile=3)                     # chão da gruta
     for x0, x1, z0, z1 in [(gx0, gx0 + 1, gz0, gz1), (gx1 - 1, gx1, gz0, gz1), (gx0, gx1, gz0, gz0 + 1), (gx0, gx1, gz1 - 1, gz1)]:
-        f.blk(x0, x1, -8, -1.2, z0, z1, '#7a6148', tex='pedra', tile=2)
+        f.blk(x0, x1, -8, -1.2, z0, z1, '#7a6148', tex='rocha', tile=3)
     for x0, x1, z0, z1 in [(-41.6, -38.4, 8.4, 9), (-41.6, -38.4, 11, 11.6), (-41.6, -41, 9, 11), (-39, -38.4, 9, 11)]:
         f.blk(x0, x1, 0, 0.8, z0, z1, pedra2, tex='pedra', tile=1)                     # boca da cacimba
     f.box([-40, 1.7, 8.7], [0.15, 1.8, 0.15], madeira, semColisao=True)
     f.box([-40, 1.7, 11.3], [0.15, 1.8, 0.15], madeira, semColisao=True)
     f.box([-40, 2.6, 10], [0.15, 0.15, 2.8], madeira, semColisao=True)
-    f.add('redemoinho', p=[-40, -8, 10], r=0.95, h=8.8, sobe=9)                         # sobe pela boca da cacimba
+    # a saída é pela fenda: um redemoinho mora embaixo dela e joga o Tico de volta para cima
+    f.add('redemoinho', p=[-36, -8, 6], r=0.95, h=8.8, sobe=9)
+    for x, z, r in [(-37.6, 4.6, 0.6), (-34.3, 7.5, 0.5), (-34.6, 4.4, 0.45)]:
+        f.add('pedra', p=[x, 0.2, z], r=r, c=pedra2)
     f.box([-44, -7.5, 6], [1.4, 1.0, 1.0], '#7c2d12')                                    # baú do cangaceiro
     f.box([-44, -6.95, 6], [1.45, 0.1, 1.05], '#ca8a04', semColisao=True)
-    f.add('raio', p=[-44, -5.8, 6], missao=7, secreto=True)
+    f.add('raio', p=[-44, -6.4, 6], missao=7, secreto=True)
     f.add('anelMoedas', p=[-38, -7.2, 13], r=1.4, n=5)
 
     # ---------------- SERRA DO CRUZEIRO (noroeste) ----------------
     SX, SZ = -36, -40
-    f.add('cyl', p=[SX, 0, SZ], r=5.0, rTop=4.2, h=16, c=pedra, tex='pedra', lados=9, tile=3)
+    f.add('cyl', p=[SX, 0, SZ], r=5.0, rTop=4.2, h=16, c=pedra, tex='rocha', lados=9, tile=4)
     ang = math.radians(60)
     for k in range(1, 10):
         top = 1.6 * k
         bx, bz = SX + math.cos(ang) * 6.6, SZ + math.sin(ang) * 6.6
-        f.blk(bx - 1.2, bx + 1.2, top - 1.0, top, bz - 1.2, bz + 1.2, pedra2, tex='pedra', tile=2)
+        f.blk(bx - 1.2, bx + 1.2, top - 1.0, top, bz - 1.2, bz + 1.2, pedra2, tex='rocha', tile=3)
         if k in (2, 4, 6, 8):
             f.add('linhaMoedas', a=[bx, top + 0.9, bz], b=[bx, top + 0.9, bz], n=1)
         if k == 5:
@@ -1761,9 +1765,9 @@ def sertao():
         f.add('mandacaru', p=[x, 0, z], h=4.6, bracos=3)
 
     # ---------------- CÂNION E PAREDÃO (nordeste): redemoinhos até a toca das pinturas ----------------
-    f.blk(28, 60, -6, 14, -60, -40, pedra, tex='pedra', tile=3)                          # paredão
-    f.blk(32, 38, 3.6, 4.5, -40, -37.5, pedra2, tex='pedra', tile=2)                      # beirada 1
-    f.blk(40, 48, 8.1, 9.0, -40, -37.5, pedra2, tex='pedra', tile=2)                      # beirada 2
+    f.blk(28, 60, -6, 14, -60, -40, pedra, tex='rocha', tile=5)                          # paredão
+    f.blk(32, 38, 3.6, 4.5, -40, -37.5, pedra2, tex='rocha', tile=3)                      # beirada 1
+    f.blk(40, 48, 8.1, 9.0, -40, -37.5, pedra2, tex='rocha', tile=3)                      # beirada 2
     f.add('redemoinho', p=[35, 0, -35.9], r=1.25, h=6.0, sobe=9)
     f.add('redemoinho', p=[43, 0, -35.9], r=1.25, h=10.5, sobe=9.5)
     f.add('redemoinho', p=[46.6, 9.0, -39.0], r=0.9, h=5.6, sobe=9)
@@ -1772,8 +1776,8 @@ def sertao():
     f.add('linhaMoedas', a=[41, 9.8, -38.8], b=[45, 9.8, -38.8], n=3)
     f.add('linhaMoedas', a=[35, 1.0, -30], b=[52, 1.0, -30], n=6)
     # toca das pinturas: rocha com aba por cima e os desenhos de ocre na parede
-    f.blk(46, 56, 14, 19, -59, -56, pedra2, tex='pedra', tile=2)
-    f.blk(46, 56, 18, 19, -56, -52.5, pedra2, tex='pedra', tile=2)
+    f.blk(46, 56, 14, 19, -59, -56, pedra2, tex='rocha', tile=3)
+    f.blk(46, 56, 18, 19, -56, -52.5, pedra2, tex='rocha', tile=3)
     for x, y, w, h in [(48, 15.6, 0.12, 0.8), (48, 16.2, 0.6, 0.1), (48.3, 15.1, 0.1, 0.5), (47.7, 15.1, 0.1, 0.5),          # gente
                        (50, 15.7, 1.0, 0.3), (49.6, 15.25, 0.1, 0.5), (50.4, 15.25, 0.1, 0.5), (50.6, 16.05, 0.12, 0.4),     # veado
                        (52.4, 15.6, 0.12, 0.8), (52.4, 16.2, 0.6, 0.1), (53.6, 15.9, 0.8, 0.8), (54.8, 15.4, 0.12, 0.9)]:
@@ -1790,10 +1794,13 @@ def sertao():
         f.blk(x0, x1, 0.3, 1.3, z0, z1, pedra2, tex='pedra', tile=1)
     pedras = [(37.5, -4.5), (46.5, -4.5), (37.5, 4.5), (46.5, 4.5)]
     for x, z in pedras:
-        f.add('cyl', p=[x, 0.3, z], r=1.3, rTop=1.0, h=2.4, c=pedra2, tex='pedra', lados=7)
+        f.add('cyl', p=[x, 0.3, z], r=1.3, rTop=1.0, h=2.4, c=pedra2, tex='rocha', lados=7)
     f.add('inimigo', kind='mula', p=[42, 0.3, -9], palco=[30, -12, 54, 12, 0.3], pedras=[[x, z, 1.3] for x, z in pedras])
     f.add('raio', p=[42, 1.9, 0], missao=4, aparece='chefe')
-    f.add('fita', p=[46.5, 3.5, 4.5])
+    # portão do terreiro: dois pilares de pedra; pelo muro (1,3) sobe no pilar (2,9) e pega a fitinha
+    for z in (-3.45, 3.45):
+        f.blk(29.25, 30.15, 0.3, 2.9, z - 0.45, z + 0.45, pedra2, tex='rocha', tile=2)
+    f.add('fita', p=[29.7, 3.7, 3.45])
     f.add('anelMoedas', p=[42, 1.1, 0], r=10.5, n=10)
     f.add('placa', p=[27.5, 0, -3.6], texto='Terreiro', yaw=-PI / 2)
     f.add('cocar', p=[57, 1.0, 8])
