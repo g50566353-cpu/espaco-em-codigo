@@ -1255,7 +1255,7 @@
    "yaw": -1.5707963267948966,
    "fase": "castelo",
    "titulo": "Castelo da Cuca",
-   "precisa": 42,
+   "precisa": 35,
    "icone": "🏰",
    "w": 2.8,
    "h": 3.5,
@@ -1273,7 +1273,7 @@
     0,
     3.6
    ],
-   "texto": "Castelo da Cuca\nPrecisa de 42 ☀",
+   "texto": "Castelo da Cuca\nPrecisa de 35 ☀",
    "yaw": -1.5707963267948966
   },
   {
@@ -1454,7 +1454,7 @@
    "fala": [
     "Esse portão só abre pra quem trouxer um Raio de Sol.",
     "Do outro lado ficam os painéis das regiões do Brasil: a Amazônia, o Rio de Janeiro, o Carnaval, os Lençóis Maranhenses, as Cataratas do Iguaçu, o Pantanal e o Sertão já estão abertos.",
-    "Lá no fim do corredor fica a porta do Castelo da Cuca. Só entra quem tiver 42 Raios de Sol. É lá que ela guarda os Sete Sóis!"
+    "Lá no fim do corredor fica a porta do Castelo da Cuca. Só entra quem tiver 35 Raios de Sol. É lá que ela guarda os Sete Sóis!"
    ],
    "falaZerou": [
     "Nunca vi o casarão tão bonito! Obrigado, Tico.",

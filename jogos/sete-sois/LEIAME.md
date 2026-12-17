@@ -117,7 +117,7 @@ Feito:
      redemoinho que mora embaixo de uma fenda.
   Calango que fica fazendo flexão e dispara em corridinhas. Trilha original de xaxado (zabumba, triângulo,
   a pisada das alpercatas e pífano).
-- Castelo da Cuca, a última fase (o painel no fim do corredor do hub abre com 42 Raios; há 50 nas outras fases):
+- Castelo da Cuca, a última fase (o painel no fim do corredor do hub abre com 35 Raios; há 50 nas outras fases):
   ilha de pedra no céu roxo, ponte que anda sobre o abismo, jardim com cercas de espinho, muralha e o pátio da Cuca.
   1. As Muralhas do Castelo: guarda-chuva elástico da bruxa, elevador, vento roxo de feitiço (o redemoinho)
      até o alto da muralha e a torrinha com o Raio.

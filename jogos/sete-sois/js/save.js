@@ -5,7 +5,7 @@ const OPT = 'sete-sois-opcoes';
 function safeGet(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
 function safeSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (_) { return false; } }
 
-export const PORTAS = [1, 3, 8, 12, 20, 30, 40, 42];   // 42: Castelo da Cuca
+export const PORTAS = [1, 3, 8, 12, 20, 30, 35, 40];   // 35: Castelo da Cuca, 40: Sertão
 
 export class Save {
   constructor() { this.slot = 0; this.data = null; }

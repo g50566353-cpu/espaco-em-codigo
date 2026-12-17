@@ -55,7 +55,7 @@ class Fase:
 # ======================================================================
 # HUB — casarão colonial (Ouro Preto / Pelourinho)
 # ======================================================================
-CASTELO_PRECISA = 42
+CASTELO_PRECISA = 35
 
 
 def hub():
