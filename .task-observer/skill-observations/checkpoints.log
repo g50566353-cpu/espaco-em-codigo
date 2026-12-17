@@ -237,3 +237,4 @@
 2026-12-17 Gráficos (v22, js/gfx.js): none logged — sem correção do usuário; incidente: t10/t11/t24b/t43/t67 falham igual no código anterior (testes velhos da sessão, não generaliza)
 2026-12-17 Tela deitada (v23): none logged — pedido repete o achado da observation 0010 (iOS não trava rotação), coberto por ela
 2026-12-17 Tela baixa iPhone (v24): none logged — print do usuário mostrou menu cortado na área pequena do Safari+Claude; correção de layout local, não generaliza além da observation 0010
+2026-12-17 Sete Sóis no GitHub Pages a pedido do usuário (gh-pages/sete-sois, deploy success; github.io bloqueado pelo proxy, não aberto daqui): none logged — sem correção; pedido de publicar confirmado com pergunta explícita
