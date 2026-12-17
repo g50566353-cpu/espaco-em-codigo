@@ -240,3 +240,4 @@
 2026-12-17 Sete Sóis no GitHub Pages a pedido do usuário (gh-pages/sete-sois, deploy success; github.io bloqueado pelo proxy, não aberto daqui): none logged — sem correção; pedido de publicar confirmado com pergunta explícita
 2026-12-17 14:52 [espaco-em-codigo] session-start scan: files=27 parsed=27 principles=0
 2026-12-17 17:05:43 como_microondas: none logged; correção do usuário (usar o mascote do canal de camisa azul) é preferência deste canal, aplicada no projeto, não generaliza para a skill; incidente: geração ElevenLabs interrompida pelo usuário, sem retry
+2026-12-17 18:38:01 como_microondas final: none logged; a tentativa interrompida da ElevenLabs tinha gerado o áudio (conferido no flow antes de gerar de novo, sem cobrança dupla) — caso pontual, não generaliza
