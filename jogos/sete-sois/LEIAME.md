@@ -66,7 +66,7 @@ Feito:
   7. Segredo: atravessar o casario pelos telhados até um mirante escondido.
   Trio elétrico é uma plataforma móvel que anda pela avenida (embarque no palanque; do palco dá para pular no camarote).
   Frevo original na trilha.
-- Lençóis Maranhenses completo com 7 missões (o painel no hub abre com 12 Raios): dunas brancas com lagoas
+- Lençóis Maranhenses completo com 7 missões (o painel no hub abre com 10 Raios): dunas brancas com lagoas
   de água da chuva entre elas, vila de pescadores, praia, mar e farol.
   1. Topo da Grande Duna: subir pelo lado suave; o outro lado é um escorregador até a Lagoa do Norte.
   2. Corrida até o Farol: contra o Cauã, da vila até o farol na praia, pela areia do leste.
