@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { lambert, worldUVBox, makeRaio, makeCoin, makeFita, makeCocar, makePower, tree, TEX } from './art.js';
 import { makeEnemy } from './enemies.js';
+import { addWind, addWaterShader, addRim } from './gfx.js';
 import { R } from './physics.js';
 
 // nome curto do rival de corrida, com artigo ("o Curupira", "o Kaique")
@@ -65,7 +66,7 @@ export class Levels {
     const grp = new THREE.Group(); this.group = grp; g.scene.add(grp);
     g.scene.background = new THREE.Color(data.neblina || data.ceu || '#8fd3ff'); if (g.sky) g.sky.setColors(data.ceu || '#8fd3ff', data.neblina || data.ceu || '#bfe4ff');
     g.scene.fog = new THREE.Fog(data.neblina || data.ceu || '#8fd3ff', data.fogNear || 40, data.fogFar || 140);
-    g.sun.color.set(data.sol || '#fff4d6'); g.hemi.color.set(data.ceu || '#8fd3ff'); g.hemi.groundColor.set(data.chaoLuz || '#6b5a3a');
+    g.sun.color.set(data.sol || '#fff4d6'); if (g.sky.setSun) g.sky.setSun(data.sol || '#fff4d6'); g.hemi.color.set(data.ceu || '#8fd3ff'); g.hemi.groundColor.set(data.chaoLuz || '#6b5a3a');
     W.killY = data.killY ?? -25;
     const coll = saveLevel || [];
     this.got = coll;
@@ -142,7 +143,7 @@ export class Levels {
         if (o.invis) continue;
         const mat = new THREE.MeshPhongMaterial({ color: new THREE.Color(o.c || '#2b8fd6'), specular: 0xcfe8ff, shininess: 70, transparent: true, opacity: 0.78, map: TEX.agua(), depthWrite: false });
         mat.map = mat.map.clone(); mat.map.needsUpdate = true; mat.map.repeat.set(Math.abs(x1 - x0) / 6, Math.abs(z1 - z0) / 6);
-        track(mat);
+        track(mat); addWaterShader(mat);
         const mesh = add(new THREE.Mesh(new THREE.PlaneGeometry(Math.abs(x1 - x0), Math.abs(z1 - z0)), mat));
         mesh.rotation.x = -Math.PI / 2; mesh.position.set((x0 + x1) / 2, o.y, (z0 + z1) / 2); mesh.renderOrder = 2;
         this.anim.push({ water: mat });
@@ -159,7 +160,7 @@ export class Levels {
       else if (t === 'raio') this.addRaio(o);
       else if (t === 'cocar') { const m = makeCocar(); m.position.set(...o.p); add(m); this.items.push({ type: 'vida', mesh: m, pos: new THREE.Vector3(...o.p), r: 0.8 }); }
       else if (t === 'poder') { const m = makePower(o.tipo); m.position.set(...o.p); add(m); this.items.push({ type: 'poder', kind: o.tipo, mesh: m, pos: new THREE.Vector3(...o.p), r: 0.9, respawn: 12, base: o }); }
-      else if (t === 'inimigo') { const e = makeEnemy(g, o); if (e) { this.enemies.push(e); if (e.boss) { this.boss = e; e.onDie = () => this.flag('chefe'); } } }
+      else if (t === 'inimigo') { const e = makeEnemy(g, o); if (e) { addRim(e.root, 0.4, 0xffe0c0); this.enemies.push(e); if (e.boss) { this.boss = e; e.onDie = () => this.flag('chefe'); } } }
       else if (t === 'npc') this.addNPC(o);
       else if (t === 'painel') this.addPanel(o);
       else if (t === 'gatilho') this.triggers.push({ ...o, min: o.p.map((v, i) => v - o.s[i] / 2), max: o.p.map((v, i) => v + o.s[i] / 2) });
@@ -399,6 +400,7 @@ export class Levels {
     this.game.world.addCyl(o.p[0], o.p[1], o.p[2], 0.35, o.p[1] + 1.5, { noCam: true });
     const npc = { kind: o.kind, nome: o.nome, fala: (this.zerou && o.falaZerou) || o.fala, pos: new THREE.Vector3(...o.p), mesh: g, o };
     if (o.corrida) { npc.corrida = o.corrida; npc.raceState = 'idle'; npc.home = npc.pos.clone(); }
+    addRim(g, 0.35);
     this.npcs.push(npc);
   }
 
@@ -643,14 +645,14 @@ export class Levels {
     if (!areas.length) return;
     const cobre = data.objetos.filter(o => o.t === 'box' && (o.semColisao || o.invis === undefined && o.tex !== 'grama') && !o.yaw && o.s && o.s[1] < 1.5 && o.p[1] - o.s[1] / 2 > -0.5);
     let seed = 12345; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const tot = areas.reduce((a, o) => a + o.s[0] * o.s[2], 0), N = Math.min(1600, Math.round(tot * 0.12));
+    const tot = areas.reduce((a, o) => a + o.s[0] * o.s[2], 0), baixa = this.game.opts.qualidade === 'baixa', N = Math.min(baixa ? 1200 : 2800, Math.round(tot * (baixa ? 0.1 : 0.2)));
     const geo = new THREE.ConeGeometry(0.09, 0.42, 3); geo.translate(0, 0.21, 0);
-    const mat = new THREE.MeshLambertMaterial({ flatShading: true });
+    const mat = addWind(new THREE.MeshLambertMaterial({ flatShading: true }), 0.09, 0.42);
     const im = new THREE.InstancedMesh(geo, mat, N * 3); im.receiveShadow = true;
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3(), ps = new THREE.Vector3(), col = new THREE.Color();
     const verdes = ['#4f9e32', '#5cb83a', '#3f8a2a', '#6cc444'], flores = ['#ffd23f', '#ff6fa8', '#ffffff', '#b583ff'];
     const fgeo = new THREE.IcosahedronGeometry(0.11, 0); fgeo.translate(0, 0.38, 0);
-    const fl = new THREE.InstancedMesh(fgeo, new THREE.MeshLambertMaterial({ flatShading: true, emissive: 0x222222 }), Math.ceil(N * 0.2)); let kf = 0;
+    const fl = new THREE.InstancedMesh(fgeo, addWind(new THREE.MeshLambertMaterial({ flatShading: true, emissive: 0x222222 }), 0.07, 0.45), Math.ceil(N * 0.2)); let kf = 0;
     let k = 0;
     for (let i = 0; i < N * 4 && k < N * 3 - 3; i++) {
       let r = rnd() * tot, o = areas[0]; for (const a of areas) { r -= a.s[0] * a.s[2]; if (r <= 0) { o = a; break; } }

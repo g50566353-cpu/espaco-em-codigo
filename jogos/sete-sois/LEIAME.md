@@ -22,6 +22,7 @@ Depois abra `http://localhost:8000` nesta pasta.
 | `js/camera.js` | câmera orbital com colisão, recentrar, 3 zooms e zonas de câmera fixa |
 | `js/enemies.js` | sapo-cururu, marimbondo, assombração, Saci, caranguejo e os chefes Mapinguari, Caranguejo-Rei, Boneco Gigante e Serpente das Dunas |
 | `js/levels.js` | monta a fase a partir do JSON: itens, NPCs, painéis, missões |
+| `js/gfx.js` | acabamento visual feito à mão: pós-processo (brilho, sombra de contato, raios de sol, cor), céu com nuvens, vento, chão com manchas, água com ondas, contorno de luz nos personagens |
 | `js/audio.js` | trilhas procedurais (choro, baião, samba, frevo, maracatu, bumba-meu-boi, mata) e efeitos |
 | `js/ui.js` | menus, slots, abertura em cordel, HUD, Juba, diálogo, depuração |
 | `js/save.js` | salvamento automático em localStorage, 3 slots |
@@ -135,6 +136,14 @@ Feito:
 - Visual: céu em degradê com sol, nuvens fofas que andam devagar, água com brilho, tufos de capim e florzinhas
   (um só desenho por fase), texturas mais nítidas (calçadão em pedra portuguesa), Pão de Açúcar de pedra
   arredondada com mata nas encostas e sombra macia na qualidade alta.
+- Acabamento gráfico (`js/gfx.js`, sem bibliotecas extras):
+  - média e alta: sombra de contato (SSAO) nos cantos e nos pés de tudo, brilho em volta do que brilha
+    (Raios, moedas, sol na água), correção de cor própria (mais contraste, luz quente, sombra fria),
+    vinheta e borda lisa (MSAA);
+  - só na alta: raios de sol quando a câmera olha para o sol e sombra de 4096;
+  - em todas: céu com nuvens finas que andam, capim e copas balançando ao vento, chão com manchas de cor,
+    água com ondas, reflexo do sol e beira clara (fresnel) e contorno de luz nos personagens (a poeirinha de sol fica na média e na alta);
+  - na baixa o pós-processo e a poeira desligam e o jogo desenha direto, como antes.
 - Menus, 3 slots, abertura em cordel com xilogravuras, seleção de missão, pausa, opções, roupas desbloqueáveis,
   créditos e menu de depuração.
 

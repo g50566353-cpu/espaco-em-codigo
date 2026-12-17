@@ -8,34 +8,9 @@ import { Levels } from './levels.js';
 import { Audio } from './audio.js';
 import { Save } from './save.js';
 import { UI } from './ui.js';
+import { Post, makeSky, GFX, Motes, addRim } from './gfx.js';
 
 const DT = 1 / 60;
-
-// céu em degradê (topo → horizonte, que é a cor da neblina) com um sol suave
-function makeSky() {
-  const mat = new THREE.ShaderMaterial({
-    uniforms: { top: { value: new THREE.Color('#3f8fe0') }, horizon: { value: new THREE.Color('#bfe4ff') }, sunDir: { value: new THREE.Vector3(25, 45, 18).normalize() }, sunCol: { value: new THREE.Color('#fff3c4') } },
-    vertexShader: 'varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragmentShader: `uniform vec3 top; uniform vec3 horizon; uniform vec3 sunDir; uniform vec3 sunCol; varying vec3 vDir;
-      void main(){ float h = clamp(vDir.y, -0.2, 1.0);
-        vec3 c = mix(horizon, top, pow(max(h, 0.0), 0.55));
-        float s = max(dot(normalize(vDir), sunDir), 0.0);
-        c += sunCol * (pow(s, 900.0) * 1.4 + pow(s, 12.0) * 0.18);
-        gl_FragColor = vec4(c, 1.0);
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
-      }`,
-    side: THREE.BackSide, depthWrite: false, fog: false,
-  });
-  const m = new THREE.Mesh(new THREE.SphereGeometry(320, 32, 16), mat);
-  m.renderOrder = -10; m.frustumCulled = false;
-  m.setColors = (ceu, neblina) => {
-    const hz = new THREE.Color(neblina || ceu);
-    mat.uniforms.horizon.value.copy(hz);
-    mat.uniforms.top.value.copy(new THREE.Color(ceu)).lerp(new THREE.Color('#1f5fbf'), 0.45);
-  };
-  return m;
-}
 
 class Game {
   constructor() {
@@ -43,18 +18,20 @@ class Game {
     this.opts = Save.loadOpts();
     this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: this.opts.qualidade !== 'baixa', powerPreference: 'high-performance' });
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.post = new Post(this.renderer);   // brilho, raios de sol e correção de cor (desliga na qualidade baixa)
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(60, 1, 0.1, 400);
-    this.hemi = new THREE.HemisphereLight(0x8fd3ff, 0x6b5a3a, 1.3); this.scene.add(this.hemi);
-    this.sun = new THREE.DirectionalLight(0xfff4d6, 2.0); this.sun.position.set(30, 50, 20); this.scene.add(this.sun); this.scene.add(this.sun.target);
-    this.sun.shadow.camera.left = -30; this.sun.shadow.camera.right = 30; this.sun.shadow.camera.top = 30; this.sun.shadow.camera.bottom = -30; this.sun.shadow.camera.far = 140;
+    this.hemi = new THREE.HemisphereLight(0x8fd3ff, 0x6b5a3a, 1.15); this.scene.add(this.hemi);
+    this.sun = new THREE.DirectionalLight(0xfff4d6, 2.5); this.sun.position.copy(GFX.sunDir).multiplyScalar(55); this.scene.add(this.sun); this.scene.add(this.sun.target);
+    this.sun.shadow.camera.left = -32; this.sun.shadow.camera.right = 32; this.sun.shadow.camera.top = 32; this.sun.shadow.camera.bottom = -32; this.sun.shadow.camera.far = 150;
     this.sun.shadow.bias = -0.0005; this.sun.shadow.normalBias = 0.03;
     // sem tone mapping: as cores chapadas do low-poly ficam vivas (ACES deixava tudo pastel)
     this.sky = makeSky(); this.scene.add(this.sky);
     this.world = new World();
     this.input = new Input(this.canvas);
     this.cam = new CameraRig(this.camera);
-    this.player = new Player(this.scene, this);
+    this.player = new Player(this.scene, this); addRim(this.player.root, 0.5);
+    this.motes = new Motes(this.scene);
     this.levels = new Levels(this);
     this.audio = new Audio();
     this.save = new Save();
@@ -80,7 +57,8 @@ class Game {
     this.renderer.shadowMap.enabled = sh; this.sun.castShadow = sh;
     this.renderer.shadowMap.type = o.qualidade === 'alta' ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;   // sombra macia só na alta (custa no celular)
     this.renderer.shadowMap.needsUpdate = true;
-    const s = o.qualidade === 'alta' ? 2048 : 1024; this.sun.shadow.mapSize.set(s, s);
+    const s = o.qualidade === 'alta' ? 4096 : o.qualidade === 'media' ? 2048 : 1024; this.sun.shadow.mapSize.set(s, s);
+    this.post.setQuality(o.qualidade); this.motes.pts.visible = o.qualidade !== 'baixa'; this.resize();
     if (this.sun.shadow.map) { this.sun.shadow.map.dispose(); this.sun.shadow.map = null; }
     this.scene.traverse(m => { if (m.material) m.material.needsUpdate = true; });
     Save.saveOpts(o);
@@ -88,6 +66,7 @@ class Game {
   resize() {
     const w = innerWidth, h = innerHeight;
     this.renderer.setSize(w, h, false); this.camera.aspect = w / h;
+    const pr = this.renderer.getPixelRatio(); this.post.setSize(Math.round(w * pr), Math.round(h * pr));
     this.camera.fov = w < h ? 75 : 60; this.camera.updateProjectionMatrix();
     document.getElementById('girar').classList.toggle('show', w < h && this.input.isTouch && this.state === 'play');
   }
@@ -320,7 +299,8 @@ class Game {
   render(dt) {
     const p = this.player;
     // sol acompanha o jogador para a sombra caber
-    this.sun.position.set(p.pos.x + 25, p.pos.y + 45, p.pos.z + 18); this.sun.target.position.copy(p.pos);
+    this.sun.position.copy(GFX.sunDir).multiplyScalar(55).add(p.pos); this.sun.target.position.copy(p.pos);
+    GFX.time.value += dt; this.motes.update(p.pos, this.renderer.getPixelRatio());
     this.sky.position.copy(this.camera.position);
     if (this.shake > 0) { this.shake -= dt; const s = this.shake * 0.4; this.camera.position.x += (Math.random() - 0.5) * s; this.camera.position.y += (Math.random() - 0.5) * s; }
     if (this.state === 'menu' || this.state === 'boot' || this.state === 'slots' || this.state === 'intro') {
@@ -330,7 +310,7 @@ class Game {
       this.camera.position.set(Math.sin(a) * 22, 9, Math.cos(a) * 22); this.camera.lookAt(0, 3, 0);
       if (this.levels.group) this.levels.update(dt);
     }
-    this.renderer.render(this.scene, this.camera);
+    this.post.render(this.scene, this.camera);
     if (this.ui.dbg.on) this.ui.debugInfo(dt);
   }
 

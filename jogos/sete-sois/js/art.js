@@ -1,5 +1,6 @@
 // Texturas e peças low-poly geradas por código (nenhum asset externo).
 import * as THREE from 'three';
+import { addWind, addGroundVariation } from './gfx.js';
 
 const cache = {};
 function canvasTex(key, size, draw) {
@@ -95,6 +96,7 @@ export function worldUVBox(geo, w, h, d, tile = 2) {
 export function lambert(color, tex, extra = {}) {
   const m = new THREE.MeshLambertMaterial({ color: new THREE.Color(color), flatShading: true, ...extra });
   if (tex && TEX[tex]) m.map = TEX[tex]();
+  if (tex === 'grama' || tex === 'areia' || tex === 'rocha') addGroundVariation(m, tex);   // manchas grandes de cor no chão
   return m;
 }
 
@@ -122,7 +124,7 @@ export function fundir(parts) {
 // ---- peças ----
 export function makeRaio(color = 0xffc400) {
   const g = new THREE.Group();
-  const m = new THREE.MeshLambertMaterial({ color, emissive: 0xff8a00, emissiveIntensity: 0.7, flatShading: true });
+  const m = new THREE.MeshLambertMaterial({ color, emissive: 0xff8a00, emissiveIntensity: 1.1, flatShading: true });
   // miolo e os 8 raios numa malha; os dois olhos em outra (eram 11 malhas por Raio)
   const pecas = [[new THREE.IcosahedronGeometry(0.42, 0)]];
   for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; pecas.push([new THREE.ConeGeometry(0.12, 0.45, 4), [Math.cos(a) * 0.6, Math.sin(a) * 0.6, 0], [0, 0, a - Math.PI / 2]]); }
@@ -133,7 +135,7 @@ export function makeRaio(color = 0xffc400) {
 }
 export function makeCoin(v) {
   const col = v === 10 ? 0xffd23f : v === 5 ? 0xd9dde3 : 0xd2783c;
-  const m = new THREE.MeshLambertMaterial({ color: col, emissive: col, emissiveIntensity: 0.25, flatShading: true });
+  const m = new THREE.MeshLambertMaterial({ color: col, emissive: col, emissiveIntensity: 0.45, flatShading: true });
   const c = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.07, 10), m); c.rotation.x = Math.PI / 2;
   const g = new THREE.Group(); g.add(c); if (v > 1) g.scale.setScalar(v === 10 ? 1.35 : 1.15); return g;
 }
@@ -171,7 +173,7 @@ export function tree(kind, h, leafColor = 0x2f9e44) {
     // as 7 folhas numa malha só
     const folhas = [];
     for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2; folhas.push([new THREE.ConeGeometry(0.35, 2.4, 3), [Math.cos(a) * 1, h - 0.2, Math.sin(a) * 1], [Math.sin(a) * 1.2, 0, -Math.cos(a) * 1.2]]); }
-    g.add(new THREE.Mesh(fundir(folhas), lambert(leafColor)));
+    g.add(new THREE.Mesh(fundir(folhas), addWind(lambert(leafColor), 0.16, h)));
   } else {
     const r = kind === 'sumauma' ? 1.3 : 0.35;
     const tr = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.7, r * 1.2, h, 7), trunkM); tr.position.y = h / 2; tr.castShadow = true; g.add(tr);
@@ -188,7 +190,7 @@ export function tree(kind, h, leafColor = 0x2f9e44) {
       if (kind === 'sumauma') { if (!i) continue; copa.push([new THREE.IcosahedronGeometry(s, 0), [Math.cos(a) * 5, h - 1.5 + i * 0.4, Math.sin(a) * 5]]); }  // copa em anel: o topo fica livre para subir
       else copa.push([new THREE.IcosahedronGeometry(s, 0), [i ? Math.cos(a) * s * 0.7 : 0, h + (i ? -s * 0.2 : s * 0.3), i ? Math.sin(a) * s * 0.7 : 0]]);
     }
-    const cm = new THREE.Mesh(fundir(copa), lambert(leafColor, 'folha')); cm.castShadow = true; g.add(cm);
+    const cm = new THREE.Mesh(fundir(copa), addWind(lambert(leafColor, 'folha'), kind === 'sumauma' ? 0.06 : 0.1, h + 1)); cm.castShadow = true; g.add(cm);
   }
   return g;
 }
