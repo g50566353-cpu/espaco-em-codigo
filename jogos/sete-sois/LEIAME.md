@@ -89,7 +89,7 @@ Feito:
   A água tem correnteza: no rio de cima ela puxa para as quedas (cair nelas leva ao cânion sem machucar),
   na Garganta e no cânion ela leva para a margem. Quati que rouba até 3 moedas e foge; a cada pouco ele para
   e olha para trás, e pisão ou ginga devolvem as moedas. Trilha original de chamamé (sanfona em terças).
-- Pantanal completo com 7 missões (o painel no hub abre com 30 Raios): campo alagado com água rasa por toda
+- Pantanal completo com 7 missões (o painel no hub abre com 25 Raios): campo alagado com água rasa por toda
   parte (dá para andar), corixos e baía fundos (tem que nadar), fazenda de palafita, a Transpantaneira com
   ponte de madeira, capões de mata, rio com porto dos dois lados e a chalana que vai e volta.
   1. O Ninho do Tuiuiú: pela estrada até o capão da piúva e galho a galho até o ninho no alto.
@@ -102,7 +102,7 @@ Feito:
   6. Cem Moedas do Pantanal. 7. Segredo: a prainha no meio do rio, só alcançada pulando da chalana.
   Jacaré que boia na água, persegue de perto e dá bocada; pisão na cabeça vale 3 moedas.
   Trilha original de cururu (viola dedilhada, tambor e chocalho).
-- Sertão e Caatinga completo com 7 missões (o painel no hub abre com 30 Raios, como o Pantanal): vila com igreja, feira,
+- Sertão e Caatinga completo com 7 missões (o painel no hub abre com 30 Raios): vila com igreja, feira,
   catavento e casa de farinha, estrada de terra, caatinga cheia de mandacaru e xique-xique (os espinhos
   machucam), a serra do cruzeiro, o cânion com o paredão, o terreiro de pedra e o açude.
   1. O Cruzeiro da Serra: pedra a pedra em volta do morro até o cruzeiro no alto.

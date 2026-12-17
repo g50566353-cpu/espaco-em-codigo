@@ -134,7 +134,7 @@ def hub():
     f.blk(22, 44, -4, 0, -5, 5, pedra, tex='pedra')
     f.blk(22, 44, 0, 7, 5, 7, '#c8d7f5'); f.blk(22, 44, 0, 7, -7, -5, '#c8d7f5'); f.blk(44, 46, 0, 7, -7, 7, '#c8d7f5')
     proximas = [('Rio de Janeiro', 3, '🏖️'), ('Carnaval', 8, '🎭'), ('Lençóis Maranhenses', 12, '🏜️'), ('Cataratas do Iguaçu', 20, '💧'),
-                ('Pantanal', 30, '🐊'), ('Sertão e Caatinga', 30, '🌵')]
+                ('Pantanal', 25, '🐊'), ('Sertão e Caatinga', 30, '🌵')]
     for i, (nome, need, ic) in enumerate(proximas[:4]):
         x = 26 + i * 4.5
         pronta = {'Rio de Janeiro': 'rio', 'Carnaval': 'carnaval', 'Lençóis Maranhenses': 'lencois', 'Cataratas do Iguaçu': 'cataratas'}.get(nome)
