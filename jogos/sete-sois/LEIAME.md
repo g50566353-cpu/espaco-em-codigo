@@ -102,7 +102,7 @@ Feito:
   6. Cem Moedas do Pantanal. 7. Segredo: a prainha no meio do rio, só alcançada pulando da chalana.
   Jacaré que boia na água, persegue de perto e dá bocada; pisão na cabeça vale 3 moedas.
   Trilha original de cururu (viola dedilhada, tambor e chocalho).
-- Sertão e Caatinga completo com 7 missões (o painel no hub abre com 40 Raios): vila com igreja, feira,
+- Sertão e Caatinga completo com 7 missões (o painel no hub abre com 30 Raios, como o Pantanal): vila com igreja, feira,
   catavento e casa de farinha, estrada de terra, caatinga cheia de mandacaru e xique-xique (os espinhos
   machucam), a serra do cruzeiro, o cânion com o paredão, o terreiro de pedra e o açude.
   1. O Cruzeiro da Serra: pedra a pedra em volta do morro até o cruzeiro no alto.
