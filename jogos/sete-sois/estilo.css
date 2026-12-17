@@ -121,3 +121,9 @@ button:disabled { opacity: .45; cursor: default; }
   .btns { gap: 6px; } .btns button { padding: 6px 18px; font-size: 17px; min-width: 200px; } .hint { margin-top: 8px; }
   .panel { padding: 12px 18px; } .xilo { height: 150px; } #introTxt { font-size: 16px; min-height: 60px; }
 }
+/* celular deitado: painéis mais compactos para o botão de voltar caber sem rolar (créditos do final têm mais texto) */
+@media (max-height: 420px) {
+  .panel { padding: 10px 18px; }
+  .panel h2 { font-size: 22px; margin-bottom: 6px; }
+  .panel p { margin: 5px 0; font-size: 15px; line-height: 1.3; }
+}

@@ -1915,6 +1915,9 @@ def castelo():
     f.blk(-14, 14, 0, TOPO, -46, -20, pedra2, tex='pedra', tile=3)
     for x0, x1, z0, z1 in [(-14, -13.4, -46, -20), (13.4, 14, -46, -20), (-14, 14, -46, -45.4)]:
         f.blk(x0, x1, TOPO, TOPO + 1.2, z0, z1, pedra, tex='pedra')
+    # paredes invisíveis em volta do pátio: fugindo do mergulho da Cuca ninguém pula a mureta e cai no abismo
+    for x0, x1, z0, z1 in [(-14.6, -14, -46.6, -14), (14, 14.6, -46.6, -14), (-14.6, 14.6, -46.6, -46)]:
+        f.blk(x0, x1, TOPO, TOPO + 9, z0, z1, '#000', invis=True, noCam=True)
     # piso da arena em xadrez roxo (só desenho)
     for i in range(-5, 5):
         for j in range(10):
@@ -1924,7 +1927,7 @@ def castelo():
         f.add('cyl', p=[x, TOPO, z], r=0.25, h=2.2, c=madeira, lados=6)
         f.add('flor', p=[x, TOPO + 2.4, z], r=0.35, c='#a3e635')
     f.add('inimigo', kind='cuca', p=[0, TOPO, -36], palco=[-11, -43, 11, -22.5, TOPO])
-    f.add('raio', p=[0, TOPO + 1.9, -32], missao=2, aparece='chefe')
+    f.add('raio', p=[0, TOPO + 1.6, -32], missao=2, aparece='chefe')   # 1,6 m: dá para pegar andando, como nos outros chefes
     # torre de menagem ao fundo e torres dos cantos (cenário)
     f.blk(-9, 9, 0, 32, -56, -46, pedra2, tex='pedra', tile=3, noCam=True)
     f.add('cyl', p=[0, 32, -51], r=6.5, h=7, c=telha, lados=8, rTop=0.3, semColisao=True)
