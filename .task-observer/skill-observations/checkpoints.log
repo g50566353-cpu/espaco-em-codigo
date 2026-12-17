@@ -234,3 +234,4 @@
 2026-12-17 Lençóis 10 Raios (v19): none logged — pedido direto de ajuste de número, sem correção nem incidente
 2026-12-17 Carnaval 6 Raios (v20): none logged — pedido direto de ajuste de número, sem correção nem incidente
 2026-12-17 Pantanal 20 Raios (v21): none logged — pedido direto de ajuste de número, sem correção nem incidente
+2026-12-17 Gráficos (v22, js/gfx.js): none logged — sem correção do usuário; incidente: t10/t11/t24b/t43/t67 falham igual no código anterior (testes velhos da sessão, não generaliza)
