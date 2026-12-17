@@ -110,3 +110,5 @@
 2026-12-16 23:59:45 [espaco-em-codigo] session start 4-5: activation=block present (v3.13.0 stamp) concurrency=n/a per-file
 2026-12-17 01:08 [sete-sois] session start: 1 storage=ok 2 scan=files 27 parsed 27 3 review=last never, marker absent 6 staged=none 7 log=27 entries; 4-5 appended by the session
 2026-12-17 01:08:41 [espaco-em-codigo] session start 4-5: activation=present (CLAUDE.md block v3.13.0) concurrency=per-file log, no action
+2026-12-17 12:51 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 27 parsed 27 3 review=last never, marker absent 6 staged=none 7 log=27 entries; 4-5 appended by the session
+2026-12-17 12:51:19 [pos-compactacao] session start 4-5: activation=CLAUDE.md block present concurrency=per-file, no shared log
