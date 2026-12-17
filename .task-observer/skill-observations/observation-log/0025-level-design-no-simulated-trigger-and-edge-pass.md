@@ -18,6 +18,7 @@ commands_verified: "run — grep -n -i 'trigger|boundary|edge of|gap|volume|simu
 next_actor:
 use_evidence:
   - 2026-12-15 used — simulated-player pass on a second open level (dune climbs, slip-face slides, every lagoon exit, pipa glide, all four map edges, all 7 missions) found a real bug the static probe missed - a ledge climb out of water was cancelled by the deep-water check on its first frame
+  - 2026-12-17 used — a reach estimate from the constants (swim feet plus ledge-grab reach) said a 0.7 m sandbank could not be climbed from deep water; the simulated swimmer did it with the jump out of the water, and a running jump from the far bank reached it too, so the secret was not boat-only until the bot proved the fix
 escalated:
 ---
 
