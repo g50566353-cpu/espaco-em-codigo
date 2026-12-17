@@ -155,3 +155,11 @@ Falta:
 - Otimização para celular: a geometria estática lisa, os Raios, as fitinhas e as árvores já são juntados;
   falta juntar as caixas com textura (cada uma ainda é uma chamada de desenho).
 - Teste de desempenho em aparelho real: o teste automático roda sem GPU.
+
+## Publicado no GitHub Pages
+
+Endereço: https://g50566353-cpu.github.io/espaco-em-codigo/sete-sois/ (ramo `gh-pages`, pasta `sete-sois/`).
+No iPhone: abra no Safari, toque em Compartilhar e em "Adicionar à Tela de Início". Pelo ícone, o jogo abre
+em tela cheia, sem a barra do Safari. A pasta publicada é uma cópia de `index.html`, `estilo.css`, `js/`,
+`lib/` e `fases/`, com `manifest.webmanifest`, os ícones (sol do HUD) e as etiquetas de tela de início no
+`index.html`. Ao mudar o jogo, copie de novo esses arquivos para `gh-pages/sete-sois/`.
