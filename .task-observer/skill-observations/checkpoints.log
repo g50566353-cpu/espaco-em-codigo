@@ -220,3 +220,4 @@
 2026-12-16 23:59 [espaco-em-codigo] session-start scan: files=27 parsed=27 principles=0
 2026-12-17 00:13:29 [espaco-em-codigo] task Pantanal: none logged this stretch (newest 0027 from the Cataratas). Incidents: skill-load.sh refused a second lookup chained in one shell for level-design, which had not been invoked — the existing barrier caught it, so no new observation. No user corrections.
 2026-12-17 00:18:03 [espaco-em-codigo] task Pantanal (advisor fixes): none new; use_evidence appended to 0025 (static reach estimate disproved by the simulated swimmer). No user corrections.
+2026-12-17 00:21:05 [espaco-em-codigo] task how-many-levels question: none logged; read-only answer from hub panels. No user corrections.
