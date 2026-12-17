@@ -1,0 +1,2055 @@
+{
+ "titulo": "Como funciona o micro-ondas",
+ "estilo": "vivo",
+ "poeira": false,
+ "cauda": 1.7,
+ "extra": "extra.js",
+ "objetos": {},
+ "planos": [
+  {
+   "de": "inicio",
+   "novo": "o rapaz de camisa azul entra andando perto do magnetron",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      3.6,
+      0.0,
+      0.4
+     ],
+     "az": 24,
+     "el": 8,
+     "dist": 10,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      3.3,
+      0.0,
+      0.4
+     ],
+     "az": 20,
+     "el": 8,
+     "dist": 9,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "pessoa"
+  },
+  {
+   "de": "A1.2",
+   "novo": "anéis de radar saem da antena",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      3.3,
+      0.0,
+      0.4
+     ],
+     "az": 20,
+     "el": 8,
+     "dist": 9,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      3.0,
+      0.0,
+      0.3
+     ],
+     "az": 16,
+     "el": 8,
+     "dist": 8,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "magnetron"
+  },
+  {
+   "de": "A1.3",
+   "novo": "o chocolate no bolso dele acende",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      3.0,
+      0.0,
+      0.3
+     ],
+     "az": 16,
+     "el": 8,
+     "dist": 8,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      3.8,
+      0.2,
+      1.1
+     ],
+     "az": 14,
+     "el": 8,
+     "dist": 3.6,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "chocolate"
+  },
+  {
+   "de": "A1.4",
+   "novo": "o chocolate derrete e escorre na camisa",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      3.8,
+      0.2,
+      1.1
+     ],
+     "az": 14,
+     "el": 8,
+     "dist": 3.6,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      3.9,
+      0.3,
+      1.15
+     ],
+     "az": 18,
+     "el": 6,
+     "dist": 3.6,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "chocolate"
+  },
+  {
+   "de": "A2.2",
+   "novo": "as paredes chegam e fecham o forno em volta",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      3.9,
+      0.3,
+      1.15
+     ],
+     "az": 18,
+     "el": 6,
+     "dist": 3.6,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      1.4,
+      -0.1,
+      0.3
+     ],
+     "az": 16,
+     "el": 12,
+     "dist": 17,
+     "mm": 35
+    },
+    "curva": "parte"
+   },
+   "heroi": "caixa"
+  },
+  {
+   "de": "A2.3",
+   "novo": "o forno inteiro, a porta aberta, o prato desce",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.4,
+      -0.1,
+      0.3
+     ],
+     "az": 16,
+     "el": 12,
+     "dist": 17,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      1.3,
+      -0.1,
+      0.3
+     ],
+     "az": 12,
+     "el": 14,
+     "dist": 17,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "caixa"
+  },
+  {
+   "de": "A2.4",
+   "novo": "a comida no prato, soltando vapor, sem chama nenhuma",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.3,
+      -0.1,
+      0.3
+     ],
+     "az": 12,
+     "el": 14,
+     "dist": 17,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.6,
+      0.2
+     ],
+     "az": 8,
+     "el": 20,
+     "dist": 5.2,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "comida"
+  },
+  {
+   "de": "B1.2",
+   "novo": "o magnetron acende no canto",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.6,
+      0.2
+     ],
+     "az": 8,
+     "el": 20,
+     "dist": 5.2,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      2.3,
+      -0.1,
+      -0.2
+     ],
+     "az": 7,
+     "el": 8,
+     "dist": 5.0,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "magnetron"
+  },
+  {
+   "de": "B1.3",
+   "novo": "a onda nasce na antena e sobe pelo guia",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      2.3,
+      -0.1,
+      -0.2
+     ],
+     "az": 7,
+     "el": 8,
+     "dist": 5.0,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      2.1,
+      0.35,
+      -0.3
+     ],
+     "az": 5,
+     "el": 8,
+     "dist": 5.2,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "ondas"
+  },
+  {
+   "de": "B1.4",
+   "novo": "as ondas entram na cavidade",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      2.1,
+      0.35,
+      -0.3
+     ],
+     "az": 5,
+     "el": 8,
+     "dist": 5.2,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.4,
+      0.1,
+      0.0
+     ],
+     "az": 10,
+     "el": 12,
+     "dist": 12.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "ondas"
+  },
+  {
+   "de": "B2",
+   "novo": "a seta do campo vira de um lado para o outro",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.4,
+      0.1,
+      0.0
+     ],
+     "az": 10,
+     "el": 12,
+     "dist": 12.5,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      -0.4,
+      0.35,
+      0.7
+     ],
+     "az": 8,
+     "el": 8,
+     "dist": 7.0,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "ondas"
+  },
+  {
+   "de": "B2.2",
+   "novo": "a seta vira tão rápido que borra",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.4,
+      0.35,
+      0.7
+     ],
+     "az": 8,
+     "el": 8,
+     "dist": 7.0,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      -0.35,
+      0.45,
+      0.8
+     ],
+     "az": 4,
+     "el": 8,
+     "dist": 6.0,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "ondas"
+  },
+  {
+   "de": "B3",
+   "novo": "a lupa abre na comida: moléculas de água",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.35,
+      0.45,
+      0.8
+     ],
+     "az": 4,
+     "el": 8,
+     "dist": 6.0,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      -0.3,
+      -0.2,
+      0.8
+     ],
+     "az": 6,
+     "el": 10,
+     "dist": 6.0,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "agua"
+  },
+  {
+   "de": "B3.3",
+   "novo": "as moléculas giram pra lá e pra cá",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.3,
+      -0.2,
+      0.8
+     ],
+     "az": 6,
+     "el": 10,
+     "dist": 6.0,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      -0.55,
+      0.1,
+      1.35
+     ],
+     "az": 4,
+     "el": 6,
+     "dist": 4.2,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "agua"
+  },
+  {
+   "de": "B3.5",
+   "novo": "as moléculas esquentam e a comida fica quente",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.55,
+      0.1,
+      1.35
+     ],
+     "az": 4,
+     "el": 6,
+     "dist": 4.2,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      -0.3,
+      -0.2,
+      0.8
+     ],
+     "az": 8,
+     "el": 12,
+     "dist": 5.6,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "calor"
+  },
+  {
+   "de": "C1",
+   "novo": "as paredes de metal brilham",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.3,
+      -0.2,
+      0.8
+     ],
+     "az": 8,
+     "el": 12,
+     "dist": 5.6,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.2,
+      0,
+      -0.3
+     ],
+     "az": 10,
+     "el": 16,
+     "dist": 13.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "paredes"
+  },
+  {
+   "de": "C1.2",
+   "novo": "as ondas batem e voltam, um brilho em cada quique",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.2,
+      0,
+      -0.3
+     ],
+     "az": 10,
+     "el": 16,
+     "dist": 13.5,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.1,
+      0,
+      0
+     ],
+     "az": 14,
+     "el": 10,
+     "dist": 11.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "paredes"
+  },
+  {
+   "de": "C1.3",
+   "novo": "as ondas ficam presas dentro da caixa",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.1,
+      0,
+      0
+     ],
+     "az": 14,
+     "el": 10,
+     "dist": 11.5,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.3,
+      0,
+      0
+     ],
+     "az": 8,
+     "el": 12,
+     "dist": 13.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "paredes"
+  },
+  {
+   "de": "C2",
+   "novo": "a porta fecha",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.3,
+      0,
+      0
+     ],
+     "az": 8,
+     "el": 12,
+     "dist": 13.5,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.1,
+      0,
+      1.0
+     ],
+     "az": 6,
+     "el": 10,
+     "dist": 12.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "porta"
+  },
+  {
+   "de": "C2.2",
+   "novo": "a lupa mostra a tela da porta de lado",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.1,
+      0,
+      1.0
+     ],
+     "az": 6,
+     "el": 10,
+     "dist": 12.5,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.55,
+      0.25,
+      2.15
+     ],
+     "az": 0,
+     "el": 6,
+     "dist": 4.6,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "furos"
+  },
+  {
+   "de": "C2.4",
+   "novo": "a onda chega na tela",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.55,
+      0.25,
+      2.15
+     ],
+     "az": 0,
+     "el": 6,
+     "dist": 4.6,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.55,
+      0.25,
+      2.15
+     ],
+     "az": -4,
+     "el": 4,
+     "dist": 4.3,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "onda12"
+  },
+  {
+   "de": "C2.6",
+   "novo": "a onda bate e volta",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.55,
+      0.25,
+      2.15
+     ],
+     "az": -4,
+     "el": 4,
+     "dist": 4.3,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.55,
+      0.25,
+      2.15
+     ],
+     "az": 2,
+     "el": 6,
+     "dist": 4.4,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "onda12"
+  },
+  {
+   "de": "C2.7",
+   "novo": "a luz passa pelos furinhos",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.55,
+      0.25,
+      2.15
+     ],
+     "az": 2,
+     "el": 6,
+     "dist": 4.4,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.55,
+      0.25,
+      2.15
+     ],
+     "az": 6,
+     "el": 4,
+     "dist": 4.3,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "luz"
+  },
+  {
+   "de": "D1",
+   "novo": "a porta abre de novo; o chão da cavidade",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.55,
+      0.25,
+      2.15
+     ],
+     "az": 6,
+     "el": 4,
+     "dist": 4.3,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.2,
+      -0.4,
+      0.2
+     ],
+     "az": 10,
+     "el": 28,
+     "dist": 10,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "caixa"
+  },
+  {
+   "de": "D1.2",
+   "novo": "manchas azuis frias aparecem no chão",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.2,
+      -0.4,
+      0.2
+     ],
+     "az": 10,
+     "el": 28,
+     "dist": 10,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -1.0,
+      0
+     ],
+     "az": 6,
+     "el": 42,
+     "dist": 7.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "pontos"
+  },
+  {
+   "de": "D1.3",
+   "novo": "as manchas ficam paradas no mesmo lugar",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -1.0,
+      0
+     ],
+     "az": 6,
+     "el": 42,
+     "dist": 7.5,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -1.0,
+      0
+     ],
+     "az": -6,
+     "el": 48,
+     "dist": 7.0,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "pontos"
+  },
+  {
+   "de": "D1.4",
+   "novo": "o prato gira e leva a comida pelos pontos",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -1.0,
+      0
+     ],
+     "az": -6,
+     "el": 48,
+     "dist": 7.0,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.9,
+      0
+     ],
+     "az": 10,
+     "el": 38,
+     "dist": 9.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "prato"
+  },
+  {
+   "de": "D2",
+   "novo": "o prato sai pela porta",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.9,
+      0
+     ],
+     "az": 10,
+     "el": 38,
+     "dist": 9.5,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.6,
+      0.8
+     ],
+     "az": 14,
+     "el": 22,
+     "dist": 9,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "prato"
+  },
+  {
+   "de": "D2.2",
+   "novo": "um chocolate comprido desce",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.6,
+      0.8
+     ],
+     "az": 14,
+     "el": 22,
+     "dist": 9,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.9,
+      0
+     ],
+     "az": 8,
+     "el": 30,
+     "dist": 7.2,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "barra"
+  },
+  {
+   "de": "D2.3",
+   "novo": "o chocolate derrete em manchas",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.9,
+      0
+     ],
+     "az": 8,
+     "el": 30,
+     "dist": 7.2,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.95,
+      0
+     ],
+     "az": 4,
+     "el": 34,
+     "dist": 5.8,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "manchas"
+  },
+  {
+   "de": "D2.4",
+   "novo": "a régua dourada: seis centímetros",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.95,
+      0
+     ],
+     "az": 4,
+     "el": 34,
+     "dist": 5.8,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.3,
+      -0.85,
+      0.3
+     ],
+     "az": 2,
+     "el": 22,
+     "dist": 3.6,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "regua"
+  },
+  {
+   "de": "D2.5",
+   "novo": "a conta aparece em dourado",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.3,
+      -0.85,
+      0.3
+     ],
+     "az": 2,
+     "el": 22,
+     "dist": 3.6,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.05,
+      -0.2,
+      0.5
+     ],
+     "az": 4,
+     "el": 14,
+     "dist": 7.0,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "luzvel"
+  },
+  {
+   "de": "D2.7",
+   "novo": "o resultado: a velocidade da luz",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.05,
+      -0.2,
+      0.5
+     ],
+     "az": 4,
+     "el": 14,
+     "dist": 7.0,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.05,
+      -0.1,
+      0.6
+     ],
+     "az": -2,
+     "el": 10,
+     "dist": 6.6,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "luzvel"
+  },
+  {
+   "de": "E1",
+   "novo": "a comida volta no prato",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.05,
+      -0.1,
+      0.6
+     ],
+     "az": -2,
+     "el": 10,
+     "dist": 6.6,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.7,
+      0.2
+     ],
+     "az": 10,
+     "el": 14,
+     "dist": 6.0,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "comida"
+  },
+  {
+   "de": "E1.2",
+   "novo": "a comida abre ao meio",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.7,
+      0.2
+     ],
+     "az": 10,
+     "el": 14,
+     "dist": 6.0,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.75,
+      0.1
+     ],
+     "az": 4,
+     "el": 10,
+     "dist": 4.6,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "corte"
+  },
+  {
+   "de": "E1.3",
+   "novo": "as ondas entram só pela borda",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.75,
+      0.1
+     ],
+     "az": 4,
+     "el": 10,
+     "dist": 4.6,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.75,
+      0.0
+     ],
+     "az": 0,
+     "el": 6,
+     "dist": 3.7,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "borda"
+  },
+  {
+   "de": "E1.4",
+   "novo": "a marca de dois centímetros",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.75,
+      0.0
+     ],
+     "az": 0,
+     "el": 6,
+     "dist": 3.7,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      -0.35,
+      -0.65,
+      0.0
+     ],
+     "az": -4,
+     "el": 6,
+     "dist": 3.1,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "borda"
+  },
+  {
+   "de": "E1.5",
+   "novo": "o meio fica quente depois",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.35,
+      -0.65,
+      0.0
+     ],
+     "az": -4,
+     "el": 6,
+     "dist": 3.1,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.75,
+      0.0
+     ],
+     "az": 4,
+     "el": 8,
+     "dist": 3.9,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "meio"
+  },
+  {
+   "de": "E2",
+   "novo": "um bloco de gelo no prato; as ondas atravessam",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.75,
+      0.0
+     ],
+     "az": 4,
+     "el": 8,
+     "dist": 3.9,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.6,
+      0.2
+     ],
+     "az": 12,
+     "el": 14,
+     "dist": 6.0,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "gelo"
+  },
+  {
+   "de": "E2.3",
+   "novo": "o forno inteiro no descongelar",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.6,
+      0.2
+     ],
+     "az": 12,
+     "el": 14,
+     "dist": 6.0,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.8,
+      -0.2,
+      0.0
+     ],
+     "az": 18,
+     "el": 12,
+     "dist": 8.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "gelo"
+  },
+  {
+   "de": "E2.4",
+   "novo": "o magnetron liga e desliga",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.8,
+      -0.2,
+      0.0
+     ],
+     "az": 18,
+     "el": 12,
+     "dist": 8.5,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      2.3,
+      0.0,
+      -0.2
+     ],
+     "az": 5,
+     "el": 8,
+     "dist": 5.6,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "liga"
+  },
+  {
+   "de": "F1",
+   "novo": "um garfo no prato",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.9,
+      0.1
+     ],
+     "az": 14,
+     "el": 26,
+     "dist": 6.4,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      -0.9,
+      0.1
+     ],
+     "az": 10,
+     "el": 24,
+     "dist": 5.2,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "garfo"
+  },
+  {
+   "de": "F1.2",
+   "novo": "a energia corre para as pontas",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      -0.9,
+      0.1
+     ],
+     "az": 10,
+     "el": 24,
+     "dist": 5.2,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.4,
+      -0.85,
+      0.0
+     ],
+     "az": 14,
+     "el": 18,
+     "dist": 3.8,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "garfo"
+  },
+  {
+   "de": "F1.3",
+   "novo": "faíscas nas pontas",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.4,
+      -0.85,
+      0.0
+     ],
+     "az": 14,
+     "el": 18,
+     "dist": 3.8,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.66,
+      -0.9,
+      0.0
+     ],
+     "az": 12,
+     "el": 14,
+     "dist": 2.7,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "faisca"
+  },
+  {
+   "de": "Q1",
+   "novo": "o rapaz vira para a câmera ao lado do forno",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.5,
+      -0.1,
+      0.4
+     ],
+     "az": 10,
+     "el": 10,
+     "dist": 14,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      1.5,
+      -0.1,
+      0.4
+     ],
+     "az": 14,
+     "el": 10,
+     "dist": 15,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "pessoa"
+  },
+  {
+   "de": "Q1.2",
+   "novo": "ele acena",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.5,
+      -0.1,
+      0.4
+     ],
+     "az": 14,
+     "el": 10,
+     "dist": 15,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      1.8,
+      -0.1,
+      0.5
+     ],
+     "az": 18,
+     "el": 10,
+     "dist": 17,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "pessoa"
+  },
+  {
+   "de": "Q1.3",
+   "novo": "a câmera recua devagar",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.8,
+      -0.1,
+      0.5
+     ],
+     "az": 18,
+     "el": 10,
+     "dist": 17,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      1.4,
+      -0.1,
+      0.3
+     ],
+     "az": 22,
+     "el": 10,
+     "dist": 16.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "caixa"
+  },
+  {
+   "de": "Q1.4",
+   "novo": "a câmera segue andando, o forno ligado",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.4,
+      -0.1,
+      0.3
+     ],
+     "az": 22,
+     "el": 10,
+     "dist": 16.5,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      1.4,
+      -0.1,
+      0.3
+     ],
+     "az": 28,
+     "el": 9,
+     "dist": 18,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "caixa"
+  }
+ ],
+ "eventos": [
+  {
+   "tipo": "som",
+   "em": "A1:chocolate",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "A1:derreteu",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "A2:micro",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "A2:fogo",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "B1:magnetron",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "B1:ondas",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "B2:cinco",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "B3:calor",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "C1:batem",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "C2:porta",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "C2:passa",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "C2:luz",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "D1:frios",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "D1:gira",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "D2:manchas",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "D2:seis",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "D2:velocidade",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "E1:dentro",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "E1:meio",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "E2:gelo",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "E2:liga",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "F1:faiscas",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:comenta",
+   "nota": "tique"
+  },
+  {
+   "tipo": "tremor",
+   "em": "A2:micro",
+   "forca": 0.004,
+   "dur": 0.25
+  },
+  {
+   "tipo": "tremor",
+   "em": "C2:porta",
+   "forca": 0.004,
+   "dur": 0.25
+  },
+  {
+   "tipo": "tremor",
+   "em": "F1:faiscas",
+   "forca": 0.005,
+   "dur": 0.3
+  },
+  {
+   "tipo": "tremor",
+   "nome": "pessoa",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "magnetron",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "chocolate",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "caixa",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "comida",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "ondas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "agua",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "calor",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "paredes",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "porta",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "furos",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "onda12",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "luz",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "pontos",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "prato",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "barra",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "manchas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "regua",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "luzvel",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "corte",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "borda",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "meio",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "gelo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "liga",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "garfo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "faisca",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  }
+ ]
+}

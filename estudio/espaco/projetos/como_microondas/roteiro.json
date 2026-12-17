@@ -1,0 +1,164 @@
+{
+ "titulo": "Como funciona o micro-ondas",
+ "pergunta_mae": "Como uma caixa esquenta a comida sem fogo nenhum?",
+ "perfil": "@Procureiea",
+ "fontes": [
+  "O chocolate no bolso: Percy Spencer, engenheiro da Raytheon, trabalhava perto de um magnetron de radar e notou que uma barra de chocolate no bolso tinha derretido; a Raytheon pediu a patente do forno de micro-ondas em 1945. Wikipedia, 'Microwave oven' (History) e 'Percy Spencer': https://en.wikipedia.org/wiki/Microwave_oven",
+  "O magnetron gera as micro-ondas; nos fornos de casa a frequência é 2,45 GHz. Wikipedia, 'Microwave oven' e 'Cavity magnetron'.",
+  "Quase cinco bilhões de vezes por segundo: a 2,45 GHz o campo muda de sentido duas vezes por ciclo, 2 × 2,45 bilhões = 4,9 bilhões de vezes por segundo. As moléculas de água (dipolos) tentam girar junto e o atrito entre elas vira calor (aquecimento dielétrico). Wikipedia, 'Dielectric heating'.",
+  "As paredes de metal refletem as micro-ondas e as prendem na cavidade. Wikipedia, 'Microwave oven' (Heating efficiency / Safety).",
+  "A porta: a tela de metal tem furos de mais ou menos um milímetro, muito menores que a onda (12,2 cm a 2,45 GHz: 300.000 km/s ÷ 2,45 bilhões); a micro-onda não passa, a luz (centenas de nanômetros) passa. Wikipedia, 'Microwave oven' (Safety) e 'Faraday cage'.",
+  "Pontos frios e quentes: as ondas refletidas formam ondas estacionárias, com pontos fortes e fracos parados no mesmo lugar; o prato giratório passa a comida por eles. Wikipedia, 'Microwave oven' (Heating characteristics).",
+  "Seis centímetros e a velocidade da luz: sem o prato, uma barra de chocolate derrete em manchas separadas por meia onda (12,2 ÷ 2 ≈ 6 cm); distância × 2 × frequência ≈ 0,061 m × 2 × 2,45×10⁹ ≈ 3×10⁸ m/s, a velocidade da luz. Experimento clássico de sala de aula (Physics Education; Wikipedia, 'Microwave oven').",
+  "As ondas entram uns dois centímetros (a profundidade de penetração em alimentos com muita água é da ordem de 1 a 2 cm); o meio esquenta depois, pelo calor que anda de fora para dentro. Wikipedia, 'Microwave oven' (Heating characteristics).",
+  "O gelo quase não absorve micro-ondas (as moléculas presas no cristal não giram); a parte que derrete esquenta muito mais rápido. Por isso o descongelar liga e desliga o magnetron, dando tempo para o calor andar. Wikipedia, 'Microwave oven' (Defrosting) e 'Thermal runaway'.",
+  "Metal com ponta (garfo, papel-alumínio amassado) concentra o campo nas pontas e solta faíscas. Wikipedia, 'Microwave oven' (Metal objects).",
+  "A maquete é ilustrativa e não está em escala: o micro-ondas é genérico, sem marca; o personagem é o mascote do canal, desenhado em código; as ondas, as moléculas e as cores do calor (azul frio, vermelho quente) estão exagerados para dar para ver."
+ ],
+ "voz_guia": {
+  "mac": "Luciana",
+  "taxa": 190
+ },
+ "voz_final": {
+  "servico": "elevenlabs",
+  "id": "",
+  "modelo": "eleven_v4"
+ },
+ "falas": [
+  {
+   "id": "A1",
+   "pausa": 0.2,
+   "pedacos": [
+    "Um engenheiro passou|pessoa",
+    "perto de uma máquina de radar,|magnetron",
+    "e o *chocolate* no bolso|chocolate",
+    "derreteu.|chocolate"
+   ]
+  },
+  {
+   "id": "A2",
+   "pausa": 0.35,
+   "pedacos": [
+    "Dali nasceu|chocolate",
+    "o *micro-ondas*.|caixa",
+    "Mas como uma caixa|caixa",
+    "esquenta sem *fogo*?|comida"
+   ]
+  },
+  {
+   "id": "B1",
+   "pausa": 0.25,
+   "pedacos": [
+    "No canto|comida",
+    "fica o *magnetron*.|magnetron",
+    "Ele solta ondas invisíveis,|ondas",
+    "as micro-ondas.|ondas"
+   ]
+  },
+  {
+   "id": "B2",
+   "pausa": 0.25,
+   "pedacos": [
+    "Elas viram de lado|ondas",
+    "quase *cinco bilhões*|ondas",
+    "de vezes por segundo.|ondas"
+   ]
+  },
+  {
+   "id": "B3",
+   "pausa": 0.3,
+   "pedacos": [
+    "A *água* da comida|agua",
+    "tenta acompanhar,|agua",
+    "gira pra lá e pra cá,|agua",
+    "e esse sacode|agua",
+    "vira *calor*.|calor"
+   ]
+  },
+  {
+   "id": "C1",
+   "pausa": 0.25,
+   "pedacos": [
+    "As paredes são de *metal*:|paredes",
+    "as ondas batem|paredes",
+    "e ficam presas lá dentro.|paredes"
+   ]
+  },
+  {
+   "id": "C2",
+   "pausa": 0.25,
+   "pedacos": [
+    "E a porta?|porta",
+    "A tela tem furinhos|furos",
+    "de um *milímetro*,|furos",
+    "e a onda mede|onda12",
+    "*doze centímetros*.|onda12",
+    "Ela não passa,|onda12",
+    "mas a *luz* passa.|luz"
+   ]
+  },
+  {
+   "id": "D1",
+   "pausa": 0.25,
+   "pedacos": [
+    "Só que as ondas|porta",
+    "deixam pontos *frios*|pontos",
+    "parados no mesmo lugar.|pontos",
+    "Por isso o prato *gira*.|prato"
+   ]
+  },
+  {
+   "id": "D2",
+   "pausa": 0.3,
+   "pedacos": [
+    "Tire o prato,|prato",
+    "ponha um chocolate,|barra",
+    "e ele derrete em manchas|manchas",
+    "a cada *seis centímetros*.|regua",
+    "Com essa conta|regua",
+    "dá pra medir|regua",
+    "a *velocidade da luz*.|luzvel"
+   ]
+  },
+  {
+   "id": "E1",
+   "pausa": 0.25,
+   "pedacos": [
+    "E não é|comida",
+    "de dentro pra fora:|corte",
+    "as ondas entram|borda",
+    "uns *dois centímetros*.|borda",
+    "O meio esquenta depois.|meio"
+   ]
+  },
+  {
+   "id": "E2",
+   "pausa": 0.25,
+   "pedacos": [
+    "O *gelo* quase não sente|gelo",
+    "as ondas.|gelo",
+    "Por isso o descongelar|gelo",
+    "liga e *desliga*.|liga"
+   ]
+  },
+  {
+   "id": "F1",
+   "pausa": 0.3,
+   "pedacos": [
+    "E metal com ponta|garfo",
+    "junta a energia|garfo",
+    "e solta *faíscas*.|faisca"
+   ]
+  },
+  {
+   "id": "Q1",
+   "pausa": 0.1,
+   "pedacos": [
+    "E você,|pessoa",
+    "já viu faísca|pessoa",
+    "no seu micro-ondas?|caixa",
+    "Comenta aí.|caixa"
+   ]
+  }
+ ]
+}
