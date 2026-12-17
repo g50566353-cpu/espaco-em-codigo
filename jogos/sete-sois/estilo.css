@@ -112,8 +112,12 @@ button:disabled { opacity: .45; cursor: default; }
 .tb.act { width: 52px; height: 52px; right: 100px; bottom: 96px; font-size: 12px; }
 .tb.pse { width: 44px; height: 44px; left: max(28px, env(safe-area-inset-left)); top: 118px; position: absolute; }
 .tb.rec { width: 48px; height: 48px; right: max(14px, env(safe-area-inset-right)); top: 45%; position: absolute; font-size: 20px; }
-#girar { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(42,26,14,.85); color: #fff4d6; text-align: center; padding: 6px; font-size: 14px; z-index: 40; display: none; }
-@media (orientation: portrait) and (pointer: coarse) { #girar.show { display: block; } .hud-right .pill { font-size: 17px; } #vida { width: 72px; height: 72px; } }
+/* celular em pé: tela cheia pedindo para deitar (o iPhone não deixa o site travar a rotação) */
+#girar { position: fixed; inset: 0; background: #2a1a0e; color: #fff4d6; text-align: center; z-index: 999; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; font-size: 18px; }
+#girar b { font-size: 26px; }
+#girar .cel { font-size: 64px; animation: virar 1.8s ease-in-out infinite; }
+@keyframes virar { 0%, 25% { transform: rotate(0deg); } 55%, 100% { transform: rotate(-90deg); } }
+@media (orientation: portrait) and (pointer: coarse) { #girar.show { display: flex; } .hud-right .pill { font-size: 17px; } #vida { width: 72px; height: 72px; } }
 
 [hidden] { display: none !important; }
 @media (max-height: 520px) {

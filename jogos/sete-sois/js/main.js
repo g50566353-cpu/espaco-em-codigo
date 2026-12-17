@@ -68,7 +68,10 @@ class Game {
     this.renderer.setSize(w, h, false); this.camera.aspect = w / h;
     const pr = this.renderer.getPixelRatio(); this.post.setSize(Math.round(w * pr), Math.round(h * pr));
     this.camera.fov = w < h ? 75 : 60; this.camera.updateProjectionMatrix();
-    document.getElementById('girar').classList.toggle('show', w < h && this.input.isTouch && this.state === 'play');
+    // em pé no celular: cobre tudo (menu e jogo) e pausa; deitado, volta
+    const emPe = w < h && this.input.isTouch;
+    document.getElementById('girar').classList.toggle('show', emPe);
+    if (emPe && this.state === 'play') this.ui.openPause();
   }
 
   // ---------- eventos do jogo ----------
