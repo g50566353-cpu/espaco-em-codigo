@@ -241,3 +241,5 @@
 2026-12-17 14:52 [espaco-em-codigo] session-start scan: files=27 parsed=27 principles=0
 2026-12-17 17:05:43 como_microondas: none logged; correção do usuário (usar o mascote do canal de camisa azul) é preferência deste canal, aplicada no projeto, não generaliza para a skill; incidente: geração ElevenLabs interrompida pelo usuário, sem retry
 2026-12-17 18:38:01 como_microondas final: none logged; a tentativa interrompida da ElevenLabs tinha gerado o áudio (conferido no flow antes de gerar de novo, sem cobrança dupla) — caso pontual, não generaliza
+2026-12-18 14:23 loaded video-espaco — 9 open observations
+2026-12-18 14:26 [espaco-em-codigo] session-start scan: files=27 parsed=27 principles=0

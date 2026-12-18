@@ -1,0 +1,1485 @@
+{
+ "titulo": "E se a gente voasse?",
+ "total": 52.56,
+ "linhas": [
+  {
+   "id": "A1",
+   "texto": "E se você pudesse voar só batendo os braços?",
+   "t0": 0.25,
+   "t1": 2.87,
+   "dur": 2.62,
+   "pausa": 0.12,
+   "arquivo": "voz_final/A1.wav",
+   "pedacos": [
+    {
+     "texto": "E se você pudesse",
+     "bruto": "E se você pudesse",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 0.25,
+     "t1": 1.05,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 0.25,
+       "t1": 0.33
+      },
+      {
+       "t": "se",
+       "t0": 0.37,
+       "t1": 0.41
+      },
+      {
+       "t": "você",
+       "t0": 0.49,
+       "t1": 0.65
+      },
+      {
+       "t": "pudesse",
+       "t0": 0.73,
+       "t1": 1.05
+      }
+     ]
+    },
+    {
+     "texto": "voar",
+     "bruto": "*voar*",
+     "ouro": [
+      "voar"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 1.13,
+     "t1": 1.37,
+     "palavras": [
+      {
+       "t": "voar",
+       "t0": 1.13,
+       "t1": 1.37
+      }
+     ]
+    },
+    {
+     "texto": "só batendo os braços?",
+     "bruto": "só batendo os braços?",
+     "ouro": [],
+     "ver": [
+      "bracos"
+     ],
+     "t0": 1.53,
+     "t1": 2.81,
+     "palavras": [
+      {
+       "t": "só",
+       "t0": 1.53,
+       "t1": 1.61
+      },
+      {
+       "t": "batendo",
+       "t0": 1.69,
+       "t1": 2.01
+      },
+      {
+       "t": "os",
+       "t0": 2.05,
+       "t1": 2.09
+      },
+      {
+       "t": "braços?",
+       "t0": 2.17,
+       "t1": 2.81
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "texto": "Ia ser incrível, mas tem um problema: o seu peito.",
+   "t0": 2.99,
+   "t1": 6.57,
+   "dur": 3.58,
+   "pausa": 0.12,
+   "arquivo": "voz_final/A2.wav",
+   "pedacos": [
+    {
+     "texto": "Ia ser incrível,",
+     "bruto": "Ia ser incrível,",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 3.03,
+     "t1": 4.23,
+     "palavras": [
+      {
+       "t": "Ia",
+       "t0": 3.03,
+       "t1": 3.19
+      },
+      {
+       "t": "ser",
+       "t0": 3.27,
+       "t1": 3.35
+      },
+      {
+       "t": "incrível,",
+       "t0": 3.51,
+       "t1": 4.23
+      }
+     ]
+    },
+    {
+     "texto": "mas tem um problema:",
+     "bruto": "mas tem um problema:",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 4.35,
+     "t1": 5.51,
+     "palavras": [
+      {
+       "t": "mas",
+       "t0": 4.35,
+       "t1": 4.47
+      },
+      {
+       "t": "tem",
+       "t0": 4.55,
+       "t1": 4.63
+      },
+      {
+       "t": "um",
+       "t0": 4.67,
+       "t1": 4.71
+      },
+      {
+       "t": "problema:",
+       "t0": 4.79,
+       "t1": 5.51
+      }
+     ]
+    },
+    {
+     "texto": "o seu peito.",
+     "bruto": "o seu *peito*.",
+     "ouro": [
+      "peito"
+     ],
+     "ver": [
+      "peito"
+     ],
+     "t0": 5.55,
+     "t1": 6.51,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 5.55,
+       "t1": 5.59
+      },
+      {
+       "t": "seu",
+       "t0": 5.67,
+       "t1": 5.91
+      },
+      {
+       "t": "peito.",
+       "t0": 5.99,
+       "t1": 6.51
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "texto": "Num pássaro, o músculo que bate as asas é perto de um décimo do corpo.",
+   "t0": 6.69,
+   "t1": 10.63,
+   "dur": 3.94,
+   "pausa": 0.12,
+   "arquivo": "voz_final/B1.wav",
+   "pedacos": [
+    {
+     "texto": "Num pássaro,",
+     "bruto": "Num pássaro,",
+     "ouro": [],
+     "ver": [
+      "passaro"
+     ],
+     "t0": 6.73,
+     "t1": 7.45,
+     "palavras": [
+      {
+       "t": "Num",
+       "t0": 6.73,
+       "t1": 6.89
+      },
+      {
+       "t": "pássaro,",
+       "t0": 6.97,
+       "t1": 7.45
+      }
+     ]
+    },
+    {
+     "texto": "o músculo que bate as asas",
+     "bruto": "o músculo que bate as asas",
+     "ouro": [],
+     "ver": [
+      "musculo"
+     ],
+     "t0": 7.49,
+     "t1": 8.73,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 7.49,
+       "t1": 7.53
+      },
+      {
+       "t": "músculo",
+       "t0": 7.57,
+       "t1": 7.85
+      },
+      {
+       "t": "que",
+       "t0": 7.93,
+       "t1": 8.01
+      },
+      {
+       "t": "bate",
+       "t0": 8.13,
+       "t1": 8.25
+      },
+      {
+       "t": "as",
+       "t0": 8.33,
+       "t1": 8.41
+      },
+      {
+       "t": "asas",
+       "t0": 8.49,
+       "t1": 8.73
+      }
+     ]
+    },
+    {
+     "texto": "é perto de um décimo do corpo.",
+     "bruto": "é perto de um *décimo* do corpo.",
+     "ouro": [
+      "décimo"
+     ],
+     "ver": [
+      "musculo"
+     ],
+     "t0": 8.77,
+     "t1": 10.57,
+     "palavras": [
+      {
+       "t": "é",
+       "t0": 8.77,
+       "t1": 8.81
+      },
+      {
+       "t": "perto",
+       "t0": 8.85,
+       "t1": 9.13
+      },
+      {
+       "t": "de",
+       "t0": 9.21,
+       "t1": 9.29
+      },
+      {
+       "t": "um",
+       "t0": 9.33,
+       "t1": 9.37
+      },
+      {
+       "t": "décimo",
+       "t0": 9.45,
+       "t1": 9.85
+      },
+      {
+       "t": "do",
+       "t0": 9.93,
+       "t1": 10.01
+      },
+      {
+       "t": "corpo.",
+       "t0": 10.09,
+       "t1": 10.57
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "texto": "No seu, é bem menos. Você bate, bate, e não sai do chão.",
+   "t0": 10.75,
+   "t1": 15.473,
+   "dur": 4.723,
+   "pausa": 0.12,
+   "arquivo": "voz_final/B2.wav",
+   "pedacos": [
+    {
+     "texto": "No seu, é bem menos.",
+     "bruto": "No seu, é bem menos.",
+     "ouro": [],
+     "ver": [
+      "peito"
+     ],
+     "t0": 10.79,
+     "t1": 12.51,
+     "palavras": [
+      {
+       "t": "No",
+       "t0": 10.79,
+       "t1": 10.87
+      },
+      {
+       "t": "seu,",
+       "t0": 10.95,
+       "t1": 11.43
+      },
+      {
+       "t": "é",
+       "t0": 11.55,
+       "t1": 11.67
+      },
+      {
+       "t": "bem",
+       "t0": 11.71,
+       "t1": 11.91
+      },
+      {
+       "t": "menos.",
+       "t0": 11.99,
+       "t1": 12.51
+      }
+     ]
+    },
+    {
+     "texto": "Você bate, bate,",
+     "bruto": "Você bate, bate,",
+     "ouro": [],
+     "ver": [
+      "bracos"
+     ],
+     "t0": 12.63,
+     "t1": 14.15,
+     "palavras": [
+      {
+       "t": "Você",
+       "t0": 12.63,
+       "t1": 12.95
+      },
+      {
+       "t": "bate,",
+       "t0": 13.19,
+       "t1": 13.51
+      },
+      {
+       "t": "bate,",
+       "t0": 13.75,
+       "t1": 14.15
+      }
+     ]
+    },
+    {
+     "texto": "e não sai do chão.",
+     "bruto": "e não sai do chão.",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 14.19,
+     "t1": 15.43,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 14.19,
+       "t1": 14.23
+      },
+      {
+       "t": "não",
+       "t0": 14.31,
+       "t1": 14.39
+      },
+      {
+       "t": "sai",
+       "t0": 14.55,
+       "t1": 14.71
+      },
+      {
+       "t": "do",
+       "t0": 14.79,
+       "t1": 14.87
+      },
+      {
+       "t": "chão.",
+       "t0": 14.91,
+       "t1": 15.43
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "texto": "A força de verdade fica nas pernas.",
+   "t0": 15.593,
+   "t1": 17.92,
+   "dur": 2.327,
+   "pausa": 0.12,
+   "arquivo": "voz_final/C1.wav",
+   "pedacos": [
+    {
+     "texto": "A força de verdade",
+     "bruto": "A força de verdade",
+     "ouro": [],
+     "ver": [
+      "pernas"
+     ],
+     "t0": 15.633,
+     "t1": 16.62,
+     "palavras": [
+      {
+       "t": "A",
+       "t0": 15.633,
+       "t1": 15.687
+      },
+      {
+       "t": "força",
+       "t0": 15.74,
+       "t1": 15.98
+      },
+      {
+       "t": "de",
+       "t0": 16.06,
+       "t1": 16.1
+      },
+      {
+       "t": "verdade",
+       "t0": 16.14,
+       "t1": 16.62
+      }
+     ]
+    },
+    {
+     "texto": "fica nas pernas.",
+     "bruto": "fica nas *pernas*.",
+     "ouro": [
+      "pernas"
+     ],
+     "ver": [
+      "pernas"
+     ],
+     "t0": 16.66,
+     "t1": 17.86,
+     "palavras": [
+      {
+       "t": "fica",
+       "t0": 16.66,
+       "t1": 16.86
+      },
+      {
+       "t": "nas",
+       "t0": 16.94,
+       "t1": 17.02
+      },
+      {
+       "t": "pernas.",
+       "t0": 17.18,
+       "t1": 17.86
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "texto": "Em mil novecentos e setenta e nove, um ciclista cruzou o mar entre a Inglaterra e a França pedalando um avião.",
+   "t0": 18.04,
+   "t1": 24.06,
+   "dur": 6.02,
+   "pausa": 0.12,
+   "arquivo": "voz_final/C2.wav",
+   "pedacos": [
+    {
+     "texto": "Em mil novecentos e setenta e nove,",
+     "bruto": "Em mil novecentos e setenta e nove,",
+     "ouro": [],
+     "ver": [
+      "aviao"
+     ],
+     "t0": 18.08,
+     "t1": 19.84,
+     "palavras": [
+      {
+       "t": "Em",
+       "t0": 18.08,
+       "t1": 18.16
+      },
+      {
+       "t": "mil",
+       "t0": 18.24,
+       "t1": 18.32
+      },
+      {
+       "t": "novecentos",
+       "t0": 18.36,
+       "t1": 18.88
+      },
+      {
+       "t": "e",
+       "t0": 18.92,
+       "t1": 18.96
+      },
+      {
+       "t": "setenta",
+       "t0": 19.04,
+       "t1": 19.28
+      },
+      {
+       "t": "e",
+       "t0": 19.36,
+       "t1": 19.4
+      },
+      {
+       "t": "nove,",
+       "t0": 19.44,
+       "t1": 19.84
+      }
+     ]
+    },
+    {
+     "texto": "um ciclista cruzou o mar",
+     "bruto": "um ciclista cruzou o mar",
+     "ouro": [],
+     "ver": [
+      "mar"
+     ],
+     "t0": 19.88,
+     "t1": 21.12,
+     "palavras": [
+      {
+       "t": "um",
+       "t0": 19.88,
+       "t1": 19.92
+      },
+      {
+       "t": "ciclista",
+       "t0": 20,
+       "t1": 20.4
+      },
+      {
+       "t": "cruzou",
+       "t0": 20.48,
+       "t1": 20.8
+      },
+      {
+       "t": "o",
+       "t0": 20.84,
+       "t1": 20.88
+      },
+      {
+       "t": "mar",
+       "t0": 20.96,
+       "t1": 21.12
+      }
+     ]
+    },
+    {
+     "texto": "entre a Inglaterra e a França",
+     "bruto": "entre a Inglaterra e a França",
+     "ouro": [],
+     "ver": [
+      "mar"
+     ],
+     "t0": 21.2,
+     "t1": 22.48,
+     "palavras": [
+      {
+       "t": "entre",
+       "t0": 21.2,
+       "t1": 21.36
+      },
+      {
+       "t": "a",
+       "t0": 21.4,
+       "t1": 21.44
+      },
+      {
+       "t": "Inglaterra",
+       "t0": 21.48,
+       "t1": 21.84
+      },
+      {
+       "t": "e",
+       "t0": 21.92,
+       "t1": 21.947
+      },
+      {
+       "t": "a",
+       "t0": 21.973,
+       "t1": 22
+      },
+      {
+       "t": "França",
+       "t0": 22.08,
+       "t1": 22.48
+      }
+     ]
+    },
+    {
+     "texto": "pedalando um avião.",
+     "bruto": "*pedalando* um avião.",
+     "ouro": [
+      "pedalando"
+     ],
+     "ver": [
+      "aviao"
+     ],
+     "t0": 22.64,
+     "t1": 24,
+     "palavras": [
+      {
+       "t": "pedalando",
+       "t0": 22.64,
+       "t1": 23.28
+      },
+      {
+       "t": "um",
+       "t0": 23.32,
+       "t1": 23.36
+      },
+      {
+       "t": "avião.",
+       "t0": 23.44,
+       "t1": 24
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "texto": "As asas tinham quase trinta metros, e ele pesava só trinta e dois quilos.",
+   "t0": 24.18,
+   "t1": 28.56,
+   "dur": 4.38,
+   "pausa": 0.12,
+   "arquivo": "voz_final/C3.wav",
+   "pedacos": [
+    {
+     "texto": "As asas tinham quase",
+     "bruto": "As asas tinham quase",
+     "ouro": [],
+     "ver": [
+      "asas"
+     ],
+     "t0": 24.22,
+     "t1": 25.26,
+     "palavras": [
+      {
+       "t": "As",
+       "t0": 24.22,
+       "t1": 24.38
+      },
+      {
+       "t": "asas",
+       "t0": 24.5,
+       "t1": 24.7
+      },
+      {
+       "t": "tinham",
+       "t0": 24.78,
+       "t1": 24.94
+      },
+      {
+       "t": "quase",
+       "t0": 25.02,
+       "t1": 25.26
+      }
+     ]
+    },
+    {
+     "texto": "trinta metros,",
+     "bruto": "*trinta metros*,",
+     "ouro": [
+      "trinta metros"
+     ],
+     "ver": [
+      "regua"
+     ],
+     "t0": 25.42,
+     "t1": 26.3,
+     "palavras": [
+      {
+       "t": "trinta",
+       "t0": 25.42,
+       "t1": 25.66
+      },
+      {
+       "t": "metros,",
+       "t0": 25.74,
+       "t1": 26.3
+      }
+     ]
+    },
+    {
+     "texto": "e ele pesava",
+     "bruto": "e ele pesava",
+     "ouro": [],
+     "ver": [
+      "aviao"
+     ],
+     "t0": 26.34,
+     "t1": 26.94,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 26.34,
+       "t1": 26.38
+      },
+      {
+       "t": "ele",
+       "t0": 26.46,
+       "t1": 26.54
+      },
+      {
+       "t": "pesava",
+       "t0": 26.62,
+       "t1": 26.94
+      }
+     ]
+    },
+    {
+     "texto": "só trinta e dois quilos.",
+     "bruto": "só trinta e dois quilos.",
+     "ouro": [],
+     "ver": [
+      "peso"
+     ],
+     "t0": 26.98,
+     "t1": 28.5,
+     "palavras": [
+      {
+       "t": "só",
+       "t0": 26.98,
+       "t1": 27.1
+      },
+      {
+       "t": "trinta",
+       "t0": 27.26,
+       "t1": 27.5
+      },
+      {
+       "t": "e",
+       "t0": 27.54,
+       "t1": 27.58
+      },
+      {
+       "t": "dois",
+       "t0": 27.62,
+       "t1": 27.74
+      },
+      {
+       "t": "quilos.",
+       "t0": 27.9,
+       "t1": 28.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "texto": "E se desse pra subir mais? A cada quilômetro, o ar esfria uns seis graus.",
+   "t0": 28.68,
+   "t1": 33.14,
+   "dur": 4.46,
+   "pausa": 0.12,
+   "arquivo": "voz_final/D1.wav",
+   "pedacos": [
+    {
+     "texto": "E se desse pra subir mais?",
+     "bruto": "E se desse pra subir mais?",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 28.72,
+     "t1": 30.2,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 28.72,
+       "t1": 28.76
+      },
+      {
+       "t": "se",
+       "t0": 28.8,
+       "t1": 28.88
+      },
+      {
+       "t": "desse",
+       "t0": 28.96,
+       "t1": 29.12
+      },
+      {
+       "t": "pra",
+       "t0": 29.2,
+       "t1": 29.28
+      },
+      {
+       "t": "subir",
+       "t0": 29.4,
+       "t1": 29.6
+      },
+      {
+       "t": "mais?",
+       "t0": 29.68,
+       "t1": 30.2
+      }
+     ]
+    },
+    {
+     "texto": "A cada quilômetro,",
+     "bruto": "A cada quilômetro,",
+     "ouro": [],
+     "ver": [
+      "altura"
+     ],
+     "t0": 30.4,
+     "t1": 31.36,
+     "palavras": [
+      {
+       "t": "A",
+       "t0": 30.4,
+       "t1": 30.48
+      },
+      {
+       "t": "cada",
+       "t0": 30.56,
+       "t1": 30.72
+      },
+      {
+       "t": "quilômetro,",
+       "t0": 30.8,
+       "t1": 31.36
+      }
+     ]
+    },
+    {
+     "texto": "o ar esfria",
+     "bruto": "o ar esfria",
+     "ouro": [],
+     "ver": [
+      "termometro"
+     ],
+     "t0": 31.4,
+     "t1": 32,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 31.4,
+       "t1": 31.44
+      },
+      {
+       "t": "ar",
+       "t0": 31.52,
+       "t1": 31.6
+      },
+      {
+       "t": "esfria",
+       "t0": 31.68,
+       "t1": 32
+      }
+     ]
+    },
+    {
+     "texto": "uns seis graus.",
+     "bruto": "uns *seis graus*.",
+     "ouro": [
+      "seis graus"
+     ],
+     "ver": [
+      "termometro"
+     ],
+     "t0": 32.08,
+     "t1": 33.08,
+     "palavras": [
+      {
+       "t": "uns",
+       "t0": 32.08,
+       "t1": 32.16
+      },
+      {
+       "t": "seis",
+       "t0": 32.24,
+       "t1": 32.4
+      },
+      {
+       "t": "graus.",
+       "t0": 32.56,
+       "t1": 33.08
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D2",
+   "texto": "Na altura dos aviões, faz cinquenta abaixo de zero, e o ar é fino demais pra respirar.",
+   "t0": 33.26,
+   "t1": 38.08,
+   "dur": 4.82,
+   "pausa": 0.12,
+   "arquivo": "voz_final/D2.wav",
+   "pedacos": [
+    {
+     "texto": "Na altura dos aviões,",
+     "bruto": "Na altura dos aviões,",
+     "ouro": [],
+     "ver": [
+      "jato"
+     ],
+     "t0": 33.3,
+     "t1": 34.3,
+     "palavras": [
+      {
+       "t": "Na",
+       "t0": 33.3,
+       "t1": 33.38
+      },
+      {
+       "t": "altura",
+       "t0": 33.5,
+       "t1": 33.62
+      },
+      {
+       "t": "dos",
+       "t0": 33.7,
+       "t1": 33.78
+      },
+      {
+       "t": "aviões,",
+       "t0": 33.86,
+       "t1": 34.3
+      }
+     ]
+    },
+    {
+     "texto": "faz cinquenta abaixo de zero,",
+     "bruto": "faz *cinquenta abaixo de zero*,",
+     "ouro": [
+      "cinquenta abaixo de zero"
+     ],
+     "ver": [
+      "frio"
+     ],
+     "t0": 34.34,
+     "t1": 35.94,
+     "palavras": [
+      {
+       "t": "faz",
+       "t0": 34.34,
+       "t1": 34.5
+      },
+      {
+       "t": "cinquenta",
+       "t0": 34.62,
+       "t1": 35.06
+      },
+      {
+       "t": "abaixo",
+       "t0": 35.14,
+       "t1": 35.38
+      },
+      {
+       "t": "de",
+       "t0": 35.42,
+       "t1": 35.46
+      },
+      {
+       "t": "zero,",
+       "t0": 35.54,
+       "t1": 35.94
+      }
+     ]
+    },
+    {
+     "texto": "e o ar é fino demais",
+     "bruto": "e o ar é fino demais",
+     "ouro": [],
+     "ver": [
+      "frio"
+     ],
+     "t0": 35.98,
+     "t1": 37.14,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 35.98,
+       "t1": 36.02
+      },
+      {
+       "t": "o",
+       "t0": 36.06,
+       "t1": 36.1
+      },
+      {
+       "t": "ar",
+       "t0": 36.18,
+       "t1": 36.26
+      },
+      {
+       "t": "é",
+       "t0": 36.34,
+       "t1": 36.42
+      },
+      {
+       "t": "fino",
+       "t0": 36.5,
+       "t1": 36.74
+      },
+      {
+       "t": "demais",
+       "t0": 36.86,
+       "t1": 37.14
+      }
+     ]
+    },
+    {
+     "texto": "pra respirar.",
+     "bruto": "pra respirar.",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 37.22,
+     "t1": 38.02,
+     "palavras": [
+      {
+       "t": "pra",
+       "t0": 37.22,
+       "t1": 37.3
+      },
+      {
+       "t": "respirar.",
+       "t0": 37.38,
+       "t1": 38.02
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E1",
+   "texto": "Mas existe um lugar onde isso funcionaria: Titã, a maior lua de Saturno.",
+   "t0": 38.2,
+   "t1": 43.07,
+   "dur": 4.87,
+   "pausa": 0.12,
+   "arquivo": "voz_final/E1.wav",
+   "pedacos": [
+    {
+     "texto": "Mas existe um lugar",
+     "bruto": "Mas existe um lugar",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 38.24,
+     "t1": 39.12,
+     "palavras": [
+      {
+       "t": "Mas",
+       "t0": 38.24,
+       "t1": 38.32
+      },
+      {
+       "t": "existe",
+       "t0": 38.44,
+       "t1": 38.72
+      },
+      {
+       "t": "um",
+       "t0": 38.8,
+       "t1": 38.84
+      },
+      {
+       "t": "lugar",
+       "t0": 38.88,
+       "t1": 39.12
+      }
+     ]
+    },
+    {
+     "texto": "onde isso funcionaria:",
+     "bruto": "onde isso funcionaria:",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 39.2,
+     "t1": 40.56,
+     "palavras": [
+      {
+       "t": "onde",
+       "t0": 39.2,
+       "t1": 39.36
+      },
+      {
+       "t": "isso",
+       "t0": 39.4,
+       "t1": 39.52
+      },
+      {
+       "t": "funcionaria:",
+       "t0": 39.6,
+       "t1": 40.56
+      }
+     ]
+    },
+    {
+     "texto": "Titã,",
+     "bruto": "*Titã*,",
+     "ouro": [
+      "Titã"
+     ],
+     "ver": [
+      "tita"
+     ],
+     "t0": 40.72,
+     "t1": 41.28,
+     "palavras": [
+      {
+       "t": "Titã,",
+       "t0": 40.72,
+       "t1": 41.28
+      }
+     ]
+    },
+    {
+     "texto": "a maior lua de Saturno.",
+     "bruto": "a maior lua de Saturno.",
+     "ouro": [],
+     "ver": [
+      "saturno"
+     ],
+     "t0": 41.32,
+     "t1": 43.04,
+     "palavras": [
+      {
+       "t": "a",
+       "t0": 41.32,
+       "t1": 41.36
+      },
+      {
+       "t": "maior",
+       "t0": 41.44,
+       "t1": 41.76
+      },
+      {
+       "t": "lua",
+       "t0": 41.84,
+       "t1": 42
+      },
+      {
+       "t": "de",
+       "t0": 42.08,
+       "t1": 42.16
+      },
+      {
+       "t": "Saturno.",
+       "t0": 42.28,
+       "t1": 43.04
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "texto": "Lá o ar é quatro vezes mais denso, e você pesa um sétimo. Com asas presas nos braços, dá pra voar.",
+   "t0": 43.19,
+   "t1": 49.62,
+   "dur": 6.43,
+   "pausa": 0.12,
+   "arquivo": "voz_final/E2.wav",
+   "pedacos": [
+    {
+     "texto": "Lá o ar é quatro vezes",
+     "bruto": "Lá o ar é quatro vezes",
+     "ouro": [],
+     "ver": [
+      "ar"
+     ],
+     "t0": 43.23,
+     "t1": 44.55,
+     "palavras": [
+      {
+       "t": "Lá",
+       "t0": 43.23,
+       "t1": 43.43
+      },
+      {
+       "t": "o",
+       "t0": 43.51,
+       "t1": 43.59
+      },
+      {
+       "t": "ar",
+       "t0": 43.67,
+       "t1": 43.75
+      },
+      {
+       "t": "é",
+       "t0": 43.83,
+       "t1": 43.91
+      },
+      {
+       "t": "quatro",
+       "t0": 43.95,
+       "t1": 44.23
+      },
+      {
+       "t": "vezes",
+       "t0": 44.31,
+       "t1": 44.55
+      }
+     ]
+    },
+    {
+     "texto": "mais denso,",
+     "bruto": "mais *denso*,",
+     "ouro": [
+      "denso"
+     ],
+     "ver": [
+      "ar"
+     ],
+     "t0": 44.63,
+     "t1": 45.27,
+     "palavras": [
+      {
+       "t": "mais",
+       "t0": 44.63,
+       "t1": 44.79
+      },
+      {
+       "t": "denso,",
+       "t0": 44.87,
+       "t1": 45.27
+      }
+     ]
+    },
+    {
+     "texto": "e você pesa um sétimo.",
+     "bruto": "e você pesa um *sétimo*.",
+     "ouro": [
+      "sétimo"
+     ],
+     "ver": [
+      "peso2"
+     ],
+     "t0": 45.31,
+     "t1": 46.95,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 45.31,
+       "t1": 45.35
+      },
+      {
+       "t": "você",
+       "t0": 45.39,
+       "t1": 45.59
+      },
+      {
+       "t": "pesa",
+       "t0": 45.67,
+       "t1": 45.99
+      },
+      {
+       "t": "um",
+       "t0": 46.11,
+       "t1": 46.23
+      },
+      {
+       "t": "sétimo.",
+       "t0": 46.27,
+       "t1": 46.95
+      }
+     ]
+    },
+    {
+     "texto": "Com asas presas nos braços,",
+     "bruto": "Com asas presas nos braços,",
+     "ouro": [],
+     "ver": [
+      "asasbraco"
+     ],
+     "t0": 47.03,
+     "t1": 48.63,
+     "palavras": [
+      {
+       "t": "Com",
+       "t0": 47.03,
+       "t1": 47.11
+      },
+      {
+       "t": "asas",
+       "t0": 47.19,
+       "t1": 47.43
+      },
+      {
+       "t": "presas",
+       "t0": 47.51,
+       "t1": 47.75
+      },
+      {
+       "t": "nos",
+       "t0": 47.83,
+       "t1": 47.91
+      },
+      {
+       "t": "braços,",
+       "t0": 47.99,
+       "t1": 48.63
+      }
+     ]
+    },
+    {
+     "texto": "dá pra voar.",
+     "bruto": "dá pra voar.",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 48.67,
+     "t1": 49.59,
+     "palavras": [
+      {
+       "t": "dá",
+       "t0": 48.67,
+       "t1": 48.79
+      },
+      {
+       "t": "pra",
+       "t0": 48.87,
+       "t1": 48.95
+      },
+      {
+       "t": "voar.",
+       "t0": 49.03,
+       "t1": 49.59
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q1",
+   "texto": "E você, pra onde ia voar primeiro? Comenta aí.",
+   "t0": 49.74,
+   "t1": 52.46,
+   "dur": 2.72,
+   "pausa": 0.1,
+   "arquivo": "voz_final/Q1.wav",
+   "pedacos": [
+    {
+     "texto": "E você,",
+     "bruto": "E você,",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 49.78,
+     "t1": 50.38,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 49.78,
+       "t1": 49.82
+      },
+      {
+       "t": "você,",
+       "t0": 49.9,
+       "t1": 50.38
+      }
+     ]
+    },
+    {
+     "texto": "pra onde ia voar primeiro?",
+     "bruto": "pra onde ia voar primeiro?",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 50.42,
+     "t1": 51.74,
+     "palavras": [
+      {
+       "t": "pra",
+       "t0": 50.42,
+       "t1": 50.46
+      },
+      {
+       "t": "onde",
+       "t0": 50.54,
+       "t1": 50.7
+      },
+      {
+       "t": "ia",
+       "t0": 50.78,
+       "t1": 50.86
+      },
+      {
+       "t": "voar",
+       "t0": 50.94,
+       "t1": 51.1
+      },
+      {
+       "t": "primeiro?",
+       "t0": 51.22,
+       "t1": 51.74
+      }
+     ]
+    },
+    {
+     "texto": "Comenta aí.",
+     "bruto": "Comenta aí.",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 51.82,
+     "t1": 52.54,
+     "palavras": [
+      {
+       "t": "Comenta",
+       "t0": 51.82,
+       "t1": 52.06
+      },
+      {
+       "t": "aí.",
+       "t0": 52.1,
+       "t1": 52.54
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "voz": "final"
+}

@@ -1,0 +1,1732 @@
+{
+ "titulo": "E se a gente voasse?",
+ "estilo": "vivo",
+ "poeira": false,
+ "cauda": 1.7,
+ "extra": "extra.js",
+ "objetos": {},
+ "planos": [
+  {
+   "de": "inicio",
+   "novo": "o mascote no morro, na beira do mar, pergunta",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.6,
+      1.0,
+      0
+     ],
+     "az": -40,
+     "el": 16,
+     "dist": 8.5,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.5,
+      1.0,
+      0
+     ],
+     "az": -36,
+     "el": 15,
+     "dist": 8.0,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "A1.3",
+   "novo": "ele bate os braços",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.5,
+      1.0,
+      0
+     ],
+     "az": -36,
+     "el": 15,
+     "dist": 8.0,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.3,
+      1.1,
+      0
+     ],
+     "az": -28,
+     "el": 8,
+     "dist": 7.0,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "bracos"
+  },
+  {
+   "de": "A2",
+   "novo": "ele pula batendo os braços, o mar atrás",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.3,
+      1.1,
+      0
+     ],
+     "az": -28,
+     "el": 8,
+     "dist": 7.0,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      1.0,
+      1.0,
+      0
+     ],
+     "az": -46,
+     "el": 12,
+     "dist": 10,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "A2.2",
+   "novo": "os braços caem",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.0,
+      1.0,
+      0
+     ],
+     "az": -46,
+     "el": 12,
+     "dist": 10,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.3,
+      1.05,
+      0
+     ],
+     "az": -30,
+     "el": 8,
+     "dist": 6.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "A2.3",
+   "novo": "o peito acende vermelho",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.3,
+      1.05,
+      0
+     ],
+     "az": -30,
+     "el": 8,
+     "dist": 6.5,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.05,
+      0.1
+     ],
+     "az": -14,
+     "el": 4,
+     "dist": 3.8,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "peito"
+  },
+  {
+   "de": "B1",
+   "novo": "a gaivota chega e para no ar do lado dele",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.05,
+      0.1
+     ],
+     "az": -14,
+     "el": 4,
+     "dist": 3.8,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.7,
+      1.45,
+      0.25
+     ],
+     "az": -16,
+     "el": 10,
+     "dist": 7.2,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "passaro"
+  },
+  {
+   "de": "B1.2",
+   "novo": "o músculo do peito da gaivota acende em dourado",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.7,
+      1.45,
+      0.25
+     ],
+     "az": -16,
+     "el": 10,
+     "dist": 7.2,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      1.25,
+      1.85,
+      0.45
+     ],
+     "az": 4,
+     "el": 14,
+     "dist": 3.4,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "musculo"
+  },
+  {
+   "de": "B1.3",
+   "novo": "o rótulo: um décimo do corpo",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.25,
+      1.85,
+      0.45
+     ],
+     "az": 4,
+     "el": 14,
+     "dist": 3.4,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      1.25,
+      1.95,
+      0.45
+     ],
+     "az": 10,
+     "el": 12,
+     "dist": 4.0,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "musculo"
+  },
+  {
+   "de": "B2",
+   "novo": "a faixa pequena no peito dele, ao lado da gaivota",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.6,
+      1.3,
+      0.2
+     ],
+     "az": -8,
+     "el": 7,
+     "dist": 7.0,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.6,
+      1.3,
+      0.2
+     ],
+     "az": -2,
+     "el": 6,
+     "dist": 6.6,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "peito"
+  },
+  {
+   "de": "B2.2",
+   "novo": "ele bate os braços com força",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.6,
+      1.3,
+      0.2
+     ],
+     "az": -2,
+     "el": 6,
+     "dist": 6.6,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.2,
+      1.1,
+      0
+     ],
+     "az": -30,
+     "el": 8,
+     "dist": 8,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "bracos"
+  },
+  {
+   "de": "B2.3",
+   "novo": "pula e cai, a poeira sobe",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.2,
+      1.1,
+      0
+     ],
+     "az": -30,
+     "el": 8,
+     "dist": 8,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.2,
+      0.7,
+      0
+     ],
+     "az": -40,
+     "el": 4,
+     "dist": 7.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "C1",
+   "novo": "as pernas acendem em dourado",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.2,
+      0.7,
+      0
+     ],
+     "az": -40,
+     "el": 4,
+     "dist": 7.5,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.5,
+      0
+     ],
+     "az": -20,
+     "el": 8,
+     "dist": 5.0,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "pernas"
+  },
+  {
+   "de": "C1.2",
+   "novo": "ele marcha no lugar",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.5,
+      0
+     ],
+     "az": -20,
+     "el": 8,
+     "dist": 5.0,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.5,
+      0
+     ],
+     "az": 12,
+     "el": 6,
+     "dist": 4.6,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "pernas"
+  },
+  {
+   "de": "C2",
+   "novo": "o avião a pedal no morro, 1979",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -3,
+      3,
+      0
+     ],
+     "az": 26,
+     "el": 22,
+     "dist": 33,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      -3,
+      3,
+      0
+     ],
+     "az": 32,
+     "el": 26,
+     "dist": 30,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "aviao"
+  },
+  {
+   "de": "C2.2",
+   "novo": "o avião sai do morro e desce sobre o mar",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -3,
+      3,
+      0
+     ],
+     "az": 32,
+     "el": 26,
+     "dist": 30,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      -1,
+      1.6,
+      0
+     ],
+     "az": -50,
+     "el": 20,
+     "dist": 26,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "mar",
+   "borrao": false
+  },
+  {
+   "de": "C2.3",
+   "novo": "a falésia da Inglaterra embaixo, a França no horizonte",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -1,
+      1.6,
+      0
+     ],
+     "az": -50,
+     "el": 20,
+     "dist": 26,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      11,
+      -2.4,
+      0
+     ],
+     "az": -80,
+     "el": 8,
+     "dist": 24,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "mar",
+   "borrao": false
+  },
+  {
+   "de": "C2.4",
+   "novo": "ele pedala, a hélice gira",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      11,
+      -2.4,
+      0
+     ],
+     "az": -80,
+     "el": 8,
+     "dist": 24,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      30,
+      -2.9,
+      0
+     ],
+     "az": 22,
+     "el": 6,
+     "dist": 6.2,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "aviao",
+   "borrao": false
+  },
+  {
+   "de": "C3",
+   "novo": "a asa inteira, de cima",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      30,
+      -2.9,
+      0
+     ],
+     "az": 22,
+     "el": 6,
+     "dist": 6.2,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      45,
+      -1.5,
+      0
+     ],
+     "az": 34,
+     "el": 36,
+     "dist": 36,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "asas",
+   "borrao": false
+  },
+  {
+   "de": "C3.2",
+   "novo": "a régua dourada: trinta metros",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      45,
+      -1.5,
+      0
+     ],
+     "az": 34,
+     "el": 36,
+     "dist": 36,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      57,
+      -1.3,
+      0
+     ],
+     "az": 30,
+     "el": 40,
+     "dist": 40,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "regua",
+   "borrao": false
+  },
+  {
+   "de": "C3.3",
+   "novo": "o avião todo sobre o mar",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      57,
+      -1.3,
+      0
+     ],
+     "az": 30,
+     "el": 40,
+     "dist": 40,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      66,
+      -2.1,
+      0
+     ],
+     "az": 52,
+     "el": 16,
+     "dist": 19,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "aviao",
+   "borrao": false
+  },
+  {
+   "de": "C3.4",
+   "novo": "o rótulo: 32 kg",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      66,
+      -2.1,
+      0
+     ],
+     "az": 52,
+     "el": 16,
+     "dist": 19,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      72,
+      -2.1,
+      0
+     ],
+     "az": 62,
+     "el": 10,
+     "dist": 12.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "peso",
+   "borrao": false
+  },
+  {
+   "de": "D1",
+   "novo": "ele sobe do morro ao lado da régua dourada",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.9,
+      0
+     ],
+     "az": 18,
+     "el": 6,
+     "dist": 6.5,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.9,
+      0
+     ],
+     "az": 18,
+     "el": 6,
+     "dist": 6.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote",
+   "borrao": false
+  },
+  {
+   "de": "D1.2",
+   "novo": "a marca de 1 km passa",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.9,
+      0
+     ],
+     "az": 18,
+     "el": 6,
+     "dist": 6.5,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      4.9,
+      0
+     ],
+     "az": 30,
+     "el": 2,
+     "dist": 8.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "altura",
+   "borrao": false
+  },
+  {
+   "de": "D1.3",
+   "novo": "a temperatura cai",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      4.9,
+      0
+     ],
+     "az": 30,
+     "el": 2,
+     "dist": 8.5,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      7.3,
+      0
+     ],
+     "az": 22,
+     "el": 0,
+     "dist": 6.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "termometro",
+   "borrao": false
+  },
+  {
+   "de": "D1.4",
+   "novo": "o rótulo: menos 6 graus a cada km",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      7.3,
+      0
+     ],
+     "az": 22,
+     "el": 0,
+     "dist": 6.5,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      10.5,
+      0
+     ],
+     "az": 32,
+     "el": -2,
+     "dist": 8.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "termometro",
+   "borrao": false
+  },
+  {
+   "de": "D2",
+   "novo": "o jato passa atrás dele",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      10.5,
+      0
+     ],
+     "az": 32,
+     "el": -2,
+     "dist": 8.5,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      37,
+      0
+     ],
+     "az": 30,
+     "el": -6,
+     "dist": 34,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "jato",
+   "borrao": false
+  },
+  {
+   "de": "D2.2",
+   "novo": "gelo nele: menos 50 graus",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      37,
+      0
+     ],
+     "az": 30,
+     "el": -6,
+     "dist": 34,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      40.9,
+      0
+     ],
+     "az": 18,
+     "el": 4,
+     "dist": 4.8,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "frio",
+   "borrao": false
+  },
+  {
+   "de": "D2.3",
+   "novo": "poucos pontinhos de ar em volta",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      40.9,
+      0
+     ],
+     "az": 18,
+     "el": 4,
+     "dist": 4.8,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      40.9,
+      0
+     ],
+     "az": 28,
+     "el": 6,
+     "dist": 5.6,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "frio",
+   "borrao": false
+  },
+  {
+   "de": "D2.4",
+   "novo": "ele abre a boca e não respira",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      40.9,
+      0
+     ],
+     "az": 28,
+     "el": 6,
+     "dist": 5.6,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      41.1,
+      0
+     ],
+     "az": 12,
+     "el": 3,
+     "dist": 3.9,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote",
+   "borrao": false
+  },
+  {
+   "de": "E1",
+   "novo": "de volta ao morro",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.5,
+      1.0,
+      0
+     ],
+     "az": -30,
+     "el": 7,
+     "dist": 7.5,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.5,
+      1.0,
+      0
+     ],
+     "az": -36,
+     "el": 8,
+     "dist": 8.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "E1.2",
+   "novo": "o morro e o mar inteiros",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.5,
+      1.0,
+      0
+     ],
+     "az": -36,
+     "el": 8,
+     "dist": 8.5,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      2.5,
+      1.8,
+      0
+     ],
+     "az": -44,
+     "el": 8,
+     "dist": 16,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "E1.3",
+   "novo": "o mundo vira Titã: céu laranja, lago escuro",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      2.5,
+      1.8,
+      0
+     ],
+     "az": -44,
+     "el": 8,
+     "dist": 16,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      3,
+      2.5,
+      -1
+     ],
+     "az": -46,
+     "el": 10,
+     "dist": 20,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "tita"
+  },
+  {
+   "de": "E1.4",
+   "novo": "Saturno em miniatura, com Titã em volta",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      3,
+      2.5,
+      -1
+     ],
+     "az": -46,
+     "el": 10,
+     "dist": 20,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      2.0,
+      3.4,
+      -1.7
+     ],
+     "az": -16,
+     "el": -2,
+     "dist": 14,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "saturno"
+  },
+  {
+   "de": "E2",
+   "novo": "duas caixas de ar: a da Terra e a do Titã",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      2.0,
+      3.4,
+      -1.7
+     ],
+     "az": -16,
+     "el": -2,
+     "dist": 14,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.1,
+      1.1,
+      0.3
+     ],
+     "az": -6,
+     "el": 8,
+     "dist": 10,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "ar"
+  },
+  {
+   "de": "E2.2",
+   "novo": "a do Titã tem quatro vezes mais ar",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.1,
+      1.1,
+      0.3
+     ],
+     "az": -6,
+     "el": 8,
+     "dist": 10,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      1.45,
+      1.1,
+      0.3
+     ],
+     "az": 6,
+     "el": 6,
+     "dist": 5.0,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "ar"
+  },
+  {
+   "de": "E2.3",
+   "novo": "a seta do peso encolhe para um sétimo",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.35,
+      0.95,
+      0.2
+     ],
+     "az": -14,
+     "el": 6,
+     "dist": 6.8,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.35,
+      0.95,
+      0.2
+     ],
+     "az": -8,
+     "el": 6,
+     "dist": 6.4,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "peso2"
+  },
+  {
+   "de": "E2.4",
+   "novo": "asas presas nos braços",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.35,
+      0.95,
+      0.2
+     ],
+     "az": -8,
+     "el": 6,
+     "dist": 6.4,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.4,
+      0
+     ],
+     "az": -4,
+     "el": 8,
+     "dist": 7.2,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "asasbraco"
+  },
+  {
+   "de": "E2.5",
+   "novo": "ele bate as asas e sai do chão",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.4,
+      0
+     ],
+     "az": -4,
+     "el": 8,
+     "dist": 7.2,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.0,
+      0.4
+     ],
+     "az": 24,
+     "el": 8,
+     "dist": 7,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote",
+   "borrao": false
+  },
+  {
+   "de": "Q1",
+   "novo": "ele para no ar, de frente",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.0,
+      0.4
+     ],
+     "az": 24,
+     "el": 8,
+     "dist": 7,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      3.3,
+      0.6
+     ],
+     "az": 4,
+     "el": 4,
+     "dist": 5.2,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote",
+   "borrao": false
+  },
+  {
+   "de": "Q1.3",
+   "novo": "ele sai voando em volta",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.46,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      3.3,
+      0.6
+     ],
+     "az": 4,
+     "el": 4,
+     "dist": 5.2,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      3.3,
+      -1
+     ],
+     "az": -18,
+     "el": 10,
+     "dist": 8.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote",
+   "borrao": false
+  }
+ ],
+ "eventos": [
+  {
+   "tipo": "som",
+   "em": "A1:voar",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "A2:problema",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "A2:peito",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "B1:musculo",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "B1:decimo",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "B2:bate",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "B2:chao",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "C1:pernas",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "C2:mil",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "C2:pedalando",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "C3:trinta",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "C3:quilos",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "D1:esfria",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "D1:seis",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "D2:cinquenta",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "D2:respirar",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "E1:tita",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "E1:saturno",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "E2:denso",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "E2:setimo",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "E2:voar",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:comenta",
+   "nota": "tique"
+  },
+  {
+   "tipo": "tremor",
+   "em": "B2:chao",
+   "forca": 0.004,
+   "dur": 0.25
+  },
+  {
+   "tipo": "tremor",
+   "em": "E1:tita",
+   "forca": 0.004,
+   "dur": 0.3
+  },
+  {
+   "tipo": "tremor",
+   "nome": "mascote",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "bracos",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "peito",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "passaro",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "musculo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "pernas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "aviao",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "mar",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "asas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "regua",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "peso",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "altura",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "termometro",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "jato",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "frio",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "tita",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "saturno",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "ar",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "peso2",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "asasbraco",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "titulo": "E se a gente voasse?",
+ "pergunta_mae": "E se você pudesse voar só batendo os braços?",
+ "perfil": "@Procureiea",
+ "fontes": [
+  "O músculo de bater as asas: nas aves, o peitoral (o músculo que abaixa a asa) tem cerca de 8 a 11% da massa do corpo, e o supracoracóide (o que levanta) mais uns 2%; perto de um décimo do corpo. Biewener, 'Muscle function in avian flight', Philosophical Transactions B 366 (2011): https://pmc.ncbi.nlm.nih.gov/articles/PMC3130450",
+  "O avião a pedal: o Gossamer Albatross, de Paul MacCready, cruzou o Canal da Mancha em 12 de junho de 1979, da Inglaterra (perto de Folkestone) à França (Cap Gris-Nez), 35,8 km em 2 h 49 min, pedalado pelo ciclista Bryan Allen. Envergadura de 29,77 m (as fontes vão de 28,6 a 29,8 m) e 32 kg vazio. Wikipedia, 'MacCready Gossamer Albatross'; This Day in Aviation, 12 de junho de 1979; NASA APPEL (envergadura de 96 pés, 70 libras).",
+  "O frio lá em cima: na atmosfera padrão, a temperatura cai 6,5 °C a cada quilômetro de altura até uns 11 km; a 10 km (altura de cruzeiro dos aviões) fica perto de −50 °C, e o ar tem cerca de um terço da pressão do chão. Atmosfera Padrão Internacional (ISA), ICAO Doc 7488.",
+  "Titã: a maior lua de Saturno tem a gravidade de cerca de um sétimo da Terra e o ar perto do chão é cerca de quatro vezes mais denso (NASA, missão Dragonfly). A ideia de uma pessoa voar lá com asas presas nos braços é de Robert Zubrin, no livro 'Entering Space' (1999); só bater os braços sem asas não bastaria. Lá faz cerca de −180 °C e o ar não tem oxigênio para respirar.",
+  "A maquete é ilustrativa e não está em escala: o personagem é o mascote do canal, desenhado em código; no voo de 1979 ele está no lugar do piloto de verdade, Bryan Allen; o avião é desenhado de forma simplificada; a régua de altura e a distância até a França estão encolhidas."
+ ],
+ "voz_guia": {
+  "mac": "Luciana",
+  "taxa": 190
+ },
+ "voz_final": {
+  "servico": "elevenlabs",
+  "id": "hzcQtaL2e6Qrqg03np6e",
+  "modelo": "eleven_v4"
+ },
+ "falas": [
+  {
+   "id": "A1",
+   "pausa": 0.12,
+   "pedacos": [
+    "E se você pudesse|mascote",
+    "*voar*|mascote",
+    "só batendo os braços?|bracos"
+   ]
+  },
+  {
+   "id": "A2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Ia ser incrível,|mascote",
+    "mas tem um problema:|mascote",
+    "o seu *peito*.|peito"
+   ]
+  },
+  {
+   "id": "B1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Num pássaro,|passaro",
+    "o músculo que bate as asas|musculo",
+    "é perto de um *décimo* do corpo.|musculo"
+   ]
+  },
+  {
+   "id": "B2",
+   "pausa": 0.12,
+   "pedacos": [
+    "No seu, é bem menos.|peito",
+    "Você bate, bate,|bracos",
+    "e não sai do chão.|mascote"
+   ]
+  },
+  {
+   "id": "C1",
+   "pausa": 0.12,
+   "pedacos": [
+    "A força de verdade|pernas",
+    "fica nas *pernas*.|pernas"
+   ]
+  },
+  {
+   "id": "C2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Em mil novecentos e setenta e nove,|aviao",
+    "um ciclista cruzou o mar|mar",
+    "entre a Inglaterra e a França|mar",
+    "*pedalando* um avião.|aviao"
+   ]
+  },
+  {
+   "id": "C3",
+   "pausa": 0.12,
+   "pedacos": [
+    "As asas tinham quase|asas",
+    "*trinta metros*,|regua",
+    "e ele pesava|aviao",
+    "só trinta e dois quilos.|peso"
+   ]
+  },
+  {
+   "id": "D1",
+   "pausa": 0.12,
+   "pedacos": [
+    "E se desse pra subir mais?|mascote",
+    "A cada quilômetro,|altura",
+    "o ar esfria|termometro",
+    "uns *seis graus*.|termometro"
+   ]
+  },
+  {
+   "id": "D2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Na altura dos aviões,|jato",
+    "faz *cinquenta abaixo de zero*,|frio",
+    "e o ar é fino demais|frio",
+    "pra respirar.|mascote"
+   ]
+  },
+  {
+   "id": "E1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Mas existe um lugar|mascote",
+    "onde isso funcionaria:|mascote",
+    "*Titã*,|tita",
+    "a maior lua de Saturno.|saturno"
+   ]
+  },
+  {
+   "id": "E2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Lá o ar é quatro vezes|ar",
+    "mais *denso*,|ar",
+    "e você pesa um *sétimo*.|peso2",
+    "Com asas presas nos braços,|asasbraco",
+    "dá pra voar.|mascote"
+   ]
+  },
+  {
+   "id": "Q1",
+   "pausa": 0.1,
+   "pedacos": [
+    "E você,|mascote",
+    "pra onde ia voar primeiro?|mascote",
+    "Comenta aí.|mascote"
+   ]
+  }
+ ]
+}
