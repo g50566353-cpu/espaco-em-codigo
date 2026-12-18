@@ -255,6 +255,24 @@ body.touch #quality{display:block;background:#122f44ee;color:white;border:1px so
 @media(max-width:490px){#menu #switchDevice{position:static;margin-bottom:6px}}
 #devices h1{display:flex;align-items:center;justify-content:center;gap:.22em;font-size:clamp(29px,min(10.8vw,15vh),94px)}
 #devices h1 img{width:1.17em;height:1.17em;transform:skew(4deg);filter:drop-shadow(0 4px 4px #001d4066)}
+#swipeTip{display:none}
+html.browserView,html.browserView body.touch{height:auto;overflow:visible;touch-action:pan-y;overscroll-behavior-y:auto}
+html.browserView body.touch{min-height:calc(100vh + 420px)}
+html.browserView body.touch #menu{
+  position:sticky;top:0;bottom:auto;height:100vh;height:var(--visibleHeight,100dvh);
+  overflow:visible;min-height:max-content
+}
+html.browserView #swipeTip{display:block;margin-top:8px;padding:9px 14px;background:#072642df;border-radius:14px;color:white;font-size:14px}
+#swipeTip b{color:#ffdf67}
+html.browserView body.touch #menu .sub{display:none}
+html.browserView body.touch #menu .touch-help{margin-top:5px}
+html.browserView canvas#c,html.browserView #tc,html.browserView #hud,html.browserView #pause{touch-action:none}
+html.browserView #hud,html.browserView #pause{bottom:auto;height:var(--visibleHeight,100dvh)}
+html.browserView body.touch #tc{bottom:auto;height:calc(var(--visibleHeight,100dvh) - var(--b) - env(safe-area-inset-top,0px))}
+@media(max-height:335px){
+  html.browserView body.touch #menu .touch-help{display:none}
+  html.browserView #swipeTip{font-size:12px;margin-top:6px}
+}
 </style>
 </head>
 <body>
@@ -312,6 +330,7 @@ body.touch #quality{display:block;background:#122f44ee;color:white;border:1px so
     <div><b>Q</b> modo combate/construção</div><div><b>Z X C V</b> parede, rampa, piso, telhado</div>
     <div><b>1–3 (construção)</b> madeira, pedra, metal</div><div><b>Picareta (slot 1)</b> coleta em árvores, pedras e carros</div>
   </div>
+  <div id="swipeTip"><b>↑ Deslize para cima</b> para recolher a barra do navegador.</div>
   <div class="touch-help" hidden><b>Esquerda:</b> arraste para andar (empurre até o fim para correr) · <b>Direita:</b> arraste para mirar<br><b>ATIRAR</b> também mira enquanto você arrasta · toque nos slots e nos materiais para trocar<br>Use ENTRAR para pilotar e Ⅱ para pausar. No helicóptero, toque em SUBIR ou DESCER.</div>
 </div>
 
@@ -383,19 +402,31 @@ body.touch #quality{display:block;background:#122f44ee;color:white;border:1px so
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+const gameIsFull=()=>navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches ||
+  document.fullscreenElement || document.webkitFullscreenElement;
+function browserView(){
+  // A rolagem real da página permite que o navegador recolha suas barras.
+  const root=document.documentElement;
+  const before=root.classList.contains('browserView');
+  root.classList.toggle('browserView',!gameIsFull());
+  if(before!==root.classList.contains('browserView')) window.dispatchEvent(new Event('resize'));
+}
 async function expandGame(){
   const root=document.documentElement;
-  const installed=navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
-  if(installed || document.fullscreenElement || document.webkitFullscreenElement) return;
+  if(gameIsFull()){ browserView(); return; }
   try{
     if(root.requestFullscreen && document.fullscreenEnabled!==false){
       await root.requestFullscreen({navigationUI:'hide'});
-    }else if(root.webkitRequestFullscreen){
+    }else if(root.webkitRequestFullscreen && document.webkitFullscreenEnabled!==false){
       await root.webkitRequestFullscreen();
-    }else return;
-    await screen.orientation?.lock?.('landscape');
+    }else{ browserView(); return; }
   }catch{
-    // Alguns navegadores permitem somente a abertura pela Tela de Início.
+    browserView();
+    return;
+  }
+  browserView();
+  if(gameIsFull()){
+    try{ await screen.orientation?.lock?.('landscape'); }catch{}
   }
 }
 function openIsland(TOUCH) {
@@ -608,21 +639,33 @@ function tuneFrame(dt){
   const next=fps<26?Math.max(380000,pixelBudget-180000):fps>49?Math.min(1220000,pixelBudget+100000):pixelBudget;
   if(next!==pixelBudget){pixelBudget=next;resizeGame();}
 }
+function gameHeight(){
+  const viewport=window.visualViewport;
+  return TOUCH && viewport?.scale===1 && viewport.height>0 && document.documentElement.classList.contains('browserView')
+    ? Math.round(viewport.height) : innerHeight;
+}
 function resizeGame(){
-  const limit=TOUCH ? Math.min(quality==="high"?3:2,Math.sqrt(pixelBudget/(innerWidth*innerHeight))) : 1.5;
+  const h=gameHeight();
+  if(TOUCH) document.documentElement.style.setProperty('--visibleHeight',h+'px');
+  const limit=TOUCH ? Math.min(quality==="high"?3:2,Math.sqrt(pixelBudget/(innerWidth*h))) : 1.5;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1,limit));
-  renderer.setSize(innerWidth,innerHeight);
+  renderer.setSize(innerWidth,h);
 }
 resizeGame();
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#8fd3ff');
 scene.fog = new THREE.Fog('#bfe6ff', 170, 560);
-const camera = new THREE.PerspectiveCamera(72, innerWidth / innerHeight, 0.1, 900);
+const camera = new THREE.PerspectiveCamera(72, innerWidth / gameHeight(), 0.1, 900);
 camera.rotation.order = 'YXZ';
 scene.add(TOUCH?new THREE.HemisphereLight(0xc6e3ff,0xc7aa8e,.68):new THREE.HemisphereLight(0xffffff, 0xada17f, 0.78));
 if(TOUCH) scene.fog=new THREE.Fog('#c3ddec',87,445);
 const sun = new THREE.DirectionalLight(0xffe1b5, 1.12); if(TOUCH){sun.intensity=.84;sun.color.set(0xffebd1);} sun.position.set(120, 220, 70); scene.add(sun);
-addEventListener('resize', () => { resizeGame(); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
+function fitGame(){
+  resizeGame();
+  camera.aspect=innerWidth/gameHeight();
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize',fitGame);
 
 renderer.shadowMap.enabled = !TOUCH;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -3786,6 +3829,16 @@ const Touch = {
   init() {
     if (!TOUCH) return;
     document.body.classList.add('touch');
+    for(const event of ['fullscreenchange','webkitfullscreenchange']) document.addEventListener(event,browserView);
+    // O Safari pode alterar a altura útil sem uma mudança de orientação.
+    let frameId=0;
+    window.visualViewport?.addEventListener('resize',()=>{
+      cancelAnimationFrame(frameId);
+      frameId=requestAnimationFrame(()=>{
+        if(!document.documentElement.classList.contains('browserView')) return;
+        if(canvas.clientHeight!==gameHeight() || canvas.clientWidth!==innerWidth) fitGame();
+      });
+    });
     $('pause').textContent='Toque para continuar';
     $('tPause').onclick=()=>this.pause(true);
     addEventListener('blur',()=>this.pause(true));
