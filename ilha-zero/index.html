@@ -257,23 +257,36 @@ const Snd = {
 // =====================================================================================
 //  TERRENO (função analítica: serve para a malha, para a física e para os bots)
 // =====================================================================================
-const MAP = 500;
-const TOWNS = [
-  { n: 'Vila Pimenta', x: -95, z: -55, r: 46, ri: 32, h: 5, houses: 12 },
-  { n: 'Porto Coral', x: 105, z: 85, r: 46, ri: 32, h: 3.6, houses: 10 },
-  { n: 'Monte Trovão', x: 35, z: -135, r: 62, ri: 26, h: 20, houses: 5 },
+const MAP=640;
+const TOWNS=[
+  {n:'Vila Pimenta',x:-112,z:-96},
+  {n:'Monte Trovão',x:112,z:-96},
+  {n:'Porto Coral',x:112,z:96},
+  {n:'Lagoa Dourada',x:-112,z:96}
 ];
-function terrainH(x, z) {
-  const r = Math.hypot(x, z), th = Math.atan2(z, x);
-  const re = r * (1 + 0.10 * Math.sin(3 * th + 1) + 0.07 * Math.sin(5 * th + 2.3));
-  const f = 1 - smooth(175, 228, re);
-  let h = 3.6 + 3.0 * Math.sin(x * 0.021 + 1) * Math.cos(z * 0.017) + 2.0 * Math.sin(x * 0.047 + z * 0.039 + 2) + 1.1 * Math.sin(z * 0.09 + x * 0.03);
-  h = lerp(-5, h, f);
-  for (const t of TOWNS) {
-    const w = 1 - smooth(t.ri, t.r, Math.hypot(x - t.x, z - t.z));
-    if (w > 0) h = lerp(h, t.h, w);
-  }
-  return h;
+const lanes=[-48,-24,0,24,48];
+const roadHeight=4;
+function roadDistance(x,z){
+  const dx=Math.abs(x)-112, dz=Math.abs(z)-96;
+  return Math.min(Math.max(Math.abs(dz),Math.abs(x)-166),
+    Math.max(Math.abs(dx),Math.abs(z)-150),
+    Math.max(Math.abs(dx)-54,Math.abs(dz)-54,
+      Math.min(Math.abs(dx-Math.round(dx/24)*24),Math.abs(dz-Math.round(dz/24)*24))));
+}
+function riverX(z){return 9*Math.sin(z*.033)*smooth(12,48,Math.abs(Math.abs(z)-96));}
+function rawHeight(x,z){
+  const r=Math.hypot(x,z), angle=Math.atan2(z,x);
+  const coast=r*(1+.06*Math.sin(3*angle+1)+.045*Math.sin(5*angle));
+  const hills=5+4*Math.sin(.031*x)*Math.cos(.032*z)+3*Math.sin(z*.058+x*.021)
+    +22*Math.exp(-((x-63)**2+(z+202)**2)/1500);
+  const flat=Math.min(Math.max(Math.abs(Math.abs(x)-112)-56,Math.abs(Math.abs(z)-96)-56),roadDistance(x,z)-9);
+  const land=lerp(roadHeight,hills,smooth(0,24,flat));
+  const bank=smooth(12,29,Math.abs(x-riverX(z)));
+  return lerp(-5,lerp(-3,land,bank),1-smooth(218,290,coast));
+}
+function terrainH(x,z){
+  if(Math.abs(x)<=32 && Math.abs(Math.abs(z)-96)<=6.5) return roadHeight;
+  return rawHeight(x,z);
 }
 const WATER_Y = 0.4;
 
@@ -341,7 +354,7 @@ class World {
         if (m === l) p.x = b.x0 - r; else if (m === rr) p.x = b.x1 + r; else if (m === t) p.z = b.z0 - r; else p.z = b.z1 + r;
       }
     }
-    p.x = clamp(p.x, -246, 246); p.z = clamp(p.z, -246, 246);
+    p.x = clamp(p.x, -316, 316); p.z = clamp(p.z, -316, 316);
   }
   inSolid(p) {
     for (const b of this.near(p.x - 0.1, p.z - 0.1, p.x + 0.1, p.z + 0.1, this._c))
@@ -447,10 +460,10 @@ const stat = (m) => { m.updateMatrix(); m.matrixAutoUpdate = false; return m; };
 
 // terreno com cores por altura (flat shading = visual low-poly)
 (function buildTerrain() {
-  const geo = new THREE.PlaneGeometry(MAP, MAP, 280, 280); geo.rotateX(-Math.PI / 2);
+  const geo = new THREE.PlaneGeometry(MAP, MAP, 320, 320); geo.rotateX(-Math.PI / 2);
   const p = geo.attributes.position, col = new Float32Array(p.count * 3), c = new THREE.Color();
   for (let i = 0; i < p.count; i++) {
-    const x = p.getX(i), z = p.getZ(i), h = terrainH(x, z); p.setY(i, h);
+    const x = p.getX(i), z = p.getZ(i), h = rawHeight(x, z); p.setY(i, h);
     const n = 0.5 + 0.5 * Math.sin(x * 0.3) * Math.cos(z * 0.27);
     if (h < -1) c.set('#2c7a9c'); else if (h < 1.0) c.set('#e9d9a0'); else if (h < 2.2) c.set('#cfd68a');
     else if (h < 17) c.set('#93b75f').lerp(new THREE.Color('#688e48'), n * 0.7); else if (h < 26) c.set('#8e9399'); else c.set('#f1f4f7');
@@ -1040,7 +1053,7 @@ function makeHouse(cx, cz, w, d, doorBack) {
   wall(x0, x0 + t, z0, z1); wall(x1 - t, x1, z0, z1);
   const doorZ = doorBack ? z0 : z1, backZ = doorBack ? z1 : z0;
   wall(x0, x1, backZ - (doorBack ? t : 0), backZ + (doorBack ? 0 : t));
-  const dx = cx + rand(-w / 4, w / 4);
+  const dx = cx - .92;
   facade(cx,cz,hb,w,d,dx-cx,doorBack);
   wall(x0, dx - dw / 2, doorZ - (doorBack ? 0 : t), doorZ + (doorBack ? t : 0));
   wall(dx + dw / 2, x1, doorZ - (doorBack ? 0 : t), doorZ + (doorBack ? t : 0));
@@ -1050,15 +1063,172 @@ function makeHouse(cx, cz, w, d, doorBack) {
   mesh(w + 0.6, 0.3, d + 0.6, LM('#555'), cx, hb + wh + 0.15, cz);
   const py = new THREE.Mesh(new THREE.ConeGeometry(Math.max(w, d) * 0.78, 2.4, 4), finish(roofFinishes,rc,roofTile));
   py.position.set(cx, hb + wh + 1.5, cz); py.rotation.y = Math.PI / 4; py.scale.set(w / Math.max(w, d), 1, d / Math.max(w, d)); scene.add(stat(py));
+  furnish(cx,cz,w,d,hb,doorBack,houses.length);
   houses.push({ x: cx, z: cz, w, d, y: hb });
 }
-(function buildTowns() {
-  for (const T of TOWNS) {
-    T.pts = [];
-    for (let i = 0; i < T.houses; i++) for (let tries = 0; tries < 50; tries++) {
-      const a = Math.random() * TAU, r = Math.sqrt(Math.random()) * (T.ri - 6), x = T.x + Math.cos(a) * r, z = T.z + Math.sin(a) * r;
-      if (houses.some((h) => Math.hypot(h.x - x, h.z - z) < 15)) continue;
-      makeHouse(x, z, rand(6.5, 9), rand(6.5, 9), Math.random() < 0.5); break;
+function furnish(cx,cz,w,d,hb,doorBack,index){
+  const side=doorBack?1:-1;
+  const fabric=['#286e76','#a25135','#51658c','#778647'][index%4];
+  const wood='#925c37', legs='#523929', floor=hb+.2;
+  const sx=-w/2+.96, bx=w/2-1.08, bz=side*(d/2-1.59);
+  const furniture=model('room/'+index,(box,oval,rod)=>{
+    box('#ad805d',0,.012,0,w-.62,.021,d-.62);
+    box('#b96b44',0,.029,0,2.85,.015,2.24);
+    for(const s of [-1,1]){
+      box('#f4d7a3',s*1.31,.04,0,.043,.01,2.21);
+      box('#f4d7a3',0,.04,s*.994,2.66,.01,.043);
+    }
+    // Sofá, almofadas e mesa de centro.
+    box(fabric,sx,.276,0,1.08,.47,2.36);
+    box(fabric,sx-.436,.65,0,.262,.83,2.38);
+    for(const s of [-1,1]){
+      box(fabric,sx,.507,s*1.12,1.085,.36,.17);
+      oval('#eed6a6',sx-.181,.728,s*.605,.177,.282,.368);
+      for(const k of [-1,1]) box(legs,.39*s,.25,.565*k,.083,.45,.083);
+    }
+    box(wood,0,.493,0,1.02,.09,1.42);
+    box('#28575b',.172,.562,.231,.31,.043,.396);
+    rod('#ead9af',-.217,.639,-.314,.094,.202,.094);
+    // Cama com cabeceira, travesseiro e manta.
+    box(wood,bx,.261,bz,1.385,.438,2.235);
+    box('#ede1c8',bx,.535,bz,1.36,.175,2.18);
+    box(fabric,bx,.644,bz-.32*side,1.374,.093,1.49);
+    oval('#fff7dd',bx,.71,bz+.765*side,.57,.117,.282);
+    box(wood,bx,.594,bz+1.12*side,1.421,1.12,.12);
+    const cabinet=side*(d/2-.81);
+    box(wood,-.6,.554,cabinet,1.91,1.063,.81);
+    box('#e4d7b9',-.6,1.106,cabinet,1.99,.069,.87);
+    for(const y of [.31,.64,.964]){
+      box(legs,-.6,y,cabinet-.41*side,1.8,.024,.029);
+      box('#dcb978',-.6,y-.103,cabinet-.443*side,.34,.041,.053);
+    }
+  });
+  furniture.position.set(cx,floor,cz);
+  scene.add(stat(furniture));
+  function obstacle(x,z,width,depth,height){
+    world.add(boxDef(cx+x-width/2,cx+x+width/2,floor,floor+height,cz+z-depth/2,cz+z+depth/2,
+      {walk:true,block:true,house:true}));
+  }
+  obstacle(sx,0,1.08,2.36,.72);
+  obstacle(0,0,1.02,1.42,.54);
+  obstacle(bx,bz,1.38,2.23,.69);
+  obstacle(-.6,side*(d/2-.81),1.96,.85,1.14);
+}
+
+// Silhuetas reconhecíveis durante o salto e nas entradas das cidades.
+function landmark(town,index){
+  const x=town.x+Math.sign(town.x)*60,z=town.z+Math.sign(town.z)*18;
+  const y=terrainH(x,z);
+  const height=[18,22,21,16][index];
+  const tower=model('landmark/'+index,(box,oval,rod,cone)=>{
+    const cream='#f3e7c8', dark='#304754', clay='#ba5035';
+    box('#877e71',0,.11,0,7,.46,7);
+    if(index===0){
+      // Relógio da praça.
+      box('#d69a60',0,7.1,0,4.9,14.2,4.9);
+      for(const h of [1,9.7,14.14]) box(cream,0,h,0,5.38,.34,5.38);
+      for(let i=0;i<4;i++){
+        const a=i*Math.PI/2,dx=Math.sin(a),dz=Math.cos(a);
+        oval(dark,dx*2.46,12,dz*2.46,1.64,1.64,.12,0,a);
+        oval(cream,dx*2.56,12,dz*2.56,1.46,1.46,.09,0,a);
+        box(dark,dx*2.67,12.47,dz*2.67,.126,1.03,.068,0,a);
+        box(dark,dx*2.67+.36*dz,12,dz*2.67-.36*dx,.84,.133,.07,0,a);
+        box(clay,0,14.71+i*.85,0,5.9-i*1.37,.87,5.9-i*1.37);
+      }
+    }else if(index===1){
+      // Torre de rádio.
+      for(const side of [-1,1]){
+        box(clay,side*1.41,10,0,.32,20,.32,0,0,side*.09);
+        box(cream,0,10,side*1.41,.32,20,.32,-side*.09);
+      }
+      for(let i=1;i<8;i++) rod(dark,0,i*2.6,0,2.6-.22*i,.2,2.6-.22*i);
+      rod(cream,0,20,0,.13,4,.13);
+      oval('#fc4724',0,22,0,.42,.42,.42);
+    }else if(index===2){
+      // Farol do porto.
+      for(let j=0;j<5;j++) rod(j%2?clay:cream,0,1.7+j*3.4,0,3.02-j*.24,3.41,3.02-j*.24);
+      rod(dark,0,17,0,2.68,.52,2.68);
+      rod('#ffde81',0,18.5,0,1.52,2.73,1.52);
+      cone(clay,0,20.2,0,2,1.11,2);
+    }else{
+      // Caixa d’água elevada.
+      for(const dx of [-1.74,1.74]) for(const dz of [-1.74,1.74]) box(cream,dx,6,dz,.46,12,.46);
+      for(const h of [3,7,11]) box(dark,0,h,0,4.18,.28,4.18);
+      rod('#377f95',0,13.53,0,3.21,4.74,3.21);
+      for(const h of [11.37,15.88]) rod(cream,0,h,0,3.32,.24,3.32);
+    }
+  });
+  tower.position.set(x,y,z);
+  scene.add(stat(tower));
+  world.add(boxDef(x-2.6,x+2.6,y-1,y+height,z-2.6,z+2.6,{block:true,walk:true}));
+}
+
+function streetNetwork(){
+  const road=model('streets',(box,oval,rod)=>{
+    function segment(x,z,length,horizontal,main){
+      const width=main?12:8;
+      function slab(color,along,across,y,l,h,w){
+        box(color,x+(horizontal?along:across),y,z+(horizontal?across:along),
+            horizontal?l:w,h,horizontal?w:l);
+      }
+      const y=roadHeight+(main?.071:.04)+(horizontal?.012:0);
+      slab(main?'#454f58':'#606567',0,0,y-.09,length,.18,width);
+      for(const side of [-1,1]){
+        slab('#e9e5d1',0,side*(width/2-.4),y+.012,length,.022,.13);
+        if(main) slab('#efb84a',0,side*.135,y+.013,length,.022,.099);
+      }
+      for(let i=-length/2+3;i<length/2;i+=6){
+        if(!main) slab('#f6f1dc',i,0,y+.017,2.5,.026,.125);
+      }
+    }
+    for(const sign of [-1,1]){
+      segment(0,96*sign,332,true,true);
+      segment(112*sign,0,300,false,true);
+    }
+    for(const town of TOWNS){
+      for(const offset of lanes) if(offset){
+        segment(town.x+offset,town.z,108,false,false);
+        segment(town.x,town.z+offset,108,true,false);
+      }
+      for(const x of [-36,-12,12,36]) for(const z of [-36,-12,12,36]){
+        box('#cec6ad',town.x+x,4.025,town.z+z,15.6,.13,15.6);
+        for(const s of [-1,1]) for(let j=-3;j<=3;j++){
+          box('#eee9cd',town.x+x+j*.89,4.106,town.z+z+s*8.91,.46,.032,1.96);
+        }
+        const px=town.x+x+6.91,pz=town.z+z+6.91;
+        rod('#39444c',px,6.38,pz,.074,4.59,.074);
+        box('#424b52',px+.5,8.65,pz,1.13,.097,.103);
+        box('#ffe9a9',px+1,8.55,pz,.66,.131,.34);
+      }
+    }
+    for(const z of [-96,96]){
+      box('#85837e',0,3.67,z,64,.715,13);
+      for(const side of [-1,1]){
+        const rail=z+side*6.17;
+        box('#c0b7a4',0,4.265,rail,64,.52,.59);
+        box('#315765',0,5.179,rail,64,.146,.153);
+        for(let x=-32;x<=32;x+=2) box('#355f67',x,4.823,rail,.119,.76,.132);
+        for(const x of [-17,17]){
+          box('#aaa293',x,.119,rail-side*1.36,2.412,7.75,2.172);
+          box('#df793e',x,9.59,rail,.91,11.2,.93);
+          for(let k=-3;k<=3;k++) if(k){
+            const dx=4.66*k, rise=10-Math.abs(k)*.52;
+            box('#f2d9aa',x+dx/2,4.39+rise/2,rail,.097,Math.hypot(dx,rise),.104,0,0,Math.atan2(dx,rise));
+          }
+        }
+        world.add(boxDef(-32,32,3.65,5.25,rail-.36,rail+.36,{block:true}));
+      }
+    }
+  });
+  scene.add(stat(road));
+}
+(function buildTowns(){
+  streetNetwork();
+  TOWNS.forEach(landmark);
+  for(const town of TOWNS){
+    for(const dx of [-36,-12,12,36]) for(const dz of [-36,-12,12,36]){
+      const x=town.x+dx,z=town.z+dz;
+      makeHouse(x,z,rand(8.1,10.5),rand(8,10),dz>0);
     }
   }
 })();
@@ -1095,7 +1265,7 @@ const ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
 function landPoint(rmax = 178, minH = 2.4, maxH = 30, margin = 2) {
   for (let i = 0; i < 80; i++) {
     const a = Math.random() * TAU, r = Math.sqrt(Math.random()) * rmax, x = Math.cos(a) * r, z = Math.sin(a) * r, h = terrainH(x, z);
-    if (h < minH || h > maxH || world.blockedXZ(x, z, margin)) continue;
+    if (roadDistance(x,z)<7+margin || h < minH || h > maxH || world.blockedXZ(x, z, margin)) continue;
     return new V3(x, h, z);
   }
   return new V3(0, terrainH(0, 0), 0);
@@ -1186,22 +1356,23 @@ function park(car,x,z,yaw){
 }
 function createCars(){
   const colors=['#b63c31','#31668e','#d29628','#3d785b','#c0cec8'];
-  for(const town of TOWNS){
-    let count=0;
-    for(let attempt=0;attempt<120 && count<4;attempt++){
-      const angle=rand(0,TAU), distance=rand(9,town.ri+7);
-      const x=town.x+Math.cos(angle)*distance,z=town.z+Math.sin(angle)*distance;
-      if(world.blockedXZ(x,z,3.4) || terrainH(x,z)<1.25) continue;
-      const yaw=pick([0,Math.PI/2,Math.PI,-Math.PI/2]);
-      if(world.blockedXZ(x-4*Math.sin(yaw),z-4*Math.cos(yaw),1.6)) continue;
-      const car={type:'car',box:{block:true},mesh:carModel(pick(colors)),hp:8,max:8,
-        start:{x,z,yaw},speed:0,steer:0};
-      car.box.node=car;
-      park(car,x,z,yaw);
-      scene.add(car.mesh);
-      cars.push(car);
-      nodes.push(car);
-      count++;
+  function spawn(x,z,yaw,destination=null){
+    const car={type:'car',box:{block:true},mesh:carModel(pick(colors)),hp:8,max:8,
+      start:{x,z,yaw},speed:0,steer:0,driver:null,destination};
+    car.box.node=car;
+    park(car,x,z,yaw);
+    scene.add(car.mesh);
+    cars.push(car);
+    nodes.push(car);
+  }
+  for(const [i,town] of TOWNS.entries()){
+    const next=TOWNS[(i+1)%TOWNS.length];
+    const dx=Math.sign(next.x-town.x), dz=Math.sign(next.z-town.z);
+    spawn(town.x+dx*10-dz*2.7,town.z+dz*10+dx*2.7,Math.atan2(-dx,-dz),
+      new V3(next.x-dx*13-dz*2.7,roadHeight,next.z-dz*13+dx*2.7));
+    for(const sign of [-1,1]){
+      spawn(town.x+sign*24,town.z-12,0);
+      spawn(town.x+sign*36,town.z+24,sign*Math.PI/2);
     }
   }
 }
@@ -1211,7 +1382,7 @@ function nearbyCar(player){
   let best=null, distance=1.87;
   for(const car of cars){
     const b=car.box;
-    if(!b.alive || Math.abs(p.y-b.y0)>1.2) continue;
+    if(car.driver || !b.alive || Math.abs(p.y-b.y0)>1.2) continue;
     const dx=clamp(p.x,b.x0,b.x1)-p.x, dz=clamp(p.z,b.z0,b.z1)-p.z;
     const d=Math.hypot(dx,dz);
     if(d>=distance) continue;
@@ -1224,10 +1395,13 @@ function nearbyCar(player){
   return best;
 }
 function enterCar(player,car){
+  if(car.driver || !car.box.alive) return;
+  car.driver=player;
   player.car=car;
   Object.assign(player,{buildMode:false,aiming:false,crouch:false,slide:0,dash:0,healT:0,
     autoRun:false,vy:0,yaw:car.yaw,pitch:-.29,hSpeed:0});
   player.pos.copy(car.mesh.position);
+  if(player!==G.player) return;
   Input.crouchToggle=false;
   build.showGhost(player,null);
   G.hud.prompt='';
@@ -1239,17 +1413,19 @@ function leaveCar(player){
   const exits=[[b.x0-.74,p.z],[b.x1+.74,p.z],[p.x,b.z0-.74],[p.x,b.z1+.74]];
   for(const [x,z] of exits){
     if(world.blockedXZ(x,z,.54) || terrainH(x,z)<WATER_Y ||
-      Math.abs(terrainH(x,z)-p.y)>1.36 || G.bots.some(bot=>bot.alive && Math.hypot(bot.pos.x-x,bot.pos.z-z)<.9)) continue;
+      Math.abs(terrainH(x,z)-p.y)>1.36 || G.actors().some(bot=>bot!==player && bot.alive && Math.hypot(bot.pos.x-x,bot.pos.z-z)<.9)) continue;
     car.speed=car.steer=0;
+    car.driver=null;
     player.car=null;
     player.pos.set(x,terrainH(x,z),z);
     player.hSpeed=0;
     player.pitch=-.18;
+    if(player!==G.player) return;
     G.hud.prompt='';
     Snd.tone(115,.11,'triangle',.15,-55);
     return;
   }
-  G.toast('Saída bloqueada. Manobre o veículo.',1.4);
+  if(player===G.player) G.toast('Saída bloqueada. Manobre o veículo.',1.4);
 }
 let motor=null;
 function updateEngine(car){
@@ -1273,8 +1449,8 @@ function updateEngine(car){
 }
 function drive(player,dt,throttle,steer){
   const car=player.car;
-  if(Input.take('KeyE')){leaveCar(player);return;}
-  const braking=Input.keys.Space;
+  if(player===G.player && Input.take('KeyE')){leaveCar(player);return;}
+  const braking=player===G.player && Input.keys.Space;
   const target=braking?0:throttle*(throttle>0?24:9);
   const acceleration=braking?31:throttle*car.speed<0?20:throttle?10:5;
   car.speed+=clamp(target-car.speed,-acceleration*dt,acceleration*dt);
@@ -1286,15 +1462,15 @@ function drive(player,dt,throttle,steer){
     const yaw=car.yaw-car.steer*ds*1.86/(6+Math.abs(car.speed));
     const p=car.mesh.position,x=p.x-Math.sin(yaw)*ds,z=p.z-Math.cos(yaw)*ds;
     const b=bounds(x,z,yaw);
-    const shore=b.y0<WATER_Y+.15 || Math.abs(x)>242 || Math.abs(z)>242;
+    const shore=b.y0<WATER_Y+.15 || Math.abs(x)>312 || Math.abs(z)>312;
     const blocked=world.near(b.x0,b.z0,b.x1,b.z1,world._a).some(other=>
       other!==car.box && other.alive && (other.block || other.ramp) &&
       other.y1>b.y0+.19 && other.y0<b.y1 && other.x0<b.x1 && other.x1>b.x0 &&
       other.z0<b.z1 && other.z1>b.z0);
-    const actor=G.bots.some(bot=>bot.alive && bot.mode==='ground' && Math.abs(bot.pos.y-b.y0)<1.7 &&
+    const actor=G.actors().some(bot=>bot!==player && bot.alive && bot.mode==='ground' && Math.abs(bot.pos.y-b.y0)<1.7 &&
       bot.pos.x>b.x0-.4 && bot.pos.x<b.x1+.4 && bot.pos.z>b.z0-.4 && bot.pos.z<b.z1+.4);
     if(shore || blocked || actor){
-      if(Math.abs(car.speed)>4) Snd.noise(.15,.23,380);
+      if(player===G.player && Math.abs(car.speed)>4) Snd.noise(.15,.23,380);
       car.speed=0;
       break;
     }
@@ -1312,14 +1488,14 @@ function drive(player,dt,throttle,steer){
 (function buildNature() {
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new V3(), p = new V3(), up = new V3(0, 1, 0), col = new THREE.Color();
   for (let i = 0; i < treeCount; i++) {
-    const pt = landPoint(190, 2.5, 26, 4), sc = rand(0.8, 1.45);
+    const pt = landPoint(245, 2.5, 26, 4), sc = rand(0.8, 1.45);
     q.setFromAxisAngle(up, rand(0, TAU)); s.set(sc, sc * rand(0.9, 1.2), sc); m.compose(pt, q, s);
     iTrunk.setMatrixAt(i, m); iLeaf.setMatrixAt(i, m); iLeaf.setColorAt(i, col.set('#246245').lerp(new THREE.Color('#93b94d'), Math.random()));
     const b = world.add(boxDef(pt.x - 0.5 * sc, pt.x + 0.5 * sc, pt.y - 1, pt.y + 6, pt.z - 0.5 * sc, pt.z + 0.5 * sc, { block: true }));
     const node = { type: 'tree', box: b, inst: i, matrix: m.clone(), hp: 6, max: 6 }; b.node = node; nodes.push(node);
   }
   for (let i = 0; i < rockCount; i++) {
-    const pt = landPoint(195, 1.8, 30, 3), sc = rand(1.1, 2.6);
+    const pt = landPoint(242, 1.8, 30, 3), sc = rand(1.1, 2.6);
     q.setFromAxisAngle(up, rand(0, TAU)); s.set(sc, sc * 0.75, sc); p.set(pt.x, pt.y + sc * 0.25, pt.z); m.compose(p, q, s);
     iRock.setMatrixAt(i, m); iRock.setColorAt(i, col.set('#8d9299').lerp(new THREE.Color('#b9bcc2'), Math.random()));
     const b = world.add(boxDef(pt.x - sc * 0.8, pt.x + sc * 0.8, pt.y - 0.5, pt.y + sc * 1.1, pt.z - sc * 0.8, pt.z + sc * 0.8, { block: true }));
@@ -1333,6 +1509,7 @@ function resetNodes() {
   for (const n of nodes) {
     if(n.type==='car'){
       park(n,n.start.x,n.start.z,n.start.yaw);
+      n.driver=null;
       n.speed=n.steer=0;
       for(const {hub,wheel} of n.mesh.userData.wheels) hub.rotation.y=wheel.rotation.x=0;
     }
@@ -1383,7 +1560,7 @@ class Actor {
     this.chute = this.earlyChute || p.y - g < 45;
     const tv = this.chute ? -9 : -34; this.vy += (tv - this.vy) * Math.min(1, dt * 3);
     p.x += wx * dt; p.z += wz * dt; p.y += this.vy * dt; this.hSpeed = Math.hypot(wx, wz);
-    p.x = clamp(p.x, -246, 246); p.z = clamp(p.z, -246, 246);
+    p.x = clamp(p.x, -316, 316); p.z = clamp(p.z, -316, 316);
     world.resolve(this);
     if (p.y <= world.groundAt(p.x, p.z, p.y + 1)) { p.y = world.groundAt(p.x, p.z, p.y + 1); this.vy = 0; this.mode = 'ground'; this.chute = false; this.grounded = true; this.onLand && this.onLand(); }
   }
@@ -1524,8 +1701,8 @@ class Player extends Actor {
         const origin=this.eye();
         const hit=G.hitscan(origin,dir,220,this);
         this.marker=origin.addScaledVector(dir,hit.t);
-        this.marker.x=clamp(this.marker.x,-248,248);
-        this.marker.z=clamp(this.marker.z,-248,248);
+        this.marker.x=clamp(this.marker.x,-318,318);
+        this.marker.z=clamp(this.marker.z,-318,318);
       }
       G.toast(this.marker?'Destino no mapa':'Destino removido',1.4);
     }
@@ -1650,6 +1827,8 @@ class Bot extends Actor {
     const hue = (i * 47) % 360, c = new THREE.Color(`hsl(${hue},70%,50%)`).getStyle();
     super(BOT_NAMES[i], { shirt: c, pants: `hsl(${(hue + 180) % 360},35%,30%)`, skin: pick(['#f1c27d', '#c68642', '#8d5524', '#ffdbac']), hat: `hsl(${(hue + 90) % 360},60%,45%)`, chute: c });
     this.state = 'bus'; this.goal = new V3(); this.thinkT = Math.random() * 0.3; this.target = null; this.jumpFrac = rand(0.12, 0.88);
+    this.pickupCar=i<4?cars[i*5]:null;
+    this.blockedTime=this.approach=0;
     this.landing = new V3(); this.strafe = 1; this.strafeT = 0; this.burst = 0; this.stuckT = 0; this.lastP = new V3(); this.buildCd = 0; this.reactT = 0;
     this.wanderT = 0; this.lootT = null; this.lostT = 0; this.mats.wood = 60;
   }
@@ -1664,12 +1843,52 @@ class Bot extends Actor {
     this.tickWeapons(dt); this.tickHeal(dt); this.buildCd -= dt;
     if (this.mode === 'bus') {
       this.pos.copy(G.bus.pos);
-      if (G.bus.p >= this.jumpFrac) { this.mode = 'air'; this.landing.copy(landPoint(175, 2.5)); this.state = 'fall'; }
+      if (G.bus.p >= this.jumpFrac) { this.mode = 'air'; if(this.pickupCar){
+        const {x,z,yaw}=this.pickupCar.start;
+        this.landing.set(x+2.28*Math.cos(yaw),roadHeight,z-2.28*Math.sin(yaw));
+      }else this.landing.copy(landPoint(225,2.5)); this.state = 'fall'; }
     } else if (this.mode === 'air') {
-      const dx = this.landing.x - this.pos.x, dz = this.landing.z - this.pos.z, d = Math.hypot(dx, dz) || 1, sp = Math.min(19, d * 1.2);
+      const dx = this.landing.x - this.pos.x, dz = this.landing.z - this.pos.z, d = Math.hypot(dx, dz) || 1, sp = Math.min(this.pickupCar?40:19, d * 1.4);
       this.fall(dt, dx / d * sp, dz / d * sp); this.yaw = Math.atan2(-dx, -dz);
-    } else this.ground(dt);
+    } else if(!this.transport(dt)) this.ground(dt);
     this.syncMesh(dt);
+  }
+  transport(dt){
+    const car=this.car || this.pickupCar;
+    if(!car) return false;
+    if(this.car){
+      const dx=car.destination.x-this.pos.x, dz=car.destination.z-this.pos.z;
+      const distance=Math.hypot(dx,dz);
+      const heading=Math.atan2(-dx,-dz)-car.yaw;
+      const turn=-clamp(Math.atan2(Math.sin(heading),Math.cos(heading))*2,-1,1);
+      const stopping=distance<3 || this.blockedTime>1.2 || this.hp<45;
+      if(stopping){
+        leaveCar(this);
+        if(!this.car){
+          this.state='wander';
+          this.thinkT=0;
+          this.pitch=0;
+        } else drive(this,dt,-.25,0);
+      }else{
+        drive(this,dt,clamp(distance/42,.24,.75),turn);
+        this.blockedTime=Math.abs(car.speed)<.25?this.blockedTime+dt:0;
+      }
+      return true;
+    }
+    this.approach+=dt;
+    if(!car.box.alive || car.driver || this.approach>5){
+      this.pickupCar=null;
+      return false;
+    }
+    const dx=car.mesh.position.x-this.pos.x, dz=car.mesh.position.z-this.pos.z;
+    const distance=Math.hypot(dx,dz) || 1;
+    this.yaw=Math.atan2(-dx,-dz);
+    if(nearbyCar(this)===car){
+      enterCar(this,car);
+      this.pickupCar=null;
+      this.state='driving';
+    }else this.physics(dt,dx/distance*6,dz/distance*6);
+    return true;
   }
   ground(dt) {
     this.thinkT -= dt; if (this.thinkT <= 0) { this.thinkT = 0.25 + Math.random() * 0.1; this.think(); }
@@ -1696,7 +1915,11 @@ class Bot extends Actor {
     if (this.healT > 0) speed *= 0.4;
     if (this.inWater) speed *= 0.55;
     this.physics(dt, vx * speed, vz * speed);
-    if (this.inWater) G.damage(this, 5 * dt, null, 'afogamento', true);
+    if(this.inWater){
+      this.pos.y=WATER_Y-1.08+.06*Math.sin(G.time*4);
+      this.grounded=false;
+      this.vy=0;
+    }
     // anti-travamento: se quase não andou, pula e escolhe outra direção
     this.stuckT += dt;
     if (this.stuckT > 0.7) {
@@ -1748,6 +1971,7 @@ class Bot extends Actor {
   // quando leva tiro: encara o agressor e levanta uma parede
   onHurt(attacker) {
     this.lastAttacker = attacker;
+    if(this.car) return;
     if (this.buildCd <= 0 && attacker && this.mats.wood >= 10 && this.mode === 'ground') {
       const t = build.wallToward(this, attacker.pos.x - this.pos.x, attacker.pos.z - this.pos.z);
       this.buildMat = 'wood'; if (build.place(this, t)) this.buildCd = 7;
@@ -1763,17 +1987,22 @@ class Storm {
   constructor() {
     this.mesh = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 260, 48, 1, true), BM('#9b3cff', { transparent: true, opacity: 0.17, side: THREE.DoubleSide, depthWrite: false, fog: false }));
     this.mesh.position.y = 60; scene.add(this.mesh);
-    this.radii = [150, 95, 55, 28, 8]; this.waits = [42, 35, 30, 25, 20]; this.shrinks = [30, 25, 22, 20, 18]; this.dmgs = [1, 2, 3, 5, 8, 10];
+    this.radii = [192, 116, 64, 30, 8]; this.waits = [42, 35, 30, 25, 20]; this.shrinks = [30, 25, 22, 20, 18]; this.dmgs = [1, 2, 3, 5, 8, 10];
     this.reset();
   }
   reset() {
-    this.cx = 0; this.cz = 0; this.r = 235; this.phase = 0; this.state = 'wait'; this.timer = this.waits[0]; this.pickNext(); this.tickAcc = 0; this.announced = false;
+    this.cx = 0; this.cz = 0; this.r = 296; this.phase = 0; this.state = 'wait'; this.timer = this.waits[0]; this.pickNext(); this.tickAcc = 0; this.announced = false;
   }
   pickNext() {
     const nr = this.radii[this.phase], maxo = Math.max(0, this.r - nr) * 0.8; let x = this.cx, z = this.cz;
-    for (let i = 0; i < 10; i++) {
-      const a = Math.random() * TAU, d = Math.sqrt(Math.random()) * maxo; x = this.cx + Math.cos(a) * d; z = this.cz + Math.sin(a) * d;
-      if (terrainH(x, z) > 1.5 || this.phase >= 3) break;
+    for(let i=0;i<32;i++){
+      const angle=rand(0,TAU),distance=Math.sqrt(Math.random())*maxo;
+      x=this.cx+Math.cos(angle)*distance;
+      z=this.cz+Math.sin(angle)*distance;
+      if(rawHeight(x,z)>1.5) break;
+      // O centro anterior já fica em terra, exceto na primeira fase.
+      x=this.phase===0?42:this.cx;
+      z=this.cz;
     }
     this.tx = x; this.tz = z; this.tr = nr; this.fx = this.cx; this.fz = this.cz; this.fr = this.r;
   }
@@ -1813,11 +2042,11 @@ class HUD {
     const img = g.createImageData(S, S);
     for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) {
       const x = (i / S) * MAP - MAP / 2, z = (j / S) * MAP - MAP / 2, h = terrainH(x, z);
-      if (h < -0.5) c.set('#2a86b8'); else if (h < 1.0) c.set('#e6d79b'); else if (h < 17) c.set('#5fb344').lerp(new THREE.Color('#3f8a32'), clamp(h / 16, 0, 1)); else if (h < 26) c.set('#8e9399'); else c.set('#f1f4f7');
+      if(roadDistance(x,z)<4.4) c.set(Math.abs(x)<30?'#ffdb7e':'#575b61'); else if (h < -0.5) c.set('#2a86b8'); else if (h < 1.0) c.set('#e6d79b'); else if (h < 17) c.set('#5fb344').lerp(new THREE.Color('#3f8a32'), clamp(h / 16, 0, 1)); else if (h < 26) c.set('#8e9399'); else c.set('#f1f4f7');
       const o = (j * S + i) * 4; img.data[o] = c.r * 255; img.data[o + 1] = c.g * 255; img.data[o + 2] = c.b * 255; img.data[o + 3] = 255;
     }
-    g.putImageData(img, 0, 0); g.font = 'bold 11px Arial'; g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = '#000'; g.fillStyle = '#fff';
-    for (const T of TOWNS) { const x = ((T.x + 250) / MAP) * S, y = ((T.z + 250) / MAP) * S; g.strokeText(T.n, x, y); g.fillText(T.n, x, y); }
+    g.putImageData(img, 0, 0); g.font = 'bold 9px Arial'; g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = '#000'; g.fillStyle = '#fff';
+    for (const T of TOWNS) { const x = ((T.x + MAP/2) / MAP) * S + Math.sign(T.x)*5, y = ((T.z + MAP/2) / MAP) * S-16; g.strokeText(T.n, x, y); g.fillText(T.n, x, y); }
     const sl = $('slots'); for (let i = 0; i < 5; i++) { const d = document.createElement('div'); d.className = 'slot'; sl.appendChild(d); }
     this.slotEls = [...sl.children];
   }
@@ -1858,7 +2087,7 @@ class HUD {
     this.minimap(P, S);
   }
   minimap(P, S) {
-    const c = this.mm, W = 180, m = (x, z) => [((x + 250) / MAP) * W, ((z + 250) / MAP) * W];
+    const c = this.mm, W = 180, m = (x, z) => [((x + MAP/2) / MAP) * W, ((z + MAP/2) / MAP) * W];
     c.drawImage(this.bg, 0, 0);
     // fora do círculo atual (roxo)
     const [sx, sy] = m(S.cx, S.cz), sr = (S.r / MAP) * W;
@@ -1873,7 +2102,7 @@ class HUD {
       if(!car.box.alive || car===P.car) continue;
       const [x,y]=m(car.mesh.position.x,car.mesh.position.z);
       c.fillStyle='#152a32'; c.fillRect(x-3.5,y-2.5,7,5);
-      c.fillStyle='#ffe192'; c.fillRect(x-2.5,y-1.5,5,3);
+      c.fillStyle=car.driver?'#ff6046':'#ffe192'; c.fillRect(x-2.5,y-1.5,5,3);
       c.fillRect(x-1.5,y-3,3,2);
     }
     if(P.marker){
@@ -2064,7 +2293,12 @@ const G = {
     this.player.reset(); this.spawnLoot();
     // rota do ônibus: atravessa a ilha de uma borda a outra
     const a = Math.random() * TAU, d = new V3(Math.cos(a), 0, Math.sin(a)), n = new V3(-d.z, 0, d.x), off = rand(-50, 50);
-    this.bus.start.copy(d).multiplyScalar(-285).addScaledVector(n, off).setY(120); this.bus.end.copy(d).multiplyScalar(285).addScaledVector(n, off).setY(120);
+    this.bus.start.copy(d).multiplyScalar(-350).addScaledVector(n, off).setY(120); this.bus.end.copy(d).multiplyScalar(350).addScaledVector(n, off).setY(120);
+    for(const bot of this.bots){
+      if(!bot.pickupCar) continue;
+      const target=bot.pickupCar.mesh.position;
+      bot.jumpFrac=clamp((target.x*d.x+target.z*d.z)/700+.5,.12,.88);
+    }
     this.bus.p = 0; this.bus.visible = true; this.bus.mesh.visible = true; this.bus.pos.copy(this.bus.start);
     this.bus.mesh.rotation.y = Math.atan2(-d.x, -d.z);
     this.player.yaw = Math.atan2(-d.x, -d.z); this.player.pitch = -0.3;
@@ -2093,11 +2327,11 @@ const G = {
   },
   spawnLoot() {
     // itens soltos: dentro das casas e espalhados
-    for (const h of houses) for (let i = 0; i < 2; i++) this.spawnLootAt(this.randomItem(), new V3(h.x + rand(-h.w / 2 + 1, h.w / 2 - 1), h.y + 0.3, h.z + rand(-h.d / 2 + 1, h.d / 2 - 1)));
-    for (let i = 0; i < 60; i++) { const p = landPoint(180, 2.4, 40, 1.5); this.spawnLootAt(this.randomItem(), p); }
+    for (const h of houses) for (let i = 0; i < 2; i++) this.spawnLootAt(this.randomItem(), new V3(h.x + (i ? 1.46 : -1.46), h.y + .3, h.z + .21));
+    for (let i = 0; i < 60; i++) { const p = landPoint(222, 2.4, 40, 1.5); this.spawnLootAt(this.randomItem(), p); }
     // baús brilhantes: metade em casas, metade pelo mapa
-    for (const h of houses) if (Math.random() < 0.65) this.makeChest(new V3(h.x + (Math.random() < 0.5 ? -1 : 1) * (h.w / 2 - 1.1), h.y + 0.2, h.z + (Math.random() < 0.5 ? -1 : 1) * (h.d / 2 - 1.1)));
-    for (let i = 0; i < 18; i++) this.makeChest(landPoint(180, 2.4, 40, 2));
+    for (const h of houses) if (Math.random() < 0.65) this.makeChest(new V3(h.x - h.w/2 + 1.24, h.y + .3, h.z + 2.28));
+    for (let i = 0; i < 18; i++) this.makeChest(landPoint(222, 2.4, 40, 2));
   },
   spawnLootAt(it, pos) { // item solto no chão
     const e = { it, pos: pos.clone(), mesh: this.lootMesh(it), alive: true, kind: 'item', label: this.itemLabel(it) };
@@ -2170,7 +2404,7 @@ const G = {
     const h = this.hitscan(o, d, range, owner), end = new V3().copy(o).addScaledVector(d, h.type === 'none' ? Math.min(range, 120) : h.t);
     if (tracer || true) { const st = new V3().copy(o).addScaledVector(d, owner === this.player ? 2.5 : 1.2); FX.tracer(owner === this.player ? st.add(new V3(0, -0.15, 0)) : st, end); }
     if (h.type === 'actor') { this.damage(h.actor, dmg * (h.head ? 1.5 : 1), owner, 'tiro', false, h.head); FX.burst(end, '#ff4a4a', 4, 3); }
-    else if (h.type === 'box') { if(this.player.car && h.box===this.player.car.box) this.damage(this.player,dmg*.52,owner,'tiro');
+    else if (h.type === 'box') { if(h.box.node?.driver) this.damage(h.box.node.driver,dmg*.52,owner,'tiro');
       if (h.box.piece) build.hit(h.box.piece, dmg); FX.burst(end, h.box.piece ? MAT_INFO[h.box.piece.mat].color : '#bbb', 3, 3, 0.7); }
     else if (h.type === 'terrain') FX.burst(end, '#b08a5a', 3, 3, 0.7);
   },
@@ -2178,7 +2412,9 @@ const G = {
     const o = a.eye(), d = f.clone().normalize(), h = this.hitscan(o, d, 3.4, a);
     if (h.type === 'actor') { this.damage(h.actor, 20, a, 'picareta'); Snd.chop(); }
     else if (h.type === 'box' && h.box.node) {
-      const n = h.box.node; n.hp--; Snd.chop(); const gain = 8 + (a === this.player ? 0 : 0);
+      const n = h.box.node;
+      if(n.driver){ this.damage(n.driver,12,a,'picareta'); return; }
+      n.hp--; Snd.chop(); const gain = 8 + (a === this.player ? 0 : 0);
       const kind = n.type === 'tree' ? 'wood' : n.type === 'rock' ? 'stone' : 'metal'; a.mats[kind] = Math.min(999, a.mats[kind] + gain);
       FX.burst(new V3().copy(o).addScaledVector(d, h.t), kind === 'wood' ? '#a8763a' : kind === 'stone' ? '#aaa' : '#9ab', 5, 3);
       if (n.hp <= 0) depleteNode(n);
@@ -2207,7 +2443,7 @@ const G = {
     if (t.hp <= 0) this.kill(t, att, cause);
   },
   kill(t, k, cause) {
-    if(t.car){t.car.speed=0; t.car=null;}
+    if(t.car){t.car.driver=null;t.car.speed=0; t.car=null;}
     t.alive = false; t.mesh.visible = false; t.hp = 0;
     for (const s of t.slots) if (s && s.kind === 'weapon') this.spawnLootAt({ kind: 'weapon', type: s.weapon.type, rarity: s.weapon.rarity, mag:s.weapon.mag }, t.pos.clone().add(new V3(rand(-1.2, 1.2), 0.2, rand(-1.2, 1.2))));
     for (const s of t.slots) if (s && s.kind === 'heal') this.spawnLootAt({ kind: 'heal', type: s.type }, t.pos.clone().add(new V3(rand(-1, 1), 0.2, rand(-1, 1))));
@@ -2273,7 +2509,7 @@ const G = {
         if (d < 0.8 && d > 1e-4) { const k = (0.8 - d) / 2 / d; A[i].pos.x -= dx * k; A[i].pos.z -= dz * k; A[j].pos.x += dx * k; A[j].pos.z += dz * k; }
       }
       this.player.syncMesh(dt);
-      if (this.player.alive) { const T = TOWNS.find((t) => Math.hypot(t.x - this.player.pos.x, t.z - this.player.pos.z) < t.ri); const n = T ? T.n : ''; if (n && n !== this.areaShown && this.player.mode === 'ground') this.toast(n, 2); this.areaShown = n; }
+      if (this.player.alive) { const T = TOWNS.find((t) => Math.hypot(t.x - this.player.pos.x, t.z - this.player.pos.z) < 62); const n = T ? T.n : ''; if (n && n !== this.areaShown && this.player.mode === 'ground') this.toast(n, 2); this.areaShown = n; }
     } else if (this.state === 'over') { this.storm.update(dt); }
     Input.clicked=false;
     Input.pressed={};
@@ -2300,7 +2536,7 @@ scene.traverse(obj=>{
 });
 Touch.init();
 G.syncPause();
-if (DEBUG) { window.__cars=cars; window.__ilha = G; window.__build = build; window.__world = world; window.__terrainH = terrainH; window.__Input = Input; window.__Touch = Touch; window.__WT = WDEF; }
+if (DEBUG) { window.__houses=houses; window.__towns=TOWNS; window.__cars=cars; window.__ilha = G; window.__build = build; window.__world = world; window.__terrainH = terrainH; window.__Input = Input; window.__Touch = Touch; window.__WT = WDEF; }
 
 let last = performance.now();
 function frame(now) {
