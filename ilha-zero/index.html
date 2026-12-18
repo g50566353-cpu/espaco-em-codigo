@@ -155,6 +155,18 @@ body.touch #rescueNote{font-size:12px;top:24%;max-width:48%}
 #hud.injured #bottom,#hud.injured #toast,#hud.injured #prompt{display:none}
 #hud.injured #rescueNote{top:auto;bottom:7%;max-width:88%;white-space:nowrap}
 @media(max-height:540px){#commandHint{top:auto;bottom:60px;left:14px;font-size:11px}}
+#flight{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);padding:12px 18px;
+  width:min(370px,70vw);color:#f2f7e9;font-weight:bold;background:#072a39ea;border-radius:13px;
+  border:1px solid #fff4;box-shadow:0 5px 20px #001a2740;font-size:15px}
+#flightTitle{color:#ffda68;font-size:13px;letter-spacing:1px}
+#flightValue{float:right;font-variant-numeric:tabular-nums}
+#flightTrack{height:5px;background:#ffffff36;border-radius:9px;margin:10px 0;overflow:hidden}
+#flightFill{background:#50e4bd;display:block;height:100%}
+#flightAction{display:block;text-align:center;font-size:14px}
+#hud.flying #bottom,#hud.flying #mats,#hud.flying #ammo,#hud.flying #toast,#flight[hidden]{display:none}
+body.touch #flight{width:min(320px,54vw);bottom:3%;padding:8px 12px;font-size:12px}
+body.touch #flightTitle,body.touch #flightAction{font-size:11px}
+body.touch #flightTrack{margin:5px 0}
 </style>
 </head>
 <body>
@@ -174,7 +186,7 @@ body.touch #rescueNote{font-size:12px;top:24%;max-width:48%}
     <div><b>Botão direito / F</b> aproximar mira · <b>T</b> trocar ombro</div>
     <div><b>L</b> esquiva · <b>Shift + Ctrl</b> deslizar em corrida</div>
     <div><b>B</b> marcar destino · <b>G</b> corrida automática</div>
-    <div><b>H</b> cura rápida · <b>Espaço no ar</b> abrir paraquedas</div>
+    <div><b>H</b> cura rápida · <b>Espaço no ar</b> abrir · segure para frear</div>
     <div><b>WASD</b> mover</div><div><b>Mouse</b> mirar / <b>Clique</b> atirar</div>
     <div><b>ESPAÇO</b> pular (e sair do ônibus)</div><div><b>SHIFT</b> correr · <b>CTRL</b> agachar</div>
     <div><b>1–5</b> inventário · <b>J</b> soltar item</div><div><b>E</b> pegar / abrir baú · <b>R</b> recarregar</div>
@@ -186,6 +198,11 @@ body.touch #rescueNote{font-size:12px;top:24%;max-width:48%}
 
 <div id="hud" hidden>
   <canvas id="minimap" width="180" height="180"></canvas>
+  <div id="flight" hidden>
+    <span id="flightTitle"></span><span id="flightValue"></span>
+    <div id="flightTrack"><i id="flightFill"></i></div>
+    <span id="flightAction"></span>
+  </div>
   <div id="commandHint" hidden></div>
   <div id="orders" hidden><strong>Ordens da equipe</strong></div>
   <div id="rescueNote" hidden><span id="rescueText"></span><progress id="rescueBar" max="1"></progress></div>
@@ -755,6 +772,258 @@ function pickModel(){
   },enamel);
 }
 
+// Expresso da Ilha: o casco, os cabos e as hélices compartilham o mesmo referencial.
+function cableBundle(segments,color){
+  const positions=[];
+  for(const [a,b] of segments) positions.push(...a,...b);
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  return new THREE.LineSegments(geo,new THREE.LineBasicMaterial({color}));
+}
+function flightSign(text,width,height,background,color){
+  const surface=document.createElement('canvas');
+  surface.width=768;
+  surface.height=128;
+  const pen=surface.getContext('2d');
+  pen.fillStyle=background;
+  pen.fillRect(0,0,768,128);
+  pen.fillStyle=color;
+  pen.textAlign='center';
+  pen.textBaseline='middle';
+  pen.font='900 italic 90px Arial';
+  pen.fillText(text,384,69,720);
+  const map=new THREE.CanvasTexture(surface);
+  map.anisotropy=4;
+  return new THREE.Mesh(new THREE.PlaneGeometry(width,height),BM('#ffffff',{map}));
+}
+function airship(){
+  const bus=new THREE.Group();
+  const navy='#0b3546', green='#008467', gold='#f5b930', white='#fff1d1';
+  const black='#1a252c', glass='#18445a', steel='#819396';
+  const body=model('expresso',(box,oval,rod)=>{
+    box(navy,0,-1.14,0,3.52,.79,10.51);
+    box(green,0,-.43,0,3.76,1.29,10.68);
+    box(white,0,.73,0,3.72,1.66,10.59);
+    box(gold,0,1.64,0,3.87,.234,10.88);
+    box(white,0,1.8,0,3.57,.167,10.45);
+    for(const side of [-1,1]){
+      box(gold,side*1.892,-.789,0,.047,.124,10.61);
+      box(navy,side*1.88,.073,0,.07,.105,10.64);
+      for(let j=0;j<8;j++){
+        const z=-4.53+j*1.29;
+        box(navy,side*1.877,.812,z,.091,1.342,1.207);
+        box(glass,side*1.93,.815,z,.027,1.195,1.061);
+        box('#438296',side*1.95,1.197,z,.017,.376,1.057);
+        box(steel,side*1.968,1.005,z,.028,.033,1.101);
+      }
+      for(const z of [-3.35,3.35]){
+        rod(black,side*1.78,-1.257,z,.794,.522,.794,0,0,Math.PI/2);
+        rod(steel,side*1.97,-1.257,z,.496,.233,.496,0,0,Math.PI/2);
+        rod(navy,side*2.08,-1.257,z,.343,.084,.343,0,0,Math.PI/2);
+        rod(gold,side*2.13,-1.257,z,.191,.057,.191,0,0,Math.PI/2);
+        box(navy,side*1.207,1.985,z,.21,.26,1.22);
+      }
+      for(const z of [-2.58,2.58]){
+        box(navy,side*2.87,-.019,z,2.14,.26,.427);
+        box(steel,side*2.99,.107,z,2.18,.079,.29);
+        rod(green,side*4.09,0,z,.585,1.91,.585,Math.PI/2);
+        rod(gold,side*4.09,0,z+.76,.61,.206,.61,Math.PI/2);
+        rod(black,side*4.09,0,z+.99,.462,.149,.462,Math.PI/2);
+        oval(gold,side*4.09,0,z-1.15,.254,.254,.408);
+      }
+      box(navy,side*1.975,.84,-5.17,.73,.079,.078);
+      box(black,side*2.254,.604,-5.173,.299,.546,.23);
+      box(glass,side*.879,.76,-5.319,1.645,1.39,.07);
+      box(gold,side*.866,.052,-5.376,1.64,.095,.098);
+      box(navy,side*.835,.762,5.326,1.574,1.16,.106);
+      box('#548398',side*.835,.857,5.384,1.386,.811,.045);
+      for(const end of [-1,1]){
+        box(steel,0,-1.184,end*5.382,3.94,.215,.223);
+        box(black,side*1.54,-.451,end*5.366,.49,.684,.142);
+        for(const y of [-.306,-.623]){
+          oval(end>0?'#ff5c3d':'#fff1b5',side*1.54,y,end*5.46,.138,.138,.086);
+        }
+      }
+      box(navy,side*1.156,2.22,0,.139,.124,8.48);
+      for(const z of [-4,-2,0,2,4]) box(steel,side*1.156,2.028,z,.122,.41,.124);
+      box(gold,side*3.108,7.42,7.74,4.412,.227,2.152,0,-side*.21);
+      box(navy,side*4.858,7.42,8.13,.573,.293,2.185,0,-side*.21);
+    }
+    for(let j=0;j<4;j++) box(steel,0,-.26-j*.148,-5.378,1.748,.066,.087);
+    for(let j=0;j<7;j++) box(steel,0,1.97,-1.65+j*.55,2.89,.152,.212);
+    box(green,0,9.69,7.8,.299,3.33,2.48,-.36);
+    box(gold,0,11.16,8.33,.337,.47,2.528,-.36);
+    box(green,0,5.73,8.04,.26,2.52,2.11,.44);
+    box(gold,0,4.64,8.56,.28,.467,2.17,.44);
+  },enamel);
+  bus.add(body);
+  const wires=[];
+  for(const sign of [-1,1]){
+    for(const z of [-3.9,0,3.9]){
+      for(const offset of [-.64,.64]){
+        wires.push([[sign*1.21,2.21,z+offset],[sign*2.48,6.11,z]]);
+      }
+    }
+    const label=flightSign('EXPRESSO  DA  ILHA',4.65,.64,green,white);
+    label.rotation.y=sign*Math.PI/2;
+    label.position.set(sign*1.921,-.35,0);
+    bus.add(label);
+  }
+  bus.add(cableBundle(wires,navy));
+  const plate=flightSign('BRASIL  •  01',2.49,.47,navy,white);
+  plate.position.set(0,-.418,5.389);
+  bus.add(plate);
+  // Lonas longitudinais e cintas de suspensão do dirigível.
+  const skin=new THREE.SphereGeometry(1,96,64);
+  const points=skin.attributes.position;
+  for(let i=0;i<points.count;i++){
+    const x=points.getX(i),y=points.getY(i),z=points.getZ(i);
+    const a=Math.atan2(z,x);
+    const rib=1+.019*Math.abs(Math.sin(a*12));
+    const radius=(1-.142*y)*rib;
+    points.setXYZ(i,x*radius*3.94,7.824+z*radius*3.53,y*9.74);
+  }
+  const indices=skin.index.array;
+  for(let i=0;i<indices.length;i+=3){
+    const tmp=indices[i]; indices[i]=indices[i+1];indices[i+1]=tmp;
+  }
+  skin.computeVertexNormals();
+  const fabric=document.createElement('canvas');
+  fabric.width=2048;
+  fabric.height=1024;
+  const ctx=fabric.getContext('2d');
+  // A longitude da esfera percorre a circunferência de cada gomo.
+  for(let x=0;x<fabric.width;x++){
+    const z=Math.sin(TAU*x/fabric.width);
+    ctx.fillStyle=z<-.56?navy:z<-.49?gold:z<.32?green:z<.39?white:gold;
+    ctx.fillRect(x,0,1,1024);
+  }
+  for(const y of [0,827]){
+    ctx.fillStyle=navy;
+    ctx.fillRect(0,y,2048,197);
+    ctx.fillStyle=gold;
+    ctx.fillRect(0,y===0?0:917,2048,107);
+    ctx.fillRect(0,y===0?182:837,2048,5);
+  }
+  for(const y of [374,650]){
+    ctx.fillStyle='#17454a';ctx.fillRect(0,y-8,2048,16);
+    ctx.fillStyle='#b2bf98';ctx.fillRect(0,y-3,2048,4);
+  }
+  for(const x of [0,1024,2048]){
+    ctx.save();
+    ctx.translate(x,x===1024?566:458);
+    ctx.fillStyle=gold;
+    ctx.beginPath();ctx.moveTo(-131,0);ctx.lineTo(0,94);ctx.lineTo(131,0);ctx.lineTo(0,-94);
+    ctx.closePath();ctx.fill();
+    ctx.fillStyle='#153d78';
+    ctx.beginPath();ctx.ellipse(0,0,78,51,0,0,TAU);ctx.fill();ctx.clip();
+    ctx.rotate(x===1024?Math.PI/2:-Math.PI/2);
+    ctx.scale(.65,1.43);
+    ctx.strokeStyle=white;ctx.lineWidth=9;
+    ctx.beginPath();ctx.moveTo(-88,16);ctx.quadraticCurveTo(-6,-39,88,6);ctx.stroke();
+    ctx.fillStyle=white;
+    for(const [sx,sy] of [[-34,24],[0,12],[24,22],[43,7],[-19,-33]]){
+      ctx.beginPath();ctx.arc(sx,sy,3,0,TAU);ctx.fill();
+    }
+    ctx.restore();
+  }
+  const fabricMap=new THREE.CanvasTexture(fabric);
+  fabricMap.anisotropy=4;
+  bus.add(new THREE.Mesh(skin,new THREE.MeshStandardMaterial({map:fabricMap,roughness:.8})));
+  const rotors=bus.userData.rotors=[];
+  for(const side of [-1,1]) for(const z of [-2.58,2.58]){
+    const pivot=joint(bus,side*4.09,0,z-1.036);
+    rotors.push(pivot);
+    pivot.add(model('propeller',(box,oval)=>{
+      for(let i=0;i<4;i++){
+        const a=i*Math.PI/2;
+        oval(navy,-Math.sin(a)*.736,Math.cos(a)*.736,0,.149,.711,.052,0,0,a);
+        box(gold,-Math.sin(a)*1.288,Math.cos(a)*1.288,0,.174,.117,.094,0,0,a);
+      }
+    }));
+  }
+  const lamps=bus.userData.lamps=new THREE.Group();
+  for(const x of [-4.88,4.88]){
+    const light=new THREE.Mesh(ball,BM(x<0?'#ff674e':'#60ffcc'));
+    light.position.set(x,7.62,8.19);light.scale.setScalar(.162);
+    lamps.add(light);
+  }
+  bus.add(lamps);
+  return bus;
+}
+
+// Asa de nove células. O perfil é mais espesso no bordo de ataque.
+const wingCache=new Map();
+const sailMaterial=new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:.83});
+function canopyPoint(u,angle){
+  const chord=Math.cos(angle), arch=1-u*u;
+  const cell=Math.abs(Math.sin((u+1)*4.5*Math.PI));
+  const depth=(.191+.153*cell)*(1-.54*chord);
+  return [3.61*u,2.09+1.49*arch+.11*chord+depth*Math.sin(angle),
+    chord*(1.18+.32*arch)+.28*u*u];
+}
+function parachute(parent,accent){
+  const pivot=joint(parent,0,1.865,0);
+  pivot.visible=false;
+  if(!wingCache.has(accent)){
+    const positions=[],colors=[],indices=[],lines=[];
+    const bands=['#0c3e5b',accent,'#ffda43','#008367','#f6f2d8','#008367','#ffda43',accent,'#0c3e5b'];
+    const cells=9,steps=6,around=20;
+    for(let cell=0;cell<cells;cell++){
+      const base=positions.length/3;
+      for(let j=0;j<=steps;j++){
+        const u=(cell+j/steps)*2/cells-1;
+        for(let k=0;k<around;k++){
+          const angle=TAU*k/around;
+          positions.push(...canopyPoint(u,angle));
+          let tint=bands[cell];
+          if(Math.cos(angle)>.86) tint='#183e53';
+          if(Math.cos(angle)<-.9) tint='#ffe493';
+          const color=new THREE.Color(tint);
+          if(j===0 || j===steps) color.multiplyScalar(.69);
+          colors.push(color.r,color.g,color.b);
+          if(j<steps){
+            const a=base+j*around+k,b=base+j*around+(k+1)%around;
+            indices.push(a,b,a+around,b,b+around,a+around);
+          }
+        }
+      }
+      for(const j of [0,steps]){
+        const first=base+j*around;
+        for(let k=1;k<around-1;k++) indices.push(first,first+k,first+k+1);
+      }
+    }
+    const geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+    geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    for(const side of [-1,1]){
+      for(const angle of [Math.PI*1.19,Math.PI*1.78]){
+        const knot=[side*.714,.477,Math.cos(angle)*.153];
+        lines.push([[side*.412,0,-.063],knot]);
+        for(let k=0;k<5;k++) lines.push([knot,canopyPoint(side*(1+2*k)/9,angle)]);
+      }
+    }
+    const master=new THREE.Group();
+    const sail=new THREE.Mesh(geo,sailMaterial);
+    sail.castShadow=true;
+    master.add(sail,cableBundle(lines,'#263645'));
+    wingCache.set(accent,master);
+  }
+  pivot.add(wingCache.get(accent).clone());
+  return pivot;
+}
+function animateWing(actor,rig,time){
+  const fraction=actor.inflation || 0;
+  rig.visible=actor.mode==='air' && fraction>0;
+  if(!rig.visible) return;
+  const spread=smooth(0,1,fraction);
+  rig.scale.set(.09+.91*spread,.23+.77*spread+.076*Math.sin(Math.PI*fraction),.15+.85*spread);
+  rig.rotation.set(.05*Math.sin(2.8*time)+.17*(actor.braking?1:0),
+    .025*Math.sin(time*1.9),-.31*actor.bank+.034*Math.sin(time*2.3));
+}
+
 function buildCharacter(col) {
   const root=new THREE.Group(), P=root.userData;
   const dark='#263136', strap='#505b52', leather='#433731', buckle='#a4aa9a';
@@ -835,11 +1104,7 @@ function buildCharacter(col) {
   P.flash.visible=false;
   torso.add(P.flash);
 
-  P.chute = new THREE.Group();
-  const dome = new THREE.Mesh(new THREE.SphereGeometry(2.2, 14, 7, 0, TAU, 0, Math.PI / 2), new THREE.MeshLambertMaterial({ color: col.chute || '#ff5a3c', side: THREE.DoubleSide }));
-  dome.position.y = 4.2; P.chute.add(dome);
-  for (const [x, z] of [[-1.3, 0], [1.3, 0], [0, -1.3], [0, 1.3]]) { const l = new THREE.Mesh(BG(0.03, 2.6, 0.03), LM('#ddd')); l.position.set(x * 0.6, 3.0, z * 0.6); l.rotation.z = x * -0.25; l.rotation.x = z * 0.25; P.chute.add(l); }
-  P.chute.visible = false; root.add(P.chute);
+  P.chute=parachute(root,col.chute);
   root.userData = P; return root;
 }
 
@@ -1492,6 +1757,34 @@ function leaveCar(player){
   if(player===G.player) G.toast('Saída bloqueada. Manobre o veículo.',1.4);
 }
 let motor=null;
+let wind=null;
+function updateWind(actor){
+  const ctx=Snd.ctx;
+  if(!ctx) return;
+  if(!actor || (actor.mode!=='bus' && actor.mode!=='air')){
+    if(wind){
+      wind.gain.gain.setTargetAtTime(0,ctx.currentTime,.045);
+      wind.source.stop(ctx.currentTime+.24);
+      wind=null;
+    }
+    return;
+  }
+  if(!wind){
+    const source=ctx.createBufferSource(), filter=ctx.createBiquadFilter(), gain=ctx.createGain();
+    source.buffer=Snd.nb;
+    source.loop=true;
+    filter.type='lowpass';
+    gain.gain.value=0;
+    source.connect(filter);filter.connect(gain);gain.connect(Snd.master);
+    source.start();
+    wind={source,filter,gain};
+  }
+  const onboard=actor.mode==='bus';
+  const intensity=clamp(Math.hypot(actor.vy,actor.hSpeed)/38,0,1);
+  const volume=onboard ? .24+.035*Math.sin(G.time*27) : .07+intensity*.25;
+  wind.gain.gain.setTargetAtTime(volume,ctx.currentTime,.1);
+  wind.filter.frequency.setTargetAtTime(onboard?245:405+intensity*880,ctx.currentTime,.11);
+}
 function updateEngine(car){
   if(!Snd.ctx) return;
   if(!car){
@@ -1597,6 +1890,7 @@ class Actor {
     this.radius = 0.45; this.h = 1.8; this.grounded = false; this.crouch = false; this.mode = 'bus'; this.hSpeed = 0; this.walkT = 0;
     this.ammo = { light: 0, medium: 0, shells: 0, heavy: 0 }; this.mats = { wood: 0, stone: 0, metal: 0 }; this.buildMat = 'wood';
     this.slots = [{ kind: 'pick' }, null, null, null, null]; this.sel = 0; this.kills = 0; this.lastHit = -99; this.lastAttacker = null;
+    this.inflation=this.airX=this.airZ=this.bank=0;
     this.swing = 0; this.healT = 0; this.healItem = null; this.heldKey = ''; this.chute = false; this.buildMode = false; this.stormAcc = 0;
     this.mesh = buildCharacter(col); scene.add(this.mesh);
   }
@@ -1619,14 +1913,40 @@ class Actor {
     this.inWater = terrainH(p.x, p.z) < WATER_Y - 1.0 && p.y < WATER_Y;
   }
   // queda livre / paraquedas; (wx,wz) é a velocidade horizontal desejada
-  fall(dt, wx, wz) {
-    const p = this.pos, g = world.groundAt(p.x, p.z, p.y);
-    this.chute = this.earlyChute || p.y - g < 45;
-    const tv = this.chute ? -9 : -34; this.vy += (tv - this.vy) * Math.min(1, dt * 3);
-    p.x += wx * dt; p.z += wz * dt; p.y += this.vy * dt; this.hSpeed = Math.hypot(wx, wz);
-    p.x = clamp(p.x, -316, 316); p.z = clamp(p.z, -316, 316);
+  fall(dt,wx,wz){
+    const p=this.pos;
+    const height=p.y-world.groundAt(p.x,p.z,p.y);
+    if(!this.chute && (this.earlyChute || height<=48)){
+      this.chute=true;
+      if(this===G.player){
+        Snd.noise(.33,.39,760);
+        Snd.tone(118,.24,'triangle',.16,-54);
+      }
+    }
+    this.inflation=this.chute?Math.min(1,(this.inflation||0)+dt/.62):0;
+    const open=smooth(0,.9,this.inflation);
+    const descent=this.braking?-4.4:this===G.player?-8.2:-9;
+    const terminal=lerp(-35,descent,open);
+    this.vy=lerp(this.vy,terminal,1-Math.exp(-dt*(3+open*2.7)));
+    const steering=1-Math.exp(-dt*(this===G.player?6.4:12));
+    this.airX=lerp(this.airX||0,wx,steering);
+    this.airZ=lerp(this.airZ||0,wz,steering);
+    const lateral=this.airX*Math.cos(this.yaw)-this.airZ*Math.sin(this.yaw);
+    this.bank=lerp(this.bank||0,clamp(lateral/13,-1,1),1-Math.exp(-dt*5));
+    this.hSpeed=Math.hypot(this.airX,this.airZ);
+    p.x=clamp(p.x+this.airX*dt,-316,316);
+    p.z=clamp(p.z+this.airZ*dt,-316,316);
+    const floor=world.groundAt(p.x,p.z,p.y+.1);
+    p.y+=this.vy*dt;
     world.resolve(this);
-    if (p.y <= world.groundAt(p.x, p.z, p.y + 1)) { p.y = world.groundAt(p.x, p.z, p.y + 1); this.vy = 0; this.mode = 'ground'; this.chute = false; this.grounded = true; this.onLand && this.onLand(); }
+    if(p.y>floor) return;
+    p.y=floor;
+    this.mode='ground';
+    this.grounded=true;
+    this.vy=this.airX=this.airZ=this.inflation=this.bank=0;
+    this.chute=this.earlyChute=this.braking=false;
+    this.landingTime=G.time;
+    this.onLand?.();
   }
   pickupItem(it) {
     if (it.kind === 'ammo') { this.ammo[it.ammoType] = Math.min(240, this.ammo[it.ammoType] + it.count); return { ok: true }; }
@@ -1689,7 +2009,8 @@ class Actor {
     const phase=this.walkT, sway=Math.sin(phase)*stride;
     const breath=Math.sin(G.time*2.7)*.009;
     const jump=!this.grounded && !air && !swimming;
-    const bend=this.downed?1.18:duck*.82;
+    const impact=clamp((G.time-(this.landingTime??-1))/.34,0,1);
+    const bend=this.downed?1.18:duck*.82+.48*Math.sin(Math.PI*impact);
     const drop=.82*(1-Math.cos(bend));
     m.position.copy(this.pos);
     m.position.y+=breath-drop+Math.abs(sway)*.043;
@@ -1698,8 +2019,13 @@ class Actor {
     m.rotation.y=this.yaw;
     P.torso.rotation.set(this.downed?-1.25:this.channel?-.63:swimming?-.46:-.22*duck-.14*stride, -.11*sway, this.dash?-.19:.036*sway);
     P.head.rotation.x=clamp(this.pitch,-.42,.45)+duck*.12;
-    P.chute.visible=air && this.chute;
-    P.chute.rotation.z=Math.sin(G.time*2)*.056;
+    animateWing(this,P.chute,G.time);
+    if(air){
+      const spread=this.inflation;
+      P.torso.rotation.x=lerp(-.86,.086,spread);
+      P.torso.rotation.z=-this.bank*.17;
+      P.head.rotation.x=lerp(.6,.02,spread);
+    }
     this.kick=Math.max(0,(this.kick||0)-dt);
     const recoil=this.kick/.16;
     const reload=gun && gun.reload>0?Math.sin(Math.PI*gun.reload/gun.def.reload):0;
@@ -1723,7 +2049,7 @@ class Actor {
       calf.rotation.x=-2*bend-.73*Math.max(0,-side*Math.cos(phase))*stride-(jump?.86:air?.44:0);
       if(this.slide){thigh.rotation.x=side>0?1.26:.75; calf.rotation.x=side>0?-.29:-1.51;}
       let hand;
-      if(air) hand=new V3(side*.54,this.chute?1.01:.66,-.113);
+      if(air) hand=new V3(side*lerp(.85,.412,this.inflation),lerp(.43,.972,this.inflation),-.103);
       else if(this.healT>0) hand=new V3(side*.099,.28+.064*Math.sin(G.time*10),-.317);
       else if(gun || (key==='pick' && side>0)){
         const grip=side>0?0:gun.type==='pistol'?-.044:-.272+.123*reload;
@@ -1750,11 +2076,14 @@ class Player extends Actor {
     Object.assign(this, { hp: 100, shield: 0, alive: true, vy: 0, mode: 'bus', kills: 0, sel: 0, buildMode: false, buildKind: 'wall', buildMat: 'wood', healT: 0, chute: false, heldKey: '', lastHit: -99, stormAcc: 0 });
     this.ammo = { light: 0, medium: 0, shells: 0, heavy: 0 }; this.mats = { wood: 0, stone: 0, metal: 0 }; this.slots = [{ kind: 'pick' }, null, null, null, null];
     this.yaw = 0; this.pitch = -0.25;
-    Object.assign(this,{car:null, kick:0, earlyChute:false, grounded:false, inWater:false, crouch:false,
+    Object.assign(this,{car:null, kick:0, earlyChute:false, braking:false, inflation:0, airX:0, airZ:0, bank:0, landingTime:-1, grounded:false, inWater:false, crouch:false,
       crouchWanted:false, swing:0, hSpeed:0, slide:0, dash:0, cooldown:0,
       aiming:false, shoulder:1, marker:null, autoRun:false});
   }
-  onLand() { G.toast('Aterrissou! Procure armas', 2.2); }
+  onLand(){
+    Snd.noise(.16,.18,380);
+    G.toast('Aterrissou! Procure armas',1.6);
+  }
   fwd() { const c = Math.cos(this.pitch); return new V3(-Math.sin(this.yaw) * c, Math.sin(this.pitch), -Math.cos(this.yaw) * c); }
   update(dt) {
     if(this.downed || this.rescue){
@@ -1795,12 +2124,19 @@ class Player extends Actor {
     let vx = f * -sin + r * cos, vz = f * -cos + r * -sin; const len = Math.hypot(vx, vz); if (len > 1) { vx /= len; vz /= len; }
     if (this.mode === 'bus') {
       this.pos.copy(G.bus.pos);
-      if (Input.take('Space') || G.bus.p >= 0.985) { this.mode = 'air'; this.pos.copy(G.bus.pos); this.vy = -2; G.toast('Planando! Use WASD e escolha onde pousar', 3); Snd.tone(300, 0.3, 'sine', 0.2, 300); }
+      if(Input.take('Space') || G.bus.p>=.985){
+        this.mode='air';
+        this.pos.y-=2.8;
+        this.vy=-4;
+        this.pitch=clamp(this.pitch,-.93,-.32);
+        Snd.noise(.48,.26,1060);
+      }
       return;
     }
     if(this.mode==='air'){
       if(Input.take('Space')) this.earlyChute=true;
-      const speed=this.earlyChute?13:17;
+      this.braking=this.chute && this.inflation>.75 && !!k.Space;
+      const speed=this.braking?6.8:lerp(18,14,this.inflation);
       this.fall(dt,vx*speed,vz*speed);
       return;
     }
@@ -2606,7 +2942,33 @@ class HUD {
   set(id, v, prop = 'textContent') { const k = id + prop; if (this.c[k] !== v) { this.c[k] = v; $(id)[prop] = v; } }
   toast(t, s) { $('toast').textContent = t; this.toastT = s; }
   feed(t) { const d = document.createElement('div'); d.textContent = t; $('feed').appendChild(d); setTimeout(() => d.remove(), 5000); while ($('feed').children.length > 5) $('feed').firstChild.remove(); }
+  flight(P){
+    const airborne=P.mode==='air', onboard=P.mode==='bus';
+    const visible=(airborne || onboard) && G.state==='play';
+    $('flight').hidden=!visible;
+    $('hud').classList.toggle('flying',visible);
+    if(!visible) return;
+    const bus=G.bus;
+    const key=TOUCH?'Toque':'Espaço';
+    if(onboard){
+      const passengers=G.actors().filter(a=>a.mode==='bus').length;
+      this.set('flightTitle','EXPRESSO DA ILHA');
+      this.set('flightValue',passengers+' a bordo · '+Math.max(0,Math.ceil((.985-bus.p)*bus.dur))+' s');
+      this.set('flightAction',TOUCH?'Toque em SALTAR para sair':key+' para saltar');
+      $('flightFill').style.width=Math.min(100,bus.p/.985*100)+'%';
+    }else{
+      const height=Math.max(0,P.pos.y-Math.max(WATER_Y,world.groundAt(P.pos.x,P.pos.z,P.pos.y)));
+      const title=!P.chute?'QUEDA LIVRE':P.inflation<1?'ABRINDO':P.braking?'FREANDO':'PLANANDO';
+      this.set('flightTitle',title);
+      this.set('flightValue',Math.round(height)+' m · ↓ '+Math.round(Math.abs(P.vy))+' m/s');
+      const hint=P.chute?(TOUCH?'Segure FREAR para descer devagar':'Segure Espaço para frear'):
+        (TOUCH?'Toque em ABRIR':'Espaço para abrir')+' · automático a 48 m';
+      this.set('flightAction',P===G.player?hint:'Acompanhando '+P.name);
+      $('flightFill').style.width=clamp(height/120*100,0,100)+'%';
+    }
+  }
   update(dt, P) {
+    this.flight(P);
     const g = G;
     if (this.toastT > 0) { this.toastT -= dt; if (this.toastT <= 0) $('toast').textContent = ''; }
     this.set('alive',String(g.aliveCount())); this.set('kills',String(g.player.kills));
@@ -2635,7 +2997,7 @@ class HUD {
     this.set('mode', P.car ? (TOUCH?'DIRIGINDO':'Espaço · Frear  |  E · Sair') : P.buildMode ? `CONSTRUÇÃO: ${{ wall: 'Parede', ramp: 'Rampa', floor: 'Piso', roof: 'Telhado' }[P.buildKind]} (${MAT_INFO[P.buildMat].name}, 10)` : (TOUCH ? 'COMBATE' : 'COMBATE (Q: construir)'));
     const pr = $('prompt'); pr.hidden = !this.prompt; this.set('prompt', this.prompt ? (TOUCH ? '' : 'E: ') + this.prompt : '');
     $('cross').style.display = !P.downed && !P.channel && !P.car && P.mode === 'ground' ? '' : 'none';
-    if (P.mode === 'bus' && !this.toastT) this.toast('Pressione ESPAÇO para pular do ônibus', 0.5);
+
     $('storm-fx').style.opacity = P.alive && P.mode === 'ground' && !S.inside(P.pos.x, P.pos.z) ? 1 : 0;
     this.teammates(P);
     this.minimap(P, S);
@@ -2856,7 +3218,7 @@ const Touch = {
     $('tOrders').hidden=!ground || G.size===1;
     $('extras').hidden=!!P.car || !ground;
     $('tUse').textContent=nearbyCasualty(P)?'SALVAR':P.car?'SAIR':G.hud.prompt==='Dirigir carro'?'DIRIGIR':'PEGAR';
-    $('tJump').textContent = P.car ? 'FREAR' : P.mode === 'bus' ? 'SALTAR' : P.mode==='air' ? 'ABRIR' : 'PULAR';
+    $('tJump').textContent = P.car ? 'FREAR' : P.mode === 'bus' ? 'SALTAR' : P.mode==='air' ? (P.chute?'FREAR':'ABRIR') : 'PULAR';
     for (const id of ['tFire', 'tCrouch', 'tReload', 'tUse', 'tBuild']) $(id).hidden = !ground || (!!P.car && id!=='tUse');
     $('tFire').textContent = P.buildMode ? 'POR' : 'ATIRAR';
     $('tCrouch').classList.toggle('on', Input.crouchToggle);
@@ -2934,12 +3296,11 @@ const G = {
     this.bus = { p: 0, pos: new V3(0, 120, 0), start: new V3(), end: new V3(), visible: false, mesh: this.makeBus(), dur: 24 };
     this.player.mesh.visible = false;
   },
-  makeBus() {
-    const g = new THREE.Group(), add = (w, h, d, c, x, y, z) => { const m = new THREE.Mesh(BG(w, h, d), LM(c)); m.position.set(x, y, z); g.add(m); return m; };
-    add(4, 3, 10, '#ffcf2e', 0, 0, 0); add(4.1, 0.6, 10.1, '#1e88e5', 0, -1, 0); add(4.05, 1, 8, '#bfe9ff', 0, 0.6, 0.2); add(3.6, 0.3, 2, '#ffcf2e', 0, 1.6, -4.4);
-    for (const x of [-1.8, 1.8]) for (const z of [-3.5, 3.5]) add(0.5, 1.1, 1.1, '#222', x, -1.6, z);
-    for (const x of [-3, 3]) { const b = new THREE.Mesh(new THREE.SphereGeometry(3.4, 12, 9), LM(x < 0 ? '#ff5a3c' : '#3c8cff')); b.position.set(x, 6.5, 0); b.scale.y = 1.25; g.add(b); const s = add(0.1, 4, 0.1, '#ddd', x * 0.5, 3, 0); s.rotation.z = x < 0 ? -0.5 : 0.5; }
-    g.visible = false; scene.add(g); return g;
+  makeBus(){
+    const mesh=airship();
+    mesh.visible=false;
+    scene.add(mesh);
+    return mesh;
   },
   // ----- nova partida -----
   newMatch() {
@@ -2964,7 +3325,10 @@ const G = {
     }
     this.bus.p = 0; this.bus.visible = true; this.bus.mesh.visible = true; this.bus.pos.copy(this.bus.start);
     this.bus.mesh.rotation.y = Math.atan2(-d.x, -d.z);
-    this.player.yaw = Math.atan2(-d.x, -d.z); this.player.pitch = -0.3;
+    this.player.yaw = Math.atan2(-d.x, -d.z); this.player.pitch = -.265;
+    this.bus.mesh.position.copy(this.bus.start);
+    this.bus.mesh.rotation.order='YXZ';
+    this.flightZoom=0;
     this.matchTime = 0; this.over = false; this.state = 'play'; this.killer = null;
     $('end').hidden = true; $('hud').hidden = false; $('menu').hidden = true; $('feed').innerHTML = '';
     this.areaShown = ''; this.syncPause(); Touch.reset();
@@ -3203,8 +3567,27 @@ const G = {
     if (this.state === 'over' && !P.alive) { this.orbit += dt * 0.4; const c = P.pos; camera.position.set(c.x + Math.cos(this.orbit) * 8, c.y + 5, c.z + Math.sin(this.orbit) * 8); camera.lookAt(c.x, c.y + 1, c.z); return; }
     const c = Math.cos(P.pitch), f = new V3(-Math.sin(P.yaw) * c, Math.sin(P.pitch), -Math.cos(P.yaw) * c), r = new V3(Math.cos(P.yaw), 0, -Math.sin(P.yaw));
     let head = new V3(P.pos.x, P.pos.y + (P.crouch ? 1.35 : 1.65), P.pos.z), back = innerHeight<620?4.95:4.13, side = 1.02, up = 0.18;
-    if (P.mode === 'bus') { head.copy(this.bus.pos).y += 3; back = 22; side = 0; up = 3; }
-    else if (P.mode === 'air') { back = 8; side = 0; up = 1.2; }
+    if(P.mode==='bus'){
+      const orbit=P.yaw+.86+.13*Math.sin(this.time*.44);
+      const tilt=clamp(-P.pitch,.02,1.18);
+      const distance=Math.max(24,23/camera.aspect);
+      const focus=this.bus.mesh.position.clone();
+      focus.y+=4.05;
+      camera.position.set(focus.x+distance*Math.sin(orbit)*Math.cos(tilt),
+        focus.y+distance*Math.sin(tilt),focus.z+distance*Math.cos(orbit)*Math.cos(tilt));
+      camera.lookAt(focus);
+      camera.fov=57;
+      camera.updateProjectionMatrix();
+      return;
+    }
+    this.flightZoom=lerp(this.flightZoom,P.mode==='air'?1:0,1-Math.exp(-dt*8));
+    if(P.mode==='air'){
+      head.y=P.pos.y+1.5+P.inflation*1.05;
+      back=6.8+P.inflation*2.45; side=0; up=.33;
+    }else if(this.flightZoom>.01 && !P.car){
+      back+=this.flightZoom*5;
+      side*=1-this.flightZoom;
+    }
     if(P.car){
       head.y=P.pos.y+2.16;
       side=0; back=7.7; up=.94;
@@ -3212,14 +3595,15 @@ const G = {
       side*=P.shoulder;
       if(P.aiming){back=1.85; side*=.72; up=.13;}
     }
-    const targetFov=P.car?70+Math.abs(P.car.speed)*.35:P.aiming?48:P.dash?81:72;
+    const groundFov=P.car?70+Math.abs(P.car.speed)*.35:P.aiming?48:P.dash?81:72;
+    const targetFov=P.mode==='air'?lerp(81,65,P.inflation):groundFov;
     camera.fov+=(targetFov-camera.fov)*(1-Math.exp(-14*dt));
     camera.updateProjectionMatrix();
     const des = head.clone().addScaledVector(f, -back).addScaledVector(r, side); des.y += up;
     const dv = des.clone().sub(head), len = dv.length(); dv.normalize(); let ok = len;
     for (let s = 0.4; s <= len; s += 0.4) { const p = head.clone().addScaledVector(dv, s); if (p.y < terrainH(p.x, p.z) + 0.35 || world.inSolid(p)) { ok = Math.max(0.4, s - 0.5); break; } }
     camera.position.copy(head).addScaledVector(dv, ok);
-    camera.rotation.set(P.pitch, P.yaw, 0);
+    camera.rotation.set(P.pitch,P.yaw,P.mode==='air'?-P.bank*.047:0);
   },
   // ----- laço principal -----
   update(dt) {
@@ -3229,6 +3613,11 @@ const G = {
       const b = this.bus;
       if (b.visible) {
         b.p += dt / b.dur; b.pos.lerpVectors(b.start, b.end, Math.min(b.p, 1)); b.mesh.position.copy(b.pos);
+        b.mesh.position.y+=.24*Math.sin(this.time*1.65);
+        b.mesh.rotation.z=.029*Math.sin(this.time*1.38);
+        b.mesh.rotation.x=.016*Math.sin(this.time*1.12);
+        for(const rotor of b.mesh.userData.rotors) rotor.rotation.z+=dt*25*Math.sign(rotor.position.x);
+        b.mesh.userData.lamps.visible=this.time%1.17<.22;
         if (b.p > 1.05) { b.visible = false; b.mesh.visible = false; }
       }
       this.storm.update(dt);
@@ -3309,7 +3698,9 @@ function frame(now) {
   if (G.state === 'play' && !Input.locked && !DEBUG && !TOUCH) dt = 0;   // pausa sem pointer lock
   if (portrait()) dt = 0;                                                // celular em pé: pausa até girar
   if(dt>0) G.update(dt);
-  updateEngine(dt>0 && G.state==='play'?G.player.car:null);
+  const running=dt>0 && G.state==='play';
+  updateEngine(running?G.player.car:null);
+  updateWind(running?G.view():null);
   Touch.sync();
   updateLight(G.view(),G.time);
   renderer.render(scene,camera);
