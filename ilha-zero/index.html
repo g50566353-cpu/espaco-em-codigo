@@ -170,6 +170,67 @@ body.touch #flightTrack{margin:5px 0}
 #legend{display:flex;justify-content:space-between;margin-top:8px;font-size:12px}
 #legend[hidden]{display:none}
 body.touch #legend{font-size:10px}
+
+/* Área útil do telefone, inclusive em telas com recorte lateral */
+body.touch{--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px);--b:max(7px,env(safe-area-inset-bottom,0px));--map:clamp(66px,22vh,100px);--key:clamp(44px,14vh,58px)}
+body.touch #tc{inset:env(safe-area-inset-top,0px) var(--r) var(--b) var(--l)}
+body.touch #minimap{width:var(--map);height:var(--map)}
+body.touch #squad{left:calc(var(--l) + var(--map) + 12px);top:55px;right:auto;max-width:24vw}
+body.touch #topr{gap:3px}
+body.touch .pill,body.touch #stormbox{font-size:11px;padding:4px 6px}
+body.touch #stormbox{top:34px}
+body.touch #tPause{left:calc(var(--map) + 12px);top:6px;width:44px;height:44px;border-radius:14px;font-size:18px}
+body.touch #extras,body.touch #tbuild{top:6px;gap:3px}
+body.touch #extras .tb,body.touch #tbuild .tb{width:clamp(43px,6.5vw,60px);height:44px;font-size:10px;background:#092238bc;border:1px solid #cceeff99}
+body.touch #tbuild .tb{width:clamp(53px,8vw,72px)}
+body.touch #tbuild .sel,body.touch #extras .on{background:#966407}
+body.touch #tBuild,body.touch #tOrders{top:calc(var(--map) + 19px);bottom:auto;left:7px;right:auto;width:54px;height:44px;border-radius:13px}
+body.touch #tOrders{left:65px}
+body.touch #tJump,body.touch #tCrouch,body.touch #tUse,body.touch #tReload,body.touch #tLift,body.touch #tFire{width:var(--key);height:var(--key);right:9px;bottom:6px}
+body.touch #tJump{background:#005a77bd;width:calc(var(--key) + 10px);height:calc(var(--key) + 10px)}
+body.touch #tCrouch,body.touch #tLift{bottom:calc(var(--key) + 24px)}
+body.touch #tUse{bottom:calc(2 * var(--key) + 32px);background:#006954e0}
+body.touch #tReload{right:calc(var(--key) + 24px);bottom:calc(2 * var(--key) + 32px)}
+body.touch #tFire{right:calc(var(--key) + 25px);bottom:calc(var(--key) + 2px);height:calc(var(--key) + 20px);width:calc(var(--key) + 20px);font-size:12px;background:#bd3024ba}
+body.touch #tc.idleStick:before{content:"";position:absolute;left:8%;bottom:9%;width:min(27vh,110px);aspect-ratio:1;border-radius:50%;border:2px solid #ffffff77;background:radial-gradient(circle,#ffffff99 0 30%,#061d382e 32%)}
+body.touch #bottom,body.touch #mats{bottom:var(--b);left:calc(50% + (var(--l) - var(--r)) / 2);transform:translateX(-50%)}
+body.touch #slots{gap:3px}
+body.touch .slot{width:clamp(42px,7vw,61px);padding:3px 1px}
+body.touch #mats{top:auto}
+body.touch #mats div{display:flex;align-items:center;height:44px;font-size:11px;padding:2px 5px}
+body.touch.building #bottom{bottom:calc(var(--b) + 48px)}
+body.touch #ammo{top:auto;bottom:var(--b);font-size:16px}
+body.touch #mode{left:50%;top:54px;transform:translateX(-50%);font-size:11px;padding:3px 6px}
+body.touch #feed{display:none}
+body.touch.building #tFire{font-size:10px}
+body.touch.ordering #extras,body.touch.ordering #tbuild,body.touch.ordering #bottom,body.touch.ordering #mats{visibility:hidden}
+body.touch #orders{max-height:94vh;overflow:auto;touch-action:pan-y}
+body.touch #prompt{bottom:calc(var(--b) + 86px);font-size:12px;max-width:40vw;text-align:center}
+body.touch #pause{font-size:22px;background:#041b34cd}
+body.touch #orders{display:grid;grid-template-columns:1fr 1fr;width:min(46vw,320px);gap:3px}
+body.touch #orders[hidden]{display:none}
+body.touch #orders strong{grid-column:1/-1}
+body.touch #orders button{min-height:42px;font-size:12px;margin:0}
+body.touch #menu,body.touch #end{padding:6px max(10px,var(--r)) var(--b) max(10px,var(--l));overflow:auto;touch-action:pan-y;justify-content:safe center}
+body.touch #menu button{min-height:42px}
+body.touch #menu .touch-help{max-width:630px;padding:7px 12px}
+@media(max-height:360px){
+ body.touch #menu h1,body.touch h2{font-size:28px}
+ body.touch #menu .sub{display:none}
+ body.touch #modeHint{font-size:12px}
+ body.touch #menu .touch-help{margin-top:6px;font-size:11px;line-height:14px}
+ body.touch #squad div{font-size:9px;padding:1px}
+ body.touch #tBuild,body.touch #tOrders{top:99px}
+ body.touch #mode{top:52px;font-size:10px}
+}
+@media(max-width:610px){
+ body.touch #tPause{left:calc(var(--map) + 10px)}
+ body.touch #topr{flex-direction:column}
+ body.touch #stormbox{top:57px;max-width:107px;font-size:10px}
+ body.touch #extras .tb{width:40px;font-size:9px}
+ body.touch #tFire{right:calc(var(--key) + 18px)}
+ body.touch #squad{max-width:20vw;white-space:nowrap;overflow:hidden}
+}
 </style>
 </head>
 <body>
@@ -198,7 +259,7 @@ body.touch #legend{font-size:10px}
     <div><b>Q</b> modo combate/construção</div><div><b>Z X C V</b> parede, rampa, piso, telhado</div>
     <div><b>1–3 (construção)</b> madeira, pedra, metal</div><div><b>Picareta (slot 1)</b> coleta em árvores, pedras e carros</div>
   </div>
-  <div class="touch-help" hidden><b>Esquerda:</b> arraste para andar (empurre até o fim para correr) · <b>Direita:</b> arraste para mirar<br><b>ATIRAR</b> também mira enquanto você arrasta · toque nos slots e nos materiais para trocar<br>Toque em ENTRAR e use o controle esquerdo para pilotar. No helicóptero, use SUBIR e DESCER.</div>
+  <div class="touch-help" hidden><b>Esquerda:</b> arraste para andar (empurre até o fim para correr) · <b>Direita:</b> arraste para mirar<br><b>ATIRAR</b> também mira enquanto você arrasta · toque nos slots e nos materiais para trocar<br>Use ENTRAR para pilotar e Ⅱ para pausar. No helicóptero, toque em SUBIR ou DESCER.</div>
 </div>
 
 <div id="hud" hidden>
@@ -241,6 +302,7 @@ body.touch #legend{font-size:10px}
 
 <!-- controles de toque: só aparecem em celular e tablet -->
 <div id="tc" hidden>
+  <button class="tb" id="tPause" aria-label="Pausar partida">Ⅱ</button>
   <button class="tb" id="tOrders" data-key="KeyO">ORDENS</button>
   <div id="extras">
     <button class="tb" data-key="KeyF">MIRA</button>
@@ -250,7 +312,7 @@ body.touch #legend{font-size:10px}
     <button class="tb" data-key="KeyB">MARCA</button>
   </div>
   <button class="tb" id="tFire">ATIRAR</button>
-  <button class="tb" id="tLift" data-key="KeyU" hidden style="right:28px;bottom:142px;width:56px;height:56px">DESCER</button>
+  <button class="tb" id="tLift" data-key="KeyU" hidden>DESCER</button>
   <button class="tb" id="tJump" data-key="Space">PULAR</button>
   <button class="tb" id="tCrouch">AGACHA</button>
   <button class="tb" id="tReload" data-key="KeyR">RECAR</button>
@@ -264,7 +326,7 @@ body.touch #legend{font-size:10px}
   </div>
 </div>
 <div id="joy" hidden><i></i></div>
-<div id="rotate" hidden><b>📱</b>Gire o celular para jogar deitado</div>
+<div id="rotate" hidden><b>📱</b>Gire o celular para jogar na horizontal</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -461,11 +523,15 @@ const world = new World();
 // =====================================================================================
 //  CENA, LUZES, CÉU, TERRENO
 // =====================================================================================
-const TOUCH = /touch=1/.test(location.search) || (matchMedia('(pointer: coarse)').matches && navigator.maxTouchPoints > 0);
+const TOUCH = /touch=1/.test(location.search) || (navigator.maxTouchPoints > 0 && (matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent)));
 const canvas = $('c');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-renderer.setSize(innerWidth, innerHeight);
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: !TOUCH });
+function resizeGame(){
+  const limit=TOUCH ? Math.min(1.5,Math.sqrt(650000/(innerWidth*innerHeight))) : 1.5;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1,limit));
+  renderer.setSize(innerWidth,innerHeight);
+}
+resizeGame();
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#8fd3ff');
 scene.fog = new THREE.Fog('#bfe6ff', 170, 560);
@@ -473,7 +539,7 @@ const camera = new THREE.PerspectiveCamera(72, innerWidth / innerHeight, 0.1, 90
 camera.rotation.order = 'YXZ';
 scene.add(new THREE.HemisphereLight(0xffffff, 0xada17f, 0.78));
 const sun = new THREE.DirectionalLight(0xffe1b5, 1.12); sun.position.set(120, 220, 70); scene.add(sun);
-addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
+addEventListener('resize', () => { resizeGame(); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
 
 renderer.shadowMap.enabled = !TOUCH;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -3281,9 +3347,9 @@ class HUD {
     for (let i = 0; i < 3; i++) { this.set('m' + i, `${MAT_INFO[MATS[i]].name} ${P.mats[MATS[i]]}`); $('m' + i).className = P.buildMode && P.buildMat === MATS[i] ? 'sel' : ''; }
     const w = P.weapon;
     this.set('ammo', P.car ? Math.round(Math.abs(P.car.speed)*3.6)+' km/h' : P.buildMode ? '' : w ? (w.reload > 0 ? 'RECARREGANDO…' : `${w.mag} / ${P.ammo[w.def.ammo]}`) : P.healT > 0 ? 'Curando…' : '', 'innerHTML');
-    $('slots').hidden=!!P.car;
-    $('mats').hidden=!!P.car;
-    const md = $('mode'); md.hidden = P.mode !== 'ground';
+    $('slots').hidden=!!P.car || (TOUCH && (P.buildMode || P.mode!=='ground'));
+    $('mats').hidden=!!P.car || (TOUCH && (!P.buildMode || P.mode!=='ground'));
+    const md = $('mode'); md.hidden = P.mode !== 'ground' || (TOUCH && !P.car && !P.buildMode);
     let vehicleHint='';
     if(P.car){
       const v=P.car;
@@ -3440,15 +3506,31 @@ const fullscreen = () => {
 
 const portrait = () => TOUCH && innerHeight > innerWidth;
 const Touch = {
+  paused:false,
+  pause(value){
+    if(!TOUCH || G.state!=='play') return;
+    resetInput();
+    this.paused=value;
+    G.syncPause();
+    if(!value) fullscreen();
+  },
   joyId: null, jx: 0, jy: 0, looks: new Map(), R: 55, SENS: 0.0052,
   init() {
     if (!TOUCH) return;
     document.body.classList.add('touch');
+    $('pause').textContent='Toque para continuar';
+    $('tPause').onclick=()=>this.pause(true);
+    addEventListener('blur',()=>this.pause(true));
+    document.addEventListener('visibilitychange',()=>{ if(document.hidden) this.pause(true); });
+    let vertical=portrait();
+    addEventListener('resize',()=>{
+      if(vertical!==portrait()){ vertical=portrait(); resetInput(); }
+    });
     document.querySelector('.touch-help').hidden = false;
     // o iOS ignora user-scalable=no: bloqueia gesto de pinça e toque duplo à mão
     for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(ev, (e) => e.preventDefault());
     document.addEventListener('dblclick', (e) => e.preventDefault());
-    document.addEventListener('touchmove', (e) => { if (e.touches.length > 1 || G.state === 'play') e.preventDefault(); }, { passive: false });
+    document.addEventListener('touchmove', (e) => { if (e.touches.length > 1 || (G.state === 'play' && !e.target.closest('#orders'))) e.preventDefault(); }, { passive: false });
     // o áudio do iPhone só destrava no fim de um toque (touchend), não no touchstart
     const unlock = () => { Snd.init(); if (Snd.ctx && Snd.ctx.state !== 'running') Snd.ctx.resume(); };
     addEventListener('touchend', unlock, { passive: true }); addEventListener('click', unlock);
@@ -3457,9 +3539,9 @@ const Touch = {
     addEventListener('pointerup', (e) => this.up(e)); addEventListener('pointercancel', (e) => this.up(e));
     // botões com tecla: apertar = tecla para baixo, soltar = tecla para cima
     for (const b of document.querySelectorAll('#tc [data-key]')) {
-      b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); b.setPointerCapture(e.pointerId); Input.vkey(b.dataset.key, true); b.classList.add('on'); });
+      b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); try { b.setPointerCapture(e.pointerId); } catch {} Input.vkey(b.dataset.key, true); b.classList.add('on'); });
       const off = () => { Input.vkey(b.dataset.key, false); b.classList.remove('on'); };
-      b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('pointerleave', off);
+      b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off);
     }
     $('tCrouch').addEventListener('pointerdown', (e) => { e.preventDefault(); Input.crouchToggle = !Input.crouchToggle; });
     // ATIRAR: segura para atirar e arrasta para mirar ao mesmo tempo
@@ -3477,7 +3559,7 @@ const Touch = {
       if (P.buildMode) P.buildMode = false; P.sel = i;
     });
     $('mats').addEventListener('pointerdown', (e) => {
-      const el = e.target.closest('div[id^="m"]'); if (!el) return; e.preventDefault();
+      const el = e.target.closest('#mats > div'); if (!el) return; e.preventDefault();
       const P = G.player; P.buildMat = MATS[+el.id.slice(1)]; P.buildMode = true;
     });
   },
@@ -3485,7 +3567,7 @@ const Touch = {
     if (e.pointerType === 'mouse' || G.state !== 'play') return;
     e.preventDefault();
     if (e.clientX < innerWidth * 0.42 && this.joyId === null) {
-      this.joyId = e.pointerId; this.jx = e.clientX; this.jy = e.clientY;
+      this.R=clamp(innerHeight*.13,34,55); this.joyId = e.pointerId; this.jx = e.clientX; this.jy = e.clientY;
       const j = $('joy'); j.hidden = false; j.style.left = this.jx + 'px'; j.style.top = this.jy + 'px'; j.firstChild.style.transform = '';
     } else this.looks.set(e.pointerId, { x: e.clientX, y: e.clientY, fire: false });
   },
@@ -3514,20 +3596,24 @@ const Touch = {
     if (!TOUCH) return;
     const P = G.player, play = G.state === 'play' && active(P);
     $('tc').hidden = !play; $('rotate').hidden = !portrait();
+    $('tc').classList.toggle('idleStick',play && this.joyId===null && P.mode!=='bus');
+    document.body.classList.toggle('ordering',play && !!G.ordersOpen);
+    document.body.classList.toggle('building',!!(play && P.buildMode && !P.car));
     if (!play) return;
     const ground=P.mode==='ground' && !P.downed;
     $('tOrders').hidden=!ground || G.size===1;
-    $('extras').hidden=!!P.car || !ground;
-    $('tUse').textContent=nearbyCasualty(P)?'SALVAR':P.car?'SAIR':G.hud.prompt.startsWith('Entrar')?'ENTRAR':'PEGAR';
+    $('extras').hidden=!!P.car || !ground || P.buildMode;
+    $('tJump').hidden=!!P.downed;
+    G.hud.set('tUse',nearbyCasualty(P)?'SALVAR':P.car?'SAIR':G.hud.prompt.startsWith('Entrar')?'ENTRAR':'PEGAR');
     $('tLift').hidden=!P.car || !['heli','car'].includes(P.car.type);
-    $('tLift').textContent=P.car?.type==='heli'?'DESCER':'TURBO';
-    $('tJump').textContent = P.car?.type==='heli'?'SUBIR':P.car ? 'FREAR' : P.mode === 'bus' ? 'SALTAR' : P.mode==='air' ? (P.chute?'FREAR':'ABRIR') : 'PULAR';
+    G.hud.set('tLift',P.car?.type==='heli'?'DESCER':'TURBO');
+    G.hud.set('tJump',P.car?.type==='heli'?'SUBIR':P.car ? 'FREAR' : P.mode === 'bus' ? 'SALTAR' : P.mode==='air' ? (P.chute?'FREAR':'ABRIR') : 'PULAR');
     for (const id of ['tFire', 'tCrouch', 'tReload', 'tUse', 'tBuild']) $(id).hidden = !ground || (!!P.car && id!=='tUse');
-    $('tFire').textContent = P.buildMode ? 'POR' : 'ATIRAR';
+    G.hud.set('tFire',P.buildMode ? 'COLOCAR' : 'ATIRAR');
     $('tCrouch').classList.toggle('on', Input.crouchToggle);
     $('tBuild').classList.toggle('on', P.buildMode);
     $('tUse').style.opacity = P.car || P.rescue || nearbyCasualty(P) || G.hud.prompt ? 1 : 0.45;
-    $('tbuild').hidden = !(ground && P.buildMode);
+    $('tbuild').hidden = !(ground && P.buildMode && !P.car);
     for (const b of document.querySelectorAll('#tbuild [data-kind]')) b.classList.toggle('sel', b.dataset.kind === P.buildKind);
   },
 };
@@ -3596,7 +3682,7 @@ const G = {
   actors() { return this.roster || [this.player]; },
   aliveCount() { return this.bots.filter((b) => b.alive).length + (this.player.alive ? 1 : 0); },
   toast(t, s) { this.hud.toast(t, s); },
-  syncPause() { $('pause').hidden = DEBUG || TOUCH || this.state !== 'play' || Input.locked; },
+  syncPause() { $('pause').hidden = this.state !== 'play' || (TOUCH ? !Touch.paused : DEBUG || Input.locked); },
 
   init() {
     this.player = new Player(); this.storm = new Storm(); this.hud = new HUD();
@@ -3638,7 +3724,7 @@ const G = {
     this.flightZoom=0;
     this.matchTime = 0; this.over = false; this.state = 'play'; this.killer = null;
     $('end').hidden = true; $('hud').hidden = false; $('menu').hidden = true; $('feed').innerHTML = '';
-    this.areaShown = ''; this.syncPause(); Touch.reset();
+    this.areaShown = ''; Touch.paused=false; this.syncPause(); Touch.reset();
   },
   start() { Snd.init(); this.newMatch(); lock(); fullscreen(); },
   // ----- loot -----
@@ -3996,7 +4082,7 @@ $('btnMenu').onclick=()=>{
 };
 $('btnPlay').addEventListener('click', () => G.start());
 $('btnAgain').addEventListener('click', () => { G.newMatch(); lock(); fullscreen(); });
-$('pause').addEventListener('click', lock);
+$('pause').addEventListener('click', TOUCH ? ()=>Touch.pause(false) : lock);
 G.init();
 scene.traverse(obj=>{
   if(obj.isMesh && obj.material.isMeshLambertMaterial){
@@ -4013,12 +4099,13 @@ function frame(now) {
   requestAnimationFrame(frame);
   let dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (G.state === 'play' && !Input.locked && !DEBUG && !TOUCH) dt = 0;   // pausa sem pointer lock
-  if (portrait()) dt = 0;                                                // celular em pé: pausa até girar
+  if (portrait() || Touch.paused) dt = 0;                                                // celular em pé: pausa até girar
   if(dt>0) G.update(dt);
   const running=dt>0 && G.state==='play';
   updateEngine(running?G.player.car:null);
   updateWind(running?G.view():null);
   Touch.sync();
+  if(TOUCH && (portrait() || Touch.paused || document.hidden)) return;
   updateLight(G.view(),G.time);
   renderer.render(scene,camera);
 }
