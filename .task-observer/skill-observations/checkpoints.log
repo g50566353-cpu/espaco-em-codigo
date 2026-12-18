@@ -243,3 +243,4 @@
 2026-12-17 18:38:01 como_microondas final: none logged; a tentativa interrompida da ElevenLabs tinha gerado o áudio (conferido no flow antes de gerar de novo, sem cobrança dupla) — caso pontual, não generaliza
 2026-12-18 14:23 loaded video-espaco — 9 open observations
 2026-12-18 14:26 [espaco-em-codigo] session-start scan: files=27 parsed=27 principles=0
+2026-12-18 15:14 [espaco-em-codigo] video e_se_voassemos entregue: none logged; recorrência do protocolo pós-compactação registrada na observação 0026; sem correção do usuário nesta tarefa
