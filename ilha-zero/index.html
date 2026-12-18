@@ -112,6 +112,27 @@ body.touch #tbuild .tb{font-size:11px}
 #extras{position:absolute;top:48px;left:50%;display:flex;gap:4px;transform:translateX(-50%)}
 #extras .tb{position:static;width:44px;height:36px;border-radius:12px}
 @media(max-height:580px){.help{font-size:12px;margin-top:8px;gap:3px 20px}}
+#formats{display:flex;gap:6px;background:#091f32df;border-radius:14px;padding:5px}
+#formats button,#btnMenu{font-size:16px;padding:11px 20px;box-shadow:none;background:transparent;color:#e3f5ff;border-radius:10px}
+#formats [aria-pressed=true]{background:#ffe063;color:#13283a}
+#formats button:hover{outline:1px solid #ffe063}
+#modeHint{margin:10px 0 19px;font-size:15px;font-weight:bold}
+#btnMenu{margin-top:18px;background:#0e364c}
+#squad{position:absolute;left:14px;top:206px;display:grid;gap:4px}
+#squad div,#watching,.allyTag{border-radius:7px;background:#0a263cda;color:#9fffe0;font-size:13px;font-weight:bold;padding:5px 9px}
+#watching{position:absolute;bottom:155px;left:50%;transform:translateX(-50%)}
+.allyTag{position:absolute;transform:translate(-50%,-100%);pointer-events:none;font-size:12px;white-space:nowrap;padding:3px 7px}
+.allyTag:before{content:'◆ ';color:#4dffd1}
+body.touch #squad{top:7px;left:auto;right:24%;gap:1px}
+body.touch #squad div{font-size:10px;padding:2px 5px}
+@media(max-height:720px){
+  #menu{padding:9px}
+  #menu h1{font-size:44px}
+  #menu .sub,#modeHint,#menu .help{margin:6px 0}
+  #menu .help{font-size:13px;padding:8px 16px;gap:3px 18px}
+  #menu button{padding:8px 16px}
+  #menu .touch-help{font-size:12px;line-height:16px;margin-top:9px}
+}
 </style>
 </head>
 <body>
@@ -119,7 +140,11 @@ body.touch #tbuild .tb{font-size:11px}
 
 <div id="menu" class="screen">
   <h1>ILHA ZERO</h1>
-  <div class="sub">1 jogador contra 15 bots. O último de pé vence.</div>
+  <div class="sub">Escolha o modo de jogo</div>
+  <div id="formats" role="group" aria-label="Modo de jogo">
+    <button data-size="1">Solo</button><button data-size="2">Duplas</button><button data-size="4">Esquadrões</button>
+  </div>
+  <div id="modeHint" aria-live="polite"></div>
   <button id="btnPlay">JOGAR</button>
   <div class="help">
     <div><b>E</b> entrar / sair do carro · <b>Espaço</b> frear</div>
@@ -139,7 +164,8 @@ body.touch #tbuild .tb{font-size:11px}
 
 <div id="hud" hidden>
   <canvas id="minimap" width="180" height="180"></canvas>
-  <div id="topr"><div class="pill">Vivos <span id="alive">16</span></div><div class="pill">Elim. <span id="kills">0</span></div></div>
+  <div id="tags"></div><div id="squad"></div><div id="watching" hidden></div>
+  <div id="topr"><div class="pill">Vivos <span id="alive">51</span></div><div class="pill">Elim. <span id="kills">0</span></div></div>
   <div id="stormbox"><div id="stormT"></div><div id="stormP" style="font-size:13px;opacity:.9"></div></div>
   <div id="feed"></div>
   <div id="cross"></div>
@@ -161,6 +187,7 @@ body.touch #tbuild .tb{font-size:11px}
   <h2 id="endTitle"></h2>
   <div class="sub" id="endSub"></div>
   <button id="btnAgain">JOGAR DE NOVO</button>
+  <button id="btnMenu">Trocar modo</button>
 </div>
 <div id="pause" hidden>Clique para continuar</div>
 
@@ -549,7 +576,7 @@ class Weapon {
     owner.kick=.16;
     // Som aproximado: os bots investigam a área, mas só atiram com visão direta.
     for(const listener of G.bots){
-      if(listener===owner || !listener.alive || listener.mode!=='ground' || listener.car) continue;
+      if(listener.team===owner.team || !listener.alive || listener.mode!=='ground' || listener.car) continue;
       if(listener.pos.distanceTo(owner.pos)>56 || listener.heardUntil>G.time+2) continue;
       listener.heard.copy(owner.pos);
       listener.heard.x+=rand(-4,4);
@@ -1423,8 +1450,10 @@ function leaveCar(player){
   for(const [x,z] of exits){
     if(world.blockedXZ(x,z,.54) || terrainH(x,z)<WATER_Y ||
       Math.abs(terrainH(x,z)-p.y)>1.36 || G.actors().some(bot=>bot!==player && bot.alive && Math.hypot(bot.pos.x-x,bot.pos.z-z)<.9)) continue;
-    car.speed=car.steer=0;
-    car.driver=null;
+    if(car.driver===player){
+      car.speed=car.steer=0;
+      car.driver=null;
+    }
     player.car=null;
     player.pos.set(x,terrainH(x,z),z);
     player.hSpeed=0;
@@ -1830,7 +1859,11 @@ class Player extends Actor {
 }
 const camDir = () => { const d = new V3(); camera.getWorldDirection(d); return d; };
 
-const BOT_NAMES = ['Pipoca', 'Nimbus', 'Tarsila', 'Zeca', 'Bolota', 'Luma', 'Fagulha', 'Quindim', 'Ronco', 'Mirtilo', 'Tico', 'Jabuti', 'Pitanga', 'Biscoito', 'Faísca'];
+const BOT_NAMES = ['Pipoca', 'Nimbus', 'Tarsila', 'Zeca', 'Bolota', 'Luma', 'Fagulha', 'Quindim', 'Ronco', 'Mirtilo', 'Tico', 'Jabuti', 'Pitanga', 'Biscoito', 'Faísca',
+  'Bento','Dandara','Jambu','Cacau','Nina','Sol','Maré','Arara','Tuca','Caju',
+  'Raio','Bia','Farol','Jade','Paco','Duna','Açaí','Cora','Vento','Joca',
+  'Lua','Iara','Léo','Rosa','Onça','Davi','Lótus','Pingo','Rubi','Zizi',
+  'Téo','Brisa','Galo','Maya','Jatobá'];
 // A malha de um metro coincide com o centro das portas.
 // As consultas usam a grade atual, incluindo carros e paredes recém-construídas.
 const cardinalSteps=[[1,0],[-1,0],[0,1],[0,-1]];
@@ -1890,7 +1923,7 @@ class Bot extends Actor {
     const hue = (i * 47) % 360, c = new THREE.Color(`hsl(${hue},70%,50%)`).getStyle();
     super(BOT_NAMES[i], { shirt: c, pants: `hsl(${(hue + 180) % 360},35%,30%)`, skin: pick(['#f1c27d', '#c68642', '#8d5524', '#ffdbac']), hat: `hsl(${(hue + 90) % 360},60%,45%)`, chute: c });
     this.state = 'bus'; this.goal = new V3(); this.thinkT = Math.random() * 0.3; this.target = null; this.jumpFrac = rand(0.12, 0.88);
-    this.pickupCar=cars[(i%4)*5+Math.floor(i/4)];
+    this.pickupCar=null;
     this.path=[];
     this.routeGoal=new V3();
     this.lastSeen=new V3();
@@ -1902,6 +1935,44 @@ class Bot extends Actor {
     this.blockedTime=this.approach=0;
     this.landing = new V3(); this.strafe = 1; this.strafeT = 0; this.burst = 0; this.stuckT = 0; this.lastP = new V3(); this.buildCd = 0; this.reactT = 0;
     this.wanderT = 0; this.lootT = null; this.mats.wood = 60;
+  }
+  followDrop(){
+    const leader=this.team.members[0];
+    const ally=leader===G.player;
+    if(leader===this) return false;
+    if(leader.mode==='bus') return true;
+    this.mode='air';
+    this.state='fall';
+    this.landing.copy(ally?leader.pos:leader.landing);
+    return true;
+  }
+  regroup(armed){
+    const leader=this.team.members.find(a=>a.alive);
+    if(!leader || leader===this || leader.mode!=='ground') return false;
+    const ping=leader===G.player && leader.marker;
+    const dest=ping || leader.pos;
+    const distance=Math.hypot(this.pos.x-dest.x,this.pos.z-dest.z);
+    if(distance<(ping?5:armed?10:30)) return false;
+    const angle=this.index*2.4+leader.yaw;
+    this.goal.set(dest.x+Math.cos(angle)*3,0,dest.z+Math.sin(angle)*3);
+    this.goal.y=terrainH(this.goal.x,this.goal.z);
+    this.state='regroup';
+    return true;
+  }
+  support(){
+    if(this.hp<55 || this.healT>0 || this.team.members.length===1) return false;
+    const kit=this.slots.findIndex(s=>s?.type==='med' && s.kind==='heal');
+    if(kit<0) return false;
+    const member=this.team.members.find(a=>a!==this && a.alive && a.hp<48 &&
+      a.mode==='ground' && !a.car && a.pos.distanceTo(this.pos)<14);
+    if(!member) return false;
+    this.state='assist';
+    this.goal.copy(member.pos);
+    if(!clearPickup(this,member)) return true;
+    if(--this.slots[kit].count===0) this.slots[kit]=null;
+    member.hp=Math.min(100,member.hp+50);
+    if(member===G.player){Snd.heal();G.toast(this.name+' usou um kit em você',1.6);}
+    return true;
   }
   bestWeaponSlot(distance=23){
     let slot=0, best=0;
@@ -1925,7 +1996,7 @@ class Bot extends Actor {
       if(Math.hypot(this.pos.x-node.x,this.pos.z-node.z)>.24) return node;
       this.path.pop();
     }
-    if(Math.hypot(this.goal.x-this.pos.x,this.goal.z-this.pos.z)>1.55) this.replan=0;
+    if(Math.hypot(this.goal.x-this.pos.x,this.goal.z-this.pos.z)>1.55) this.replan=Math.min(this.replan,.25);
     return this.goal;
   }
   protect(enemy){
@@ -1960,20 +2031,48 @@ class Bot extends Actor {
     this.replan-=dt;
     if (this.mode === 'bus') {
       this.pos.copy(G.bus.pos);
-      if (G.bus.p >= this.jumpFrac) { this.mode = 'air'; if(this.pickupCar){
+      if (!this.followDrop() && G.bus.p >= this.jumpFrac) { this.mode = 'air'; if(this.pickupCar){
         const {x,z,yaw}=this.pickupCar.start;
         this.landing.set(x+2.28*Math.cos(yaw),roadHeight,z-2.28*Math.sin(yaw));
-      }else this.landing.copy(landPoint(225,2.5)); this.state = 'fall'; }
+      }else this.landing.copy(this.drop); this.state='fall'; }
     } else if (this.mode === 'air') {
-      const dx = this.landing.x - this.pos.x, dz = this.landing.z - this.pos.z, d = Math.hypot(dx, dz) || 1, sp = Math.min(this.pickupCar?40:19, d * 1.4);
+      if(this.index){
+        const lead=this.team.members[0];
+        const dest=lead===G.player || lead.mode==='ground'?lead.pos:lead.landing;
+        const angle=this.index*2.4;
+        this.landing.set(clamp(dest.x+4*Math.sin(angle),-310,310),0,clamp(dest.z+4*Math.cos(angle),-310,310));
+      }
+      const dx = this.landing.x - this.pos.x, dz = this.landing.z - this.pos.z, d = Math.hypot(dx, dz) || 1, sp = Math.min(this.team===G.player.team?23:40, d * 1.4);
       this.fall(dt, dx / d * sp, dz / d * sp); this.yaw = Math.atan2(-dx, -dz);
     } else if(!this.transport(dt)) this.ground(dt);
     this.syncMesh(dt);
   }
   transport(dt){
+    const leader=this.team.members.find(a=>a.alive);
+    const ride=leader?.car;
+    if(!this.car && leader!==this && ride && ride.driver===leader &&
+       this.pos.distanceTo(leader.pos)<5 && !roomAt(this.pos)){
+      this.car=ride;
+      this.pickupCar=null;
+      this.state='passenger';
+      this.healT=0;
+      this.crouch=false;
+    }
+    if(this.car && this.car.driver!==this){
+      if(this.car.driver?.team!==this.team){
+        leaveCar(this);
+        if(!this.car){this.thinkT=0;this.state='guard';}
+      }else{
+        this.pos.copy(this.car.mesh.position);
+        this.yaw=this.car.yaw;
+        this.pitch=-.29;
+      }
+      return true;
+    }
     const car=this.car || this.pickupCar;
     if(!car) return false;
     if(this.car){
+      if(this.boardUntil>G.time && this.team.members.some(a=>a.alive && !a.car && a!==this)) return true;
       const dx=car.destination.x-this.pos.x, dz=car.destination.z-this.pos.z;
       const distance=Math.hypot(dx,dz);
       const heading=Math.atan2(-dx,-dz)-car.yaw;
@@ -2003,6 +2102,7 @@ class Bot extends Actor {
     if(nearbyCar(this)===car){
       enterCar(this,car);
       this.pickupCar=null;
+      this.boardUntil=G.time+1.6;
       this.state='driving';
     }else this.physics(dt,dx/distance*6,dz/distance*6);
     return true;
@@ -2029,7 +2129,7 @@ class Bot extends Actor {
       const g=moving?this.navigate():this.pos;
       const dx=g.x-this.pos.x,dz=g.z-this.pos.z,d=Math.hypot(dx,dz);
       if(d>.08){
-        speed=this.state==='flee'?8.2:this.state==='flank'?7:5.4;
+        speed=(this.state==='flee'||this.state==='regroup')?8.2:this.state==='flank'?7:5.4;
         const step=Math.max(d,speed*dt);
         vx=dx/step;
         vz=dz/step;
@@ -2093,6 +2193,7 @@ class Bot extends Actor {
     const slot=this.bestWeaponSlot(distance);
     if(foe && (slot || distance<4.5)){
       if(this.target!==foe) this.reactT=rand(.22,.46);
+      G.report(this,foe);
       this.target=foe;
       this.state='combat';
       this.sel=slot;
@@ -2124,13 +2225,29 @@ class Bot extends Actor {
       return;
     }
     this.sel=slot;
+    if(this.support()) return;
+    if(slot && this.team.until>G.time && this.pos.distanceTo(this.team.contact)<55){
+      this.state='assist';
+      const angle=this.index*2.4;
+      this.goal.copy(this.team.contact);
+      this.goal.x+=Math.cos(angle)*4;
+      this.goal.z+=Math.sin(angle)*4;
+      return;
+    }
+    const leader=this.team.members.find(member=>member.alive);
+    if(leader!==this && leader?.car && p.distanceTo(leader.pos)<23){
+      this.state='regroup';
+      this.goal.copy(leader.pos);
+      return;
+    }
+    if(this.regroup(!!slot)) return;
     if(slot && this.hp>50 && G.time<this.heardUntil && p.distanceTo(this.heard)>4){
       this.state='investigate';
       this.goal.copy(this.heard);
       return;
     }
     const item=G.bestLootFor(this);
-    if(item){
+    if(item && !(leader!==this && slot && item.pos.distanceTo(leader.pos)>21)){
       if(this.lootT!==item){this.lootT=item;this.lootSince=G.time;}
       this.state='loot';
       this.goal.copy(item.pos);
@@ -2142,6 +2259,12 @@ class Bot extends Actor {
         this.skipLoot=item;
         this.lootT=null;
       }
+      return;
+    }
+    if(leader!==this){
+      this.state='guard';
+      this.goal.copy(this.pos);
+      this.yaw+=.47;
       return;
     }
     if(this.state!=='wander' || G.time>this.wanderT || p.distanceTo(this.goal)<2){
@@ -2189,7 +2312,10 @@ class Storm {
   insideTarget(x, z, m = 0) { return Math.hypot(x - this.tx, z - this.tz) <= this.tr + m; }
   get dps() { return this.dmgs[Math.min(this.phase + (this.state === 'shrink' ? 1 : 0), 5)]; }
   update(dt) {
-    if (this.phase >= 5) { this.state = 'final'; }
+    if(this.phase>=5){
+      this.state='final';
+      this.r=Math.max(0,this.r-dt*.18);
+    }
     else {
       this.timer -= dt;
       if (this.state === 'wait') {
@@ -2206,7 +2332,7 @@ class Storm {
     this.tickAcc += dt;
     if (this.tickAcc >= 1) {
       this.tickAcc -= 1;
-      for (const a of G.actors()) if (a.alive && a.mode === 'ground' && !this.inside(a.pos.x, a.pos.z)) G.damage(a, this.dps, null, 'tempestade', true);
+      for (const a of G.actors()) if (a.alive && a.mode === 'ground' && (this.r===0 || !this.inside(a.pos.x, a.pos.z))) G.damage(a, this.dps, null, 'tempestade', true);
     }
   }
 }
@@ -2235,7 +2361,7 @@ class HUD {
   update(dt, P) {
     const g = G;
     if (this.toastT > 0) { this.toastT -= dt; if (this.toastT <= 0) $('toast').textContent = ''; }
-    this.set('alive', String(g.aliveCount())); this.set('kills', String(P.kills));
+    this.set('alive',String(g.aliveCount())); this.set('kills',String(g.player.kills));
     const S = g.storm;
     this.set('stormT', S.state === 'wait' ? 'Fecha em ' + fmtTime(S.timer) : S.state === 'shrink' ? 'Fechando… ' + fmtTime(S.timer) : 'Círculo final');
     this.set('stormP', `Fase ${Math.min(S.phase + (S.state === 'shrink' ? 1 : 0), 5)}/5 · ${S.dps} de dano/s`);
@@ -2263,7 +2389,27 @@ class HUD {
     $('cross').style.display = !P.car && P.mode === 'ground' ? '' : 'none';
     if (P.mode === 'bus' && !this.toastT) this.toast('Pressione ESPAÇO para pular do ônibus', 0.5);
     $('storm-fx').style.opacity = P.alive && P.mode === 'ground' && !S.inside(P.pos.x, P.pos.z) ? 1 : 0;
+    this.teammates(P);
     this.minimap(P, S);
+  }
+  teammates(P){
+    const watching=P!==G.player && G.state==='play';
+    $('watching').hidden=!watching;
+    if(watching) this.set('watching','Acompanhando '+P.name);
+    for(const a of G.allies){
+      const text=a.name+' · '+(a.alive?Math.ceil(a.hp)+' HP':'Eliminado');
+      if(a.status.textContent!==text) a.status.textContent=text;
+      const dist=a.pos.distanceTo(P.pos);
+      const screen=a.pos.clone();
+      screen.y+=2.35;
+      screen.project(camera);
+      a.label.hidden=!a.alive || a===P || a.mode==='bus' || dist>150 ||
+        Math.abs(screen.x)>1 || Math.abs(screen.y)>1 || Math.abs(screen.z)>1;
+      if(a.label.hidden) continue;
+      a.label.style.left=(50+screen.x*50)+'%';
+      a.label.style.top=(50-screen.y*50)+'%';
+      a.label.textContent=a.name+' · '+Math.round(dist)+' m';
+    }
   }
   minimap(P, S) {
     const c = this.mm, W = 180, m = (x, z) => [((x + MAP/2) / MAP) * W, ((z + MAP/2) / MAP) * W];
@@ -2284,13 +2430,19 @@ class HUD {
       c.fillStyle=car.driver?'#ff6046':'#ffe192'; c.fillRect(x-2.5,y-1.5,5,3);
       c.fillRect(x-1.5,y-3,3,2);
     }
+    for(const mate of G.allies){
+      if(!mate.alive || mate===P) continue;
+      const [x,y]=m(mate.pos.x,mate.pos.z);
+      c.fillStyle='#48ffd2'; c.strokeStyle='#153547';
+      c.beginPath(); c.arc(x,y,3.6,0,TAU); c.fill(); c.stroke();
+    }
     if(P.marker){
       const [mx,my]=m(P.marker.x,P.marker.z);
       c.beginPath(); c.arc(mx,my,5,0,TAU);
       c.fillStyle='#ffcf34'; c.fill();
       c.strokeStyle='#392c19'; c.stroke();
     }
-    const [px, py] = m(P.pos.x, P.pos.z), fw = P.fwd(); const ang = Math.atan2(fw.z, fw.x);
+    const [px, py]=m(P.pos.x,P.pos.z), ang=-Math.PI/2-P.yaw;
     c.save(); c.translate(px, py); c.rotate(ang); c.fillStyle = '#ff4040'; c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(7, 0); c.lineTo(-5, 5); c.lineTo(-3, 0); c.lineTo(-5, -5); c.closePath(); c.fill(); c.stroke(); c.restore();
   }
 }
@@ -2327,7 +2479,7 @@ addEventListener('wheel', (e) => { Input.wheel += Math.sign(e.deltaY); }, { pass
 addEventListener('contextmenu', (e) => e.preventDefault());
 addEventListener('mousemove', (e) => {
   if (!Input.locked || G.state !== 'play') return;
-  const P = G.player; P.yaw -= e.movementX * 0.0022; P.pitch = clamp(P.pitch - e.movementY * 0.0022, -1.35, 1.35);
+  const P = G.player; if(!P.alive) return; P.yaw -= e.movementX * 0.0022; P.pitch = clamp(P.pitch - e.movementY * 0.0022, -1.35, 1.35);
 });
 document.addEventListener('pointerlockchange', () => { Input.locked = document.pointerLockElement === canvas; resetInput(); G.syncPause(); });
 const lock = () => { if (TOUCH) return; try { canvas.requestPointerLock(); } catch (e) { /* sem suporte */ } };
@@ -2441,7 +2593,54 @@ const Touch = {
 // =====================================================================================
 const G = {
   state: 'menu', time: 0, matchTime: 0, player: null, bots: [], storm: null, hud: null, loot: [], chests: [], bus: null, orbit: 0, over: false, deadAt: 0, killer: null,
-  actors() { return [this.player, ...this.bots]; },
+  view(){
+    return this.player.alive ? this.player : this.allies.find(a=>a.alive) || this.player;
+  },
+  prepareTeams(){
+    const members=[this.player,...this.bots];
+    this.roster=members;
+    this.teams=[];
+    for(let i=0;i<members.length;i+=this.size){
+      const team={members:members.slice(i,i+this.size),contact:new V3(),until:0};
+      this.teams.push(team);
+      team.members.forEach((a,index)=>{
+        a.team=team;
+        a.index=index;
+        a.shoulder=1;
+      });
+    }
+    this.allies=this.player.team.members.slice(1);
+    $('squad').replaceChildren();
+    $('tags').replaceChildren();
+    for(const bot of this.allies){
+      bot.status=document.createElement('div');
+      bot.label=document.createElement('div');
+      bot.label.className='allyTag';
+      bot.label.hidden=true;
+      $('tags').append(bot.label);
+      $('squad').append(bot.status);
+    }
+    // Cada carro só recebe um motorista. Os demais descem perto do líder.
+    const pool=cars.slice();
+    for(let i=pool.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [pool[i],pool[j]]=[pool[j],pool[i]];
+    }
+    for(const team of this.teams.slice(1)){
+      const leader=team.members[0];
+      if(this.size===1 || Math.random()<.65) leader.pickupCar=pool.pop() || null;
+      if(!leader.pickupCar){
+        const house=pick(houses);
+        leader.drop=new V3(house.doorX,roadHeight,house.doorZ+Math.sign(house.doorZ-house.z)*3);
+      }
+    }
+  },
+  report(actor,enemy){
+    if(!enemy || !enemy.alive || actor.team===enemy.team || actor.team.members.length===1) return;
+    actor.team.contact.copy(enemy.pos);
+    actor.team.until=this.time+3.2;
+  },
+  actors() { return this.roster || [this.player]; },
   aliveCount() { return this.bots.filter((b) => b.alive).length + (this.player.alive ? 1 : 0); },
   toast(t, s) { this.hud.toast(t, s); },
   syncPause() { $('pause').hidden = DEBUG || TOUCH || this.state !== 'play' || Input.locked; },
@@ -2468,14 +2667,15 @@ const G = {
     this.player.mesh.userData.stride=0;
     build.clear(); resetNodes(); this.clearLoot(); this.storm.reset();
     for (const b of this.bots) scene.remove(b.mesh);
-    this.bots = []; for (let i = 0; i < 15; i++) this.bots.push(new Bot(i));
+    this.bots=BOT_NAMES.map((name,i)=>new Bot(i));
+    this.prepareTeams();
     this.player.reset(); this.spawnLoot();
     // rota do ônibus: atravessa a ilha de uma borda a outra
     const a = Math.random() * TAU, d = new V3(Math.cos(a), 0, Math.sin(a)), n = new V3(-d.z, 0, d.x), off = rand(-50, 50);
     this.bus.start.copy(d).multiplyScalar(-350).addScaledVector(n, off).setY(120); this.bus.end.copy(d).multiplyScalar(350).addScaledVector(n, off).setY(120);
     for(const bot of this.bots){
-      if(!bot.pickupCar) continue;
-      const target=bot.pickupCar.mesh.position;
+      if(bot.index) continue;
+      const target=bot.pickupCar?.mesh.position || bot.drop;
       bot.jumpFrac=clamp((target.x*d.x+target.z*d.z)/700+.5,.12,.88);
     }
     this.bus.p = 0; this.bus.visible = true; this.bus.mesh.visible = true; this.bus.pos.copy(this.bus.start);
@@ -2551,6 +2751,7 @@ const G = {
     let best=null,score=unarmed?132:28;
     function consider(entry,weight){
       if(bot.skipLoot===entry) return;
+      if(bot.team.members.some(other=>other!==bot && other.alive && other.state==='loot' && other.lootT===entry)) return;
       const d=entry.pos.distanceTo(bot.pos);
       if(d>100 || (d>32 && !unarmed)) return;
       let cost=d*weight;
@@ -2621,7 +2822,7 @@ const G = {
   findFoe(bot) {
     let best=null, priority=Infinity; const fwd = new V3(-Math.sin(bot.yaw), 0, -Math.cos(bot.yaw)), o = bot.eye();
     for (const a of this.actors()) {
-      if (a === bot || !a.alive || a.mode !== 'ground') continue;
+      if (a.team===bot.team || !a.alive || a.mode !== 'ground') continue;
       const dx = a.pos.x - bot.pos.x, dz = a.pos.z - bot.pos.z, d = Math.hypot(dx, dz); if(d>=70 || (a!==this.player && d>45)) continue;
       if (d > 14 && (dx * fwd.x + dz * fwd.z) / d < 0.3) continue;   // campo de visão de ~145°
       const t = new V3(a.pos.x, a.pos.y + 1.2, a.pos.z), dir = t.clone().sub(o), len = dir.length(); dir.normalize();
@@ -2633,7 +2834,8 @@ const G = {
   },
   // ----- dano e mortes -----
   damage(t, amt, att, cause, direct, head) {
-    if (!t.alive || this.over && t === this.player) return;
+    if(!t.alive || this.over || (att && att.team===t.team)) return;
+    if(att) this.report(t,att);
     let rest = amt;
     if (!direct && t.shield > 0) { const s = Math.min(t.shield, rest); t.shield -= s; rest -= s; }
     t.hp -= rest; t.lastHit = this.time;
@@ -2643,7 +2845,8 @@ const G = {
     if (t.hp <= 0) this.kill(t, att, cause);
   },
   kill(t, k, cause) {
-    if(t.car){t.car.driver=null;t.car.speed=0; t.car=null;}
+    if(t.car?.driver===t){t.car.driver=null;t.car.speed=0;}
+    t.car=null;
     t.alive = false; t.mesh.visible = false; t.hp = 0;
     for (const s of t.slots) if (s && s.kind === 'weapon') this.spawnLootAt({ kind: 'weapon', type: s.weapon.type, rarity: s.weapon.rarity, mag:s.weapon.mag }, t.pos.clone().add(new V3(rand(-1.2, 1.2), 0.2, rand(-1.2, 1.2))));
     for (const s of t.slots) if (s && s.kind === 'heal') this.spawnLootAt({ kind: 'heal', type: s.type }, t.pos.clone().add(new V3(rand(-1, 1), 0.2, rand(-1, 1))));
@@ -2651,20 +2854,32 @@ const G = {
     const verb = { tempestade: 'foi consumido pela tempestade', afogamento: 'se afogou', queda: 'caiu de muito alto' };
     if (k && k !== t) { k.kills++; this.hud.feed(`${k.name} eliminou ${t.name}`); if (k === this.player) { Snd.kill(); this.toast(`Você eliminou ${t.name}!`, 1.6); } }
     else this.hud.feed(`${t.name} ${verb[cause] || 'foi eliminado'}`);
-    const left = this.aliveCount();
-    if (t === this.player) { this.state = 'over'; this.over = true; this.killer = k; this.deadAt = this.time; this.showEnd(false, left + 1); }
-    else if (left === 1 && this.player.alive) { this.over = true; this.showEnd(true, 1); }
+    if(t===this.player){
+      this.killer=k;
+      this.hud.prompt='';
+      build.showGhost(t,null);
+      resetInput();
+    }
+    const remaining=this.teams.filter(team=>team.members.some(a=>a.alive));
+    if(!remaining.includes(this.player.team)) this.showEnd(false,remaining.length+1);
+    else if(remaining.length===1) this.showEnd(true,1);
   },
-  showEnd(win, place) {
-    this.state = 'over'; document.exitPointerLock && document.exitPointerLock();
-    $('endTitle').textContent = win ? 'Vitória!' : `Eliminado: ${place}º lugar`;
-    $('endSub').textContent = win ? `Você foi o último de pé! Eliminações: ${this.player.kills} · Tempo: ${fmtTime(this.matchTime)}` : `Eliminações: ${this.player.kills} · Tempo: ${fmtTime(this.matchTime)}${this.killer ? ' · Derrotado por ' + this.killer.name : ''}`;
-    setTimeout(() => { if (this.state === 'over') $('end').hidden = false; }, win ? 800 : 1200);
+  showEnd(win,place){
+    this.over=true;
+    this.state='over';
+    document.exitPointerLock?.();
+    const personal=this.player.kills;
+    const total=this.player.team.members.reduce((sum,a)=>sum+a.kills,0);
+    const group=this.size>1;
+    $('endTitle').textContent=win?(group?'Vitória da equipe!':'Vitória!'):place+'º lugar';
+    $('endSub').textContent='Suas eliminações · '+personal+
+      (group?'   |   Equipe · '+total:'')+'   |   '+fmtTime(this.matchTime);
+    $('end').hidden=false;
     this.syncPause();
   },
   // ----- câmera -----
   updateCamera(dt) {
-    const P = this.player;
+    const P=this.view();
     if (this.state === 'menu') {
       this.orbit += dt * 0.05; camera.position.set(Math.cos(this.orbit) * 210, 70, Math.sin(this.orbit) * 210); camera.lookAt(0, 0, 0); return;
     }
@@ -2692,8 +2907,8 @@ const G = {
   // ----- laço principal -----
   update(dt) {
     this.time += dt;
-    if (this.state === 'play' || (this.state === 'over' && !this.over) || (this.state === 'over' && !this.player.alive)) {
-      if (this.state === 'play') this.matchTime += dt;
+    if (this.state === 'play') {
+      this.matchTime += dt;
       const b = this.bus;
       if (b.visible) {
         b.p += dt / b.dur; b.pos.lerpVectors(b.start, b.end, Math.min(b.p, 1)); b.mesh.position.copy(b.pos);
@@ -2710,20 +2925,42 @@ const G = {
       }
       this.player.syncMesh(dt);
       if (this.player.alive) { const T = TOWNS.find((t) => Math.hypot(t.x - this.player.pos.x, t.z - this.player.pos.z) < 62); const n = T ? T.n : ''; if (n && n !== this.areaShown && this.player.mode === 'ground') this.toast(n, 2); this.areaShown = n; }
-    } else if (this.state === 'over') { this.storm.update(dt); }
+    }
     Input.clicked=false;
     Input.pressed={};
     Input.wheel=0;
     // brilho/rotação dos itens próximos
-    const pp = this.player.pos;
+    const pp = this.view().pos;
     for (const l of this.loot) { const near = Math.abs(l.pos.x - pp.x) < 90 && Math.abs(l.pos.z - pp.z) < 90; l.mesh.visible = near; if (near) { l.mesh.rotation.y += dt * 1.6; l.mesh.position.y = l.pos.y + 0.15 + Math.sin(this.time * 2 + l.pos.x) * 0.1; } }
     FX.update(dt);
     this.updateCamera(dt);
-    if (this.state !== 'menu') this.hud.update(dt, this.player);
+    camera.updateMatrixWorld();
+    if (this.state !== 'menu') this.hud.update(dt, this.view());
   },
 };
 
 // ---------- botões e ciclo ----------
+function selectMode(size){
+  G.size=size;
+  for(const button of document.querySelectorAll('#formats button')){
+    button.setAttribute('aria-pressed',String(Number(button.dataset.size)===size));
+  }
+  $('modeHint').textContent={
+    1:'Você contra 50 bots. Sobreviva até o fim.',
+    2:'1 aliado e 49 rivais · B marca o destino da dupla',
+    4:'3 aliados e 47 rivais · B marca o destino do esquadrão'
+  }[size].replace('B marca',TOUCH?'MARCA indica':'B marca');
+}
+for(const button of document.querySelectorAll('#formats button')){
+  button.onclick=()=>selectMode(Number(button.dataset.size));
+}
+selectMode(1);
+$('btnMenu').onclick=()=>{
+  G.state='menu';
+  $('end').hidden=$('hud').hidden=true;
+  $('menu').hidden=false;
+  G.syncPause();
+};
 $('btnPlay').addEventListener('click', () => G.start());
 $('btnAgain').addEventListener('click', () => { G.newMatch(); lock(); fullscreen(); });
 $('pause').addEventListener('click', lock);
@@ -2747,7 +2984,7 @@ function frame(now) {
   if(dt>0) G.update(dt);
   updateEngine(dt>0 && G.state==='play'?G.player.car:null);
   Touch.sync();
-  updateLight(G.player,G.time);
+  updateLight(G.view(),G.time);
   renderer.render(scene,camera);
 }
 requestAnimationFrame(frame);
