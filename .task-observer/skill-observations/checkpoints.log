@@ -247,3 +247,4 @@
 2026-12-18 15:38 [espaco-em-codigo] session-start scan: files=27 parsed=27 principles=0
 2026-12-18 15:38:22 [ilha-zero] none logged — tarefa Ilha Zero entregue (commit 5f00c01); sem correção do usuário; incidente: protocolo de início rodou tarde após compactação (já registrado na observação 0026)
 2026-12-18 15:49:52 [ilha-zero] none logged — controles de toque (commit 5181a55); usadas as observações 0009, 0010 e 0012 (áudio no touchend, aviso de girar, bloqueio de zoom); incidente: regra CSS geral de botão sobrescreveu os botões de toque, erro só desta tarefa, sem generalização
+2026-12-18 15:53:00 [ilha-zero] logged 0028 touch-overlap-checked-by-eye — correção do usuário: botões sobrepostos nas fotos

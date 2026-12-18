@@ -64,8 +64,8 @@ body #tFire{width:88px;height:88px;right:calc(100px + env(safe-area-inset-right)
 #tUse{width:50px;height:50px;right:calc(86px + env(safe-area-inset-right));bottom:184px;background:rgba(40,160,60,.55)}
 #tReload{width:46px;height:46px;right:calc(144px + env(safe-area-inset-right));bottom:184px}
 #tBuild{width:50px;height:50px;right:calc(196px + env(safe-area-inset-right));bottom:94px}
-#tbuild{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);display:flex;flex-direction:row;gap:6px;pointer-events:none}
-#tbuild .tb{position:static;width:56px;height:34px;border-radius:10px;font-size:11px}
+#tbuild{position:absolute;left:50%;top:40px;transform:translateX(-50%);display:flex;flex-direction:row;gap:6px;pointer-events:none}
+#tbuild .tb{position:static;width:52px;height:32px;border-radius:10px;font-size:11px}
 #tbuild .tb.sel{background:rgba(255,210,60,.6);border-color:#ffd23f}
 #joy{position:fixed;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;border:3px solid rgba(255,255,255,.55);background:rgba(0,0,0,.18);z-index:11;pointer-events:none}
 #joy i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.7)}
@@ -79,14 +79,17 @@ body.touch #minimap{width:104px;height:104px;top:8px;left:calc(8px + env(safe-ar
 body.touch #topr{top:8px;right:calc(8px + env(safe-area-inset-right))}
 body.touch .pill{font-size:14px;padding:4px 10px}
 body.touch #stormbox{top:40px;right:calc(8px + env(safe-area-inset-right));font-size:12px;padding:4px 10px}
-body.touch #feed{top:84px;right:calc(8px + env(safe-area-inset-right));font-size:11px}
-body.touch #toast{font-size:20px;top:12%}
-body.touch #prompt{font-size:14px;top:30%}
+body.touch #feed{top:198px;right:auto;left:calc(12px + env(safe-area-inset-left));align-items:flex-start;font-size:11px;gap:3px}
+body.touch #feed div{padding:2px 8px}
+body.touch #feed div:nth-last-child(n+4){display:none}
+body.touch #toast{font-size:20px;top:25%}
+body.touch #prompt{font-size:14px;top:auto;bottom:100px}
 body.touch #bottom{bottom:6px;gap:4px}
 body.touch .bar{width:220px;height:14px}
 body.touch .bar span{font-size:11px;line-height:11px}
 body.touch #slots{pointer-events:auto;gap:5px}
-body.touch .slot{width:58px;height:44px;font-size:10px;line-height:11px}
+body.touch .slot{width:58px;height:44px;font-size:10px;line-height:11px;white-space:nowrap;text-overflow:ellipsis}
+body.touch .slot small{overflow:hidden;text-overflow:ellipsis}
 body.touch .slot small{font-size:9px}
 body.touch .slot em{font-size:12px}
 body.touch #mats{right:auto;left:calc(120px + env(safe-area-inset-left));top:8px;bottom:auto;flex-direction:row;gap:4px;pointer-events:auto}
@@ -102,6 +105,8 @@ body.touch .help{display:none}
 body.touch .tb{font-size:10px;padding:0}
 body.touch #tFire{font-size:13px}
 body.touch #tbuild .tb{font-size:11px}
+/* celulares pequenos: barras e slots mais estreitos para não encostar no ATIRAR */
+@media (max-width:700px){body.touch .bar{width:170px}body.touch .slot{width:50px}body.touch #ammo{font-size:18px}}
 </style>
 </head>
 <body>
@@ -1088,7 +1093,7 @@ class HUD {
     const w = P.weapon;
     this.set('ammo', P.buildMode ? '' : w ? (w.reload > 0 ? 'RECARREGANDO…' : `${w.mag} / ${P.ammo[w.def.ammo]}`) : P.healT > 0 ? 'Curando…' : '', 'innerHTML');
     const md = $('mode'); md.hidden = P.mode !== 'ground';
-    this.set('mode', P.buildMode ? `CONSTRUÇÃO: ${{ wall: 'Parede', ramp: 'Rampa', floor: 'Piso', roof: 'Telhado' }[P.buildKind]} (${MAT_INFO[P.buildMat].name}, 10)` : 'COMBATE (Q: construir)');
+    this.set('mode', P.buildMode ? `CONSTRUÇÃO: ${{ wall: 'Parede', ramp: 'Rampa', floor: 'Piso', roof: 'Telhado' }[P.buildKind]} (${MAT_INFO[P.buildMat].name}, 10)` : (TOUCH ? 'COMBATE' : 'COMBATE (Q: construir)'));
     const pr = $('prompt'); pr.hidden = !this.prompt; this.set('prompt', this.prompt ? (TOUCH ? 'PEGAR: ' : 'E: ') + this.prompt : '');
     $('cross').style.display = P.mode === 'ground' ? '' : 'none';
     if (P.mode === 'bus' && !this.toastT) this.toast('Pressione ESPAÇO para pular do ônibus', 0.5);
