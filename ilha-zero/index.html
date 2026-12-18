@@ -547,6 +547,15 @@ class Weapon {
   fire(owner, origin, dir, spreadMul = 1, err = 0, rateMul = 1) {
     if (!this.canFire()) return false;
     owner.kick=.16;
+    // Som aproximado: os bots investigam a área, mas só atiram com visão direta.
+    for(const listener of G.bots){
+      if(listener===owner || !listener.alive || listener.mode!=='ground' || listener.car) continue;
+      if(listener.pos.distanceTo(owner.pos)>56 || listener.heardUntil>G.time+2) continue;
+      listener.heard.copy(owner.pos);
+      listener.heard.x+=rand(-4,4);
+      listener.heard.z+=rand(-4,4);
+      listener.heardUntil=G.time+3.4;
+    }
     this.mag--; this.cd = this.def.rate * rateMul;
     const sp = this.def.spread * spreadMul + err;
     for (let i = 0; i < this.def.pellets; i++) {
@@ -1064,7 +1073,7 @@ function makeHouse(cx, cz, w, d, doorBack) {
   const py = new THREE.Mesh(new THREE.ConeGeometry(Math.max(w, d) * 0.78, 2.4, 4), finish(roofFinishes,rc,roofTile));
   py.position.set(cx, hb + wh + 1.5, cz); py.rotation.y = Math.PI / 4; py.scale.set(w / Math.max(w, d), 1, d / Math.max(w, d)); scene.add(stat(py));
   furnish(cx,cz,w,d,hb,doorBack,houses.length);
-  houses.push({ x: cx, z: cz, w, d, y: hb });
+  houses.push({x:cx,z:cz,w,d,y:hb,doorX:dx,doorZ});
 }
 function furnish(cx,cz,w,d,hb,doorBack,index){
   const side=doorBack?1:-1;
@@ -1371,8 +1380,8 @@ function createCars(){
     spawn(town.x+dx*10-dz*2.7,town.z+dz*10+dx*2.7,Math.atan2(-dx,-dz),
       new V3(next.x-dx*13-dz*2.7,roadHeight,next.z-dz*13+dx*2.7));
     for(const sign of [-1,1]){
-      spawn(town.x+sign*24,town.z-12,0);
-      spawn(town.x+sign*36,town.z+24,sign*Math.PI/2);
+      spawn(town.x+sign*24,town.z-12,0,new V3(town.x+sign*24,roadHeight,town.z-44));
+      spawn(town.x+sign*36,town.z+24,sign*Math.PI/2,new V3(town.x+sign*7,roadHeight,town.z+24));
     }
   }
 }
@@ -1822,25 +1831,133 @@ class Player extends Actor {
 const camDir = () => { const d = new V3(); camera.getWorldDirection(d); return d; };
 
 const BOT_NAMES = ['Pipoca', 'Nimbus', 'Tarsila', 'Zeca', 'Bolota', 'Luma', 'Fagulha', 'Quindim', 'Ronco', 'Mirtilo', 'Tico', 'Jabuti', 'Pitanga', 'Biscoito', 'Faísca'];
+// A malha de um metro coincide com o centro das portas.
+// As consultas usam a grade atual, incluindo carros e paredes recém-construídas.
+const cardinalSteps=[[1,0],[-1,0],[0,1],[0,-1]];
+function roomAt(p){
+  return houses.find(h=>Math.abs(p.x-h.x)<h.w/2 && Math.abs(p.z-h.z)<h.d/2 && p.y<h.y+3.2);
+}
+function passable(x,z){
+  const y=terrainH(x,z);
+  for(const b of world.near(x-.48,z-.48,x+.48,z+.48,world._a)){
+    if(!b.alive || !b.block || b.y1<=y+.42 || b.y0>=y+1.98) continue;
+    if(x>b.x0-.48 && x<b.x1+.48 && z>b.z0-.48 && z<b.z1+.48) return false;
+  }
+  return true;
+}
+function routeTo(start,goal){
+  const dx=goal.x-start.x,dz=goal.z-start.z;
+  const scale=Math.min(1,34/(Math.hypot(dx,dz)||1));
+  const tx=Math.round(start.x+dx*scale),tz=Math.round(start.z+dz*scale);
+  const open=[], costs=new Map();
+  function offer(x,z,prev){
+    const key=x*1024+z, cost=prev?prev.cost+1:0;
+    if(costs.has(key) && costs.get(key)<=cost) return;
+    costs.set(key,cost);
+    if(prev && !passable(x,z)) return;
+    const remaining=Math.abs(tx-x)+Math.abs(tz-z);
+    open.push({x,z,prev,cost,remaining,score:cost+remaining*1.15});
+  }
+  offer(Math.round(start.x),Math.round(start.z),null);
+  let best=open[0];
+  for(let i=0;i<520 && open.length;i++){
+    let next=0;
+    for(let k=1;k<open.length;k++) if(open[k].score<open[next].score) next=k;
+    const node=open.splice(next,1)[0];
+    if(node.remaining<best.remaining) best=node;
+    if(!node.remaining) break;
+    for(const [sx,sz] of cardinalSteps) offer(node.x+sx,node.z+sz,node);
+  }
+  const path=[];
+  while(best.prev){
+    path.push(best);
+    best=best.prev;
+  }
+  return path;
+}
+function clearPickup(bot,entry){
+  if(bot.pos.distanceTo(entry.pos)>2.35 || roomAt(bot.pos)!==roomAt(entry.pos)) return false;
+  const origin=bot.eye(), delta=entry.pos.clone().sub(origin);
+  delta.y+=.48;
+  const distance=delta.length();
+  delta.normalize();
+  return !world.alongRay(origin,delta,distance,world._c).some(b=>
+    b.alive && b.block && rayBox(origin,delta,b,distance)>=0);
+}
+
 class Bot extends Actor {
   constructor(i) {
     const hue = (i * 47) % 360, c = new THREE.Color(`hsl(${hue},70%,50%)`).getStyle();
     super(BOT_NAMES[i], { shirt: c, pants: `hsl(${(hue + 180) % 360},35%,30%)`, skin: pick(['#f1c27d', '#c68642', '#8d5524', '#ffdbac']), hat: `hsl(${(hue + 90) % 360},60%,45%)`, chute: c });
     this.state = 'bus'; this.goal = new V3(); this.thinkT = Math.random() * 0.3; this.target = null; this.jumpFrac = rand(0.12, 0.88);
-    this.pickupCar=i<4?cars[i*5]:null;
+    this.pickupCar=cars[(i%4)*5+Math.floor(i/4)];
+    this.path=[];
+    this.routeGoal=new V3();
+    this.lastSeen=new V3();
+    this.peek=new V3();
+    this.heard=new V3();
+    this.heardUntil=0;
+    this.replan=this.coverUntil=this.flankUntil=this.memoryUntil=0;
+    this.preferredRange=[.78,1,1.24][i%3];
     this.blockedTime=this.approach=0;
     this.landing = new V3(); this.strafe = 1; this.strafeT = 0; this.burst = 0; this.stuckT = 0; this.lastP = new V3(); this.buildCd = 0; this.reactT = 0;
-    this.wanderT = 0; this.lootT = null; this.lostT = 0; this.mats.wood = 60;
+    this.wanderT = 0; this.lootT = null; this.mats.wood = 60;
   }
-  hasGun() { return this.slots.some((s) => s && s.kind === 'weapon'); }
-  bestWeaponSlot() {
-    let best = 0, bs = -1;
-    this.slots.forEach((s, i) => { if (s && s.kind === 'weapon') { const w = s.weapon, sc = w.dmg * w.def.pellets / w.def.rate * ((w.mag + this.ammo[w.def.ammo]) > 0 ? 1 : 0.05); if (sc > bs) { bs = sc; best = i; } } });
-    return best;
+  bestWeaponSlot(distance=23){
+    let slot=0, best=0;
+    for(let i=1;i<this.slots.length;i++){
+      const w=this.slots[i]?.weapon;
+      if(!w || (!w.mag && !this.ammo[w.def.ammo])) continue;
+      const fit={pistol:1,rifle:2.2,shotgun:distance<12?3.8:.45,sniper:distance>32?3.6:.72};
+      const score=fit[w.type]*RAR[w.rarity].mult*(w.mag?1:.35);
+      if(score>best){slot=i;best=score;}
+    }
+    return slot;
+  }
+  navigate(){
+    if(this.routeGoal.distanceTo(this.goal)>1.25 || this.replan<=0){
+      this.path=routeTo(this.pos,this.goal);
+      this.routeGoal.copy(this.goal);
+      this.replan=this.path.length?2:.7;
+    }
+    while(this.path.length){
+      const node=this.path[this.path.length-1];
+      if(Math.hypot(this.pos.x-node.x,this.pos.z-node.z)>.24) return node;
+      this.path.pop();
+    }
+    if(Math.hypot(this.goal.x-this.pos.x,this.goal.z-this.pos.z)>1.55) this.replan=0;
+    return this.goal;
+  }
+  protect(enemy){
+    if(this.car || !this.grounded || this.buildCd>0 || this.mats.wood<10 || roomAt(this.pos)) return;
+    const dx=enemy.x-this.pos.x,dz=enemy.z-this.pos.z;
+    if(Math.hypot(dx,dz)<6) return;
+    const wall=build.wallToward(this,dx,dz);
+    const axis=wall.orient==='x'?'z':'x';
+    if(Math.abs(wall[axis]-this.pos[axis])<.8) return;
+    if(world.blockedXZ(wall.x,wall.z,.45)) return;
+    this.buildMat='wood';
+    if(!build.place(this,wall)) return;
+    this.buildCd=6;
+    this.coverUntil=G.time+(this.hp<55?2.5:1.12);
+    const lateral=axis==='x'?'z':'x';
+    this.peek.copy(this.pos);
+    this.peek[lateral]=wall[lateral]+this.strafe*3.35;
+    this.peek[axis]-=Math.sign(wall[axis]-this.pos[axis])*.65;
+    this.lastSeen.copy(enemy);
+    this.memoryUntil=this.coverUntil+3.5;
+  }
+  recover(){
+    if(this.healT>0) return;
+    const slot=this.slots.findIndex(s=>s?.kind==='heal' &&
+      (s.type==='med'?this.hp<75:this.shield<70));
+    if(slot>0){this.sel=slot;this.useHeal();}
+    for(const s of this.slots) if(s?.weapon && s.weapon.mag<s.weapon.def.mag*.55) s.weapon.startReload(this);
   }
   update(dt) {
     if (!this.alive) return;
     this.tickWeapons(dt); this.tickHeal(dt); this.buildCd -= dt;
+    this.replan-=dt;
     if (this.mode === 'bus') {
       this.pos.copy(G.bus.pos);
       if (G.bus.p >= this.jumpFrac) { this.mode = 'air'; if(this.pickupCar){
@@ -1861,7 +1978,7 @@ class Bot extends Actor {
       const distance=Math.hypot(dx,dz);
       const heading=Math.atan2(-dx,-dz)-car.yaw;
       const turn=-clamp(Math.atan2(Math.sin(heading),Math.cos(heading))*2,-1,1);
-      const stopping=distance<3 || this.blockedTime>1.2 || this.hp<45;
+      const stopping=distance<3 || this.blockedTime>2 || this.hp<45;
       if(stopping){
         leaveCar(this);
         if(!this.car){
@@ -1893,24 +2010,34 @@ class Bot extends Actor {
   ground(dt) {
     this.thinkT -= dt; if (this.thinkT <= 0) { this.thinkT = 0.25 + Math.random() * 0.1; this.think(); }
     this.strafeT -= dt; if (this.strafeT <= 0) { this.strafeT = rand(0.8, 2); this.strafe = Math.random() < 0.5 ? -1 : 1; }
-    this.crouchWanted = false;
+    this.crouchWanted=this.state==='cover' || this.state==='heal';
     let vx = 0, vz = 0, speed = 5.4; const T = this.target;
-    if (this.state === 'combat' && T && T.alive) {
+    if (this.state === 'combat' && T && T.alive && G.time>=this.coverUntil) {
       const dx = T.pos.x - this.pos.x, dz = T.pos.z - this.pos.z, d = Math.hypot(dx, dz) || 1, nx = dx / d, nz = dz / d;
-      const want = this.weapon && this.weapon.type === 'shotgun' ? 8 : this.weapon && this.weapon.type === 'sniper' ? 45 : 22;
+      const want=(this.weapon?.type==='shotgun'?7:this.weapon?.type==='sniper'?43:19)*this.preferredRange;
       const fwd = d > want * 1.25 ? 1 : d < want * 0.6 ? -1 : 0;
       vx = nx * fwd + -nz * this.strafe * 0.8; vz = nz * fwd + nx * this.strafe * 0.8; speed = 4.6;
       const yawT = Math.atan2(-dx, -dz); let dy = yawT - this.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); this.yaw += dy * Math.min(1, dt * 9);
-      if (!this.weapon && this.hasGun()) this.sel = this.bestWeaponSlot();
+      if (!this.weapon) this.sel=this.bestWeaponSlot(d);
       if (this.weapon) this.shootAt(T, d, dt);
       else {   // corpo a corpo com a picareta
         this.sel = 0; vx = nx; vz = nz; speed = d > 1.6 ? 6 : 0;
         if (d < 2.6 && this.swing <= 0) { this.swing = 0.45; G.melee(this, new V3(nx, (T.pos.y - this.pos.y) / d, nz)); }
       }
     } else {
-      const g = this.goal; let dx = g.x - this.pos.x, dz = g.z - this.pos.z; const d = Math.hypot(dx, dz);
-      if (d > 1.4) { vx = dx / d; vz = dz / d; if (this.state === 'flee') speed = 8.2; } else if (this.state === 'wander') this.wanderT = 0;
+      const moving=this.pos.distanceTo(this.goal)>.35 && !this.crouchWanted;
+      const g=moving?this.navigate():this.pos;
+      const dx=g.x-this.pos.x,dz=g.z-this.pos.z,d=Math.hypot(dx,dz);
+      if(d>.08){
+        speed=this.state==='flee'?8.2:this.state==='flank'?7:5.4;
+        const step=Math.max(d,speed*dt);
+        vx=dx/step;
+        vz=dz/step;
+      }
       if (d > 0.5) { const yawT = Math.atan2(-dx, -dz); let dy = yawT - this.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); this.yaw += dy * Math.min(1, dt * 8); }
+    }
+    if(this.state==='flee' && this.weapon && this.target?.alive){
+      this.shootAt(this.target,this.pos.distanceTo(this.target.pos),dt);
     }
     if (this.healT > 0) speed *= 0.4;
     if (this.inWater) speed *= 0.55;
@@ -1923,7 +2050,12 @@ class Bot extends Actor {
     // anti-travamento: se quase não andou, pula e escolhe outra direção
     this.stuckT += dt;
     if (this.stuckT > 0.7) {
-      if ((vx || vz) && this.pos.distanceTo(this.lastP) < 0.5) { this.jump(); this.strafe *= -1; if (this.state !== 'combat') { this.wanderT = 0; this.lootT = null; this.goal.set(this.pos.x + rand(-14, 14), 0, this.pos.z + rand(-14, 14)); } }
+      if((vx || vz) && this.pos.distanceTo(this.lastP)<.45){
+        this.jump();
+        this.strafe*=-1;
+        this.replan=0;
+        this.wanderT=0;
+      }
       this.lastP.copy(this.pos); this.stuckT = 0;
     }
   }
@@ -1934,55 +2066,102 @@ class Bot extends Actor {
     if (d > w.def.range * 0.8 || w.reload > 0) return;
     if (this.burst > 0) { this.burst -= dt; return; }
     const o = this.eye(), tp = new V3(T.pos.x, T.pos.y + 1.1, T.pos.z), dir = tp.sub(o).normalize();
-    if (w.fire(this, o, dir, 1, 0.03 + d * 0.0007, 1.6)) { if (w.def.auto && Math.random() < 0.18) this.burst = rand(0.5, 1.1); }
+    const hit=G.hitscan(o,dir,d+1,this);
+    if(hit.actor!==T && !(T.car && hit.box===T.car.box)) return;
+    if (w.fire(this, o, dir, 1, 0.022 + d * 0.00054, 1.42)) { if (w.def.auto && Math.random() < 0.18) this.burst = rand(0.5, 1.1); }
   }
-  think() {
-    const S = G.storm, p = this.pos;
-    // 1) tempestade tem prioridade
-    const out = !S.inside(p.x, p.z, S.r - 7), lateOut = S.state !== 'wait' ? !S.insideTarget(p.x, p.z, -6) : (S.timer < 14 && !S.insideTarget(p.x, p.z, -6));
-    if (out || lateOut) {
-      this.state = 'flee'; this.target = null;
-      this.goal.set(S.tx + rand(-0.3, 0.3) * S.tr, 0, S.tz + rand(-0.3, 0.3) * S.tr); return;
+  think(){
+    const storm=G.storm, p=this.pos;
+    const urgent=!storm.inside(p.x,p.z,storm.r-2) ||
+      ((storm.state==='shrink' || storm.timer<13) && !storm.insideTarget(p.x,p.z,-3));
+    if(urgent && Math.hypot(p.x-storm.tx,p.z-storm.tz)>4 &&
+       (!storm.inside(p.x,p.z) || storm.tr>10)){
+      this.target=G.findFoe(this);
+      this.state='flee';
+      this.goal.set(storm.tx,terrainH(storm.tx,storm.tz),storm.tz);
+      return;
     }
-    // 2) inimigos visíveis
-    let foe = G.findFoe(this);
-    // sem arma (ou sem munição) só briga de picareta quando o inimigo está colado
-    if (foe && !(this.hasGun() && this.totalAmmo() > 0) && foe.pos.distanceTo(p) > 7) foe = null;
-    if (foe) { if (this.state !== 'combat') { this.reactT = rand(0.35, 0.8); const bi = this.bestWeaponSlot(); if (this.slots[bi]) this.sel = bi; } this.state = 'combat'; this.target = foe; this.lostT = 0; return; }
-    if (this.state === 'combat') { this.lostT += 0.3; if (this.lostT < 2) { if (this.lastAttacker && this.lastAttacker.alive) this.goal.copy(this.lastAttacker.pos); return; } this.state = 'wander'; this.target = null; }
-    // 3) curar
-    if (this.healT <= 0) {
-      const i = this.slots.findIndex((s) => s && s.kind === 'heal' && ((s.type === 'med' && this.hp < 55) || (s.type === 'shield' && this.shield < 45)));
-      if (i >= 0) { this.sel = i; this.useHeal(); return; }
+    if(G.time<this.coverUntil){
+      this.target=null;
+      this.state='cover';
+      this.goal.copy(p);
+      this.recover();
+      return;
     }
-    if (this.slots[this.sel] && this.slots[this.sel].kind === 'heal' && this.healT <= 0) this.sel = this.bestWeaponSlot();
-    // 4) saquear ou vagar
-    const wantLoot = !this.hasGun() || this.totalAmmo() < 12 || Math.random() < 0.3;
-    const it = wantLoot ? G.bestLootFor(this) : null;
-    if (it) { this.state = 'loot'; this.lootT = it; this.goal.copy(it.pos); if (it.kind === 'item' && this.pos.distanceTo(it.pos) < 2.4) G.collect(this, it); return; }
-    this.state = 'wander'; this.wanderT -= 0.3;
-    if (this.wanderT <= 0 || this.pos.distanceTo(this.goal) < 2) {
-      this.wanderT = rand(8, 14);
-      const a = Math.random() * TAU, r = Math.sqrt(Math.random()) * S.tr * 0.7; const gx = S.tx + Math.cos(a) * r, gz = S.tz + Math.sin(a) * r;
-      this.goal.set(gx, terrainH(gx, gz), gz);
+    const foe=G.findFoe(this);
+    const distance=foe?p.distanceTo(foe.pos):Infinity;
+    const slot=this.bestWeaponSlot(distance);
+    if(foe && (slot || distance<4.5)){
+      if(this.target!==foe) this.reactT=rand(.22,.46);
+      this.target=foe;
+      this.state='combat';
+      this.sel=slot;
+      this.lastSeen.copy(foe.pos);
+      this.memoryUntil=G.time+3.6;
+      if(this.weapon && !this.weapon.mag) this.weapon.startReload(this);
+      if(this.hp<48 || this.weapon?.reload>0) this.protect(this.lastSeen);
+      return;
+    }
+    this.target=null;
+    if(this.state==='cover'){
+      this.flankUntil=G.time+1.12;
+      this.replan=0;
+    }
+    if(G.time<this.flankUntil){
+      this.state='flank';
+      this.goal.copy(this.peek);
+      return;
+    }
+    if(slot && G.time<this.memoryUntil && p.distanceTo(this.lastSeen)>2){
+      this.state='search';
+      this.goal.copy(this.lastSeen);
+      return;
+    }
+    this.recover();
+    if(this.healT>0){
+      this.state='heal';
+      this.goal.copy(p);
+      return;
+    }
+    this.sel=slot;
+    if(slot && this.hp>50 && G.time<this.heardUntil && p.distanceTo(this.heard)>4){
+      this.state='investigate';
+      this.goal.copy(this.heard);
+      return;
+    }
+    const item=G.bestLootFor(this);
+    if(item){
+      if(this.lootT!==item){this.lootT=item;this.lootSince=G.time;}
+      this.state='loot';
+      this.goal.copy(item.pos);
+      if(clearPickup(this,item)){
+        G.interact(this,item);
+        this.lootT=null;
+        this.thinkT=.06;
+      }else if(G.time-this.lootSince>12){
+        this.skipLoot=item;
+        this.lootT=null;
+      }
+      return;
+    }
+    if(this.state!=='wander' || G.time>this.wanderT || p.distanceTo(this.goal)<2){
+      this.state='wander';
+      this.wanderT=G.time+rand(6,11);
+      const angle=rand(0,TAU), radius=rand(.12,.68)*storm.tr;
+      const x=storm.tx+Math.cos(angle)*radius,z=storm.tz+Math.sin(angle)*radius;
+      this.goal.set(x,terrainH(x,z),z);
     }
   }
-  totalAmmo() { const w = this.weapon || (this.slots[this.bestWeaponSlot()] || {}).weapon; return w ? w.mag + this.ammo[w.def.ammo] : 0; }
-  // quando leva tiro: encara o agressor e levanta uma parede
-  onHurt(attacker) {
-    this.lastAttacker = attacker;
-    if(this.car) return;
-    if (this.buildCd <= 0 && attacker && this.mats.wood >= 10 && this.mode === 'ground') {
-      const t = build.wallToward(this, attacker.pos.x - this.pos.x, attacker.pos.z - this.pos.z);
-      this.buildMat = 'wood'; if (build.place(this, t)) this.buildCd = 7;
-    }
-    if (attacker && this.state !== 'combat' && this.mode === 'ground' && (this.hasGun() || attacker.pos.distanceTo(this.pos) < 7)) { this.target = attacker; this.state = 'combat'; this.reactT = 0.3; this.lostT = 0; }
+  onHurt(attacker){
+    if(this.car || !attacker || this.mode!=='ground' || this.hp<=0) return;
+    this.lastSeen.copy(attacker.pos);
+    this.memoryUntil=G.time+4;
+    this.yaw=Math.atan2(this.pos.x-attacker.pos.x,this.pos.z-attacker.pos.z);
+    this.protect(this.lastSeen);
+    this.thinkT=0;
   }
 }
 
-// =====================================================================================
-//  TEMPESTADE
-// =====================================================================================
 class Storm {
   constructor() {
     this.mesh = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 260, 48, 1, true), BM('#9b3cff', { transparent: true, opacity: 0.17, side: THREE.DoubleSide, depthWrite: false, fog: false }));
@@ -2365,17 +2544,36 @@ const G = {
     if (r.drop) this.spawnLootAt(r.drop, a.pos.clone().add(new V3(rand(-1, 1), 0.2, rand(-1, 1))));
     if (a === this.player) Snd.pickup();
   },
-  bestLootFor(bot) {
-    let best = null, bd = 100;
-    const needGun = !bot.hasGun();
-    for (const l of this.loot) {
-      if (!l.alive) continue; const d = Math.hypot(l.pos.x - bot.pos.x, l.pos.z - bot.pos.z); if (d >= bd) continue;
-      const it = l.it; let ok = false;
-      if (it.kind === 'weapon') ok = needGun || it.rarity >= 2; else if (it.kind === 'ammo') ok = bot.slots.some((s) => s && s.kind === 'weapon' && s.weapon.def.ammo === it.ammoType); else ok = bot.hp < 80 || bot.shield < 60;
-      if (ok) { bd = d; best = l; }
+  bestLootFor(bot){
+    const unarmed=!bot.bestWeaponSlot();
+    const inside=roomAt(bot.pos);
+    const empty=bot.slots.includes(null);
+    let best=null,score=unarmed?132:28;
+    function consider(entry,weight){
+      if(bot.skipLoot===entry) return;
+      const d=entry.pos.distanceTo(bot.pos);
+      if(d>100 || (d>32 && !unarmed)) return;
+      let cost=d*weight;
+      if(cost>score+12) return;
+      const room=roomAt(entry.pos);
+      if(room && room!==inside) cost+=Math.hypot(bot.pos.x-room.doorX,bot.pos.z-room.doorZ)*.27;
+      if(inside && room===inside) cost-=6;
+      if(bot.lootT===entry) cost-=4;
+      if(cost<score){score=cost;best=entry;}
     }
-    for (const c of this.chests) if (!c.open) { const d = Math.hypot(c.pos.x - bot.pos.x, c.pos.z - bot.pos.z); if (d < bd && (needGun || Math.random() < 0.5)) { bd = d; best = c; } }
-    if (best && best.kind === 'chest' && bd < 2.6) { this.openChest(best, bot); return null; }
+    for(const l of this.loot){
+      if(!l.alive) continue;
+      const it=l.it;
+      if(it.kind==='weapon'){
+        const same=bot.slots.find(s=>s?.weapon?.type===it.type);
+        if(!unarmed && (!empty || (same && same.weapon.rarity>=it.rarity))) continue;
+        if(it.mag===0 && !bot.ammo[WDEF[it.type].ammo]) continue;
+        consider(l,(unarmed ? .62 : 1.32)-it.rarity*.08);
+      }else if(!unarmed && it.kind==='ammo'){
+        if(bot.ammo[it.ammoType]<55 && bot.slots.some(s=>s?.weapon?.def.ammo===it.ammoType)) consider(l,1);
+      }else if(!unarmed && empty && it.kind==='heal') consider(l,.85);
+    }
+    for(const chest of this.chests) if(!chest.open && (empty || unarmed)) consider(chest,unarmed ? .84 : 1.2);
     return best;
   },
   // ----- tiros -----
@@ -2421,13 +2619,15 @@ const G = {
     } else if (h.type !== 'none') Snd.tone(200, 0.05, 'triangle', 0.1);
   },
   findFoe(bot) {
-    let best = null, bd = 70; const fwd = new V3(-Math.sin(bot.yaw), 0, -Math.cos(bot.yaw)), o = bot.eye();
+    let best=null, priority=Infinity; const fwd = new V3(-Math.sin(bot.yaw), 0, -Math.cos(bot.yaw)), o = bot.eye();
     for (const a of this.actors()) {
       if (a === bot || !a.alive || a.mode !== 'ground') continue;
-      const dx = a.pos.x - bot.pos.x, dz = a.pos.z - bot.pos.z, d = Math.hypot(dx, dz); if (d >= bd || (a !== this.player && d > 45)) continue;
+      const dx = a.pos.x - bot.pos.x, dz = a.pos.z - bot.pos.z, d = Math.hypot(dx, dz); if(d>=70 || (a!==this.player && d>45)) continue;
       if (d > 14 && (dx * fwd.x + dz * fwd.z) / d < 0.3) continue;   // campo de visão de ~145°
       const t = new V3(a.pos.x, a.pos.y + 1.2, a.pos.z), dir = t.clone().sub(o), len = dir.length(); dir.normalize();
-      const h = this.hitscan(o, dir, len, bot); if (h.type === 'actor' || h.type === 'none' || (a.car && h.box===a.car.box)) { bd = d; best = a; }
+      const h = this.hitscan(o, dir, len, bot); if(h.actor!==a && !(a.car && h.box===a.car.box)) continue;
+      const score=d*(a===bot.target ? .75 : 1)*(a===this.player ? .86 : 1);
+      if(score<priority){priority=score;best=a;}
     }
     return best;
   },
