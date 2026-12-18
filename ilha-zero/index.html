@@ -133,6 +133,28 @@ body.touch #squad div{font-size:10px;padding:2px 5px}
   #menu button{padding:8px 16px}
   #menu .touch-help{font-size:12px;line-height:16px;margin-top:9px}
 }
+#commandHint,#rescueNote,#orders{
+  position:absolute;background:#092638ed;color:#f4fcff;padding:9px 14px;
+  border-radius:10px;font-weight:bold;font-size:14px
+}
+#commandHint{left:14px;top:308px;color:#80ffde}
+#orders{top:46%;left:50%;transform:translate(-50%,-50%);width:260px;z-index:5;pointer-events:auto}
+#orders strong{display:block;padding:6px;color:#ffd761}
+#orders button{display:block;width:100%;font-size:15px;text-align:left;color:white;background:#23485e;
+  box-shadow:none;border-radius:6px;margin:4px 0;padding:8px}
+#orders button[aria-pressed=true]{background:#09735f}
+#rescueNote{top:13%;left:50%;transform:translateX(-50%);text-align:center;max-width:70%;z-index:4}
+#rescueBar{display:block;accent-color:#52f5c6;width:100%;height:10px;margin-top:6px}
+#rescueNote[hidden],#orders[hidden],#commandHint[hidden],#rescueBar[hidden],#tOrders[hidden]{display:none}
+#tOrders{bottom:148px;right:calc(201px + env(safe-area-inset-right));width:49px;height:49px}
+body.touch #commandHint{display:none}
+body.touch #orders{top:50%;width:223px}
+body.touch #orders button{padding:6px;font-size:13px}
+body.touch #rescueNote{font-size:12px;top:24%;max-width:48%}
+#hud.injured #slots,#hud.injured #mats,#hud.injured #mode,#hud.injured #ammo,
+#hud.injured #bottom,#hud.injured #toast,#hud.injured #prompt{display:none}
+#hud.injured #rescueNote{top:auto;bottom:7%;max-width:88%;white-space:nowrap}
+@media(max-height:540px){#commandHint{top:auto;bottom:60px;left:14px;font-size:11px}}
 </style>
 </head>
 <body>
@@ -164,6 +186,9 @@ body.touch #squad div{font-size:10px;padding:2px 5px}
 
 <div id="hud" hidden>
   <canvas id="minimap" width="180" height="180"></canvas>
+  <div id="commandHint" hidden></div>
+  <div id="orders" hidden><strong>Ordens da equipe</strong></div>
+  <div id="rescueNote" hidden><span id="rescueText"></span><progress id="rescueBar" max="1"></progress></div>
   <div id="tags"></div><div id="squad"></div><div id="watching" hidden></div>
   <div id="topr"><div class="pill">Vivos <span id="alive">51</span></div><div class="pill">Elim. <span id="kills">0</span></div></div>
   <div id="stormbox"><div id="stormT"></div><div id="stormP" style="font-size:13px;opacity:.9"></div></div>
@@ -193,6 +218,7 @@ body.touch #squad div{font-size:10px;padding:2px 5px}
 
 <!-- controles de toque: só aparecem em celular e tablet -->
 <div id="tc" hidden>
+  <button class="tb" id="tOrders" data-key="KeyO">ORDENS</button>
   <div id="extras">
     <button class="tb" data-key="KeyF">MIRA</button>
     <button class="tb" data-key="KeyL">DESVIO</button>
@@ -1646,7 +1672,7 @@ class Actor {
     if(!m.visible) return;
     const air=this.mode==='air', swimming=this.inWater && !air;
     const item=this.slots[this.sel];
-    const key=air || this.buildMode || !item ? 'none' :
+    const key=air || this.downed || this.channel || this.buildMode || !item ? 'none' :
       item.kind==='weapon' ? 'w'+item.weapon.type+item.weapon.rarity : item.kind;
     if(key!==this.heldKey){
       this.heldKey=key;
@@ -1663,14 +1689,14 @@ class Actor {
     const phase=this.walkT, sway=Math.sin(phase)*stride;
     const breath=Math.sin(G.time*2.7)*.009;
     const jump=!this.grounded && !air && !swimming;
-    const bend=duck*.82;
+    const bend=this.downed?1.18:duck*.82;
     const drop=.82*(1-Math.cos(bend));
     m.position.copy(this.pos);
     m.position.y+=breath-drop+Math.abs(sway)*.043;
     P.shadow.visible=this.grounded && !air && !swimming;
     P.shadow.position.y=this.pos.y-m.position.y+.035;
     m.rotation.y=this.yaw;
-    P.torso.rotation.set(swimming?-.46:-.22*duck-.14*stride, -.11*sway, this.dash?-.19:.036*sway);
+    P.torso.rotation.set(this.downed?-1.25:this.channel?-.63:swimming?-.46:-.22*duck-.14*stride, -.11*sway, this.dash?-.19:.036*sway);
     P.head.rotation.x=clamp(this.pitch,-.42,.45)+duck*.12;
     P.chute.visible=air && this.chute;
     P.chute.rotation.z=Math.sin(G.time*2)*.056;
@@ -1731,6 +1757,14 @@ class Player extends Actor {
   onLand() { G.toast('Aterrissou! Procure armas', 2.2); }
   fwd() { const c = Math.cos(this.pitch); return new V3(-Math.sin(this.yaw) * c, Math.sin(this.pitch), -Math.cos(this.yaw) * c); }
   update(dt) {
+    if(this.downed || this.rescue){
+      if(this.buildMode){this.buildMode=false;build.showGhost(this,null);}
+      this.aiming=false;
+      this.autoRun=false;
+      G.hud.prompt='';
+      incapacitated(this,dt);
+      return;
+    }
     const k = Input.keys;
     if(Input.take('KeyB') && !this.car){
       if(this.marker) this.marker=null;
@@ -1741,6 +1775,10 @@ class Player extends Actor {
         this.marker=origin.addScaledVector(dir,hit.t);
         this.marker.x=clamp(this.marker.x,-318,318);
         this.marker.z=clamp(this.marker.z,-318,318);
+      }
+      if(G.order===3){
+        if(this.marker) G.anchor.copy(this.marker);
+        else G.order=0;
       }
       G.toast(this.marker?'Destino no mapa':'Destino removido',1.4);
     }
@@ -1797,7 +1835,7 @@ class Player extends Actor {
     }
     if(this.inWater) speed=4.6;
     this.physics(dt,vx*speed,vz*speed);
-    if(!this.alive) return;
+    if(!this.alive || this.downed) return;
     if(this.inWater){
       this.pos.y=WATER_Y-1.08+.06*Math.sin(G.time*4);
       this.grounded=false;
@@ -1814,6 +1852,7 @@ class Player extends Actor {
       } else G.toast('Sem cura disponível',1);
     }
     // modo / seleção
+    if(G.ordersOpen) return;
     if (Input.take('KeyQ')) this.buildMode = !this.buildMode;
     for (const [code, kind] of [['KeyZ', 'wall'], ['KeyX', 'ramp'], ['KeyC', 'floor'], ['KeyV', 'roof']]) if (Input.take(code)) { this.buildMode = true; this.buildKind = kind; }
     for (let i = 1; i <= 5; i++) if (Input.take('Digit' + i)) { if (this.buildMode) { if (i <= 3) this.buildMat = MATS[i - 1]; } else this.sel = i - 1; }
@@ -1851,7 +1890,7 @@ class Player extends Actor {
     const car=nearbyCar(this);
     const near=G.nearestInteract(this.pos,3.2);
     G.hud.prompt=car?'Dirigir carro':near?near.label:'';
-    if(Input.take('KeyE')){
+    if(Input.take('KeyE') && !nearbyCasualty(this)){
       if(car) enterCar(this,car);
       else if(near) G.interact(this,near);
     }
@@ -1918,7 +1957,189 @@ function clearPickup(bot,entry){
     b.alive && b.block && rayBox(origin,delta,b,distance)>=0);
 }
 
+const REVIVE_SECONDS=3;
+const BLEED_SECONDS=30;
+const active=a=>a.alive && !a.downed;
+const orders=['Automático','Seguir','Defender posição','Avançar','Procurar suprimentos'];
+function issueOrder(index){
+  const p=G.player;
+  G.ordersOpen=false;
+  if(G.state!=='play' || !active(p) || G.size===1 || p.mode!=='ground') return;
+  G.order=index;
+  if(index===2) G.anchor.copy(p.pos);
+  if(index===1 || index===2) p.marker=null;
+  if(index===3){
+    if(!p.marker){
+      const dir=p.fwd();
+      const origin=p.eye();
+      const hit=G.hitscan(origin,dir,65,p);
+      const dest=origin.addScaledVector(dir,hit.t);
+      dest.x=clamp(dest.x,-310,310);
+      dest.z=clamp(dest.z,-310,310);
+      dest.y=terrainH(dest.x,dest.z);
+      p.marker=dest;
+    }
+    G.anchor.copy(p.marker);
+  }
+  for(const a of G.allies){
+    a.thinkT=a.replan=a.memoryUntil=a.flankUntil=0;
+    a.path=[];
+  }
+  G.toast('Ordem · '+orders[index],1.5);
+}
+function commandInput(){
+  const p=G.player;
+  if(!active(p) || p.mode!=='ground' || G.size===1){
+    G.ordersOpen=false;
+    return;
+  }
+  if(Input.take('KeyO')) G.ordersOpen=!G.ordersOpen;
+  if(!G.ordersOpen) return;
+  for(let i=0;i<orders.length;i++){
+    if(Input.take('Digit'+(i+1))){issueOrder(i);break;}
+  }
+}
+function nearbyCasualty(a){
+  if(!active(a) || a.car || a.mode!=='ground') return null;
+  let nearest=null,range=2.36;
+  for(const other of a.team.members){
+    if(!other.downed) continue;
+    const d=a.pos.distanceTo(other.pos);
+    if(d<range && clearPickup(a,other)){nearest=other;range=d;}
+  }
+  return nearest;
+}
+function rescueAssignments(game,dt){
+  for(const team of game.teams){
+    for(const a of team.members){
+      a.rescue=null;
+      a.channel=false;
+    }
+    const fallen=team.members.filter(a=>a.downed).sort((a,b)=>a.bleed-b.bleed);
+    if(!fallen.length) continue;
+    const manual=team===game.player.team && Input.keys.KeyE?nearbyCasualty(game.player):null;
+    if(manual) game.player.rescue=manual;
+    for(const patient of fallen){
+      if(!patient.downed || game.over) continue;
+      patient.bleed-=dt;
+      if(patient.bleed<=0){
+        game.kill(patient,patient.knockedBy,patient.knockCause);
+        continue;
+      }
+      const prior=patient.helper;
+      if(prior && prior!==game.player && !patient.progress){
+        const remaining=prior.pos.distanceTo(patient.pos);
+        if(remaining<patient.bestDistance-.7){
+          patient.bestDistance=remaining;
+          patient.lastAdvance=game.time;
+        }else if(game.time-patient.lastAdvance>4){
+          patient.delayed=prior;
+          patient.retryAt=game.time+6;
+          patient.lastAdvance=game.time;
+        }
+      }
+      let helper=manual===patient?game.player:null;
+      if(!helper){
+        let cost=Infinity;
+        for(const bot of team.members){
+          if(bot===game.player || !active(bot) || bot.rescue || bot.mode!=='ground') continue;
+          const distance=bot.pos.distanceTo(patient.pos);
+          const delay=patient.delayed===bot && game.time<patient.retryAt ? 55 : 0;
+          const score=distance+delay+(bot.car?7:0)+(bot.hp<25?3:0)-(prior===bot?6:0);
+          if(score<cost){cost=score;helper=bot;}
+        }
+      }
+      if(helper) helper.rescue=patient;
+      if(prior!==helper){
+        patient.progress=0;
+        patient.bestDistance=Infinity;
+        patient.lastAdvance=game.time;
+      }
+      patient.helper=helper;
+      if(!helper || helper.car || helper.pos.distanceTo(patient.pos)>2.35 ||
+         !clearPickup(helper,patient) || game.time-helper.lastHit<.45){
+        patient.progress=0;
+        continue;
+      }
+      helper.channel=true;
+      helper.healT=0;
+      helper.crouchWanted=true;
+      helper.hSpeed=0;
+      patient.progress+=dt;
+      if(patient.progress+1e-6<REVIVE_SECONDS) continue;
+      Object.assign(patient,{downed:false,hp:40,shield:0,bleed:0,helper:null,progress:0,
+        protectedUntil:game.time+2,knockedBy:null,thinkT:0,replan:0,state:'guard'});
+      helper.rescue=null;
+      helper.channel=false;
+      helper.thinkT=0;
+      if(team===game.player.team){
+        Snd.heal();
+        game.toast(patient===game.player?helper.name+' reanimou você':patient.name+' voltou à luta',2);
+      }
+    }
+  }
+}
+function incapacitated(a,dt){
+  a.crouchWanted=true;
+  a.physics(dt,0,0);
+  if(a.inWater){a.pos.y=WATER_Y-1.08;a.vy=0;}
+}
+
 class Bot extends Actor {
+  assignment(){
+    if(this.team!==G.player.team || !active(G.player)) return false;
+    const order=G.order;
+    const injured=this.team.members.find(a=>a.downed);
+    if(!injured && (order===0 || order===4)) return false;
+    const anchor=injured?injured.pos:order===1?G.player.pos:G.anchor;
+    const angle=(this.index-1)*TAU/3+(order===1?G.player.yaw:0);
+    const radius=injured?4:order===1?3.3:2.7;
+    this.goal.set(anchor.x+radius*Math.sin(angle),0,anchor.z+radius*Math.cos(angle));
+    this.goal.y=terrainH(this.goal.x,this.goal.z);
+    if(!passable(this.goal.x,this.goal.z)) this.goal.copy(anchor);
+    if(this.pos.distanceTo(this.goal)>2.2){
+      this.state=injured?'screen':'regroup';
+    }else{
+      this.goal.copy(this.pos);
+      this.state='guard';
+      this.yaw+=.58;
+    }
+    return true;
+  }
+  fetchPatient(dt){
+    const patient=this.rescue;
+    if(this.car){
+      leaveCar(this);
+      if(this.car && this.car.driver===this) drive(this,dt,-.23,0);
+      return;
+    }
+    this.target=null;
+    this.pickupCar=null;
+    this.healT=0;
+    this.thinkT=0;
+    this.state='rescue';
+    this.yaw=Math.atan2(this.pos.x-patient.pos.x,this.pos.z-patient.pos.z);
+    if(this.channel){
+      if(this.team.until>G.time && this.buildCd<=0){
+        const enemy=this.team.contact;
+        const toward=build.wallToward(this,enemy.x-this.pos.x,enemy.z-this.pos.z);
+        const axis=toward.orient==='x'?'z':'x';
+        if((this.pos[axis]-toward[axis])*(patient.pos[axis]-toward[axis])>0 &&
+           Math.abs(patient.pos[axis]-toward[axis])>1) this.protect(enemy);
+      }
+      incapacitated(this,dt);
+      return;
+    }
+    this.goal.copy(patient.pos);
+    const waypoint=this.navigate();
+    const dx=waypoint.x-this.pos.x,dz=waypoint.z-this.pos.z;
+    const factor=8.5/Math.max(.01,8.5*dt,Math.hypot(dx,dz));
+    this.crouchWanted=false;
+    this.physics(dt,dx*factor,dz*factor);
+    if(this.inWater){this.pos.y=WATER_Y-1.08;this.vy=0;}
+    if(this.hSpeed<.3 && this.grounded){this.jump();this.replan=0;}
+  }
+
   constructor(i) {
     const hue = (i * 47) % 360, c = new THREE.Color(`hsl(${hue},70%,50%)`).getStyle();
     super(BOT_NAMES[i], { shirt: c, pants: `hsl(${(hue + 180) % 360},35%,30%)`, skin: pick(['#f1c27d', '#c68642', '#8d5524', '#ffdbac']), hat: `hsl(${(hue + 90) % 360},60%,45%)`, chute: c });
@@ -1947,9 +2168,9 @@ class Bot extends Actor {
     return true;
   }
   regroup(armed){
-    const leader=this.team.members.find(a=>a.alive);
+    const leader=this.team.members.find(active);
     if(!leader || leader===this || leader.mode!=='ground') return false;
-    const ping=leader===G.player && leader.marker;
+    const ping=leader===G.player && G.order===0 && leader.marker;
     const dest=ping || leader.pos;
     const distance=Math.hypot(this.pos.x-dest.x,this.pos.z-dest.z);
     if(distance<(ping?5:armed?10:30)) return false;
@@ -1963,7 +2184,7 @@ class Bot extends Actor {
     if(this.hp<55 || this.healT>0 || this.team.members.length===1) return false;
     const kit=this.slots.findIndex(s=>s?.type==='med' && s.kind==='heal');
     if(kit<0) return false;
-    const member=this.team.members.find(a=>a!==this && a.alive && a.hp<48 &&
+    const member=this.team.members.find(a=>a!==this && active(a) && a.hp<48 &&
       a.mode==='ground' && !a.car && a.pos.distanceTo(this.pos)<14);
     if(!member) return false;
     this.state='assist';
@@ -2027,6 +2248,12 @@ class Bot extends Actor {
   }
   update(dt) {
     if (!this.alive) return;
+    if(this.downed || this.rescue){
+      if(this.downed) incapacitated(this,dt);
+      else this.fetchPatient(dt);
+      this.syncMesh(dt);
+      return;
+    }
     this.tickWeapons(dt); this.tickHeal(dt); this.buildCd -= dt;
     this.replan-=dt;
     if (this.mode === 'bus') {
@@ -2048,9 +2275,9 @@ class Bot extends Actor {
     this.syncMesh(dt);
   }
   transport(dt){
-    const leader=this.team.members.find(a=>a.alive);
+    const leader=this.team.members.find(active);
     const ride=leader?.car;
-    if(!this.car && leader!==this && ride && ride.driver===leader &&
+    if(!this.car && !(this.team===G.player.team && [2,3].includes(G.order)) && leader!==this && ride && ride.driver===leader &&
        this.pos.distanceTo(leader.pos)<5 && !roomAt(this.pos)){
       this.car=ride;
       this.pickupCar=null;
@@ -2112,12 +2339,17 @@ class Bot extends Actor {
     this.strafeT -= dt; if (this.strafeT <= 0) { this.strafeT = rand(0.8, 2); this.strafe = Math.random() < 0.5 ? -1 : 1; }
     this.crouchWanted=this.state==='cover' || this.state==='heal';
     let vx = 0, vz = 0, speed = 5.4; const T = this.target;
-    if (this.state === 'combat' && T && T.alive && G.time>=this.coverUntil) {
+    if (this.state === 'combat' && T && active(T) && G.time>=this.coverUntil) {
       const dx = T.pos.x - this.pos.x, dz = T.pos.z - this.pos.z, d = Math.hypot(dx, dz) || 1, nx = dx / d, nz = dz / d;
       const want=(this.weapon?.type==='shotgun'?7:this.weapon?.type==='sniper'?43:19)*this.preferredRange;
+      const holding=this.team===G.player.team && G.order===2 && active(G.player);
       const fwd = d > want * 1.25 ? 1 : d < want * 0.6 ? -1 : 0;
       vx = nx * fwd + -nz * this.strafe * 0.8; vz = nz * fwd + nx * this.strafe * 0.8; speed = 4.6;
       const yawT = Math.atan2(-dx, -dz); let dy = yawT - this.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); this.yaw += dy * Math.min(1, dt * 9);
+      if(holding && this.pos.distanceTo(G.anchor)>4){
+        vx=clamp(G.anchor.x-this.pos.x,-1,1);
+        vz=clamp(G.anchor.z-this.pos.z,-1,1);
+      }
       if (!this.weapon) this.sel=this.bestWeaponSlot(d);
       if (this.weapon) this.shootAt(T, d, dt);
       else {   // corpo a corpo com a picareta
@@ -2136,7 +2368,7 @@ class Bot extends Actor {
       }
       if (d > 0.5) { const yawT = Math.atan2(-dx, -dz); let dy = yawT - this.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); this.yaw += dy * Math.min(1, dt * 8); }
     }
-    if(this.state==='flee' && this.weapon && this.target?.alive){
+    if(this.state==='flee' && this.weapon && this.target && active(this.target)){
       this.shootAt(this.target,this.pos.distanceTo(this.target.pos),dt);
     }
     if (this.healT > 0) speed *= 0.4;
@@ -2204,6 +2436,20 @@ class Bot extends Actor {
       return;
     }
     this.target=null;
+    if(this.team===G.player.team && active(G.player) && G.order>0 && G.order<4){
+      if(this.support()) return;
+      if(!slot && !this.team.members.some(a=>a.downed)){
+        const weapon=G.bestLootFor(this);
+        if(weapon && weapon.pos.distanceTo(p)<10){
+          this.state='loot';
+          this.lootT=weapon;
+          this.goal.copy(weapon.pos);
+          if(clearPickup(this,weapon)) G.interact(this,weapon);
+          return;
+        }
+      }
+    }
+    if(this.assignment()) return;
     if(this.state==='cover'){
       this.flankUntil=G.time+1.12;
       this.replan=0;
@@ -2234,20 +2480,21 @@ class Bot extends Actor {
       this.goal.z+=Math.sin(angle)*4;
       return;
     }
-    const leader=this.team.members.find(member=>member.alive);
+    const leader=this.team.members.find(active);
     if(leader!==this && leader?.car && p.distanceTo(leader.pos)<23){
       this.state='regroup';
       this.goal.copy(leader.pos);
       return;
     }
-    if(this.regroup(!!slot)) return;
-    if(slot && this.hp>50 && G.time<this.heardUntil && p.distanceTo(this.heard)>4){
+    const gathering=this.team===G.player.team && G.order===4 && active(G.player);
+    if(!gathering && this.regroup(!!slot)) return;
+    if(!gathering && slot && this.hp>50 && G.time<this.heardUntil && p.distanceTo(this.heard)>4){
       this.state='investigate';
       this.goal.copy(this.heard);
       return;
     }
     const item=G.bestLootFor(this);
-    if(item && !(leader!==this && slot && item.pos.distanceTo(leader.pos)>21)){
+    if(item && (gathering || !(leader!==this && slot && item.pos.distanceTo(leader.pos)>21))){
       if(this.lootT!==item){this.lootT=item;this.lootSince=G.time;}
       this.state='loot';
       this.goal.copy(item.pos);
@@ -2261,6 +2508,7 @@ class Bot extends Actor {
       }
       return;
     }
+    if(gathering && this.regroup(true)) return;
     if(leader!==this){
       this.state='guard';
       this.goal.copy(this.pos);
@@ -2386,18 +2634,48 @@ class HUD {
     const md = $('mode'); md.hidden = P.mode !== 'ground';
     this.set('mode', P.car ? (TOUCH?'DIRIGINDO':'Espaço · Frear  |  E · Sair') : P.buildMode ? `CONSTRUÇÃO: ${{ wall: 'Parede', ramp: 'Rampa', floor: 'Piso', roof: 'Telhado' }[P.buildKind]} (${MAT_INFO[P.buildMat].name}, 10)` : (TOUCH ? 'COMBATE' : 'COMBATE (Q: construir)'));
     const pr = $('prompt'); pr.hidden = !this.prompt; this.set('prompt', this.prompt ? (TOUCH ? '' : 'E: ') + this.prompt : '');
-    $('cross').style.display = !P.car && P.mode === 'ground' ? '' : 'none';
+    $('cross').style.display = !P.downed && !P.channel && !P.car && P.mode === 'ground' ? '' : 'none';
     if (P.mode === 'bus' && !this.toastT) this.toast('Pressione ESPAÇO para pular do ônibus', 0.5);
     $('storm-fx').style.opacity = P.alive && P.mode === 'ground' && !S.inside(P.pos.x, P.pos.z) ? 1 : 0;
     this.teammates(P);
     this.minimap(P, S);
   }
+  rescueUI(){
+    const player=G.player;
+    $('hud').classList.toggle('injured',!!player.downed);
+    const enabled=G.size>1 && active(player) && player.mode==='ground' && G.state==='play';
+    $('commandHint').hidden=!enabled;
+    $('orders').hidden=!enabled || !G.ordersOpen;
+    if(enabled) this.set('commandHint','O · Ordens  |  '+orders[G.order]);
+    if(G.ordersOpen) for(const b of $('orders').querySelectorAll('button')){
+      b.setAttribute('aria-pressed',String(Number(b.dataset.order)===G.order));
+    }
+    const patient=player.downed?player:player.rescue || nearbyCasualty(player);
+    $('rescueNote').hidden=!patient || G.state!=='play';
+    if(!patient) return;
+    const helper=patient.helper;
+    const left=Math.ceil(patient.bleed);
+    let message;
+    if(patient.progress>0){
+      message=helper===player?'Reanimando '+patient.name:helper.name+' está reanimando '+(patient===player?'você':patient.name);
+      message+=' · '+Math.ceil(REVIVE_SECONDS-patient.progress)+' s';
+    }else if(patient===player){
+      message='Você caiu · '+left+' s';
+      if(helper) message+=' · '+helper.name+' a caminho';
+    }else message='Segure '+(TOUCH?'SALVAR':'E')+' para reanimar '+patient.name+' · '+left+' s';
+    this.set('rescueText',message);
+    $('rescueBar').hidden=!patient.progress;
+    $('rescueBar').value=patient.progress/REVIVE_SECONDS;
+  }
   teammates(P){
+    this.rescueUI();
     const watching=P!==G.player && G.state==='play';
     $('watching').hidden=!watching;
     if(watching) this.set('watching','Acompanhando '+P.name);
     for(const a of G.allies){
-      const text=a.name+' · '+(a.alive?Math.ceil(a.hp)+' HP':'Eliminado');
+      const status=a.downed?'Caído · '+Math.ceil(a.bleed)+' s':a.rescue?'Resgatando':a.alive?Math.ceil(a.hp)+' HP':'Eliminado';
+      const text=a.name+' · '+status;
+      a.status.style.color=a.downed?'#ffb58e':'#9fffe0';
       if(a.status.textContent!==text) a.status.textContent=text;
       const dist=a.pos.distanceTo(P.pos);
       const screen=a.pos.clone();
@@ -2408,7 +2686,7 @@ class HUD {
       if(a.label.hidden) continue;
       a.label.style.left=(50+screen.x*50)+'%';
       a.label.style.top=(50-screen.y*50)+'%';
-      a.label.textContent=a.name+' · '+Math.round(dist)+' m';
+      a.label.textContent=(a.downed?'✚ ':'')+a.name+' · '+Math.round(dist)+' m';
     }
   }
   minimap(P, S) {
@@ -2433,7 +2711,7 @@ class HUD {
     for(const mate of G.allies){
       if(!mate.alive || mate===P) continue;
       const [x,y]=m(mate.pos.x,mate.pos.z);
-      c.fillStyle='#48ffd2'; c.strokeStyle='#153547';
+      c.fillStyle=mate.downed?'#ff764a':'#48ffd2'; c.strokeStyle='#153547';
       c.beginPath(); c.arc(x,y,3.6,0,TAU); c.fill(); c.stroke();
     }
     if(P.marker){
@@ -2571,18 +2849,19 @@ const Touch = {
   // estado visual dos botões, chamado a cada quadro
   sync() {
     if (!TOUCH) return;
-    const P = G.player, play = G.state === 'play' && P.alive;
+    const P = G.player, play = G.state === 'play' && active(P);
     $('tc').hidden = !play; $('rotate').hidden = !portrait();
     if (!play) return;
-    const ground = P.mode === 'ground';
+    const ground=P.mode==='ground' && !P.downed;
+    $('tOrders').hidden=!ground || G.size===1;
     $('extras').hidden=!!P.car || !ground;
-    $('tUse').textContent=P.car?'SAIR':G.hud.prompt==='Dirigir carro'?'DIRIGIR':'PEGAR';
+    $('tUse').textContent=nearbyCasualty(P)?'SALVAR':P.car?'SAIR':G.hud.prompt==='Dirigir carro'?'DIRIGIR':'PEGAR';
     $('tJump').textContent = P.car ? 'FREAR' : P.mode === 'bus' ? 'SALTAR' : P.mode==='air' ? 'ABRIR' : 'PULAR';
     for (const id of ['tFire', 'tCrouch', 'tReload', 'tUse', 'tBuild']) $(id).hidden = !ground || (!!P.car && id!=='tUse');
     $('tFire').textContent = P.buildMode ? 'POR' : 'ATIRAR';
     $('tCrouch').classList.toggle('on', Input.crouchToggle);
     $('tBuild').classList.toggle('on', P.buildMode);
-    $('tUse').style.opacity = P.car || G.hud.prompt ? 1 : 0.45;
+    $('tUse').style.opacity = P.car || P.rescue || nearbyCasualty(P) || G.hud.prompt ? 1 : 0.45;
     $('tbuild').hidden = !(ground && P.buildMode);
     for (const b of document.querySelectorAll('#tbuild [data-kind]')) b.classList.toggle('sel', b.dataset.kind === P.buildKind);
   },
@@ -2594,9 +2873,12 @@ const Touch = {
 const G = {
   state: 'menu', time: 0, matchTime: 0, player: null, bots: [], storm: null, hud: null, loot: [], chests: [], bus: null, orbit: 0, over: false, deadAt: 0, killer: null,
   view(){
-    return this.player.alive ? this.player : this.allies.find(a=>a.alive) || this.player;
+    return this.player.alive ? this.player : this.allies.find(active) || this.player;
   },
   prepareTeams(){
+    this.order=0;
+    this.anchor=new V3();
+    this.ordersOpen=false;
     const members=[this.player,...this.bots];
     this.roster=members;
     this.teams=[];
@@ -2604,6 +2886,8 @@ const G = {
       const team={members:members.slice(i,i+this.size),contact:new V3(),until:0};
       this.teams.push(team);
       team.members.forEach((a,index)=>{
+        Object.assign(a,{downed:false,bleed:0,progress:0,helper:null,rescue:null,
+          channel:false,knockedBy:null,protectedUntil:0});
         a.team=team;
         a.index=index;
         a.shoulder=1;
@@ -2822,7 +3106,7 @@ const G = {
   findFoe(bot) {
     let best=null, priority=Infinity; const fwd = new V3(-Math.sin(bot.yaw), 0, -Math.cos(bot.yaw)), o = bot.eye();
     for (const a of this.actors()) {
-      if (a.team===bot.team || !a.alive || a.mode !== 'ground') continue;
+      if (a.team===bot.team || !active(a) || a.mode !== 'ground') continue;
       const dx = a.pos.x - bot.pos.x, dz = a.pos.z - bot.pos.z, d = Math.hypot(dx, dz); if(d>=70 || (a!==this.player && d>45)) continue;
       if (d > 14 && (dx * fwd.x + dz * fwd.z) / d < 0.3) continue;   // campo de visão de ~145°
       const t = new V3(a.pos.x, a.pos.y + 1.2, a.pos.z), dir = t.clone().sub(o), len = dir.length(); dir.normalize();
@@ -2835,6 +3119,11 @@ const G = {
   // ----- dano e mortes -----
   damage(t, amt, att, cause, direct, head) {
     if(!t.alive || this.over || (att && att.team===t.team)) return;
+    if(t.downed){
+      if(!att) t.bleed-=amt*.25;
+      return;
+    }
+    if(att && t.protectedUntil>this.time) return;
     if(att) this.report(t,att);
     let rest = amt;
     if (!direct && t.shield > 0) { const s = Math.min(t.shield, rest); t.shield -= s; rest -= s; }
@@ -2842,12 +3131,36 @@ const G = {
     if (t === this.player) { if (att) { $('dmg').style.opacity = 1; setTimeout(() => $('dmg').style.opacity = 0, 120); Snd.hurt(); } }
     else if (t.onHurt && att) t.onHurt(att);
     if (att === this.player && t !== att) { Snd.hit(head); const cr = $('cross'); cr.classList.add('hit'); setTimeout(() => cr.classList.remove('hit'), 90); }
-    if (t.hp <= 0) this.kill(t, att, cause);
+    if(t.hp>0) return;
+    if(t.mode!=='bus' && t.team.members.some(a=>a!==t && active(a))){
+      t.vy=0;
+      if(t.car){
+        if(t.car.driver===t){t.car.driver=null;t.car.speed=0;}
+        t.car=null;
+        world.resolve(t);
+      }
+      Object.assign(t,{downed:true,bleed:BLEED_SECONDS,progress:0,helper:null,hp:0,delayed:null,
+        knockedBy:att,knockCause:cause,shield:0,healT:0,target:null,car:null,
+        pickupCar:null,autoRun:false,buildMode:false,aiming:false,mode:'ground',chute:false,
+        slide:0,dash:0,coverUntil:0,channel:false,rescue:null});
+      if(t===this.player){
+        this.ordersOpen=false;
+        this.hud.prompt='';
+        build.showGhost(t,null);
+        resetInput();
+      }
+      this.hud.feed(t.name+' caiu');
+    }else this.kill(t,att,cause);
   },
   kill(t, k, cause) {
     if(t.car?.driver===t){t.car.driver=null;t.car.speed=0;}
     t.car=null;
-    t.alive = false; t.mesh.visible = false; t.hp = 0;
+    t.alive=false;
+    t.downed=false;
+    t.helper=null;
+    t.rescue=null;
+    t.mesh.visible=false;
+    t.hp=0;
     for (const s of t.slots) if (s && s.kind === 'weapon') this.spawnLootAt({ kind: 'weapon', type: s.weapon.type, rarity: s.weapon.rarity, mag:s.weapon.mag }, t.pos.clone().add(new V3(rand(-1.2, 1.2), 0.2, rand(-1.2, 1.2))));
     for (const s of t.slots) if (s && s.kind === 'heal') this.spawnLootAt({ kind: 'heal', type: s.type }, t.pos.clone().add(new V3(rand(-1, 1), 0.2, rand(-1, 1))));
     FX.burst(t.pos.clone().add(new V3(0, 1, 0)), '#ffe27a', 12, 6, 1.4);
@@ -2860,7 +3173,11 @@ const G = {
       build.showGhost(t,null);
       resetInput();
     }
-    const remaining=this.teams.filter(team=>team.members.some(a=>a.alive));
+    if(!t.team.members.some(active)){
+      for(const a of t.team.members) if(a.downed) this.kill(a,a.knockedBy,a.knockCause);
+    }
+    if(this.over) return;
+    const remaining=this.teams.filter(team=>team.members.some(active));
     if(!remaining.includes(this.player.team)) this.showEnd(false,remaining.length+1);
     else if(remaining.length===1) this.showEnd(true,1);
   },
@@ -2915,6 +3232,8 @@ const G = {
         if (b.p > 1.05) { b.visible = false; b.mesh.visible = false; }
       }
       this.storm.update(dt);
+      commandInput();
+      rescueAssignments(this,dt);
       if (this.player.alive) this.player.update(dt);
       for (const bot of this.bots) bot.update(dt);
       // separação suave entre atores no chão
@@ -2940,6 +3259,13 @@ const G = {
 };
 
 // ---------- botões e ciclo ----------
+orders.forEach((name,i)=>{
+  const button=document.createElement('button');
+  button.dataset.order=i;
+  button.textContent=(i+1)+' · '+name;
+  button.onclick=()=>issueOrder(i);
+  $('orders').append(button);
+});
 function selectMode(size){
   G.size=size;
   for(const button of document.querySelectorAll('#formats button')){
@@ -2949,7 +3275,8 @@ function selectMode(size){
     1:'Você contra 50 bots. Sobreviva até o fim.',
     2:'1 aliado e 49 rivais · B marca o destino da dupla',
     4:'3 aliados e 47 rivais · B marca o destino do esquadrão'
-  }[size].replace('B marca',TOUCH?'MARCA indica':'B marca');
+  }[size].replace('B marca',TOUCH?'MARCA indica':'B marca')+
+    (size===1?'':TOUCH?' · ORDENS · Segure SALVAR para reanimar':' · O abre ordens · Segure E para reanimar');
 }
 for(const button of document.querySelectorAll('#formats button')){
   button.onclick=()=>selectMode(Number(button.dataset.size));
