@@ -167,6 +167,9 @@ body.touch #rescueNote{font-size:12px;top:24%;max-width:48%}
 body.touch #flight{width:min(320px,54vw);bottom:3%;padding:8px 12px;font-size:12px}
 body.touch #flightTitle,body.touch #flightAction{font-size:11px}
 body.touch #flightTrack{margin:5px 0}
+#legend{display:flex;justify-content:space-between;margin-top:8px;font-size:12px}
+#legend[hidden]{display:none}
+body.touch #legend{font-size:10px}
 </style>
 </head>
 <body>
@@ -181,7 +184,9 @@ body.touch #flightTrack{margin:5px 0}
   <div id="modeHint" aria-live="polite"></div>
   <button id="btnPlay">JOGAR</button>
   <div class="help">
-    <div><b>E</b> entrar / sair do carro · <b>Espaço</b> frear</div>
+    <div><b>E</b> entrar / sair · <b>Espaço</b> frear</div>
+    <div><b>Carro</b> Shift para usar turbo</div>
+    <div><b>Helicóptero</b> Espaço sobe · Ctrl desce</div>
     <div><b>W / S</b> acelerar / ré · <b>A / D</b> virar</div>
     <div><b>Botão direito / F</b> aproximar mira · <b>T</b> trocar ombro</div>
     <div><b>L</b> esquiva · <b>Shift + Ctrl</b> deslizar em corrida</div>
@@ -193,7 +198,7 @@ body.touch #flightTrack{margin:5px 0}
     <div><b>Q</b> modo combate/construção</div><div><b>Z X C V</b> parede, rampa, piso, telhado</div>
     <div><b>1–3 (construção)</b> madeira, pedra, metal</div><div><b>Picareta (slot 1)</b> coleta em árvores, pedras e carros</div>
   </div>
-  <div class="touch-help" hidden><b>Esquerda:</b> arraste para andar (empurre até o fim para correr) · <b>Direita:</b> arraste para mirar<br><b>ATIRAR</b> também mira enquanto você arrasta · toque nos slots e nos materiais para trocar<br>Nos carros, toque em DIRIGIR e use o controle esquerdo para acelerar, virar e dar ré</div>
+  <div class="touch-help" hidden><b>Esquerda:</b> arraste para andar (empurre até o fim para correr) · <b>Direita:</b> arraste para mirar<br><b>ATIRAR</b> também mira enquanto você arrasta · toque nos slots e nos materiais para trocar<br>Toque em ENTRAR e use o controle esquerdo para pilotar. No helicóptero, use SUBIR e DESCER.</div>
 </div>
 
 <div id="hud" hidden>
@@ -202,6 +207,7 @@ body.touch #flightTrack{margin:5px 0}
     <span id="flightTitle"></span><span id="flightValue"></span>
     <div id="flightTrack"><i id="flightFill"></i></div>
     <span id="flightAction"></span>
+    <div id="legend"><span style="color:#ffda69">▬ Carro</span><span style="color:#ff955b">▮ Moto</span><span style="color:#50ecfc">▲ Lancha</span><span style="color:#e1abff">✚ Helicóptero</span></div>
   </div>
   <div id="commandHint" hidden></div>
   <div id="orders" hidden><strong>Ordens da equipe</strong></div>
@@ -244,6 +250,7 @@ body.touch #flightTrack{margin:5px 0}
     <button class="tb" data-key="KeyB">MARCA</button>
   </div>
   <button class="tb" id="tFire">ATIRAR</button>
+  <button class="tb" id="tLift" data-key="KeyU" hidden style="right:28px;bottom:142px;width:56px;height:56px">DESCER</button>
   <button class="tb" id="tJump" data-key="Space">PULAR</button>
   <button class="tb" id="tCrouch">AGACHA</button>
   <button class="tb" id="tReload" data-key="KeyR">RECAR</button>
@@ -327,7 +334,7 @@ const Snd = {
 // =====================================================================================
 //  TERRENO (função analítica: serve para a malha, para a física e para os bots)
 // =====================================================================================
-const MAP=640;
+const MAP=960;
 const TOWNS=[
   {n:'Vila Pimenta',x:-112,z:-96},
   {n:'Monte Trovão',x:112,z:-96},
@@ -339,20 +346,21 @@ const roadHeight=4;
 function roadDistance(x,z){
   const dx=Math.abs(x)-112, dz=Math.abs(z)-96;
   return Math.min(Math.max(Math.abs(dz),Math.abs(x)-166),
-    Math.max(Math.abs(dx),Math.abs(z)-150),
+    Math.max(Math.abs(dx),Math.abs(z)-300),
     Math.max(Math.abs(dx)-54,Math.abs(dz)-54,
       Math.min(Math.abs(dx-Math.round(dx/24)*24),Math.abs(dz-Math.round(dz/24)*24))));
 }
-function riverX(z){return 9*Math.sin(z*.033)*smooth(12,48,Math.abs(Math.abs(z)-96));}
+function riverX(z){return 9*Math.sin(z*.033)*smooth(170,228,Math.abs(z));}
 function rawHeight(x,z){
   const r=Math.hypot(x,z), angle=Math.atan2(z,x);
   const coast=r*(1+.06*Math.sin(3*angle+1)+.045*Math.sin(5*angle));
   const hills=5+4*Math.sin(.031*x)*Math.cos(.032*z)+3*Math.sin(z*.058+x*.021)
     +22*Math.exp(-((x-63)**2+(z+202)**2)/1500);
-  const flat=Math.min(Math.max(Math.abs(Math.abs(x)-112)-56,Math.abs(Math.abs(z)-96)-56),roadDistance(x,z)-9);
+  const base=Math.max(Math.abs(Math.abs(x)-116)-31,Math.abs(Math.abs(z)-244)-31);
+  const flat=Math.min(base,Math.max(Math.abs(Math.abs(x)-112)-56,Math.abs(Math.abs(z)-96)-56),roadDistance(x,z)-9);
   const land=lerp(roadHeight,hills,smooth(0,24,flat));
   const bank=smooth(12,29,Math.abs(x-riverX(z)));
-  return lerp(-5,lerp(-3,land,bank),1-smooth(218,290,coast));
+  return lerp(-5,lerp(-3,land,bank),1-smooth(344,436,coast));
 }
 function terrainH(x,z){
   if(Math.abs(x)<=32 && Math.abs(Math.abs(z)-96)<=6.5) return roadHeight;
@@ -424,7 +432,7 @@ class World {
         if (m === l) p.x = b.x0 - r; else if (m === rr) p.x = b.x1 + r; else if (m === t) p.z = b.z0 - r; else p.z = b.z1 + r;
       }
     }
-    p.x = clamp(p.x, -316, 316); p.z = clamp(p.z, -316, 316);
+    p.x = clamp(p.x, -476, 476); p.z = clamp(p.z, -476, 476);
   }
   inSolid(p) {
     for (const b of this.near(p.x - 0.1, p.z - 0.1, p.x + 0.1, p.z + 0.1, this._c))
@@ -530,7 +538,7 @@ const stat = (m) => { m.updateMatrix(); m.matrixAutoUpdate = false; return m; };
 
 // terreno com cores por altura (flat shading = visual low-poly)
 (function buildTerrain() {
-  const geo = new THREE.PlaneGeometry(MAP, MAP, 320, 320); geo.rotateX(-Math.PI / 2);
+  const geo = new THREE.PlaneGeometry(MAP, MAP, 400, 400); geo.rotateX(-Math.PI / 2);
   const p = geo.attributes.position, col = new Float32Array(p.count * 3), c = new THREE.Color();
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i), z = p.getZ(i), h = rawHeight(x, z); p.setY(i, h);
@@ -1510,7 +1518,7 @@ function streetNetwork(){
     }
     for(const sign of [-1,1]){
       segment(0,96*sign,332,true,true);
-      segment(112*sign,0,300,false,true);
+      segment(112*sign,0,600,false,true);
     }
     for(const town of TOWNS){
       for(const offset of lanes) if(offset){
@@ -1570,7 +1578,7 @@ function streetNetwork(){
 })();
 
 // árvores e pedras instanciadas (poucas chamadas de desenho)
-const treeCount = 330, rockCount = 130;
+const treeCount = 545, rockCount = 212;
 const trunkGeo = new THREE.CylinderGeometry(0.3, 0.45, 3.2, 6); trunkGeo.translate(0, 1.6, 0);
 const leafGeo = new THREE.IcosahedronGeometry(1, 2);
 const crown=leafGeo.attributes.position;
@@ -1592,13 +1600,182 @@ const ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
 function landPoint(rmax = 178, minH = 2.4, maxH = 30, margin = 2) {
   for (let i = 0; i < 80; i++) {
     const a = Math.random() * TAU, r = Math.sqrt(Math.random()) * rmax, x = Math.cos(a) * r, z = Math.sin(a) * r, h = terrainH(x, z);
+    if(Math.abs(Math.abs(x)-132)<13 && Math.abs(Math.abs(z)-244)<17) continue;
     if (roadDistance(x,z)<7+margin || h < minH || h > maxH || world.blockedXZ(x, z, margin)) continue;
     return new V3(x, h, z);
   }
   return new V3(0, terrainH(0, 0), 0);
 }
 // Veículos. Cada carro usa a mesma grade de colisão das casas e dos recursos.
+function outposts(){
+  for(const sx of [-1,1]) for(const sz of [-1,1]){
+    const x=132*sx,z=244*sz;
+    const pad=model('helipad',(box,oval,rod)=>{
+      rod('#343f49',0,.04,0,9,.15,9);
+      for(let i=0;i<40;i++){
+        const a=i*TAU/40;
+        box('#ffc447',7.4*Math.sin(a),.13,7.4*Math.cos(a),1.19,.036,.26,0,a);
+      }
+      for(const side of [-1,1]) box('#f5f1db',2*side,.132,0,.78,.036,6.6);
+      box('#f5f1db',0,.132,0,4.32,.036,.8);
+    });
+    pad.position.set(x,4,z);
+    scene.add(stat(pad));
+    for(const offset of [-18,0,18]) makeHouse(97*sx,z+offset,10,9,sz>0);
+    makeHouse(x,z+21*sz,11,10,sz>0);
+  }
+  for(const side of [-1,1]) for(const z of [-145,-60,60,145]){
+    const dock=model('pier',(box,oval,rod)=>{
+      for(let j=0;j<31;j++) box(j%2?'#9c6943':'#b18252',j*.58,.76,0,.55,.21,4);
+      for(let j=0;j<5;j++) for(const k of [-1,1]) rod('#553e29',j*3.7,-1.6,k*1.82,.14,5.72,.14);
+    });
+    dock.position.set(side*7,0,z);
+    if(side<0) dock.rotation.y=Math.PI;
+    scene.add(stat(dock));
+    world.add(boxDef(side===1?7:-24.7,side===1?24.7:-7,.62,.86,z-2,z+2,{walk:true,block:true}));
+  }
+}
+outposts();
+
 const cars=[];
+const fleet={
+  car:{label:'Carro',color:'#ffda69',width:1.04,length:2.15,height:1.76,max:32,accel:13},
+  bike:{label:'Moto',color:'#ff955b',width:.49,length:1.18,height:1.35,max:39,accel:17},
+  boat:{label:'Lancha',color:'#50ecfc',width:1.15,length:2.72,height:1.46,max:26,accel:10},
+  heli:{label:'Helicóptero',color:'#e1abff',width:1.63,length:3.1,height:3.6,max:44,accel:12}
+};
+function bikeModel(color){
+  const root=new THREE.Group(), dark='#1a2731', metal='#a9bec2';
+  root.userData.wheels=[];
+  root.add(model('moto'+color,(box,oval,rod)=>{
+    box(dark,0,.52,0,.35,.38,.82);
+    oval(color,0,.83,-.21,.248,.235,.41);
+    oval(dark,0,.815,.365,.209,.113,.437);
+    box(color,0,.747,.63,.354,.114,.484,-.14);
+    box('#ff4032',0,.763,.885,.204,.082,.044);
+    for(const side of [-1,1]){
+      rod(metal,.123*side,.75,-.658,.035,.942,.035,.27);
+      box(metal,side*.129,.39,.438,.068,.088,.715,.13);
+      rod(metal,.237*side,.42,.555,.069,.72,.069,1.38);
+      rod(dark,.238*side,.49,.925,.047,.03,.047,1.38);
+      for(let k=0;k<5;k++) box(metal,side*.178,.46+.043*k,.01,.081,.017,.299);
+      box(dark,side*.337,1.193,-.477,.19,.057,.061);
+      oval(dark,side*.32,1.38,-.513,.081,.065,.027);
+      rod(metal,side*.31,1.29,-.51,.011,.17,.011);
+    }
+    box(metal,0,1.176,-.522,.68,.043,.042);
+    oval(color,0,1.028,-.707,.224,.217,.198);
+    oval('#fff0b2',0,1.027,-.866,.144,.121,.045);
+    oval('#34576c',0,1.201,-.709,.169,.175,.048);
+  },enamel));
+  for(const z of [-.774,.774]){
+    const hub=joint(root,0,.351,z);
+    const wheel=model('bikeWheel',(box,oval,rod)=>{
+      rod('#191f23',0,0,0,.35,.204,.35,0,0,Math.PI/2);
+      rod('#aab9c1',0,0,0,.258,.209,.258,0,0,Math.PI/2);
+      rod(dark,0,0,0,.214,.214,.214,0,0,Math.PI/2);
+      for(let i=0;i<5;i++) box(metal,0,0,0,.22,.025,.449,i*Math.PI/5);
+      rod(metal,0,0,0,.072,.234,.072,0,0,Math.PI/2);
+    },enamel);
+    hub.add(wheel);root.userData.wheels.push({hub,wheel});
+  }
+  return root;
+}
+function boatModel(color){
+  const root=new THREE.Group();
+  const white='#f7f3db',navy='#123950';
+  root.add(model('lancha'+color,(box,oval,rod)=>{
+    oval(navy,0,.071,0,1.113,.49,2.653);
+    oval(white,0,.312,-.14,1.104,.317,2.534);
+    oval(color,0,.528,-1.05,.925,.206,1.577);
+    box('#99704c',0,.521,.781,1.686,.13,2.327);
+    box(navy,0,.792,-.497,1.722,.441,.335);
+    box('#6eb5c8',0,1.13,-.585,1.67,.427,.065,.43);
+    box(white,0,1.333,-.499,1.722,.047,.071);
+    for(const side of [-1,1]){
+      oval(color,side*.908,.424,.339,.173,.247,1.89);
+      box(white,side*.465,.736,.627,.634,.207,.752);
+      box(navy,side*.465,.935,.976,.64,.584,.125,.11);
+      rod(white,side*.782,.74,-1.04,.026,1.41,.026,Math.PI/2);
+      box(navy,side*.785,.661,-1.544,.042,.184,.045);
+    }
+    box(navy,0,.471,2.246,.476,.903,.576);
+    box('#adbdc4',0,.822,2.271,.505,.111,.583);
+  },enamel));
+  const wake=joint(root,0,.02,1.84);
+  for(const side of [-1,1]){
+    const foam=new THREE.Mesh(ball,BM('#d9fffc',{transparent:true,opacity:.59,depthWrite:false}));
+    foam.scale.set(.16,.042,2.59);foam.position.set(side*1.38,.01,2.06);
+    foam.rotation.y=side*.34;wake.add(foam);
+  }
+  root.userData.wake=wake;wake.visible=false;
+  return root;
+}
+function helicopterModel(color){
+  const root=new THREE.Group(), dark='#213942', glass='#214657', silver='#b6cbd1';
+  root.add(model('heli'+color,(box,oval,rod)=>{
+    oval(color,0,1.72,-.14,1.277,1.178,2.38);
+    oval(glass,0,1.88,-1.157,1.21,.984,1.566);
+    box(dark,0,1.802,-2.668,.094,.648,.054,-.1);
+    oval(dark,0,2.777,.235,.822,.409,1.453);
+    rod(silver,0,3.16,0,.121,.749,.121);
+    rod(color,0,2.067,3.37,.236,4.98,.236,1.438);
+    box(color,0,2.836,5.586,.19,1.923,.731,.28);
+    box('#f9edca',0,3.603,5.819,.214,.289,.718,.28);
+    box(dark,0,2.394,4.581,2.491,.095,.558);
+    for(const side of [-1,1]){
+      oval(glass,side*1.173,1.865,.31,.147,.615,.696);
+      box(silver,side*1.203,1.315,.101,.07,.041,.291);
+      rod(dark,side*.511,2.799,1.228,.197,.88,.197,Math.PI/2);
+      rod(dark,side*1.066,.142,-.082,.091,3.921,.091,Math.PI/2);
+      for(const z of [-1,1]) rod(silver,side*.886,.581,z,.066,1.087,.066,0,0,side*.394);
+      oval('#fff6bb',side*.488,1.08,-1.956,.167,.14,.126);
+    }
+  },enamel));
+  const rotor=joint(root,0,3.49,0);
+  rotor.add(model('rotor',(box,oval)=>{
+    oval(silver,0,0,0,.291,.174,.291);
+    for(let i=0;i<2;i++){
+      box(dark,0,0,0,10.1,.054,.213,0,i*Math.PI/2);
+      for(const side of [-1,1]) box('#ffe355',i?0:4.91*side,.002,i?4.91*side:0,.281,.06,.251);
+    }
+  }));
+  const tail=joint(root,.193,2.697,5.676);
+  tail.add(model('cauda',(box)=>{
+    for(let k=0;k<2;k++) box(dark,0,0,0,.07,1.58,.095,k*Math.PI/2);
+  }));
+  root.userData.rotor=rotor;
+  root.userData.tail=tail;
+  return root;
+}
+function animateVehicle(car,dt){
+  const {rotor,tail,wake,brakes}=car.mesh.userData;
+  const moving=Math.abs(car.speed);
+  if(rotor){
+    const spin=car.driver || car.altitude>.1?1:0;
+    car.rpm=lerp(car.rpm,spin,1-Math.exp(-dt*3));
+    rotor.rotation.y+=dt*car.rpm*23;
+    tail.rotation.x+=dt*car.rpm*33;
+    if(!car.driver && car.altitude>0){
+      const p=car.mesh.position;
+      park(car,p.x,p.z,car.yaw,Math.max(0,car.altitude-dt*7));
+    }
+  }
+  if(wake){
+    wake.visible=moving>1;
+    wake.scale.z=clamp(moving/19,.1,1.4);
+    car.mesh.position.y=WATER_Y+.07+.046*Math.sin(G.time*3+car.start.x);
+    car.mesh.rotation.x=.018*Math.sin(G.time*3)+car.speed*.003;
+    car.mesh.rotation.z=-car.steer*moving*.007;
+  }
+  if(brakes){
+    brakes.visible=!!car.driver && car.braking;
+    const jets=car.mesh.userData.jets;
+    jets.visible=!!car.driver && car.boosting;
+    if(jets.visible) for(const jet of jets.children) jet.scale.z=.32+.09*Math.sin(G.time*46);
+  }
+}
+
 function carModel(color){
   const root=new THREE.Group(), wheels=[];
   contact(root,3.42,6.23).position.y=.026;
@@ -1660,31 +1837,67 @@ function carModel(color){
     hub.add(wheel);
     wheels.push({hub,wheel});
   }
+  const jets=joint(root,0,0,0);
+  root.userData.jets=jets;
+  jets.visible=false;
+  for(const side of [-1,1]){
+    const flame=new THREE.Mesh(ball,BM('#64e8ff',{transparent:true,opacity:.77}));
+    flame.scale.set(.075,.075,.314);
+    flame.position.set(side*.592,.325,2.46);
+    jets.add(flame);
+  }
+  const brakes=joint(root,0,0,0);
+  root.userData.brakes=brakes;
+  brakes.visible=false;
+  for(const side of [-1,1]){
+    const lamp=new THREE.Mesh(BG(.46,.199,.052),BM('#ff3019'));
+    lamp.position.set(.697*side,.868,2.139);
+    brakes.add(lamp);
+  }
+  root.add(model('sportPack',(box,oval,rod)=>{
+    box('#222b31',0,1.757,1.361,1.918,.064,.296,-.09);
+    for(const side of [-1,1]){
+      box('#384550',side*.701,1.639,1.349,.066,.203,.129);
+      rod('#a6afb1',side*.592,.325,2.06,.078,.32,.078,Math.PI/2);
+      rod('#172129',side*.592,.325,2.224,.06,.019,.06,Math.PI/2);
+      box('#ffe4aa',side*.717,.757,-2.137,.345,.035,.029);
+      box('#182530',side*.95,.617,.031,.033,.083,2.23);
+      box('#293843',side*.947,.79,.137,.029,.45,.018);
+      for(let j=0;j<3;j++) box('#243743',side*.384,1.092,-1.69+j*.096,.31,.039,.045,-.076);
+    }
+  },enamel));
+  const plate=flightSign('ILHA  01',.477,.146,'#faf4df','#172532');
+  plate.position.set(0,.713,2.138);root.add(plate);
   root.userData.wheels=wheels;
   return root;
 }
 
-function bounds(x,z,yaw){
-  const a=Math.abs(Math.sin(yaw)), b=Math.abs(Math.cos(yaw));
-  const hx=1.02*b+2.13*a, hz=1.02*a+2.13*b;
-  const y=terrainH(x,z);
-  return {x0:x-hx,x1:x+hx,z0:z-hz,z1:z+hz,y0:y,y1:y+1.72};
+function bounds(x,z,yaw,type,altitude=0){
+  const spec=fleet[type],a=Math.abs(Math.sin(yaw)), b=Math.abs(Math.cos(yaw));
+  const hx=spec.width*b+spec.length*a, hz=spec.width*a+spec.length*b;
+  const y=type==='boat'?WATER_Y:type==='heli'?Math.max(terrainH(x,z),WATER_Y)+altitude:terrainH(x,z);
+  return {x0:x-hx,x1:x+hx,z0:z-hz,z1:z+hz,y0:y,y1:y+spec.height};
 }
-function park(car,x,z,yaw){
+function park(car,x,z,yaw,altitude=0){
   if(car.box.alive) world.remove(car.box);
-  Object.assign(car.box,bounds(x,z,yaw));
+  Object.assign(car.box,bounds(x,z,yaw,car.type,altitude));
   world.add(car.box);
   car.yaw=yaw;
+  car.altitude=altitude;
   const sin=Math.sin(yaw),cos=Math.cos(yaw);
   const pitch=Math.atan((terrainH(x-1.4*sin,z-1.4*cos)-terrainH(x+1.4*sin,z+1.4*cos))/2.8);
   const roll=Math.atan((terrainH(x+cos,z-sin)-terrainH(x-cos,z+sin))/2);
-  car.mesh.position.set(x,car.box.y0+.04,z);
-  car.mesh.rotation.set(pitch,yaw,roll,'YXZ');
+  const lean=car.steer*Math.min(1,Math.abs(car.speed)/12);
+  car.mesh.position.set(x,car.box.y0+.06,z);
+  if(car.type==='heli') car.mesh.rotation.set(-car.speed*.004,yaw,-lean*.16,'YXZ');
+  else if(car.type==='boat') car.mesh.rotation.y=yaw;
+  else car.mesh.rotation.set(pitch,yaw,roll-lean*(car.type==='bike' ? .41 : .055),'YXZ');
 }
 function createCars(){
   const colors=['#b63c31','#31668e','#d29628','#3d785b','#c0cec8'];
-  function spawn(x,z,yaw,destination=null){
-    const car={type:'car',box:{block:true},mesh:carModel(pick(colors)),hp:8,max:8,
+  function spawn(x,z,yaw,destination,type='car'){
+    const factory={car:carModel,bike:bikeModel,boat:boatModel,heli:helicopterModel};
+    const car={type,box:{block:true},mesh:factory[type](pick(colors)),hp:8,max:8,rpm:0,boost:4,
       start:{x,z,yaw},speed:0,steer:0,driver:null,destination};
     car.box.node=car;
     park(car,x,z,yaw);
@@ -1702,14 +1915,23 @@ function createCars(){
       spawn(town.x+sign*36,town.z+24,sign*Math.PI/2,new V3(town.x+sign*7,roadHeight,town.z+24));
     }
   }
+  for(const sx of [-1,1]) for(const sz of [-1,1]){
+    const x=sx*112;
+    spawn(x+2.7,sz*155,sz>0?Math.PI:0,new V3(x+2.7,4,sz*246),'bike');
+    spawn(x-2.7,sz*255,sz>0?0:Math.PI,new V3(x-2.7,4,sz*159),'bike');
+    spawn(sx*132,sz*244,sz>0?0:Math.PI,new V3(sx*132,4,sz*182),'heli');
+    const z=sx>0?sz*60:sz*145;
+    spawn(sx*4.6,z,sx*sz>0?Math.PI:0,new V3(sx*4.6,WATER_Y,sx>0?sz*145:sz*60),'boat');
+  }
 }
 function nearbyCar(player){
-  if(!player.grounded || player.inWater) return null;
+  if(!player.grounded && !player.inWater) return null;
   const p=player.pos;
   let best=null, distance=1.87;
   for(const car of cars){
     const b=car.box;
-    if(car.driver || !b.alive || Math.abs(p.y-b.y0)>1.2) continue;
+    if(car.driver || !b.alive || car.altitude>.3 || Math.abs(p.y-b.y0)>1.4) continue;
+    if(player.inWater && car.type!=='boat') continue;
     const dx=clamp(p.x,b.x0,b.x1)-p.x, dz=clamp(p.z,b.z0,b.z1)-p.z;
     const d=Math.hypot(dx,dz);
     if(d>=distance) continue;
@@ -1724,6 +1946,8 @@ function nearbyCar(player){
 function enterCar(player,car){
   if(car.driver || !car.box.alive) return;
   car.driver=player;
+  player.inWater=false;
+  player.grounded=true;
   player.car=car;
   Object.assign(player,{buildMode:false,aiming:false,crouch:false,slide:0,dash:0,healT:0,
     autoRun:false,vy:0,yaw:car.yaw,pitch:-.29,hSpeed:0});
@@ -1732,13 +1956,25 @@ function enterCar(player,car){
   Input.crouchToggle=false;
   build.showGhost(player,null);
   G.hud.prompt='';
-  G.toast(TOUCH?'Use o controle esquerdo para dirigir':'W/S acelerar e dar ré · A/D virar',3);
+  G.toast(car.type==='heli'?(TOUCH?'Use SUBIR e DESCER':'Espaço sobe · Ctrl desce'):fleet[car.type].label,1.7);
   Snd.tone(78,.29,'triangle',.16,65);
 }
 function leaveCar(player){
   const car=player.car, b=car.box, p=car.mesh.position;
+  if(car.altitude>.25){
+    if(player===G.player) G.toast('Pouse antes de sair',1.5);
+    return;
+  }
   const exits=[[b.x0-.74,p.z],[b.x1+.74,p.z],[p.x,b.z0-.74],[p.x,b.z1+.74]];
   for(const [x,z] of exits){
+    if(car.type==='boat' && rawHeight(x,z)<WATER_Y && Math.abs(Math.abs(z)-96)>7){
+      if(G.actors().some(a=>a!==player && a.alive && !a.car && Math.hypot(a.pos.x-x,a.pos.z-z)<.9)) continue;
+      if(car.driver===player){car.driver=null;car.speed=0;}
+      player.car=null;
+      player.pos.set(x,WATER_Y-1.08,z);
+      player.inWater=true;player.grounded=false;player.hSpeed=0;
+      return;
+    }
     if(world.blockedXZ(x,z,.54) || terrainH(x,z)<WATER_Y ||
       Math.abs(terrainH(x,z)-p.y)>1.36 || G.actors().some(bot=>bot!==player && bot.alive && Math.hypot(bot.pos.x-x,bot.pos.z-z)<.9)) continue;
     if(car.driver===player){
@@ -1802,57 +2038,77 @@ function updateEngine(car){
     osc.connect(gain); gain.connect(Snd.master);
     osc.start(); motor={osc,gain};
   }
-  motor.osc.frequency.setTargetAtTime(55+Math.abs(car.speed)*3.8,Snd.ctx.currentTime,.065);
+  const pitch={car:55,bike:104,boat:68,heli:49}[car.type];
+  const speed=car.type==='heli'?car.rpm*9+Math.sin(G.time*36)*3:Math.abs(car.speed);
+  motor.osc.frequency.setTargetAtTime(pitch+speed*3.8,Snd.ctx.currentTime,.065);
 }
-function drive(player,dt,throttle,steer){
-  const car=player.car;
-  if(player===G.player && Input.take('KeyE')){leaveCar(player);return;}
-  const braking=player===G.player && Input.keys.Space;
-  const target=braking?0:throttle*(throttle>0?24:9);
-  const acceleration=braking?31:throttle*car.speed<0?20:throttle?10:5;
+function drive(player,dt,throttle,steer,lift=0){
+  const car=player.car, spec=fleet[car.type];
+  const pilot=player===G.player;
+  const heli=car.type==='heli',boat=car.type==='boat',bike=car.type==='bike';
+  if(pilot && Input.take('KeyE')){leaveCar(player);return;}
+  if(heli && pilot) lift=Number(!!Input.keys.Space)-Number(!!(Input.keys.ControlLeft||Input.keys.ControlRight||Input.keys.KeyU));
+  const braking=pilot && !heli && Input.keys.Space;
+  car.braking=braking || throttle*car.speed<0;
+  const boosting=pilot && car.type==='car' && (Input.keys.ShiftLeft||Input.keys.KeyU) && throttle>0 && car.boost>0 && !car.exhausted && !braking;
+  car.boosting=boosting;
+  car.boost=clamp(car.boost+(boosting?-dt:dt*.29),0,4);
+  if(car.boost<=0) car.exhausted=true;
+  if(car.boost>=1) car.exhausted=false;
+  const groundedHeli=heli && car.altitude<.5 && lift<=0;
+  const target=braking || groundedHeli ? 0 : throttle*(throttle>0?spec.max+(boosting?14:0):9);
+  if(groundedHeli) car.speed=0;
+  const acceleration=braking?34:boosting?23:throttle*car.speed<0?20:throttle?spec.accel:heli?16:6;
   car.speed+=clamp(target-car.speed,-acceleration*dt,acceleration*dt);
   car.steer=lerp(car.steer,steer,1-Math.exp(-9*dt));
-  // Passos curtos evitam atravessar paredes em quadros lentos.
   const steps=Math.max(1,Math.ceil(Math.abs(car.speed)*dt/.28));
-  for(let i=0;i<steps && car.speed!==0;i++){
-    const ds=car.speed*dt/steps;
-    const yaw=car.yaw-car.steer*ds*1.86/(6+Math.abs(car.speed));
+  for(let i=0;i<steps;i++){
+    const slice=dt/steps,ds=car.speed*slice;
+    const turn=heli?1.65*slice:boat?1.51*slice:ds*(bike?2.55:braking?3.1:1.94)/(6+Math.abs(car.speed));
+    const yaw=car.yaw-car.steer*turn;
     const p=car.mesh.position,x=p.x-Math.sin(yaw)*ds,z=p.z-Math.cos(yaw)*ds;
-    const b=bounds(x,z,yaw);
-    const shore=b.y0<WATER_Y+.15 || Math.abs(x)>312 || Math.abs(z)>312;
+    const altitude=heli?clamp(car.altitude+lift*slice*13,0,78):0;
+    const b=bounds(x,z,yaw,car.type,altitude);
+    const shore=boat?rawHeight(x,z)>WATER_Y-.26:!heli && b.y0<WATER_Y+.15;
+    const bridge=boat && Math.abs(Math.abs(z)-96)<9 && Math.abs(x)>11;
+    const unsafe=heli && altitude<.4 && terrainH(x,z)<WATER_Y;
     const blocked=world.near(b.x0,b.z0,b.x1,b.z1,world._a).some(other=>
       other!==car.box && other.alive && (other.block || other.ramp) &&
       other.y1>b.y0+.19 && other.y0<b.y1 && other.x0<b.x1 && other.x1>b.x0 &&
       other.z0<b.z1 && other.z1>b.z0);
-    const actor=G.actors().some(bot=>bot!==player && bot.alive && bot.mode==='ground' && Math.abs(bot.pos.y-b.y0)<1.7 &&
+    const actor=G.actors().some(bot=>bot!==player && bot.car!==car && bot.alive &&
+      bot.mode==='ground' && Math.abs(bot.pos.y-b.y0)<1.7 &&
       bot.pos.x>b.x0-.4 && bot.pos.x<b.x1+.4 && bot.pos.z>b.z0-.4 && bot.pos.z<b.z1+.4);
-    if(shore || blocked || actor){
-      if(player===G.player && Math.abs(car.speed)>4) Snd.noise(.15,.23,380);
+    if(shore || bridge || unsafe || Math.abs(x)>MAP/2-8 || Math.abs(z)>MAP/2-8 || blocked || actor){
+      if(pilot && Math.abs(car.speed)>4) Snd.noise(.15,.23,380);
       car.speed=0;
+      if(heli && lift>0) park(car,p.x,p.z,car.yaw,altitude);
       break;
     }
-    park(car,x,z,yaw);
-    for(const {wheel} of car.mesh.userData.wheels) wheel.rotation.x-=ds/.365;
+    park(car,x,z,yaw,altitude);
+    for(const {hub,wheel} of car.mesh.userData.wheels||[]){
+      wheel.rotation.x-=ds/.365;
+      if(hub.position.z<0) hub.rotation.y=-car.steer*.45;
+    }
   }
-  for(const {hub} of car.mesh.userData.wheels) if(hub.position.z<0) hub.rotation.y=-car.steer*.45;
   player.pos.copy(car.mesh.position);
   player.hSpeed=Math.abs(car.speed);
   const delta=car.yaw-player.yaw;
   player.yaw+=Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-dt*6));
-  player.pitch=lerp(clamp(player.pitch,-.84,-.08),-.29,1-Math.exp(-dt*3));
+  player.pitch=lerp(clamp(player.pitch,-.84,-.08),heli?-.42:-.29,1-Math.exp(-dt*3));
 }
 
 (function buildNature() {
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new V3(), p = new V3(), up = new V3(0, 1, 0), col = new THREE.Color();
   for (let i = 0; i < treeCount; i++) {
-    const pt = landPoint(245, 2.5, 26, 4), sc = rand(0.8, 1.45);
+    const pt = landPoint(370, 2.5, 26, 4), sc = rand(0.8, 1.45);
     q.setFromAxisAngle(up, rand(0, TAU)); s.set(sc, sc * rand(0.9, 1.2), sc); m.compose(pt, q, s);
     iTrunk.setMatrixAt(i, m); iLeaf.setMatrixAt(i, m); iLeaf.setColorAt(i, col.set('#246245').lerp(new THREE.Color('#93b94d'), Math.random()));
     const b = world.add(boxDef(pt.x - 0.5 * sc, pt.x + 0.5 * sc, pt.y - 1, pt.y + 6, pt.z - 0.5 * sc, pt.z + 0.5 * sc, { block: true }));
     const node = { type: 'tree', box: b, inst: i, matrix: m.clone(), hp: 6, max: 6 }; b.node = node; nodes.push(node);
   }
   for (let i = 0; i < rockCount; i++) {
-    const pt = landPoint(242, 1.8, 30, 3), sc = rand(1.1, 2.6);
+    const pt = landPoint(366, 1.8, 30, 3), sc = rand(1.1, 2.6);
     q.setFromAxisAngle(up, rand(0, TAU)); s.set(sc, sc * 0.75, sc); p.set(pt.x, pt.y + sc * 0.25, pt.z); m.compose(p, q, s);
     iRock.setMatrixAt(i, m); iRock.setColorAt(i, col.set('#8d9299').lerp(new THREE.Color('#b9bcc2'), Math.random()));
     const b = world.add(boxDef(pt.x - sc * 0.8, pt.x + sc * 0.8, pt.y - 0.5, pt.y + sc * 1.1, pt.z - sc * 0.8, pt.z + sc * 0.8, { block: true }));
@@ -1864,11 +2120,12 @@ function drive(player,dt,throttle,steer){
 })();
 function resetNodes() {
   for (const n of nodes) {
-    if(n.type==='car'){
+    if(fleet[n.type]){
+      n.rpm=0;n.boost=4;n.braking=n.boosting=n.exhausted=false;
       park(n,n.start.x,n.start.z,n.start.yaw);
       n.driver=null;
       n.speed=n.steer=0;
-      for(const {hub,wheel} of n.mesh.userData.wheels) hub.rotation.y=wheel.rotation.x=0;
+      for(const {hub,wheel} of n.mesh.userData.wheels||[]) hub.rotation.y=wheel.rotation.x=0;
     }
     n.hp = n.max; if (!n.box.alive) world.add(n.box);
     if (n.mesh) n.mesh.visible = true; else { (n.type === 'tree' ? [iTrunk, iLeaf] : [iRock]).forEach((im) => im.setMatrixAt(n.inst, n.matrix)); }
@@ -1934,8 +2191,8 @@ class Actor {
     const lateral=this.airX*Math.cos(this.yaw)-this.airZ*Math.sin(this.yaw);
     this.bank=lerp(this.bank||0,clamp(lateral/13,-1,1),1-Math.exp(-dt*5));
     this.hSpeed=Math.hypot(this.airX,this.airZ);
-    p.x=clamp(p.x+this.airX*dt,-316,316);
-    p.z=clamp(p.z+this.airZ*dt,-316,316);
+    p.x=clamp(p.x+this.airX*dt,-476,476);
+    p.z=clamp(p.z+this.airZ*dt,-476,476);
     const floor=world.groundAt(p.x,p.z,p.y+.1);
     p.y+=this.vy*dt;
     world.resolve(this);
@@ -1988,11 +2245,12 @@ class Actor {
   // sincroniza o modelo 3D
   syncMesh(dt) {
     const m=this.mesh, P=m.userData;
-    m.visible=this.alive && this.mode!=='bus' && !this.car;
+    const riding=this.car?.type==='bike' || this.car?.type==='boat';
+    m.visible=this.alive && this.mode!=='bus' && (!this.car || riding);
     if(!m.visible) return;
     const air=this.mode==='air', swimming=this.inWater && !air;
     const item=this.slots[this.sel];
-    const key=air || this.downed || this.channel || this.buildMode || !item ? 'none' :
+    const key=riding || air || this.downed || this.channel || this.buildMode || !item ? 'none' :
       item.kind==='weapon' ? 'w'+item.weapon.type+item.weapon.rarity : item.kind;
     if(key!==this.heldKey){
       this.heldKey=key;
@@ -2017,6 +2275,15 @@ class Actor {
     P.shadow.visible=this.grounded && !air && !swimming;
     P.shadow.position.y=this.pos.y-m.position.y+.035;
     m.rotation.y=this.yaw;
+    if(riding){
+      m.rotation.copy(this.car.mesh.rotation);
+      m.position.copy(this.car.mesh.position);
+      if(this.car.type==='boat'){
+        const seat=this===this.car.driver?0:this.index;
+        m.position.add(new V3(seat%2?.46:-.46,-.055,seat<2?.64:1.41).applyQuaternion(m.quaternion));
+      }else m.position.add(new V3(0,.034,.22).applyQuaternion(m.quaternion));
+      P.shadow.visible=false;
+    }
     P.torso.rotation.set(this.downed?-1.25:this.channel?-.63:swimming?-.46:-.22*duck-.14*stride, -.11*sway, this.dash?-.19:.036*sway);
     P.head.rotation.x=clamp(this.pitch,-.42,.45)+duck*.12;
     animateWing(this,P.chute,G.time);
@@ -2048,8 +2315,10 @@ class Actor {
       thigh.rotation.x=bend+strideAngle+(jump?(side>0?.88:.22):air?.31:0);
       calf.rotation.x=-2*bend-.73*Math.max(0,-side*Math.cos(phase))*stride-(jump?.86:air?.44:0);
       if(this.slide){thigh.rotation.x=side>0?1.26:.75; calf.rotation.x=side>0?-.29:-1.51;}
+      if(riding){thigh.rotation.x=1.38;calf.rotation.x=-1.73;P.torso.rotation.x=-.24;}
       let hand;
-      if(air) hand=new V3(side*lerp(.85,.412,this.inflation),lerp(.43,.972,this.inflation),-.103);
+      if(riding) hand=new V3(side*.32,.376,-.519);
+      else if(air) hand=new V3(side*lerp(.85,.412,this.inflation),lerp(.43,.972,this.inflation),-.103);
       else if(this.healT>0) hand=new V3(side*.099,.28+.064*Math.sin(G.time*10),-.317);
       else if(gun || (key==='pick' && side>0)){
         const grip=side>0?0:gun.type==='pistol'?-.044:-.272+.123*reload;
@@ -2102,8 +2371,8 @@ class Player extends Actor {
         const origin=this.eye();
         const hit=G.hitscan(origin,dir,220,this);
         this.marker=origin.addScaledVector(dir,hit.t);
-        this.marker.x=clamp(this.marker.x,-318,318);
-        this.marker.z=clamp(this.marker.z,-318,318);
+        this.marker.x=clamp(this.marker.x,-478,478);
+        this.marker.z=clamp(this.marker.z,-478,478);
       }
       if(G.order===3){
         if(this.marker) G.anchor.copy(this.marker);
@@ -2225,7 +2494,7 @@ class Player extends Actor {
     // interação (E)
     const car=nearbyCar(this);
     const near=G.nearestInteract(this.pos,3.2);
-    G.hud.prompt=car?'Dirigir carro':near?near.label:'';
+    G.hud.prompt=car?'Entrar · '+fleet[car.type].label:near?near.label:'';
     if(Input.take('KeyE') && !nearbyCasualty(this)){
       if(car) enterCar(this,car);
       else if(near) G.interact(this,near);
@@ -2310,8 +2579,8 @@ function issueOrder(index){
       const origin=p.eye();
       const hit=G.hitscan(origin,dir,65,p);
       const dest=origin.addScaledVector(dir,hit.t);
-      dest.x=clamp(dest.x,-310,310);
-      dest.z=clamp(dest.z,-310,310);
+      dest.x=clamp(dest.x,-470,470);
+      dest.z=clamp(dest.z,-470,470);
       dest.y=terrainH(dest.x,dest.z);
       p.marker=dest;
     }
@@ -2445,6 +2714,10 @@ class Bot extends Actor {
   fetchPatient(dt){
     const patient=this.rescue;
     if(this.car){
+      if(this.car.type==='heli' && this.car.driver===this && this.car.altitude>.25){
+        drive(this,dt,0,0,-1);
+        return;
+      }
       leaveCar(this);
       if(this.car && this.car.driver===this) drive(this,dt,-.23,0);
       return;
@@ -2603,9 +2876,9 @@ class Bot extends Actor {
         const lead=this.team.members[0];
         const dest=lead===G.player || lead.mode==='ground'?lead.pos:lead.landing;
         const angle=this.index*2.4;
-        this.landing.set(clamp(dest.x+4*Math.sin(angle),-310,310),0,clamp(dest.z+4*Math.cos(angle),-310,310));
+        this.landing.set(clamp(dest.x+4*Math.sin(angle),-470,470),0,clamp(dest.z+4*Math.cos(angle),-470,470));
       }
-      const dx = this.landing.x - this.pos.x, dz = this.landing.z - this.pos.z, d = Math.hypot(dx, dz) || 1, sp = Math.min(this.team===G.player.team?23:40, d * 1.4);
+      const dx = this.landing.x - this.pos.x, dz = this.landing.z - this.pos.z, d = Math.hypot(dx, dz) || 1, sp = Math.min(this.team===G.player.team?23:52, d * 1.4);
       this.fall(dt, dx / d * sp, dz / d * sp); this.yaw = Math.atan2(-dx, -dz);
     } else if(!this.transport(dt)) this.ground(dt);
     this.syncMesh(dt);
@@ -2613,7 +2886,7 @@ class Bot extends Actor {
   transport(dt){
     const leader=this.team.members.find(active);
     const ride=leader?.car;
-    if(!this.car && !(this.team===G.player.team && [2,3].includes(G.order)) && leader!==this && ride && ride.driver===leader &&
+    if(!this.car && !(this.team===G.player.team && [2,3].includes(G.order)) && leader!==this && ride && ride.type!=='bike' && ride.altitude<.3 && ride.driver===leader &&
        this.pos.distanceTo(leader.pos)<5 && !roomAt(this.pos)){
       this.car=ride;
       this.pickupCar=null;
@@ -2640,7 +2913,18 @@ class Bot extends Actor {
       const distance=Math.hypot(dx,dz);
       const heading=Math.atan2(-dx,-dz)-car.yaw;
       const turn=-clamp(Math.atan2(Math.sin(heading),Math.cos(heading))*2,-1,1);
-      const stopping=distance<3 || this.blockedTime>2 || this.hp<45;
+      if(car.type==='heli'){
+        if(distance<4 || this.hp<45 || this.blockedTime>3) this.landingHeli=true;
+        if(!this.landingHeli || car.altitude>.1){
+          const lift=this.landingHeli?-1:car.altitude<25?1:0;
+          const power=this.landingHeli || car.altitude<14?0:clamp(distance/60,.14,.68);
+          if(this.landingHeli) car.speed=0;
+          drive(this,dt,power,turn,lift);
+          this.blockedTime=power && Math.abs(car.speed)<.2?this.blockedTime+dt:0;
+          return true;
+        }
+      }
+      const stopping=this.landingHeli || distance<3 || this.blockedTime>2 || this.hp<45;
       if(stopping){
         leaveCar(this);
         if(!this.car){
@@ -2655,7 +2939,12 @@ class Bot extends Actor {
       return true;
     }
     this.approach+=dt;
-    if(!car.box.alive || car.driver || this.approach>5){
+    if(car.type==='boat' && this.pos.y<WATER_Y && rawHeight(this.pos.x,this.pos.z)<WATER_Y){
+      this.inWater=true;
+      this.pos.y=WATER_Y-1.08;
+      this.vy=0;
+    }
+    if(!car.box.alive || car.driver || this.approach>7){
       this.pickupCar=null;
       return false;
     }
@@ -2873,11 +3162,11 @@ class Storm {
   constructor() {
     this.mesh = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 260, 48, 1, true), BM('#9b3cff', { transparent: true, opacity: 0.17, side: THREE.DoubleSide, depthWrite: false, fog: false }));
     this.mesh.position.y = 60; scene.add(this.mesh);
-    this.radii = [192, 116, 64, 30, 8]; this.waits = [42, 35, 30, 25, 20]; this.shrinks = [30, 25, 22, 20, 18]; this.dmgs = [1, 2, 3, 5, 8, 10];
+    this.radii = [298, 168, 87, 38, 8]; this.waits = [56, 42, 33, 25, 20]; this.shrinks = [30, 25, 22, 20, 18]; this.dmgs = [1, 2, 3, 5, 8, 10];
     this.reset();
   }
   reset() {
-    this.cx = 0; this.cz = 0; this.r = 296; this.phase = 0; this.state = 'wait'; this.timer = this.waits[0]; this.pickNext(); this.tickAcc = 0; this.announced = false;
+    this.cx = 0; this.cz = 0; this.r = 452; this.phase = 0; this.state = 'wait'; this.timer = this.waits[0]; this.pickNext(); this.tickAcc = 0; this.announced = false;
   }
   pickNext() {
     const nr = this.radii[this.phase], maxo = Math.max(0, this.r - nr) * 0.8; let x = this.cx, z = this.cz;
@@ -2935,7 +3224,7 @@ class HUD {
       const o = (j * S + i) * 4; img.data[o] = c.r * 255; img.data[o + 1] = c.g * 255; img.data[o + 2] = c.b * 255; img.data[o + 3] = 255;
     }
     g.putImageData(img, 0, 0); g.font = 'bold 9px Arial'; g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = '#000'; g.fillStyle = '#fff';
-    for (const T of TOWNS) { const x = ((T.x + MAP/2) / MAP) * S + Math.sign(T.x)*5, y = ((T.z + MAP/2) / MAP) * S-16; g.strokeText(T.n, x, y); g.fillText(T.n, x, y); }
+    for (const T of TOWNS) { const x = ((T.x + MAP/2) / MAP) * S + Math.sign(T.x)*19, y = ((T.z + MAP/2) / MAP) * S-14; g.strokeText(T.n, x, y); g.fillText(T.n, x, y); }
     const sl = $('slots'); for (let i = 0; i < 5; i++) { const d = document.createElement('div'); d.className = 'slot'; sl.appendChild(d); }
     this.slotEls = [...sl.children];
   }
@@ -2950,6 +3239,7 @@ class HUD {
     if(!visible) return;
     const bus=G.bus;
     const key=TOUCH?'Toque':'Espaço';
+    $('legend').hidden=!onboard;
     if(onboard){
       const passengers=G.actors().filter(a=>a.mode==='bus').length;
       this.set('flightTitle','EXPRESSO DA ILHA');
@@ -2994,7 +3284,15 @@ class HUD {
     $('slots').hidden=!!P.car;
     $('mats').hidden=!!P.car;
     const md = $('mode'); md.hidden = P.mode !== 'ground';
-    this.set('mode', P.car ? (TOUCH?'DIRIGINDO':'Espaço · Frear  |  E · Sair') : P.buildMode ? `CONSTRUÇÃO: ${{ wall: 'Parede', ramp: 'Rampa', floor: 'Piso', roof: 'Telhado' }[P.buildKind]} (${MAT_INFO[P.buildMat].name}, 10)` : (TOUCH ? 'COMBATE' : 'COMBATE (Q: construir)'));
+    let vehicleHint='';
+    if(P.car){
+      const v=P.car;
+      vehicleHint=fleet[v.type].label;
+      if(v.type==='heli') vehicleHint+=' · '+Math.round(v.altitude)+' m'+(TOUCH?'':' · Espaço ↑  Ctrl ↓');
+      if(v.type==='car') vehicleHint+=' · Turbo '+Math.ceil(v.boost*25)+'%'+(TOUCH?'':' · Shift');
+      if(!TOUCH) vehicleHint+=' · E sair';
+    }
+    this.set('mode', P.car ? vehicleHint : P.buildMode ? `CONSTRUÇÃO: ${{ wall: 'Parede', ramp: 'Rampa', floor: 'Piso', roof: 'Telhado' }[P.buildKind]} (${MAT_INFO[P.buildMat].name}, 10)` : (TOUCH ? 'COMBATE' : 'COMBATE (Q: construir)'));
     const pr = $('prompt'); pr.hidden = !this.prompt; this.set('prompt', this.prompt ? (TOUCH ? '' : 'E: ') + this.prompt : '');
     $('cross').style.display = !P.downed && !P.channel && !P.car && P.mode === 'ground' ? '' : 'none';
 
@@ -3067,8 +3365,11 @@ class HUD {
       if(!car.box.alive || car===P.car) continue;
       const [x,y]=m(car.mesh.position.x,car.mesh.position.z);
       c.fillStyle='#152a32'; c.fillRect(x-3.5,y-2.5,7,5);
-      c.fillStyle=car.driver?'#ff6046':'#ffe192'; c.fillRect(x-2.5,y-1.5,5,3);
-      c.fillRect(x-1.5,y-3,3,2);
+      c.fillStyle=car.driver?'#ff6046':fleet[car.type].color;
+      if(car.type==='heli'){c.fillRect(x-3,y-1,6,2);c.fillRect(x-1,y-3,2,6);}
+      else if(car.type==='boat'){c.beginPath();c.moveTo(x,y-4);c.lineTo(x+3,y+2);c.lineTo(x-3,y+2);c.fill();}
+      else if(car.type==='bike') c.fillRect(x-1.5,y-3,3,6);
+      else c.fillRect(x-2.5,y-1.5,5,3);
     }
     for(const mate of G.allies){
       if(!mate.alive || mate===P) continue;
@@ -3217,8 +3518,10 @@ const Touch = {
     const ground=P.mode==='ground' && !P.downed;
     $('tOrders').hidden=!ground || G.size===1;
     $('extras').hidden=!!P.car || !ground;
-    $('tUse').textContent=nearbyCasualty(P)?'SALVAR':P.car?'SAIR':G.hud.prompt==='Dirigir carro'?'DIRIGIR':'PEGAR';
-    $('tJump').textContent = P.car ? 'FREAR' : P.mode === 'bus' ? 'SALTAR' : P.mode==='air' ? (P.chute?'FREAR':'ABRIR') : 'PULAR';
+    $('tUse').textContent=nearbyCasualty(P)?'SALVAR':P.car?'SAIR':G.hud.prompt.startsWith('Entrar')?'ENTRAR':'PEGAR';
+    $('tLift').hidden=!P.car || !['heli','car'].includes(P.car.type);
+    $('tLift').textContent=P.car?.type==='heli'?'DESCER':'TURBO';
+    $('tJump').textContent = P.car?.type==='heli'?'SUBIR':P.car ? 'FREAR' : P.mode === 'bus' ? 'SALTAR' : P.mode==='air' ? (P.chute?'FREAR':'ABRIR') : 'PULAR';
     for (const id of ['tFire', 'tCrouch', 'tReload', 'tUse', 'tBuild']) $(id).hidden = !ground || (!!P.car && id!=='tUse');
     $('tFire').textContent = P.buildMode ? 'POR' : 'ATIRAR';
     $('tCrouch').classList.toggle('on', Input.crouchToggle);
@@ -3274,7 +3577,11 @@ const G = {
     }
     for(const team of this.teams.slice(1)){
       const leader=team.members[0];
-      if(this.size===1 || Math.random()<.65) leader.pickupCar=pool.pop() || null;
+      const index=this.teams.indexOf(team)-1;
+      if(index<4){
+        const type=['bike','boat','heli','car'][index];
+        leader.pickupCar=pool.splice(pool.findIndex(v=>v.type===type),1)[0];
+      }else if(this.size===1 || Math.random()<.65) leader.pickupCar=pool.pop() || null;
       if(!leader.pickupCar){
         const house=pick(houses);
         leader.drop=new V3(house.doorX,roadHeight,house.doorZ+Math.sign(house.doorZ-house.z)*3);
@@ -3293,7 +3600,7 @@ const G = {
 
   init() {
     this.player = new Player(); this.storm = new Storm(); this.hud = new HUD();
-    this.bus = { p: 0, pos: new V3(0, 120, 0), start: new V3(), end: new V3(), visible: false, mesh: this.makeBus(), dur: 24 };
+    this.bus = { p: 0, pos: new V3(0, 120, 0), start: new V3(), end: new V3(), visible: false, mesh: this.makeBus(), dur: 31 };
     this.player.mesh.visible = false;
   },
   makeBus(){
@@ -3317,11 +3624,11 @@ const G = {
     this.player.reset(); this.spawnLoot();
     // rota do ônibus: atravessa a ilha de uma borda a outra
     const a = Math.random() * TAU, d = new V3(Math.cos(a), 0, Math.sin(a)), n = new V3(-d.z, 0, d.x), off = rand(-50, 50);
-    this.bus.start.copy(d).multiplyScalar(-350).addScaledVector(n, off).setY(120); this.bus.end.copy(d).multiplyScalar(350).addScaledVector(n, off).setY(120);
+    this.bus.start.copy(d).multiplyScalar(-470).addScaledVector(n, off).setY(120); this.bus.end.copy(d).multiplyScalar(470).addScaledVector(n, off).setY(120);
     for(const bot of this.bots){
       if(bot.index) continue;
       const target=bot.pickupCar?.mesh.position || bot.drop;
-      bot.jumpFrac=clamp((target.x*d.x+target.z*d.z)/700+.5,.12,.88);
+      bot.jumpFrac=clamp((target.x*d.x+target.z*d.z)/940+.5,.12,.88);
     }
     this.bus.p = 0; this.bus.visible = true; this.bus.mesh.visible = true; this.bus.pos.copy(this.bus.start);
     this.bus.mesh.rotation.y = Math.atan2(-d.x, -d.z);
@@ -3355,10 +3662,10 @@ const G = {
   spawnLoot() {
     // itens soltos: dentro das casas e espalhados
     for (const h of houses) for (let i = 0; i < 2; i++) this.spawnLootAt(this.randomItem(), new V3(h.x + (i ? 1.46 : -1.46), h.y + .3, h.z + .21));
-    for (let i = 0; i < 60; i++) { const p = landPoint(222, 2.4, 40, 1.5); this.spawnLootAt(this.randomItem(), p); }
+    for (let i = 0; i < 60; i++) { const p = landPoint(355, 2.4, 40, 1.5); this.spawnLootAt(this.randomItem(), p); }
     // baús brilhantes: metade em casas, metade pelo mapa
     for (const h of houses) if (Math.random() < 0.65) this.makeChest(new V3(h.x - h.w/2 + 1.24, h.y + .3, h.z + 2.28));
-    for (let i = 0; i < 18; i++) this.makeChest(landPoint(222, 2.4, 40, 2));
+    for (let i = 0; i < 18; i++) this.makeChest(landPoint(355, 2.4, 40, 2));
   },
   spawnLootAt(it, pos) { // item solto no chão
     const e = { it, pos: pos.clone(), mesh: this.lootMesh(it), alive: true, kind: 'item', label: this.itemLabel(it) };
@@ -3588,14 +3895,23 @@ const G = {
       back+=this.flightZoom*5;
       side*=1-this.flightZoom;
     }
+    if(P.car?.type==='boat' && Math.abs(Math.abs(P.pos.z)-96)<20 && Math.abs(P.pos.x)<30){
+      const close=1-smooth(11,20,Math.abs(Math.abs(P.pos.z)-96));
+      P.pitch=lerp(P.pitch,-.035,close);
+      camera.position.copy(P.pos).addScaledVector(new V3(Math.sin(P.yaw),0,Math.cos(P.yaw)),7);
+      camera.position.y+=lerp(4.65,2.19,close);
+      camera.lookAt(P.pos.x,P.pos.y+1.09,P.pos.z);
+      return;
+    }
     if(P.car){
-      head.y=P.pos.y+2.16;
-      side=0; back=7.7; up=.94;
+      const flying=P.car.type==='heli';
+      head.y=P.pos.y+(flying?3.91:2.16);
+      side=0;back=flying?14:P.car.type==='bike'?5.8:7.7;up=flying?1.66:.94;
     }else if(P.mode==='ground'){
       side*=P.shoulder;
       if(P.aiming){back=1.85; side*=.72; up=.13;}
     }
-    const groundFov=P.car?70+Math.abs(P.car.speed)*.35:P.aiming?48:P.dash?81:72;
+    const groundFov=P.car?70+Math.abs(P.car.speed)*.35+(P.car.boosting?4:0):P.aiming?48:P.dash?81:72;
     const targetFov=P.mode==='air'?lerp(81,65,P.inflation):groundFov;
     camera.fov+=(targetFov-camera.fov)*(1-Math.exp(-14*dt));
     camera.updateProjectionMatrix();
@@ -3640,6 +3956,7 @@ const G = {
     // brilho/rotação dos itens próximos
     const pp = this.view().pos;
     for (const l of this.loot) { const near = Math.abs(l.pos.x - pp.x) < 90 && Math.abs(l.pos.z - pp.z) < 90; l.mesh.visible = near; if (near) { l.mesh.rotation.y += dt * 1.6; l.mesh.position.y = l.pos.y + 0.15 + Math.sin(this.time * 2 + l.pos.x) * 0.1; } }
+    for(const vehicle of cars) if(vehicle.box.alive) animateVehicle(vehicle,dt);
     FX.update(dt);
     this.updateCamera(dt);
     camera.updateMatrixWorld();
