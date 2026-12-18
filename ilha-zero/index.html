@@ -107,6 +107,11 @@ body.touch #tFire{font-size:13px}
 body.touch #tbuild .tb{font-size:11px}
 /* celulares pequenos: barras e slots mais estreitos para não encostar no ATIRAR */
 @media (max-width:700px){body.touch .bar{width:170px}body.touch .slot{width:50px}body.touch #ammo{font-size:18px}}
+#menu{background:linear-gradient(180deg,#07233344,#081d29a6);overflow:auto;justify-content:safe center}
+.help{background:#071e2cce;line-height:1.4}
+#extras{position:absolute;top:48px;left:50%;display:flex;gap:4px;transform:translateX(-50%)}
+#extras .tb{position:static;width:44px;height:36px;border-radius:12px}
+@media(max-height:580px){.help{font-size:12px;margin-top:8px;gap:3px 20px}}
 </style>
 </head>
 <body>
@@ -117,9 +122,13 @@ body.touch #tbuild .tb{font-size:11px}
   <div class="sub">1 jogador contra 15 bots. O último de pé vence.</div>
   <button id="btnPlay">JOGAR</button>
   <div class="help">
+    <div><b>Botão direito / F</b> aproximar mira · <b>T</b> trocar ombro</div>
+    <div><b>L</b> esquiva · <b>Shift + Ctrl</b> deslizar em corrida</div>
+    <div><b>B</b> marcar destino · <b>G</b> corrida automática</div>
+    <div><b>H</b> cura rápida · <b>Espaço no ar</b> abrir paraquedas</div>
     <div><b>WASD</b> mover</div><div><b>Mouse</b> mirar / <b>Clique</b> atirar</div>
     <div><b>ESPAÇO</b> pular (e sair do ônibus)</div><div><b>SHIFT</b> correr · <b>CTRL</b> agachar</div>
-    <div><b>1–5</b> slot do inventário</div><div><b>E</b> pegar / abrir baú · <b>R</b> recarregar</div>
+    <div><b>1–5</b> inventário · <b>J</b> soltar item</div><div><b>E</b> pegar / abrir baú · <b>R</b> recarregar</div>
     <div><b>Q</b> modo combate/construção</div><div><b>Z X C V</b> parede, rampa, piso, telhado</div>
     <div><b>1–3 (construção)</b> madeira, pedra, metal</div><div><b>Picareta (slot 1)</b> coleta em árvores, pedras e carros</div>
   </div>
@@ -155,6 +164,13 @@ body.touch #tbuild .tb{font-size:11px}
 
 <!-- controles de toque: só aparecem em celular e tablet -->
 <div id="tc" hidden>
+  <div id="extras">
+    <button class="tb" data-key="KeyF">MIRA</button>
+    <button class="tb" data-key="KeyL">DESVIO</button>
+    <button class="tb" data-key="KeyH">CURA</button>
+    <button class="tb" data-key="KeyJ">SOLTAR</button>
+    <button class="tb" data-key="KeyB">MARCA</button>
+  </div>
   <button class="tb" id="tFire">ATIRAR</button>
   <button class="tb" id="tJump" data-key="Space">PULAR</button>
   <button class="tb" id="tCrouch">AGACHA</button>
@@ -352,6 +368,7 @@ const world = new World();
 // =====================================================================================
 //  CENA, LUZES, CÉU, TERRENO
 // =====================================================================================
+const TOUCH = /touch=1/.test(location.search) || (matchMedia('(pointer: coarse)').matches && navigator.maxTouchPoints > 0);
 const canvas = $('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
@@ -361,9 +378,64 @@ scene.background = new THREE.Color('#8fd3ff');
 scene.fog = new THREE.Fog('#bfe6ff', 170, 560);
 const camera = new THREE.PerspectiveCamera(72, innerWidth / innerHeight, 0.1, 900);
 camera.rotation.order = 'YXZ';
-scene.add(new THREE.HemisphereLight(0xffffff, 0x6f9a5a, 0.95));
-const sun = new THREE.DirectionalLight(0xfff0c8, 0.75); sun.position.set(120, 220, 70); scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xada17f, 0.78));
+const sun = new THREE.DirectionalLight(0xffe1b5, 1.12); sun.position.set(120, 220, 70); scene.add(sun);
 addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
+
+renderer.shadowMap.enabled = !TOUCH;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+sun.castShadow = true;
+sun.shadow.mapSize.set(1536, 1536);
+Object.assign(sun.shadow.camera, {left:-42, right:42, top:42, bottom:-42, near:1, far:380});
+sun.shadow.camera.updateProjectionMatrix();
+sun.shadow.bias = -0.00025;
+sun.shadow.normalBias = 0.045;
+scene.add(sun.target);
+
+const sky = new THREE.Mesh(new THREE.SphereGeometry(750, 40, 24), new THREE.ShaderMaterial({
+  side:THREE.BackSide, depthWrite:false,
+  vertexShader:`varying vec3 ray;
+    void main(){
+      ray=position;
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+    }`,
+  fragmentShader:`varying vec3 ray;
+    void main(){
+      vec3 d=normalize(ray);
+      float light=max(dot(d,normalize(vec3(120.,220.,70.))),0.);
+      vec3 color=mix(vec3(.98,.87,.72),vec3(.20,.54,.85),smoothstep(-.06,.62,d.y));
+      color+=vec3(1.,.78,.43)*(.42*pow(light,18.)+1.6*pow(light,1300.));
+      gl_FragColor=vec4(color,1.);
+    }`
+}));
+scene.add(sky);
+
+function grain(repeat, contrast) {
+  const data = new Uint8Array(256*256*4);
+  for(let i=0; i<data.length; i+=4){
+    const shade=255-Math.random()*contrast;
+    data.set([shade,shade,shade,255],i);
+  }
+  const texture=new THREE.DataTexture(data,256,256,THREE.RGBAFormat);
+  texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
+  texture.repeat.set(repeat,repeat);
+  texture.generateMipmaps=true;
+  texture.minFilter=THREE.LinearMipmapLinearFilter;
+  texture.magFilter=THREE.LinearFilter;
+  texture.anisotropy=4;
+  texture.needsUpdate=true;
+  return texture;
+}
+const oceanTime={value:0};
+function updateLight(player, time) {
+  sky.position.copy(camera.position);
+  oceanTime.value=time;
+  const focus=sun.target.position;
+  if(player.mode==='ground' && player.alive && G.state==='play'){
+    focus.set(Math.round(player.pos.x/4)*4,player.pos.y,Math.round(player.pos.z/4)*4);
+  } else focus.set(0,0,0);
+  sun.position.copy(focus).add(new V3(120,220,70));
+}
 
 const _bg = {}, _lm = {};
 const BG = (w, h, d) => _bg[w + ',' + h + ',' + d] || (_bg[w + ',' + h + ',' + d] = new THREE.BoxGeometry(w, h, d));
@@ -373,18 +445,43 @@ const stat = (m) => { m.updateMatrix(); m.matrixAutoUpdate = false; return m; };
 
 // terreno com cores por altura (flat shading = visual low-poly)
 (function buildTerrain() {
-  const geo = new THREE.PlaneGeometry(MAP, MAP, 160, 160); geo.rotateX(-Math.PI / 2);
+  const geo = new THREE.PlaneGeometry(MAP, MAP, 280, 280); geo.rotateX(-Math.PI / 2);
   const p = geo.attributes.position, col = new Float32Array(p.count * 3), c = new THREE.Color();
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i), z = p.getZ(i), h = terrainH(x, z); p.setY(i, h);
     const n = 0.5 + 0.5 * Math.sin(x * 0.3) * Math.cos(z * 0.27);
     if (h < -1) c.set('#2c7a9c'); else if (h < 1.0) c.set('#e9d9a0'); else if (h < 2.2) c.set('#cfd68a');
-    else if (h < 17) c.set('#63bd48').lerp(new THREE.Color('#4a9a3a'), n * 0.7); else if (h < 26) c.set('#8e9399'); else c.set('#f1f4f7');
+    else if (h < 17) c.set('#93b75f').lerp(new THREE.Color('#688e48'), n * 0.7); else if (h < 26) c.set('#8e9399'); else c.set('#f1f4f7');
     col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
   }
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.computeVertexNormals();
-  scene.add(new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true })));
-  const water = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400), new THREE.MeshLambertMaterial({ color: '#3fb0e0', transparent: true, opacity: 0.82 }));
+  const land=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({
+    vertexColors:true, map:grain(45,76), roughness:.94
+  }));
+  land.receiveShadow=true;
+  scene.add(land);
+  const water=new THREE.Mesh(new THREE.PlaneGeometry(1400,1400),new THREE.ShaderMaterial({
+    transparent:true, depthWrite:false, uniforms:{time:oceanTime},
+    vertexShader:`varying vec3 point;
+      void main(){
+        point=(modelMatrix*vec4(position,1.)).xyz;
+        gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
+      }`,
+    fragmentShader:`varying vec3 point;
+      uniform float time;
+      void main(){
+        vec2 p=point.xz;
+        float wave=sin(p.x*1.7+p.y*.75+time*1.3)+sin(p.y*2.8+sin(p.x*.7)-time*1.7);
+        float ripple=sin(p.y*9.+wave*2.+time)+sin(p.x*6.-time);
+        vec3 n=normalize(vec3(.075*wave,1.,.06*ripple));
+        vec3 v=normalize(cameraPosition-point);
+        float f=pow(1.-max(0.,dot(n,v)),3.);
+        float shine=pow(max(dot(reflect(-v,n),normalize(vec3(120.,220.,70.))),0.),95.);
+        vec3 color=mix(vec3(.035,.49,.56),vec3(.71,.88,.94),f)+.023*wave+shine*.85;
+        color=mix(color,vec3(.88,.86,.77),smoothstep(210.,640.,distance(cameraPosition,point)));
+        gl_FragColor=vec4(color,.79+.19*f);
+      }`
+  }));
   water.rotation.x = -Math.PI / 2; water.position.y = WATER_Y; scene.add(water);
   // nuvens decorativas
   const cm = BM('#ffffff', { transparent: true, opacity: 0.9, fog: false });
@@ -668,10 +765,20 @@ function makeHouse(cx, cz, w, d, doorBack) {
 // árvores e pedras instanciadas (poucas chamadas de desenho)
 const treeCount = 330, rockCount = 130;
 const trunkGeo = new THREE.CylinderGeometry(0.3, 0.45, 3.2, 6); trunkGeo.translate(0, 1.6, 0);
-const leafGeo = new THREE.ConeGeometry(2.2, 5.6, 7); leafGeo.translate(0, 5.3, 0);
+const leafGeo = new THREE.IcosahedronGeometry(1, 2);
+const crown=leafGeo.attributes.position;
+for(let i=0;i<crown.count;i++){
+  const x=crown.getX(i), y=crown.getY(i), z=crown.getZ(i);
+  const size=2.15+.23*Math.sin(7*x+3*y)*Math.cos(8*z);
+  crown.setXYZ(i,x*size,y*size*1.14+4.55,z*size);
+}
+leafGeo.computeVertexNormals();
 const iTrunk = new THREE.InstancedMesh(trunkGeo, new THREE.MeshLambertMaterial({ color: '#8a5a2b' }), treeCount);
 const iLeaf = new THREE.InstancedMesh(leafGeo, new THREE.MeshLambertMaterial({ color: '#ffffff', flatShading: true }), treeCount);
 const iRock = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), new THREE.MeshLambertMaterial({ color: '#ffffff', flatShading: true }), rockCount);
+iLeaf.material.flatShading=false;
+iLeaf.material.map=grain(6,85);
+iRock.material.map=grain(3,90);
 scene.add(iTrunk, iLeaf, iRock);
 const ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
 
@@ -688,7 +795,7 @@ function landPoint(rmax = 178, minH = 2.4, maxH = 30, margin = 2) {
   for (let i = 0; i < treeCount; i++) {
     const pt = landPoint(190, 2.5, 26, 4), sc = rand(0.8, 1.45);
     q.setFromAxisAngle(up, rand(0, TAU)); s.set(sc, sc * rand(0.9, 1.2), sc); m.compose(pt, q, s);
-    iTrunk.setMatrixAt(i, m); iLeaf.setMatrixAt(i, m); iLeaf.setColorAt(i, col.set('#3f9e3a').lerp(new THREE.Color('#79c94a'), Math.random()));
+    iTrunk.setMatrixAt(i, m); iLeaf.setMatrixAt(i, m); iLeaf.setColorAt(i, col.set('#246245').lerp(new THREE.Color('#93b94d'), Math.random()));
     const b = world.add(boxDef(pt.x - 0.5 * sc, pt.x + 0.5 * sc, pt.y - 1, pt.y + 6, pt.z - 0.5 * sc, pt.z + 0.5 * sc, { block: true }));
     const node = { type: 'tree', box: b, inst: i, matrix: m.clone(), hp: 6, max: 6 }; b.node = node; nodes.push(node);
   }
@@ -763,7 +870,7 @@ class Actor {
   // queda livre / paraquedas; (wx,wz) é a velocidade horizontal desejada
   fall(dt, wx, wz) {
     const p = this.pos, g = world.groundAt(p.x, p.z, p.y);
-    this.chute = p.y - g < 45;
+    this.chute = this.earlyChute || p.y - g < 45;
     const tv = this.chute ? -9 : -34; this.vy += (tv - this.vy) * Math.min(1, dt * 3);
     p.x += wx * dt; p.z += wz * dt; p.y += this.vy * dt; this.hSpeed = Math.hypot(wx, wz);
     p.x = clamp(p.x, -246, 246); p.z = clamp(p.z, -246, 246);
@@ -783,10 +890,11 @@ class Actor {
       if (this.sel > 0 && this.slots[this.sel] && this.slots[this.sel].kind === 'weapon') i = this.sel;
       else { let br = 9; this.slots.forEach((s, idx) => { if (idx > 0 && s && s.kind === 'weapon' && s.weapon.rarity < br) { br = s.weapon.rarity; i = idx; } }); }
       if (i < 0) return { ok: false };
-      const o = this.slots[i].weapon; drop = { kind: 'weapon', type: o.type, rarity: o.rarity };
+      const o = this.slots[i].weapon; drop = { kind: 'weapon', type: o.type, rarity: o.rarity, mag:o.mag };
     }
-    if (this.ammo[wd.ammo] < wd.mag) this.ammo[wd.ammo] += wd.mag * 2;   // arma nova já vem com munição para começar
+    if (it.mag == null && this.ammo[wd.ammo] < wd.mag) this.ammo[wd.ammo] += wd.mag * 2;   // arma nova já vem com munição para começar
     this.slots[i] = { kind: 'weapon', weapon: new Weapon(it.type, it.rarity) };
+    if(it.mag != null) this.slots[i].weapon.mag=it.mag;
     if (!this.weapon) this.sel = i;
     return { ok: true, drop };
   }
@@ -809,6 +917,10 @@ class Actor {
   // sincroniza o modelo 3D
   syncMesh(dt) {
     const m = this.mesh, P = m.userData;
+    if(!m.userData.shaded){
+      m.traverse(part=>{if(part.isMesh) part.castShadow=true;});
+      m.userData.shaded=true;
+    }
     m.position.copy(this.pos); m.rotation.y = this.yaw; m.scale.y = this.crouch ? 0.8 : 1;
     P.chute.visible = this.mode === 'air' && this.chute;
     if (this.mode === 'bus') { m.visible = false; return; } else m.visible = this.alive;
@@ -838,29 +950,94 @@ class Player extends Actor {
     Object.assign(this, { hp: 100, shield: 0, alive: true, vy: 0, mode: 'bus', kills: 0, sel: 0, buildMode: false, buildKind: 'wall', buildMat: 'wood', healT: 0, chute: false, heldKey: '', lastHit: -99, stormAcc: 0 });
     this.ammo = { light: 0, medium: 0, shells: 0, heavy: 0 }; this.mats = { wood: 0, stone: 0, metal: 0 }; this.slots = [{ kind: 'pick' }, null, null, null, null];
     this.yaw = 0; this.pitch = -0.25;
+    Object.assign(this,{earlyChute:false, grounded:false, inWater:false, crouch:false,
+      crouchWanted:false, swing:0, hSpeed:0, slide:0, dash:0, cooldown:0,
+      aiming:false, shoulder:1, marker:null, autoRun:false});
   }
   onLand() { G.toast('Aterrissou! Procure armas', 2.2); }
   fwd() { const c = Math.cos(this.pitch); return new V3(-Math.sin(this.yaw) * c, Math.sin(this.pitch), -Math.cos(this.yaw) * c); }
   update(dt) {
     const k = Input.keys;
+    if(Input.take('KeyB')){
+      if(this.marker) this.marker=null;
+      else {
+        const dir=this.fwd();
+        const origin=this.eye();
+        const hit=G.hitscan(origin,dir,220,this);
+        this.marker=origin.addScaledVector(dir,hit.t);
+        this.marker.x=clamp(this.marker.x,-248,248);
+        this.marker.z=clamp(this.marker.z,-248,248);
+      }
+      G.toast(this.marker?'Destino no mapa':'Destino removido',1.4);
+    }
+    if(Input.take('KeyT')) this.shoulder*=-1;
+    if(this.mode==='ground' && Input.take('KeyG')) this.autoRun=!this.autoRun;
+    if(k.KeyS || k.KeyW || Input.joy.on) this.autoRun=false;
     this.tickWeapons(dt); this.tickHeal(dt);
     this.crouchWanted = (!!k.ControlLeft || Input.crouchToggle) && this.mode === 'ground';
     const sin = Math.sin(this.yaw), cos = Math.cos(this.yaw);
     let f = (k.KeyW ? 1 : 0) - (k.KeyS ? 1 : 0), r = (k.KeyD ? 1 : 0) - (k.KeyA ? 1 : 0);
     if (Input.joy.on) { f = Input.joy.f; r = Input.joy.r; }   // joystick de toque é analógico
+    if(this.autoRun) f=1;
     let vx = f * -sin + r * cos, vz = f * -cos + r * -sin; const len = Math.hypot(vx, vz); if (len > 1) { vx /= len; vz /= len; }
     if (this.mode === 'bus') {
       this.pos.copy(G.bus.pos);
       if (Input.take('Space') || G.bus.p >= 0.985) { this.mode = 'air'; this.pos.copy(G.bus.pos); this.vy = -2; G.toast('Planando! Use WASD e escolha onde pousar', 3); Snd.tone(300, 0.3, 'sine', 0.2, 300); }
       return;
     }
-    if (this.mode === 'air') { this.fall(dt, vx * 17, vz * 17); Input.take('Space'); return; }
-    // ----- no chão -----
-    const sprint = (k.ShiftLeft || Input.joy.sprint) && f > 0 && !this.crouch;
-    let sp = this.crouch ? 2.8 : sprint ? 9.2 : 6.4; if (this.inWater) sp *= 0.55;
-    if (Input.take('Space')) this.jump();
-    this.physics(dt, vx * sp, vz * sp);
-    if (this.inWater) G.damage(this, 5 * dt, null, 'afogamento', true);
+    if(this.mode==='air'){
+      if(Input.take('Space')) this.earlyChute=true;
+      const speed=this.earlyChute?13:17;
+      this.fall(dt,vx*speed,vz*speed);
+      return;
+    }
+    this.cooldown=Math.max(0,this.cooldown-dt);
+    this.slide=Math.max(0,this.slide-dt);
+    this.dash=Math.max(0,this.dash-dt);
+    this.aiming=!!(Input.right || k.KeyF) && !this.buildMode;
+    const sprint=(k.ShiftLeft || Input.joy.sprint || this.autoRun) && f>0 && !this.aiming;
+    if(this.grounded && !this.inWater && !this.cooldown){
+      if(Input.take('KeyL')){
+        this.dash=.19;
+        this.cooldown=1.6;
+        this.dx=len?vx:-sin;
+        this.dz=len?vz:-cos;
+        Snd.noise(.12,.18,650);
+      } else if(sprint && this.crouchWanted && !this.crouch){
+        this.slide=.62;
+        this.cooldown=1.25;
+        this.dx=-sin;
+        this.dz=-cos;
+      }
+    }
+    if(Input.take('Space')){
+      this.jump();
+      this.slide=0;
+    }
+    let speed=this.aiming?3.7:this.crouchWanted?2.8:sprint?9.2:6.4;
+    if(this.slide || this.dash){
+      vx=this.dx; vz=this.dz;
+      speed=this.dash?17:6+this.slide*14;
+      this.crouchWanted=true;
+    }
+    if(this.inWater) speed=4.6;
+    this.physics(dt,vx*speed,vz*speed);
+    if(!this.alive) return;
+    if(this.inWater){
+      this.pos.y=WATER_Y-1.08+.06*Math.sin(G.time*4);
+      this.grounded=false;
+      this.vy=0;
+    }
+    if(Input.take('KeyH') && !this.healT){
+      const slot=this.slots.findIndex(item=>item?.kind==='heal' &&
+        (item.type==='med'?this.hp:this.shield)<100);
+      if(slot>=0){
+        const previous=this.sel;
+        this.sel=slot;
+        this.useHeal();
+        this.sel=previous;
+      } else G.toast('Sem cura disponível',1);
+    }
     // modo / seleção
     if (Input.take('KeyQ')) this.buildMode = !this.buildMode;
     for (const [code, kind] of [['KeyZ', 'wall'], ['KeyX', 'ramp'], ['KeyC', 'floor'], ['KeyV', 'roof']]) if (Input.take(code)) { this.buildMode = true; this.buildKind = kind; }
@@ -877,9 +1054,23 @@ class Player extends Actor {
       if (w) {
         if (Input.take('KeyR')) w.startReload(this);
         const want = w.def.auto ? Input.mouse : Input.clicked;
-        if (want) { if (w.mag <= 0) w.startReload(this); else if (w.fire(this, camera.position, camDir(), (this.hSpeed > 1 ? 1.6 : 1) * (this.crouch ? 0.6 : 1))) { this.pitch += 0.0035 + w.def.spread * 0.1; } }
+        if (want) { if (w.mag <= 0) w.startReload(this); else if (w.fire(this, camera.position, camDir(), (this.aiming ? .62 : this.hSpeed > 1 ? 1.6 : 1) * (this.crouch ? 0.6 : 1))) { this.pitch += 0.0035 + w.def.spread * 0.1; } }
       } else if (s && s.kind === 'pick') { if ((Input.mouse || Input.clicked) && this.swing <= 0) { this.swing = 0.35; G.melee(this, fw); } }
       else if (s && s.kind === 'heal' && Input.clicked) this.useHeal();
+    }
+    if(Input.take('KeyJ') && !this.buildMode && this.sel>0 && this.healT<=0){
+      const item=this.slots[this.sel];
+      if(item){
+        const w=item.weapon;
+        const drop=w ? {kind:'weapon', type:w.type, rarity:w.rarity, mag:w.mag}
+                     : {kind:'heal', type:item.type};
+        G.spawnLootAt(drop,this.pos.clone().add(new V3(0,.15,0)));
+        if(w || --item.count===0){
+          this.slots[this.sel]=null;
+          this.sel=0;
+        }
+        G.toast('Item solto',1);
+      }
     }
     // interação (E)
     const near = G.nearestInteract(this.pos, 3.2);
@@ -1112,6 +1303,12 @@ class HUD {
       const [ax, ay] = m(G.bus.start.x, G.bus.start.z), [bx, by] = m(G.bus.end.x, G.bus.end.z), [px, py] = m(G.bus.pos.x, G.bus.pos.z);
       c.strokeStyle = '#ffd23f'; c.setLineDash([3, 3]); c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, by); c.stroke(); c.setLineDash([]); c.fillStyle = '#ffd23f'; c.fillRect(px - 3, py - 3, 6, 6);
     }
+    if(P.marker){
+      const [mx,my]=m(P.marker.x,P.marker.z);
+      c.beginPath(); c.arc(mx,my,5,0,TAU);
+      c.fillStyle='#ffcf34'; c.fill();
+      c.strokeStyle='#392c19'; c.stroke();
+    }
     const [px, py] = m(P.pos.x, P.pos.z), fw = P.fwd(); const ang = Math.atan2(fw.z, fw.x);
     c.save(); c.translate(px, py); c.rotate(ang); c.fillStyle = '#ff4040'; c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(7, 0); c.lineTo(-5, 5); c.lineTo(-3, 0); c.lineTo(-5, -5); c.closePath(); c.fill(); c.stroke(); c.restore();
   }
@@ -1127,7 +1324,18 @@ const Input = {
   // tecla virtual, usada pelos botões de toque
   vkey(code, down) { if (down) { if (!this.keys[code]) this.pressed[code] = true; this.keys[code] = true; } else this.keys[code] = false; },
 };
+function resetInput(){
+  Object.assign(Input,{keys:{},pressed:{},right:false,mouse:false,clicked:false,wheel:0});
+  Touch.reset();
+  document.querySelectorAll('#tc .on').forEach(b=>b.classList.remove('on'));
+}
+addEventListener('blur',resetInput);
+addEventListener('mousedown',e=>{
+  if(e.button===2 && Input.locked) Input.right=true;
+});
+addEventListener('mouseup',e=>{if(e.button===2) Input.right=false;});
 addEventListener('keydown', (e) => {
+  if(G.state!=='play' || (!DEBUG && !TOUCH && !Input.locked) || e.repeat) return;
   if (G.state === 'play') { if (['Space', 'ControlLeft', 'Tab', 'KeyW', 'KeyS'].includes(e.code) || /^Digit/.test(e.code)) e.preventDefault(); }
   if (!Input.keys[e.code]) Input.pressed[e.code] = true; Input.keys[e.code] = true;
 });
@@ -1140,7 +1348,7 @@ addEventListener('mousemove', (e) => {
   if (!Input.locked || G.state !== 'play') return;
   const P = G.player; P.yaw -= e.movementX * 0.0022; P.pitch = clamp(P.pitch - e.movementY * 0.0022, -1.35, 1.35);
 });
-document.addEventListener('pointerlockchange', () => { Input.locked = document.pointerLockElement === canvas; G.syncPause(); });
+document.addEventListener('pointerlockchange', () => { Input.locked = document.pointerLockElement === canvas; resetInput(); G.syncPause(); });
 const lock = () => { if (TOUCH) return; try { canvas.requestPointerLock(); } catch (e) { /* sem suporte */ } };
 // tela cheia e trava em paisagem quando o aparelho deixa (Android); o iPhone ignora e mostra o aviso de girar
 const fullscreen = () => {
@@ -1155,7 +1363,7 @@ const fullscreen = () => {
 //  Metade esquerda: joystick que nasce onde o dedo toca. Metade direita: arrastar mira.
 //  ATIRAR atira e também mira enquanto o dedo arrasta. ?touch=1 força o modo no computador.
 // =====================================================================================
-const TOUCH = /touch=1/.test(location.search) || (matchMedia('(pointer: coarse)').matches && navigator.maxTouchPoints > 0);
+
 const portrait = () => TOUCH && innerHeight > innerWidth;
 const Touch = {
   joyId: null, jx: 0, jy: 0, looks: new Map(), R: 55, SENS: 0.0052,
@@ -1175,7 +1383,7 @@ const Touch = {
     addEventListener('pointerup', (e) => this.up(e)); addEventListener('pointercancel', (e) => this.up(e));
     // botões com tecla: apertar = tecla para baixo, soltar = tecla para cima
     for (const b of document.querySelectorAll('#tc [data-key]')) {
-      b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); Input.vkey(b.dataset.key, true); b.classList.add('on'); });
+      b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); b.setPointerCapture(e.pointerId); Input.vkey(b.dataset.key, true); b.classList.add('on'); });
       const off = () => { Input.vkey(b.dataset.key, false); b.classList.remove('on'); };
       b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('pointerleave', off);
     }
@@ -1234,7 +1442,7 @@ const Touch = {
     $('tc').hidden = !play; $('rotate').hidden = !portrait();
     if (!play) return;
     const ground = P.mode === 'ground';
-    $('tJump').textContent = P.mode === 'bus' ? 'SALTAR' : 'PULAR';
+    $('tJump').textContent = P.mode === 'bus' ? 'SALTAR' : P.mode==='air' ? 'ABRIR' : 'PULAR';
     for (const id of ['tFire', 'tCrouch', 'tReload', 'tUse', 'tBuild']) $(id).hidden = !ground;
     $('tFire').textContent = P.buildMode ? 'POR' : 'ATIRAR';
     $('tCrouch').classList.toggle('on', Input.crouchToggle);
@@ -1269,6 +1477,10 @@ const G = {
   },
   // ----- nova partida -----
   newMatch() {
+    resetInput();
+    camera.fov=72;
+    camera.updateProjectionMatrix();
+    this.hud.prompt='';
     build.clear(); resetNodes(); this.clearLoot(); this.storm.reset();
     for (const b of this.bots) scene.remove(b.mesh);
     this.bots = []; for (let i = 0; i < 15; i++) this.bots.push(new Bot(i));
@@ -1418,7 +1630,7 @@ const G = {
   },
   kill(t, k, cause) {
     t.alive = false; t.mesh.visible = false; t.hp = 0;
-    for (const s of t.slots) if (s && s.kind === 'weapon') this.spawnLootAt({ kind: 'weapon', type: s.weapon.type, rarity: s.weapon.rarity }, t.pos.clone().add(new V3(rand(-1.2, 1.2), 0.2, rand(-1.2, 1.2))));
+    for (const s of t.slots) if (s && s.kind === 'weapon') this.spawnLootAt({ kind: 'weapon', type: s.weapon.type, rarity: s.weapon.rarity, mag:s.weapon.mag }, t.pos.clone().add(new V3(rand(-1.2, 1.2), 0.2, rand(-1.2, 1.2))));
     for (const s of t.slots) if (s && s.kind === 'heal') this.spawnLootAt({ kind: 'heal', type: s.type }, t.pos.clone().add(new V3(rand(-1, 1), 0.2, rand(-1, 1))));
     FX.burst(t.pos.clone().add(new V3(0, 1, 0)), '#ffe27a', 12, 6, 1.4);
     const verb = { tempestade: 'foi consumido pela tempestade', afogamento: 'se afogou', queda: 'caiu de muito alto' };
@@ -1446,6 +1658,13 @@ const G = {
     let head = new V3(P.pos.x, P.pos.y + (P.crouch ? 1.35 : 1.65), P.pos.z), back = 3.4, side = 0.9, up = 0.3;
     if (P.mode === 'bus') { head.copy(this.bus.pos).y += 3; back = 22; side = 0; up = 3; }
     else if (P.mode === 'air') { back = 8; side = 0; up = 1.2; }
+    if(P.mode==='ground'){
+      side*=P.shoulder;
+      if(P.aiming){back=1.85; side*=.72; up=.13;}
+    }
+    const targetFov=P.aiming?48:P.dash?81:72;
+    camera.fov+=(targetFov-camera.fov)*(1-Math.exp(-14*dt));
+    camera.updateProjectionMatrix();
     const des = head.clone().addScaledVector(f, -back).addScaledVector(r, side); des.y += up;
     const dv = des.clone().sub(head), len = dv.length(); dv.normalize(); let ok = len;
     for (let s = 0.4; s <= len; s += 0.4) { const p = head.clone().addScaledVector(dv, s); if (p.y < terrainH(p.x, p.z) + 0.35 || world.inSolid(p)) { ok = Math.max(0.4, s - 0.5); break; } }
@@ -1474,7 +1693,9 @@ const G = {
       this.player.syncMesh(dt);
       if (this.player.alive) { const T = TOWNS.find((t) => Math.hypot(t.x - this.player.pos.x, t.z - this.player.pos.z) < t.ri); const n = T ? T.n : ''; if (n && n !== this.areaShown && this.player.mode === 'ground') this.toast(n, 2); this.areaShown = n; }
     } else if (this.state === 'over') { this.storm.update(dt); }
-    Input.clicked = false;
+    Input.clicked=false;
+    Input.pressed={};
+    Input.wheel=0;
     // brilho/rotação dos itens próximos
     const pp = this.player.pos;
     for (const l of this.loot) { const near = Math.abs(l.pos.x - pp.x) < 90 && Math.abs(l.pos.z - pp.z) < 90; l.mesh.visible = near; if (near) { l.mesh.rotation.y += dt * 1.6; l.mesh.position.y = l.pos.y + 0.15 + Math.sin(this.time * 2 + l.pos.x) * 0.1; } }
@@ -1489,6 +1710,12 @@ $('btnPlay').addEventListener('click', () => G.start());
 $('btnAgain').addEventListener('click', () => { G.newMatch(); lock(); fullscreen(); });
 $('pause').addEventListener('click', lock);
 G.init();
+scene.traverse(obj=>{
+  if(obj.isMesh && obj.material.isMeshLambertMaterial){
+    obj.castShadow=true;
+    obj.receiveShadow=true;
+  }
+});
 Touch.init();
 G.syncPause();
 if (DEBUG) { window.__ilha = G; window.__build = build; window.__world = world; window.__terrainH = terrainH; window.__Input = Input; window.__Touch = Touch; window.__WT = WDEF; }
@@ -1499,7 +1726,10 @@ function frame(now) {
   let dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (G.state === 'play' && !Input.locked && !DEBUG && !TOUCH) dt = 0;   // pausa sem pointer lock
   if (portrait()) dt = 0;                                                // celular em pé: pausa até girar
-  G.update(dt); Touch.sync(); renderer.render(scene, camera);
+  if(dt>0) G.update(dt);
+  Touch.sync();
+  updateLight(G.player,G.time);
+  renderer.render(scene,camera);
 }
 requestAnimationFrame(frame);
 if (DEBUG) window.__step = (n, dt = 1 / 60) => { for (let i = 0; i < n; i++) G.update(dt); };
