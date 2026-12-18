@@ -231,6 +231,9 @@ body.touch #menu .touch-help{max-width:630px;padding:7px 12px}
  body.touch #tFire{right:calc(var(--key) + 18px)}
  body.touch #squad{max-width:20vw;white-space:nowrap;overflow:hidden}
 }
+body.touch .launch{display:flex;align-items:center;gap:12px}
+body.touch #quality{display:block;background:#122f44ee;color:white;border:1px solid #ffffff88;border-radius:12px;padding:0 10px;font-weight:bold;font-size:13px;min-height:44px}
+#quality{display:none}
 </style>
 </head>
 <body>
@@ -243,7 +246,10 @@ body.touch #menu .touch-help{max-width:630px;padding:7px 12px}
     <button data-size="1">Solo</button><button data-size="2">Duplas</button><button data-size="4">Esquadrões</button>
   </div>
   <div id="modeHint" aria-live="polite"></div>
-  <button id="btnPlay">JOGAR</button>
+  <div class="launch"><button id="btnPlay">JOGAR</button>
+    <select id="quality" aria-label="Qualidade gráfica">
+      <option value="auto">Gráficos · Auto</option><option value="high">Gráficos · Alto</option><option value="low">Gráficos · Leve</option>
+    </select></div>
   <div class="help">
     <div><b>E</b> entrar / sair · <b>Espaço</b> frear</div>
     <div><b>Carro</b> Shift para usar turbo</div>
@@ -526,8 +532,18 @@ const world = new World();
 const TOUCH = /touch=1/.test(location.search) || (navigator.maxTouchPoints > 0 && (matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent)));
 const canvas = $('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: !TOUCH });
+let quality='auto',pixelBudget=920000,frames=0,elapsed=0;
+function tuneFrame(dt){
+  if(!TOUCH || quality!=='auto' || G.state!=='play' || dt<=0 || dt>.3) return;
+  elapsed+=dt; frames++;
+  if(elapsed<3) return;
+  const fps=frames/elapsed;
+  frames=elapsed=0;
+  const next=fps<26?Math.max(380000,pixelBudget-180000):fps>49?Math.min(1220000,pixelBudget+100000):pixelBudget;
+  if(next!==pixelBudget){pixelBudget=next;resizeGame();}
+}
 function resizeGame(){
-  const limit=TOUCH ? Math.min(1.5,Math.sqrt(650000/(innerWidth*innerHeight))) : 1.5;
+  const limit=TOUCH ? Math.min(quality==="high"?3:2,Math.sqrt(pixelBudget/(innerWidth*innerHeight))) : 1.5;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1,limit));
   renderer.setSize(innerWidth,innerHeight);
 }
@@ -537,14 +553,24 @@ scene.background = new THREE.Color('#8fd3ff');
 scene.fog = new THREE.Fog('#bfe6ff', 170, 560);
 const camera = new THREE.PerspectiveCamera(72, innerWidth / innerHeight, 0.1, 900);
 camera.rotation.order = 'YXZ';
-scene.add(new THREE.HemisphereLight(0xffffff, 0xada17f, 0.78));
-const sun = new THREE.DirectionalLight(0xffe1b5, 1.12); sun.position.set(120, 220, 70); scene.add(sun);
+scene.add(TOUCH?new THREE.HemisphereLight(0xc6e3ff,0xc7aa8e,.68):new THREE.HemisphereLight(0xffffff, 0xada17f, 0.78));
+if(TOUCH) scene.fog=new THREE.Fog('#c3ddec',87,445);
+const sun = new THREE.DirectionalLight(0xffe1b5, 1.12); if(TOUCH){sun.intensity=.84;sun.color.set(0xffebd1);} sun.position.set(120, 220, 70); scene.add(sun);
 addEventListener('resize', () => { resizeGame(); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
 
 renderer.shadowMap.enabled = !TOUCH;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 sun.castShadow = true;
-sun.shadow.mapSize.set(1536, 1536);
+sun.shadow.mapSize.setScalar(TOUCH?1024:1536);
+$('quality').onchange=event=>{
+  if(!TOUCH) return;
+  quality=event.target.value;
+  pixelBudget={low:420000,auto:920000,high:1750000}[quality];
+  frames=elapsed=0;
+  renderer.shadowMap.enabled=quality==='high';
+  scene.traverse(obj=>{if(obj.isMesh && obj.material) obj.material.needsUpdate=true;});
+  resizeGame();
+};
 Object.assign(sun.shadow.camera, {left:-42, right:42, top:42, bottom:-42, near:1, far:380});
 sun.shadow.camera.updateProjectionMatrix();
 sun.shadow.bias = -0.00025;
@@ -568,6 +594,51 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(750, 40, 24), new THREE.Shad
     }`
 }));
 scene.add(sky);
+// Texturas procedurais próprias. A geração não consome o sorteio do mapa.
+function islandNoise(){
+  let seed=9387;
+  const size=256, pixels=new Uint8Array(size*size*4);
+  for(let scale=8;scale<=256;scale*=2){
+    const grid=new Float32Array(scale*scale);
+    for(let i=0;i<grid.length;i++) grid[i]=(seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296;
+    const at=(x,y)=>grid[(y%scale)*scale+x%scale];
+    for(let y=0;y<size;y++) for(let x=0;x<size;x++){
+      const u=x*scale/size,v=y*scale/size,a=u|0,b=v|0,k=(y*size+x)*4;
+      const t=smooth(0,1,u-a),n=lerp(lerp(at(a,b),at(a+1,b),t),lerp(at(a,b+1),at(a+1,b+1),t),smooth(0,1,v-b));
+      pixels[k]+=n*[104,67,40,23,13,8][Math.log2(scale)-3];
+      if(scale===32)pixels[k+1]=255*n;
+      if(scale===256)pixels[k+2]=255*n;
+      pixels[k+3]=255;
+    }
+  }
+  const map=new THREE.DataTexture(pixels,size,size);
+  map.wrapS=map.wrapT=THREE.RepeatWrapping;
+  map.generateMipmaps=true;map.minFilter=THREE.LinearMipmapLinearFilter;map.magFilter=THREE.LinearFilter;map.needsUpdate=true;
+  return map;
+}
+const detailMap=TOUCH?islandNoise():null;
+const breeze={value:0};
+if(TOUCH){
+  const mat=sky.material;
+  mat.uniforms={clouds:{value:detailMap},drift:breeze};
+  mat.fragmentShader=`varying vec3 ray;
+    uniform sampler2D clouds;
+    uniform float drift;
+    void main(){
+      vec3 d=normalize(ray);
+      float y=max(0.,d.y);
+      float light=max(dot(d,normalize(vec3(120.,220.,70.))),0.);
+      vec3 color=mix(vec3(.93,.91,.83),vec3(.09,.45,.82),smoothstep(-.03,.55,y));
+      vec2 uv=d.xz/(y+.09)*.115+vec2(drift*.001,0.);
+      float noise=texture2D(clouds,uv).r*.79+texture2D(clouds,uv*3.31).r*.21;
+      float cover=smoothstep(.49,.64,noise)*smoothstep(.0,.17,y);
+      vec3 cloud=mix(vec3(.76,.83,.89),vec3(1.,.99,.94),smoothstep(.49,.66,noise));
+      color=mix(color,cloud,cover*.93);
+      color+=vec3(1.,.77,.43)*(.38*pow(light,18.)+1.5*pow(light,1200.));
+      gl_FragColor=vec4(color,1.);
+    }`;
+}
+
 
 function grain(repeat, contrast) {
   const data = new Uint8Array(256*256*4);
@@ -587,8 +658,9 @@ function grain(repeat, contrast) {
 }
 const oceanTime={value:0};
 function updateLight(player, time) {
+  if(TOUCH){G.storm.mesh.visible=G.state!=='menu';meadowUpdate();}
   sky.position.copy(camera.position);
-  oceanTime.value=time;
+  oceanTime.value=time; breeze.value=time;
   const focus=sun.target.position;
   if(player.mode==='ground' && player.alive && G.state==='play'){
     focus.set(Math.round(player.pos.x/4)*4,player.pos.y,Math.round(player.pos.z/4)*4);
@@ -603,6 +675,74 @@ const BM = (c, o = {}) => new THREE.MeshBasicMaterial(Object.assign({ color: c }
 const stat = (m) => { m.updateMatrix(); m.matrixAutoUpdate = false; return m; };
 
 // terreno com cores por altura (flat shading = visual low-poly)
+// Nove setores reutilizáveis seguem a câmera. A altura usa os triângulos visíveis da ilha.
+let meadowUpdate=()=>{};
+function prepareMeadow(vertices){
+  const tiles=new Map(),size=20;
+  const material=new THREE.ShaderMaterial({
+    side:THREE.DoubleSide,vertexColors:true,uniforms:{tick:breeze},
+    vertexShader:`varying vec3 shade;
+      uniform float tick;
+      void main(){
+        vec3 p=position;
+        float fade=1.-smoothstep(11.,20.,distance(p,cameraPosition));
+        p.y-=uv.y*(1.-fade);
+        p.x+=uv.y*fade*.28*sin(p.z*.8+p.x*.53+tick*2.6);
+        shade=color;
+        gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+      }`,
+    fragmentShader:`varying vec3 shade;
+      void main(){gl_FragColor=vec4(shade,1.);}`
+  });
+  function heightAt(x,z){
+    const u=(x/MAP+.5)*400,v=(z/MAP+.5)*400;
+    const i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,k=i+j*401;
+    const h=vertices.getY(k+1),l=vertices.getY(k+401);
+    return a+b<1?vertices.getY(k)*(1-a-b)+a*h+b*l:vertices.getY(k+402)*(a+b-1)+(1-a)*l+(1-b)*h;
+  }
+  function tile(i,j){
+    let seed=(i*7963+j*9377+23119)|0;
+    const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+    const pos=[],colors=[],uv=[];
+    for(let k=0;k<230;k++){
+      const x=(i+random())*size,z=(j+random())*size;
+      if(Math.abs(x)>430||Math.abs(z)>430||roadDistance(x,z)<8)continue;
+      const y=heightAt(x,z);
+      if(y<2.15||y>16||houses.some(h=>Math.abs(x-h.x)<h.w*.5+1 && Math.abs(z-h.z)<h.d*.5+1))continue;
+      const dry=random(),length=.12+random()*.25;
+      for(let blade=0;blade<6;blade++){
+        const angle=blade*2.4,dx=Math.cos(angle),dz=Math.sin(angle);
+        const a=x+dx*.09,b=z+dz*.09,w=.026+random()*.036,h=length*(.6+.6*random());
+        pos.push(a-dz*w,y-.035,b+dx*w,a+dz*w,y-.035,b-dx*w,a+dx*h*.67,y+h,b+dz*h*.67);
+        uv.push(0,0,1,0,.5,h+.035);
+        colors.push(.14,.29,.09,.19,.32,.11,.43+.32*dry,.68+.12*dry,.23+.11*dry);
+      }
+    }
+    const geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+    geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+    geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+    const mesh=new THREE.Mesh(geo,material);
+    scene.add(mesh);return mesh;
+  }
+  let lastKey='';
+  meadowUpdate=()=>{
+    const {x,y,z}=camera.position,i=Math.floor(x/size),j=Math.floor(z/size);
+    const key=quality==='low'||y>34||G.state==='menu'?'':i+','+j;
+    if(key===lastKey)return;
+    lastKey=key;
+    const keep=new Set();
+    if(key) for(let a=i-1;a<=i+1;a++) for(let b=j-1;b<=j+1;b++){
+      const tag=a+','+b;
+      keep.add(tag);
+      if(!tiles.has(tag))tiles.set(tag,tile(a,b));
+    }
+    for(const [tag,mesh] of tiles) if(!keep.has(tag)){
+      tiles.delete(tag);scene.remove(mesh);mesh.geometry.dispose();
+    }
+  };
+}
+
 (function buildTerrain() {
   const geo = new THREE.PlaneGeometry(MAP, MAP, 400, 400); geo.rotateX(-Math.PI / 2);
   const p = geo.attributes.position, col = new Float32Array(p.count * 3), c = new THREE.Color();
@@ -617,6 +757,26 @@ const stat = (m) => { m.updateMatrix(); m.matrixAutoUpdate = false; return m; };
   const land=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({
     vertexColors:true, map:grain(45,76), roughness:.94
   }));
+  if(TOUCH){
+    prepareMeadow(p);
+    land.material.onBeforeCompile=shader=>{
+      shader.uniforms.grass={value:detailMap};
+      shader.vertexShader='varying vec3 soilPos;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nsoilPos=position;');
+      shader.fragmentShader='varying vec3 soilPos; uniform sampler2D grass;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+        #include <color_fragment>
+        vec2 uvLand=soilPos.xz;
+        vec3 fine=texture2D(grass,uvLand*.082).rgb;
+        float patchTone=texture2D(grass,uvLand*.008).r;
+        float beach=1.-smoothstep(1.05,2.45,soilPos.y+fine.r*.52+patchTone*.45);
+        vec3 meadow=mix(vec3(.145,.345,.20),vec3(.61,.72,.29),smoothstep(.26,.77,patchTone*.72+fine.r*.28));
+        vec3 sand=mix(vec3(.58,.465,.30),vec3(.91,.81,.59),smoothstep(.38,.88,soilPos.y+.19*fine.g));
+        vec3 groundColor=mix(meadow,sand,beach);
+        groundColor=mix(vec3(.09,.38,.38),groundColor,smoothstep(-1.,.44,soilPos.y));
+        diffuseColor.rgb=mix(groundColor,diffuseColor.rgb,smoothstep(14.,19.,soilPos.y));
+        diffuseColor.rgb*=.78+.21*fine.r+.11*fine.g+.10*fine.b;
+      `);
+    };
+  }
   land.receiveShadow=true;
   scene.add(land);
   const water=new THREE.Mesh(new THREE.PlaneGeometry(1400,1400),new THREE.ShaderMaterial({
@@ -641,13 +801,50 @@ const stat = (m) => { m.updateMatrix(); m.matrixAutoUpdate = false; return m; };
         gl_FragColor=vec4(color,.79+.19*f);
       }`
   }));
+  if(TOUCH){
+    // Altura do mesmo terreno triangulado, com o eixo Z crescente.
+    const field=new Uint8Array(p.count*4);
+    for(let i=0;i<p.count;i++){
+      field[4*i]=Math.round(clamp((p.getY(i)+5)/12,0,1)*255);
+      field[4*i+3]=255;
+    }
+    const depth=new THREE.DataTexture(field,401,401);
+    depth.minFilter=depth.magFilter=THREE.LinearFilter; depth.needsUpdate=true;
+    const mat=water.material;
+    mat.uniforms.floorHeight={value:depth};
+    mat.uniforms.detail={value:detailMap};
+    mat.fragmentShader=`varying vec3 point;
+      uniform float time;
+      uniform sampler2D floorHeight,detail;
+      void main(){
+        vec2 p=point.xz;
+        float dist=length(cameraPosition-point);
+        float h=5.4-12.*texture2D(floorHeight,(p/960.*400.+200.5)/401.).r;
+        vec2 a=texture2D(detail,p*.023+time*vec2(.006,-.009)).rg;
+        vec2 b=texture2D(detail,p.yx*.041+time*vec2(-.012,.005)).gr;
+        vec2 smallWaves=texture2D(detail,p*vec2(.105,.21)+vec2(.014,.024)*time).rg;
+        vec2 slope=(a+b-1.)*mix(.13,.036,smoothstep(8.,100.,dist))+(smallWaves-.5)*.21*(1.-smoothstep(6.,70.,dist));
+        vec3 n=normalize(vec3(slope.x,1.,slope.y)),v=normalize(cameraPosition-point);
+        float fres=pow(1.-clamp(dot(n,v),0.,1.),4.);
+        vec3 r=reflect(-v,n);
+        float glint=pow(max(dot(r,normalize(vec3(120.,220.,70.))),0.),115.);
+        vec3 sea=mix(vec3(.23,.81,.74),vec3(.015,.34,.48),smoothstep(.1,4.7,h+.38*a.r));
+        vec3 reflection=mix(vec3(.89,.95,.98),vec3(.24,.61,.84),smoothstep(.0,.58,r.y));
+        vec3 color=mix(sea,reflection,.09+.76*fres)+.06*(a.r+b.r-1.)+.065*(smallWaves.g-.5)+glint;
+        float edge=h+.23*(a.g+b.r-1.)+.065*sin(time*1.7+p.x*.42);
+        float foam=(1.-smoothstep(.02,.32,edge))*smoothstep(.27,.63,b.r);
+        color=mix(color,vec3(.94,1.,.965),foam);
+        color=mix(color,vec3(.84,.9,.94),smoothstep(130.,490.,dist));
+        gl_FragColor=vec4(color,mix(.48,.95,smoothstep(-.1,1.7,h))+.32*fres+.48*foam);
+      }`;
+  }
   water.rotation.x = -Math.PI / 2; water.position.y = WATER_Y; scene.add(water);
   // nuvens decorativas
   const cm = BM('#ffffff', { transparent: true, opacity: 0.9, fog: false });
   for (let i = 0; i < 16; i++) {
     const g = new THREE.Group();
     for (let k = 0; k < 4; k++) { const s = new THREE.Mesh(new THREE.SphereGeometry(rand(10, 18), 8, 6), cm); s.position.set(k * 14 - 20, rand(-2, 3), rand(-6, 6)); s.scale.y = 0.5; g.add(s); }
-    g.position.set(rand(-420, 420), rand(170, 230), rand(-420, 420)); scene.add(g);
+    g.position.set(rand(-420, 420), rand(170, 230), rand(-420, 420)); if(!TOUCH) scene.add(g);
   }
 })();
 
@@ -1657,6 +1854,15 @@ leafGeo.computeVertexNormals();
 const iTrunk = new THREE.InstancedMesh(trunkGeo, new THREE.MeshLambertMaterial({ color: '#8a5a2b' }), treeCount);
 const iLeaf = new THREE.InstancedMesh(leafGeo, new THREE.MeshLambertMaterial({ color: '#ffffff', flatShading: true }), treeCount);
 const iRock = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), new THREE.MeshLambertMaterial({ color: '#ffffff', flatShading: true }), rockCount);
+if(TOUCH){
+  const tint=[];
+  for(let i=0;i<crown.count;i++){
+    const t=smooth(2.2,7.2,crown.getY(i));
+    tint.push(.42+.66*t,.61+.46*t,.69+.2*t);
+  }
+  leafGeo.setAttribute('color',new THREE.Float32BufferAttribute(tint,3));
+  iLeaf.material.vertexColors=true;
+}
 iLeaf.material.flatShading=false;
 iLeaf.material.map=grain(6,85);
 iRock.material.map=grain(3,90);
@@ -4097,6 +4303,7 @@ if (DEBUG) { window.__houses=houses; window.__towns=TOWNS; window.__cars=cars; w
 let last = performance.now();
 function frame(now) {
   requestAnimationFrame(frame);
+  if(!Touch.paused && !portrait() && !document.hidden) tuneFrame((now-last)/1000);
   let dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (G.state === 'play' && !Input.locked && !DEBUG && !TOUCH) dt = 0;   // pausa sem pointer lock
   if (portrait() || Touch.paused) dt = 0;                                                // celular em pé: pausa até girar
