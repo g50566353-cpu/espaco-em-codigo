@@ -569,6 +569,7 @@ reference:
 commands_verified: none
 next_actor: review
 use_evidence:
+  - 2026-12-18 used — recurred after a second compaction on a video task, the task-list call and a paid-flow status poll came before the scan
 escalated:
 ---
 # 0027-steering-zero-distance-nan.md

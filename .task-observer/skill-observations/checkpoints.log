@@ -244,3 +244,5 @@
 2026-12-18 14:23 loaded video-espaco — 9 open observations
 2026-12-18 14:26 [espaco-em-codigo] session-start scan: files=27 parsed=27 principles=0
 2026-12-18 15:14 [espaco-em-codigo] video e_se_voassemos entregue: none logged; recorrência do protocolo pós-compactação registrada na observação 0026; sem correção do usuário nesta tarefa
+2026-12-18 15:38 [espaco-em-codigo] session-start scan: files=27 parsed=27 principles=0
+2026-12-18 15:38:22 [ilha-zero] none logged — tarefa Ilha Zero entregue (commit 5f00c01); sem correção do usuário; incidente: protocolo de início rodou tarde após compactação (já registrado na observação 0026)
