@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>Ilha Zero</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none}
-html,body{width:100%;height:100%;overflow:hidden;background:#79c9f2;font-family:'Trebuchet MS','Segoe UI',Arial,sans-serif;color:#fff}
+html,body{width:100%;height:100%;overflow:hidden;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;background:#79c9f2;font-family:'Trebuchet MS','Segoe UI',Arial,sans-serif;color:#fff}
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 .screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,rgba(255,190,70,.35),rgba(15,25,70,.88));z-index:20;text-align:center;padding:20px}
 .screen[hidden],#hud[hidden],#pause[hidden]{display:none}
@@ -50,6 +52,56 @@ button:hover{filter:brightness(1.1)}button:active{transform:translateY(4px);box-
 #dmg{position:absolute;inset:0;box-shadow:inset 0 0 120px 30px rgba(255,0,0,.75);opacity:0;transition:opacity .35s}
 #storm-fx{position:absolute;inset:0;background:radial-gradient(circle,rgba(150,40,255,0) 30%,rgba(150,40,255,.5) 100%);opacity:0;transition:opacity .4s}
 #pause{position:fixed;inset:0;z-index:15;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;cursor:pointer}
+
+/* ---------- controles de toque (celular e tablet) ---------- */
+#tc{position:fixed;inset:0;z-index:12;pointer-events:none}
+#tc[hidden],#tbuild[hidden],#rotate[hidden],.touch-help[hidden],.tb[hidden]{display:none}
+body .tb{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;background:rgba(0,0,0,.38);border:2px solid rgba(255,255,255,.75);color:#fff;font-weight:900;font-size:10px;letter-spacing:0;display:flex;align-items:center;justify-content:center;text-align:center;line-height:13px;padding:0;box-shadow:none;text-shadow:0 1px 2px #000}
+body .tb.on,body .tb:active{background:rgba(255,210,60,.55);transform:none;box-shadow:none}
+body #tFire{width:88px;height:88px;right:calc(100px + env(safe-area-inset-right));bottom:84px;font-size:13px;background:rgba(220,40,40,.5)}
+#tJump{width:66px;height:66px;right:calc(22px + env(safe-area-inset-right));bottom:64px}
+#tCrouch{width:50px;height:50px;right:calc(30px + env(safe-area-inset-right));bottom:142px}
+#tUse{width:50px;height:50px;right:calc(86px + env(safe-area-inset-right));bottom:184px;background:rgba(40,160,60,.55)}
+#tReload{width:46px;height:46px;right:calc(144px + env(safe-area-inset-right));bottom:184px}
+#tBuild{width:50px;height:50px;right:calc(196px + env(safe-area-inset-right));bottom:94px}
+#tbuild{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);display:flex;flex-direction:row;gap:6px;pointer-events:none}
+#tbuild .tb{position:static;width:56px;height:34px;border-radius:10px;font-size:11px}
+#tbuild .tb.sel{background:rgba(255,210,60,.6);border-color:#ffd23f}
+#joy{position:fixed;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;border:3px solid rgba(255,255,255,.55);background:rgba(0,0,0,.18);z-index:11;pointer-events:none}
+#joy i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.7)}
+#rotate{position:fixed;inset:0;z-index:40;background:#14204a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-size:24px;font-weight:900;text-align:center;padding:30px}
+#rotate b{font-size:70px;display:block;animation:gira 1.6s ease-in-out infinite}
+@keyframes gira{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+.touch-help{margin-top:18px;font-size:15px;background:rgba(0,0,0,.35);padding:12px 18px;border-radius:12px;line-height:22px}
+.touch-help b{color:#ffd23f}
+/* HUD menor quando o aparelho é de toque */
+body.touch #minimap{width:104px;height:104px;top:8px;left:calc(8px + env(safe-area-inset-left))}
+body.touch #topr{top:8px;right:calc(8px + env(safe-area-inset-right))}
+body.touch .pill{font-size:14px;padding:4px 10px}
+body.touch #stormbox{top:40px;right:calc(8px + env(safe-area-inset-right));font-size:12px;padding:4px 10px}
+body.touch #feed{top:84px;right:calc(8px + env(safe-area-inset-right));font-size:11px}
+body.touch #toast{font-size:20px;top:12%}
+body.touch #prompt{font-size:14px;top:30%}
+body.touch #bottom{bottom:6px;gap:4px}
+body.touch .bar{width:220px;height:14px}
+body.touch .bar span{font-size:11px;line-height:11px}
+body.touch #slots{pointer-events:auto;gap:5px}
+body.touch .slot{width:58px;height:44px;font-size:10px;line-height:11px}
+body.touch .slot small{font-size:9px}
+body.touch .slot em{font-size:12px}
+body.touch #mats{right:auto;left:calc(120px + env(safe-area-inset-left));top:8px;bottom:auto;flex-direction:row;gap:4px;pointer-events:auto}
+body.touch #mats div{font-size:12px;padding:3px 8px}
+body.touch #ammo{left:calc(12px + env(safe-area-inset-left));top:120px;bottom:auto;font-size:22px}
+body.touch #ammo small{font-size:11px}
+body.touch #mode{left:calc(12px + env(safe-area-inset-left));top:172px;bottom:auto;font-size:12px}
+body.touch h1{font-size:44px}
+body.touch h2{font-size:38px}
+body.touch .sub{font-size:15px;margin:8px 0 14px}
+body.touch button{font-size:20px;padding:10px 40px}
+body.touch .help{display:none}
+body.touch .tb{font-size:10px;padding:0}
+body.touch #tFire{font-size:13px}
+body.touch #tbuild .tb{font-size:11px}
 </style>
 </head>
 <body>
@@ -66,6 +118,7 @@ button:hover{filter:brightness(1.1)}button:active{transform:translateY(4px);box-
     <div><b>Q</b> modo combate/construção</div><div><b>Z X C V</b> parede, rampa, piso, telhado</div>
     <div><b>1–3 (construção)</b> madeira, pedra, metal</div><div><b>Picareta (slot 1)</b> coleta em árvores, pedras e carros</div>
   </div>
+  <div class="touch-help" hidden><b>Esquerda:</b> arraste para andar (empurre até o fim para correr) · <b>Direita:</b> arraste para mirar<br><b>ATIRAR</b> também mira enquanto você arrasta · toque nos slots e nos materiais para trocar</div>
 </div>
 
 <div id="hud" hidden>
@@ -94,6 +147,24 @@ button:hover{filter:brightness(1.1)}button:active{transform:translateY(4px);box-
   <button id="btnAgain">JOGAR DE NOVO</button>
 </div>
 <div id="pause" hidden>Clique para continuar</div>
+
+<!-- controles de toque: só aparecem em celular e tablet -->
+<div id="tc" hidden>
+  <button class="tb" id="tFire">ATIRAR</button>
+  <button class="tb" id="tJump" data-key="Space">PULAR</button>
+  <button class="tb" id="tCrouch">AGACHA</button>
+  <button class="tb" id="tReload" data-key="KeyR">RECAR</button>
+  <button class="tb" id="tUse" data-key="KeyE">PEGAR</button>
+  <button class="tb" id="tBuild" data-key="KeyQ">CONSTR</button>
+  <div id="tbuild" hidden>
+    <button class="tb" data-key="KeyZ" data-kind="wall">Parede</button>
+    <button class="tb" data-key="KeyX" data-kind="ramp">Rampa</button>
+    <button class="tb" data-key="KeyC" data-kind="floor">Piso</button>
+    <button class="tb" data-key="KeyV" data-kind="roof">Telhado</button>
+  </div>
+</div>
+<div id="joy" hidden><i></i></div>
+<div id="rotate" hidden><b>📱</b>Gire o celular para jogar deitado</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -768,10 +839,11 @@ class Player extends Actor {
   update(dt) {
     const k = Input.keys;
     this.tickWeapons(dt); this.tickHeal(dt);
-    this.crouchWanted = !!k.ControlLeft && this.mode === 'ground';
+    this.crouchWanted = (!!k.ControlLeft || Input.crouchToggle) && this.mode === 'ground';
     const sin = Math.sin(this.yaw), cos = Math.cos(this.yaw);
-    const f = (k.KeyW ? 1 : 0) - (k.KeyS ? 1 : 0), r = (k.KeyD ? 1 : 0) - (k.KeyA ? 1 : 0);
-    let vx = f * -sin + r * cos, vz = f * -cos + r * -sin; const len = Math.hypot(vx, vz); if (len > 0) { vx /= len; vz /= len; }
+    let f = (k.KeyW ? 1 : 0) - (k.KeyS ? 1 : 0), r = (k.KeyD ? 1 : 0) - (k.KeyA ? 1 : 0);
+    if (Input.joy.on) { f = Input.joy.f; r = Input.joy.r; }   // joystick de toque é analógico
+    let vx = f * -sin + r * cos, vz = f * -cos + r * -sin; const len = Math.hypot(vx, vz); if (len > 1) { vx /= len; vz /= len; }
     if (this.mode === 'bus') {
       this.pos.copy(G.bus.pos);
       if (Input.take('Space') || G.bus.p >= 0.985) { this.mode = 'air'; this.pos.copy(G.bus.pos); this.vy = -2; G.toast('Planando! Use WASD e escolha onde pousar', 3); Snd.tone(300, 0.3, 'sine', 0.2, 300); }
@@ -779,7 +851,7 @@ class Player extends Actor {
     }
     if (this.mode === 'air') { this.fall(dt, vx * 17, vz * 17); Input.take('Space'); return; }
     // ----- no chão -----
-    const sprint = k.ShiftLeft && f > 0 && !this.crouch;
+    const sprint = (k.ShiftLeft || Input.joy.sprint) && f > 0 && !this.crouch;
     let sp = this.crouch ? 2.8 : sprint ? 9.2 : 6.4; if (this.inWater) sp *= 0.55;
     if (Input.take('Space')) this.jump();
     this.physics(dt, vx * sp, vz * sp);
@@ -1017,7 +1089,7 @@ class HUD {
     this.set('ammo', P.buildMode ? '' : w ? (w.reload > 0 ? 'RECARREGANDO…' : `${w.mag} / ${P.ammo[w.def.ammo]}`) : P.healT > 0 ? 'Curando…' : '', 'innerHTML');
     const md = $('mode'); md.hidden = P.mode !== 'ground';
     this.set('mode', P.buildMode ? `CONSTRUÇÃO: ${{ wall: 'Parede', ramp: 'Rampa', floor: 'Piso', roof: 'Telhado' }[P.buildKind]} (${MAT_INFO[P.buildMat].name}, 10)` : 'COMBATE (Q: construir)');
-    const pr = $('prompt'); pr.hidden = !this.prompt; this.set('prompt', this.prompt ? 'E: ' + this.prompt : '');
+    const pr = $('prompt'); pr.hidden = !this.prompt; this.set('prompt', this.prompt ? (TOUCH ? 'PEGAR: ' : 'E: ') + this.prompt : '');
     $('cross').style.display = P.mode === 'ground' ? '' : 'none';
     if (P.mode === 'bus' && !this.toastT) this.toast('Pressione ESPAÇO para pular do ônibus', 0.5);
     $('storm-fx').style.opacity = P.alive && P.mode === 'ground' && !S.inside(P.pos.x, P.pos.z) ? 1 : 0;
@@ -1046,13 +1118,16 @@ class HUD {
 const Input = {
   keys: {}, pressed: {}, mouse: false, clicked: false, wheel: 0, locked: false,
   take(c) { if (this.pressed[c]) { this.pressed[c] = false; return true; } return false; },
+  joy: { on: false, f: 0, r: 0, sprint: false }, crouchToggle: false,
+  // tecla virtual, usada pelos botões de toque
+  vkey(code, down) { if (down) { if (!this.keys[code]) this.pressed[code] = true; this.keys[code] = true; } else this.keys[code] = false; },
 };
 addEventListener('keydown', (e) => {
   if (G.state === 'play') { if (['Space', 'ControlLeft', 'Tab', 'KeyW', 'KeyS'].includes(e.code) || /^Digit/.test(e.code)) e.preventDefault(); }
   if (!Input.keys[e.code]) Input.pressed[e.code] = true; Input.keys[e.code] = true;
 });
 addEventListener('keyup', (e) => { Input.keys[e.code] = false; });
-addEventListener('mousedown', (e) => { if (e.button === 0 && G.state === 'play' && (Input.locked || DEBUG)) { Input.mouse = true; Input.clicked = true; Snd.init(); } });
+addEventListener('mousedown', (e) => { if (e.button === 0 && G.state === 'play' && (Input.locked || (DEBUG && !TOUCH))) { Input.mouse = true; Input.clicked = true; Snd.init(); } });
 addEventListener('mouseup', (e) => { if (e.button === 0) Input.mouse = false; });
 addEventListener('wheel', (e) => { Input.wheel += Math.sign(e.deltaY); }, { passive: true });
 addEventListener('contextmenu', (e) => e.preventDefault());
@@ -1061,7 +1136,109 @@ addEventListener('mousemove', (e) => {
   const P = G.player; P.yaw -= e.movementX * 0.0022; P.pitch = clamp(P.pitch - e.movementY * 0.0022, -1.35, 1.35);
 });
 document.addEventListener('pointerlockchange', () => { Input.locked = document.pointerLockElement === canvas; G.syncPause(); });
-const lock = () => { try { canvas.requestPointerLock(); } catch (e) { /* sem suporte */ } };
+const lock = () => { if (TOUCH) return; try { canvas.requestPointerLock(); } catch (e) { /* sem suporte */ } };
+// tela cheia e trava em paisagem quando o aparelho deixa (Android); o iPhone ignora e mostra o aviso de girar
+const fullscreen = () => {
+  if (!TOUCH) return;
+  const el = document.documentElement, rq = el.requestFullscreen || el.webkitRequestFullscreen;
+  try { const p = rq && rq.call(el); if (p && p.then) p.then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {})).catch(() => {}); } catch (e) { /* sem suporte */ }
+};
+
+
+// =====================================================================================
+//  CONTROLES DE TOQUE
+//  Metade esquerda: joystick que nasce onde o dedo toca. Metade direita: arrastar mira.
+//  ATIRAR atira e também mira enquanto o dedo arrasta. ?touch=1 força o modo no computador.
+// =====================================================================================
+const TOUCH = /touch=1/.test(location.search) || (matchMedia('(pointer: coarse)').matches && navigator.maxTouchPoints > 0);
+const portrait = () => TOUCH && innerHeight > innerWidth;
+const Touch = {
+  joyId: null, jx: 0, jy: 0, looks: new Map(), R: 55, SENS: 0.0052,
+  init() {
+    if (!TOUCH) return;
+    document.body.classList.add('touch');
+    document.querySelector('.touch-help').hidden = false;
+    // o iOS ignora user-scalable=no: bloqueia gesto de pinça e toque duplo à mão
+    for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(ev, (e) => e.preventDefault());
+    document.addEventListener('dblclick', (e) => e.preventDefault());
+    document.addEventListener('touchmove', (e) => { if (e.touches.length > 1 || G.state === 'play') e.preventDefault(); }, { passive: false });
+    // o áudio do iPhone só destrava no fim de um toque (touchend), não no touchstart
+    const unlock = () => { Snd.init(); if (Snd.ctx && Snd.ctx.state !== 'running') Snd.ctx.resume(); };
+    addEventListener('touchend', unlock, { passive: true }); addEventListener('click', unlock);
+    canvas.addEventListener('pointerdown', (e) => this.down(e));
+    addEventListener('pointermove', (e) => this.move(e));
+    addEventListener('pointerup', (e) => this.up(e)); addEventListener('pointercancel', (e) => this.up(e));
+    // botões com tecla: apertar = tecla para baixo, soltar = tecla para cima
+    for (const b of document.querySelectorAll('#tc [data-key]')) {
+      b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); Input.vkey(b.dataset.key, true); b.classList.add('on'); });
+      const off = () => { Input.vkey(b.dataset.key, false); b.classList.remove('on'); };
+      b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('pointerleave', off);
+    }
+    $('tCrouch').addEventListener('pointerdown', (e) => { e.preventDefault(); Input.crouchToggle = !Input.crouchToggle; });
+    // ATIRAR: segura para atirar e arrasta para mirar ao mesmo tempo
+    const fire = $('tFire');
+    fire.addEventListener('pointerdown', (e) => {
+      e.preventDefault(); e.stopPropagation(); Snd.init();
+      Input.mouse = true; Input.clicked = true; fire.classList.add('on');
+      this.looks.set(e.pointerId, { x: e.clientX, y: e.clientY, fire: true });
+      try { fire.setPointerCapture(e.pointerId); } catch (err) { /* sem captura */ }
+    });
+    // slots e materiais: toque escolhe
+    $('slots').addEventListener('pointerdown', (e) => {
+      const el = e.target.closest('.slot'); if (!el) return; e.preventDefault();
+      const i = [...$('slots').children].indexOf(el); const P = G.player;
+      if (P.buildMode) P.buildMode = false; P.sel = i;
+    });
+    $('mats').addEventListener('pointerdown', (e) => {
+      const el = e.target.closest('div[id^="m"]'); if (!el) return; e.preventDefault();
+      const P = G.player; P.buildMat = MATS[+el.id.slice(1)]; P.buildMode = true;
+    });
+  },
+  down(e) {
+    if (e.pointerType === 'mouse' || G.state !== 'play') return;
+    e.preventDefault();
+    if (e.clientX < innerWidth * 0.42 && this.joyId === null) {
+      this.joyId = e.pointerId; this.jx = e.clientX; this.jy = e.clientY;
+      const j = $('joy'); j.hidden = false; j.style.left = this.jx + 'px'; j.style.top = this.jy + 'px'; j.firstChild.style.transform = '';
+    } else this.looks.set(e.pointerId, { x: e.clientX, y: e.clientY, fire: false });
+  },
+  move(e) {
+    if (e.pointerId === this.joyId) {
+      let dx = e.clientX - this.jx, dy = e.clientY - this.jy; const d = Math.hypot(dx, dy);
+      if (d > this.R) { dx *= this.R / d; dy *= this.R / d; }
+      const m = Math.min(1, d / this.R), dead = m < 0.12;
+      Input.joy.on = true; Input.joy.r = dead ? 0 : dx / this.R; Input.joy.f = dead ? 0 : -dy / this.R;
+      Input.joy.sprint = m > 0.93 && Input.joy.f > 0.6;
+      $('joy').firstChild.style.transform = `translate(${dx}px,${dy}px)`;
+      return;
+    }
+    const L = this.looks.get(e.pointerId); if (!L || G.state !== 'play') return;
+    const P = G.player, dx = e.clientX - L.x, dy = e.clientY - L.y; L.x = e.clientX; L.y = e.clientY;
+    P.yaw -= dx * this.SENS; P.pitch = clamp(P.pitch - dy * this.SENS, -1.35, 1.35);
+  },
+  up(e) {
+    if (e.pointerId === this.joyId) { this.joyId = null; Object.assign(Input.joy, { on: false, f: 0, r: 0, sprint: false }); $('joy').hidden = true; }
+    const L = this.looks.get(e.pointerId);
+    if (L) { this.looks.delete(e.pointerId); if (L.fire) { Input.mouse = false; $('tFire').classList.remove('on'); } }
+  },
+  reset() { this.joyId = null; this.looks.clear(); Object.assign(Input.joy, { on: false, f: 0, r: 0, sprint: false }); Input.mouse = false; Input.crouchToggle = false; $('joy').hidden = true; for (const k of ['Space', 'KeyR', 'KeyE', 'KeyQ', 'KeyZ', 'KeyX', 'KeyC', 'KeyV']) Input.keys[k] = false; },
+  // estado visual dos botões, chamado a cada quadro
+  sync() {
+    if (!TOUCH) return;
+    const P = G.player, play = G.state === 'play' && P.alive;
+    $('tc').hidden = !play; $('rotate').hidden = !portrait();
+    if (!play) return;
+    const ground = P.mode === 'ground';
+    $('tJump').textContent = P.mode === 'bus' ? 'SALTAR' : 'PULAR';
+    for (const id of ['tFire', 'tCrouch', 'tReload', 'tUse', 'tBuild']) $(id).hidden = !ground;
+    $('tFire').textContent = P.buildMode ? 'POR' : 'ATIRAR';
+    $('tCrouch').classList.toggle('on', Input.crouchToggle);
+    $('tBuild').classList.toggle('on', P.buildMode);
+    $('tUse').style.opacity = G.hud.prompt ? 1 : 0.45;
+    $('tbuild').hidden = !(ground && P.buildMode);
+    for (const b of document.querySelectorAll('#tbuild [data-kind]')) b.classList.toggle('sel', b.dataset.kind === P.buildKind);
+  },
+};
 
 // =====================================================================================
 //  JOGO
@@ -1071,7 +1248,7 @@ const G = {
   actors() { return [this.player, ...this.bots]; },
   aliveCount() { return this.bots.filter((b) => b.alive).length + (this.player.alive ? 1 : 0); },
   toast(t, s) { this.hud.toast(t, s); },
-  syncPause() { $('pause').hidden = DEBUG || this.state !== 'play' || Input.locked; },
+  syncPause() { $('pause').hidden = DEBUG || TOUCH || this.state !== 'play' || Input.locked; },
 
   init() {
     this.player = new Player(); this.storm = new Storm(); this.hud = new HUD();
@@ -1099,9 +1276,9 @@ const G = {
     this.player.yaw = Math.atan2(-d.x, -d.z); this.player.pitch = -0.3;
     this.matchTime = 0; this.over = false; this.state = 'play'; this.killer = null;
     $('end').hidden = true; $('hud').hidden = false; $('menu').hidden = true; $('feed').innerHTML = '';
-    this.areaShown = ''; this.syncPause();
+    this.areaShown = ''; this.syncPause(); Touch.reset();
   },
-  start() { Snd.init(); this.newMatch(); lock(); },
+  start() { Snd.init(); this.newMatch(); lock(); fullscreen(); },
   // ----- loot -----
   clearLoot() { for (const l of this.loot) scene.remove(l.mesh); for (const c of this.chests) scene.remove(c.mesh); this.loot = []; this.chests = []; },
   lootMesh(it) {
@@ -1304,18 +1481,20 @@ const G = {
 
 // ---------- botões e ciclo ----------
 $('btnPlay').addEventListener('click', () => G.start());
-$('btnAgain').addEventListener('click', () => { G.newMatch(); lock(); });
+$('btnAgain').addEventListener('click', () => { G.newMatch(); lock(); fullscreen(); });
 $('pause').addEventListener('click', lock);
 G.init();
+Touch.init();
 G.syncPause();
-if (DEBUG) { window.__ilha = G; window.__build = build; window.__world = world; window.__terrainH = terrainH; window.__Input = Input; }
+if (DEBUG) { window.__ilha = G; window.__build = build; window.__world = world; window.__terrainH = terrainH; window.__Input = Input; window.__Touch = Touch; window.__WT = WDEF; }
 
 let last = performance.now();
 function frame(now) {
   requestAnimationFrame(frame);
   let dt = Math.min(0.05, (now - last) / 1000); last = now;
-  if (G.state === 'play' && !Input.locked && !DEBUG) dt = 0;   // pausa sem pointer lock
-  G.update(dt); renderer.render(scene, camera);
+  if (G.state === 'play' && !Input.locked && !DEBUG && !TOUCH) dt = 0;   // pausa sem pointer lock
+  if (portrait()) dt = 0;                                                // celular em pé: pausa até girar
+  G.update(dt); Touch.sync(); renderer.render(scene, camera);
 }
 requestAnimationFrame(frame);
 if (DEBUG) window.__step = (n, dt = 1 / 60) => { for (let i = 0; i < n; i++) G.update(dt); };
