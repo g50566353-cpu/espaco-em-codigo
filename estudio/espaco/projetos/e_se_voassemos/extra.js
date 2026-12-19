@@ -15,6 +15,7 @@
 import { kit } from '../como_aviao/hangar.js';
 import { CURVAS } from '../../camera.js';
 import { criarMascote } from '../mascote.js';
+import { PALAVRAS } from './palavras_tempo.js';
 
 export function montar({ THREE, scene, camera, tempo, registrar }) {
   const PI = Math.PI;
@@ -135,9 +136,26 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
   const rSetimo = rotulo('1/7 do peso', '#FFC94A', 0.26);
 
   // ---------- o mascote ----------
-  const S = 0.68;
+  const S = 0.8; // o mascote novo é mais baixo: a escala mantém a mesma altura na tela
   const m = criarMascote(THREE, kt, { chave: false });
   m.g.scale.setScalar(S); scene.add(m.g);
+  // uma luz suave que acompanha o rosto do mascote, para ele não ficar escuro contra o céu
+  const luzRosto = new THREE.PointLight(0xFFF1E0, 2.2, 5, 2); scene.add(luzRosto);
+  // ---------- a vida do mascote: boca na fala, piscadas e um balanço leve da cabeça ----------
+  // (usa PALAVRAS, de palavras_tempo.js: o começo e o fim de cada palavra da voz final)
+  const abertura = (t) => {
+    for (const [a, b] of PALAVRAS) {
+      if (t < a) return 0;
+      if (t <= b) { const u = (t - a) / Math.max(0.06, b - a); return Math.sin(Math.PI * Math.min(1, u)) * (0.65 + 0.35 * Math.abs(Math.sin(t * 21))); }
+    }
+    return 0;
+  };
+  const piscada = (t) => {
+    const per = 3.1, f = ((t + 0.7) % per) / per * per;
+    const k1 = f < 0.13 ? Math.sin(Math.PI * f / 0.13) : 0;
+    const g = ((t + 2.3) % 7.3); const k2 = g > 0.2 && g < 0.33 ? Math.sin(Math.PI * (g - 0.2) / 0.13) : 0; // às vezes, duas seguidas
+    return Math.max(k1, k2);
+  };
   const corBase = { pele: m.mats.pele.color.clone(), camisa: m.mats.camisa.color.clone(), calca: m.mats.calca.color.clone(), cabelo: m.mats.cabelo.color.clone() };
   const GELO = new THREE.Color('#D8EEFA');
   // a faixa do músculo do peito (pequena, no B2) e o brilho vermelho do "problema"
@@ -305,7 +323,7 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
   // ---------- a pose do mascote ----------
   const zero = () => {
     for (const p of [m.pernaE, m.pernaD, m.bracoE, m.bracoD, m.gCabeca]) p.rotation.set(0, 0, 0);
-    m.g.rotation.set(0, 0, 0); m.boca.scale.set(1, 1, 1);
+    m.g.rotation.set(0, 0, 0); m.boca.scale.set(1, 1, 1); m.bocas.bocaChoque.scale.set(1, 1, 1);
   };
   const bater = (abre, amp, freq, t) => { const a = abre + amp * Math.sin(t * freq * 2 * PI); m.bracoD.rotation.z = a; m.bracoE.rotation.z = -a; };
   // o voo do fim: sai do chão, para na frente da câmera e depois dá a volta
@@ -367,6 +385,20 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
 
       // ---------- o mascote: onde está e a pose ----------
       zero();
+      // expressões do mascote, ligadas às falas
+      const exJ = (a, b) => t >= tt[a] - 0.15 && t < tt[b] - 0.15;
+      let ex = 'feliz';
+      if (t < tt.problema - 0.15) ex = t >= tt.incrivel - 0.15 ? 'rindo' : 'feliz';
+      else if (t < tt.b1 - 0.15) ex = 'triste';
+      else if (exJ('bate', 'c1')) ex = 'bravo';
+      else if (exJ('pernas', 'c2')) ex = 'surpreso';
+      else if (exJ('c2', 'd1')) ex = 'rindo';
+      else if (exJ('cinq', 'e1')) ex = 'chocado';
+      else if (exJ('tita', 'e2')) ex = 'surpreso';
+      else if (t >= tt.voa - 0.15) ex = 'rindo';
+      m.expressao(ex);
+      if (!(t > tt.respirar - 0.2 && t < tt.e1)) m.falar(abertura(t));
+      m.piscar(piscada(t));
       let M = V(0, 0, 0);
       const noAviao = NO_AVIAO(t);
       const P = posAviao(t);
@@ -383,10 +415,9 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
         bater(abre, 0.08, 0.6, t);
         m.pernaE.rotation.x = 0.08 * Math.sin(t * 2); m.pernaD.rotation.x = -0.08 * Math.sin(t * 2);
         m.gCabeca.rotation.x = -0.12 * ease(t, tt.d2, tt.d2 + 0.6) * (1 - ease(t, tt.cinq - 0.2, tt.cinq + 0.2));
-        if (t > tt.respirar - 0.2) { const g = 0.5 + 0.5 * Math.sin((t - tt.respirar) * 9); m.boca.scale.set(0.8, 1 + 1.4 * g, 1); m.boca.rotation.z = 0; } else m.boca.rotation.z = PI;
+        if (t > tt.respirar - 0.2) { const g = 0.5 + 0.5 * Math.sin((t - tt.respirar) * 9); m.bocas.bocaChoque.scale.set(1, 0.7 + 0.7 * g, 1); }
         m.g.position.copy(M);
       } else {
-        m.boca.rotation.z = PI;
         // no chão (A, B, C1, E1, E2) e o voo do fim
         let pulo = 0;
         if (t < tt.problema) {
@@ -435,6 +466,8 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
         M.y += pulo;
         m.g.position.copy(M);
       }
+      m.gCabeca.rotation.z += 0.05 * Math.sin(t * 1.7); m.gCabeca.rotation.x += 0.05 * abertura(t);
+      luzRosto.position.copy(m.g.position).add(V(0.4, 1.7, 1.6));
       // cores do mascote: o gelo (D2) e as pernas acesas (C1)
       const kGelo = janela(t, tt.cinq - 0.1, tt.e1 - 0.05, 0.4, 0.05);
       m.mats.pele.color.copy(corBase.pele).lerp(GELO, 0.55 * kGelo); m.mats.camisa.color.copy(corBase.camisa).lerp(GELO, 0.35 * kGelo); m.mats.cabelo.color.copy(corBase.cabelo).lerp(GELO, 0.6 * kGelo);
@@ -510,7 +543,7 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
       bafo.forEach((s, i) => { const u = ((t * 0.8 + i / bafo.length) % 1); s.visible = kBafo > 0.01; s.position.set(M.x + 0.05, M.y + 1.47 + 0.2 * u, M.z + 0.28 + 0.6 * u); s.scale.setScalar(0.12 + 0.35 * u); });
       mBafo.opacity = 0.5 * kBafo;
       const kFino = janela(t, tt.fino - 0.1, tt.e1 - 0.05, 0.3, 0.05);
-      arFino.forEach((s, i) => { s.visible = kFino > 0.01; s.position.copy(M).add(V(0, 0.95, 0)).add(s.userData.d.clone().multiplyScalar(1 + 0.08 * Math.sin(t * 2 + i))); });
+      arFino.forEach((s, i) => { s.visible = kFino > 0.01; s.position.copy(M).add(V(0, 0.85, 0)).add(s.userData.d.clone().multiplyScalar(1 + 0.08 * Math.sin(t * 2 + i))); });
       mArPonto.opacity = Math.max(kFino, 0);
       mostrar(rFino, kFino, M.clone().add(V(0.15, 2.6, 0.4)));
 
@@ -548,12 +581,12 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
       camera.getWorldQuaternion(camQ);
 
       // ---------- registros para a conferência ----------
-      const C = M.clone().add(V(0, 0.88, 0));
+      const C = M.clone().add(V(0, 0.8, 0));
       registrar('mascote', noAviao ? P.clone().add(V(0, 1.1, 0)) : C, noAviao ? 0.9 : 0.95, true);
       if (!noAviao) {
-        registrar('bracos', M.clone().add(V(0, 1.05, 0)), 0.75, true);
-        registrar('peito', M.clone().add(V(0, 1.02, 0.17)), 0.28, true);
-        registrar('pernas', M.clone().add(V(0, 0.33, 0)), 0.38, true);
+        registrar('bracos', M.clone().add(V(0, 0.88, 0)), 0.75, true);
+        registrar('peito', M.clone().add(V(0, 0.86, 0.23)), 0.28, true);
+        registrar('pernas', M.clone().add(V(0, 0.3, 0)), 0.38, true);
       }
       if (G.visible) registrar('passaro', Gp, 0.55, true);
       if (kMus > 0.2) registrar('musculo', Gp.clone().add(V(0, -0.02, 0.12)), 0.2, true);

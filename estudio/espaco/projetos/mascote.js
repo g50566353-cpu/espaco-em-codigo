@@ -74,10 +74,12 @@ export function criarMascote(THREE, kit, op = {}) {
   malha(caixaRedonda(0.93, 0.3, 0.84, 0.13), mats.cabelo, gCabeca, [0, 0.5, -0.02]);
   malha(caixaRedonda(0.97, 0.16, 0.88, 0.08), mats.cabelo, gCabeca, [0, 0.35, 0.0]); // a borda enrolada, na frente e nos lados
   // Olhos grandes e brilhantes.
-  for (const x of [-0.185, 0.185]) {
-    const o = malha(new THREE.SphereGeometry(0.08, 40, 28), mats.olho, gCabeca, [x, 0.0, F - 0.012]); o.scale.set(1, 1.18, 0.28);
-    const b = malha(new THREE.SphereGeometry(0.022, 20, 14), mats.brilho, gCabeca, [x + 0.02, 0.025, F + 0.012]); b.scale.z = 0.4;
-    const b2 = malha(new THREE.SphereGeometry(0.009, 12, 8), mats.brilho, gCabeca, [x - 0.022, -0.035, F + 0.01]); b2.scale.z = 0.4;
+  const olhos = [];
+  for (const ox of [-0.185, 0.185]) {
+    const go = grupo(gCabeca, [ox, 0, 0]); olhos.push(go); // cada olho num grupo, para piscar
+    const o = malha(new THREE.SphereGeometry(0.08, 40, 28), mats.olho, go, [0, 0.0, F - 0.012]); o.scale.set(1, 1.18, 0.28);
+    const b = malha(new THREE.SphereGeometry(0.022, 20, 14), mats.brilho, go, [0.02, 0.025, F + 0.012]); b.scale.z = 0.4;
+    const b2 = malha(new THREE.SphereGeometry(0.009, 12, 8), mats.brilho, go, [-0.022, -0.035, F + 0.01]); b2.scale.z = 0.4;
   }
   const sobrancelhas = [-1, 1].map((s) => {
     const sg = grupo(gCabeca, [0.18 * s, 0.19, F]);
@@ -109,8 +111,10 @@ export function criarMascote(THREE, kit, op = {}) {
     triste: { b: 'boca', y: 0.18, inc: 0.12, triste: true },
     bravo: { b: 'boca', y: 0.16, inc: -0.28, triste: true, achata: true },
   };
+  let atual = EXPR.feliz;
   const expressao = (nome = 'feliz') => {
-    const e = EXPR[nome] || EXPR.feliz;
+    const e = EXPR[nome] || EXPR.feliz; atual = e;
+    for (const b of Object.values(bocas)) b.scale.set(1, 1, 1);
     for (const [k, b] of Object.entries(bocas)) b.visible = k === e.b;
     boca.rotation.z = e.triste ? 0 : PI;
     boca.position.y = e.triste ? -0.27 : -0.2;
@@ -119,5 +123,14 @@ export function criarMascote(THREE, kit, op = {}) {
     sobrancelhas.forEach((s, i) => { s.position.y = e.y; s.rotation.z = (i === 0 ? 1 : -1) * e.inc; });
   };
   expressao('feliz');
-  return { g, pernaE, pernaD, bracoE, bracoD, gCabeca, boca, bocas, sobrancelhas, expressao, chave, peito, mats, caixaRedonda };
+  // piscar(k): 0 aberto, 1 fechado. Chame depois de expressao(), a cada quadro.
+  const piscar = (k = 0) => { olhos.forEach((go) => { go.scale.y = Math.max(0.08, 1 - k); }); };
+  // falar(k): a boca abre na fala (k de 0 a 1), dentro da expressão atual. Chame depois de expressao().
+  const falar = (k = 0) => {
+    if (k < 0.08) return;
+    if (atual.b === 'boca' && !atual.triste) { boca.visible = false; bocaRindo.visible = true; bocaRindo.scale.set(1, 0.25 + 0.75 * k, 1); }
+    else if (atual.b === 'boca') { boca.visible = false; bocaO.visible = true; bocaO.scale.set(1.1, 0.6 + 0.6 * k, 1); }
+    else bocas[atual.b].scale.set(1, 0.7 + 0.6 * k, 1);
+  };
+  return { olhos, piscar, falar, g, pernaE, pernaD, bracoE, bracoD, gCabeca, boca, bocas, sobrancelhas, expressao, chave, peito, mats, caixaRedonda };
 }

@@ -13,6 +13,7 @@
 import { kit } from '../como_aviao/hangar.js';
 import { CURVAS } from '../../camera.js';
 import { criarMascote } from '../mascote.js';
+import { PALAVRAS } from './palavras_tempo.js';
 
 export function montar({ THREE, scene, camera, tempo, registrar }) {
   const PI = Math.PI;
@@ -210,9 +211,24 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
   const rGuelra = rotulo('guelra', '#FFC94A', 0.13);
 
   // ---------- o mascote ----------
-  const S = 0.68;
+  const S = 0.8; // o mascote novo é mais baixo: a escala mantém a mesma altura na tela
   const m = criarMascote(THREE, kt, { chave: false });
   m.g.scale.setScalar(S); scene.add(m.g);
+  // ---------- a vida do mascote: boca na fala, piscadas e um balanço leve da cabeça ----------
+  // (usa PALAVRAS, de palavras_tempo.js: o começo e o fim de cada palavra da voz final)
+  const abertura = (t) => {
+    for (const [a, b] of PALAVRAS) {
+      if (t < a) return 0;
+      if (t <= b) { const u = (t - a) / Math.max(0.06, b - a); return Math.sin(Math.PI * Math.min(1, u)) * (0.65 + 0.35 * Math.abs(Math.sin(t * 21))); }
+    }
+    return 0;
+  };
+  const piscada = (t) => {
+    const per = 3.1, f = ((t + 0.7) % per) / per * per;
+    const k1 = f < 0.13 ? Math.sin(Math.PI * f / 0.13) : 0;
+    const g = ((t + 2.3) % 7.3); const k2 = g > 0.2 && g < 0.33 ? Math.sin(Math.PI * (g - 0.2) / 0.13) : 0; // às vezes, duas seguidas
+    return Math.max(k1, k2);
+  };
   const brilhoPeito = new THREE.Sprite(new THREE.SpriteMaterial({ map: texPonto, color: VERM, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
   brilhoPeito.scale.setScalar(0.9); m.peito.add(brilhoPeito);
   // bolhas que saem do nariz dele e sobem
@@ -375,10 +391,22 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
 
       // ---------- o mascote ----------
       zero();
+      // expressões do mascote, ligadas às falas
+      const exJ = (a, b) => t >= tt[a] - 0.15 && t < tt[b] - 0.15;
+      let ex = 'feliz';
+      if (exJ('pouco', 'quarenta')) ex = 'surpreso';
+      else if (exJ('b2', 'peito')) ex = 'chocado';
+      else if (exJ('peito', 'c1')) ex = 'triste';
+      else if (exJ('pulmao', 'd1')) ex = 'triste';
+      else if (exJ('sessenta', 'd2')) ex = 'chocado';
+      else if (exJ('d2', 'e1') || exJ('camundongo', 'e2')) ex = 'surpreso';
+      else if (t >= tt.q1 - 0.15) ex = 'rindo';
+      m.expressao(ex);
+      m.falar(t < tt.a2 ? 0 : abertura(t)); m.piscar(piscada(t));
       const M = V(0, 0.04 * Math.sin(t * 1.3), 0);
       const kSegura = 1 - ease(t, tt.a2, tt.a2 + 0.5);
       // A1: tapa o nariz e prende o ar; depois nada no lugar
-      m.bracoD.rotation.x = -2.35 * kSegura; m.bracoD.rotation.z = 0.5 * kSegura;
+      m.bracoD.rotation.x = -2.25 * kSegura; m.bracoD.rotation.z = -0.8 * kSegura;
       if (kSegura < 0.99) nadar(0.12 * (1 - kSegura), 0.45, t);
       m.boca.scale.set(lerp(1, 0.5, kSegura), lerp(1, 0.5, kSegura), 1);
       if (t > tt.b1 - 0.3 && t < tt.peito - 0.2) olhar(0.55 * ease(t, tt.b1 - 0.3, tt.b1 + 0.3), -0.1);
@@ -402,9 +430,10 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
         M.y += 1.4 * kSobe; m.g.rotation.x = -0.5 * kSobe;
         if (kSobe > 0) { const a = 0.4 + 1.1 * kSobe * (0.5 + 0.5 * Math.sin(t * 1.4 * 2 * PI)); m.bracoD.rotation.z = lerp(m.bracoD.rotation.z, a, kSobe); m.bracoE.rotation.z = -a * kSobe + m.bracoE.rotation.z * (1 - kSobe); m.pernaE.rotation.x = 0.35 * Math.sin(t * 7) * kSobe; m.pernaD.rotation.x = -m.pernaE.rotation.x; }
       }
+      m.gCabeca.rotation.z += 0.05 * Math.sin(t * 1.7); m.gCabeca.rotation.x += 0.05 * abertura(t);
       m.g.position.copy(M);
-      const C = M.clone().add(V(0, 0.95, 0));
-      const NARIZ = M.clone().add(V(0, 1.5, 0.22));
+      const C = M.clone().add(V(0, 0.8, 0));
+      const NARIZ = M.clone().add(V(0, 1.33, 0.34));
 
       // bolhas: um fio fino sempre; um punhado no "oxigênio" (A2.2)
       const kMuitas = janela(t, tt.oxig - 0.1, tt.pouco + 0.2, 0.2, 0.5);
@@ -486,7 +515,7 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
       pulmao.forEach((s, i) => {
         s.visible = kPul > 0.01;
         const u = clamp(vai * (0.6 + 0.4 * hash(i * 3.1)));
-        s.position.copy(NARIZ.clone().add(V(0, -0.05, 0.12)).lerp(M.clone().add(V(0.12 * (hash(i) - 0.5) * 2, 1.02, 0.2)), u));
+        s.position.copy(NARIZ.clone().add(V(0, -0.05, 0.12)).lerp(M.clone().add(V(0.12 * (hash(i) - 0.5) * 2, 0.86, 0.24)), u));
         s.scale.setScalar(0.05);
       });
       mPontoGasto.opacity = kPul;
@@ -515,7 +544,7 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
 
       // ---------- registros para a conferência ----------
       registrar('mascote', C, 0.95, true);
-      registrar('peito', M.clone().add(V(0, 1.02, 0.17)), 0.28, true);
+      registrar('peito', M.clone().add(V(0, 0.86, 0.23)), 0.28, true);
       if (t < tt.b1) registrar('mar', V(0, 3.5, -2), 3, true);
       if (bolhas[0].visible) registrar('bolhas', NARIZ.clone().add(V(0, 0.6, 0)), 0.3, true);
       if (cxAgua.g.visible && kCx > 0.3) registrar('caixaagua', pAgua, 0.45, true);
