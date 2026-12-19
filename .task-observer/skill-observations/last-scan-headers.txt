@@ -635,3 +635,24 @@ next_actor: review
 use_evidence:
 escalated:
 ---
+# 0030-mascote-longe-da-referencia.md
+id: 30
+title: "The channel mascot drifted from the owner's reference images (pale, tall, sharp-cornered) because the reference was never stored where the mascot code lives"
+status: open
+type: internal
+skill: [video-espaco]
+proposes_skill: []
+target_file: [estudio/espaco/projetos/mascote.js, perfil/perfil_da_casa.md]
+siblings_checked: "video family: video-espaco, video-director — video-espaco primary (its extra.js section names shared assets but no character reference); video-director assumed (not used in this channel's pipeline, not read)"
+area: "Shared assets: the channel mascot and its visual reference"
+date: 2026-12-19
+session_context: "After two videos with the mascot, the user asked for photos of it, then sent six screenshots of the real mascot and asked to match them"
+parked_until:
+resolved:
+resolution:
+reference: "estudio/espaco/projetos/mascote_referencia/ (ref_1..ref_6.jpg, LEIA-ME.md, mascote_atual.jpg)"
+commands_verified: "run — grep -rn 'mascote' perfil/ estudio/espaco/projetos/*.md returned no reference to a character sheet; the rebuilt mascote.js was checked on 8 rendered photos against the six references"
+next_actor: review
+use_evidence:
+escalated:
+---
