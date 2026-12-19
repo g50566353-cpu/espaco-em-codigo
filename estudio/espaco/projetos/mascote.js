@@ -1,14 +1,18 @@
-// O mascote do canal (cabeça quadrada, topete marrom, camisa azul, chave inglesa), feito em código para
-// qualquer extra.js. Mesmo desenho do vídeo do micro-ondas. Altura total: 2,6 unidades com escala 1.
+// O mascote do canal (cabeça quadrada bem arredondada, topete marrom em duas camadas, camisa azul viva),
+// feito em código para qualquer extra.js. Proporções atarracadas: cabeça grande, corpo e pernas curtos.
+// Altura total: cerca de 2,2 unidades com escala 1.
 //
 // Uso: const m = criarMascote(THREE, kit, { chave: true }); scene.add(m.g);
 // Peças para animar: m.pernaE, m.pernaD, m.bracoE (o da chave, lado esquerdo da tela), m.bracoD,
-// m.gCabeca, m.boca, m.peito (o ponto do peito, para colar coisas), m.mats (os materiais).
+// m.gCabeca, m.boca (o sorriso: rotation.z = PI sorri, 0 fica triste), m.peito (o ponto do peito,
+// para colar coisas), m.mats (os materiais), m.sobrancelhas ([esquerda, direita]).
+// Expressões: m.expressao('feliz' | 'rindo' | 'surpreso' | 'chocado' | 'triste' | 'bravo' | 'neutro').
 export function criarMascote(THREE, kit, op = {}) {
   const { mat, basico, malha, grupo } = kit;
   const PI = Math.PI;
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
-  const caixaRedonda = (w, h, d, r, seg = 6) => {
+  const caixaRedonda = (w, h, d, r, seg = 8) => {
+    r = Math.min(r, w / 2 - 1e-3, h / 2 - 1e-3, d / 2 - 1e-3);
     const g = new THREE.BoxGeometry(w, h, d, seg, seg, seg), p = g.attributes.position, v = new THREE.Vector3(), c = new THREE.Vector3();
     const iw = w / 2 - r, ih = h / 2 - r, id = d / 2 - r;
     for (let i = 0; i < p.count; i++) {
@@ -18,38 +22,89 @@ export function criarMascote(THREE, kit, op = {}) {
     g.computeVertexNormals(); return g;
   };
   const g = grupo(null);
+  // Cores vivas e quentes: pele bronzeada, camisa azul saturada, calça jeans azul, cabelo chocolate.
   const mats = {
-    pele: mat('#EBC9A2', { roughness: 0.55 }), camisa: mat('#3A7BD5', { roughness: 0.6 }), calca: mat('#26324A', { roughness: 0.7 }),
-    cabelo: mat('#5A3418', { roughness: 0.6 }), tenis: mat('#1E2228', { roughness: 0.6 }), olho: mat('#0B0C10', { roughness: 0.15 }),
-    boca: basico('#8E1F25'), brilho: basico('#FFFFFF'), ferramenta: mat('#C3C7CE', { roughness: 0.4, metalness: 0.5 }),
+    pele: mat('#E3A56C', { roughness: 0.5 }), camisa: mat('#2266EE', { roughness: 0.5 }), calca: mat('#1C2C66', { roughness: 0.6 }),
+    cabelo: mat('#5C2C10', { roughness: 0.5 }), tenis: mat('#18181C', { roughness: 0.5 }), olho: mat('#050507', { roughness: 0.08 }),
+    boca: basico('#8A1A1A'), bocaDentro: basico('#4A0B0B'), brilho: basico('#FFFFFF'),
+    sobrancelha: mat('#4A220C', { roughness: 0.6 }), ferramenta: mat('#C3C7CE', { roughness: 0.4, metalness: 0.5 }),
   };
   for (const k of ['pele', 'camisa', 'calca', 'cabelo']) mats[k].emissive = new THREE.Color('#000000');
-  const perna = (x) => { const p = grupo(g, [x, 0.95, 0]); malha(caixaRedonda(0.26, 0.85, 0.28, 0.08), mats.calca, p, [0, -0.45, 0]); malha(caixaRedonda(0.28, 0.12, 0.38, 0.05), mats.tenis, p, [0, -0.89, 0.05]); return p; };
-  const pernaE = perna(-0.16), pernaD = perna(0.16);
-  malha(caixaRedonda(0.78, 0.86, 0.46, 0.14), mats.camisa, g, [0, 1.38, 0]);
+
+  // Pernas curtas e grossas (quadril em y 0.62).
+  const perna = (x) => {
+    const p = grupo(g, [x, 0.62, 0]);
+    malha(caixaRedonda(0.3, 0.52, 0.32, 0.13), mats.calca, p, [0, -0.25, 0]);
+    malha(caixaRedonda(0.33, 0.17, 0.44, 0.08), mats.tenis, p, [0, -0.53, 0.05]);
+    return p;
+  };
+  const pernaE = perna(-0.19), pernaD = perna(0.19);
+  malha(caixaRedonda(0.8, 0.22, 0.5, 0.1), mats.calca, g, [0, 0.65, 0]);
+  // Tronco: um bloco bem arredondado.
+  malha(caixaRedonda(0.92, 0.74, 0.58, 0.24), mats.camisa, g, [0, 1.0, 0]);
+  // Braços: manga azul, antebraço e uma mão redonda.
   const braco = (x) => {
-    const b = grupo(g, [x, 1.7, 0]);
-    malha(caixaRedonda(0.2, 0.42, 0.22, 0.08), mats.camisa, b, [0, -0.17, 0]);
-    malha(caixaRedonda(0.17, 0.34, 0.18, 0.07), mats.pele, b, [0, -0.5, 0]);
-    malha(caixaRedonda(0.2, 0.18, 0.2, 0.08), mats.pele, b, [0, -0.72, 0]);
+    const b = grupo(g, [x, 1.24, 0]);
+    malha(caixaRedonda(0.27, 0.36, 0.29, 0.13), mats.camisa, b, [0, -0.11, 0]);
+    malha(new THREE.CapsuleGeometry(0.1, 0.22, 8, 20), mats.pele, b, [0, -0.38, 0]);
+    const mao = malha(new THREE.SphereGeometry(0.14, 24, 18), mats.pele, b, [0, -0.53, 0.01]); mao.scale.set(1, 1.05, 0.95);
     return b;
   };
-  const bracoE = braco(-0.5), bracoD = braco(0.5);
+  const bracoE = braco(-0.6), bracoD = braco(0.6);
   let chave = null;
   if (op.chave) {
-    chave = grupo(bracoE, [0, -0.74, 0.1]); chave.rotation.x = 0.75;
+    chave = grupo(bracoE, [0, -0.54, 0.12]); chave.rotation.x = 0.75;
     malha(caixaRedonda(0.07, 0.6, 0.04, 0.02), mats.ferramenta, chave, [0, 0.33, 0]);
     const bc = malha(new THREE.TorusGeometry(0.09, 0.035, 10, 24, 1.6 * PI), mats.ferramenta, chave, [0, 0.7, 0]); bc.rotation.z = -0.3 * PI;
   }
-  const gCabeca = grupo(g, [0, 2.16, 0]); gCabeca.scale.setScalar(1.15);
-  malha(caixaRedonda(0.62, 0.56, 0.56, 0.12), mats.pele, gCabeca);
-  malha(caixaRedonda(0.66, 0.17, 0.6, 0.07), mats.cabelo, gCabeca, [0, 0.31, -0.01]);
-  for (const x of [-0.13, 0.13]) {
-    const o = malha(new THREE.SphereGeometry(0.065, 20, 14), mats.olho, gCabeca, [x, 0.03, 0.27]); o.scale.set(1, 1.1, 0.55);
-    malha(new THREE.SphereGeometry(0.018, 10, 8), mats.brilho, gCabeca, [x + 0.02, 0.06, 0.305]);
-    malha(caixaRedonda(0.13, 0.03, 0.03, 0.01), mats.cabelo, gCabeca, [x, 0.15, 0.285]);
+
+  // Cabeça grande, quase do tamanho do tronco.
+  const gCabeca = grupo(g, [0, 1.76, 0]);
+  const F = 0.405; // frente do rosto
+  malha(caixaRedonda(0.9, 0.78, 0.8, 0.25), mats.pele, gCabeca);
+  // Cabelo em duas camadas: a de cima e um rolo na frente, um pouco maiores que a cabeça.
+  malha(caixaRedonda(0.96, 0.2, 0.86, 0.1), mats.cabelo, gCabeca, [0, 0.4, -0.02]);
+  malha(caixaRedonda(0.97, 0.16, 0.28, 0.08), mats.cabelo, gCabeca, [0, 0.3, 0.31]);
+  // Olhos grandes e brilhantes.
+  for (const x of [-0.17, 0.17]) {
+    const o = malha(new THREE.SphereGeometry(0.098, 28, 20), mats.olho, gCabeca, [x, 0.02, F - 0.01]); o.scale.set(1, 1.12, 0.45);
+    malha(new THREE.SphereGeometry(0.028, 14, 10), mats.brilho, gCabeca, [x + 0.034, 0.055, F + 0.03]);
   }
-  const boca = malha(new THREE.TorusGeometry(0.065, 0.014, 8, 20, PI), mats.boca, gCabeca, [0, -0.11, 0.282]); boca.rotation.z = PI;
-  const peito = grupo(g, [0, 1.5, 0.24]);
-  return { g, pernaE, pernaD, bracoE, bracoD, gCabeca, boca, chave, peito, mats, caixaRedonda };
+  const sobrancelhas = [-1, 1].map((s) => {
+    const sg = grupo(gCabeca, [0.17 * s, 0.14, F]);
+    malha(caixaRedonda(0.17, 0.05, 0.04, 0.022), mats.sobrancelha, sg);
+    return sg;
+  });
+  // Bocas: o sorriso (m.boca) e as outras, trocadas por m.expressao.
+  const boca = malha(new THREE.TorusGeometry(0.085, 0.024, 10, 28, PI), mats.boca, gCabeca, [0, -0.15, F + 0.005]); boca.rotation.z = PI;
+  const meioDisco = new THREE.CircleGeometry(0.11, 28, PI, PI);
+  const bocaRindo = grupo(gCabeca, [0, -0.11, F + 0.006]);
+  malha(meioDisco, mats.bocaDentro, bocaRindo);
+  const contorno = malha(new THREE.TorusGeometry(0.11, 0.018, 8, 28, PI), mats.boca, bocaRindo, [0, 0, 0.002]); contorno.rotation.z = PI;
+  malha(caixaRedonda(0.22, 0.035, 0.03, 0.015), mats.boca, bocaRindo, [0, 0, 0.002]);
+  const bocaO = malha(new THREE.TorusGeometry(0.045, 0.022, 10, 24), mats.boca, gCabeca, [0, -0.14, F + 0.005]);
+  const bocaChoque = malha(caixaRedonda(0.13, 0.13, 0.03, 0.03), mats.bocaDentro, gCabeca, [0, -0.15, F]);
+  const bocas = { boca, bocaRindo, bocaO, bocaChoque };
+  const peito = grupo(g, [0, 1.08, 0.29]);
+
+  // Sobrancelhas: [altura, inclinação]; inclinação positiva levanta o lado de dentro (cara triste).
+  const EXPR = {
+    feliz: { b: 'boca', y: 0.14, inc: 0 },
+    neutro: { b: 'boca', y: 0.13, inc: 0, achata: true },
+    rindo: { b: 'bocaRindo', y: 0.15, inc: 0 },
+    surpreso: { b: 'bocaO', y: 0.165, inc: 0.1 },
+    chocado: { b: 'bocaChoque', y: 0.16, inc: -0.12 },
+    triste: { b: 'boca', y: 0.135, inc: 0.32, triste: true },
+    bravo: { b: 'boca', y: 0.12, inc: -0.35, triste: true, achata: true },
+  };
+  const expressao = (nome = 'feliz') => {
+    const e = EXPR[nome] || EXPR.feliz;
+    for (const [k, b] of Object.entries(bocas)) b.visible = k === e.b;
+    boca.rotation.z = e.triste ? 0 : PI;
+    boca.position.y = e.triste ? -0.2 : -0.15;
+    boca.scale.set(1, e.achata ? 0.45 : 1, 1);
+    sobrancelhas.forEach((s, i) => { s.position.y = e.y; s.rotation.z = (i === 0 ? 1 : -1) * e.inc; });
+  };
+  expressao('feliz');
+  return { g, pernaE, pernaD, bracoE, bracoD, gCabeca, boca, bocas, sobrancelhas, expressao, chave, peito, mats, caixaRedonda };
 }
