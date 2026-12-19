@@ -24,8 +24,9 @@ export function criarMascote(THREE, kit, op = {}) {
   const g = grupo(null);
   // Cores vivas e quentes: pele bronzeada, camisa azul saturada, calça jeans azul, cabelo chocolate.
   const mats = {
-    pele: mat('#D9A574', { roughness: 0.55 }), camisa: mat('#2563D0', { roughness: 0.55 }), calca: mat('#2A4A98', { roughness: 0.65 }),
-    cabelo: mat('#5A2E14', { roughness: 0.55 }), tenis: mat('#18181C', { roughness: 0.5 }), olho: new THREE.MeshPhysicalMaterial({ color: '#07070A', roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.05 }),
+    pele: new THREE.MeshPhysicalMaterial({ color: '#D9A574', roughness: 0.7, sheen: 0.35, sheenRoughness: 0.6, sheenColor: new THREE.Color('#FFD2B0') }),
+    camisa: new THREE.MeshPhysicalMaterial({ color: '#2563D0', roughness: 0.8, sheen: 0.6, sheenRoughness: 0.5, sheenColor: new THREE.Color('#9CC2FF') }), calca: mat('#2A4A98', { roughness: 0.65 }),
+    cabelo: mat('#4A2410', { roughness: 0.7 }), tenis: mat('#1C1C22', { roughness: 0.55 }), sola: mat('#2E2E36', { roughness: 0.7 }), olho: new THREE.MeshPhysicalMaterial({ color: '#07070A', roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.05 }),
     boca: basico('#5E1410'), bocaDentro: basico('#320A06'), brilho: basico('#FFFFFF'),
     sobrancelha: mat('#4A220C', { roughness: 0.6 }), ferramenta: mat('#C3C7CE', { roughness: 0.4, metalness: 0.5 }),
   };
@@ -36,19 +37,25 @@ export function criarMascote(THREE, kit, op = {}) {
   const perna = (x) => {
     const p = grupo(g, [x, 0.62, 0]);
     malha(caixaRedonda(0.32, 0.54, 0.34, 0.15), mats.calca, p, [0, -0.25, 0]);
-    malha(caixaRedonda(0.34, 0.16, 0.44, 0.08), mats.tenis, p, [0, -0.54, 0.05]);
+    malha(caixaRedonda(0.34, 0.07, 0.36, 0.034), mats.calca, p, [0, -0.43, 0]);
+    malha(caixaRedonda(0.34, 0.15, 0.44, 0.07), mats.tenis, p, [0, -0.52, 0.05]);
+    malha(caixaRedonda(0.36, 0.05, 0.46, 0.024), mats.sola, p, [0, -0.595, 0.05]);
+    malha(new THREE.SphereGeometry(0.16, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), mats.tenis, p, [0, -0.57, 0.16]).scale.set(1.05, 0.6, 0.75);
     return p;
   };
   const pernaE = perna(-0.19), pernaD = perna(0.19);
   // Tronco: um bloco bem arredondado.
   malha(caixaRedonda(0.86, 0.82, 0.56, 0.2), mats.camisa, g, [0, 1.0, 0]);
+  const gola = malha(new THREE.TorusGeometry(0.2, 0.035, 12, 40), mats.camisa, g, [0, 1.41, 0.0]); gola.rotation.x = PI / 2; gola.scale.set(1.25, 1, 1);
   // Braços: manga azul, antebraço e uma mão redonda.
   const braco = (x) => {
     // braço comprido, encostado no tronco: manga azul até o cotovelo, antebraço grosso e uma mão de luva
     const b = grupo(g, [x, 1.28, 0]);
     malha(new THREE.CapsuleGeometry(0.13, 0.26, 10, 24), mats.camisa, b, [0, -0.15, 0]);
+    const barra = malha(new THREE.TorusGeometry(0.118, 0.028, 10, 32), mats.camisa, b, [0, -0.33, 0]); barra.rotation.x = PI / 2;
     malha(new THREE.CapsuleGeometry(0.112, 0.24, 10, 24), mats.pele, b, [0, -0.46, 0]);
     malha(caixaRedonda(0.25, 0.22, 0.25, 0.11), mats.pele, b, [0, -0.64, 0.01]);
+    malha(new THREE.SphereGeometry(0.06, 20, 14), mats.pele, b, [-Math.sign(x) * 0.08, -0.6, 0.07]); // o polegar, colado na mão
     return b;
   };
   const bracoE = braco(-0.54), bracoD = braco(0.54);
@@ -60,16 +67,17 @@ export function criarMascote(THREE, kit, op = {}) {
   }
 
   // Cabeça grande, quase do tamanho do tronco.
-  const gCabeca = grupo(g, [0, 1.76, 0]);
+  const gCabeca = grupo(g, [0, 1.8, 0]); gCabeca.scale.setScalar(1.06);
   const F = 0.405; // frente do rosto
   malha(caixaRedonda(0.88, 0.84, 0.8, 0.22), mats.pele, gCabeca);
   // Cabelo em duas camadas: a de cima e um rolo na frente, um pouco maiores que a cabeça.
-  malha(caixaRedonda(0.92, 0.2, 0.84, 0.1), mats.cabelo, gCabeca, [0, 0.45, -0.02]);
-  malha(caixaRedonda(0.94, 0.14, 0.2, 0.07), mats.cabelo, gCabeca, [0, 0.35, 0.34]);
+  malha(caixaRedonda(0.93, 0.3, 0.84, 0.13), mats.cabelo, gCabeca, [0, 0.5, -0.02]);
+  malha(caixaRedonda(0.97, 0.16, 0.88, 0.08), mats.cabelo, gCabeca, [0, 0.35, 0.0]); // a borda enrolada, na frente e nos lados
   // Olhos grandes e brilhantes.
   for (const x of [-0.185, 0.185]) {
     const o = malha(new THREE.SphereGeometry(0.08, 40, 28), mats.olho, gCabeca, [x, 0.0, F - 0.012]); o.scale.set(1, 1.18, 0.28);
     const b = malha(new THREE.SphereGeometry(0.022, 20, 14), mats.brilho, gCabeca, [x + 0.02, 0.025, F + 0.012]); b.scale.z = 0.4;
+    const b2 = malha(new THREE.SphereGeometry(0.009, 12, 8), mats.brilho, gCabeca, [x - 0.022, -0.035, F + 0.01]); b2.scale.z = 0.4;
   }
   const sobrancelhas = [-1, 1].map((s) => {
     const sg = grupo(gCabeca, [0.18 * s, 0.19, F]);
