@@ -593,3 +593,45 @@ next_actor:
 use_evidence:
 escalated:
 ---
+# 0028-touch-overlap-checked-by-eye.md
+id: 28
+title: "Touch controls were checked for overlap by eye on one screen size, so the user found buttons on top of other buttons in the screenshots"
+status: open
+type: open-source
+skill: [game-ui-ux]
+proposes_skill: []
+target_file: []
+siblings_checked: "game UI family: game-ui-ux, game-universe-studio, godot-ui-control — game-ui-ux primary (its Check step 'Inspect them for clipped or overlapping elements', SKILL.md lines 50-52); game-universe-studio excluded (it validates a JSON manifest, not a rendered layout; SKILL.md 'What the validator checks'); godot-ui-control assumed (engine API skill, not read)"
+area: "Check / verify step for HUD and on-screen controls"
+date: 2026-12-18
+session_context: "Adding mobile touch controls to a one-file Three.js browser game"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "run — a Playwright script read getBoundingClientRect of every visible button and HUD block at 8 landscape sizes (568x320 to 1024x768) in combat and build states and found 63 overlaps; after the layout fix it found 0"
+next_actor:
+use_evidence:
+escalated:
+---
+# 0029-cores-vivas-fora-do-espaco.md
+id: 29
+title: "An underwater scene was lit dim and desaturated by default, and the user asked mid-render for more vivid, brighter colors"
+status: open
+type: internal
+skill: [video-espaco]
+proposes_skill: []
+target_file: [perfil/perfil_da_casa.md]
+siblings_checked: "video family: video-espaco, video-director — video-espaco primary (its 'Cena e câmera' color rules speak only of space: 'O espaço é preto'); video-director assumed (not used in this channel's pipeline, not read)"
+area: "Cena e câmera: palette and lighting for scenes that are not outer space"
+date: 2026-12-19
+session_context: "Video 'E se a gente respirasse debaixo d'água?' (seabed stage, mascot, Lotus voice)"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "run — grep -n -i 'cor|vivo|claro' perfil/perfil_da_casa.md returned no color preference; the fix (brighter water #2FB4D8, sand #E2CC92, stronger hemisphere and front light, larger planes so no dark band at the horizon) was checked on 8 test frames before the final render"
+next_actor: review
+use_evidence:
+escalated:
+---

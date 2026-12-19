@@ -1,0 +1,1672 @@
+{
+ "titulo": "E se a gente respirasse debaixo d'água?",
+ "estilo": "vivo",
+ "poeira": false,
+ "cauda": 1.7,
+ "extra": "extra.js",
+ "objetos": {},
+ "planos": [
+  {
+   "de": "inicio",
+   "novo": "o mascote no fundo do mar, tapando o nariz",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.2,
+      0
+     ],
+     "az": -26,
+     "el": 10,
+     "dist": 6.0,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.15,
+      0
+     ],
+     "az": -18,
+     "el": 8,
+     "dist": 5.0,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "A1.3",
+   "novo": "a câmera recua: a superfície lá em cima, a areia embaixo",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.15,
+      0
+     ],
+     "az": -18,
+     "el": 8,
+     "dist": 5.0,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.2,
+      0
+     ],
+     "az": -24,
+     "el": -4,
+     "dist": 9.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "mar"
+  },
+  {
+   "de": "A2",
+   "novo": "ele solta o nariz e nada no lugar",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.2,
+      0
+     ],
+     "az": -24,
+     "el": -4,
+     "dist": 9.5,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.3,
+      0
+     ],
+     "az": -12,
+     "el": 4,
+     "dist": 5.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "A2.2",
+   "novo": "um punhado de bolhas sobe",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.3,
+      0
+     ],
+     "az": -12,
+     "el": 4,
+     "dist": 5.5,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.1,
+      1.8,
+      0
+     ],
+     "az": -6,
+     "el": -8,
+     "dist": 4.6,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "bolhas"
+  },
+  {
+   "de": "A2.3",
+   "novo": "de perto: tem pouco",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.1,
+      1.8,
+      0
+     ],
+     "az": -6,
+     "el": -8,
+     "dist": 4.6,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.3,
+      0
+     ],
+     "az": 4,
+     "el": 4,
+     "dist": 4.0,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "B1",
+   "novo": "as caixas de um litro ao lado dele: a de água",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.6,
+      1.45,
+      0.3
+     ],
+     "az": -10,
+     "el": 4,
+     "dist": 6.6,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      1.7,
+      1.45,
+      0.3
+     ],
+     "az": -2,
+     "el": 4,
+     "dist": 6.2,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "caixaagua"
+  },
+  {
+   "de": "B1.2",
+   "novo": "a de água tem um pontinho; a de ar, quarenta",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.7,
+      1.45,
+      0.3
+     ],
+     "az": -2,
+     "el": 4,
+     "dist": 6.2,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      1.8,
+      1.45,
+      0.3
+     ],
+     "az": 4,
+     "el": 4,
+     "dist": 6.4,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "caixaagua"
+  },
+  {
+   "de": "B1.3",
+   "novo": "a caixa de ar de perto",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.8,
+      1.45,
+      0.3
+     ],
+     "az": 4,
+     "el": 4,
+     "dist": 6.4,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      2.3,
+      1.5,
+      0.3
+     ],
+     "az": 12,
+     "el": 4,
+     "dist": 4.0,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "caixaar"
+  },
+  {
+   "de": "B2",
+   "novo": "de volta à caixa de água",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      2.3,
+      1.5,
+      0.3
+     ],
+     "az": 12,
+     "el": 4,
+     "dist": 4.0,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      1.35,
+      1.35,
+      0.3
+     ],
+     "az": -6,
+     "el": 6,
+     "dist": 4.2,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "caixaagua"
+  },
+  {
+   "de": "B2.2",
+   "novo": "ela afunda: a seta do peso",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.35,
+      1.35,
+      0.3
+     ],
+     "az": -6,
+     "el": 6,
+     "dist": 4.2,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      1.4,
+      0.95,
+      0.3
+     ],
+     "az": -14,
+     "el": 10,
+     "dist": 4.2,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "peso"
+  },
+  {
+   "de": "B2.3",
+   "novo": "o peito dele acende e sobe e desce",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.2,
+      0.1
+     ],
+     "az": -26,
+     "el": 4,
+     "dist": 3.6,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.2,
+      0.1
+     ],
+     "az": -18,
+     "el": 4,
+     "dist": 3.2,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "peito"
+  },
+  {
+   "de": "B2.4",
+   "novo": "o peito cansado, de frente",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.2,
+      0.1
+     ],
+     "az": -18,
+     "el": 4,
+     "dist": 3.2,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.25,
+      0.1
+     ],
+     "az": -2,
+     "el": 6,
+     "dist": 2.9,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "peito"
+  },
+  {
+   "de": "C1",
+   "novo": "o peixe chega e para do lado dele",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -1.15,
+      1.35,
+      0.1
+     ],
+     "az": -16,
+     "el": 6,
+     "dist": 6.6,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      -1.25,
+      1.35,
+      0.1
+     ],
+     "az": -8,
+     "el": 6,
+     "dist": 6.0,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "peixe"
+  },
+  {
+   "de": "C1.2",
+   "novo": "a guelra acende",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -1.25,
+      1.35,
+      0.1
+     ],
+     "az": -8,
+     "el": 6,
+     "dist": 6.0,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      -2.15,
+      1.45,
+      0.2
+     ],
+     "az": 6,
+     "el": 6,
+     "dist": 2.2,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "guelras"
+  },
+  {
+   "de": "C2",
+   "novo": "a água entra pela boca, dourada",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -2.15,
+      1.45,
+      0.2
+     ],
+     "az": 6,
+     "el": 6,
+     "dist": 2.2,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      -2.15,
+      1.45,
+      0.3
+     ],
+     "az": 0,
+     "el": 8,
+     "dist": 2.6,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "fluxo"
+  },
+  {
+   "de": "C2.2",
+   "novo": "as lâminas finas atrás da tampa",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -2.15,
+      1.45,
+      0.3
+     ],
+     "az": 0,
+     "el": 8,
+     "dist": 2.6,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      -2.25,
+      1.42,
+      0.3
+     ],
+     "az": 14,
+     "el": 4,
+     "dist": 1.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "laminas"
+  },
+  {
+   "de": "C2.3",
+   "novo": "a água sai pelo lado, azul",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -2.25,
+      1.42,
+      0.3
+     ],
+     "az": 14,
+     "el": 4,
+     "dist": 1.5,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      -2.0,
+      1.42,
+      0.4
+     ],
+     "az": -12,
+     "el": 10,
+     "dist": 2.6,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "fluxo"
+  },
+  {
+   "de": "C2.4",
+   "novo": "sempre no mesmo sentido",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -2.0,
+      1.42,
+      0.4
+     ],
+     "az": -12,
+     "el": 10,
+     "dist": 2.6,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      -2.05,
+      1.42,
+      0.3
+     ],
+     "az": 2,
+     "el": 6,
+     "dist": 3.0,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "fluxo"
+  },
+  {
+   "de": "C3",
+   "novo": "o peixe, o mascote e as barras",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -1.35,
+      1.1,
+      0.6
+     ],
+     "az": -10,
+     "el": 6,
+     "dist": 5.0,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      -1.25,
+      1.05,
+      0.7
+     ],
+     "az": -6,
+     "el": 6,
+     "dist": 4.8,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "barras"
+  },
+  {
+   "de": "C3.2",
+   "novo": "a barra do peixe sobe até 80%",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -1.25,
+      1.05,
+      0.7
+     ],
+     "az": -6,
+     "el": 6,
+     "dist": 4.8,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      -1.1,
+      0.95,
+      0.8
+     ],
+     "az": 4,
+     "el": 6,
+     "dist": 4.4,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "barras"
+  },
+  {
+   "de": "C3.3",
+   "novo": "o ar vai e volta pelo nariz dele",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -1.1,
+      0.95,
+      0.8
+     ],
+     "az": 4,
+     "el": 6,
+     "dist": 4.4,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      -0.7,
+      1.1,
+      0.6
+     ],
+     "az": -2,
+     "el": 6,
+     "dist": 4.8,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "peito"
+  },
+  {
+   "de": "C3.4",
+   "novo": "a barra dele para em 25%",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.7,
+      1.1,
+      0.6
+     ],
+     "az": -2,
+     "el": 6,
+     "dist": 4.8,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      -0.8,
+      1.0,
+      0.7
+     ],
+     "az": 6,
+     "el": 6,
+     "dist": 4.8,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "barras"
+  },
+  {
+   "de": "D1",
+   "novo": "o peixe vai embora; o mascote de corpo inteiro",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.2,
+      1.0,
+      0.3
+     ],
+     "az": -20,
+     "el": 8,
+     "dist": 5.8,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.3,
+      1.0,
+      0.3
+     ],
+     "az": -14,
+     "el": 8,
+     "dist": 5.4,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "D1.2",
+   "novo": "os cubos de um litro começam a se empilhar",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.6,
+      0.6,
+      0.5
+     ],
+     "az": -22,
+     "el": 14,
+     "dist": 3.6,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.75,
+      0.45,
+      0.6
+     ],
+     "az": -16,
+     "el": 16,
+     "dist": 3.0,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "cubos"
+  },
+  {
+   "de": "D1.3",
+   "novo": "a pilha cresce",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.75,
+      0.45,
+      0.6
+     ],
+     "az": -16,
+     "el": 16,
+     "dist": 3.0,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.85,
+      0.35,
+      0.6
+     ],
+     "az": -4,
+     "el": 18,
+     "dist": 2.5,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "cubos"
+  },
+  {
+   "de": "D1.4",
+   "novo": "sessenta litros: o relógio de um minuto",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.85,
+      0.35,
+      0.6
+     ],
+     "az": -4,
+     "el": 18,
+     "dist": 2.5,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0.7,
+      0.6,
+      0.5
+     ],
+     "az": -20,
+     "el": 10,
+     "dist": 3.6,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "cubos"
+  },
+  {
+   "de": "D2",
+   "novo": "a água escurece em volta dele",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.1,
+      1.1,
+      0.1
+     ],
+     "az": -4,
+     "el": 6,
+     "dist": 4.2,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.2,
+      0
+     ],
+     "az": -10,
+     "el": 6,
+     "dist": 4.8,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "D2.2",
+   "novo": "uma luz acende do lado esquerdo dele",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.2,
+      0
+     ],
+     "az": -10,
+     "el": 6,
+     "dist": 4.8,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      -0.6,
+      1.0,
+      0.2
+     ],
+     "az": -18,
+     "el": 8,
+     "dist": 5.4,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "E1",
+   "novo": "o béquer na areia: 1966",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -1.4,
+      0.55,
+      0.55
+     ],
+     "az": -8,
+     "el": 12,
+     "dist": 3.0,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      -1.45,
+      0.5,
+      0.55
+     ],
+     "az": 2,
+     "el": 10,
+     "dist": 2.6,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "bequer"
+  },
+  {
+   "de": "E1.2",
+   "novo": "o camundongo desce no líquido",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -1.45,
+      0.5,
+      0.55
+     ],
+     "az": 2,
+     "el": 10,
+     "dist": 2.6,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      -1.45,
+      0.42,
+      0.55
+     ],
+     "az": 8,
+     "el": 6,
+     "dist": 1.6,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "camundongo"
+  },
+  {
+   "de": "E1.3",
+   "novo": "o líquido cheio de pontinhos de oxigênio",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -1.45,
+      0.42,
+      0.55
+     ],
+     "az": 8,
+     "el": 6,
+     "dist": 1.6,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      -1.45,
+      0.5,
+      0.55
+     ],
+     "az": -6,
+     "el": 10,
+     "dist": 2.9,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "bequer"
+  },
+  {
+   "de": "E1.4",
+   "novo": "ele respira lá dentro",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -1.45,
+      0.5,
+      0.55
+     ],
+     "az": -6,
+     "el": 10,
+     "dist": 2.9,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      -1.45,
+      0.38,
+      0.55
+     ],
+     "az": 10,
+     "el": 4,
+     "dist": 1.4,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "camundongo"
+  },
+  {
+   "de": "E2",
+   "novo": "de volta às caixas: o litro do líquido",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      2.0,
+      1.5,
+      0.3
+     ],
+     "az": 0,
+     "el": 4,
+     "dist": 4.8,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      2.1,
+      1.5,
+      0.3
+     ],
+     "az": 8,
+     "el": 4,
+     "dist": 4.4,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "caixaliquido"
+  },
+  {
+   "de": "E2.2",
+   "novo": "vinte pontinhos onde a água tem um",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      2.1,
+      1.5,
+      0.3
+     ],
+     "az": 8,
+     "el": 4,
+     "dist": 4.4,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      1.8,
+      1.45,
+      0.3
+     ],
+     "az": 2,
+     "el": 4,
+     "dist": 6.4,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "caixaliquido"
+  },
+  {
+   "de": "E2.3",
+   "novo": "a caixa de água",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.8,
+      1.45,
+      0.3
+     ],
+     "az": 2,
+     "el": 4,
+     "dist": 6.4,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      1.45,
+      1.45,
+      0.3
+     ],
+     "az": -8,
+     "el": 4,
+     "dist": 4.2,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "caixaagua"
+  },
+  {
+   "de": "E2.4",
+   "novo": "1996: bebês prematuros",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.45,
+      1.45,
+      0.3
+     ],
+     "az": -8,
+     "el": 4,
+     "dist": 4.2,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      2.25,
+      1.8,
+      0.3
+     ],
+     "az": 4,
+     "el": 4,
+     "dist": 4.2,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "bebes"
+  },
+  {
+   "de": "E2.5",
+   "novo": "as duas caixas e o rótulo",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      2.25,
+      1.8,
+      0.3
+     ],
+     "az": 4,
+     "el": 4,
+     "dist": 4.2,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      1.8,
+      1.45,
+      0.3
+     ],
+     "az": -4,
+     "el": 4,
+     "dist": 6.6,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "caixaliquido"
+  },
+  {
+   "de": "Q1",
+   "novo": "ele olha para a câmera e acena",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.2,
+      0
+     ],
+     "az": -6,
+     "el": 4,
+     "dist": 5.0,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.25,
+      0
+     ],
+     "az": 2,
+     "el": 4,
+     "dist": 4.4,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "Q1.2",
+   "novo": "de perto",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.25,
+      0
+     ],
+     "az": 2,
+     "el": 4,
+     "dist": 4.4,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.3,
+      0
+     ],
+     "az": -6,
+     "el": 6,
+     "dist": 4.4,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "Q1.3",
+   "novo": "ele sobe nadando",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.3,
+      0
+     ],
+     "az": -6,
+     "el": 6,
+     "dist": 4.4,
+     "mm": 35
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.1,
+      0
+     ],
+     "az": -18,
+     "el": 2,
+     "dist": 6.4,
+     "mm": 35
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  }
+ ],
+ "eventos": [
+  {
+   "tipo": "som",
+   "em": "A1:respirar",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "A2:pouco",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "B1:quarenta",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "B2:oitocentas",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "B2:pesada",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "B2:peito",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "C1:guelras",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "C2:boca",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "C2:lado",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "C3:oitenta",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "C3:quarto",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "D1:sessenta",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "D1:minuto",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "D2:verdade",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "E1:camundongo",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "E1:respirou",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "E2:vinte",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "E2:prematuros",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:comenta",
+   "nota": "tique"
+  },
+  {
+   "tipo": "tremor",
+   "em": "B2:pesada",
+   "forca": 0.003,
+   "dur": 0.25
+  },
+  {
+   "tipo": "tremor",
+   "nome": "mascote",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "mar",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "bolhas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "caixaagua",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "caixaar",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "peso",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "peito",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "peixe",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "guelras",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "fluxo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "laminas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "barras",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "cubos",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "bequer",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "camundongo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "caixaliquido",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "bebes",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  }
+ ]
+}

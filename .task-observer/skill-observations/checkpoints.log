@@ -249,3 +249,6 @@
 2026-12-18 15:49:52 [ilha-zero] none logged — controles de toque (commit 5181a55); usadas as observações 0009, 0010 e 0012 (áudio no touchend, aviso de girar, bloqueio de zoom); incidente: regra CSS geral de botão sobrescreveu os botões de toque, erro só desta tarefa, sem generalização
 2026-12-18 15:53:00 [ilha-zero] logged 0028 touch-overlap-checked-by-eye — correção do usuário: botões sobrepostos nas fotos
 2026-12-18 16:03:12 [ilha-zero] none logged — publicação no GitHub Pages (gh-pages 3d7c924, deploy success pela API); a página não foi aberta daqui porque o proxy bloqueia github.io, sem generalização
+2026-12-19 00:21 loaded video-espaco — 9 open observations
+2026-12-19 00:52 [espaco-em-codigo] session-start scan: files=29 parsed=29 principles=0
+2026-12-19 01:27:16 e_se_respirassemos final entregue: 0029 estendida (pedido de mais detalhes; faixa escura no horizonte resolvida com esfera de fundo na cor da névoa). Correções do usuário: cores vivas (0029), mais detalhes (0029).

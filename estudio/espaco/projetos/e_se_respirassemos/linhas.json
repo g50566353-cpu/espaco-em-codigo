@@ -1,0 +1,1471 @@
+{
+ "titulo": "E se a gente respirasse debaixo d'água?",
+ "total": 52.86,
+ "linhas": [
+  {
+   "id": "A1",
+   "texto": "E se você pudesse respirar debaixo d'água?",
+   "t0": 0.25,
+   "t1": 2.71,
+   "dur": 2.46,
+   "pausa": 0.12,
+   "arquivo": "voz_final/A1.wav",
+   "pedacos": [
+    {
+     "texto": "E se você pudesse",
+     "bruto": "E se você pudesse",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 0.25,
+     "t1": 1.13,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 0.25,
+       "t1": 0.33
+      },
+      {
+       "t": "se",
+       "t0": 0.37,
+       "t1": 0.41
+      },
+      {
+       "t": "você",
+       "t0": 0.49,
+       "t1": 0.65
+      },
+      {
+       "t": "pudesse",
+       "t0": 0.73,
+       "t1": 1.13
+      }
+     ]
+    },
+    {
+     "texto": "respirar",
+     "bruto": "*respirar*",
+     "ouro": [
+      "respirar"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 1.21,
+     "t1": 1.69,
+     "palavras": [
+      {
+       "t": "respirar",
+       "t0": 1.21,
+       "t1": 1.69
+      }
+     ]
+    },
+    {
+     "texto": "debaixo d'água?",
+     "bruto": "debaixo d'água?",
+     "ouro": [],
+     "ver": [
+      "mar"
+     ],
+     "t0": 1.77,
+     "t1": 2.65,
+     "palavras": [
+      {
+       "t": "debaixo",
+       "t0": 1.77,
+       "t1": 2.17
+      },
+      {
+       "t": "d'água?",
+       "t0": 2.25,
+       "t1": 2.65
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "texto": "Parece fácil, porque a água tem oxigênio. Mas tem pouco.",
+   "t0": 2.83,
+   "t1": 6.45,
+   "dur": 3.62,
+   "pausa": 0.12,
+   "arquivo": "voz_final/A2.wav",
+   "pedacos": [
+    {
+     "texto": "Parece fácil,",
+     "bruto": "Parece fácil,",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 2.87,
+     "t1": 3.75,
+     "palavras": [
+      {
+       "t": "Parece",
+       "t0": 2.87,
+       "t1": 3.11
+      },
+      {
+       "t": "fácil,",
+       "t0": 3.27,
+       "t1": 3.75
+      }
+     ]
+    },
+    {
+     "texto": "porque a água tem oxigênio.",
+     "bruto": "porque a água tem oxigênio.",
+     "ouro": [],
+     "ver": [
+      "bolhas"
+     ],
+     "t0": 3.83,
+     "t1": 5.27,
+     "palavras": [
+      {
+       "t": "porque",
+       "t0": 3.83,
+       "t1": 3.99
+      },
+      {
+       "t": "a",
+       "t0": 4.03,
+       "t1": 4.07
+      },
+      {
+       "t": "água",
+       "t0": 4.15,
+       "t1": 4.39
+      },
+      {
+       "t": "tem",
+       "t0": 4.47,
+       "t1": 4.63
+      },
+      {
+       "t": "oxigênio.",
+       "t0": 4.71,
+       "t1": 5.27
+      }
+     ]
+    },
+    {
+     "texto": "Mas tem pouco.",
+     "bruto": "Mas tem *pouco*.",
+     "ouro": [
+      "pouco"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 5.59,
+     "t1": 6.39,
+     "palavras": [
+      {
+       "t": "Mas",
+       "t0": 5.59,
+       "t1": 5.75
+      },
+      {
+       "t": "tem",
+       "t0": 5.87,
+       "t1": 5.99
+      },
+      {
+       "t": "pouco.",
+       "t0": 6.03,
+       "t1": 6.39
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "texto": "Um litro de água tem uns quarenta vezes menos oxigênio que um litro de ar.",
+   "t0": 6.57,
+   "t1": 10.75,
+   "dur": 4.18,
+   "pausa": 0.12,
+   "arquivo": "voz_final/B1.wav",
+   "pedacos": [
+    {
+     "texto": "Um litro de água",
+     "bruto": "Um litro de água",
+     "ouro": [],
+     "ver": [
+      "caixaagua"
+     ],
+     "t0": 6.61,
+     "t1": 7.49,
+     "palavras": [
+      {
+       "t": "Um",
+       "t0": 6.61,
+       "t1": 6.69
+      },
+      {
+       "t": "litro",
+       "t0": 6.77,
+       "t1": 7.01
+      },
+      {
+       "t": "de",
+       "t0": 7.09,
+       "t1": 7.17
+      },
+      {
+       "t": "água",
+       "t0": 7.25,
+       "t1": 7.49
+      }
+     ]
+    },
+    {
+     "texto": "tem uns quarenta vezes menos oxigênio",
+     "bruto": "tem uns *quarenta vezes menos* oxigênio",
+     "ouro": [
+      "quarenta vezes menos"
+     ],
+     "ver": [
+      "caixaagua",
+      "caixaar"
+     ],
+     "t0": 7.57,
+     "t1": 9.73,
+     "palavras": [
+      {
+       "t": "tem",
+       "t0": 7.57,
+       "t1": 7.65
+      },
+      {
+       "t": "uns",
+       "t0": 7.73,
+       "t1": 7.81
+      },
+      {
+       "t": "quarenta",
+       "t0": 7.89,
+       "t1": 8.33
+      },
+      {
+       "t": "vezes",
+       "t0": 8.37,
+       "t1": 8.69
+      },
+      {
+       "t": "menos",
+       "t0": 8.85,
+       "t1": 9.09
+      },
+      {
+       "t": "oxigênio",
+       "t0": 9.17,
+       "t1": 9.73
+      }
+     ]
+    },
+    {
+     "texto": "que um litro de ar.",
+     "bruto": "que um litro de ar.",
+     "ouro": [],
+     "ver": [
+      "caixaar"
+     ],
+     "t0": 9.77,
+     "t1": 10.69,
+     "palavras": [
+      {
+       "t": "que",
+       "t0": 9.77,
+       "t1": 9.81
+      },
+      {
+       "t": "um",
+       "t0": 9.85,
+       "t1": 9.89
+      },
+      {
+       "t": "litro",
+       "t0": 9.97,
+       "t1": 10.13
+      },
+      {
+       "t": "de",
+       "t0": 10.21,
+       "t1": 10.29
+      },
+      {
+       "t": "ar.",
+       "t0": 10.37,
+       "t1": 10.69
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "texto": "E ela é umas oitocentas vezes mais pesada. Seu peito ia cansar só de puxar ela pra dentro.",
+   "t0": 10.87,
+   "t1": 16.65,
+   "dur": 5.78,
+   "pausa": 0.12,
+   "arquivo": "voz_final/B2.wav",
+   "pedacos": [
+    {
+     "texto": "E ela é umas oitocentas vezes",
+     "bruto": "E ela é umas *oitocentas vezes*",
+     "ouro": [
+      "oitocentas vezes"
+     ],
+     "ver": [
+      "caixaagua"
+     ],
+     "t0": 10.91,
+     "t1": 12.75,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 10.91,
+       "t1": 10.99
+      },
+      {
+       "t": "ela",
+       "t0": 11.07,
+       "t1": 11.23
+      },
+      {
+       "t": "é",
+       "t0": 11.31,
+       "t1": 11.35
+      },
+      {
+       "t": "umas",
+       "t0": 11.39,
+       "t1": 11.63
+      },
+      {
+       "t": "oitocentas",
+       "t0": 11.71,
+       "t1": 12.43
+      },
+      {
+       "t": "vezes",
+       "t0": 12.51,
+       "t1": 12.75
+      }
+     ]
+    },
+    {
+     "texto": "mais pesada.",
+     "bruto": "mais pesada.",
+     "ouro": [],
+     "ver": [
+      "peso"
+     ],
+     "t0": 12.91,
+     "t1": 13.71,
+     "palavras": [
+      {
+       "t": "mais",
+       "t0": 12.91,
+       "t1": 13.07
+      },
+      {
+       "t": "pesada.",
+       "t0": 13.15,
+       "t1": 13.71
+      }
+     ]
+    },
+    {
+     "texto": "Seu peito ia cansar",
+     "bruto": "Seu peito ia cansar",
+     "ouro": [],
+     "ver": [
+      "peito"
+     ],
+     "t0": 13.95,
+     "t1": 14.99,
+     "palavras": [
+      {
+       "t": "Seu",
+       "t0": 13.95,
+       "t1": 14.19
+      },
+      {
+       "t": "peito",
+       "t0": 14.27,
+       "t1": 14.43
+      },
+      {
+       "t": "ia",
+       "t0": 14.51,
+       "t1": 14.59
+      },
+      {
+       "t": "cansar",
+       "t0": 14.63,
+       "t1": 14.99
+      }
+     ]
+    },
+    {
+     "texto": "só de puxar ela pra dentro.",
+     "bruto": "só de puxar ela pra dentro.",
+     "ouro": [],
+     "ver": [
+      "peito"
+     ],
+     "t0": 15.07,
+     "t1": 16.59,
+     "palavras": [
+      {
+       "t": "só",
+       "t0": 15.07,
+       "t1": 15.23
+      },
+      {
+       "t": "de",
+       "t0": 15.31,
+       "t1": 15.39
+      },
+      {
+       "t": "puxar",
+       "t0": 15.47,
+       "t1": 15.71
+      },
+      {
+       "t": "ela",
+       "t0": 15.79,
+       "t1": 15.87
+      },
+      {
+       "t": "pra",
+       "t0": 15.95,
+       "t1": 16.03
+      },
+      {
+       "t": "dentro.",
+       "t0": 16.11,
+       "t1": 16.59
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "texto": "O peixe resolve isso com as guelras.",
+   "t0": 16.77,
+   "t1": 19.03,
+   "dur": 2.26,
+   "pausa": 0.12,
+   "arquivo": "voz_final/C1.wav",
+   "pedacos": [
+    {
+     "texto": "O peixe resolve isso",
+     "bruto": "O peixe resolve isso",
+     "ouro": [],
+     "ver": [
+      "peixe"
+     ],
+     "t0": 16.81,
+     "t1": 17.93,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 16.81,
+       "t1": 16.89
+      },
+      {
+       "t": "peixe",
+       "t0": 16.97,
+       "t1": 17.29
+      },
+      {
+       "t": "resolve",
+       "t0": 17.37,
+       "t1": 17.69
+      },
+      {
+       "t": "isso",
+       "t0": 17.77,
+       "t1": 17.93
+      }
+     ]
+    },
+    {
+     "texto": "com as guelras.",
+     "bruto": "com as *guelras*.",
+     "ouro": [
+      "guelras"
+     ],
+     "ver": [
+      "guelras"
+     ],
+     "t0": 17.97,
+     "t1": 18.97,
+     "palavras": [
+      {
+       "t": "com",
+       "t0": 17.97,
+       "t1": 18.01
+      },
+      {
+       "t": "as",
+       "t0": 18.09,
+       "t1": 18.17
+      },
+      {
+       "t": "guelras.",
+       "t0": 18.25,
+       "t1": 18.97
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "texto": "A água entra pela boca, passa por lâminas bem finas e sai pelo lado, num sentido só.",
+   "t0": 19.15,
+   "t1": 24.29,
+   "dur": 5.14,
+   "pausa": 0.12,
+   "arquivo": "voz_final/C2.wav",
+   "pedacos": [
+    {
+     "texto": "A água entra pela boca,",
+     "bruto": "A água entra pela boca,",
+     "ouro": [],
+     "ver": [
+      "fluxo"
+     ],
+     "t0": 19.19,
+     "t1": 20.63,
+     "palavras": [
+      {
+       "t": "A",
+       "t0": 19.19,
+       "t1": 19.27
+      },
+      {
+       "t": "água",
+       "t0": 19.35,
+       "t1": 19.59
+      },
+      {
+       "t": "entra",
+       "t0": 19.67,
+       "t1": 19.83
+      },
+      {
+       "t": "pela",
+       "t0": 19.87,
+       "t1": 20.07
+      },
+      {
+       "t": "boca,",
+       "t0": 20.15,
+       "t1": 20.63
+      }
+     ]
+    },
+    {
+     "texto": "passa por lâminas bem finas",
+     "bruto": "passa por lâminas bem finas",
+     "ouro": [],
+     "ver": [
+      "laminas"
+     ],
+     "t0": 20.71,
+     "t1": 22.31,
+     "palavras": [
+      {
+       "t": "passa",
+       "t0": 20.71,
+       "t1": 20.87
+      },
+      {
+       "t": "por",
+       "t0": 20.95,
+       "t1": 21.03
+      },
+      {
+       "t": "lâminas",
+       "t0": 21.11,
+       "t1": 21.51
+      },
+      {
+       "t": "bem",
+       "t0": 21.59,
+       "t1": 21.75
+      },
+      {
+       "t": "finas",
+       "t0": 21.91,
+       "t1": 22.31
+      }
+     ]
+    },
+    {
+     "texto": "e sai pelo lado,",
+     "bruto": "e sai pelo lado,",
+     "ouro": [],
+     "ver": [
+      "fluxo"
+     ],
+     "t0": 22.39,
+     "t1": 23.35,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 22.39,
+       "t1": 22.47
+      },
+      {
+       "t": "sai",
+       "t0": 22.51,
+       "t1": 22.71
+      },
+      {
+       "t": "pelo",
+       "t0": 22.79,
+       "t1": 22.95
+      },
+      {
+       "t": "lado,",
+       "t0": 22.99,
+       "t1": 23.35
+      }
+     ]
+    },
+    {
+     "texto": "num sentido só.",
+     "bruto": "num sentido só.",
+     "ouro": [],
+     "ver": [
+      "fluxo"
+     ],
+     "t0": 23.43,
+     "t1": 24.23,
+     "palavras": [
+      {
+       "t": "num",
+       "t0": 23.43,
+       "t1": 23.51
+      },
+      {
+       "t": "sentido",
+       "t0": 23.63,
+       "t1": 23.91
+      },
+      {
+       "t": "só.",
+       "t0": 23.99,
+       "t1": 24.23
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "texto": "Assim ele tira até oitenta por cento do oxigênio. O seu pulmão tira só um quarto.",
+   "t0": 24.41,
+   "t1": 29.27,
+   "dur": 4.86,
+   "pausa": 0.12,
+   "arquivo": "voz_final/C3.wav",
+   "pedacos": [
+    {
+     "texto": "Assim ele tira até",
+     "bruto": "Assim ele tira até",
+     "ouro": [],
+     "ver": [
+      "barras"
+     ],
+     "t0": 24.45,
+     "t1": 25.41,
+     "palavras": [
+      {
+       "t": "Assim",
+       "t0": 24.45,
+       "t1": 24.77
+      },
+      {
+       "t": "ele",
+       "t0": 24.85,
+       "t1": 25.01
+      },
+      {
+       "t": "tira",
+       "t0": 25.05,
+       "t1": 25.25
+      },
+      {
+       "t": "até",
+       "t0": 25.29,
+       "t1": 25.41
+      }
+     ]
+    },
+    {
+     "texto": "oitenta por cento do oxigênio.",
+     "bruto": "*oitenta por cento* do oxigênio.",
+     "ouro": [
+      "oitenta por cento"
+     ],
+     "ver": [
+      "barras"
+     ],
+     "t0": 25.57,
+     "t1": 27.29,
+     "palavras": [
+      {
+       "t": "oitenta",
+       "t0": 25.57,
+       "t1": 25.89
+      },
+      {
+       "t": "por",
+       "t0": 26.05,
+       "t1": 26.21
+      },
+      {
+       "t": "cento",
+       "t0": 26.33,
+       "t1": 26.49
+      },
+      {
+       "t": "do",
+       "t0": 26.53,
+       "t1": 26.57
+      },
+      {
+       "t": "oxigênio.",
+       "t0": 26.61,
+       "t1": 27.29
+      }
+     ]
+    },
+    {
+     "texto": "O seu pulmão",
+     "bruto": "O seu pulmão",
+     "ouro": [],
+     "ver": [
+      "peito"
+     ],
+     "t0": 27.41,
+     "t1": 28.05,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 27.41,
+       "t1": 27.49
+      },
+      {
+       "t": "seu",
+       "t0": 27.53,
+       "t1": 27.65
+      },
+      {
+       "t": "pulmão",
+       "t0": 27.69,
+       "t1": 28.05
+      }
+     ]
+    },
+    {
+     "texto": "tira só um quarto.",
+     "bruto": "tira só um quarto.",
+     "ouro": [],
+     "ver": [
+      "barras"
+     ],
+     "t0": 28.09,
+     "t1": 29.21,
+     "palavras": [
+      {
+       "t": "tira",
+       "t0": 28.09,
+       "t1": 28.29
+      },
+      {
+       "t": "só",
+       "t0": 28.37,
+       "t1": 28.45
+      },
+      {
+       "t": "um",
+       "t0": 28.53,
+       "t1": 28.61
+      },
+      {
+       "t": "quarto.",
+       "t0": 28.65,
+       "t1": 29.21
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "texto": "Mesmo com guelras, você ia ter que passar uns sessenta litros de água por minuto.",
+   "t0": 29.39,
+   "t1": 33.61,
+   "dur": 4.22,
+   "pausa": 0.12,
+   "arquivo": "voz_final/D1.wav",
+   "pedacos": [
+    {
+     "texto": "Mesmo com guelras,",
+     "bruto": "Mesmo com guelras,",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 29.43,
+     "t1": 30.337,
+     "palavras": [
+      {
+       "t": "Mesmo",
+       "t0": 29.43,
+       "t1": 29.67
+      },
+      {
+       "t": "com",
+       "t0": 29.75,
+       "t1": 29.83
+      },
+      {
+       "t": "guelras,",
+       "t0": 29.91,
+       "t1": 30.337
+      }
+     ]
+    },
+    {
+     "texto": "você ia ter que passar",
+     "bruto": "você ia ter que passar",
+     "ouro": [],
+     "ver": [
+      "cubos"
+     ],
+     "t0": 30.363,
+     "t1": 31.19,
+     "palavras": [
+      {
+       "t": "você",
+       "t0": 30.363,
+       "t1": 30.55
+      },
+      {
+       "t": "ia",
+       "t0": 30.59,
+       "t1": 30.63
+      },
+      {
+       "t": "ter",
+       "t0": 30.71,
+       "t1": 30.79
+      },
+      {
+       "t": "que",
+       "t0": 30.83,
+       "t1": 30.87
+      },
+      {
+       "t": "passar",
+       "t0": 30.95,
+       "t1": 31.19
+      }
+     ]
+    },
+    {
+     "texto": "uns sessenta litros de água",
+     "bruto": "uns *sessenta litros* de água",
+     "ouro": [
+      "sessenta litros"
+     ],
+     "ver": [
+      "cubos"
+     ],
+     "t0": 31.27,
+     "t1": 32.63,
+     "palavras": [
+      {
+       "t": "uns",
+       "t0": 31.27,
+       "t1": 31.35
+      },
+      {
+       "t": "sessenta",
+       "t0": 31.51,
+       "t1": 31.83
+      },
+      {
+       "t": "litros",
+       "t0": 31.99,
+       "t1": 32.31
+      },
+      {
+       "t": "de",
+       "t0": 32.35,
+       "t1": 32.39
+      },
+      {
+       "t": "água",
+       "t0": 32.47,
+       "t1": 32.63
+      }
+     ]
+    },
+    {
+     "texto": "por minuto.",
+     "bruto": "por minuto.",
+     "ouro": [],
+     "ver": [
+      "cubos"
+     ],
+     "t0": 32.71,
+     "t1": 33.55,
+     "palavras": [
+      {
+       "t": "por",
+       "t0": 32.71,
+       "t1": 32.79
+      },
+      {
+       "t": "minuto.",
+       "t0": 32.87,
+       "t1": 33.55
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D2",
+   "texto": "Mas existe um líquido que dá pra respirar de verdade.",
+   "t0": 33.73,
+   "t1": 36.39,
+   "dur": 2.66,
+   "pausa": 0.12,
+   "arquivo": "voz_final/D2.wav",
+   "pedacos": [
+    {
+     "texto": "Mas existe um líquido",
+     "bruto": "Mas existe um líquido",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 33.77,
+     "t1": 34.73,
+     "palavras": [
+      {
+       "t": "Mas",
+       "t0": 33.77,
+       "t1": 33.93
+      },
+      {
+       "t": "existe",
+       "t0": 34.01,
+       "t1": 34.25
+      },
+      {
+       "t": "um",
+       "t0": 34.29,
+       "t1": 34.33
+      },
+      {
+       "t": "líquido",
+       "t0": 34.41,
+       "t1": 34.73
+      }
+     ]
+    },
+    {
+     "texto": "que dá pra respirar de verdade.",
+     "bruto": "que dá pra respirar de verdade.",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 34.81,
+     "t1": 36.33,
+     "palavras": [
+      {
+       "t": "que",
+       "t0": 34.81,
+       "t1": 34.89
+      },
+      {
+       "t": "dá",
+       "t0": 34.97,
+       "t1": 35.13
+      },
+      {
+       "t": "pra",
+       "t0": 35.17,
+       "t1": 35.21
+      },
+      {
+       "t": "respirar",
+       "t0": 35.29,
+       "t1": 35.69
+      },
+      {
+       "t": "de",
+       "t0": 35.73,
+       "t1": 35.77
+      },
+      {
+       "t": "verdade.",
+       "t0": 35.85,
+       "t1": 36.33
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E1",
+   "texto": "Em mil novecentos e sessenta e seis, um cientista mergulhou um camundongo num líquido cheio de oxigênio, e ele respirou lá dentro.",
+   "t0": 36.51,
+   "t1": 43.46,
+   "dur": 6.95,
+   "pausa": 0.12,
+   "arquivo": "voz_final/E1.wav",
+   "pedacos": [
+    {
+     "texto": "Em mil novecentos e sessenta e seis,",
+     "bruto": "Em mil novecentos e sessenta e seis,",
+     "ouro": [],
+     "ver": [
+      "bequer"
+     ],
+     "t0": 36.55,
+     "t1": 38.39,
+     "palavras": [
+      {
+       "t": "Em",
+       "t0": 36.55,
+       "t1": 36.71
+      },
+      {
+       "t": "mil",
+       "t0": 36.79,
+       "t1": 36.87
+      },
+      {
+       "t": "novecentos",
+       "t0": 36.91,
+       "t1": 37.35
+      },
+      {
+       "t": "e",
+       "t0": 37.43,
+       "t1": 37.51
+      },
+      {
+       "t": "sessenta",
+       "t0": 37.59,
+       "t1": 37.83
+      },
+      {
+       "t": "e",
+       "t0": 37.91,
+       "t1": 37.99
+      },
+      {
+       "t": "seis,",
+       "t0": 38.03,
+       "t1": 38.39
+      }
+     ]
+    },
+    {
+     "texto": "um cientista mergulhou um camundongo",
+     "bruto": "um cientista mergulhou um *camundongo*",
+     "ouro": [
+      "camundongo"
+     ],
+     "ver": [
+      "camundongo"
+     ],
+     "t0": 38.47,
+     "t1": 40.15,
+     "palavras": [
+      {
+       "t": "um",
+       "t0": 38.47,
+       "t1": 38.55
+      },
+      {
+       "t": "cientista",
+       "t0": 38.67,
+       "t1": 38.95
+      },
+      {
+       "t": "mergulhou",
+       "t0": 39.03,
+       "t1": 39.35
+      },
+      {
+       "t": "um",
+       "t0": 39.39,
+       "t1": 39.43
+      },
+      {
+       "t": "camundongo",
+       "t0": 39.51,
+       "t1": 40.15
+      }
+     ]
+    },
+    {
+     "texto": "num líquido cheio de oxigênio,",
+     "bruto": "num líquido cheio de oxigênio,",
+     "ouro": [],
+     "ver": [
+      "bequer"
+     ],
+     "t0": 40.23,
+     "t1": 41.99,
+     "palavras": [
+      {
+       "t": "num",
+       "t0": 40.23,
+       "t1": 40.31
+      },
+      {
+       "t": "líquido",
+       "t0": 40.39,
+       "t1": 40.71
+      },
+      {
+       "t": "cheio",
+       "t0": 40.87,
+       "t1": 41.11
+      },
+      {
+       "t": "de",
+       "t0": 41.15,
+       "t1": 41.19
+      },
+      {
+       "t": "oxigênio,",
+       "t0": 41.31,
+       "t1": 41.99
+      }
+     ]
+    },
+    {
+     "texto": "e ele respirou lá dentro.",
+     "bruto": "e ele respirou lá dentro.",
+     "ouro": [],
+     "ver": [
+      "camundongo"
+     ],
+     "t0": 42.03,
+     "t1": 43.43,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 42.03,
+       "t1": 42.07
+      },
+      {
+       "t": "ele",
+       "t0": 42.15,
+       "t1": 42.23
+      },
+      {
+       "t": "respirou",
+       "t0": 42.31,
+       "t1": 42.63
+      },
+      {
+       "t": "lá",
+       "t0": 42.71,
+       "t1": 42.79
+      },
+      {
+       "t": "dentro.",
+       "t0": 42.91,
+       "t1": 43.43
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "texto": "Esse líquido segura vinte vezes mais oxigênio que a água, e já ajudou bebês prematuros a respirar.",
+   "t0": 43.58,
+   "t1": 49.32,
+   "dur": 5.74,
+   "pausa": 0.12,
+   "arquivo": "voz_final/E2.wav",
+   "pedacos": [
+    {
+     "texto": "Esse líquido segura",
+     "bruto": "Esse líquido segura",
+     "ouro": [],
+     "ver": [
+      "caixaliquido"
+     ],
+     "t0": 43.62,
+     "t1": 44.54,
+     "palavras": [
+      {
+       "t": "Esse",
+       "t0": 43.62,
+       "t1": 43.74
+      },
+      {
+       "t": "líquido",
+       "t0": 43.82,
+       "t1": 44.14
+      },
+      {
+       "t": "segura",
+       "t0": 44.22,
+       "t1": 44.54
+      }
+     ]
+    },
+    {
+     "texto": "vinte vezes mais oxigênio",
+     "bruto": "*vinte vezes* mais oxigênio",
+     "ouro": [
+      "vinte vezes"
+     ],
+     "ver": [
+      "caixaliquido",
+      "caixaagua"
+     ],
+     "t0": 44.7,
+     "t1": 46.26,
+     "palavras": [
+      {
+       "t": "vinte",
+       "t0": 44.7,
+       "t1": 44.94
+      },
+      {
+       "t": "vezes",
+       "t0": 45.1,
+       "t1": 45.42
+      },
+      {
+       "t": "mais",
+       "t0": 45.5,
+       "t1": 45.66
+      },
+      {
+       "t": "oxigênio",
+       "t0": 45.74,
+       "t1": 46.26
+      }
+     ]
+    },
+    {
+     "texto": "que a água,",
+     "bruto": "que a água,",
+     "ouro": [],
+     "ver": [
+      "caixaagua"
+     ],
+     "t0": 46.3,
+     "t1": 46.94,
+     "palavras": [
+      {
+       "t": "que",
+       "t0": 46.3,
+       "t1": 46.38
+      },
+      {
+       "t": "a",
+       "t0": 46.42,
+       "t1": 46.46
+      },
+      {
+       "t": "água,",
+       "t0": 46.58,
+       "t1": 46.94
+      }
+     ]
+    },
+    {
+     "texto": "e já ajudou bebês prematuros",
+     "bruto": "e já ajudou bebês prematuros",
+     "ouro": [],
+     "ver": [
+      "bebes"
+     ],
+     "t0": 46.98,
+     "t1": 48.46,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 46.98,
+       "t1": 47.02
+      },
+      {
+       "t": "já",
+       "t0": 47.06,
+       "t1": 47.18
+      },
+      {
+       "t": "ajudou",
+       "t0": 47.22,
+       "t1": 47.46
+      },
+      {
+       "t": "bebês",
+       "t0": 47.5,
+       "t1": 47.82
+      },
+      {
+       "t": "prematuros",
+       "t0": 47.9,
+       "t1": 48.46
+      }
+     ]
+    },
+    {
+     "texto": "a respirar.",
+     "bruto": "a respirar.",
+     "ouro": [],
+     "ver": [
+      "bebes"
+     ],
+     "t0": 48.5,
+     "t1": 49.26,
+     "palavras": [
+      {
+       "t": "a",
+       "t0": 48.5,
+       "t1": 48.54
+      },
+      {
+       "t": "respirar.",
+       "t0": 48.62,
+       "t1": 49.26
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q1",
+   "texto": "E você, ia ter coragem de respirar líquido? Comenta aí.",
+   "t0": 49.44,
+   "t1": 52.76,
+   "dur": 3.32,
+   "pausa": 0.1,
+   "arquivo": "voz_final/Q1.wav",
+   "pedacos": [
+    {
+     "texto": "E você,",
+     "bruto": "E você,",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 49.48,
+     "t1": 50,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 49.48,
+       "t1": 49.52
+      },
+      {
+       "t": "você,",
+       "t0": 49.56,
+       "t1": 50
+      }
+     ]
+    },
+    {
+     "texto": "ia ter coragem de respirar líquido?",
+     "bruto": "ia ter coragem de respirar líquido?",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 50.12,
+     "t1": 51.8,
+     "palavras": [
+      {
+       "t": "ia",
+       "t0": 50.12,
+       "t1": 50.2
+      },
+      {
+       "t": "ter",
+       "t0": 50.28,
+       "t1": 50.36
+      },
+      {
+       "t": "coragem",
+       "t0": 50.44,
+       "t1": 50.76
+      },
+      {
+       "t": "de",
+       "t0": 50.8,
+       "t1": 50.84
+      },
+      {
+       "t": "respirar",
+       "t0": 50.92,
+       "t1": 51.24
+      },
+      {
+       "t": "líquido?",
+       "t0": 51.32,
+       "t1": 51.8
+      }
+     ]
+    },
+    {
+     "texto": "Comenta aí.",
+     "bruto": "Comenta aí.",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 51.96,
+     "t1": 52.84,
+     "palavras": [
+      {
+       "t": "Comenta",
+       "t0": 51.96,
+       "t1": 52.36
+      },
+      {
+       "t": "aí.",
+       "t0": 52.4,
+       "t1": 52.84
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "voz": "final"
+}

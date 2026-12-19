@@ -1,0 +1,30 @@
+{
+ "titulo": "E se a gente respirasse debaixo d'água?",
+ "pergunta_mae": "E se você pudesse respirar debaixo d'água?",
+ "perfil": "@Procureiea",
+ "fontes": [
+  "Oxigênio no ar e na água: o ar tem 20,9% de oxigênio, uns 210 mL por litro; a água do mar a 20 °C dissolve uns 5 mL de oxigênio por litro (cerca de 7 mg/L). Dá umas 40 vezes menos. Tabelas de solubilidade do oxigênio na água do mar (Weiss 1970, Deep-Sea Research 17: 721) e NOAA, 'Dissolved oxygen'.",
+  "Densidade: a água do mar tem cerca de 1025 kg por m³ e o ar ao nível do mar cerca de 1,2 kg por m³, umas 850 vezes menos; o vídeo arredonda para 'oitocentas vezes'.",
+  "Guelras e pulmão: a água passa pelas guelras num sentido só e corre contra o sangue (troca em contracorrente); os peixes tiram até cerca de 80% do oxigênio da água. O ser humano solta o ar com uns 16% de oxigênio, depois de entrar com 21%: tira cerca de um quarto. Schmidt-Nielsen, 'Animal Physiology', cap. 1 e 2; Hughes, 'Comparative Physiology of Vertebrate Respiration' (1963).",
+  "Sessenta litros por minuto (estimativa): em repouso a pessoa gasta uns 250 mL de oxigênio por minuto (3,5 mL por kg por minuto, 70 kg). Com 5 mL de oxigênio por litro de água e 80% de aproveitamento, são 4 mL por litro: cerca de 60 litros de água por minuto.",
+  "O camundongo de 1966: Leland Clark e Frank Gollan mergulharam camundongos num perfluorocarbono saturado de oxigênio, e eles respiraram o líquido por horas. Clark e Gollan, 'Survival of mammals breathing organic liquids equilibrated with oxygen at atmospheric pressure', Science 152: 1755 (1966).",
+  "O perfluorocarbono dissolve cerca de 40 a 55 mL de oxigênio por 100 mL, contra uns 2 a 3 mL na água: cerca de vinte vezes mais. Em 1996 foi usado em bebês prematuros com o pulmão doente (ventilação líquida parcial com perflubron): Leach e outros, New England Journal of Medicine 335: 761 (1996).",
+  "A maquete é ilustrativa e não está em escala: o mascote do canal está no fundo de um mar raso desenhado em código; as caixas de um litro, o peixe e o béquer estão fora de escala; os pontinhos dourados mostram a proporção, não a quantidade real."
+ ],
+ "voz_guia": {"mac": "Luciana", "taxa": 190},
+ "voz_final": {"servico": "elevenlabs", "id": "hzcQtaL2e6Qrqg03np6e", "modelo": "eleven_v4"},
+ "falas": [
+  {"id": "A1", "pausa": 0.12, "pedacos": ["E se você pudesse|mascote", "*respirar*|mascote", "debaixo d'água?|mar"]},
+  {"id": "A2", "pausa": 0.12, "pedacos": ["Parece fácil,|mascote", "porque a água tem oxigênio.|bolhas", "Mas tem *pouco*.|mascote"]},
+  {"id": "B1", "pausa": 0.12, "pedacos": ["Um litro de água|caixaagua", "tem uns *quarenta vezes menos* oxigênio|caixaagua,caixaar", "que um litro de ar.|caixaar"]},
+  {"id": "B2", "pausa": 0.12, "pedacos": ["E ela é umas *oitocentas vezes*|caixaagua", "mais pesada.|peso", "Seu peito ia cansar|peito", "só de puxar ela pra dentro.|peito"]},
+  {"id": "C1", "pausa": 0.12, "pedacos": ["O peixe resolve isso|peixe", "com as *guelras*.|guelras"]},
+  {"id": "C2", "pausa": 0.12, "pedacos": ["A água entra pela boca,|fluxo", "passa por lâminas bem finas|laminas", "e sai pelo lado,|fluxo", "num sentido só.|fluxo"]},
+  {"id": "C3", "pausa": 0.12, "pedacos": ["Assim ele tira até|barras", "*oitenta por cento* do oxigênio.|barras", "O seu pulmão|peito", "tira só um quarto.|barras"]},
+  {"id": "D1", "pausa": 0.12, "pedacos": ["Mesmo com guelras,|mascote", "você ia ter que passar|cubos", "uns *sessenta litros* de água|cubos", "por minuto.|cubos"]},
+  {"id": "D2", "pausa": 0.12, "pedacos": ["Mas existe um líquido|mascote", "que dá pra respirar de verdade.|mascote"]},
+  {"id": "E1", "pausa": 0.12, "pedacos": ["Em mil novecentos e sessenta e seis,|bequer", "um cientista mergulhou um *camundongo*|camundongo", "num líquido cheio de oxigênio,|bequer", "e ele respirou lá dentro.|camundongo"]},
+  {"id": "E2", "pausa": 0.12, "pedacos": ["Esse líquido segura|caixaliquido", "*vinte vezes* mais oxigênio|caixaliquido,caixaagua", "que a água,|caixaagua", "e já ajudou bebês prematuros|bebes", "a respirar.|bebes"]},
+  {"id": "Q1", "pausa": 0.1, "pedacos": ["E você,|mascote", "ia ter coragem de respirar líquido?|mascote", "Comenta aí.|mascote"]}
+ ]
+}
