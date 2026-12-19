@@ -1,14 +1,28 @@
-// O mascote do canal (cabeça quadrada bem arredondada, topete marrom em duas camadas, camisa azul viva),
-// feito em código para qualquer extra.js. Proporções atarracadas: cabeça grande, corpo e pernas curtos.
-// Altura total: cerca de 2,2 unidades com escala 1.
+// O mascote do canal: o personagem 3D do dono do canal (mascote_3d/Personagem.glb, feito no Blender), com
+// cabeça quadrada arredondada, topete castanho, camiseta azul, calça marinho e sapatos grafite.
 //
-// Uso: const m = criarMascote(THREE, kit, { chave: true }); scene.add(m.g);
-// Peças para animar: m.pernaE, m.pernaD, m.bracoE (o da chave, lado esquerdo da tela), m.bracoD,
-// m.gCabeca, m.boca (o sorriso: rotation.z = PI sorri, 0 fica triste), m.peito (o ponto do peito,
-// para colar coisas), m.mats (os materiais), m.sobrancelhas ([esquerda, direita]).
+// O arquivo é carregado uma vez quando este módulo é importado (await no topo do módulo; o extra.js que importa
+// este arquivo espera por ele). Cada peça do modelo está presa a um osso só, então as peças viram malhas comuns
+// penduradas nos ossos: assim os olhos, as sobrancelhas e as bocas podem se mexer sozinhos.
+//
+// Uso: const m = criarMascote(THREE, kit, {}); scene.add(m.g);   (um mascote por cena)
+// Altura total: cerca de 2,2 unidades com escala 1 (a mesma do mascote antigo, feito em código).
+// Peças para animar, com o mesmo jeito do mascote antigo (rotação em volta da junta, nos eixos do personagem):
+// m.pernaE, m.pernaD, m.bracoE (o do lado esquerdo da tela), m.bracoD, m.gCabeca. O que for colado nelas
+// (m.bracoD.add(...)) fica nas medidas e nos eixos do mascote antigo. m.peito é o ponto da frente da camiseta.
 // Expressões: m.expressao('feliz' | 'rindo' | 'surpreso' | 'chocado' | 'triste' | 'bravo' | 'neutro').
+// Depois de expressao(), a cada quadro: m.piscar(k) (0 aberto, 1 fechado) e m.falar(k) (0 fechada, 1 aberta).
+// m.mats tem pele, camisa, calca, cabelo, tenis (as cores podem ser trocadas, como no frio do vídeo de voar).
+import { GLTFLoader } from '/motor3d/node_modules/three/examples/jsm/loaders/GLTFLoader.js';
+
+const GLB = await new GLTFLoader().loadAsync(new URL('./mascote_3d/Personagem.glb', import.meta.url).href);
+
+const ALTURA = 2.2;          // altura do mascote antigo, em unidades da cena
+const TOPO_GLB = 6.472;      // o topo do topete no arquivo
+const SC = ALTURA / TOPO_GLB;
+
 export function criarMascote(THREE, kit, op = {}) {
-  const { mat, basico, malha, grupo } = kit;
+  const { grupo } = kit;
   const PI = Math.PI;
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
   const caixaRedonda = (w, h, d, r, seg = 16) => {
@@ -21,116 +35,131 @@ export function criarMascote(THREE, kit, op = {}) {
     }
     g.computeVertexNormals(); return g;
   };
-  const g = grupo(null);
-  // Cores vivas e quentes: pele bronzeada, camisa azul saturada, calça jeans azul, cabelo chocolate.
-  const mats = {
-    pele: new THREE.MeshPhysicalMaterial({ color: '#D9A574', roughness: 0.7, sheen: 0.35, sheenRoughness: 0.6, sheenColor: new THREE.Color('#FFD2B0') }),
-    camisa: new THREE.MeshPhysicalMaterial({ color: '#2563D0', roughness: 0.8, sheen: 0.6, sheenRoughness: 0.5, sheenColor: new THREE.Color('#9CC2FF') }), calca: mat('#2A4A98', { roughness: 0.65 }),
-    cabelo: mat('#4A2410', { roughness: 0.7 }), tenis: mat('#1C1C22', { roughness: 0.55 }), sola: mat('#2E2E36', { roughness: 0.7 }), olho: new THREE.MeshPhysicalMaterial({ color: '#07070A', roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.05 }),
-    boca: basico('#5E1410'), bocaDentro: basico('#320A06'), brilho: basico('#FFFFFF'),
-    sobrancelha: mat('#4A220C', { roughness: 0.6 }), ferramenta: mat('#C3C7CE', { roughness: 0.4, metalness: 0.5 }),
-  };
-  for (const k of ['camisa', 'calca', 'cabelo']) mats[k].emissive = new THREE.Color('#000000');
-  mats.pele.emissive = new THREE.Color('#241208'); // um calor próprio: o rosto não fica cinza na sombra
 
-  // Pernas curtas e grossas (quadril em y 0.62).
-  const perna = (x) => {
-    const p = grupo(g, [x, 0.62, 0]);
-    malha(caixaRedonda(0.32, 0.54, 0.34, 0.15), mats.calca, p, [0, -0.25, 0]);
-    malha(caixaRedonda(0.34, 0.07, 0.36, 0.034), mats.calca, p, [0, -0.43, 0]);
-    malha(caixaRedonda(0.34, 0.15, 0.44, 0.07), mats.tenis, p, [0, -0.52, 0.05]);
-    malha(caixaRedonda(0.36, 0.05, 0.46, 0.024), mats.sola, p, [0, -0.595, 0.05]);
-    malha(new THREE.SphereGeometry(0.16, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), mats.tenis, p, [0, -0.57, 0.16]).scale.set(1.05, 0.6, 0.75);
+  // ---------- o modelo: ossos e peças ----------
+  const modelo = GLB.scene;
+  // (o GLTFLoader tira os pontos dos nomes: 'Braco.R' chega como 'BracoR')
+  const nome = (n) => n.replace(/\./g, '');
+  modelo.updateMatrixWorld(true);
+  const osso = {};
+  modelo.traverse((o) => { if (o.isBone) osso[nome(o.name)] = o; });
+  // as cores do arquivo estão em luz linear; o estúdio desliga a gestão de cor, então elas viram cor de tela aqui
+  const mats = {};
+  const vistos = new Set();
+  modelo.traverse((o) => {
+    if (!o.isMesh || vistos.has(o.material)) return; vistos.add(o.material);
+    const m = o.material;
+    for (const k of ['color', 'emissive', 'sheenColor', 'specularColor', 'attenuationColor']) if (m[k] && m[k].isColor) m[k].convertLinearToSRGB();
+    const n = m.name || '';
+    if (n.startsWith('Pele')) mats.pele = m; else if (n.startsWith('Camiseta')) mats.camisa = m; else if (n.startsWith('Calça')) mats.calca = m;
+    else if (n.startsWith('Cabelo')) mats.cabelo = m; else if (n.startsWith('Sapatos')) mats.tenis = m; else if (n.startsWith('Olhos')) mats.olho = m;
+  });
+  // um calor próprio na pele, para o rosto não ficar cinza na sombra (como no mascote antigo)
+  if (mats.pele) mats.pele.emissive = new THREE.Color('#2A1608');
+  // cada peça presa a um osso vira uma malha comum, filha desse osso, no mesmo lugar
+  const pecas = {};
+  const skinned = [];
+  modelo.traverse((o) => { if (o.isSkinnedMesh) skinned.push(o); });
+  for (const sm of skinned) {
+    const si = sm.geometry.attributes.skinIndex, sw = sm.geometry.attributes.skinWeight;
+    let j = si.getX(0), w = sw.getX(0);
+    for (const [ji, wi] of [[si.getY(0), sw.getY(0)], [si.getZ(0), sw.getZ(0)], [si.getW(0), sw.getW(0)]]) if (wi > w) { j = ji; w = wi; }
+    const b = sm.skeleton.bones[j];
+    const local = sm.skeleton.boneInverses[j].clone().multiply(sm.bindMatrix);
+    const me = new THREE.Mesh(sm.geometry, sm.material);
+    me.name = nome(sm.name.replace(/^Peca_/, ''));
+    local.decompose(me.position, me.quaternion, me.scale);
+    sm.parent.remove(sm); b.add(me);
+    pecas[me.name] = me;
+  }
+  // as bocas ficam nos ossos de expressão (no arquivo, os que não aparecem estão encolhidos)
+  for (const n of ['Sorriso', 'Surpresa', 'Espanto', 'Tristeza']) osso[n].scale.set(1, 1, 1);
+  modelo.updateMatrixWorld(true);
+
+  // ---------- o rosto: olhos que piscam, sobrancelhas que mexem, bocas ----------
+  const cab = osso.Cabeca;
+  const centroEm = (pai, me) => { me.geometry.computeBoundingBox(); return pai.worldToLocal(me.localToWorld(me.geometry.boundingBox.getCenter(new THREE.Vector3()))); };
+  // um pivô no centro de cada olho (com o seu brilho) e de cada sobrancelha, sem mudar o lugar das peças
+  const pivo = (pai, centro, lista) => {
+    const p = new THREE.Group(); p.position.copy(centro); pai.add(p); p.updateMatrixWorld(true);
+    for (const me of lista) p.attach(me);
     return p;
   };
-  const pernaE = perna(-0.19), pernaD = perna(0.19);
-  // Tronco: um bloco bem arredondado.
-  malha(caixaRedonda(0.86, 0.82, 0.56, 0.2), mats.camisa, g, [0, 1.0, 0]);
-  const gola = malha(new THREE.TorusGeometry(0.2, 0.035, 12, 40), mats.camisa, g, [0, 1.41, 0.0]); gola.rotation.x = PI / 2; gola.scale.set(1.25, 1, 1);
-  // Braços: manga azul, antebraço e uma mão redonda.
-  const braco = (x) => {
-    // braço comprido, encostado no tronco: manga azul até o cotovelo, antebraço grosso e uma mão de luva
-    const b = grupo(g, [x, 1.28, 0]);
-    malha(new THREE.CapsuleGeometry(0.13, 0.26, 10, 24), mats.camisa, b, [0, -0.15, 0]);
-    const barra = malha(new THREE.TorusGeometry(0.118, 0.028, 10, 32), mats.camisa, b, [0, -0.33, 0]); barra.rotation.x = PI / 2;
-    malha(new THREE.CapsuleGeometry(0.112, 0.24, 10, 24), mats.pele, b, [0, -0.46, 0]);
-    malha(caixaRedonda(0.25, 0.22, 0.25, 0.11), mats.pele, b, [0, -0.64, 0.01]);
-    malha(new THREE.SphereGeometry(0.06, 20, 14), mats.pele, b, [-Math.sign(x) * 0.08, -0.6, 0.07]); // o polegar, colado na mão
-    return b;
-  };
-  const bracoE = braco(-0.54), bracoD = braco(0.54);
-  let chave = null;
-  if (op.chave) {
-    chave = grupo(bracoE, [0, -0.66, 0.12]); chave.rotation.x = 0.75;
-    malha(caixaRedonda(0.07, 0.6, 0.04, 0.02), mats.ferramenta, chave, [0, 0.33, 0]);
-    const bc = malha(new THREE.TorusGeometry(0.09, 0.035, 10, 24, 1.6 * PI), mats.ferramenta, chave, [0, 0.7, 0]); bc.rotation.z = -0.3 * PI;
+  const olhos = ['R', 'L'].map((s) => pivo(cab, centroEm(cab, pecas['Olho' + s]), [pecas['Olho' + s], pecas['Brilho' + s]]));
+  // sobrancelhas: [0] é a do lado esquerdo da tela (x < 0), como no mascote antigo
+  const sobrancelhas = ['R', 'L'].map((s) => pivo(cab, centroEm(cab, pecas['Sobrancelha' + s]), [pecas['Sobrancelha' + s]]));
+  const ySob = sobrancelhas.map((p) => p.position.y);
+  // as bocas do arquivo, cada uma num pivô no seu centro (para abrir na fala)
+  const pivoBoca = (n) => pivo(cab, centroEm(cab, pecas[n]), [pecas[n]]);
+  const bSorriso = pivoBoca('Sorriso'), bSurpresa = pivoBoca('Surpresa'), bEspanto = pivoBoca('Espanto'), bTristeza = pivoBoca('Tristeza');
+  // a boca rindo (aberta, com dentes e língua), feita aqui, nas cores das bocas do arquivo
+  const mBocaDentro = pecas.Espanto.material, mLabio = pecas.Sorriso.material;
+  const bocaRindo = new THREE.Group(); bocaRindo.position.set(0, bSorriso.position.y + 0.1, bSorriso.position.z - 0.02); cab.add(bocaRindo);
+  {
+    const sh = new THREE.Shape(); sh.moveTo(-0.28, 0); sh.lineTo(0.28, 0);
+    sh.absellipse(0, 0, 0.28, 0.26, 0, -PI, true);
+    const ge = new THREE.ExtrudeGeometry(sh, { depth: 0.03, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 3, curveSegments: 32 });
+    bocaRindo.add(new THREE.Mesh(ge, mBocaDentro));
+    const lingua = new THREE.Mesh(new THREE.SphereGeometry(0.14, 24, 12, 0, PI * 2, 0, PI / 2), new THREE.MeshStandardMaterial({ color: '#E0606A', roughness: 0.5 }));
+    lingua.position.set(0, -0.19, 0.03); lingua.rotation.x = PI / 2; lingua.scale.set(1.15, 1, 0.35); bocaRindo.add(lingua);
+    const dentes = new THREE.Mesh(caixaRedonda(0.4, 0.07, 0.03, 0.02, 4), new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.35 }));
+    dentes.position.set(0, -0.045, 0.035); bocaRindo.add(dentes);
+    const contorno = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.025, 8, 40, PI), mLabio);
+    contorno.rotation.z = PI; contorno.scale.y = 0.93; contorno.position.z = 0.03; bocaRindo.add(contorno);
   }
+  const bocas = { boca: bSorriso, bocaRindo, bocaO: bSurpresa, bocaChoque: bEspanto, bocaTriste: bTristeza };
+  // m.boca era o sorriso de toro do mascote antigo; aqui é só um objeto que os extra.js podem zerar sem efeito
+  const boca = new THREE.Object3D();
 
-  // Cabeça grande, quase do tamanho do tronco.
-  const gCabeca = grupo(g, [0, 1.8, 0]); gCabeca.scale.setScalar(1.06);
-  const F = 0.405; // frente do rosto
-  malha(caixaRedonda(0.88, 0.84, 0.8, 0.22), mats.pele, gCabeca);
-  // Cabelo em duas camadas: a de cima e um rolo na frente, um pouco maiores que a cabeça.
-  malha(caixaRedonda(0.93, 0.3, 0.84, 0.13), mats.cabelo, gCabeca, [0, 0.5, -0.02]);
-  malha(caixaRedonda(0.97, 0.16, 0.88, 0.08), mats.cabelo, gCabeca, [0, 0.35, 0.0]); // a borda enrolada, na frente e nos lados
-  // Olhos grandes e brilhantes.
-  const olhos = [];
-  for (const ox of [-0.185, 0.185]) {
-    const go = grupo(gCabeca, [ox, 0, 0]); olhos.push(go); // cada olho num grupo, para piscar
-    const o = malha(new THREE.SphereGeometry(0.08, 40, 28), mats.olho, go, [0, 0.0, F - 0.012]); o.scale.set(1, 1.18, 0.28);
-    const b = malha(new THREE.SphereGeometry(0.022, 20, 14), mats.brilho, go, [0.02, 0.025, F + 0.012]); b.scale.z = 0.4;
-    const b2 = malha(new THREE.SphereGeometry(0.009, 12, 8), mats.brilho, go, [-0.022, -0.035, F + 0.01]); b2.scale.z = 0.4;
-  }
-  const sobrancelhas = [-1, 1].map((s) => {
-    const sg = grupo(gCabeca, [0.18 * s, 0.19, F]);
-    // uma barra reta e arredondada, como nas referências
-    malha(caixaRedonda(0.18, 0.046, 0.035, 0.022), mats.sobrancelha, sg);
-    return sg;
-  });
-  // Bocas: o sorriso (m.boca) e as outras, trocadas por m.expressao.
-  const boca = malha(new THREE.TorusGeometry(0.092, 0.024, 14, 40, PI), mats.boca, gCabeca, [0, -0.2, F + 0.002]);
-  // covinhas: um gancho pequeno em cada ponta do sorriso, como na foto
-  for (const sx of [-1, 1]) { const c = malha(new THREE.CapsuleGeometry(0.01, 0.012, 6, 12), mats.boca, boca, [sx * 0.104, -0.006, 0]); c.rotation.z = sx * PI / 3; } boca.rotation.z = PI;
-  const meioDisco = new THREE.CircleGeometry(0.11, 28, PI, PI);
-  const bocaRindo = grupo(gCabeca, [0, -0.19, F + 0.006]);
-  malha(meioDisco, mats.bocaDentro, bocaRindo);
-  const contorno = malha(new THREE.TorusGeometry(0.11, 0.018, 8, 28, PI), mats.boca, bocaRindo, [0, 0, 0.002]); contorno.rotation.z = PI;
-  malha(caixaRedonda(0.22, 0.035, 0.03, 0.015), mats.boca, bocaRindo, [0, 0, 0.002]);
-  const bocaO = malha(new THREE.TorusGeometry(0.045, 0.022, 10, 24), mats.boca, gCabeca, [0, -0.22, F + 0.005]);
-  const bocaChoque = malha(caixaRedonda(0.12, 0.12, 0.03, 0.03), mats.bocaDentro, gCabeca, [0, -0.22, F]);
-  const bocas = { boca, bocaRindo, bocaO, bocaChoque };
-  const peito = grupo(g, [0, 1.08, 0.29]);
+  // ---------- o grupo, nas medidas do mascote antigo ----------
+  const g = grupo(null);
+  const escala = grupo(g); escala.scale.setScalar(SC); escala.add(modelo);
+
+  // ---------- as juntas: m.bracoD e cia., com a rotação nos eixos do personagem ----------
+  // Cada junta é um objeto preso ao osso que desfaz a rotação de repouso do osso e a escala do modelo; a rotação
+  // que o extra.js põe nele (junta.rotation) é aplicada ao osso a cada quadro, antes das matrizes do mundo.
+  const juntas = [];
+  const junta = (nomeOsso) => {
+    const b = osso[nome(nomeOsso)], q0 = b.quaternion.clone();
+    const j = new THREE.Object3D(); j.matrixAutoUpdate = false;
+    j.matrix.compose(new THREE.Vector3(), q0.clone().invert(), new THREE.Vector3(1 / SC, 1 / SC, 1 / SC));
+    b.add(j); juntas.push({ b, q0, j }); return j;
+  };
+  // o lado esquerdo da tela é o lado direito do personagem (ele olha para a câmera)
+  const bracoE = junta('Braco.R'), bracoD = junta('Braco.L'), pernaE = junta('Coxa.R'), pernaD = junta('Coxa.L'), gCabeca = junta('Cabeca');
+  const qR = new THREE.Quaternion();
+  const aplicar = () => { for (const { b, q0, j } of juntas) { qR.setFromEuler(j.rotation); b.quaternion.copy(qR).multiply(q0); } };
+  const atualizar = g.updateMatrixWorld.bind(g);
+  g.updateMatrixWorld = (force) => { aplicar(); atualizar(force); };
+  const peito = grupo(g, [0, 1.06, 0.245]);
 
   // Sobrancelhas: [altura, inclinação]; inclinação positiva levanta o lado de dentro (cara triste).
+  // Altura em unidades do mascote antigo, em volta de 0.19 (o lugar de repouso do arquivo).
   const EXPR = {
     feliz: { b: 'boca', y: 0.19, inc: 0 },
     neutro: { b: 'boca', y: 0.185, inc: 0, achata: true },
     rindo: { b: 'bocaRindo', y: 0.2, inc: 0 },
-    surpreso: { b: 'bocaO', y: 0.21, inc: 0 },
-    chocado: { b: 'bocaChoque', y: 0.2, inc: -0.08 },
-    triste: { b: 'boca', y: 0.18, inc: 0.12, triste: true },
-    bravo: { b: 'boca', y: 0.16, inc: -0.28, triste: true, achata: true },
+    surpreso: { b: 'bocaO', y: 0.215, inc: 0 },
+    chocado: { b: 'bocaChoque', y: 0.21, inc: -0.06 },
+    triste: { b: 'bocaTriste', y: 0.18, inc: 0.16 },
+    bravo: { b: 'bocaTriste', y: 0.165, inc: -0.3, achata: true },
   };
+  const DY = 2.27;   // unidades do arquivo por unidade do mascote antigo, na cabeça
   let atual = EXPR.feliz;
   const expressao = (nome = 'feliz') => {
     const e = EXPR[nome] || EXPR.feliz; atual = e;
-    for (const b of Object.values(bocas)) b.scale.set(1, 1, 1);
-    for (const [k, b] of Object.entries(bocas)) b.visible = k === e.b;
-    boca.rotation.z = e.triste ? 0 : PI;
-    boca.position.y = e.triste ? -0.27 : -0.2;
-    boca.children.forEach((c) => { c.visible = !e.triste && !e.achata; });
-    boca.scale.set(1, e.achata ? 0.45 : 1, 1);
-    sobrancelhas.forEach((s, i) => { s.position.y = e.y; s.rotation.z = (i === 0 ? 1 : -1) * e.inc; });
+    for (const [k, b] of Object.entries(bocas)) { b.visible = k === e.b; b.scale.set(1, 1, 1); }
+    if (e.achata) bocas[e.b].scale.set(1, 0.55, 1);
+    sobrancelhas.forEach((s, i) => { s.position.y = ySob[i] + (e.y - 0.19) * DY; s.rotation.z = (i === 0 ? 1 : -1) * e.inc; });
   };
   expressao('feliz');
-  // piscar(k): 0 aberto, 1 fechado. Chame depois de expressao(), a cada quadro.
   const piscar = (k = 0) => { olhos.forEach((go) => { go.scale.y = Math.max(0.08, 1 - k); }); };
-  // falar(k): a boca abre na fala (k de 0 a 1), dentro da expressão atual. Chame depois de expressao().
   const falar = (k = 0) => {
     if (k < 0.08) return;
-    if (atual.b === 'boca' && !atual.triste) { boca.visible = false; bocaRindo.visible = true; bocaRindo.scale.set(1, 0.25 + 0.75 * k, 1); }
-    else if (atual.b === 'boca') { boca.visible = false; bocaO.visible = true; bocaO.scale.set(1.1, 0.6 + 0.6 * k, 1); }
+    if (atual.b === 'boca') { bSorriso.visible = false; bocaRindo.visible = true; bocaRindo.scale.set(1, 0.3 + 0.7 * k, 1); }
+    else if (atual.b === 'bocaTriste') { bTristeza.visible = false; bSurpresa.visible = true; bSurpresa.scale.set(1.1, 0.6 + 0.6 * k, 1); }
     else bocas[atual.b].scale.set(1, 0.7 + 0.6 * k, 1);
   };
-  return { olhos, piscar, falar, g, pernaE, pernaD, bracoE, bracoD, gCabeca, boca, bocas, sobrancelhas, expressao, chave, peito, mats, caixaRedonda };
+
+  return { olhos, piscar, falar, g, pernaE, pernaD, bracoE, bracoD, gCabeca, boca, bocas, sobrancelhas, expressao, chave: null, peito, mats, caixaRedonda, ossos: osso };
 }

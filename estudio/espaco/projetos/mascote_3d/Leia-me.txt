@@ -1,0 +1,16 @@
+PERSONAGEM 3D
+
+Abra Visualizar.html no navegador. O modelo já está incluído e funciona offline. Arraste para girar e use a roda do mouse ou o gesto de pinça para aproximar.
+
+Escolha uma pose pelos botões ou pelas teclas de 1 a 5.
+1   Sorriso
+2   Surpresa com os braços erguidos
+3   Sentado com expressão de espanto
+4   Tristeza
+5   Aceno
+
+Personagem.glb inclui o esqueleto, os materiais e cinco poses estáticas. Se o programa abrir só a primeira pose, procure as demais na lista de animações.
+
+Personagem.blend foi criado no Blender 4.5 LTS. Os quadros de 1 a 5 correspondem às poses acima. Para editar, selecione Personagem na coleção Esqueleto, ative as sobreposições com Shift + Alt + Z e entre no Modo de Pose com Ctrl + Tab. Selecione o osso e pressione R para girá-lo. A câmera e as luzes já estão configuradas para renderizar com F12.
+
+As costas e as proporções das pernas em pé foram estimadas a partir das vistas disponíveis. A pose de aceno é uma variação adicional.
