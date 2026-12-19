@@ -9,7 +9,7 @@ target_file: [estudio/espaco/projetos/mascote.js, perfil/perfil_da_casa.md]
 siblings_checked: "video family: video-espaco, video-director — video-espaco primary (its extra.js section names shared assets but no character reference); video-director assumed (not used in this channel's pipeline, not read)"
 area: "Shared assets: the channel mascot and its visual reference"
 date: 2026-12-19
-session_context: "After two videos with the mascot, the user asked for photos of it, then sent six screenshots of the real mascot and asked to match them"
+session_context: "After two videos with the mascot, the user asked for photos of it, then sent six screenshots of the real mascot and asked to match them; owner's 3D mascot loaded from GLB"
 parked_until:
 resolved:
 resolution:
@@ -27,3 +27,7 @@ escalated:
 **Suggested improvement:** Keep a character sheet next to every shared character module (reference images plus a short list of the traits that must hold, as now in `projetos/mascote_referencia/`). In video-espaco's extra.js guidance, say that a shared character is checked against its sheet on one close-up and one full-body test frame before a video uses it. In `perfil/perfil_da_casa.md`, point to the sheet.
 
 **Principle:** A visual reference that lives only in a conversation decays into the agent's approximation; store the reference beside the asset and compare against it, or each reuse drifts further from what the owner sees as their character.
+
+**Follow-up, later session:** The owner then sent the real character as a zip: a rigged GLB with five poses, the .blend file and pose renders. The many rounds of rebuilding the mascot in code by eye ended there. The model's pieces were each weighted to one bone, so `mascote.js` now loads the GLB and turns the pieces into plain meshes on the bones. It keeps the old API through joint proxies (rotations in the character's axes) and adds pivots for the eyes, brows and mouths. Both video scenes ran unchanged. Two traps came up while loading it. The studio has colour management off, so glTF linear colour factors had to be converted to sRGB by hand. The GLTFLoader also strips dots from node names, so 'Braco.R' arrives as 'BracoR'.
+
+**Added improvement:** When a channel's mascot exists as a 3D file, the skill should load that file rather than rebuild the figure in code, and it should ask for the file before the first round of modelling by eye.
