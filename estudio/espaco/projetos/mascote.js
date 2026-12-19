@@ -24,8 +24,8 @@ export function criarMascote(THREE, kit, op = {}) {
   const g = grupo(null);
   // Cores vivas e quentes: pele bronzeada, camisa azul saturada, calça jeans azul, cabelo chocolate.
   const mats = {
-    pele: mat('#EBC093', { roughness: 0.55 }), camisa: mat('#2F74E0', { roughness: 0.55 }), calca: mat('#2A4896', { roughness: 0.65 }),
-    cabelo: mat('#5A2E14', { roughness: 0.55 }), tenis: mat('#18181C', { roughness: 0.5 }), olho: mat('#050507', { roughness: 0.08 }),
+    pele: mat('#E2AE7E', { roughness: 0.55 }), camisa: mat('#2F74E0', { roughness: 0.55 }), calca: mat('#2A4896', { roughness: 0.65 }),
+    cabelo: mat('#5A2E14', { roughness: 0.55 }), tenis: mat('#18181C', { roughness: 0.5 }), olho: new THREE.MeshPhysicalMaterial({ color: '#07070A', roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.05 }),
     boca: basico('#5E1410'), bocaDentro: basico('#320A06'), brilho: basico('#FFFFFF'),
     sobrancelha: mat('#4A220C', { roughness: 0.6 }), ferramenta: mat('#C3C7CE', { roughness: 0.4, metalness: 0.5 }),
   };
@@ -61,22 +61,23 @@ export function criarMascote(THREE, kit, op = {}) {
   // Cabeça grande, quase do tamanho do tronco.
   const gCabeca = grupo(g, [0, 1.76, 0]);
   const F = 0.405; // frente do rosto
-  malha(caixaRedonda(0.9, 0.84, 0.8, 0.26), mats.pele, gCabeca);
+  malha(caixaRedonda(0.88, 0.84, 0.8, 0.22), mats.pele, gCabeca);
   // Cabelo em duas camadas: a de cima e um rolo na frente, um pouco maiores que a cabeça.
-  malha(caixaRedonda(0.97, 0.26, 0.88, 0.13), mats.cabelo, gCabeca, [0, 0.44, -0.02]);
-  malha(caixaRedonda(0.99, 0.15, 0.2, 0.075), mats.cabelo, gCabeca, [0, 0.32, 0.35]);
+  malha(caixaRedonda(0.92, 0.2, 0.84, 0.1), mats.cabelo, gCabeca, [0, 0.45, -0.02]);
+  malha(caixaRedonda(0.94, 0.14, 0.2, 0.07), mats.cabelo, gCabeca, [0, 0.35, 0.34]);
   // Olhos grandes e brilhantes.
-  for (const x of [-0.165, 0.165]) {
-    const o = malha(new THREE.SphereGeometry(0.082, 32, 24), mats.olho, gCabeca, [x, -0.02, F - 0.01]); o.scale.set(1, 1.18, 0.45);
-    malha(new THREE.SphereGeometry(0.022, 16, 12), mats.brilho, gCabeca, [x + 0.028, 0.015, F + 0.026]);
+  for (const x of [-0.155, 0.155]) {
+    const o = malha(new THREE.SphereGeometry(0.08, 40, 28), mats.olho, gCabeca, [x, -0.02, F - 0.012]); o.scale.set(1, 1.22, 0.28);
+    const b = malha(new THREE.SphereGeometry(0.024, 20, 14), mats.brilho, gCabeca, [x + 0.03, 0.025, F + 0.012]); b.scale.z = 0.4;
   }
   const sobrancelhas = [-1, 1].map((s) => {
-    const sg = grupo(gCabeca, [0.165 * s, 0.13, F]);
-    malha(caixaRedonda(0.18, 0.052, 0.04, 0.024), mats.sobrancelha, sg);
+    const sg = grupo(gCabeca, [0.155 * s, 0.13, F]);
+    // uma barra reta e arredondada, como nas referências
+    malha(caixaRedonda(0.15, 0.042, 0.035, 0.02), mats.sobrancelha, sg);
     return sg;
   });
   // Bocas: o sorriso (m.boca) e as outras, trocadas por m.expressao.
-  const boca = malha(new THREE.TorusGeometry(0.095, 0.028, 12, 32, PI), mats.boca, gCabeca, [0, -0.2, F + 0.005]); boca.rotation.z = PI;
+  const boca = malha(new THREE.TorusGeometry(0.085, 0.021, 14, 40, PI), mats.boca, gCabeca, [0, -0.18, F + 0.002]); boca.rotation.z = PI;
   const meioDisco = new THREE.CircleGeometry(0.11, 28, PI, PI);
   const bocaRindo = grupo(gCabeca, [0, -0.15, F + 0.006]);
   malha(meioDisco, mats.bocaDentro, bocaRindo);
@@ -92,16 +93,16 @@ export function criarMascote(THREE, kit, op = {}) {
     feliz: { b: 'boca', y: 0.13, inc: 0 },
     neutro: { b: 'boca', y: 0.125, inc: 0, achata: true },
     rindo: { b: 'bocaRindo', y: 0.145, inc: 0 },
-    surpreso: { b: 'bocaO', y: 0.16, inc: 0.1 },
-    chocado: { b: 'bocaChoque', y: 0.155, inc: -0.12 },
-    triste: { b: 'boca', y: 0.125, inc: 0.32, triste: true },
-    bravo: { b: 'boca', y: 0.11, inc: -0.35, triste: true, achata: true },
+    surpreso: { b: 'bocaO', y: 0.15, inc: 0 },
+    chocado: { b: 'bocaChoque', y: 0.15, inc: -0.08 },
+    triste: { b: 'boca', y: 0.13, inc: 0.12, triste: true },
+    bravo: { b: 'boca', y: 0.11, inc: -0.28, triste: true, achata: true },
   };
   const expressao = (nome = 'feliz') => {
     const e = EXPR[nome] || EXPR.feliz;
     for (const [k, b] of Object.entries(bocas)) b.visible = k === e.b;
     boca.rotation.z = e.triste ? 0 : PI;
-    boca.position.y = e.triste ? -0.25 : -0.2;
+    boca.position.y = e.triste ? -0.23 : -0.18;
     boca.scale.set(1, e.achata ? 0.45 : 1, 1);
     sobrancelhas.forEach((s, i) => { s.position.y = e.y; s.rotation.z = (i === 0 ? 1 : -1) * e.inc; });
   };
