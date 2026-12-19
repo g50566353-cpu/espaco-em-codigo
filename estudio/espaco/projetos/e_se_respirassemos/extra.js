@@ -88,20 +88,48 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
     r.rotation.set(0, hash(i * 1.7) * PI, 0.18); r.userData.f = hash(i * 9.3) * 6; return r;
   });
   // pedras e algas, longe da frente da câmera
-  const mPedra = mat('#8E8A9E', { roughness: 0.9 });
+  // pedras: esferas deformadas por um ruído suave, com cor por vértice (cinza-arroxeado, musgo verde no topo)
+  const mPedra = mat('#FFFFFF', { roughness: 0.92, vertexColors: true });
+  const pedraGeo = (s, sd) => {
+    const ge = new THREE.SphereGeometry(s, 28, 18), p = ge.attributes.position, v = V(0, 0, 0), cor = [];
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i); const n = v.clone().normalize();
+      const d = 1 + 0.16 * Math.sin(n.x * 4.1 + sd) * Math.cos(n.z * 3.7 + sd * 2) + 0.07 * Math.sin(n.y * 9 + n.x * 7 + sd * 3) + 0.03 * Math.sin(n.z * 19 + n.y * 17 + sd);
+      v.multiplyScalar(d); p.setXYZ(i, v.x, v.y, v.z);
+      const k = 0.82 + 0.18 * Math.sin(n.x * 13 + n.z * 11 + sd * 5), musgo = clamp((n.y - 0.45) * 2.2) * (0.55 + 0.45 * Math.sin(n.x * 6 + sd));
+      cor.push(lerp(0.56 * k, 0.32, musgo), lerp(0.54 * k, 0.6, musgo), lerp(0.62 * k, 0.3, musgo));
+    }
+    ge.setAttribute('color', new THREE.Float32BufferAttribute(cor, 3)); ge.computeVertexNormals(); return ge;
+  };
   for (let i = 0; i < 26; i++) {
     const x = -14 + 28 * hash(i * 2.3), z = -16 + 13 * hash(i * 5.1), s = 0.2 + 0.8 * hash(i);
     if (z > -2.5 && Math.abs(x) < 5) continue;
-    const p = malha(new THREE.DodecahedronGeometry(s, 0), mPedra, scene, [x, s * 0.3, z]); p.scale.y = 0.6; p.rotation.y = hash(i * 4.4) * 3;
+    const p = malha(pedraGeo(s, i * 1.7), mPedra, scene, [x, s * 0.25, z]); p.scale.set(1 + 0.3 * hash(i * 3.3), 0.62, 1); p.rotation.y = hash(i * 4.4) * 3;
+    // pedrinhas soltas ao lado
+    for (let k = 0; k < 2; k++) { const r = s * (0.18 + 0.15 * hash(i * 7 + k)); const q = malha(pedraGeo(r, i * 3 + k), mPedra, scene, [x + s * (1.1 + 0.4 * k) * (k ? -1 : 1), r * 0.35, z + s * 0.4 * hash(i + k)]); q.scale.y = 0.7; }
   }
-  const mAlga = mat('#3FC45A', { roughness: 0.8, side: THREE.DoubleSide, emissive: new THREE.Color('#145A22') });
-  const algas = Array.from({ length: 22 }, (_, i) => {
-    const x = -10 + 20 * hash(i * 1.9), z = -12 + 9 * hash(i * 6.3);
-    const h = 1.2 + 2.6 * hash(i * 2.9);
-    const ge = new THREE.PlaneGeometry(0.22, h, 1, 8); ge.translate(0, h / 2, 0);
-    const a = malha(ge, mAlga, scene, [x, 0, z]); a.rotation.y = hash(i * 8.1) * PI;
-    a.userData.base = ge.attributes.position.array.slice(); a.userData.f = hash(i) * 6; return a;
+  // algas: tufos de três a cinco fitas que afinam na ponta, com nervura central, borda ondulada e degradê
+  const texAlga = tela(64, 256, (g, w, h) => {
+    const gr = g.createLinearGradient(0, h, 0, 0); gr.addColorStop(0, '#5E7A3A'); gr.addColorStop(0.35, '#BFEFA0'); gr.addColorStop(1, '#F4FFD8');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.strokeStyle = 'rgba(40,90,30,0.55)'; g.lineWidth = 3; g.beginPath(); g.moveTo(w / 2, h); g.lineTo(w / 2, 0); g.stroke();
+    g.strokeStyle = 'rgba(40,90,30,0.22)'; g.lineWidth = 1.5; for (let y = 8; y < h; y += 14) { g.beginPath(); g.moveTo(w / 2, y + 10); g.lineTo(4, y); g.moveTo(w / 2, y + 10); g.lineTo(w - 4, y); g.stroke(); }
   });
+  const mAlgas = ['#3FC45A', '#7BCB3A', '#2FA86A'].map((c) => mat(c, { map: texAlga, roughness: 0.7, side: THREE.DoubleSide, emissive: new THREE.Color(c).multiplyScalar(0.25) }));
+  const algas = [];
+  for (let i = 0; i < 22; i++) {
+    const x = -10 + 20 * hash(i * 1.9), z = -12 + 9 * hash(i * 6.3), nf = 3 + Math.floor(3 * hash(i * 4.2));
+    for (let k = 0; k < nf; k++) {
+      const h = (1.2 + 2.6 * hash(i * 2.9)) * (0.6 + 0.4 * hash(i * 5 + k)), w = 0.16 + 0.1 * hash(i + k * 3);
+      const ge = new THREE.PlaneGeometry(w, h, 2, 18); ge.translate(0, h / 2, 0);
+      const p = ge.attributes.position;
+      for (let j = 0; j < p.count; j++) { const y = p.getY(j) / h, xx = p.getX(j); p.setX(j, xx * (0.35 + 0.9 * Math.sin(PI * Math.min(1, 0.15 + y)) * (1 - 0.55 * y)) * (1 + 0.18 * Math.sin(y * 22 + k))); p.setZ(j, 0.05 * Math.sin(y * 9 + k) + Math.abs(xx) * 0.6); }
+      ge.computeVertexNormals();
+      const a = malha(ge, mAlgas[(i + k) % 3], scene, [x + 0.08 * (hash(i * 9 + k) - 0.5), 0, z + 0.08 * (hash(i * 7 + k) - 0.5)]); a.rotation.y = hash(i * 8.1 + k) * PI * 2;
+      a.rotation.z = 0.12 * (hash(i * 3 + k) - 0.5);
+      a.userData.base = ge.attributes.position.array.slice(); a.userData.f = hash(i) * 6 + k * 0.4; algas.push(a);
+    }
+  }
   const fundo = malha(new THREE.SphereGeometry(900, 24, 12), new THREE.MeshBasicMaterial({ color: '#FFFFFF', side: THREE.BackSide, depthWrite: false }), scene);
   fundo.renderOrder = -10;
   const leques = [];
@@ -244,16 +272,28 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
   const mVidroAgua = mat('#4FB8E8', { roughness: 0.1, transparent: true, opacity: 0, depthWrite: false, emissive: new THREE.Color('#0D3A55') });
   const mVidroAr = mat('#F4FBFF', { roughness: 0.1, transparent: true, opacity: 0, depthWrite: false, emissive: new THREE.Color('#2A3238') });
   const mArestas = new THREE.LineBasicMaterial({ color: '#FFFFFF', transparent: true, opacity: 0 });
-  const caixa = (centro, mVidro, n, semente) => {
+  // a moldura de metal escovado e o reflexo do vidro seguem a opacidade das arestas (ver desenhar)
+  const mMoldura = mat('#EAF4FA', { roughness: 0.28, metalness: 0.65, transparent: true, opacity: 0, emissive: new THREE.Color('#2A3A44') });
+  const texReflexo = tela(128, 128, (g, w, h) => { g.clearRect(0, 0, w, h); const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0.18, 'rgba(255,255,255,0)'); gr.addColorStop(0.28, 'rgba(255,255,255,0.75)'); gr.addColorStop(0.34, 'rgba(255,255,255,0)'); gr.addColorStop(0.42, 'rgba(255,255,255,0.35)'); gr.addColorStop(0.46, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const mReflexo = new THREE.MeshBasicMaterial({ map: texReflexo, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+  const mSupAgua = mat('#BFF2FF', { roughness: 0.05, metalness: 0.3, transparent: true, opacity: 0, depthWrite: false, emissive: new THREE.Color('#2A7A9A') });
+  const caixa = (centro, mVidro, n, semente, comAgua = false) => {
     const g = grupo(scene, [centro.x, centro.y, centro.z]);
-    malha(new THREE.BoxGeometry(LADO, LADO, LADO), mVidro, g);
-    g.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(LADO, LADO, LADO)), mArestas));
+    malha(m.caixaRedonda(LADO, LADO, LADO, 0.03, 6), mVidro, g);
+    const h = LADO / 2, e = 0.022;
+    for (const [a, b] of [[-1, -1], [-1, 1], [1, -1], [1, 1]]) {
+      malha(m.caixaRedonda(e, LADO + e, e, e / 2, 3), mMoldura, g, [a * h, 0, b * h]);
+      malha(m.caixaRedonda(LADO + e, e, e, e / 2, 3), mMoldura, g, [0, a * h, b * h]);
+      malha(m.caixaRedonda(e, e, LADO + e, e / 2, 3), mMoldura, g, [a * h, b * h, 0]);
+    }
+    malha(new THREE.PlaneGeometry(LADO * 0.92, LADO * 0.92), mReflexo, g, [0, 0, h + 0.004]);
+    if (comAgua) { const sa = malha(new THREE.PlaneGeometry(LADO * 0.96, LADO * 0.96, 16, 16), mSupAgua, g, [0, h * 0.86, 0]); sa.rotation.x = -PI / 2; sa.userData.onda = true; }
     const pts = Array.from({ length: n }, (_, i) => { const s = new THREE.Sprite(mPontoO); s.scale.setScalar(0.075); s.userData.f = [hash(semente + i * 1.3), hash(semente + i * 2.9), hash(semente + i * 4.7)]; s.renderOrder = 6; g.add(s); return s; });
     g.visible = false; return { g, pts };
   };
-  const cxAgua = caixa(CA, mVidroAgua, 1, 3), cxAr = caixa(CR, mVidroAr, 40, 11);
+  const cxAgua = caixa(CA, mVidroAgua, 1, 3, true), cxAr = caixa(CR, mVidroAr, 40, 11);
   const mVidroLiq = mat('#FFE9A8', { roughness: 0.1, transparent: true, opacity: 0, depthWrite: false, emissive: new THREE.Color('#5A4A18') });
-  const cxLiq = caixa(CR, mVidroLiq, 20, 29);
+  const cxLiq = caixa(CR, mVidroLiq, 20, 29, true);
   // a seta vermelha do peso (B2)
   const mSeta = basico('#FF4A3A', { transparent: true, opacity: 0, depthWrite: false });
   const seta = grupo(scene);
@@ -273,16 +313,29 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
   });
   const mEscama = mat('#FF8A1E', { map: texEscama, roughness: 0.4, emissive: new THREE.Color('#5A2608') });
   const mBarriga = mat('#F6D9A6', { roughness: 0.5 });
-  const mNad = mat('#FF5A2A', { roughness: 0.6, side: THREE.DoubleSide, transparent: true, opacity: 0.9 });
+  const texNad = tela(128, 128, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, '#FFFFFF'); gr.addColorStop(1, '#FFE0C8'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.strokeStyle = 'rgba(140,40,10,0.45)'; g.lineWidth = 2; for (let k = 0; k <= 16; k++) { g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, (k / 16) * h); g.stroke(); }
+  });
+  const mNad = mat('#FF5A2A', { map: texNad, roughness: 0.55, side: THREE.DoubleSide, transparent: true, opacity: 0.92, emissive: new THREE.Color('#4A1A06') });
+  // uma nadadeira plana a partir de um contorno; as coordenadas de textura vão de 0 a 1 na caixa do contorno
+  const nadadeira = (pts) => {
+    const sh = new THREE.Shape(); sh.moveTo(pts[0][0], pts[0][1]);
+    for (let k = 1; k < pts.length; k += 2) sh.quadraticCurveTo(pts[k][0], pts[k][1], pts[k + 1][0], pts[k + 1][1]);
+    const ge = new THREE.ShapeGeometry(sh, 16); ge.computeBoundingBox(); const bb = ge.boundingBox, uv = ge.attributes.uv, p = ge.attributes.position;
+    for (let k = 0; k < uv.count; k++) uv.setXY(k, (p.getX(k) - bb.min.x) / (bb.max.x - bb.min.x || 1), (p.getY(k) - bb.min.y) / (bb.max.y - bb.min.y || 1));
+    return ge;
+  };
   const corpo = malha(new THREE.SphereGeometry(1, 28, 18), mEscama, F); corpo.scale.set(0.66, 0.33, 0.2);
   const barriga = malha(new THREE.SphereGeometry(1, 20, 12), mBarriga, F, [0, -0.1, 0]); barriga.scale.set(0.55, 0.2, 0.18);
-  const peitoral = [-1, 1].map((sg) => { const p = malha(new THREE.ConeGeometry(0.09, 0.22, 3), mNad, F, [0.12, -0.2, sg * 0.19]); p.rotation.set(sg * 0.5, 0, -2.4); p.scale.z = 0.2; return p; });
-  const anal = malha(new THREE.ConeGeometry(0.1, 0.18, 3), mNad, F, [0.3, -0.3, 0]); anal.rotation.z = PI; anal.scale.z = 0.15;
-  const rabo = malha(new THREE.ConeGeometry(0.3, 0.42, 3), mNad, F, [0.78, 0, 0]); rabo.rotation.z = PI / 2; rabo.scale.z = 0.15;
-  const dorsal = malha(new THREE.ConeGeometry(0.16, 0.3, 3), mNad, F, [0.05, 0.36, 0]); dorsal.scale.z = 0.15;
+  const peitoral = [-1, 1].map((sg) => { const p = malha(nadadeira([[0, 0], [0.12, 0.06], [0.22, -0.02], [0.14, -0.1], [0, -0.04]]), mNad, F, [0.0, -0.12, sg * 0.19]); p.rotation.set(0, sg * 0.35, -0.5); return p; });
+  const anal = malha(nadadeira([[-0.08, 0], [0.02, -0.06], [0.16, -0.14], [0.14, -0.04], [0.12, 0]]), mNad, F, [0.3, -0.26, 0]);
+  // a cauda: bifurcada, presa num pivô no fim do corpo (rotation.y abana)
+  const rabo = malha(nadadeira([[0, 0.05], [0.2, 0.12], [0.44, 0.34], [0.3, 0.02], [0.44, -0.34], [0.2, -0.12], [0, -0.05]]), mNad, F, [0.6, 0, 0]);
+  const dorsal = malha(nadadeira([[-0.2, 0], [-0.06, 0.26], [0.14, 0.2], [0.24, 0.06], [0.24, 0]]), mNad, F, [0.02, 0.28, 0]);
   for (const z of [-0.155, 0.155]) {
     malha(new THREE.SphereGeometry(0.06, 12, 8), basico('#FFFFFF'), F, [-0.47, 0.08, z]);
-    malha(new THREE.SphereGeometry(0.035, 10, 6), basico('#0B0C10'), F, [-0.49, 0.08, z * 1.12]);
+    malha(new THREE.SphereGeometry(0.035, 16, 12), new THREE.MeshPhysicalMaterial({ color: '#0B0C10', roughness: 0.2, clearcoat: 1 }), F, [-0.49, 0.08, z * 1.12]);
     malha(new THREE.SphereGeometry(0.012, 8, 6), basico('#FFFFFF'), F, [-0.51, 0.1, z * 1.2]);
   }
   const boca = malha(new THREE.TorusGeometry(0.06, 0.018, 8, 16), mat('#7A2A14', { roughness: 0.6 }), F, [-0.66, -0.03, 0]); boca.rotation.y = PI / 2;
@@ -314,13 +367,14 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
   const barP = barra(BP, mBarra), barV = barra(BV, mBarraV);
 
   // ---------- os sessenta cubos de um litro (10 cm, tamanho real) ----------
-  const mCubo = mat('#6FCBF0', { roughness: 0.15, transparent: true, opacity: 0.75, emissive: new THREE.Color('#0E3A50') });
-  const mCuboAresta = new THREE.LineBasicMaterial({ color: '#E8FBFF', transparent: true, opacity: 0.8 });
+  const mCubo = new THREE.MeshPhysicalMaterial({ color: '#6FCBF0', roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.05, transparent: true, opacity: 0.82, emissive: new THREE.Color('#0E3A50') });
+  const mCuboAresta = new THREE.LineBasicMaterial({ color: '#E8FBFF', transparent: true, opacity: 0.35 });
+
   const C0 = V(0.62, 0, 0.42), L = 0.1;
   const cubos = Array.from({ length: 60 }, (_, i) => {
     const ix = i % 5, iz = Math.floor(i / 5) % 3, iy = Math.floor(i / 15);
     const g = grupo(scene, [C0.x + ix * L + L / 2, iy * L + L / 2, C0.z + iz * L + L / 2]);
-    malha(new THREE.BoxGeometry(L * 0.96, L * 0.96, L * 0.96), mCubo, g);
+    malha(m.caixaRedonda(L * 0.94, L * 0.94, L * 0.94, 0.014, 4), mCubo, g);
     g.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(L * 0.96, L * 0.96, L * 0.96)), mCuboAresta));
     g.visible = false; return g;
   });
@@ -342,12 +396,30 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
   malha(new THREE.CylinderGeometry(0.31, 0.31, 0.64, 32), mLiq, Bq, [0, 0.33, 0]);
   const liqO2 = Array.from({ length: 26 }, (_, i) => { const s = new THREE.Sprite(mPontoO); s.scale.setScalar(0.04); s.userData.f = [hash(i * 3.3), hash(i * 5.5), hash(i * 7.7)]; s.renderOrder = 6; Bq.add(s); return s; });
   const Mo = grupo(Bq, [0, 0.33, 0]);
-  const mPelo = mat('#B9B4AE', { roughness: 0.8 }), mRosa = mat('#E8A0A6', { roughness: 0.6 });
-  const corpoMo = malha(new THREE.SphereGeometry(1, 20, 14), mPelo, Mo); corpoMo.scale.set(0.12, 0.08, 0.075);
-  malha(new THREE.SphereGeometry(0.055, 16, 10), mPelo, Mo, [-0.12, 0.02, 0]);
-  malha(new THREE.ConeGeometry(0.025, 0.05, 10), mRosa, Mo, [-0.18, 0.01, 0]).rotation.z = PI / 2;
-  for (const z of [-0.035, 0.035]) { malha(new THREE.SphereGeometry(0.03, 10, 6), mRosa, Mo, [-0.1, 0.075, z]).scale.z = 0.3; malha(new THREE.SphereGeometry(0.01, 8, 6), basico('#0B0C10'), Mo, [-0.155, 0.04, z]); }
-  const raboMo = malha(new THREE.TorusGeometry(0.09, 0.008, 6, 16, PI), mRosa, Mo, [0.17, -0.02, 0]); raboMo.rotation.z = PI;
+  const texPelo = tela(256, 128, (g, w, h) => {
+    g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 2600; k++) { const x = Math.random() * w, y = Math.random() * h, a = 0.25 * (Math.random() - 0.5); g.strokeStyle = `rgba(${Math.random() < 0.5 ? '90,80,70' : '255,255,255'},${(0.1 + 0.25 * Math.random()).toFixed(2)})`; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 6 * Math.cos(a), y + 6 * Math.sin(a)); g.stroke(); }
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(70,60,55,0.25)'); gr.addColorStop(0.6, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(255,255,255,0.45)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  });
+  const mPelo = new THREE.MeshPhysicalMaterial({ color: '#C9C2BA', map: texPelo, roughness: 0.85, sheen: 0.8, sheenRoughness: 0.5, sheenColor: new THREE.Color('#FFFFFF') });
+  const mRosa = mat('#F0A6AE', { roughness: 0.55, emissive: new THREE.Color('#3A1418') });
+  const corpoMo = malha(new THREE.SphereGeometry(1, 28, 20), mPelo, Mo); corpoMo.scale.set(0.12, 0.08, 0.075);
+  const cabMo = malha(new THREE.SphereGeometry(1, 24, 16), mPelo, Mo, [-0.13, 0.025, 0]); cabMo.scale.set(0.075, 0.05, 0.05);
+  malha(new THREE.SphereGeometry(0.014, 12, 8), mRosa, Mo, [-0.205, 0.015, 0]);
+  for (const z of [-0.035, 0.035]) {
+    const or = grupo(Mo, [-0.11, 0.07, z]); or.rotation.set(z > 0 ? -0.4 : 0.4, 0, 0.3);
+    malha(new THREE.SphereGeometry(0.032, 16, 10), mPelo, or).scale.z = 0.28;
+    malha(new THREE.SphereGeometry(0.024, 14, 8), mRosa, or, [-0.004, 0, 0]).scale.z = 0.3;
+    malha(new THREE.SphereGeometry(0.011, 12, 8), new THREE.MeshPhysicalMaterial({ color: '#0B0C10', roughness: 0.15, clearcoat: 1 }), Mo, [-0.165, 0.04, z * 0.85]);
+    malha(new THREE.SphereGeometry(0.003, 6, 4), basico('#FFFFFF'), Mo, [-0.172, 0.045, z * 0.92]);
+    for (let k = 0; k < 3; k++) { const b = malha(new THREE.CylinderGeometry(0.0012, 0.0012, 0.08, 4), basico('#F4F4F4'), Mo, [-0.19, 0.012 + 0.006 * (k - 1), z * 1.5]); b.rotation.set(PI / 2 + (z > 0 ? 1 : -1) * 0.25, 0, 0.12 * (k - 1)); }
+  }
+  for (const [x, z] of [[-0.07, -0.05], [-0.07, 0.05], [0.07, -0.055], [0.07, 0.055]]) malha(new THREE.SphereGeometry(0.018, 10, 8), mRosa, Mo, [x, -0.07, z]).scale.set(1.4, 0.5, 1);
+  // o rabo: um tubo que afina até a ponta
+  const curvaRabo = new THREE.CatmullRomCurve3([V(0.11, -0.02, 0), V(0.2, -0.05, 0.03), V(0.27, -0.02, 0.07), V(0.31, 0.05, 0.05), V(0.3, 0.1, 0.0)]);
+  const geoRabo = new THREE.TubeGeometry(curvaRabo, 40, 0.009, 8, false);
+  { const p = geoRabo.attributes.position, c = V(0, 0, 0); for (let k = 0; k < p.count; k++) { const u = Math.floor(k / 9) / 40; curvaRabo.getPointAt(Math.min(1, u), c); p.setXYZ(k, c.x + (p.getX(k) - c.x) * (1 - 0.75 * u), c.y + (p.getY(k) - c.y) * (1 - 0.75 * u), c.z + (p.getZ(k) - c.z) * (1 - 0.75 * u)); } geoRabo.computeVertexNormals(); }
+  const raboMo = malha(geoRabo, mRosa, Mo);
   Bq.visible = false;
 
   // ---------- a pose do mascote ----------
@@ -458,8 +530,16 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
         c.pts.forEach((s, i) => { const f = s.userData.f; s.position.set((f[0] - 0.5) * LADO * 0.85 + 0.02 * Math.sin(t * 3 + i), (f[1] - 0.5) * LADO * 0.85 + 0.02 * Math.cos(t * 2.6 + i), (f[2] - 0.5) * LADO * 0.85); });
       }
       if (cxAgua.pts[0]) cxAgua.pts[0].scale.setScalar(0.11 * (1 + 0.25 * Math.sin(t * 6)));
+      // a superfície da água dentro das caixas ondula de leve
+      for (const c of [cxAgua, cxLiq]) for (const o of c.g.children) if (o.userData.onda && c.g.visible) {
+        const p = o.geometry.attributes.position;
+        for (let i = 0; i < p.count; i++) p.setZ(i, 0.008 * Math.sin(p.getX(i) * 14 + t * 3) * Math.cos(p.getY(i) * 11 - t * 2.2));
+        p.needsUpdate = true; o.geometry.computeVertexNormals();
+      }
       mVidroAgua.opacity = 0.3 * Math.min(1, kCx); mVidroAr.opacity = 0.08 * kCxAr; mVidroLiq.opacity = 0.3 * kCxLiq;
       mArestas.opacity = 0.85 * Math.min(1, kCx);
+      mMoldura.opacity = Math.min(1, Math.max(kCx, kCxAr, kCxLiq)); mMoldura.depthWrite = mMoldura.opacity > 0.95;
+      mReflexo.opacity = 0.55 * Math.min(1, Math.max(kCx, kCxAr, kCxLiq)); mSupAgua.opacity = 0.55 * Math.min(1, Math.max(kCx, kCxLiq));
       mPontoO.opacity = Math.min(1, kCx + janela(t, tt.pulmao - 0.2, tt.d1 - 0.1, 0.2, 0.3) + janela(t, tt.e1 - 0.3, tt.e2 + 0.3, 0.3, 0.3));
       mostrar(rLAgua, Math.min(1, kCx), pAgua.clone().add(V(0, LADO / 2 + 0.13, 0)));
       mostrar(rLAr, kCxAr, CR.clone().add(V(0, LADO / 2 + 0.13, 0)));
