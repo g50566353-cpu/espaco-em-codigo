@@ -98,7 +98,7 @@ Análise de 1307 quadros a 24 qps (54.5 s).
 **Nenhum alerta.**
 
 
-98 aviso(s) (confira no quadro):
+95 aviso(s) (confira no quadro):
 
 - p01 (0.0 s): herói cortado pela borda
 - p01 (0.0 s): herói maior que a largura (afaste a câmera ou use "macro": true)
@@ -150,13 +150,10 @@ Análise de 1307 quadros a 24 qps (54.5 s).
 - p39 (50.1 s): herói maior que a largura (afaste a câmera ou use "macro": true)
 - p40 (52.0 s): herói cortado pela borda
 - p40 (52.0 s): herói maior que a largura (afaste a câmera ou use "macro": true)
-- p06: a tela quase não muda em relação ao p05 (diferença 14.2%, 23% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p19: a tela quase não muda em relação ao p18 (diferença 9.8%, 16% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p23: a tela quase não muda em relação ao p22 (diferença 14.0%, 23% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p24: a tela quase não muda em relação ao p23 (diferença 13.6%, 21% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p29: a tela quase não muda em relação ao p28 (diferença 13.8%, 24% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p33: a tela quase não muda em relação ao p32 (diferença 8.7%, 13% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p38: a tela quase não muda em relação ao p37 (diferença 11.3%, 18% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p19: a tela quase não muda em relação ao p18 (diferença 11.5%, 19% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p24: a tela quase não muda em relação ao p23 (diferença 15.7%, 26% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p33: a tela quase não muda em relação ao p32 (diferença 9.4%, 14% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p38: a tela quase não muda em relação ao p37 (diferença 16.1%, 27% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
 - p01: a faixa da legenda fica clara por 1.5 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
 - p02: a faixa da legenda fica clara por 1.0 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
 - p03: a faixa da legenda fica clara por 1.0 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
@@ -197,6 +194,6 @@ Análise de 1307 quadros a 24 qps (54.5 s).
 - p38: a faixa da legenda fica clara por 0.7 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
 - p39: a faixa da legenda fica clara por 1.9 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
 - p40: a faixa da legenda fica clara por 1.1 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- composição: B:texto sobre o heroi em 23.0 s
+- composição: B:texto sobre o heroi em 26.7 s
 
 Folha de contato (1 quadro por segundo): `saida/folha.jpg`
