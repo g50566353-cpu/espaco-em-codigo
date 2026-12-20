@@ -20,3 +20,4 @@
 2026-12-03 00:17 [espaco-em-codigo] tarefa: exportação do que sei sobre a pessoa (sem memória armazenada; tudo tirado desta conversa) — logado: none; correções do usuário: nenhuma; incidentes: nenhum
 2026-12-20 23:41 [espaco-em-codigo] session-start scan: files=4 parsed=4 principles=0
 2026-12-20 23:41 [espaco-em-codigo] task: Happy Wan UGC video (blocked on credits) — none logged; incident: scan called with --brief after root, script refused and scanned nothing, re-run without option — own misuse, script already guards it, not an observation
+2026-12-20 23:52 [espaco-em-codigo] task: Happy Wan UGC video generated (480p 10s, job bc8212a1) — none logged; incident: result CDN host blocked by proxy, link delivered instead of local check — environment limit, not a skill method issue
