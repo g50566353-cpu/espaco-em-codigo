@@ -49,3 +49,7 @@ Apague ou acrescente linhas à vontade.
 Escreva aqui, uma linha por vez, o que você viu e não quis ver de novo ("câmera parada", "legenda em cima do rosto"…). A skill lê esta lista antes de planejar e evita repetir. Comece vazio.
 
 -
+
+## 6. Elenco fixo: Vila Coral 3D
+
+Todo vídeo novo usa os modelos 3D da Vila Coral, enviados pelo dono do canal. Os 209 arquivos GLB individuais estão em `estudio/espaco/projetos/vila_coral_3d/Modelos/`, e o índice com nomes, categorias e animações está em `estudio/espaco/projetos/vila_coral_3d/Indice.csv`. A regra vale para personagens (001 a 031, com o protagonista de camisa azul em 001), construções, natureza, veículos, objetos, placas e animais. Antes de modelar qualquer coisa em código, procure no índice se a peça já existe e carregue o GLB. Só modele em código o que o pacote não tiver. O protagonista continua sendo o mascote de `projetos/mascote.js`. Os personagens, veículos e animais trazem animações no próprio GLB (Andar, Correr, Pular, Sentar e Acenar nos personagens). O arquivo `Todos-juntos.glb` (63 MB, cena de exposição) não foi guardado no repositório.

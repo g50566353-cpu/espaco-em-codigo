@@ -1,0 +1,210 @@
+﻿Número;Modelo;Categoria;Arquivo;Poses ou animações
+001;Camisa azul;Personagens;Modelos/001-protagonista-camisa-azul.glb;Sorriso, Surpresa, Sentado, Tristeza, Aceno, Andar, Correr, Pular, Sentar, Acenar
+002;Lia Médica;Personagens;Modelos/002-lia-medica.glb;Andar, Correr, Pular, Sentar, Acenar
+003;Caio Médico;Personagens;Modelos/003-caio-medico.glb;Andar, Correr, Pular, Sentar, Acenar
+004;Bia Policial;Personagens;Modelos/004-bia-policial.glb;Andar, Correr, Pular, Sentar, Acenar
+005;Ivo Policial;Personagens;Modelos/005-ivo-policial.glb;Andar, Correr, Pular, Sentar, Acenar
+006;Luna Bombeira;Personagens;Modelos/006-luna-bombeira.glb;Andar, Correr, Pular, Sentar, Acenar
+007;Bento Bombeiro;Personagens;Modelos/007-bento-bombeiro.glb;Andar, Correr, Pular, Sentar, Acenar
+008;Rosa Professora;Personagens;Modelos/008-rosa-professora.glb;Andar, Correr, Pular, Sentar, Acenar
+009;Davi Professor;Personagens;Modelos/009-davi-professor.glb;Andar, Correr, Pular, Sentar, Acenar
+010;Nina Estudante;Personagens;Modelos/010-nina-estudante.glb;Andar, Correr, Pular, Sentar, Acenar
+011;Tom Estudante;Personagens;Modelos/011-tom-estudante.glb;Andar, Correr, Pular, Sentar, Acenar
+012;Léo Mecânico;Personagens;Modelos/012-leo-mecanico.glb;Andar, Correr, Pular, Sentar, Acenar
+013;Eva Mecânica;Personagens;Modelos/013-eva-mecanica.glb;Andar, Correr, Pular, Sentar, Acenar
+014;Raul Pedreiro;Personagens;Modelos/014-raul-pedreiro.glb;Andar, Correr, Pular, Sentar, Acenar
+015;Tainá Engenheira;Personagens;Modelos/015-taina-engenheira.glb;Andar, Correr, Pular, Sentar, Acenar
+016;Gil Motorista;Personagens;Modelos/016-gil-motorista.glb;Andar, Correr, Pular, Sentar, Acenar
+017;Mara Comerciante;Personagens;Modelos/017-mara-comerciante.glb;Andar, Correr, Pular, Sentar, Acenar
+018;Paco Turista;Personagens;Modelos/018-paco-turista.glb;Andar, Correr, Pular, Sentar, Acenar
+019;Sol Turista;Personagens;Modelos/019-sol-turista.glb;Andar, Correr, Pular, Sentar, Acenar
+020;Cris Banhista;Personagens;Modelos/020-cris-banhista.glb;Andar, Correr, Pular, Sentar, Acenar
+021;Malu Banhista;Personagens;Modelos/021-malu-banhista.glb;Andar, Correr, Pular, Sentar, Acenar
+022;Otto Aposentado;Personagens;Modelos/022-otto-aposentado.glb;Andar, Correr, Pular, Sentar, Acenar
+023;Dora Aposentada;Personagens;Modelos/023-dora-aposentada.glb;Andar, Correr, Pular, Sentar, Acenar
+024;Zeca Ciclista;Personagens;Modelos/024-zeca-ciclista.glb;Andar, Correr, Pular, Sentar, Acenar
+025;Jade Corredora;Personagens;Modelos/025-jade-corredora.glb;Andar, Correr, Pular, Sentar, Acenar
+026;André Executivo;Personagens;Modelos/026-andre-executivo.glb;Andar, Correr, Pular, Sentar, Acenar
+027;Ana Executiva;Personagens;Modelos/027-ana-executiva.glb;Andar, Correr, Pular, Sentar, Acenar
+028;Beto Skatista;Personagens;Modelos/028-beto-skatista.glb;Andar, Correr, Pular, Sentar, Acenar
+029;Mel Criança;Personagens;Modelos/029-mel-crianca.glb;Andar, Correr, Pular, Sentar, Acenar
+030;Gui Criança;Personagens;Modelos/030-gui-crianca.glb;Andar, Correr, Pular, Sentar, Acenar
+031;Yara Artista;Personagens;Modelos/031-yara-artista.glb;Andar, Correr, Pular, Sentar, Acenar
+032;Casa simples;Construções;Modelos/032-casa-simples.glb;
+033;Casa moderna;Construções;Modelos/033-casa-moderna.glb;
+034;Casa brasileira;Construções;Modelos/034-casa-brasileira.glb;
+035;Casa de praia;Construções;Modelos/035-casa-de-praia.glb;
+036;Mansão;Construções;Modelos/036-mansao.glb;
+037;Sobrado;Construções;Modelos/037-sobrado.glb;
+038;Prédio residencial;Construções;Modelos/038-predio-residencial.glb;
+039;Edifício comercial;Construções;Modelos/039-edificio-comercial.glb;
+040;Escola;Construções;Modelos/040-escola.glb;
+041;Hospital;Construções;Modelos/041-hospital.glb;
+042;Loja;Construções;Modelos/042-loja.glb;
+043;Supermercado;Construções;Modelos/043-supermercado.glb;
+044;Restaurante;Construções;Modelos/044-restaurante.glb;
+045;Hotel;Construções;Modelos/045-hotel.glb;
+046;Oficina;Construções;Modelos/046-oficina.glb;
+047;Posto de gasolina;Construções;Modelos/047-posto-de-gasolina.glb;
+048;Ponte;Construções;Modelos/048-ponte.glb;
+049;Viaduto;Construções;Modelos/049-viaduto.glb;
+050;Torre de observação;Construções;Modelos/050-torre-de-observacao.glb;
+051;Antena de transmissão;Construções;Modelos/051-antena-de-transmissao.glb;
+052;Garagem;Construções;Modelos/052-garagem.glb;
+053;Galpão;Construções;Modelos/053-galpao.glb;
+054;Piscina;Construções;Modelos/054-piscina.glb;
+055;Área de lazer;Construções;Modelos/055-area-de-lazer.glb;
+056;Praia tropical;Natureza;Modelos/056-praia-tropical.glb;
+057;Oceano turquesa;Natureza;Modelos/057-oceano-turquesa.glb;
+058;Planície gramada;Natureza;Modelos/058-planicie-gramada.glb;
+059;Árvore frondosa;Natureza;Modelos/059-arvore-frondosa.glb;
+060;Pinheiro;Natureza;Modelos/060-pinheiro.glb;
+061;Coqueiro;Natureza;Modelos/061-coqueiro.glb;
+062;Palmeira;Natureza;Modelos/062-palmeira.glb;
+063;Montanhas nevadas;Natureza;Modelos/063-montanhas-nevadas.glb;
+064;Colinas;Natureza;Modelos/064-colinas.glb;
+065;Rio;Natureza;Modelos/065-rio.glb;
+066;Lago;Natureza;Modelos/066-lago.glb;
+067;Cachoeira;Natureza;Modelos/067-cachoeira.glb;
+068;Floresta;Natureza;Modelos/068-floresta.glb;
+069;Samambaia;Natureza;Modelos/069-samambaia.glb;
+070;Margarida;Natureza;Modelos/070-margarida.glb;
+071;Jardim de flores;Natureza;Modelos/071-jardim-de-flores.glb;
+072;Arbusto;Natureza;Modelos/072-arbusto.glb;
+073;Pedras;Natureza;Modelos/073-pedras.glb;
+074;Ilha tropical;Natureza;Modelos/074-ilha-tropical.glb;
+075;Campo aberto;Natureza;Modelos/075-campo-aberto.glb;
+076;Nuvem;Natureza;Modelos/076-nuvem.glb;
+077;Sol;Natureza;Modelos/077-sol.glb;
+078;Lua;Natureza;Modelos/078-lua.glb;
+079;Estrela;Natureza;Modelos/079-estrela.glb;
+080;Carro popular;Veículos;Modelos/080-carro-popular.glb;Andar, Curvas, Ré
+081;Carro esportivo;Veículos;Modelos/081-carro-esportivo.glb;Andar, Curvas, Ré
+082;Caminhonete;Veículos;Modelos/082-caminhonete.glb;Andar, Curvas, Ré
+083;Caminhão baú;Veículos;Modelos/083-caminhao-bau.glb;Andar, Curvas, Ré
+084;Ônibus;Veículos;Modelos/084-onibus.glb;Andar, Curvas, Ré
+085;Van;Veículos;Modelos/085-van.glb;Andar, Curvas, Ré
+086;Motocicleta;Veículos;Modelos/086-motocicleta.glb;Andar, Curvas
+087;Bicicleta;Veículos;Modelos/087-bicicleta.glb;Andar, Curvas
+088;Ambulância;Veículos;Modelos/088-ambulancia.glb;Andar, Curvas, Ré
+089;Viatura;Veículos;Modelos/089-viatura.glb;Andar, Curvas, Ré
+090;Trator;Veículos;Modelos/090-trator.glb;Andar, Curvas, Ré
+091;Avião;Veículos;Modelos/091-aviao.glb;Voar, Manobrar, Decolar e pousar
+092;Helicóptero;Veículos;Modelos/092-helicoptero.glb;Voar, Manobrar, Decolar e pousar
+093;Barco de pesca;Veículos;Modelos/093-barco-de-pesca.glb;Navegar, Curvas, Flutuar
+094;Lancha;Veículos;Modelos/094-lancha.glb;Navegar, Curvas, Flutuar
+095;Veleiro;Veículos;Modelos/095-veleiro.glb;Navegar, Curvas, Flutuar
+096;Cama de casal;Casa;Modelos/096-cama-de-casal.glb;
+097;Colchão;Casa;Modelos/097-colchao.glb;
+098;Travesseiro;Casa;Modelos/098-travesseiro.glb;
+099;Sofá turquesa;Casa;Modelos/099-sofa-turquesa.glb;
+100;Mesa de jantar;Casa;Modelos/100-mesa-de-jantar.glb;
+101;Cadeira;Casa;Modelos/101-cadeira.glb;
+102;Guarda-roupa;Casa;Modelos/102-guarda-roupa.glb;
+103;Armário;Casa;Modelos/103-armario.glb;
+104;Geladeira;Casa;Modelos/104-geladeira.glb;
+105;Fogão;Casa;Modelos/105-fogao.glb;
+106;Pia;Casa;Modelos/106-pia.glb;
+107;Torneira;Casa;Modelos/107-torneira.glb;
+108;Vaso sanitário;Casa;Modelos/108-vaso-sanitario.glb;
+109;Vaso de planta;Casa;Modelos/109-vaso-de-planta.glb;
+110;Chuveiro;Casa;Modelos/110-chuveiro.glb;
+111;Banheira;Casa;Modelos/111-banheira.glb;
+112;Lixeira;Casa;Modelos/112-lixeira.glb;
+113;Espelho;Casa;Modelos/113-espelho.glb;
+114;Porta;Casa;Modelos/114-porta.glb;
+115;Janela;Casa;Modelos/115-janela.glb;
+116;Abajur;Casa;Modelos/116-abajur.glb;
+117;Luminária de piso;Casa;Modelos/117-luminaria-de-piso.glb;
+118;Prato;Casa;Modelos/118-prato.glb;
+119;Copo;Casa;Modelos/119-copo.glb;
+120;Garfo;Casa;Modelos/120-garfo.glb;
+121;Faca;Casa;Modelos/121-faca.glb;
+122;Colher;Casa;Modelos/122-colher.glb;
+123;Panela;Casa;Modelos/123-panela.glb;
+124;Frigideira;Casa;Modelos/124-frigideira.glb;
+125;Espátula;Casa;Modelos/125-espatula.glb;
+126;Tábua de cozinha;Casa;Modelos/126-tabua-de-cozinha.glb;
+127;Bule;Casa;Modelos/127-bule.glb;
+128;Poltrona;Casa;Modelos/128-poltrona.glb;
+129;Mesa de centro;Casa;Modelos/129-mesa-de-centro.glb;
+130;Celular;Objetos;Modelos/130-celular.glb;
+131;Computador de mesa;Objetos;Modelos/131-computador-de-mesa.glb;
+132;Notebook;Objetos;Modelos/132-notebook.glb;
+133;Televisor;Objetos;Modelos/133-televisor.glb;
+134;Tablet;Objetos;Modelos/134-tablet.glb;
+135;Antena parabólica;Objetos;Modelos/135-antena-parabolica.glb;
+136;Antena de televisão;Objetos;Modelos/136-antena-de-televisao.glb;
+137;Fones de ouvido;Objetos;Modelos/137-fones-de-ouvido.glb;
+138;Câmera fotográfica;Objetos;Modelos/138-camera-fotografica.glb;
+139;Relógio de parede;Objetos;Modelos/139-relogio-de-parede.glb;
+140;Relógio de pulso;Objetos;Modelos/140-relogio-de-pulso.glb;
+141;Martelo;Objetos;Modelos/141-martelo.glb;
+142;Chave de fenda;Objetos;Modelos/142-chave-de-fenda.glb;
+143;Chave de boca;Objetos;Modelos/143-chave-de-boca.glb;
+144;Furadeira;Objetos;Modelos/144-furadeira.glb;
+145;Mochila;Objetos;Modelos/145-mochila.glb;
+146;Mala de viagem;Objetos;Modelos/146-mala-de-viagem.glb;
+147;Garrafa;Objetos;Modelos/147-garrafa.glb;
+148;Caixa de papelão;Objetos;Modelos/148-caixa-de-papelao.glb;
+149;Livro;Objetos;Modelos/149-livro.glb;
+150;Caderno;Objetos;Modelos/150-caderno.glb;
+151;Maçã;Objetos;Modelos/151-maca.glb;
+152;Banana;Objetos;Modelos/152-banana.glb;
+153;Hambúrguer;Objetos;Modelos/153-hamburguer.glb;
+154;Pizza;Objetos;Modelos/154-pizza.glb;
+155;Refrigerante;Objetos;Modelos/155-refrigerante.glb;
+156;Suco com canudo;Objetos;Modelos/156-suco-com-canudo.glb;
+157;Pão;Objetos;Modelos/157-pao.glb;
+158;Garrafa de leite;Objetos;Modelos/158-garrafa-de-leite.glb;
+159;Caixa de ferramentas;Objetos;Modelos/159-caixa-de-ferramentas.glb;
+160;Rua com faixa de pedestres;Urbano;Modelos/160-rua-com-faixa-de-pedestres.glb;
+161;Estrada;Urbano;Modelos/161-estrada.glb;
+162;Calçada;Urbano;Modelos/162-calcada.glb;
+163;Semáforo;Urbano;Modelos/163-semaforo.glb;
+164;Poste de iluminação;Urbano;Modelos/164-poste-de-iluminacao.glb;
+165;Rede elétrica;Urbano;Modelos/165-rede-eletrica.glb;
+166;Placa de parada;Urbano;Modelos/166-placa-de-parada.glb;
+167;Placa de curva;Urbano;Modelos/167-placa-de-curva.glb;
+168;Placa de sentido único;Urbano;Modelos/168-placa-de-sentido-unico.glb;
+169;Banco de praça;Urbano;Modelos/169-banco-de-praca.glb;
+170;Lixeira pública;Urbano;Modelos/170-lixeira-publica.glb;
+171;Muro;Urbano;Modelos/171-muro.glb;
+172;Cerca;Urbano;Modelos/172-cerca.glb;
+173;Ponto de ônibus;Urbano;Modelos/173-ponto-de-onibus.glb;
+174;Quiosque;Urbano;Modelos/174-quiosque.glb;
+175;Guarda-sol;Urbano;Modelos/175-guarda-sol.glb;
+176;Cadeira de praia;Urbano;Modelos/176-cadeira-de-praia.glb;
+177;Conjunto de praia;Urbano;Modelos/177-conjunto-de-praia.glb;
+178;Cone de trânsito;Urbano;Modelos/178-cone-de-transito.glb;
+179;Hidrante;Urbano;Modelos/179-hidrante.glb;
+180;Cachorro;Animais;Modelos/180-cachorro.glb;Andar, Correr, Nadar, Repouso
+181;Gato;Animais;Modelos/181-gato.glb;Andar, Correr, Repouso
+182;Coelho;Animais;Modelos/182-coelho.glb;Pular, Correr, Repouso
+183;Capivara;Animais;Modelos/183-capivara.glb;Andar, Nadar, Correr, Repouso
+184;Raposa;Animais;Modelos/184-raposa.glb;Andar, Correr, Repouso
+185;Panda;Animais;Modelos/185-panda.glb;Andar, Correr, Repouso
+186;Leão;Animais;Modelos/186-leao.glb;Andar, Correr, Repouso
+187;Tigre;Animais;Modelos/187-tigre.glb;Andar, Correr, Nadar, Repouso
+188;Onça-pintada;Animais;Modelos/188-onca-pintada.glb;Andar, Correr, Nadar, Repouso
+189;Urso;Animais;Modelos/189-urso.glb;Andar, Correr, Nadar, Repouso
+190;Elefante;Animais;Modelos/190-elefante.glb;Andar, Correr, Nadar, Repouso
+191;Girafa;Animais;Modelos/191-girafa.glb;Andar, Correr, Repouso
+192;Cavalo;Animais;Modelos/192-cavalo.glb;Andar, Correr, Repouso
+193;Vaca;Animais;Modelos/193-vaca.glb;Andar, Correr, Repouso
+194;Porco;Animais;Modelos/194-porco.glb;Andar, Correr, Repouso
+195;Ovelha;Animais;Modelos/195-ovelha.glb;Andar, Correr, Repouso
+196;Zebra;Animais;Modelos/196-zebra.glb;Andar, Correr, Repouso
+197;Coala;Animais;Modelos/197-coala.glb;Andar, Repouso
+198;Macaco;Animais;Modelos/198-macaco.glb;Andar, Correr, Pular, Repouso
+199;Bicho-preguiça;Animais;Modelos/199-bicho-preguica.glb;Andar, Repouso
+200;Galinha;Animais;Modelos/200-galinha.glb;Andar, Correr, Repouso
+201;Pato;Animais;Modelos/201-pato.glb;Nadar, Andar, Voar, Repouso
+202;Pinguim;Animais;Modelos/202-pinguim.glb;Andar, Nadar, Repouso
+203;Arara;Animais;Modelos/203-arara.glb;Voar, Andar, Repouso
+204;Tucano;Animais;Modelos/204-tucano.glb;Voar, Andar, Repouso
+205;Coruja;Animais;Modelos/205-coruja.glb;Voar, Andar, Repouso
+206;Sapo;Animais;Modelos/206-sapo.glb;Pular, Nadar, Repouso
+207;Tartaruga;Animais;Modelos/207-tartaruga.glb;Andar, Nadar, Repouso
+208;Peixe-palhaço;Animais;Modelos/208-peixe-palhaco.glb;Nadar, Repouso
+209;Baleia;Animais;Modelos/209-baleia.glb;Nadar, Repouso

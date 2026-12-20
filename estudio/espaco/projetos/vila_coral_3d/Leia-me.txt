@@ -1,0 +1,11 @@
+﻿VILA CORAL  •  209 MODELOS 3D
+
+Abra Visualizar-3D.html no Chrome ou Edge. O visualizador funciona offline e começa com o protagonista de camisa azul.
+
+Use Ver todos para abrir a cena conjunta. Aproxime com a roda do mouse ou com dois dedos. Arraste com o botão direito para mover a vista. Clique em uma peça para abrir o modelo individual. Voltar retorna à última seleção.
+
+Todos-juntos.glb reúne as 209 peças em uma cena estática, organizadas por categoria. A escala e o ângulo de cada peça foram ajustados para exposição.
+
+A pasta Modelos contém os 209 GLBs individuais nas escalas originais. Cada um dos 31 personagens inclui Andar, Correr, Pular, Sentar e Acenar. No visualizador, use Poses para as expressões estáticas e Animar para voltar aos movimentos. O protagonista também conserva suas cinco poses no GLB. Os 16 veículos incluem movimentos no lugar para estrada, voo ou navegação. As marcas de movimento ao redor deles aparecem apenas no visualizador. Os últimos 30 são os animais com 94 ciclos de animação no lugar. Use esses arquivos para editar ou animar cada modelo separadamente.
+
+O índice relaciona os nomes, categorias, arquivos, poses e movimentos disponíveis.
