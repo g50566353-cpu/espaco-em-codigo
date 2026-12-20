@@ -1,0 +1,1302 @@
+{
+ "titulo": "Como é construído um avião",
+ "total": 44.61,
+ "linhas": [
+  {
+   "id": "A1",
+   "texto": "Um avião tem mais de trezentas mil peças.",
+   "t0": 0.25,
+   "t1": 3.43,
+   "dur": 3.18,
+   "pausa": 0.12,
+   "arquivo": "voz_final/A1.wav",
+   "pedacos": [
+    {
+     "texto": "Um avião tem mais de",
+     "bruto": "Um avião tem mais de",
+     "ouro": [],
+     "ver": [
+      "aviao"
+     ],
+     "t0": 0.25,
+     "t1": 1.45,
+     "palavras": [
+      {
+       "t": "Um",
+       "t0": 0.25,
+       "t1": 0.41
+      },
+      {
+       "t": "avião",
+       "t0": 0.53,
+       "t1": 0.81
+      },
+      {
+       "t": "tem",
+       "t0": 0.89,
+       "t1": 1.05
+      },
+      {
+       "t": "mais",
+       "t0": 1.09,
+       "t1": 1.21
+      },
+      {
+       "t": "de",
+       "t0": 1.29,
+       "t1": 1.45
+      }
+     ]
+    },
+    {
+     "texto": "trezentas mil peças.",
+     "bruto": "*trezentas mil* peças.",
+     "ouro": [
+      "trezentas mil"
+     ],
+     "ver": [
+      "pecas"
+     ],
+     "t0": 1.53,
+     "t1": 3.37,
+     "palavras": [
+      {
+       "t": "trezentas",
+       "t0": 1.53,
+       "t1": 2.17
+      },
+      {
+       "t": "mil",
+       "t0": 2.33,
+       "t1": 2.49
+      },
+      {
+       "t": "peças.",
+       "t0": 2.65,
+       "t1": 3.37
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "texto": "Mas ele não nasce numa fábrica só.",
+   "t0": 3.55,
+   "t1": 5.49,
+   "dur": 1.94,
+   "pausa": 0.12,
+   "arquivo": "voz_final/A2.wav",
+   "pedacos": [
+    {
+     "texto": "Mas ele não nasce",
+     "bruto": "Mas ele não nasce",
+     "ouro": [],
+     "ver": [
+      "galpao"
+     ],
+     "t0": 3.59,
+     "t1": 4.39,
+     "palavras": [
+      {
+       "t": "Mas",
+       "t0": 3.59,
+       "t1": 3.75
+      },
+      {
+       "t": "ele",
+       "t0": 3.83,
+       "t1": 3.91
+      },
+      {
+       "t": "não",
+       "t0": 3.95,
+       "t1": 4.07
+      },
+      {
+       "t": "nasce",
+       "t0": 4.19,
+       "t1": 4.39
+      }
+     ]
+    },
+    {
+     "texto": "numa fábrica só.",
+     "bruto": "numa fábrica só.",
+     "ouro": [],
+     "ver": [
+      "galpao"
+     ],
+     "t0": 4.47,
+     "t1": 5.43,
+     "palavras": [
+      {
+       "t": "numa",
+       "t0": 4.47,
+       "t1": 4.59
+      },
+      {
+       "t": "fábrica",
+       "t0": 4.63,
+       "t1": 5.03
+      },
+      {
+       "t": "só.",
+       "t0": 5.11,
+       "t1": 5.43
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "texto": "O corpo chega de trem, de uma fábrica a mais de três mil quilômetros.",
+   "t0": 5.61,
+   "t1": 10,
+   "dur": 4.39,
+   "pausa": 0.12,
+   "arquivo": "voz_final/B1.wav",
+   "pedacos": [
+    {
+     "texto": "O corpo chega de trem,",
+     "bruto": "O *corpo* chega de *trem*,",
+     "ouro": [
+      "corpo",
+      "trem"
+     ],
+     "ver": [
+      "trem",
+      "corpo"
+     ],
+     "t0": 5.65,
+     "t1": 7.01,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 5.65,
+       "t1": 5.73
+      },
+      {
+       "t": "corpo",
+       "t0": 5.81,
+       "t1": 6.13
+      },
+      {
+       "t": "chega",
+       "t0": 6.21,
+       "t1": 6.37
+      },
+      {
+       "t": "de",
+       "t0": 6.45,
+       "t1": 6.53
+      },
+      {
+       "t": "trem,",
+       "t0": 6.61,
+       "t1": 7.01
+      }
+     ]
+    },
+    {
+     "texto": "de uma fábrica a mais de",
+     "bruto": "de uma fábrica a mais de",
+     "ouro": [],
+     "ver": [
+      "trem"
+     ],
+     "t0": 7.05,
+     "t1": 8.37,
+     "palavras": [
+      {
+       "t": "de",
+       "t0": 7.05,
+       "t1": 7.09
+      },
+      {
+       "t": "uma",
+       "t0": 7.17,
+       "t1": 7.25
+      },
+      {
+       "t": "fábrica",
+       "t0": 7.33,
+       "t1": 7.81
+      },
+      {
+       "t": "a",
+       "t0": 7.85,
+       "t1": 7.89
+      },
+      {
+       "t": "mais",
+       "t0": 7.97,
+       "t1": 8.13
+      },
+      {
+       "t": "de",
+       "t0": 8.25,
+       "t1": 8.37
+      }
+     ]
+    },
+    {
+     "texto": "três mil quilômetros.",
+     "bruto": "*três mil* quilômetros.",
+     "ouro": [
+      "três mil"
+     ],
+     "ver": [
+      "trem"
+     ],
+     "t0": 8.45,
+     "t1": 9.97,
+     "palavras": [
+      {
+       "t": "três",
+       "t0": 8.45,
+       "t1": 8.61
+      },
+      {
+       "t": "mil",
+       "t0": 8.77,
+       "t1": 8.85
+      },
+      {
+       "t": "quilômetros.",
+       "t0": 8.93,
+       "t1": 9.97
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "texto": "Por dentro, ganha canos e cinquenta e oito quilômetros de fio.",
+   "t0": 10.12,
+   "t1": 14.1,
+   "dur": 3.98,
+   "pausa": 0.12,
+   "arquivo": "voz_final/B2.wav",
+   "pedacos": [
+    {
+     "texto": "Por dentro, ganha canos",
+     "bruto": "Por dentro, ganha *canos*",
+     "ouro": [
+      "canos"
+     ],
+     "ver": [
+      "canos",
+      "corpo"
+     ],
+     "t0": 10.16,
+     "t1": 11.56,
+     "palavras": [
+      {
+       "t": "Por",
+       "t0": 10.16,
+       "t1": 10.2
+      },
+      {
+       "t": "dentro,",
+       "t0": 10.28,
+       "t1": 10.68
+      },
+      {
+       "t": "ganha",
+       "t0": 10.76,
+       "t1": 11
+      },
+      {
+       "t": "canos",
+       "t0": 11.08,
+       "t1": 11.56
+      }
+     ]
+    },
+    {
+     "texto": "e cinquenta e oito quilômetros",
+     "bruto": "e *cinquenta e oito* quilômetros",
+     "ouro": [
+      "cinquenta e oito"
+     ],
+     "ver": [
+      "fios",
+      "corpo"
+     ],
+     "t0": 11.6,
+     "t1": 13.24,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 11.6,
+       "t1": 11.64
+      },
+      {
+       "t": "cinquenta",
+       "t0": 11.72,
+       "t1": 12.2
+      },
+      {
+       "t": "e",
+       "t0": 12.24,
+       "t1": 12.28
+      },
+      {
+       "t": "oito",
+       "t0": 12.36,
+       "t1": 12.44
+      },
+      {
+       "t": "quilômetros",
+       "t0": 12.6,
+       "t1": 13.24
+      }
+     ]
+    },
+    {
+     "texto": "de fio.",
+     "bruto": "de fio.",
+     "ouro": [],
+     "ver": [
+      "fios",
+      "corpo"
+     ],
+     "t0": 13.28,
+     "t1": 14.04,
+     "palavras": [
+      {
+       "t": "de",
+       "t0": 13.28,
+       "t1": 13.32
+      },
+      {
+       "t": "fio.",
+       "t0": 13.48,
+       "t1": 14.04
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "texto": "Aí um guindaste levanta tudo, e entram as asas.",
+   "t0": 14.22,
+   "t1": 17.33,
+   "dur": 3.11,
+   "pausa": 0.12,
+   "arquivo": "voz_final/C1.wav",
+   "pedacos": [
+    {
+     "texto": "Aí um guindaste",
+     "bruto": "Aí um *guindaste*",
+     "ouro": [
+      "guindaste"
+     ],
+     "ver": [
+      "guindaste",
+      "corpo"
+     ],
+     "t0": 14.26,
+     "t1": 15.06,
+     "palavras": [
+      {
+       "t": "Aí",
+       "t0": 14.26,
+       "t1": 14.42
+      },
+      {
+       "t": "um",
+       "t0": 14.46,
+       "t1": 14.5
+      },
+      {
+       "t": "guindaste",
+       "t0": 14.58,
+       "t1": 15.06
+      }
+     ]
+    },
+    {
+     "texto": "levanta tudo,",
+     "bruto": "levanta tudo,",
+     "ouro": [],
+     "ver": [
+      "guindaste",
+      "corpo"
+     ],
+     "t0": 15.14,
+     "t1": 16.02,
+     "palavras": [
+      {
+       "t": "levanta",
+       "t0": 15.14,
+       "t1": 15.46
+      },
+      {
+       "t": "tudo,",
+       "t0": 15.54,
+       "t1": 16.02
+      }
+     ]
+    },
+    {
+     "texto": "e entram as asas.",
+     "bruto": "e entram as *asas*.",
+     "ouro": [
+      "asas"
+     ],
+     "ver": [
+      "asas",
+      "corpo"
+     ],
+     "t0": 16.06,
+     "t1": 17.3,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 16.06,
+       "t1": 16.1
+      },
+      {
+       "t": "entram",
+       "t0": 16.18,
+       "t1": 16.42
+      },
+      {
+       "t": "as",
+       "t0": 16.5,
+       "t1": 16.58
+      },
+      {
+       "t": "asas.",
+       "t0": 16.7,
+       "t1": 17.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "texto": "A asa não é oca: ela é o tanque de combustível.",
+   "t0": 17.45,
+   "t1": 20.63,
+   "dur": 3.18,
+   "pausa": 0.12,
+   "arquivo": "voz_final/C2.wav",
+   "pedacos": [
+    {
+     "texto": "A asa não é oca:",
+     "bruto": "A asa não é oca:",
+     "ouro": [],
+     "ver": [
+      "asas"
+     ],
+     "t0": 17.49,
+     "t1": 18.81,
+     "palavras": [
+      {
+       "t": "A",
+       "t0": 17.49,
+       "t1": 17.53
+      },
+      {
+       "t": "asa",
+       "t0": 17.61,
+       "t1": 17.85
+      },
+      {
+       "t": "não",
+       "t0": 18.01,
+       "t1": 18.17
+      },
+      {
+       "t": "é",
+       "t0": 18.21,
+       "t1": 18.25
+      },
+      {
+       "t": "oca:",
+       "t0": 18.33,
+       "t1": 18.81
+      }
+     ]
+    },
+    {
+     "texto": "ela é o tanque",
+     "bruto": "ela é o *tanque*",
+     "ouro": [
+      "tanque"
+     ],
+     "ver": [
+      "tanque",
+      "asas"
+     ],
+     "t0": 18.89,
+     "t1": 19.45,
+     "palavras": [
+      {
+       "t": "ela",
+       "t0": 18.89,
+       "t1": 18.97
+      },
+      {
+       "t": "é",
+       "t0": 19.01,
+       "t1": 19.05
+      },
+      {
+       "t": "o",
+       "t0": 19.13,
+       "t1": 19.21
+      },
+      {
+       "t": "tanque",
+       "t0": 19.29,
+       "t1": 19.45
+      }
+     ]
+    },
+    {
+     "texto": "de combustível.",
+     "bruto": "de combustível.",
+     "ouro": [],
+     "ver": [
+      "tanque",
+      "asas"
+     ],
+     "t0": 19.53,
+     "t1": 20.57,
+     "palavras": [
+      {
+       "t": "de",
+       "t0": 19.53,
+       "t1": 19.61
+      },
+      {
+       "t": "combustível.",
+       "t0": 19.69,
+       "t1": 20.57
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "texto": "Depois vêm a cauda e as rodas.",
+   "t0": 20.75,
+   "t1": 23.02,
+   "dur": 2.27,
+   "pausa": 0.12,
+   "arquivo": "voz_final/D1.wav",
+   "pedacos": [
+    {
+     "texto": "Depois vêm a cauda",
+     "bruto": "Depois vêm a *cauda*",
+     "ouro": [
+      "cauda"
+     ],
+     "ver": [
+      "cauda",
+      "aviao"
+     ],
+     "t0": 20.79,
+     "t1": 21.95,
+     "palavras": [
+      {
+       "t": "Depois",
+       "t0": 20.79,
+       "t1": 21.15
+      },
+      {
+       "t": "vêm",
+       "t0": 21.23,
+       "t1": 21.31
+      },
+      {
+       "t": "a",
+       "t0": 21.39,
+       "t1": 21.47
+      },
+      {
+       "t": "cauda",
+       "t0": 21.55,
+       "t1": 21.95
+      }
+     ]
+    },
+    {
+     "texto": "e as rodas.",
+     "bruto": "e as *rodas*.",
+     "ouro": [
+      "rodas"
+     ],
+     "ver": [
+      "rodas",
+      "aviao"
+     ],
+     "t0": 21.99,
+     "t1": 22.99,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 21.99,
+       "t1": 22.03
+      },
+      {
+       "t": "as",
+       "t0": 22.11,
+       "t1": 22.19
+      },
+      {
+       "t": "rodas.",
+       "t0": 22.27,
+       "t1": 22.99
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D2",
+   "texto": "Um teste estranho: enchem o avião de ar, como se voasse no dobro da altura, pra caçar vazamento.",
+   "t0": 23.14,
+   "t1": 28.85,
+   "dur": 5.71,
+   "pausa": 0.12,
+   "arquivo": "voz_final/D2.wav",
+   "pedacos": [
+    {
+     "texto": "Um teste estranho:",
+     "bruto": "Um teste estranho:",
+     "ouro": [],
+     "ver": [
+      "aviao"
+     ],
+     "t0": 23.18,
+     "t1": 24.34,
+     "palavras": [
+      {
+       "t": "Um",
+       "t0": 23.18,
+       "t1": 23.22
+      },
+      {
+       "t": "teste",
+       "t0": 23.3,
+       "t1": 23.54
+      },
+      {
+       "t": "estranho:",
+       "t0": 23.62,
+       "t1": 24.34
+      }
+     ]
+    },
+    {
+     "texto": "enchem o avião de ar,",
+     "bruto": "enchem o avião de *ar*,",
+     "ouro": [
+      "ar"
+     ],
+     "ver": [
+      "ar",
+      "aviao"
+     ],
+     "t0": 24.46,
+     "t1": 25.62,
+     "palavras": [
+      {
+       "t": "enchem",
+       "t0": 24.46,
+       "t1": 24.74
+      },
+      {
+       "t": "o",
+       "t0": 24.767,
+       "t1": 24.793
+      },
+      {
+       "t": "avião",
+       "t0": 24.82,
+       "t1": 25.14
+      },
+      {
+       "t": "de",
+       "t0": 25.22,
+       "t1": 25.3
+      },
+      {
+       "t": "ar,",
+       "t0": 25.38,
+       "t1": 25.62
+      }
+     ]
+    },
+    {
+     "texto": "como se voasse",
+     "bruto": "como se voasse",
+     "ouro": [],
+     "ver": [
+      "ar",
+      "aviao"
+     ],
+     "t0": 25.7,
+     "t1": 26.34,
+     "palavras": [
+      {
+       "t": "como",
+       "t0": 25.7,
+       "t1": 25.78
+      },
+      {
+       "t": "se",
+       "t0": 25.86,
+       "t1": 25.94
+      },
+      {
+       "t": "voasse",
+       "t0": 26.02,
+       "t1": 26.34
+      }
+     ]
+    },
+    {
+     "texto": "no dobro da altura,",
+     "bruto": "no *dobro da altura*,",
+     "ouro": [
+      "dobro da altura"
+     ],
+     "ver": [
+      "ar",
+      "aviao"
+     ],
+     "t0": 26.42,
+     "t1": 27.46,
+     "palavras": [
+      {
+       "t": "no",
+       "t0": 26.42,
+       "t1": 26.5
+      },
+      {
+       "t": "dobro",
+       "t0": 26.58,
+       "t1": 26.9
+      },
+      {
+       "t": "da",
+       "t0": 26.94,
+       "t1": 26.98
+      },
+      {
+       "t": "altura,",
+       "t0": 27.18,
+       "t1": 27.46
+      }
+     ]
+    },
+    {
+     "texto": "pra caçar vazamento.",
+     "bruto": "pra caçar vazamento.",
+     "ouro": [],
+     "ver": [
+      "ar",
+      "aviao"
+     ],
+     "t0": 27.54,
+     "t1": 28.82,
+     "palavras": [
+      {
+       "t": "pra",
+       "t0": 27.54,
+       "t1": 27.62
+      },
+      {
+       "t": "caçar",
+       "t0": 27.7,
+       "t1": 27.94
+      },
+      {
+       "t": "vazamento.",
+       "t0": 27.98,
+       "t1": 28.82
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D3",
+   "texto": "Os motores só entram no fim.",
+   "t0": 28.97,
+   "t1": 30.95,
+   "dur": 1.98,
+   "pausa": 0.12,
+   "arquivo": "voz_final/D3.wav",
+   "pedacos": [
+    {
+     "texto": "Os motores",
+     "bruto": "Os *motores*",
+     "ouro": [
+      "motores"
+     ],
+     "ver": [
+      "motores",
+      "aviao"
+     ],
+     "t0": 29.01,
+     "t1": 29.69,
+     "palavras": [
+      {
+       "t": "Os",
+       "t0": 29.01,
+       "t1": 29.05
+      },
+      {
+       "t": "motores",
+       "t0": 29.13,
+       "t1": 29.69
+      }
+     ]
+    },
+    {
+     "texto": "só entram no fim.",
+     "bruto": "só entram no fim.",
+     "ouro": [],
+     "ver": [
+      "motores",
+      "aviao"
+     ],
+     "t0": 29.73,
+     "t1": 30.89,
+     "palavras": [
+      {
+       "t": "só",
+       "t0": 29.73,
+       "t1": 29.85
+      },
+      {
+       "t": "entram",
+       "t0": 29.93,
+       "t1": 30.17
+      },
+      {
+       "t": "no",
+       "t0": 30.25,
+       "t1": 30.33
+      },
+      {
+       "t": "fim.",
+       "t0": 30.41,
+       "t1": 30.89
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D4",
+   "texto": "Tudo isso em menos de duas semanas.",
+   "t0": 31.07,
+   "t1": 33.57,
+   "dur": 2.5,
+   "pausa": 0.12,
+   "arquivo": "voz_final/D4.wav",
+   "pedacos": [
+    {
+     "texto": "Tudo isso em menos de",
+     "bruto": "Tudo isso em menos de",
+     "ouro": [],
+     "ver": [
+      "semanas",
+      "aviao"
+     ],
+     "t0": 31.11,
+     "t1": 32.31,
+     "palavras": [
+      {
+       "t": "Tudo",
+       "t0": 31.11,
+       "t1": 31.27
+      },
+      {
+       "t": "isso",
+       "t0": 31.35,
+       "t1": 31.67
+      },
+      {
+       "t": "em",
+       "t0": 31.75,
+       "t1": 31.83
+      },
+      {
+       "t": "menos",
+       "t0": 31.91,
+       "t1": 32.07
+      },
+      {
+       "t": "de",
+       "t0": 32.15,
+       "t1": 32.31
+      }
+     ]
+    },
+    {
+     "texto": "duas semanas.",
+     "bruto": "*duas semanas*.",
+     "ouro": [
+      "duas semanas"
+     ],
+     "ver": [
+      "semanas",
+      "aviao"
+     ],
+     "t0": 32.39,
+     "t1": 33.51,
+     "palavras": [
+      {
+       "t": "duas",
+       "t0": 32.39,
+       "t1": 32.63
+      },
+      {
+       "t": "semanas.",
+       "t0": 32.71,
+       "t1": 33.51
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E1",
+   "texto": "Aí vem a pintura: uns cento e trinta quilos de tinta.",
+   "t0": 33.69,
+   "t1": 37.2,
+   "dur": 3.51,
+   "pausa": 0.12,
+   "arquivo": "voz_final/E1.wav",
+   "pedacos": [
+    {
+     "texto": "Aí vem a pintura:",
+     "bruto": "Aí vem a *pintura*:",
+     "ouro": [
+      "pintura"
+     ],
+     "ver": [
+      "pintura",
+      "aviao"
+     ],
+     "t0": 33.73,
+     "t1": 34.85,
+     "palavras": [
+      {
+       "t": "Aí",
+       "t0": 33.73,
+       "t1": 33.89
+      },
+      {
+       "t": "vem",
+       "t0": 33.97,
+       "t1": 34.05
+      },
+      {
+       "t": "a",
+       "t0": 34.09,
+       "t1": 34.13
+      },
+      {
+       "t": "pintura:",
+       "t0": 34.21,
+       "t1": 34.85
+      }
+     ]
+    },
+    {
+     "texto": "uns cento e trinta quilos",
+     "bruto": "uns *cento e trinta* quilos",
+     "ouro": [
+      "cento e trinta"
+     ],
+     "ver": [
+      "tinta",
+      "aviao"
+     ],
+     "t0": 34.97,
+     "t1": 36.29,
+     "palavras": [
+      {
+       "t": "uns",
+       "t0": 34.97,
+       "t1": 35.09
+      },
+      {
+       "t": "cento",
+       "t0": 35.21,
+       "t1": 35.41
+      },
+      {
+       "t": "e",
+       "t0": 35.49,
+       "t1": 35.57
+      },
+      {
+       "t": "trinta",
+       "t0": 35.61,
+       "t1": 35.81
+      },
+      {
+       "t": "quilos",
+       "t0": 36.05,
+       "t1": 36.29
+      }
+     ]
+    },
+    {
+     "texto": "de tinta.",
+     "bruto": "de tinta.",
+     "ouro": [],
+     "ver": [
+      "tinta",
+      "aviao"
+     ],
+     "t0": 36.37,
+     "t1": 37.17,
+     "palavras": [
+      {
+       "t": "de",
+       "t0": 36.37,
+       "t1": 36.53
+      },
+      {
+       "t": "tinta.",
+       "t0": 36.637,
+       "t1": 37.17
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "texto": "E as trezentas mil peças fazem o primeiro voo, um voo de teste.",
+   "t0": 37.32,
+   "t1": 41.51,
+   "dur": 4.19,
+   "pausa": 0.12,
+   "arquivo": "voz_final/E2.wav",
+   "pedacos": [
+    {
+     "texto": "E as trezentas mil peças",
+     "bruto": "E as trezentas mil peças",
+     "ouro": [],
+     "ver": [
+      "aviao"
+     ],
+     "t0": 37.36,
+     "t1": 38.76,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 37.36,
+       "t1": 37.4
+      },
+      {
+       "t": "as",
+       "t0": 37.48,
+       "t1": 37.56
+      },
+      {
+       "t": "trezentas",
+       "t0": 37.64,
+       "t1": 38.12
+      },
+      {
+       "t": "mil",
+       "t0": 38.2,
+       "t1": 38.36
+      },
+      {
+       "t": "peças",
+       "t0": 38.44,
+       "t1": 38.76
+      }
+     ]
+    },
+    {
+     "texto": "fazem o primeiro voo,",
+     "bruto": "fazem o primeiro *voo*,",
+     "ouro": [
+      "voo"
+     ],
+     "ver": [
+      "voo",
+      "aviao"
+     ],
+     "t0": 38.84,
+     "t1": 40.28,
+     "palavras": [
+      {
+       "t": "fazem",
+       "t0": 38.84,
+       "t1": 39.08
+      },
+      {
+       "t": "o",
+       "t0": 39.16,
+       "t1": 39.24
+      },
+      {
+       "t": "primeiro",
+       "t0": 39.4,
+       "t1": 39.72
+      },
+      {
+       "t": "voo,",
+       "t0": 39.8,
+       "t1": 40.28
+      }
+     ]
+    },
+    {
+     "texto": "um voo de teste.",
+     "bruto": "um voo de teste.",
+     "ouro": [],
+     "ver": [
+      "voo",
+      "aviao"
+     ],
+     "t0": 40.36,
+     "t1": 41.48,
+     "palavras": [
+      {
+       "t": "um",
+       "t0": 40.36,
+       "t1": 40.44
+      },
+      {
+       "t": "voo",
+       "t0": 40.493,
+       "t1": 40.6
+      },
+      {
+       "t": "de",
+       "t0": 40.68,
+       "t1": 40.76
+      },
+      {
+       "t": "teste.",
+       "t0": 40.84,
+       "t1": 41.48
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q1",
+   "texto": "E você: janela ou corredor? Comenta aí.",
+   "t0": 41.63,
+   "t1": 44.51,
+   "dur": 2.88,
+   "pausa": 0.1,
+   "arquivo": "voz_final/Q1.wav",
+   "pedacos": [
+    {
+     "texto": "E você:",
+     "bruto": "E você:",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 41.67,
+     "t1": 42.35,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 41.67,
+       "t1": 41.71
+      },
+      {
+       "t": "você:",
+       "t0": 41.75,
+       "t1": 42.35
+      }
+     ]
+    },
+    {
+     "texto": "janela",
+     "bruto": "*janela*",
+     "ouro": [
+      "janela"
+     ],
+     "ver": [
+      "janela"
+     ],
+     "t0": 42.39,
+     "t1": 42.91,
+     "palavras": [
+      {
+       "t": "janela",
+       "t0": 42.39,
+       "t1": 42.91
+      }
+     ]
+    },
+    {
+     "texto": "ou corredor?",
+     "bruto": "ou *corredor*?",
+     "ouro": [
+      "corredor"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 42.99,
+     "t1": 43.79,
+     "palavras": [
+      {
+       "t": "ou",
+       "t0": 42.99,
+       "t1": 43.07
+      },
+      {
+       "t": "corredor?",
+       "t0": 43.15,
+       "t1": 43.79
+      }
+     ]
+    },
+    {
+     "texto": "Comenta aí.",
+     "bruto": "Comenta aí.",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 43.87,
+     "t1": 44.59,
+     "palavras": [
+      {
+       "t": "Comenta",
+       "t0": 43.87,
+       "t1": 44.19
+      },
+      {
+       "t": "aí.",
+       "t0": 44.23,
+       "t1": 44.59
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "voz": "final"
+}

@@ -120,3 +120,7 @@
 2026-12-19 14:20 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 30 parsed 30 3 review=last never, marker absent 6 staged=none 7 log=30 entries; 4-5 appended by the session
 2026-12-19 14:20:41 [espaco-em-codigo] session start 4-5: activation=present concurrency=ok
 2026-12-19 16:42 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 30 parsed 30 3 review=last never, marker absent 6 staged=none 7 log=30 entries; 4-5 appended by the session
+2026-12-20 00:56 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 30 parsed 30 3 review=last never, marker absent 6 staged=none 7 log=30 entries; 4-5 appended by the session
+2026-12-20 01:08 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 30 parsed 30 3 review=last never, marker absent 6 staged=none 7 log=30 entries; 4-5 appended by the session
+2026-12-20 01:08:49 [espaco-em-codigo] session start 4-5: activation=present(CLAUDE.md block) concurrency=per-file, no shared log
+2026-12-20 01:42 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 30 parsed 30 3 review=last never, marker absent 6 staged=none 7 log=30 entries; 4-5 appended by the session

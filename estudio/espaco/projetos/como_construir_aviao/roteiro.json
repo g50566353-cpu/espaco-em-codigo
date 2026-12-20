@@ -1,0 +1,139 @@
+{
+ "titulo": "Como é construído um avião",
+ "pergunta_mae": "Como mais de trezentas mil peças viram uma coisa que voa?",
+ "perfil": "@Procureiea",
+ "fontes": [
+  "Peças e linha de montagem do 737: cerca de 367 mil peças, fuselagem pronta chegando de trem de Wichita (Kansas) a Renton, uns 3.500 km, e uns 13 dias de montagem final. Boeing, 'Building the 737' (2003); Leeham News (2026) confirma que a fuselagem ainda chega de trem.",
+  "Cinquenta e oito quilômetros de fio: Boeing, 'Building the 737' (2003), sobre o 737 (o vídeo diz 'cinquenta e oito quilômetros de fio' para esse modelo).",
+  "A asa é o tanque: nos aviões de passageiros o espaço dentro da asa é vedado e guarda o combustível ('asa molhada'). Wikipedia, 'Aircraft fuel tank'.",
+  "Teste de pressão ('high blow'): a cabine é pressurizada como se estivesse a 28.300 m, mais que o dobro da altura de cruzeiro, para achar vazamento. Boeing, 2003.",
+  "Motores presos por último, logo antes de o avião sair do prédio; 189 litros de tinta, uns 136 kg, na pintura; voo de teste com pilotos da fábrica antes da entrega. Boeing, 2003.",
+  "A maquete é ilustrativa e não está em escala: os modelos 3D vêm do pacote Vila Coral do canal, o galpão, o trem e o guindaste são simplificados, e a montagem real é feita quase toda por pessoas, em muitas fábricas."
+ ],
+ "voz_guia": {
+  "mac": "Luciana",
+  "taxa": 190
+ },
+ "voz_final": {
+  "servico": "elevenlabs",
+  "id": "hzcQtaL2e6Qrqg03np6e",
+  "modelo": "eleven_v4"
+ },
+ "falas": [
+  {
+   "id": "A1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Um avião tem mais de|aviao",
+    "*trezentas mil* peças.|pecas"
+   ]
+  },
+  {
+   "id": "A2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Mas ele não nasce|galpao",
+    "numa fábrica só.|galpao"
+   ]
+  },
+  {
+   "id": "B1",
+   "pausa": 0.12,
+   "pedacos": [
+    "O *corpo* chega de *trem*,|trem,corpo",
+    "de uma fábrica a mais de|trem",
+    "*três mil* quilômetros.|trem"
+   ]
+  },
+  {
+   "id": "B2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Por dentro, ganha *canos*|canos,corpo",
+    "e *cinquenta e oito* quilômetros|fios,corpo",
+    "de fio.|fios,corpo"
+   ]
+  },
+  {
+   "id": "C1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Aí um *guindaste*|guindaste,corpo",
+    "levanta tudo,|guindaste,corpo",
+    "e entram as *asas*.|asas,corpo"
+   ]
+  },
+  {
+   "id": "C2",
+   "pausa": 0.12,
+   "pedacos": [
+    "A asa não é oca:|asas",
+    "ela é o *tanque*|tanque,asas",
+    "de combustível.|tanque,asas"
+   ]
+  },
+  {
+   "id": "D1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Depois vêm a *cauda*|cauda,aviao",
+    "e as *rodas*.|rodas,aviao"
+   ]
+  },
+  {
+   "id": "D2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Um teste estranho:|aviao",
+    "enchem o avião de *ar*,|ar,aviao",
+    "como se voasse|ar,aviao",
+    "no *dobro da altura*,|ar,aviao",
+    "pra caçar vazamento.|ar,aviao"
+   ]
+  },
+  {
+   "id": "D3",
+   "pausa": 0.12,
+   "pedacos": [
+    "Os *motores*|motores,aviao",
+    "só entram no fim.|motores,aviao"
+   ]
+  },
+  {
+   "id": "D4",
+   "pausa": 0.12,
+   "pedacos": [
+    "Tudo isso em menos de|semanas,aviao",
+    "*duas semanas*.|semanas,aviao"
+   ]
+  },
+  {
+   "id": "E1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Aí vem a *pintura*:|pintura,aviao",
+    "uns *cento e trinta* quilos|tinta,aviao",
+    "de tinta.|tinta,aviao"
+   ]
+  },
+  {
+   "id": "E2",
+   "pausa": 0.12,
+   "pedacos": [
+    "E as trezentas mil peças|aviao",
+    "fazem o primeiro *voo*,|voo,aviao",
+    "um voo de teste.|voo,aviao"
+   ]
+  },
+  {
+   "id": "Q1",
+   "pausa": 0.1,
+   "pedacos": [
+    "E você:|mascote",
+    "*janela*|janela",
+    "ou *corredor*?|mascote",
+    "Comenta aí.|mascote"
+   ]
+  }
+ ]
+}

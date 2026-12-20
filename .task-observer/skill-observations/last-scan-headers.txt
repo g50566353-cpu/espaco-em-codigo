@@ -247,6 +247,7 @@ commands_verified: "run: bash session-start-scan.sh --brief <workspace> piped to
 next_actor: review
 use_evidence:
   - 2026-12-16 used — second occurrence: a --brief re-run of the scan was piped through grep -v in a chained commit command; the rule was in context (loaded skill) and no hook refused it, so the fix must be a barrier (a PreToolUse hook that refuses a pipe after session-start-scan.sh), not reworded text
+  - 2026-12-20 used — third occurrence: the first post-compaction scan was piped through head -40 and the retry through head -50; the end-of-scan line came through, so nothing was lost, but no hook refused either pipe
 escalated:
 ---
 # 0012-zoom-do-safari-nos-botoes-do-jogo.md

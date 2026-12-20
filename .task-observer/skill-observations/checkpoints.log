@@ -265,3 +265,7 @@
 2026-12-19 15:18:06 personagem 3D do dono (GLB) ligado ao mascote.js (5d7364a); observação 0030 estendida. O usuário mandou não fazer o vídeo: rascunhos parados; é uma decisão desta tarefa, não uma regra geral (não vira observação).
 2026-12-19 16:42 [espaco-em-codigo] session-start scan: files=30 parsed=30 principles=0
 2026-12-20 00:51:50 task: Vila Coral 3D pack (209 GLB) saved to estudio/espaco/projetos/vila_coral_3d, cast rule added to perfil section 6, commit 9386f33. Observations: none logged; user interrupted a tool call earlier (scan batch), not a correction. Observer scan not completed this turn.
+2026-12-20 00:56 [espaco-em-codigo] session-start scan: files=30 parsed=30 principles=0
+2026-12-20 01:08 [espaco-em-codigo] session-start scan: files=30 parsed=30 principles=0
+2026-12-20 01:42:27 [espaco-em-codigo] task 'Como é construído um avião' (final + entrega): none logged new; observation 0011 extended (third scan piped through head). No user corrections this task. Chase camera in extra.js for the takeoff and ElevenLabs word times returned with the speech were plain task work, covered by observations 0021 and 0002.
+2026-12-20 01:42 [espaco-em-codigo] session-start scan: files=30 parsed=30 principles=0
