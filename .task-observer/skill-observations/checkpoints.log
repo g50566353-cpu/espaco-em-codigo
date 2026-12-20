@@ -269,3 +269,5 @@
 2026-12-20 01:08 [espaco-em-codigo] session-start scan: files=30 parsed=30 principles=0
 2026-12-20 01:42:27 [espaco-em-codigo] task 'Como é construído um avião' (final + entrega): none logged new; observation 0011 extended (third scan piped through head). No user corrections this task. Chase camera in extra.js for the takeoff and ElevenLabs word times returned with the speech were plain task work, covered by observations 0021 and 0002.
 2026-12-20 01:42 [espaco-em-codigo] session-start scan: files=30 parsed=30 principles=0
+2026-12-20 16:22 loaded video-espaco — 11 open observations
+2026-12-20 17:18:31 [espaco-em-codigo] task 'Desmontar e recriar o vídeo do mirante de vidro' (mirante_vidro): logged observation 0031 (corte por transparência não aparece no render). No user corrections this task.

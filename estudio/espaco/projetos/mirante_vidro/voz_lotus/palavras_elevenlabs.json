@@ -1,0 +1,898 @@
+{
+"words": [
+{
+"text": "Esse",
+"type": "word",
+"start": 0.0,
+"end": 0.24
+},
+{
+"text": "chão",
+"type": "word",
+"start": 0.28,
+"end": 0.4
+},
+{
+"text": "de",
+"type": "word",
+"start": 0.48,
+"end": 0.56
+},
+{
+"text": "vidro",
+"type": "word",
+"start": 0.64,
+"end": 0.96
+},
+{
+"text": "fica",
+"type": "word",
+"start": 1.0,
+"end": 1.2
+},
+{
+"text": "a",
+"type": "word",
+"start": 1.227,
+"end": 1.253
+},
+{
+"text": "trezentos",
+"type": "word",
+"start": 1.28,
+"end": 1.84
+},
+{
+"text": "e",
+"type": "word",
+"start": 1.88,
+"end": 1.92
+},
+{
+"text": "sessenta",
+"type": "word",
+"start": 2.0,
+"end": 2.32
+},
+{
+"text": "metros",
+"type": "word",
+"start": 2.48,
+"end": 2.8
+},
+{
+"text": "do",
+"type": "word",
+"start": 2.88,
+"end": 2.96
+},
+{
+"text": "rio",
+"type": "word",
+"start": 3.04,
+"end": 3.2
+},
+{
+"text": "lá",
+"type": "word",
+"start": 3.24,
+"end": 3.28
+},
+{
+"text": "embaixo.",
+"type": "word",
+"start": 3.36,
+"end": 4.0
+},
+{
+"text": "Bora",
+"type": "word",
+"start": 4.16,
+"end": 4.32
+},
+{
+"text": "construir",
+"type": "word",
+"start": 4.4,
+"end": 4.72
+},
+{
+"text": "um?",
+"type": "word",
+"start": 4.8,
+"end": 4.96
+},
+{
+"text": "Ele",
+"type": "word",
+"start": 5.28,
+"end": 5.44
+},
+{
+"text": "avança",
+"type": "word",
+"start": 5.56,
+"end": 5.84
+},
+{
+"text": "trinta",
+"type": "word",
+"start": 5.92,
+"end": 6.16
+},
+{
+"text": "e",
+"type": "word",
+"start": 6.24,
+"end": 6.32
+},
+{
+"text": "cinco",
+"type": "word",
+"start": 6.36,
+"end": 6.48
+},
+{
+"text": "metros",
+"type": "word",
+"start": 6.64,
+"end": 6.96
+},
+{
+"text": "para",
+"type": "word",
+"start": 7.04,
+"end": 7.12
+},
+{
+"text": "fora",
+"type": "word",
+"start": 7.28,
+"end": 7.48
+},
+{
+"text": "do",
+"type": "word",
+"start": 7.52,
+"end": 7.56
+},
+{
+"text": "penhasco.",
+"type": "word",
+"start": 7.6,
+"end": 8.28
+},
+{
+"text": "Uma",
+"type": "word",
+"start": 8.4,
+"end": 8.56
+},
+{
+"text": "viga",
+"type": "word",
+"start": 8.6,
+"end": 8.8
+},
+{
+"text": "solta",
+"type": "word",
+"start": 8.96,
+"end": 9.2
+},
+{
+"text": "assim",
+"type": "word",
+"start": 9.32,
+"end": 9.52
+},
+{
+"text": "tomba",
+"type": "word",
+"start": 9.6,
+"end": 9.84
+},
+{
+"text": "na",
+"type": "word",
+"start": 9.92,
+"end": 10.0
+},
+{
+"text": "hora.",
+"type": "word",
+"start": 10.08,
+"end": 10.48
+},
+{
+"text": "Reprovado.",
+"type": "word",
+"start": 10.64,
+"end": 11.52
+},
+{
+"text": "Então",
+"type": "word",
+"start": 11.68,
+"end": 11.92
+},
+{
+"text": "a",
+"type": "word",
+"start": 11.96,
+"end": 12.0
+},
+{
+"text": "parte",
+"type": "word",
+"start": 12.08,
+"end": 12.28
+},
+{
+"text": "de",
+"type": "word",
+"start": 12.32,
+"end": 12.4
+},
+{
+"text": "trás",
+"type": "word",
+"start": 12.48,
+"end": 12.8
+},
+{
+"text": "fica",
+"type": "word",
+"start": 12.84,
+"end": 13.04
+},
+{
+"text": "presa",
+"type": "word",
+"start": 13.12,
+"end": 13.36
+},
+{
+"text": "dentro",
+"type": "word",
+"start": 13.44,
+"end": 13.76
+},
+{
+"text": "da",
+"type": "word",
+"start": 13.84,
+"end": 13.92
+},
+{
+"text": "rocha,",
+"type": "word",
+"start": 14.0,
+"end": 14.4
+},
+{
+"text": "com",
+"type": "word",
+"start": 14.44,
+"end": 14.48
+},
+{
+"text": "barras",
+"type": "word",
+"start": 14.56,
+"end": 14.88
+},
+{
+"text": "de",
+"type": "word",
+"start": 14.96,
+"end": 15.04
+},
+{
+"text": "aço",
+"type": "word",
+"start": 15.08,
+"end": 15.28
+},
+{
+"text": "e",
+"type": "word",
+"start": 15.32,
+"end": 15.36
+},
+{
+"text": "concreto.",
+"type": "word",
+"start": 15.44,
+"end": 16.08
+},
+{
+"text": "Agora",
+"type": "word",
+"start": 16.24,
+"end": 16.507
+},
+{
+"text": "o",
+"type": "word",
+"start": 16.533,
+"end": 16.56
+},
+{
+"text": "chão.",
+"type": "word",
+"start": 16.64,
+"end": 17.08
+},
+{
+"text": "Vidro",
+"type": "word",
+"start": 17.28,
+"end": 17.52
+},
+{
+"text": "de",
+"type": "word",
+"start": 17.6,
+"end": 17.64
+},
+{
+"text": "janela",
+"type": "word",
+"start": 17.68,
+"end": 18.08
+},
+{
+"text": "estoura",
+"type": "word",
+"start": 18.24,
+"end": 18.6
+},
+{
+"text": "com",
+"type": "word",
+"start": 18.64,
+"end": 18.72
+},
+{
+"text": "uma",
+"type": "word",
+"start": 18.8,
+"end": 18.88
+},
+{
+"text": "pessoa.",
+"type": "word",
+"start": 18.96,
+"end": 19.52
+},
+{
+"text": "Reprovado.",
+"type": "word",
+"start": 19.68,
+"end": 20.56
+},
+{
+"text": "Então",
+"type": "word",
+"start": 20.72,
+"end": 20.96
+},
+{
+"text": "o",
+"type": "word",
+"start": 21.0,
+"end": 21.04
+},
+{
+"text": "vidro",
+"type": "word",
+"start": 21.12,
+"end": 21.36
+},
+{
+"text": "vai",
+"type": "word",
+"start": 21.4,
+"end": 21.52
+},
+{
+"text": "ao",
+"type": "word",
+"start": 21.6,
+"end": 21.68
+},
+{
+"text": "forno",
+"type": "word",
+"start": 21.76,
+"end": 22.0
+},
+{
+"text": "a",
+"type": "word",
+"start": 22.08,
+"end": 22.16
+},
+{
+"text": "seiscentos",
+"type": "word",
+"start": 22.2,
+"end": 22.72
+},
+{
+"text": "e",
+"type": "word",
+"start": 22.8,
+"end": 22.88
+},
+{
+"text": "vinte",
+"type": "word",
+"start": 22.933,
+"end": 23.04
+},
+{
+"text": "graus",
+"type": "word",
+"start": 23.12,
+"end": 23.52
+},
+{
+"text": "e",
+"type": "word",
+"start": 23.6,
+"end": 23.68
+},
+{
+"text": "esfria",
+"type": "word",
+"start": 23.76,
+"end": 24.08
+},
+{
+"text": "de",
+"type": "word",
+"start": 24.12,
+"end": 24.16
+},
+{
+"text": "repente",
+"type": "word",
+"start": 24.24,
+"end": 24.72
+},
+{
+"text": "com",
+"type": "word",
+"start": 24.8,
+"end": 24.88
+},
+{
+"text": "jatos",
+"type": "word",
+"start": 24.96,
+"end": 25.28
+},
+{
+"text": "de",
+"type": "word",
+"start": 25.36,
+"end": 25.44
+},
+{
+"text": "ar.",
+"type": "word",
+"start": 25.52,
+"end": 25.68
+},
+{
+"text": "A",
+"type": "word",
+"start": 25.92,
+"end": 26.0
+},
+{
+"text": "casca",
+"type": "word",
+"start": 26.08,
+"end": 26.32
+},
+{
+"text": "fica",
+"type": "word",
+"start": 26.4,
+"end": 26.56
+},
+{
+"text": "apertada",
+"type": "word",
+"start": 26.64,
+"end": 27.12
+},
+{
+"text": "e",
+"type": "word",
+"start": 27.28,
+"end": 27.333
+},
+{
+"text": "ele",
+"type": "word",
+"start": 27.387,
+"end": 27.44
+},
+{
+"text": "aguenta",
+"type": "word",
+"start": 27.48,
+"end": 27.76
+},
+{
+"text": "quatro",
+"type": "word",
+"start": 27.92,
+"end": 28.24
+},
+{
+"text": "vezes",
+"type": "word",
+"start": 28.32,
+"end": 28.56
+},
+{
+"text": "mais.",
+"type": "word",
+"start": 28.64,
+"end": 29.16
+},
+{
+"text": "Mas",
+"type": "word",
+"start": 29.28,
+"end": 29.44
+},
+{
+"text": "quando",
+"type": "word",
+"start": 29.48,
+"end": 29.68
+},
+{
+"text": "quebra,",
+"type": "word",
+"start": 29.76,
+"end": 30.24
+},
+{
+"text": "vira",
+"type": "word",
+"start": 30.28,
+"end": 30.48
+},
+{
+"text": "caquinhos",
+"type": "word",
+"start": 30.6,
+"end": 31.04
+},
+{
+"text": "de",
+"type": "word",
+"start": 31.08,
+"end": 31.12
+},
+{
+"text": "uma",
+"type": "word",
+"start": 31.2,
+"end": 31.28
+},
+{
+"text": "vez.",
+"type": "word",
+"start": 31.36,
+"end": 31.84
+},
+{
+"text": "Reprovado.",
+"type": "word",
+"start": 32.0,
+"end": 32.88
+},
+{
+"text": "Então",
+"type": "word",
+"start": 33.04,
+"end": 33.28
+},
+{
+"text": "colam",
+"type": "word",
+"start": 33.36,
+"end": 33.68
+},
+{
+"text": "várias",
+"type": "word",
+"start": 33.72,
+"end": 34.0
+},
+{
+"text": "placas",
+"type": "word",
+"start": 34.08,
+"end": 34.48
+},
+{
+"text": "com",
+"type": "word",
+"start": 34.52,
+"end": 34.56
+},
+{
+"text": "plástico",
+"type": "word",
+"start": 34.72,
+"end": 35.12
+},
+{
+"text": "no",
+"type": "word",
+"start": 35.2,
+"end": 35.28
+},
+{
+"text": "meio.",
+"type": "word",
+"start": 35.36,
+"end": 35.84
+},
+{
+"text": "Se",
+"type": "word",
+"start": 35.92,
+"end": 36.0
+},
+{
+"text": "uma",
+"type": "word",
+"start": 36.08,
+"end": 36.16
+},
+{
+"text": "quebra,",
+"type": "word",
+"start": 36.24,
+"end": 36.72
+},
+{
+"text": "as",
+"type": "word",
+"start": 36.8,
+"end": 36.88
+},
+{
+"text": "outras",
+"type": "word",
+"start": 36.92,
+"end": 37.12
+},
+{
+"text": "seguram.",
+"type": "word",
+"start": 37.2,
+"end": 37.84
+},
+{
+"text": "Por",
+"type": "word",
+"start": 37.92,
+"end": 38.0
+},
+{
+"text": "último:",
+"type": "word",
+"start": 38.04,
+"end": 38.64
+},
+{
+"text": "muita",
+"type": "word",
+"start": 38.68,
+"end": 38.96
+},
+{
+"text": "gente",
+"type": "word",
+"start": 39.0,
+"end": 39.2
+},
+{
+"text": "andando",
+"type": "word",
+"start": 39.28,
+"end": 39.6
+},
+{
+"text": "faz",
+"type": "word",
+"start": 39.68,
+"end": 39.92
+},
+{
+"text": "tudo",
+"type": "word",
+"start": 40.0,
+"end": 40.16
+},
+{
+"text": "balançar.",
+"type": "word",
+"start": 40.24,
+"end": 41.04
+},
+{
+"text": "Lá",
+"type": "word",
+"start": 41.08,
+"end": 41.2
+},
+{
+"text": "dentro,",
+"type": "word",
+"start": 41.28,
+"end": 41.68
+},
+{
+"text": "blocos",
+"type": "word",
+"start": 41.72,
+"end": 42.08
+},
+{
+"text": "pesados",
+"type": "word",
+"start": 42.24,
+"end": 42.56
+},
+{
+"text": "em",
+"type": "word",
+"start": 42.64,
+"end": 42.72
+},
+{
+"text": "molas",
+"type": "word",
+"start": 42.8,
+"end": 43.12
+},
+{
+"text": "balançam",
+"type": "word",
+"start": 43.2,
+"end": 43.68
+},
+{
+"text": "ao",
+"type": "word",
+"start": 43.76,
+"end": 43.84
+},
+{
+"text": "contrário.",
+"type": "word",
+"start": 44.0,
+"end": 44.72
+},
+{
+"text": "No",
+"type": "word",
+"start": 44.76,
+"end": 44.8
+},
+{
+"text": "Grand",
+"type": "word",
+"start": 44.88,
+"end": 45.04
+},
+{
+"text": "Canyon",
+"type": "word",
+"start": 45.12,
+"end": 45.52
+},
+{
+"text": "são",
+"type": "word",
+"start": 45.64,
+"end": 45.76
+},
+{
+"text": "três,",
+"type": "word",
+"start": 45.84,
+"end": 46.32
+},
+{
+"text": "de",
+"type": "word",
+"start": 46.44,
+"end": 46.56
+},
+{
+"text": "doze",
+"type": "word",
+"start": 46.64,
+"end": 46.8
+},
+{
+"text": "toneladas",
+"type": "word",
+"start": 46.88,
+"end": 47.44
+},
+{
+"text": "cada.",
+"type": "word",
+"start": 47.52,
+"end": 48.16
+},
+{
+"text": "Aprovado!",
+"type": "word",
+"start": 48.2,
+"end": 49.2
+},
+{
+"text": "E",
+"type": "word",
+"start": 49.24,
+"end": 49.28
+},
+{
+"text": "você:",
+"type": "word",
+"start": 49.36,
+"end": 50.0
+},
+{
+"text": "ia",
+"type": "word",
+"start": 50.04,
+"end": 50.08
+},
+{
+"text": "olhar",
+"type": "word",
+"start": 50.16,
+"end": 50.32
+},
+{
+"text": "pra",
+"type": "word",
+"start": 50.4,
+"end": 50.48
+},
+{
+"text": "baixo?",
+"type": "word",
+"start": 50.56,
+"end": 51.04
+},
+{
+"text": "Comenta",
+"type": "word",
+"start": 51.12,
+"end": 51.44
+},
+{
+"text": "aí.",
+"type": "word",
+"start": 51.48,
+"end": 51.84
+}
+]
+}

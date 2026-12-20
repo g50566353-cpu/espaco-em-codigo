@@ -1,0 +1,1410 @@
+{
+ "titulo": "Como se faz um chão de vidro no ar",
+ "total": 53.08,
+ "linhas": [
+  {
+   "id": "A1",
+   "texto": "Esse chão de vidro fica a trezentos e sessenta metros do rio lá embaixo.",
+   "t0": 0.25,
+   "t1": 4.31,
+   "dur": 4.06,
+   "pausa": 0.12,
+   "arquivo": "voz_final/A1.wav",
+   "pedacos": [
+    {
+     "texto": "Esse chão de vidro",
+     "bruto": "Esse chão de vidro",
+     "ouro": [],
+     "ver": [
+      "mirante"
+     ],
+     "t0": 0.25,
+     "t1": 1.21,
+     "palavras": [
+      {
+       "t": "Esse",
+       "t0": 0.25,
+       "t1": 0.49
+      },
+      {
+       "t": "chão",
+       "t0": 0.53,
+       "t1": 0.65
+      },
+      {
+       "t": "de",
+       "t0": 0.73,
+       "t1": 0.81
+      },
+      {
+       "t": "vidro",
+       "t0": 0.89,
+       "t1": 1.21
+      }
+     ]
+    },
+    {
+     "texto": "fica a trezentos e sessenta metros",
+     "bruto": "fica a *trezentos e sessenta* metros",
+     "ouro": [
+      "trezentos e sessenta"
+     ],
+     "ver": [
+      "altura",
+      "mirante"
+     ],
+     "t0": 1.25,
+     "t1": 3.05,
+     "palavras": [
+      {
+       "t": "fica",
+       "t0": 1.25,
+       "t1": 1.45
+      },
+      {
+       "t": "a",
+       "t0": 1.477,
+       "t1": 1.503
+      },
+      {
+       "t": "trezentos",
+       "t0": 1.53,
+       "t1": 2.09
+      },
+      {
+       "t": "e",
+       "t0": 2.13,
+       "t1": 2.17
+      },
+      {
+       "t": "sessenta",
+       "t0": 2.25,
+       "t1": 2.57
+      },
+      {
+       "t": "metros",
+       "t0": 2.73,
+       "t1": 3.05
+      }
+     ]
+    },
+    {
+     "texto": "do rio lá embaixo.",
+     "bruto": "do rio lá embaixo.",
+     "ouro": [],
+     "ver": [
+      "rio"
+     ],
+     "t0": 3.13,
+     "t1": 4.25,
+     "palavras": [
+      {
+       "t": "do",
+       "t0": 3.13,
+       "t1": 3.21
+      },
+      {
+       "t": "rio",
+       "t0": 3.29,
+       "t1": 3.45
+      },
+      {
+       "t": "lá",
+       "t0": 3.49,
+       "t1": 3.53
+      },
+      {
+       "t": "embaixo.",
+       "t0": 3.61,
+       "t1": 4.25
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "texto": "Bora construir um?",
+   "t0": 4.43,
+   "t1": 5.33,
+   "dur": 0.9,
+   "pausa": 0.12,
+   "arquivo": "voz_final/A2.wav",
+   "pedacos": [
+    {
+     "texto": "Bora construir um?",
+     "bruto": "Bora construir um?",
+     "ouro": [],
+     "ver": [
+      "taina"
+     ],
+     "t0": 4.47,
+     "t1": 5.27,
+     "palavras": [
+      {
+       "t": "Bora",
+       "t0": 4.47,
+       "t1": 4.63
+      },
+      {
+       "t": "construir",
+       "t0": 4.71,
+       "t1": 5.03
+      },
+      {
+       "t": "um?",
+       "t0": 5.11,
+       "t1": 5.27
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "texto": "Ele avança trinta e cinco metros para fora do penhasco.",
+   "t0": 5.45,
+   "t1": 8.55,
+   "dur": 3.1,
+   "pausa": 0.12,
+   "arquivo": "voz_final/B1.wav",
+   "pedacos": [
+    {
+     "texto": "Ele avança trinta e cinco metros",
+     "bruto": "Ele avança *trinta e cinco* metros",
+     "ouro": [
+      "trinta e cinco"
+     ],
+     "ver": [
+      "viga"
+     ],
+     "t0": 5.49,
+     "t1": 7.17,
+     "palavras": [
+      {
+       "t": "Ele",
+       "t0": 5.49,
+       "t1": 5.65
+      },
+      {
+       "t": "avança",
+       "t0": 5.77,
+       "t1": 6.05
+      },
+      {
+       "t": "trinta",
+       "t0": 6.13,
+       "t1": 6.37
+      },
+      {
+       "t": "e",
+       "t0": 6.45,
+       "t1": 6.53
+      },
+      {
+       "t": "cinco",
+       "t0": 6.57,
+       "t1": 6.69
+      },
+      {
+       "t": "metros",
+       "t0": 6.85,
+       "t1": 7.17
+      }
+     ]
+    },
+    {
+     "texto": "para fora do penhasco.",
+     "bruto": "para fora do penhasco.",
+     "ouro": [],
+     "ver": [
+      "viga",
+      "penhasco"
+     ],
+     "t0": 7.25,
+     "t1": 8.49,
+     "palavras": [
+      {
+       "t": "para",
+       "t0": 7.25,
+       "t1": 7.33
+      },
+      {
+       "t": "fora",
+       "t0": 7.49,
+       "t1": 7.69
+      },
+      {
+       "t": "do",
+       "t0": 7.73,
+       "t1": 7.77
+      },
+      {
+       "t": "penhasco.",
+       "t0": 7.81,
+       "t1": 8.49
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "texto": "Uma viga solta assim tomba na hora. Reprovado.",
+   "t0": 8.67,
+   "t1": 11.89,
+   "dur": 3.22,
+   "pausa": 0.12,
+   "arquivo": "voz_final/B2.wav",
+   "pedacos": [
+    {
+     "texto": "Uma viga solta assim",
+     "bruto": "Uma viga solta assim",
+     "ouro": [],
+     "ver": [
+      "viga"
+     ],
+     "t0": 8.71,
+     "t1": 9.83,
+     "palavras": [
+      {
+       "t": "Uma",
+       "t0": 8.71,
+       "t1": 8.87
+      },
+      {
+       "t": "viga",
+       "t0": 8.91,
+       "t1": 9.11
+      },
+      {
+       "t": "solta",
+       "t0": 9.27,
+       "t1": 9.51
+      },
+      {
+       "t": "assim",
+       "t0": 9.63,
+       "t1": 9.83
+      }
+     ]
+    },
+    {
+     "texto": "tomba na hora.",
+     "bruto": "tomba na hora.",
+     "ouro": [],
+     "ver": [
+      "viga"
+     ],
+     "t0": 9.91,
+     "t1": 10.79,
+     "palavras": [
+      {
+       "t": "tomba",
+       "t0": 9.91,
+       "t1": 10.15
+      },
+      {
+       "t": "na",
+       "t0": 10.23,
+       "t1": 10.31
+      },
+      {
+       "t": "hora.",
+       "t0": 10.39,
+       "t1": 10.79
+      }
+     ]
+    },
+    {
+     "texto": "Reprovado.",
+     "bruto": "*Reprovado*.",
+     "ouro": [
+      "Reprovado"
+     ],
+     "ver": [
+      "carimbo"
+     ],
+     "t0": 10.95,
+     "t1": 11.83,
+     "palavras": [
+      {
+       "t": "Reprovado.",
+       "t0": 10.95,
+       "t1": 11.83
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B3",
+   "texto": "Então a parte de trás fica presa dentro da rocha, com barras de aço e concreto.",
+   "t0": 12.01,
+   "t1": 16.51,
+   "dur": 4.5,
+   "pausa": 0.12,
+   "arquivo": "voz_final/B3.wav",
+   "pedacos": [
+    {
+     "texto": "Então a parte de trás",
+     "bruto": "Então a parte de trás",
+     "ouro": [],
+     "ver": [
+      "viga"
+     ],
+     "t0": 12.05,
+     "t1": 13.17,
+     "palavras": [
+      {
+       "t": "Então",
+       "t0": 12.05,
+       "t1": 12.29
+      },
+      {
+       "t": "a",
+       "t0": 12.33,
+       "t1": 12.37
+      },
+      {
+       "t": "parte",
+       "t0": 12.45,
+       "t1": 12.65
+      },
+      {
+       "t": "de",
+       "t0": 12.69,
+       "t1": 12.77
+      },
+      {
+       "t": "trás",
+       "t0": 12.85,
+       "t1": 13.17
+      }
+     ]
+    },
+    {
+     "texto": "fica presa dentro da rocha,",
+     "bruto": "fica presa dentro da *rocha*,",
+     "ouro": [
+      "rocha"
+     ],
+     "ver": [
+      "ancora",
+      "rocha"
+     ],
+     "t0": 13.21,
+     "t1": 14.77,
+     "palavras": [
+      {
+       "t": "fica",
+       "t0": 13.21,
+       "t1": 13.41
+      },
+      {
+       "t": "presa",
+       "t0": 13.49,
+       "t1": 13.73
+      },
+      {
+       "t": "dentro",
+       "t0": 13.81,
+       "t1": 14.13
+      },
+      {
+       "t": "da",
+       "t0": 14.21,
+       "t1": 14.29
+      },
+      {
+       "t": "rocha,",
+       "t0": 14.37,
+       "t1": 14.77
+      }
+     ]
+    },
+    {
+     "texto": "com barras de aço e concreto.",
+     "bruto": "com barras de aço e concreto.",
+     "ouro": [],
+     "ver": [
+      "ancora"
+     ],
+     "t0": 14.81,
+     "t1": 16.45,
+     "palavras": [
+      {
+       "t": "com",
+       "t0": 14.81,
+       "t1": 14.85
+      },
+      {
+       "t": "barras",
+       "t0": 14.93,
+       "t1": 15.25
+      },
+      {
+       "t": "de",
+       "t0": 15.33,
+       "t1": 15.41
+      },
+      {
+       "t": "aço",
+       "t0": 15.45,
+       "t1": 15.65
+      },
+      {
+       "t": "e",
+       "t0": 15.69,
+       "t1": 15.73
+      },
+      {
+       "t": "concreto.",
+       "t0": 15.81,
+       "t1": 16.45
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "texto": "Agora o chão. Vidro de janela estoura com uma pessoa. Reprovado.",
+   "t0": 16.63,
+   "t1": 21.05,
+   "dur": 4.42,
+   "pausa": 0.12,
+   "arquivo": "voz_final/C1.wav",
+   "pedacos": [
+    {
+     "texto": "Agora o chão.",
+     "bruto": "Agora o chão.",
+     "ouro": [],
+     "ver": [
+      "vidro"
+     ],
+     "t0": 16.67,
+     "t1": 17.51,
+     "palavras": [
+      {
+       "t": "Agora",
+       "t0": 16.67,
+       "t1": 16.937
+      },
+      {
+       "t": "o",
+       "t0": 16.963,
+       "t1": 16.99
+      },
+      {
+       "t": "chão.",
+       "t0": 17.07,
+       "t1": 17.51
+      }
+     ]
+    },
+    {
+     "texto": "Vidro de janela",
+     "bruto": "Vidro de janela",
+     "ouro": [],
+     "ver": [
+      "vidro"
+     ],
+     "t0": 17.71,
+     "t1": 18.51,
+     "palavras": [
+      {
+       "t": "Vidro",
+       "t0": 17.71,
+       "t1": 17.95
+      },
+      {
+       "t": "de",
+       "t0": 18.03,
+       "t1": 18.07
+      },
+      {
+       "t": "janela",
+       "t0": 18.11,
+       "t1": 18.51
+      }
+     ]
+    },
+    {
+     "texto": "estoura com uma pessoa.",
+     "bruto": "*estoura* com uma pessoa.",
+     "ouro": [
+      "estoura"
+     ],
+     "ver": [
+      "vidro",
+      "mascote"
+     ],
+     "t0": 18.67,
+     "t1": 19.95,
+     "palavras": [
+      {
+       "t": "estoura",
+       "t0": 18.67,
+       "t1": 19.03
+      },
+      {
+       "t": "com",
+       "t0": 19.07,
+       "t1": 19.15
+      },
+      {
+       "t": "uma",
+       "t0": 19.23,
+       "t1": 19.31
+      },
+      {
+       "t": "pessoa.",
+       "t0": 19.39,
+       "t1": 19.95
+      }
+     ]
+    },
+    {
+     "texto": "Reprovado.",
+     "bruto": "*Reprovado*.",
+     "ouro": [
+      "Reprovado"
+     ],
+     "ver": [
+      "carimbo"
+     ],
+     "t0": 20.11,
+     "t1": 20.99,
+     "palavras": [
+      {
+       "t": "Reprovado.",
+       "t0": 20.11,
+       "t1": 20.99
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "texto": "Então o vidro vai ao forno a seiscentos e vinte graus e esfria de repente com jatos de ar.",
+   "t0": 21.17,
+   "t1": 26.23,
+   "dur": 5.06,
+   "pausa": 0.12,
+   "arquivo": "voz_final/C2.wav",
+   "pedacos": [
+    {
+     "texto": "Então o vidro vai ao forno",
+     "bruto": "Então o vidro vai ao forno",
+     "ouro": [],
+     "ver": [
+      "forno",
+      "vidro"
+     ],
+     "t0": 21.21,
+     "t1": 22.49,
+     "palavras": [
+      {
+       "t": "Então",
+       "t0": 21.21,
+       "t1": 21.45
+      },
+      {
+       "t": "o",
+       "t0": 21.49,
+       "t1": 21.53
+      },
+      {
+       "t": "vidro",
+       "t0": 21.61,
+       "t1": 21.85
+      },
+      {
+       "t": "vai",
+       "t0": 21.89,
+       "t1": 22.01
+      },
+      {
+       "t": "ao",
+       "t0": 22.09,
+       "t1": 22.17
+      },
+      {
+       "t": "forno",
+       "t0": 22.25,
+       "t1": 22.49
+      }
+     ]
+    },
+    {
+     "texto": "a seiscentos e vinte graus",
+     "bruto": "a *seiscentos e vinte* graus",
+     "ouro": [
+      "seiscentos e vinte"
+     ],
+     "ver": [
+      "forno",
+      "vidro"
+     ],
+     "t0": 22.57,
+     "t1": 24.01,
+     "palavras": [
+      {
+       "t": "a",
+       "t0": 22.57,
+       "t1": 22.65
+      },
+      {
+       "t": "seiscentos",
+       "t0": 22.69,
+       "t1": 23.21
+      },
+      {
+       "t": "e",
+       "t0": 23.29,
+       "t1": 23.37
+      },
+      {
+       "t": "vinte",
+       "t0": 23.423,
+       "t1": 23.53
+      },
+      {
+       "t": "graus",
+       "t0": 23.61,
+       "t1": 24.01
+      }
+     ]
+    },
+    {
+     "texto": "e esfria de repente com jatos de ar.",
+     "bruto": "e esfria de repente com jatos de ar.",
+     "ouro": [],
+     "ver": [
+      "ar",
+      "vidro"
+     ],
+     "t0": 24.09,
+     "t1": 26.17,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 24.09,
+       "t1": 24.17
+      },
+      {
+       "t": "esfria",
+       "t0": 24.25,
+       "t1": 24.57
+      },
+      {
+       "t": "de",
+       "t0": 24.61,
+       "t1": 24.65
+      },
+      {
+       "t": "repente",
+       "t0": 24.73,
+       "t1": 25.21
+      },
+      {
+       "t": "com",
+       "t0": 25.29,
+       "t1": 25.37
+      },
+      {
+       "t": "jatos",
+       "t0": 25.45,
+       "t1": 25.77
+      },
+      {
+       "t": "de",
+       "t0": 25.85,
+       "t1": 25.93
+      },
+      {
+       "t": "ar.",
+       "t0": 26.01,
+       "t1": 26.17
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "texto": "A casca fica apertada e ele aguenta quatro vezes mais.",
+   "t0": 26.35,
+   "t1": 29.69,
+   "dur": 3.34,
+   "pausa": 0.12,
+   "arquivo": "voz_final/C3.wav",
+   "pedacos": [
+    {
+     "texto": "A casca fica apertada",
+     "bruto": "A casca fica *apertada*",
+     "ouro": [
+      "apertada"
+     ],
+     "ver": [
+      "casca",
+      "vidro"
+     ],
+     "t0": 26.39,
+     "t1": 27.59,
+     "palavras": [
+      {
+       "t": "A",
+       "t0": 26.39,
+       "t1": 26.47
+      },
+      {
+       "t": "casca",
+       "t0": 26.55,
+       "t1": 26.79
+      },
+      {
+       "t": "fica",
+       "t0": 26.87,
+       "t1": 27.03
+      },
+      {
+       "t": "apertada",
+       "t0": 27.11,
+       "t1": 27.59
+      }
+     ]
+    },
+    {
+     "texto": "e ele aguenta quatro vezes mais.",
+     "bruto": "e ele aguenta *quatro vezes* mais.",
+     "ouro": [
+      "quatro vezes"
+     ],
+     "ver": [
+      "vidro"
+     ],
+     "t0": 27.75,
+     "t1": 29.63,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 27.75,
+       "t1": 27.803
+      },
+      {
+       "t": "ele",
+       "t0": 27.857,
+       "t1": 27.91
+      },
+      {
+       "t": "aguenta",
+       "t0": 27.95,
+       "t1": 28.23
+      },
+      {
+       "t": "quatro",
+       "t0": 28.39,
+       "t1": 28.71
+      },
+      {
+       "t": "vezes",
+       "t0": 28.79,
+       "t1": 29.03
+      },
+      {
+       "t": "mais.",
+       "t0": 29.11,
+       "t1": 29.63
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "texto": "Mas quando quebra, vira caquinhos de uma vez. Reprovado.",
+   "t0": 29.81,
+   "t1": 33.51,
+   "dur": 3.7,
+   "pausa": 0.12,
+   "arquivo": "voz_final/C4.wav",
+   "pedacos": [
+    {
+     "texto": "Mas quando quebra,",
+     "bruto": "Mas quando quebra,",
+     "ouro": [],
+     "ver": [
+      "vidro"
+     ],
+     "t0": 29.85,
+     "t1": 30.81,
+     "palavras": [
+      {
+       "t": "Mas",
+       "t0": 29.85,
+       "t1": 30.01
+      },
+      {
+       "t": "quando",
+       "t0": 30.05,
+       "t1": 30.25
+      },
+      {
+       "t": "quebra,",
+       "t0": 30.33,
+       "t1": 30.81
+      }
+     ]
+    },
+    {
+     "texto": "vira caquinhos de uma vez.",
+     "bruto": "vira *caquinhos* de uma vez.",
+     "ouro": [
+      "caquinhos"
+     ],
+     "ver": [
+      "cacos"
+     ],
+     "t0": 30.85,
+     "t1": 32.41,
+     "palavras": [
+      {
+       "t": "vira",
+       "t0": 30.85,
+       "t1": 31.05
+      },
+      {
+       "t": "caquinhos",
+       "t0": 31.17,
+       "t1": 31.61
+      },
+      {
+       "t": "de",
+       "t0": 31.65,
+       "t1": 31.69
+      },
+      {
+       "t": "uma",
+       "t0": 31.77,
+       "t1": 31.85
+      },
+      {
+       "t": "vez.",
+       "t0": 31.93,
+       "t1": 32.41
+      }
+     ]
+    },
+    {
+     "texto": "Reprovado.",
+     "bruto": "*Reprovado*.",
+     "ouro": [
+      "Reprovado"
+     ],
+     "ver": [
+      "carimbo"
+     ],
+     "t0": 32.57,
+     "t1": 33.45,
+     "palavras": [
+      {
+       "t": "Reprovado.",
+       "t0": 32.57,
+       "t1": 33.45
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "texto": "Então colam várias placas com plástico no meio. Se uma quebra, as outras seguram.",
+   "t0": 33.63,
+   "t1": 38.53,
+   "dur": 4.9,
+   "pausa": 0.12,
+   "arquivo": "voz_final/D1.wav",
+   "pedacos": [
+    {
+     "texto": "Então colam várias placas",
+     "bruto": "Então colam várias placas",
+     "ouro": [],
+     "ver": [
+      "camadas"
+     ],
+     "t0": 33.67,
+     "t1": 35.11,
+     "palavras": [
+      {
+       "t": "Então",
+       "t0": 33.67,
+       "t1": 33.91
+      },
+      {
+       "t": "colam",
+       "t0": 33.99,
+       "t1": 34.31
+      },
+      {
+       "t": "várias",
+       "t0": 34.35,
+       "t1": 34.63
+      },
+      {
+       "t": "placas",
+       "t0": 34.71,
+       "t1": 35.11
+      }
+     ]
+    },
+    {
+     "texto": "com plástico no meio.",
+     "bruto": "com *plástico* no meio.",
+     "ouro": [
+      "plástico"
+     ],
+     "ver": [
+      "camadas",
+      "plastico"
+     ],
+     "t0": 35.15,
+     "t1": 36.47,
+     "palavras": [
+      {
+       "t": "com",
+       "t0": 35.15,
+       "t1": 35.19
+      },
+      {
+       "t": "plástico",
+       "t0": 35.35,
+       "t1": 35.75
+      },
+      {
+       "t": "no",
+       "t0": 35.83,
+       "t1": 35.91
+      },
+      {
+       "t": "meio.",
+       "t0": 35.99,
+       "t1": 36.47
+      }
+     ]
+    },
+    {
+     "texto": "Se uma quebra,",
+     "bruto": "Se uma quebra,",
+     "ouro": [],
+     "ver": [
+      "camadas"
+     ],
+     "t0": 36.55,
+     "t1": 37.35,
+     "palavras": [
+      {
+       "t": "Se",
+       "t0": 36.55,
+       "t1": 36.63
+      },
+      {
+       "t": "uma",
+       "t0": 36.71,
+       "t1": 36.79
+      },
+      {
+       "t": "quebra,",
+       "t0": 36.87,
+       "t1": 37.35
+      }
+     ]
+    },
+    {
+     "texto": "as outras seguram.",
+     "bruto": "as outras seguram.",
+     "ouro": [],
+     "ver": [
+      "camadas"
+     ],
+     "t0": 37.43,
+     "t1": 38.47,
+     "palavras": [
+      {
+       "t": "as",
+       "t0": 37.43,
+       "t1": 37.51
+      },
+      {
+       "t": "outras",
+       "t0": 37.55,
+       "t1": 37.75
+      },
+      {
+       "t": "seguram.",
+       "t0": 37.83,
+       "t1": 38.47
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D2",
+   "texto": "Por último: muita gente andando faz tudo balançar.",
+   "t0": 38.65,
+   "t1": 41.84,
+   "dur": 3.19,
+   "pausa": 0.12,
+   "arquivo": "voz_final/D2.wav",
+   "pedacos": [
+    {
+     "texto": "Por último: muita gente andando",
+     "bruto": "Por último: muita gente andando",
+     "ouro": [],
+     "ver": [
+      "gente",
+      "mirante"
+     ],
+     "t0": 38.69,
+     "t1": 40.37,
+     "palavras": [
+      {
+       "t": "Por",
+       "t0": 38.69,
+       "t1": 38.77
+      },
+      {
+       "t": "último:",
+       "t0": 38.81,
+       "t1": 39.41
+      },
+      {
+       "t": "muita",
+       "t0": 39.45,
+       "t1": 39.73
+      },
+      {
+       "t": "gente",
+       "t0": 39.77,
+       "t1": 39.97
+      },
+      {
+       "t": "andando",
+       "t0": 40.05,
+       "t1": 40.37
+      }
+     ]
+    },
+    {
+     "texto": "faz tudo balançar.",
+     "bruto": "faz tudo *balançar*.",
+     "ouro": [
+      "balançar"
+     ],
+     "ver": [
+      "balanco",
+      "mirante"
+     ],
+     "t0": 40.45,
+     "t1": 41.81,
+     "palavras": [
+      {
+       "t": "faz",
+       "t0": 40.45,
+       "t1": 40.69
+      },
+      {
+       "t": "tudo",
+       "t0": 40.77,
+       "t1": 40.93
+      },
+      {
+       "t": "balançar.",
+       "t0": 41.01,
+       "t1": 41.81
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D3",
+   "texto": "Lá dentro, blocos pesados em molas balançam ao contrário. No Grand Canyon são três, de doze toneladas cada.",
+   "t0": 41.96,
+   "t1": 49.11,
+   "dur": 7.15,
+   "pausa": 0.12,
+   "arquivo": "voz_final/D3.wav",
+   "pedacos": [
+    {
+     "texto": "Lá dentro, blocos pesados em molas",
+     "bruto": "Lá dentro, blocos pesados em molas",
+     "ouro": [],
+     "ver": [
+      "amortecedor"
+     ],
+     "t0": 42,
+     "t1": 44.04,
+     "palavras": [
+      {
+       "t": "Lá",
+       "t0": 42,
+       "t1": 42.12
+      },
+      {
+       "t": "dentro,",
+       "t0": 42.2,
+       "t1": 42.6
+      },
+      {
+       "t": "blocos",
+       "t0": 42.64,
+       "t1": 43
+      },
+      {
+       "t": "pesados",
+       "t0": 43.16,
+       "t1": 43.48
+      },
+      {
+       "t": "em",
+       "t0": 43.56,
+       "t1": 43.64
+      },
+      {
+       "t": "molas",
+       "t0": 43.72,
+       "t1": 44.04
+      }
+     ]
+    },
+    {
+     "texto": "balançam ao contrário.",
+     "bruto": "balançam ao *contrário*.",
+     "ouro": [
+      "contrário"
+     ],
+     "ver": [
+      "amortecedor",
+      "mirante"
+     ],
+     "t0": 44.12,
+     "t1": 45.64,
+     "palavras": [
+      {
+       "t": "balançam",
+       "t0": 44.12,
+       "t1": 44.6
+      },
+      {
+       "t": "ao",
+       "t0": 44.68,
+       "t1": 44.76
+      },
+      {
+       "t": "contrário.",
+       "t0": 44.92,
+       "t1": 45.64
+      }
+     ]
+    },
+    {
+     "texto": "No Grand Canyon são três,",
+     "bruto": "No Grand Canyon são três,",
+     "ouro": [],
+     "ver": [
+      "amortecedor"
+     ],
+     "t0": 45.68,
+     "t1": 47.24,
+     "palavras": [
+      {
+       "t": "No",
+       "t0": 45.68,
+       "t1": 45.72
+      },
+      {
+       "t": "Grand",
+       "t0": 45.8,
+       "t1": 45.96
+      },
+      {
+       "t": "Canyon",
+       "t0": 46.04,
+       "t1": 46.44
+      },
+      {
+       "t": "são",
+       "t0": 46.56,
+       "t1": 46.68
+      },
+      {
+       "t": "três,",
+       "t0": 46.76,
+       "t1": 47.24
+      }
+     ]
+    },
+    {
+     "texto": "de doze toneladas cada.",
+     "bruto": "de *doze toneladas* cada.",
+     "ouro": [
+      "doze toneladas"
+     ],
+     "ver": [
+      "amortecedor"
+     ],
+     "t0": 47.36,
+     "t1": 49.08,
+     "palavras": [
+      {
+       "t": "de",
+       "t0": 47.36,
+       "t1": 47.48
+      },
+      {
+       "t": "doze",
+       "t0": 47.56,
+       "t1": 47.72
+      },
+      {
+       "t": "toneladas",
+       "t0": 47.8,
+       "t1": 48.36
+      },
+      {
+       "t": "cada.",
+       "t0": 48.44,
+       "t1": 49.08
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E1",
+   "texto": "Aprovado!",
+   "t0": 49.23,
+   "t1": 50.3,
+   "dur": 1.07,
+   "pausa": 0.12,
+   "arquivo": "voz_final/E1.wav",
+   "pedacos": [
+    {
+     "texto": "Aprovado!",
+     "bruto": "*Aprovado!*",
+     "ouro": [
+      "Aprovado!"
+     ],
+     "ver": [
+      "carimbo",
+      "mirante"
+     ],
+     "t0": 49.27,
+     "t1": 50.27,
+     "palavras": [
+      {
+       "t": "Aprovado!",
+       "t0": 49.27,
+       "t1": 50.27
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q1",
+   "texto": "E você: ia olhar pra baixo? Comenta aí.",
+   "t0": 50.42,
+   "t1": 52.98,
+   "dur": 2.56,
+   "pausa": 0.1,
+   "arquivo": "voz_final/Q1.wav",
+   "pedacos": [
+    {
+     "texto": "E você:",
+     "bruto": "E você:",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 50.46,
+     "t1": 51.22,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 50.46,
+       "t1": 50.5
+      },
+      {
+       "t": "você:",
+       "t0": 50.58,
+       "t1": 51.22
+      }
+     ]
+    },
+    {
+     "texto": "ia olhar pra baixo?",
+     "bruto": "ia olhar pra *baixo*?",
+     "ouro": [
+      "baixo"
+     ],
+     "ver": [
+      "mascote",
+      "vale"
+     ],
+     "t0": 51.26,
+     "t1": 52.26,
+     "palavras": [
+      {
+       "t": "ia",
+       "t0": 51.26,
+       "t1": 51.3
+      },
+      {
+       "t": "olhar",
+       "t0": 51.38,
+       "t1": 51.54
+      },
+      {
+       "t": "pra",
+       "t0": 51.62,
+       "t1": 51.7
+      },
+      {
+       "t": "baixo?",
+       "t0": 51.78,
+       "t1": 52.26
+      }
+     ]
+    },
+    {
+     "texto": "Comenta aí.",
+     "bruto": "Comenta aí.",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 52.34,
+     "t1": 53.06,
+     "palavras": [
+      {
+       "t": "Comenta",
+       "t0": 52.34,
+       "t1": 52.66
+      },
+      {
+       "t": "aí.",
+       "t0": 52.7,
+       "t1": 53.06
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "voz": "final"
+}

@@ -1,0 +1,30 @@
+{
+ "titulo": "Como se faz um chão de vidro no ar",
+ "pergunta_mae": "Como um chão de vidro fica de pé a trezentos e sessenta metros do rio?",
+ "perfil": "@Procureiea",
+ "fontes": [
+  "Skyglass Canela (Serra Gaúcha, RS): plataforma de aço e vidro com 35 m suspensos sobre o Vale da Ferradura, a cerca de 360 m acima do Rio Caí. Melhores Destinos e TNH1 (divulgação do parque; as fontes variam entre 300 e 360 m).",
+  "Vidro temperado: aquecido a cerca de 620 °C e esfriado de repente com jatos de ar; a superfície fica em compressão e o miolo em tração, e o vidro fica cerca de quatro vezes mais resistente que o comum. Wikipedia, 'Tempered glass'; Scientific American, 'How is tempered glass made?'. Quando quebra, vira pedacinhos de uma vez.",
+  "Vidro laminado: placas coladas com camadas de plástico entre elas; se uma placa quebra, as outras seguram. O Grand Canyon Skywalk usa vidro laminado com camada SentryGlas. Wikipedia, 'Grand Canyon Skywalk'.",
+  "Amortecedores de massa sintonizada: o Grand Canyon Skywalk tem três, de 12 toneladas cada, escondidos dentro das vigas. Motioneering, 'Grand Canyon West Skywalk'; Wikipedia, 'Grand Canyon Skywalk'.",
+  "A maquete é ilustrativa e não está em escala: o penhasco, a viga e os amortecedores são simplificados; os personagens vêm do pacote Vila Coral do canal."
+ ],
+ "voz_guia": { "mac": "Luciana", "taxa": 190 },
+ "voz_final": { "servico": "elevenlabs", "id": "hzcQtaL2e6Qrqg03np6e", "modelo": "eleven_v4" },
+ "falas": [
+  { "id": "A1", "pausa": 0.12, "pedacos": ["Esse chão de vidro|mirante", "fica a *trezentos e sessenta* metros|altura,mirante", "do rio lá embaixo.|rio"] },
+  { "id": "A2", "pausa": 0.12, "pedacos": ["Bora construir um?|taina"] },
+  { "id": "B1", "pausa": 0.12, "pedacos": ["Ele avança *trinta e cinco* metros|viga", "para fora do penhasco.|viga,penhasco"] },
+  { "id": "B2", "pausa": 0.12, "pedacos": ["Uma viga solta assim|viga", "tomba na hora.|viga", "*Reprovado*.|carimbo"] },
+  { "id": "B3", "pausa": 0.12, "pedacos": ["Então a parte de trás|viga", "fica presa dentro da *rocha*,|ancora,rocha", "com barras de aço e concreto.|ancora"] },
+  { "id": "C1", "pausa": 0.12, "pedacos": ["Agora o chão.|vidro", "Vidro de janela|vidro", "*estoura* com uma pessoa.|vidro,mascote", "*Reprovado*.|carimbo"] },
+  { "id": "C2", "pausa": 0.12, "pedacos": ["Então o vidro vai ao forno|forno,vidro", "a *seiscentos e vinte* graus|forno,vidro", "e esfria de repente com jatos de ar.|ar,vidro"] },
+  { "id": "C3", "pausa": 0.12, "pedacos": ["A casca fica *apertada*|casca,vidro", "e ele aguenta *quatro vezes* mais.|vidro"] },
+  { "id": "C4", "pausa": 0.12, "pedacos": ["Mas quando quebra,|vidro", "vira *caquinhos* de uma vez.|cacos", "*Reprovado*.|carimbo"] },
+  { "id": "D1", "pausa": 0.12, "pedacos": ["Então colam várias placas|camadas", "com *plástico* no meio.|camadas,plastico", "Se uma quebra,|camadas", "as outras seguram.|camadas"] },
+  { "id": "D2", "pausa": 0.12, "pedacos": ["Por último: muita gente andando|gente,mirante", "faz tudo *balançar*.|balanco,mirante"] },
+  { "id": "D3", "pausa": 0.12, "pedacos": ["Lá dentro, blocos pesados em molas|amortecedor", "balançam ao *contrário*.|amortecedor,mirante", "No Grand Canyon são três,|amortecedor", "de *doze toneladas* cada.|amortecedor"] },
+  { "id": "E1", "pausa": 0.12, "pedacos": ["*Aprovado!*|carimbo,mirante"] },
+  { "id": "Q1", "pausa": 0.1, "pedacos": ["E você:|mascote", "ia olhar pra *baixo*?|mascote,vale", "Comenta aí.|mascote"] }
+ ]
+}

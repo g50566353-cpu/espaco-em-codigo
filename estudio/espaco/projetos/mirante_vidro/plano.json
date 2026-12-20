@@ -1,0 +1,1635 @@
+{
+ "titulo": "Como se faz um chão de vidro no ar",
+ "estilo": "vivo",
+ "poeira": false,
+ "cauda": 1.7,
+ "extra": "extra.js",
+ "objetos": {},
+ "planos": [
+  {
+   "de": "inicio",
+   "novo": "o mirante pronto, com gente em cima",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      16,
+      2,
+      0
+     ],
+     "az": 24,
+     "el": 12,
+     "dist": 64,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      16,
+      1,
+      0
+     ],
+     "az": 20,
+     "el": 26,
+     "dist": 62,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mirante"
+  },
+  {
+   "de": "A1.2",
+   "novo": "a linha dourada desce até o rio: 360 m",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      16,
+      1,
+      0
+     ],
+     "az": 20,
+     "el": 26,
+     "dist": 62,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      34,
+      -62,
+      0
+     ],
+     "az": 10,
+     "el": 3,
+     "dist": 250,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "altura"
+  },
+  {
+   "de": "A1.3",
+   "novo": "o rio lá embaixo",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      34,
+      -62,
+      0
+     ],
+     "az": 10,
+     "el": 3,
+     "dist": 250,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      30,
+      -110,
+      0
+     ],
+     "az": 14,
+     "el": 24,
+     "dist": 150,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "rio"
+  },
+  {
+   "de": "A2",
+   "novo": "o mirante some; a Tainá chega",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -4,
+      4,
+      -4
+     ],
+     "az": 28,
+     "el": 10,
+     "dist": 40,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -7,
+      2,
+      -7
+     ],
+     "az": 14,
+     "el": 8,
+     "dist": 26,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "taina"
+  },
+  {
+   "de": "B1",
+   "novo": "a viga sai da terra para o vazio",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -7,
+      2,
+      -7
+     ],
+     "az": 14,
+     "el": 8,
+     "dist": 26,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      6,
+      0,
+      0
+     ],
+     "az": 6,
+     "el": 14,
+     "dist": 82,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "viga"
+  },
+  {
+   "de": "B1.2",
+   "novo": "o penhasco embaixo da viga",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      6,
+      0,
+      0
+     ],
+     "az": 6,
+     "el": 14,
+     "dist": 82,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      4,
+      -14,
+      0
+     ],
+     "az": -8,
+     "el": 6,
+     "dist": 100,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "penhasco"
+  },
+  {
+   "de": "B2",
+   "novo": "a viga solta",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      4,
+      -14,
+      0
+     ],
+     "az": -8,
+     "el": 6,
+     "dist": 100,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      10,
+      0,
+      0
+     ],
+     "az": 12,
+     "el": 10,
+     "dist": 84,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "viga"
+  },
+  {
+   "de": "B2.2",
+   "novo": "a viga tomba",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      10,
+      0,
+      0
+     ],
+     "az": 12,
+     "el": 10,
+     "dist": 84,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      12,
+      -10,
+      0
+     ],
+     "az": 8,
+     "el": 4,
+     "dist": 96,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "viga"
+  },
+  {
+   "de": "B2.3",
+   "novo": "REPROVADO",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      12,
+      -10,
+      0
+     ],
+     "az": 8,
+     "el": 4,
+     "dist": 96,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      14,
+      4,
+      6
+     ],
+     "az": 0,
+     "el": 4,
+     "dist": 56,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "carimbo"
+  },
+  {
+   "de": "B3",
+   "novo": "a parte de trás da viga, na terra",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      14,
+      4,
+      6
+     ],
+     "az": 0,
+     "el": 4,
+     "dist": 56,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -12,
+      -2,
+      0
+     ],
+     "az": -10,
+     "el": 8,
+     "dist": 64,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "viga"
+  },
+  {
+   "de": "B3.2",
+   "novo": "a rocha fica transparente: as barras descem",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -12,
+      -2,
+      0
+     ],
+     "az": -10,
+     "el": 8,
+     "dist": 64,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -16,
+      -9,
+      3
+     ],
+     "az": -2,
+     "el": 4,
+     "dist": 72,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "ancora"
+  },
+  {
+   "de": "B3.3",
+   "novo": "o concreto enche os furos",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -16,
+      -9,
+      3
+     ],
+     "az": -2,
+     "el": 4,
+     "dist": 72,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -15,
+      -10,
+      3
+     ],
+     "az": 6,
+     "el": 2,
+     "dist": 66,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "ancora"
+  },
+  {
+   "de": "C1",
+   "novo": "as placas de vidro de janela",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -15,
+      -10,
+      3
+     ],
+     "az": 6,
+     "el": 2,
+     "dist": 66,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      10,
+      2,
+      0
+     ],
+     "az": 24,
+     "el": 22,
+     "dist": 48,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "vidro"
+  },
+  {
+   "de": "C1.2",
+   "novo": "o mascote vai pisar",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      10,
+      2,
+      0
+     ],
+     "az": 24,
+     "el": 22,
+     "dist": 48,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      2,
+      2.5,
+      0
+     ],
+     "az": 28,
+     "el": 18,
+     "dist": 32,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "vidro"
+  },
+  {
+   "de": "C1.3",
+   "novo": "a placa estoura",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      2,
+      2.5,
+      0
+     ],
+     "az": 28,
+     "el": 18,
+     "dist": 32,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      2,
+      1,
+      0
+     ],
+     "az": 18,
+     "el": 8,
+     "dist": 32,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "vidro"
+  },
+  {
+   "de": "C1.4",
+   "novo": "REPROVADO",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      2,
+      1,
+      0
+     ],
+     "az": 18,
+     "el": 8,
+     "dist": 32,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      6,
+      5,
+      6
+     ],
+     "az": 0,
+     "el": 5,
+     "dist": 46,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "carimbo"
+  },
+  {
+   "de": "C2",
+   "novo": "a placa entra no forno",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -26,
+      6,
+      0
+     ],
+     "az": 20,
+     "el": 14,
+     "dist": 50,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -30,
+      4,
+      0
+     ],
+     "az": 12,
+     "el": 10,
+     "dist": 42,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "forno"
+  },
+  {
+   "de": "C2.2",
+   "novo": "o forno a 620 graus",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -30,
+      4,
+      0
+     ],
+     "az": 12,
+     "el": 10,
+     "dist": 42,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -30,
+      7,
+      2
+     ],
+     "az": 0,
+     "el": 6,
+     "dist": 38,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "forno"
+  },
+  {
+   "de": "C2.3",
+   "novo": "os jatos de ar",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -30,
+      7,
+      2
+     ],
+     "az": 0,
+     "el": 6,
+     "dist": 38,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -18,
+      5,
+      0
+     ],
+     "az": -10,
+     "el": 8,
+     "dist": 34,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "ar"
+  },
+  {
+   "de": "C3",
+   "novo": "o corte: a casca apertada",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -18,
+      5,
+      0
+     ],
+     "az": -10,
+     "el": 8,
+     "dist": 34,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -16,
+      8,
+      6
+     ],
+     "az": 0,
+     "el": 4,
+     "dist": 32,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "casca"
+  },
+  {
+   "de": "C3.2",
+   "novo": "quatro vezes mais forte",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -16,
+      8,
+      6
+     ],
+     "az": 0,
+     "el": 4,
+     "dist": 32,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -16,
+      9.5,
+      6
+     ],
+     "az": 6,
+     "el": 4,
+     "dist": 34,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "vidro"
+  },
+  {
+   "de": "C4",
+   "novo": "a placa temperada na viga racha",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -16,
+      9.5,
+      6
+     ],
+     "az": 6,
+     "el": 4,
+     "dist": 34,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      2.5,
+      2,
+      0
+     ],
+     "az": 30,
+     "el": 40,
+     "dist": 26,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "vidro"
+  },
+  {
+   "de": "C4.2",
+   "novo": "vira caquinhos",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      2.5,
+      2,
+      0
+     ],
+     "az": 30,
+     "el": 40,
+     "dist": 26,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      3,
+      -2,
+      0
+     ],
+     "az": 12,
+     "el": 8,
+     "dist": 34,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "cacos"
+  },
+  {
+   "de": "C4.3",
+   "novo": "REPROVADO",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      3,
+      -2,
+      0
+     ],
+     "az": 12,
+     "el": 8,
+     "dist": 34,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      5,
+      5,
+      6
+     ],
+     "az": 0,
+     "el": 5,
+     "dist": 46,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "carimbo"
+  },
+  {
+   "de": "D1",
+   "novo": "as camadas de vidro e plástico",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      5,
+      5,
+      6
+     ],
+     "az": 0,
+     "el": 5,
+     "dist": 46,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      2.5,
+      5,
+      0
+     ],
+     "az": 24,
+     "el": 14,
+     "dist": 30,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "camadas"
+  },
+  {
+   "de": "D1.2",
+   "novo": "elas se juntam",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      2.5,
+      5,
+      0
+     ],
+     "az": 24,
+     "el": 14,
+     "dist": 30,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      2.5,
+      3,
+      0
+     ],
+     "az": 8,
+     "el": 6,
+     "dist": 24,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "plastico"
+  },
+  {
+   "de": "D1.3",
+   "novo": "a de cima racha",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      2.5,
+      3,
+      0
+     ],
+     "az": 8,
+     "el": 6,
+     "dist": 24,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      2.5,
+      3,
+      0
+     ],
+     "az": 28,
+     "el": 30,
+     "dist": 26,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "camadas"
+  },
+  {
+   "de": "D1.4",
+   "novo": "o mascote sobe e ela segura",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      2.5,
+      3,
+      0
+     ],
+     "az": 28,
+     "el": 30,
+     "dist": 26,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      1,
+      3,
+      0
+     ],
+     "az": 20,
+     "el": 12,
+     "dist": 30,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "camadas"
+  },
+  {
+   "de": "D2",
+   "novo": "gente andando no mirante",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1,
+      3,
+      0
+     ],
+     "az": 20,
+     "el": 12,
+     "dist": 30,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      16,
+      3,
+      0
+     ],
+     "az": 24,
+     "el": 16,
+     "dist": 64,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "gente"
+  },
+  {
+   "de": "D2.2",
+   "novo": "tudo balança",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      16,
+      3,
+      0
+     ],
+     "az": 24,
+     "el": 16,
+     "dist": 64,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      20,
+      -2,
+      0
+     ],
+     "az": 10,
+     "el": 4,
+     "dist": 76,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "balanco"
+  },
+  {
+   "de": "D3",
+   "novo": "os blocos nas molas embaixo da ponta",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      20,
+      -2,
+      0
+     ],
+     "az": 10,
+     "el": 4,
+     "dist": 76,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      28,
+      -5,
+      0
+     ],
+     "az": 12,
+     "el": -4,
+     "dist": 40,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "amortecedor"
+  },
+  {
+   "de": "D3.2",
+   "novo": "balançam ao contrário",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      28,
+      -5,
+      0
+     ],
+     "az": 12,
+     "el": -4,
+     "dist": 40,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      28,
+      -4,
+      0
+     ],
+     "az": -6,
+     "el": 0,
+     "dist": 38,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "amortecedor"
+  },
+  {
+   "de": "D3.3",
+   "novo": "três no Grand Canyon",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      28,
+      -4,
+      0
+     ],
+     "az": -6,
+     "el": 0,
+     "dist": 38,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      28,
+      -6,
+      0
+     ],
+     "az": 14,
+     "el": 4,
+     "dist": 46,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "amortecedor"
+  },
+  {
+   "de": "D3.4",
+   "novo": "doze toneladas cada",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      28,
+      -6,
+      0
+     ],
+     "az": 14,
+     "el": 4,
+     "dist": 46,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      28,
+      -9,
+      4
+     ],
+     "az": 0,
+     "el": 2,
+     "dist": 48,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "amortecedor"
+  },
+  {
+   "de": "E1",
+   "novo": "APROVADO",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      20,
+      4,
+      0
+     ],
+     "az": 18,
+     "el": 14,
+     "dist": 92,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      18,
+      4,
+      0
+     ],
+     "az": 14,
+     "el": 12,
+     "dist": 84,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "carimbo"
+  },
+  {
+   "de": "Q1",
+   "novo": "o mascote na ponta",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      28,
+      4,
+      0
+     ],
+     "az": 24,
+     "el": 16,
+     "dist": 24,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      30,
+      3.5,
+      0
+     ],
+     "az": 16,
+     "el": 12,
+     "dist": 17,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "Q1.2",
+   "novo": "olhando para baixo, pelo vidro",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      30,
+      2,
+      0
+     ],
+     "az": 20,
+     "el": 72,
+     "dist": 32,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      30,
+      2,
+      0
+     ],
+     "az": 20,
+     "el": 82,
+     "dist": 34,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "Q1.3",
+   "novo": "ele acena",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      30,
+      4,
+      0
+     ],
+     "az": 14,
+     "el": 10,
+     "dist": 20,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      30,
+      4,
+      0
+     ],
+     "az": 4,
+     "el": 8,
+     "dist": 17,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  }
+ ],
+ "eventos": [
+  {
+   "tipo": "som",
+   "em": "A1:trezentos",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "A2:construir",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "B1:trinta",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "B2:tomba",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "B2:reprovado",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "B3:rocha",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "C1:estoura",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "C1:reprovado",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "C2:seiscentos",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "C3:quatro",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "C4:caquinhos",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "C4:reprovado",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "D1:plastico",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "D2:balancar",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "D3:contrario",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "D3:doze",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "E1:aprovado",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:comenta",
+   "nota": "tique"
+  },
+  {
+   "tipo": "tremor",
+   "em": "B2:tomba",
+   "forca": 0.003,
+   "dur": 0.3
+  },
+  {
+   "tipo": "tremor",
+   "em": "C1:estoura",
+   "forca": 0.003,
+   "dur": 0.25
+  },
+  {
+   "tipo": "tremor",
+   "em": "C4:caquinhos",
+   "forca": 0.003,
+   "dur": 0.25
+  },
+  {
+   "tipo": "tremor",
+   "nome": "mirante",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "altura",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "rio",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "taina",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "viga",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "penhasco",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "carimbo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "ancora",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "rocha",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "vidro",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "mascote",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "forno",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "ar",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "casca",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "cacos",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "camadas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "plastico",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "gente",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "balanco",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "amortecedor",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "vale",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  }
+ ]
+}
