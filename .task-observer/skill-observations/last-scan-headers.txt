@@ -625,7 +625,7 @@ target_file: [perfil/perfil_da_casa.md]
 siblings_checked: "video family: video-espaco, video-director — video-espaco primary (its 'Cena e câmera' color rules speak only of space: 'O espaço é preto'); video-director assumed (not used in this channel's pipeline, not read)"
 area: "Cena e câmera: palette and lighting for scenes that are not outer space"
 date: 2026-12-19
-session_context: "Video 'E se a gente respirasse debaixo d'água?' (seabed stage, mascot, Lotus voice)"
+session_context: "Video 'E se a gente respirasse debaixo d'água?' (seabed stage, mascot, Lotus voice); object quality pass on the flying and underwater videos"
 parked_until:
 resolved:
 resolution:
@@ -646,7 +646,7 @@ target_file: [estudio/espaco/projetos/mascote.js, perfil/perfil_da_casa.md]
 siblings_checked: "video family: video-espaco, video-director — video-espaco primary (its extra.js section names shared assets but no character reference); video-director assumed (not used in this channel's pipeline, not read)"
 area: "Shared assets: the channel mascot and its visual reference"
 date: 2026-12-19
-session_context: "After two videos with the mascot, the user asked for photos of it, then sent six screenshots of the real mascot and asked to match them"
+session_context: "After two videos with the mascot, the user asked for photos of it, then sent six screenshots of the real mascot and asked to match them; owner's 3D mascot loaded from GLB"
 parked_until:
 resolved:
 resolution:
