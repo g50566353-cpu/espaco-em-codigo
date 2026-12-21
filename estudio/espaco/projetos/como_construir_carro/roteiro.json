@@ -1,0 +1,176 @@
+{
+ "titulo": "Como é construído um carro",
+ "pergunta_mae": "Como um rolo de aço vira um carro?",
+ "perfil": "@Procureiea",
+ "fontes": [
+  "Rolo de aço, prensa de 1.600 toneladas e 3 segundos por batida; portas, capô e teto saem dali. Toyota, visita virtual à fábrica, estampagem: https://global.toyota/en/company/plant-tours/stamping/",
+  "'O peso de mais de mil carros' é conta: um carro popular pesa pouco mais de uma tonelada, então 1.600 toneladas passam de mil carros.",
+  "Até 4.000 pontos de solda na carroceria, mais 500 de reforço. Toyota, soldagem: https://global.toyota/en/company/plant-tours/welding/ ; a GM de São José dos Campos usa 5.000 (Quatro Rodas): https://quatrorodas.abril.com.br/noticias/como-funciona-uma-linha-de-montagem-de-automoveis/",
+  "Banho de tinta com eletricidade contra a ferrugem, depois a cor, e o forno a 150 °C por 20 minutos. Toyota, pintura: https://global.toyota/en/company/plant-tours/painting/",
+  "As portas são tiradas depois da pintura para abrir espaço de trabalho e voltam no fim. Toyota, montagem: https://global.toyota/en/company/plant-tours/assembly/ ; Quatro Rodas (link acima).",
+  "O motor entra por baixo, e os fabricantes chamam essa união de 'marriage', casamento (Quatro Rodas, link acima).",
+  "Teste de chuva em 100% dos carros, seis minutos de jatos (Volkswagen do Brasil, 2018, reproduzido pelo Canal Dana): https://dana.com.br/canaldana/2018/03/21/volkswagen-do-brasil-reduz-o-consumo-de-agua-em-suas-fabricas/",
+  "O carro é ligado pela primeira vez no fim da linha: Toyota, vídeo da fábrica dos EUA ('at the end of the final line a brand new Toyota is started for the first time'): https://youtube.com/watch?v=kc1X-hoHanU",
+  "Um carro por minuto: a GM de Gravataí faz 63 por hora (Motor1 Brasil, maio de 2026): https://motor1.uol.com.br/news/795374/video-como-nasce-o-chevrolet-sonic/ ; a Toyota do Texas solta um a cada 67 segundos (Hagerty, 2025): https://hagerty.com/media/entertainment/toyota-tundra-plant-in-texas",
+  "A maquete é ilustrativa e não está em escala: a fábrica real dá voltas, tem centenas de pessoas, e cada etapa demora mais do que aparece. Os números mudam de fábrica para fábrica."
+ ],
+ "voz_guia": {
+  "mac": "Luciana",
+  "taxa": 190
+ },
+ "voz_final": {
+  "servico": "elevenlabs",
+  "id": "hzcQtaL2e6Qrqg03np6e",
+  "modelo": "eleven_v4"
+ },
+ "falas": [
+  {
+   "id": "A1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Como um *rolo de aço*|rolo",
+    "vira um *carro*?|carro"
+   ]
+  },
+  {
+   "id": "A2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Vem comigo|mascote",
+    "pela *fábrica*.|fabrica"
+   ]
+  },
+  {
+   "id": "B1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Primeiro, a *prensa*|prensa",
+    "esmaga a chapa|prensa,chapa",
+    "com *mil e seiscentas*|prensa",
+    "toneladas.|prensa"
+   ]
+  },
+  {
+   "id": "B2",
+   "pausa": 0.12,
+   "pedacos": [
+    "É o peso de|milcarros",
+    "mais de *mil carros*.|milcarros"
+   ]
+  },
+  {
+   "id": "B3",
+   "pausa": 0.12,
+   "pedacos": [
+    "Cada batida leva|prensa",
+    "*três segundos*,|prensa",
+    "e sai *teto*,|teto",
+    "*porta*|porta",
+    "e *capô*.|capo"
+   ]
+  },
+  {
+   "id": "C1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Aí os *robôs*|robos",
+    "juntam tudo,|robos,carroceria",
+    "com *quatro mil*|solda,carroceria",
+    "pontinhos de solda.|solda,carroceria"
+   ]
+  },
+  {
+   "id": "C2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Só que aço pelado|carroceria",
+    "*enferruja*.|ferrugem"
+   ]
+  },
+  {
+   "id": "C3",
+   "pausa": 0.12,
+   "pedacos": [
+    "Então ele *mergulha*|carroceria,tanque",
+    "numa piscina de tinta,|tanque",
+    "e um *choque elétrico*|choque,tanque",
+    "gruda tudo no metal.|tinta,carroceria"
+   ]
+  },
+  {
+   "id": "D1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Depois vem a *cor*,|cor,carroceria",
+    "e um forno a|forno",
+    "*cento e cinquenta* graus.|forno"
+   ]
+  },
+  {
+   "id": "D2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Agora, a parte estranha:|carroceria",
+    "eles *arrancam*|portas,carroceria",
+    "as *portas*!|portas"
+   ]
+  },
+  {
+   "id": "D3",
+   "pausa": 0.12,
+   "pedacos": [
+    "É pro *pessoal* entrar|pessoal",
+    "e montar os *bancos*.|bancos"
+   ]
+  },
+  {
+   "id": "E1",
+   "pausa": 0.12,
+   "pedacos": [
+    "O *motor* entra|motor",
+    "por baixo.|motor",
+    "A fábrica chama isso|motor",
+    "de *casamento*.|casamento"
+   ]
+  },
+  {
+   "id": "E2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Vêm as *rodas*,|rodas",
+    "as portas voltam,|portas",
+    "e uma *chuva* forte|chuva,carro",
+    "mostra se entra água.|chuva,carro"
+   ]
+  },
+  {
+   "id": "F1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Aí alguém gira|chave",
+    "a *chave*,|chave",
+    "e ele *liga*|farol,carro",
+    "pela primeira vez.|farol,carro"
+   ]
+  },
+  {
+   "id": "F2",
+   "pausa": 0.12,
+   "pedacos": [
+    "E atrás dele|fila",
+    "já vem outro:|fila",
+    "é *um por minuto*!|fila,relogio"
+   ]
+  },
+  {
+   "id": "Q1",
+   "pausa": 0,
+   "pedacos": [
+    "E você:|mascote",
+    "ia no *volante*|volante",
+    "ou de *carona*?|carona",
+    "*Comenta* aí.|mascote"
+   ]
+  }
+ ]
+}

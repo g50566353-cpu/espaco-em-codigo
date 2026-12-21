@@ -1,0 +1,1668 @@
+{
+ "titulo": "Como é construído um carro",
+ "total": 54.34,
+ "linhas": [
+  {
+   "id": "A1",
+   "texto": "Como um rolo de aço vira um carro?",
+   "t0": 0.25,
+   "t1": 2.51,
+   "dur": 2.26,
+   "pausa": 0.12,
+   "arquivo": "voz_final/A1.wav",
+   "pedacos": [
+    {
+     "texto": "Como um rolo de aço",
+     "bruto": "Como um *rolo de aço*",
+     "ouro": [
+      "rolo de aço"
+     ],
+     "ver": [
+      "rolo"
+     ],
+     "t0": 0.25,
+     "t1": 1.45,
+     "palavras": [
+      {
+       "t": "Como",
+       "t0": 0.25,
+       "t1": 0.49
+      },
+      {
+       "t": "um",
+       "t0": 0.53,
+       "t1": 0.57
+      },
+      {
+       "t": "rolo",
+       "t0": 0.65,
+       "t1": 0.89
+      },
+      {
+       "t": "de",
+       "t0": 0.97,
+       "t1": 1.13
+      },
+      {
+       "t": "aço",
+       "t0": 1.17,
+       "t1": 1.45
+      }
+     ]
+    },
+    {
+     "texto": "vira um carro?",
+     "bruto": "vira um *carro*?",
+     "ouro": [
+      "carro"
+     ],
+     "ver": [
+      "carro"
+     ],
+     "t0": 1.53,
+     "t1": 2.45,
+     "palavras": [
+      {
+       "t": "vira",
+       "t0": 1.53,
+       "t1": 1.69
+      },
+      {
+       "t": "um",
+       "t0": 1.77,
+       "t1": 1.85
+      },
+      {
+       "t": "carro?",
+       "t0": 1.97,
+       "t1": 2.45
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "texto": "Vem comigo pela fábrica.",
+   "t0": 2.63,
+   "t1": 4.13,
+   "dur": 1.5,
+   "pausa": 0.12,
+   "arquivo": "voz_final/A2.wav",
+   "pedacos": [
+    {
+     "texto": "Vem comigo",
+     "bruto": "Vem comigo",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 2.67,
+     "t1": 3.15,
+     "palavras": [
+      {
+       "t": "Vem",
+       "t0": 2.67,
+       "t1": 2.83
+      },
+      {
+       "t": "comigo",
+       "t0": 2.91,
+       "t1": 3.15
+      }
+     ]
+    },
+    {
+     "texto": "pela fábrica.",
+     "bruto": "pela *fábrica*.",
+     "ouro": [
+      "fábrica"
+     ],
+     "ver": [
+      "fabrica"
+     ],
+     "t0": 3.19,
+     "t1": 4.07,
+     "palavras": [
+      {
+       "t": "pela",
+       "t0": 3.19,
+       "t1": 3.31
+      },
+      {
+       "t": "fábrica.",
+       "t0": 3.47,
+       "t1": 4.07
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "texto": "Primeiro, a prensa esmaga a chapa com mil e seiscentas toneladas.",
+   "t0": 4.25,
+   "t1": 8.47,
+   "dur": 4.22,
+   "pausa": 0.12,
+   "arquivo": "voz_final/B1.wav",
+   "pedacos": [
+    {
+     "texto": "Primeiro, a prensa",
+     "bruto": "Primeiro, a *prensa*",
+     "ouro": [
+      "prensa"
+     ],
+     "ver": [
+      "prensa"
+     ],
+     "t0": 4.29,
+     "t1": 5.33,
+     "palavras": [
+      {
+       "t": "Primeiro,",
+       "t0": 4.29,
+       "t1": 4.85
+      },
+      {
+       "t": "a",
+       "t0": 4.89,
+       "t1": 4.93
+      },
+      {
+       "t": "prensa",
+       "t0": 5.01,
+       "t1": 5.33
+      }
+     ]
+    },
+    {
+     "texto": "esmaga a chapa",
+     "bruto": "esmaga a chapa",
+     "ouro": [],
+     "ver": [
+      "prensa",
+      "chapa"
+     ],
+     "t0": 5.45,
+     "t1": 6.29,
+     "palavras": [
+      {
+       "t": "esmaga",
+       "t0": 5.45,
+       "t1": 5.81
+      },
+      {
+       "t": "a",
+       "t0": 5.85,
+       "t1": 5.89
+      },
+      {
+       "t": "chapa",
+       "t0": 5.97,
+       "t1": 6.29
+      }
+     ]
+    },
+    {
+     "texto": "com mil e seiscentas",
+     "bruto": "com *mil e seiscentas*",
+     "ouro": [
+      "mil e seiscentas"
+     ],
+     "ver": [
+      "prensa"
+     ],
+     "t0": 6.37,
+     "t1": 7.57,
+     "palavras": [
+      {
+       "t": "com",
+       "t0": 6.37,
+       "t1": 6.45
+      },
+      {
+       "t": "mil",
+       "t0": 6.61,
+       "t1": 6.77
+      },
+      {
+       "t": "e",
+       "t0": 6.85,
+       "t1": 6.93
+      },
+      {
+       "t": "seiscentas",
+       "t0": 6.97,
+       "t1": 7.57
+      }
+     ]
+    },
+    {
+     "texto": "toneladas.",
+     "bruto": "toneladas.",
+     "ouro": [],
+     "ver": [
+      "prensa"
+     ],
+     "t0": 7.65,
+     "t1": 8.41,
+     "palavras": [
+      {
+       "t": "toneladas.",
+       "t0": 7.65,
+       "t1": 8.41
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "texto": "É o peso de mais de mil carros.",
+   "t0": 8.59,
+   "t1": 10.69,
+   "dur": 2.1,
+   "pausa": 0.12,
+   "arquivo": "voz_final/B2.wav",
+   "pedacos": [
+    {
+     "texto": "É o peso de",
+     "bruto": "É o peso de",
+     "ouro": [],
+     "ver": [
+      "milcarros"
+     ],
+     "t0": 8.63,
+     "t1": 9.19,
+     "palavras": [
+      {
+       "t": "É",
+       "t0": 8.63,
+       "t1": 8.71
+      },
+      {
+       "t": "o",
+       "t0": 8.75,
+       "t1": 8.79
+      },
+      {
+       "t": "peso",
+       "t0": 8.87,
+       "t1": 9.11
+      },
+      {
+       "t": "de",
+       "t0": 9.15,
+       "t1": 9.19
+      }
+     ]
+    },
+    {
+     "texto": "mais de mil carros.",
+     "bruto": "mais de *mil carros*.",
+     "ouro": [
+      "mil carros"
+     ],
+     "ver": [
+      "milcarros"
+     ],
+     "t0": 9.27,
+     "t1": 10.63,
+     "palavras": [
+      {
+       "t": "mais",
+       "t0": 9.27,
+       "t1": 9.43
+      },
+      {
+       "t": "de",
+       "t0": 9.47,
+       "t1": 9.51
+      },
+      {
+       "t": "mil",
+       "t0": 9.67,
+       "t1": 9.83
+      },
+      {
+       "t": "carros.",
+       "t0": 9.99,
+       "t1": 10.63
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B3",
+   "texto": "Cada batida leva três segundos, e sai teto, porta e capô.",
+   "t0": 10.81,
+   "t1": 15.11,
+   "dur": 4.3,
+   "pausa": 0.12,
+   "arquivo": "voz_final/B3.wav",
+   "pedacos": [
+    {
+     "texto": "Cada batida leva",
+     "bruto": "Cada batida leva",
+     "ouro": [],
+     "ver": [
+      "prensa"
+     ],
+     "t0": 10.85,
+     "t1": 11.85,
+     "palavras": [
+      {
+       "t": "Cada",
+       "t0": 10.85,
+       "t1": 11.09
+      },
+      {
+       "t": "batida",
+       "t0": 11.21,
+       "t1": 11.57
+      },
+      {
+       "t": "leva",
+       "t0": 11.65,
+       "t1": 11.85
+      }
+     ]
+    },
+    {
+     "texto": "três segundos,",
+     "bruto": "*três segundos*,",
+     "ouro": [
+      "três segundos"
+     ],
+     "ver": [
+      "prensa"
+     ],
+     "t0": 11.97,
+     "t1": 12.85,
+     "palavras": [
+      {
+       "t": "três",
+       "t0": 11.97,
+       "t1": 12.13
+      },
+      {
+       "t": "segundos,",
+       "t0": 12.21,
+       "t1": 12.85
+      }
+     ]
+    },
+    {
+     "texto": "e sai teto,",
+     "bruto": "e sai *teto*,",
+     "ouro": [
+      "teto"
+     ],
+     "ver": [
+      "teto"
+     ],
+     "t0": 12.93,
+     "t1": 13.89,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 12.93,
+       "t1": 13.01
+      },
+      {
+       "t": "sai",
+       "t0": 13.05,
+       "t1": 13.25
+      },
+      {
+       "t": "teto,",
+       "t0": 13.33,
+       "t1": 13.89
+      }
+     ]
+    },
+    {
+     "texto": "porta",
+     "bruto": "*porta*",
+     "ouro": [
+      "porta"
+     ],
+     "ver": [
+      "porta"
+     ],
+     "t0": 14.05,
+     "t1": 14.29,
+     "palavras": [
+      {
+       "t": "porta",
+       "t0": 14.05,
+       "t1": 14.29
+      }
+     ]
+    },
+    {
+     "texto": "e capô.",
+     "bruto": "e *capô*.",
+     "ouro": [
+      "capô"
+     ],
+     "ver": [
+      "capo"
+     ],
+     "t0": 14.37,
+     "t1": 15.05,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 14.37,
+       "t1": 14.45
+      },
+      {
+       "t": "capô.",
+       "t0": 14.53,
+       "t1": 15.05
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "texto": "Aí os robôs juntam tudo, com quatro mil pontinhos de solda.",
+   "t0": 15.23,
+   "t1": 18.85,
+   "dur": 3.62,
+   "pausa": 0.12,
+   "arquivo": "voz_final/C1.wav",
+   "pedacos": [
+    {
+     "texto": "Aí os robôs",
+     "bruto": "Aí os *robôs*",
+     "ouro": [
+      "robôs"
+     ],
+     "ver": [
+      "robos"
+     ],
+     "t0": 15.27,
+     "t1": 15.91,
+     "palavras": [
+      {
+       "t": "Aí",
+       "t0": 15.27,
+       "t1": 15.43
+      },
+      {
+       "t": "os",
+       "t0": 15.47,
+       "t1": 15.51
+      },
+      {
+       "t": "robôs",
+       "t0": 15.59,
+       "t1": 15.91
+      }
+     ]
+    },
+    {
+     "texto": "juntam tudo,",
+     "bruto": "juntam tudo,",
+     "ouro": [],
+     "ver": [
+      "robos",
+      "carroceria"
+     ],
+     "t0": 15.95,
+     "t1": 16.79,
+     "palavras": [
+      {
+       "t": "juntam",
+       "t0": 15.95,
+       "t1": 16.23
+      },
+      {
+       "t": "tudo,",
+       "t0": 16.39,
+       "t1": 16.79
+      }
+     ]
+    },
+    {
+     "texto": "com quatro mil",
+     "bruto": "com *quatro mil*",
+     "ouro": [
+      "quatro mil"
+     ],
+     "ver": [
+      "solda",
+      "carroceria"
+     ],
+     "t0": 16.87,
+     "t1": 17.59,
+     "palavras": [
+      {
+       "t": "com",
+       "t0": 16.87,
+       "t1": 16.95
+      },
+      {
+       "t": "quatro",
+       "t0": 17.11,
+       "t1": 17.35
+      },
+      {
+       "t": "mil",
+       "t0": 17.51,
+       "t1": 17.59
+      }
+     ]
+    },
+    {
+     "texto": "pontinhos de solda.",
+     "bruto": "pontinhos de solda.",
+     "ouro": [],
+     "ver": [
+      "solda",
+      "carroceria"
+     ],
+     "t0": 17.67,
+     "t1": 18.79,
+     "palavras": [
+      {
+       "t": "pontinhos",
+       "t0": 17.67,
+       "t1": 18.07
+      },
+      {
+       "t": "de",
+       "t0": 18.15,
+       "t1": 18.23
+      },
+      {
+       "t": "solda.",
+       "t0": 18.31,
+       "t1": 18.79
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "texto": "Só que aço pelado enferruja.",
+   "t0": 18.97,
+   "t1": 20.95,
+   "dur": 1.98,
+   "pausa": 0.12,
+   "arquivo": "voz_final/C2.wav",
+   "pedacos": [
+    {
+     "texto": "Só que aço pelado",
+     "bruto": "Só que aço pelado",
+     "ouro": [],
+     "ver": [
+      "carroceria"
+     ],
+     "t0": 19.01,
+     "t1": 20.13,
+     "palavras": [
+      {
+       "t": "Só",
+       "t0": 19.01,
+       "t1": 19.09
+      },
+      {
+       "t": "que",
+       "t0": 19.17,
+       "t1": 19.33
+      },
+      {
+       "t": "aço",
+       "t0": 19.41,
+       "t1": 19.65
+      },
+      {
+       "t": "pelado",
+       "t0": 19.77,
+       "t1": 20.13
+      }
+     ]
+    },
+    {
+     "texto": "enferruja.",
+     "bruto": "*enferruja*.",
+     "ouro": [
+      "enferruja"
+     ],
+     "ver": [
+      "ferrugem"
+     ],
+     "t0": 20.21,
+     "t1": 20.89,
+     "palavras": [
+      {
+       "t": "enferruja.",
+       "t0": 20.21,
+       "t1": 20.89
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "texto": "Então ele mergulha numa piscina de tinta, e um choque elétrico gruda tudo no metal.",
+   "t0": 21.07,
+   "t1": 25.85,
+   "dur": 4.78,
+   "pausa": 0.12,
+   "arquivo": "voz_final/C3.wav",
+   "pedacos": [
+    {
+     "texto": "Então ele mergulha",
+     "bruto": "Então ele *mergulha*",
+     "ouro": [
+      "mergulha"
+     ],
+     "ver": [
+      "carroceria",
+      "tanque"
+     ],
+     "t0": 21.11,
+     "t1": 21.99,
+     "palavras": [
+      {
+       "t": "Então",
+       "t0": 21.11,
+       "t1": 21.35
+      },
+      {
+       "t": "ele",
+       "t0": 21.39,
+       "t1": 21.43
+      },
+      {
+       "t": "mergulha",
+       "t0": 21.51,
+       "t1": 21.99
+      }
+     ]
+    },
+    {
+     "texto": "numa piscina de tinta,",
+     "bruto": "numa piscina de tinta,",
+     "ouro": [],
+     "ver": [
+      "tanque"
+     ],
+     "t0": 22.03,
+     "t1": 23.35,
+     "palavras": [
+      {
+       "t": "numa",
+       "t0": 22.03,
+       "t1": 22.15
+      },
+      {
+       "t": "piscina",
+       "t0": 22.23,
+       "t1": 22.55
+      },
+      {
+       "t": "de",
+       "t0": 22.63,
+       "t1": 22.71
+      },
+      {
+       "t": "tinta,",
+       "t0": 22.87,
+       "t1": 23.35
+      }
+     ]
+    },
+    {
+     "texto": "e um choque elétrico",
+     "bruto": "e um *choque elétrico*",
+     "ouro": [
+      "choque elétrico"
+     ],
+     "ver": [
+      "choque",
+      "tanque"
+     ],
+     "t0": 23.39,
+     "t1": 24.39,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 23.39,
+       "t1": 23.43
+      },
+      {
+       "t": "um",
+       "t0": 23.47,
+       "t1": 23.51
+      },
+      {
+       "t": "choque",
+       "t0": 23.67,
+       "t1": 23.91
+      },
+      {
+       "t": "elétrico",
+       "t0": 23.99,
+       "t1": 24.39
+      }
+     ]
+    },
+    {
+     "texto": "gruda tudo no metal.",
+     "bruto": "gruda tudo no metal.",
+     "ouro": [],
+     "ver": [
+      "tinta",
+      "carroceria"
+     ],
+     "t0": 24.47,
+     "t1": 25.79,
+     "palavras": [
+      {
+       "t": "gruda",
+       "t0": 24.47,
+       "t1": 24.71
+      },
+      {
+       "t": "tudo",
+       "t0": 24.95,
+       "t1": 25.11
+      },
+      {
+       "t": "no",
+       "t0": 25.19,
+       "t1": 25.23
+      },
+      {
+       "t": "metal.",
+       "t0": 25.27,
+       "t1": 25.79
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "texto": "Depois vem a cor, e um forno a cento e cinquenta graus.",
+   "t0": 25.97,
+   "t1": 29.35,
+   "dur": 3.38,
+   "pausa": 0.12,
+   "arquivo": "voz_final/D1.wav",
+   "pedacos": [
+    {
+     "texto": "Depois vem a cor,",
+     "bruto": "Depois vem a *cor*,",
+     "ouro": [
+      "cor"
+     ],
+     "ver": [
+      "cor",
+      "carroceria"
+     ],
+     "t0": 26.01,
+     "t1": 27.13,
+     "palavras": [
+      {
+       "t": "Depois",
+       "t0": 26.01,
+       "t1": 26.41
+      },
+      {
+       "t": "vem",
+       "t0": 26.45,
+       "t1": 26.57
+      },
+      {
+       "t": "a",
+       "t0": 26.61,
+       "t1": 26.65
+      },
+      {
+       "t": "cor,",
+       "t0": 26.73,
+       "t1": 27.13
+      }
+     ]
+    },
+    {
+     "texto": "e um forno a",
+     "bruto": "e um forno a",
+     "ouro": [],
+     "ver": [
+      "forno"
+     ],
+     "t0": 27.17,
+     "t1": 27.85,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 27.17,
+       "t1": 27.21
+      },
+      {
+       "t": "um",
+       "t0": 27.25,
+       "t1": 27.29
+      },
+      {
+       "t": "forno",
+       "t0": 27.45,
+       "t1": 27.69
+      },
+      {
+       "t": "a",
+       "t0": 27.77,
+       "t1": 27.85
+      }
+     ]
+    },
+    {
+     "texto": "cento e cinquenta graus.",
+     "bruto": "*cento e cinquenta* graus.",
+     "ouro": [
+      "cento e cinquenta"
+     ],
+     "ver": [
+      "forno"
+     ],
+     "t0": 27.93,
+     "t1": 29.29,
+     "palavras": [
+      {
+       "t": "cento",
+       "t0": 27.93,
+       "t1": 28.13
+      },
+      {
+       "t": "e",
+       "t0": 28.17,
+       "t1": 28.25
+      },
+      {
+       "t": "cinquenta",
+       "t0": 28.33,
+       "t1": 28.65
+      },
+      {
+       "t": "graus.",
+       "t0": 28.73,
+       "t1": 29.29
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D2",
+   "texto": "Agora, a parte estranha: eles arrancam as portas!",
+   "t0": 29.47,
+   "t1": 32.97,
+   "dur": 3.5,
+   "pausa": 0.12,
+   "arquivo": "voz_final/D2.wav",
+   "pedacos": [
+    {
+     "texto": "Agora, a parte estranha:",
+     "bruto": "Agora, a parte estranha:",
+     "ouro": [],
+     "ver": [
+      "carroceria"
+     ],
+     "t0": 29.51,
+     "t1": 31.11,
+     "palavras": [
+      {
+       "t": "Agora,",
+       "t0": 29.51,
+       "t1": 29.99
+      },
+      {
+       "t": "a",
+       "t0": 30.03,
+       "t1": 30.07
+      },
+      {
+       "t": "parte",
+       "t0": 30.15,
+       "t1": 30.39
+      },
+      {
+       "t": "estranha:",
+       "t0": 30.47,
+       "t1": 31.11
+      }
+     ]
+    },
+    {
+     "texto": "eles arrancam",
+     "bruto": "eles *arrancam*",
+     "ouro": [
+      "arrancam"
+     ],
+     "ver": [
+      "portas",
+      "carroceria"
+     ],
+     "t0": 31.15,
+     "t1": 31.91,
+     "palavras": [
+      {
+       "t": "eles",
+       "t0": 31.15,
+       "t1": 31.35
+      },
+      {
+       "t": "arrancam",
+       "t0": 31.43,
+       "t1": 31.91
+      }
+     ]
+    },
+    {
+     "texto": "as portas!",
+     "bruto": "as *portas*!",
+     "ouro": [
+      "portas"
+     ],
+     "ver": [
+      "portas"
+     ],
+     "t0": 31.99,
+     "t1": 32.91,
+     "palavras": [
+      {
+       "t": "as",
+       "t0": 31.99,
+       "t1": 32.07
+      },
+      {
+       "t": "portas!",
+       "t0": 32.23,
+       "t1": 32.91
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D3",
+   "texto": "É pro pessoal entrar e montar os bancos.",
+   "t0": 33.09,
+   "t1": 35.27,
+   "dur": 2.18,
+   "pausa": 0.12,
+   "arquivo": "voz_final/D3.wav",
+   "pedacos": [
+    {
+     "texto": "É pro pessoal entrar",
+     "bruto": "É pro *pessoal* entrar",
+     "ouro": [
+      "pessoal"
+     ],
+     "ver": [
+      "pessoal"
+     ],
+     "t0": 33.13,
+     "t1": 34.09,
+     "palavras": [
+      {
+       "t": "É",
+       "t0": 33.13,
+       "t1": 33.21
+      },
+      {
+       "t": "pro",
+       "t0": 33.29,
+       "t1": 33.37
+      },
+      {
+       "t": "pessoal",
+       "t0": 33.45,
+       "t1": 33.69
+      },
+      {
+       "t": "entrar",
+       "t0": 33.85,
+       "t1": 34.09
+      }
+     ]
+    },
+    {
+     "texto": "e montar os bancos.",
+     "bruto": "e montar os *bancos*.",
+     "ouro": [
+      "bancos"
+     ],
+     "ver": [
+      "bancos"
+     ],
+     "t0": 34.13,
+     "t1": 35.21,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 34.13,
+       "t1": 34.17
+      },
+      {
+       "t": "montar",
+       "t0": 34.29,
+       "t1": 34.49
+      },
+      {
+       "t": "os",
+       "t0": 34.53,
+       "t1": 34.57
+      },
+      {
+       "t": "bancos.",
+       "t0": 34.65,
+       "t1": 35.21
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E1",
+   "texto": "O motor entra por baixo. A fábrica chama isso de casamento.",
+   "t0": 35.39,
+   "t1": 39.3,
+   "dur": 3.91,
+   "pausa": 0.12,
+   "arquivo": "voz_final/E1.wav",
+   "pedacos": [
+    {
+     "texto": "O motor entra",
+     "bruto": "O *motor* entra",
+     "ouro": [
+      "motor"
+     ],
+     "ver": [
+      "motor"
+     ],
+     "t0": 35.43,
+     "t1": 36.15,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 35.43,
+       "t1": 35.51
+      },
+      {
+       "t": "motor",
+       "t0": 35.71,
+       "t1": 35.91
+      },
+      {
+       "t": "entra",
+       "t0": 35.99,
+       "t1": 36.15
+      }
+     ]
+    },
+    {
+     "texto": "por baixo.",
+     "bruto": "por baixo.",
+     "ouro": [],
+     "ver": [
+      "motor"
+     ],
+     "t0": 36.23,
+     "t1": 36.91,
+     "palavras": [
+      {
+       "t": "por",
+       "t0": 36.23,
+       "t1": 36.31
+      },
+      {
+       "t": "baixo.",
+       "t0": 36.39,
+       "t1": 36.91
+      }
+     ]
+    },
+    {
+     "texto": "A fábrica chama isso",
+     "bruto": "A fábrica chama isso",
+     "ouro": [],
+     "ver": [
+      "motor"
+     ],
+     "t0": 37.03,
+     "t1": 38.07,
+     "palavras": [
+      {
+       "t": "A",
+       "t0": 37.03,
+       "t1": 37.11
+      },
+      {
+       "t": "fábrica",
+       "t0": 37.19,
+       "t1": 37.59
+      },
+      {
+       "t": "chama",
+       "t0": 37.63,
+       "t1": 37.83
+      },
+      {
+       "t": "isso",
+       "t0": 37.91,
+       "t1": 38.07
+      }
+     ]
+    },
+    {
+     "texto": "de casamento.",
+     "bruto": "de *casamento*.",
+     "ouro": [
+      "casamento"
+     ],
+     "ver": [
+      "casamento"
+     ],
+     "t0": 38.11,
+     "t1": 39.27,
+     "palavras": [
+      {
+       "t": "de",
+       "t0": 38.11,
+       "t1": 38.15
+      },
+      {
+       "t": "casamento.",
+       "t0": 38.31,
+       "t1": 39.27
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "texto": "Vêm as rodas, as portas voltam, e uma chuva forte mostra se entra água.",
+   "t0": 39.42,
+   "t1": 44.12,
+   "dur": 4.7,
+   "pausa": 0.12,
+   "arquivo": "voz_final/E2.wav",
+   "pedacos": [
+    {
+     "texto": "Vêm as rodas,",
+     "bruto": "Vêm as *rodas*,",
+     "ouro": [
+      "rodas"
+     ],
+     "ver": [
+      "rodas"
+     ],
+     "t0": 39.46,
+     "t1": 40.38,
+     "palavras": [
+      {
+       "t": "Vêm",
+       "t0": 39.46,
+       "t1": 39.58
+      },
+      {
+       "t": "as",
+       "t0": 39.66,
+       "t1": 39.74
+      },
+      {
+       "t": "rodas,",
+       "t0": 39.82,
+       "t1": 40.38
+      }
+     ]
+    },
+    {
+     "texto": "as portas voltam,",
+     "bruto": "as portas voltam,",
+     "ouro": [],
+     "ver": [
+      "portas"
+     ],
+     "t0": 40.46,
+     "t1": 41.5,
+     "palavras": [
+      {
+       "t": "as",
+       "t0": 40.46,
+       "t1": 40.54
+      },
+      {
+       "t": "portas",
+       "t0": 40.62,
+       "t1": 40.94
+      },
+      {
+       "t": "voltam,",
+       "t0": 41.02,
+       "t1": 41.5
+      }
+     ]
+    },
+    {
+     "texto": "e uma chuva forte",
+     "bruto": "e uma *chuva* forte",
+     "ouro": [
+      "chuva"
+     ],
+     "ver": [
+      "chuva",
+      "carro"
+     ],
+     "t0": 41.54,
+     "t1": 42.62,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 41.54,
+       "t1": 41.58
+      },
+      {
+       "t": "uma",
+       "t0": 41.66,
+       "t1": 41.74
+      },
+      {
+       "t": "chuva",
+       "t0": 41.82,
+       "t1": 42.14
+      },
+      {
+       "t": "forte",
+       "t0": 42.22,
+       "t1": 42.62
+      }
+     ]
+    },
+    {
+     "texto": "mostra se entra água.",
+     "bruto": "mostra se entra água.",
+     "ouro": [],
+     "ver": [
+      "chuva",
+      "carro"
+     ],
+     "t0": 42.7,
+     "t1": 44.06,
+     "palavras": [
+      {
+       "t": "mostra",
+       "t0": 42.7,
+       "t1": 42.94
+      },
+      {
+       "t": "se",
+       "t0": 43.02,
+       "t1": 43.18
+      },
+      {
+       "t": "entra",
+       "t0": 43.26,
+       "t1": 43.42
+      },
+      {
+       "t": "água.",
+       "t0": 43.54,
+       "t1": 44.06
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F1",
+   "texto": "Aí alguém gira a chave, e ele liga pela primeira vez.",
+   "t0": 44.24,
+   "t1": 47.83,
+   "dur": 3.59,
+   "pausa": 0.12,
+   "arquivo": "voz_final/F1.wav",
+   "pedacos": [
+    {
+     "texto": "Aí alguém gira",
+     "bruto": "Aí alguém gira",
+     "ouro": [],
+     "ver": [
+      "chave"
+     ],
+     "t0": 44.28,
+     "t1": 45.08,
+     "palavras": [
+      {
+       "t": "Aí",
+       "t0": 44.28,
+       "t1": 44.44
+      },
+      {
+       "t": "alguém",
+       "t0": 44.52,
+       "t1": 44.84
+      },
+      {
+       "t": "gira",
+       "t0": 44.88,
+       "t1": 45.08
+      }
+     ]
+    },
+    {
+     "texto": "a chave,",
+     "bruto": "a *chave*,",
+     "ouro": [
+      "chave"
+     ],
+     "ver": [
+      "chave"
+     ],
+     "t0": 45.133,
+     "t1": 45.72,
+     "palavras": [
+      {
+       "t": "a",
+       "t0": 45.133,
+       "t1": 45.187
+      },
+      {
+       "t": "chave,",
+       "t0": 45.24,
+       "t1": 45.72
+      }
+     ]
+    },
+    {
+     "texto": "e ele liga",
+     "bruto": "e ele *liga*",
+     "ouro": [
+      "liga"
+     ],
+     "ver": [
+      "farol",
+      "carro"
+     ],
+     "t0": 45.76,
+     "t1": 46.36,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 45.76,
+       "t1": 45.8
+      },
+      {
+       "t": "ele",
+       "t0": 45.92,
+       "t1": 46.04
+      },
+      {
+       "t": "liga",
+       "t0": 46.12,
+       "t1": 46.36
+      }
+     ]
+    },
+    {
+     "texto": "pela primeira vez.",
+     "bruto": "pela primeira vez.",
+     "ouro": [],
+     "ver": [
+      "farol",
+      "carro"
+     ],
+     "t0": 46.44,
+     "t1": 47.8,
+     "palavras": [
+      {
+       "t": "pela",
+       "t0": 46.44,
+       "t1": 46.6
+      },
+      {
+       "t": "primeira",
+       "t0": 46.68,
+       "t1": 47.08
+      },
+      {
+       "t": "vez.",
+       "t0": 47.16,
+       "t1": 47.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F2",
+   "texto": "E atrás dele já vem outro: é um por minuto!",
+   "t0": 47.95,
+   "t1": 51.02,
+   "dur": 3.07,
+   "pausa": 0.12,
+   "arquivo": "voz_final/F2.wav",
+   "pedacos": [
+    {
+     "texto": "E atrás dele",
+     "bruto": "E atrás dele",
+     "ouro": [],
+     "ver": [
+      "fila"
+     ],
+     "t0": 47.99,
+     "t1": 48.75,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 47.99,
+       "t1": 48.03
+      },
+      {
+       "t": "atrás",
+       "t0": 48.19,
+       "t1": 48.43
+      },
+      {
+       "t": "dele",
+       "t0": 48.51,
+       "t1": 48.75
+      }
+     ]
+    },
+    {
+     "texto": "já vem outro:",
+     "bruto": "já vem outro:",
+     "ouro": [],
+     "ver": [
+      "fila"
+     ],
+     "t0": 48.79,
+     "t1": 49.63,
+     "palavras": [
+      {
+       "t": "já",
+       "t0": 48.79,
+       "t1": 48.91
+      },
+      {
+       "t": "vem",
+       "t0": 48.963,
+       "t1": 49.07
+      },
+      {
+       "t": "outro:",
+       "t0": 49.19,
+       "t1": 49.63
+      }
+     ]
+    },
+    {
+     "texto": "é um por minuto!",
+     "bruto": "é *um por minuto*!",
+     "ouro": [
+      "um por minuto"
+     ],
+     "ver": [
+      "fila",
+      "relogio"
+     ],
+     "t0": 49.75,
+     "t1": 50.99,
+     "palavras": [
+      {
+       "t": "é",
+       "t0": 49.75,
+       "t1": 49.87
+      },
+      {
+       "t": "um",
+       "t0": 49.99,
+       "t1": 50.11
+      },
+      {
+       "t": "por",
+       "t0": 50.15,
+       "t1": 50.19
+      },
+      {
+       "t": "minuto!",
+       "t0": 50.27,
+       "t1": 50.99
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q1",
+   "texto": "E você: ia no volante ou de carona? Comenta aí.",
+   "t0": 51.14,
+   "t1": 54.34,
+   "dur": 3.2,
+   "pausa": 0,
+   "arquivo": "voz_final/Q1.wav",
+   "pedacos": [
+    {
+     "texto": "E você:",
+     "bruto": "E você:",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 51.18,
+     "t1": 51.86,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 51.18,
+       "t1": 51.22
+      },
+      {
+       "t": "você:",
+       "t0": 51.3,
+       "t1": 51.86
+      }
+     ]
+    },
+    {
+     "texto": "ia no volante",
+     "bruto": "ia no *volante*",
+     "ouro": [
+      "volante"
+     ],
+     "ver": [
+      "volante"
+     ],
+     "t0": 51.94,
+     "t1": 52.66,
+     "palavras": [
+      {
+       "t": "ia",
+       "t0": 51.94,
+       "t1": 52.02
+      },
+      {
+       "t": "no",
+       "t0": 52.1,
+       "t1": 52.18
+      },
+      {
+       "t": "volante",
+       "t0": 52.26,
+       "t1": 52.66
+      }
+     ]
+    },
+    {
+     "texto": "ou de carona?",
+     "bruto": "ou de *carona*?",
+     "ouro": [
+      "carona"
+     ],
+     "ver": [
+      "carona"
+     ],
+     "t0": 52.74,
+     "t1": 53.62,
+     "palavras": [
+      {
+       "t": "ou",
+       "t0": 52.74,
+       "t1": 52.82
+      },
+      {
+       "t": "de",
+       "t0": 52.9,
+       "t1": 52.98
+      },
+      {
+       "t": "carona?",
+       "t0": 53.06,
+       "t1": 53.62
+      }
+     ]
+    },
+    {
+     "texto": "Comenta aí.",
+     "bruto": "*Comenta* aí.",
+     "ouro": [
+      "Comenta"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 53.7,
+     "t1": 54.42,
+     "palavras": [
+      {
+       "t": "Comenta",
+       "t0": 53.7,
+       "t1": 53.94
+      },
+      {
+       "t": "aí.",
+       "t0": 53.98,
+       "t1": 54.42
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "voz": "final"
+}

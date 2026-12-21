@@ -1,0 +1,1984 @@
+{
+ "titulo": "Como é construído um carro",
+ "estilo": "vivo",
+ "poeira": false,
+ "cauda": 1.7,
+ "extra": "extra.js",
+ "objetos": {},
+ "planos": [
+  {
+   "de": "inicio",
+   "novo": "o rolo de aço, com o mascote",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      2.9,
+      1.6,
+      2.5
+     ],
+     "az": -10,
+     "el": 9,
+     "dist": 16.25,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      3.0,
+      1.5,
+      2.5
+     ],
+     "az": -4,
+     "el": 8,
+     "dist": 15.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "rolo"
+  },
+  {
+   "de": "A1.2",
+   "novo": "o carro pronto ao lado",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      3.0,
+      1.5,
+      2.5
+     ],
+     "az": -4,
+     "el": 8,
+     "dist": 15.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      3.6,
+      1.4,
+      2.6
+     ],
+     "az": 6,
+     "el": 8,
+     "dist": 14.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "carro"
+  },
+  {
+   "de": "A2",
+   "novo": "o mascote chama",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      3.6,
+      1.4,
+      2.6
+     ],
+     "az": 6,
+     "el": 8,
+     "dist": 14.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      2.4,
+      1.5,
+      3
+     ],
+     "az": -14,
+     "el": 8,
+     "dist": 10.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "A2.2",
+   "novo": "a fábrica inteira, vista da ponta",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      2.4,
+      1.5,
+      3
+     ],
+     "az": -14,
+     "el": 8,
+     "dist": 10.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      12,
+      2.5,
+      -1
+     ],
+     "az": -52,
+     "el": 17,
+     "dist": 31.25,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "fabrica"
+  },
+  {
+   "de": "B1",
+   "novo": "a prensa e a chapa",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      7.4,
+      2.3,
+      0
+     ],
+     "az": -20,
+     "el": 10,
+     "dist": 16.25,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      8.2,
+      2.4,
+      0
+     ],
+     "az": -10,
+     "el": 8,
+     "dist": 14.75,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "prensa"
+  },
+  {
+   "de": "B1.2",
+   "novo": "o martelo esmaga a chapa",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      8.2,
+      2.4,
+      0
+     ],
+     "az": -10,
+     "el": 8,
+     "dist": 14.75,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      8.6,
+      2.6,
+      0
+     ],
+     "az": -2,
+     "el": 5,
+     "dist": 13.25,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "prensa"
+  },
+  {
+   "de": "B1.3",
+   "novo": "mil e seiscentas toneladas",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      8.6,
+      2.6,
+      0
+     ],
+     "az": -2,
+     "el": 5,
+     "dist": 13.25,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      8.8,
+      3.4,
+      0
+     ],
+     "az": 4,
+     "el": 1,
+     "dist": 13.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "prensa"
+  },
+  {
+   "de": "B2",
+   "novo": "os carrinhos caem",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      8.8,
+      3.4,
+      0
+     ],
+     "az": 4,
+     "el": 1,
+     "dist": 13.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      9,
+      9.5,
+      0
+     ],
+     "az": 12,
+     "el": 0,
+     "dist": 33.75,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "milcarros"
+  },
+  {
+   "de": "B2.2",
+   "novo": "mais de mil: a torre",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      9,
+      9.5,
+      0
+     ],
+     "az": 12,
+     "el": 0,
+     "dist": 33.75,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      9,
+      12.2,
+      0
+     ],
+     "az": 24,
+     "el": 3,
+     "dist": 40.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "milcarros"
+  },
+  {
+   "de": "B3",
+   "novo": "outra batida",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      9.8,
+      2.7,
+      0
+     ],
+     "az": -4,
+     "el": 6,
+     "dist": 14.25,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      10.6,
+      2.7,
+      0
+     ],
+     "az": 4,
+     "el": 6,
+     "dist": 15.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "prensa"
+  },
+  {
+   "de": "B3.3",
+   "novo": "saem o teto, a porta e o capô",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      10.6,
+      2.7,
+      0
+     ],
+     "az": 4,
+     "el": 6,
+     "dist": 15.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      12.4,
+      2.7,
+      0.8
+     ],
+     "az": 10,
+     "el": 5,
+     "dist": 13.25,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "teto"
+  },
+  {
+   "de": "C1",
+   "novo": "as partes se juntam",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      26,
+      1.9,
+      0
+     ],
+     "az": -20,
+     "el": 18,
+     "dist": 17.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      26,
+      1.6,
+      0
+     ],
+     "az": -8,
+     "el": 13,
+     "dist": 15.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "carroceria"
+  },
+  {
+   "de": "C1.2",
+   "novo": "os robôs soldam",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      26,
+      1.6,
+      0
+     ],
+     "az": -8,
+     "el": 13,
+     "dist": 15.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      26,
+      1.7,
+      0
+     ],
+     "az": 8,
+     "el": 10,
+     "dist": 13.75,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "robos"
+  },
+  {
+   "de": "C1.3",
+   "novo": "os pontos acendem: quatro mil",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      26,
+      1.7,
+      0
+     ],
+     "az": 8,
+     "el": 10,
+     "dist": 13.75,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      26,
+      1.9,
+      0
+     ],
+     "az": -8,
+     "el": 8,
+     "dist": 12.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "solda"
+  },
+  {
+   "de": "C2",
+   "novo": "a carroceria crua",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      26,
+      1.9,
+      0
+     ],
+     "az": -8,
+     "el": 8,
+     "dist": 12.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      25,
+      1.3,
+      0.6
+     ],
+     "az": -22,
+     "el": 9,
+     "dist": 11.75,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "carroceria"
+  },
+  {
+   "de": "C2.2",
+   "novo": "a ferrugem cresce",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      25,
+      1.3,
+      0.6
+     ],
+     "az": -22,
+     "el": 9,
+     "dist": 11.75,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      25.3,
+      1.1,
+      0.6
+     ],
+     "az": -14,
+     "el": 7,
+     "dist": 10.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "ferrugem"
+  },
+  {
+   "de": "C3",
+   "novo": "ele chega pendurado e desce",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      40.6,
+      2.2,
+      0
+     ],
+     "az": -16,
+     "el": 12,
+     "dist": 15.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      41,
+      1.9,
+      0
+     ],
+     "az": -6,
+     "el": 10,
+     "dist": 14.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "carroceria"
+  },
+  {
+   "de": "C3.2",
+   "novo": "dentro da piscina de tinta",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      41,
+      1.9,
+      0
+     ],
+     "az": -6,
+     "el": 10,
+     "dist": 14.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      41.7,
+      1.2,
+      0
+     ],
+     "az": 4,
+     "el": 8,
+     "dist": 12.75,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "tanque"
+  },
+  {
+   "de": "C3.3",
+   "novo": "os raios",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      41.7,
+      1.2,
+      0
+     ],
+     "az": 4,
+     "el": 8,
+     "dist": 12.75,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      42,
+      1.1,
+      0
+     ],
+     "az": 10,
+     "el": 6,
+     "dist": 11.25,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "choque"
+  },
+  {
+   "de": "C3.4",
+   "novo": "a tinta gruda e ele sobe",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      42,
+      1.1,
+      0
+     ],
+     "az": 10,
+     "el": 6,
+     "dist": 11.25,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      41.8,
+      1.8,
+      0
+     ],
+     "az": -4,
+     "el": 7,
+     "dist": 13.75,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "tinta"
+  },
+  {
+   "de": "D1",
+   "novo": "a cor cobre a carroceria",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      55.2,
+      1.7,
+      0
+     ],
+     "az": -12,
+     "el": 12,
+     "dist": 14.25,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      55.6,
+      1.6,
+      0
+     ],
+     "az": 12,
+     "el": 10,
+     "dist": 13.25,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "cor"
+  },
+  {
+   "de": "D1.2",
+   "novo": "ele entra no forno",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      64.4,
+      2.0,
+      0
+     ],
+     "az": -12,
+     "el": 10,
+     "dist": 15.75,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      65.4,
+      2.0,
+      0
+     ],
+     "az": 2,
+     "el": 8,
+     "dist": 15.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "forno"
+  },
+  {
+   "de": "D1.3",
+   "novo": "cento e cinquenta graus",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      65.4,
+      2.0,
+      0
+     ],
+     "az": 2,
+     "el": 8,
+     "dist": 15.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      65.6,
+      2.4,
+      0
+     ],
+     "az": 8,
+     "el": 5,
+     "dist": 14.25,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "forno"
+  },
+  {
+   "de": "D2",
+   "novo": "o carro pintado chega",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      83,
+      1.5,
+      0
+     ],
+     "az": -14,
+     "el": 10,
+     "dist": 13.75,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      83.4,
+      1.4,
+      0
+     ],
+     "az": -4,
+     "el": 8,
+     "dist": 13.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "carroceria"
+  },
+  {
+   "de": "D2.2",
+   "novo": "as portas são arrancadas",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      83.4,
+      1.4,
+      0
+     ],
+     "az": -4,
+     "el": 8,
+     "dist": 13.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      83.6,
+      2.1,
+      0
+     ],
+     "az": 8,
+     "el": 7,
+     "dist": 14.25,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "portas"
+  },
+  {
+   "de": "D3",
+   "novo": "o Léo e a Eva trazem os bancos",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      83.7,
+      1.5,
+      0
+     ],
+     "az": -8,
+     "el": 11,
+     "dist": 15.75,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      83.7,
+      1.4,
+      0
+     ],
+     "az": 2,
+     "el": 9,
+     "dist": 15.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "pessoal"
+  },
+  {
+   "de": "D3.2",
+   "novo": "os bancos entram pelos vãos",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      83.7,
+      1.4,
+      0
+     ],
+     "az": 2,
+     "el": 9,
+     "dist": 15.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      83.7,
+      1.2,
+      0
+     ],
+     "az": 8,
+     "el": 12,
+     "dist": 13.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "bancos"
+  },
+  {
+   "de": "E1",
+   "novo": "o motor sobe",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      84,
+      1.9,
+      0
+     ],
+     "az": 4,
+     "el": 5,
+     "dist": 13.75,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      84.4,
+      1.9,
+      0
+     ],
+     "az": 14,
+     "el": 4,
+     "dist": 12.75,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "motor"
+  },
+  {
+   "de": "E1.2",
+   "novo": "e encaixa por baixo",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      84.4,
+      1.9,
+      0
+     ],
+     "az": 14,
+     "el": 4,
+     "dist": 12.75,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      84.6,
+      2.1,
+      0
+     ],
+     "az": 22,
+     "el": 1,
+     "dist": 11.25,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "motor"
+  },
+  {
+   "de": "E1.3",
+   "novo": "encaixado",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      84.6,
+      2.1,
+      0
+     ],
+     "az": 22,
+     "el": 1,
+     "dist": 11.25,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      84,
+      2.6,
+      0
+     ],
+     "az": 8,
+     "el": 5,
+     "dist": 13.75,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "motor"
+  },
+  {
+   "de": "E1.4",
+   "novo": "as alianças e o confete",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      84,
+      2.6,
+      0
+     ],
+     "az": 8,
+     "el": 5,
+     "dist": 13.75,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      83.8,
+      2.8,
+      0
+     ],
+     "az": -4,
+     "el": 5,
+     "dist": 14.25,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "casamento"
+  },
+  {
+   "de": "E2",
+   "novo": "as rodas encaixam",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      83.8,
+      2.8,
+      0
+     ],
+     "az": -4,
+     "el": 5,
+     "dist": 14.25,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      83.8,
+      1.3,
+      0
+     ],
+     "az": 8,
+     "el": 8,
+     "dist": 13.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "rodas"
+  },
+  {
+   "de": "E2.2",
+   "novo": "as portas descem do trilho",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      83.8,
+      1.3,
+      0
+     ],
+     "az": 8,
+     "el": 8,
+     "dist": 13.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      83.8,
+      1.7,
+      0
+     ],
+     "az": -6,
+     "el": 8,
+     "dist": 13.25,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "portas"
+  },
+  {
+   "de": "E2.3",
+   "novo": "a chuva; o mascote no guarda-sol",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      98.8,
+      1.9,
+      0
+     ],
+     "az": -16,
+     "el": 10,
+     "dist": 14.75,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      99.2,
+      1.8,
+      0
+     ],
+     "az": -6,
+     "el": 8,
+     "dist": 13.75,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "chuva"
+  },
+  {
+   "de": "E2.4",
+   "novo": "a água bate e escorre",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      99.2,
+      1.8,
+      0
+     ],
+     "az": -6,
+     "el": 8,
+     "dist": 13.75,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      99.1,
+      1.5,
+      0
+     ],
+     "az": 4,
+     "el": 7,
+     "dist": 13.25,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "chuva"
+  },
+  {
+   "de": "F1",
+   "novo": "a chave no contato",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      107,
+      2.2,
+      0
+     ],
+     "az": -4,
+     "el": 7,
+     "dist": 14.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      107.4,
+      2.3,
+      0
+     ],
+     "az": 8,
+     "el": 6,
+     "dist": 13.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "chave"
+  },
+  {
+   "de": "F1.2",
+   "novo": "a chave gira",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      107.4,
+      2.3,
+      0
+     ],
+     "az": 8,
+     "el": 6,
+     "dist": 13.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      107.4,
+      2.5,
+      0.4
+     ],
+     "az": 14,
+     "el": 4,
+     "dist": 11.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "chave"
+  },
+  {
+   "de": "F1.3",
+   "novo": "os faróis acendem",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      107.4,
+      2.5,
+      0.4
+     ],
+     "az": 14,
+     "el": 4,
+     "dist": 11.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      108.2,
+      1.5,
+      0
+     ],
+     "az": 38,
+     "el": 7,
+     "dist": 12.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "farol"
+  },
+  {
+   "de": "F2",
+   "novo": "atrás dele, outro",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      110,
+      2.2,
+      0
+     ],
+     "az": 44,
+     "el": 8,
+     "dist": 17.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      111,
+      2.4,
+      0
+     ],
+     "az": 50,
+     "el": 10,
+     "dist": 20.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "fila"
+  },
+  {
+   "de": "F2.3",
+   "novo": "um a cada volta do relógio",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      111,
+      2.4,
+      0
+     ],
+     "az": 50,
+     "el": 10,
+     "dist": 20.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      112,
+      3.0,
+      0
+     ],
+     "az": 54,
+     "el": 10,
+     "dist": 21.88,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "fila"
+  },
+  {
+   "de": "Q1",
+   "novo": "o mascote de frente",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      134,
+      1.4,
+      3
+     ],
+     "az": -10,
+     "el": 6,
+     "dist": 8.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      134,
+      1.35,
+      3
+     ],
+     "az": 0,
+     "el": 5,
+     "dist": 7.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "Q1.2",
+   "novo": "o volante",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      134,
+      1.35,
+      3
+     ],
+     "az": 0,
+     "el": 5,
+     "dist": 7.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      133.8,
+      1.3,
+      3
+     ],
+     "az": -5,
+     "el": 5,
+     "dist": 7.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "volante"
+  },
+  {
+   "de": "Q1.3",
+   "novo": "o banco do carona",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      133.8,
+      1.3,
+      3
+     ],
+     "az": -5,
+     "el": 5,
+     "dist": 7.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      134.1,
+      1.25,
+      3
+     ],
+     "az": 5,
+     "el": 5,
+     "dist": 7.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "carona"
+  },
+  {
+   "de": "Q1.4",
+   "novo": "ele acena",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      134.1,
+      1.25,
+      3
+     ],
+     "az": 5,
+     "el": 5,
+     "dist": 7.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      134,
+      1.35,
+      3
+     ],
+     "az": 0,
+     "el": 5,
+     "dist": 8.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  }
+ ],
+ "eventos": [
+  {
+   "tipo": "som",
+   "em": "A1.2",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "A2.2",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "B1:esmaga",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "B1:seiscentas",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "B2:mil",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "B3:segundos",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "B3:teto",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "B3:porta",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "B3.5",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "C1:juntam",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "C1:quatro",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "C2:enferruja",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "C3:piscina",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "C3:choque",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "D1:cor",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "D1:cinquenta",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "D2:arrancam",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "D3:bancos",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "E1:baixo",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "E1:casamento",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "E2:rodas",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "E2:voltam",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "E2:chuva",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "F1:chave",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "F1:liga",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "F2:minuto",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:volante",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:carona",
+   "nota": "tique"
+  },
+  {
+   "tipo": "tremor",
+   "em": "B1:esmaga",
+   "forca": 0.006,
+   "dur": 0.35
+  },
+  {
+   "tipo": "tremor",
+   "em": "B3:segundos",
+   "forca": 0.004,
+   "dur": 0.25
+  },
+  {
+   "tipo": "tremor",
+   "em": "D2:arrancam",
+   "forca": 0.003,
+   "dur": 0.25
+  },
+  {
+   "tipo": "tremor",
+   "em": "E1:baixo",
+   "forca": 0.002,
+   "dur": 0.2
+  },
+  {
+   "tipo": "tremor",
+   "nome": "rolo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "carro",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "mascote",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "fabrica",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "prensa",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "chapa",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "milcarros",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "teto",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "porta",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "capo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "robos",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "carroceria",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "solda",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "ferrugem",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "tanque",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "choque",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "tinta",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "cor",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "forno",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "portas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "pessoal",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "bancos",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "motor",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "casamento",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "rodas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "chuva",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "chave",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "farol",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "fila",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "relogio",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "volante",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "carona",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  }
+ ]
+}
