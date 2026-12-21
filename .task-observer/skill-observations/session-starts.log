@@ -10,3 +10,5 @@
 2026-12-20 23:41 [espaco-em-codigo] session start 4-5: activation=present (CLAUDE.md block v3.13.0) concurrency=ok
 2026-12-21 00:36 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 4 parsed 4 3 review=last never, marker absent 6 staged=none 7 log=4 entries; 4-5 appended by the session
 2026-12-21 00:36 [espaco-em-codigo] session start 4-5: activation=present (CLAUDE.md block v3.13.0) concurrency=ok
+2026-12-21 17:16 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 4 parsed 4 3 review=last never, marker absent 6 staged=none 7 log=4 entries; 4-5 appended by the session
+2026-12-21 17:16 [espaco-em-codigo] session start 4-5: activation=CLAUDE.md block present (post-compaction re-run) concurrency=per-file log, no guard needed
