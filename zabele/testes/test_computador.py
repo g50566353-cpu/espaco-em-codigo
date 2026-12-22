@@ -140,3 +140,11 @@ def test_capturas_nao_vao_para_o_disco(falso, contexto, terminal, casa):
     falso.roteiro = [[acao('screenshot')]]
     agente.rodar(ctx, 'x')
     assert not [p for p in (casa / 'casa').rglob('*') if p.is_file() and 'conversas' in str(p)]
+
+
+def test_cerebro_gratis_recusado_nao_mexe_em_nada(falso, contexto, terminal):
+    ctx = contexto('computador', respostas='nao', claude=False)
+    falso.roteiro = [[usar('left_click', {'coordinate': [320, 300]}), usar('type', {'text': 'nao\n'})]]
+    agente.rodar(ctx, 'x')
+    r = resultados(falso.pedidos[1])
+    assert mouse.Controller().position == (20, 20) and terminal.read_text() == '' and all(x['is_error'] for x in r)

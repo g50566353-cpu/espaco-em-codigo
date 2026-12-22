@@ -56,6 +56,37 @@ def test_pesquisa_do_claude_vira_citacao_numerada(falso, contexto):
     assert ctx.tudo() == 'O Brasil tem 213 milhões [1] de pessoas.'
     assert ctx.conversa.fontes == [{'url': 'https://ibge.gov.br/a', 'titulo': 'IBGE'}]
     assert [t['type'] for t in falso.pedidos[0]['tools']] == ['web_search_20260318', 'web_fetch_20260318']
+    assert all(t['allowed_callers'] == ['direct'] for t in falso.pedidos[0]['tools'])
+
+
+def test_pesquisa_do_claude_de_ponta_a_ponta(falso, contexto):
+    busca = {'type': 'server_tool_use', 'id': 'srvtoolu_1', 'name': 'web_search', 'input': {'query': 'censo 2022'}}
+    achados = {'type': 'web_search_tool_result', 'tool_use_id': 'srvtoolu_1', 'content': [{'type': 'web_search_result', 'url': 'https://ibge.gov.br/censo', 'title': 'Censo', 'encrypted_content': 'segredo==', 'page_age': None}]}
+    abre = {'type': 'server_tool_use', 'id': 'srvtoolu_2', 'name': 'web_fetch', 'input': {'url': 'https://ibge.gov.br/censo'}}
+    pagina = {'type': 'web_fetch_tool_result', 'tool_use_id': 'srvtoolu_2', 'content': {'type': 'web_fetch_result', 'url': 'https://ibge.gov.br/censo', 'retrieved_at': None,
+              'content': {'type': 'document', 'title': 'Censo 2022', 'citations': {'enabled': True}, 'source': {'type': 'text', 'media_type': 'text/plain', 'data': '203 milhões'}}}}
+    cita = {'type': 'char_location', 'cited_text': '203 milhões', 'document_index': 0, 'document_title': 'Censo 2022', 'start_char_index': 0, 'end_char_index': 11}
+    ctx = contexto('pesquisa')
+    falso.roteiro = [[busca, achados, abre, pagina, texto('Eram 203 milhões', citations=[cita])], [texto('Sim', citations=[cita])]]
+    agente.rodar(ctx, 'quantos?')
+    assert ctx.tudo() == 'Eram 203 milhões [1]' and ctx.conversa.fontes == [{'url': 'https://ibge.gov.br/censo', 'titulo': 'Censo 2022'}]
+    assert [(e['nome'], e['resumo']) for e in ctx.tipos('ferramenta')] == [('web_search', 'censo 2022'), ('web_fetch', 'https://ibge.gov.br/censo')]
+    assert ctx.conversa.custo == pytest.approx((1000 * 4 + 500 * 20) / 1e6 + 0.01)
+    agente.rodar(ctx, 'certeza?')                          # os blocos da busca voltam intactos, com o conteúdo cifrado
+    volta = falso.pedidos[1]['messages'][1]['content']
+    assert volta[0]['input'] == busca['input'] and volta[1]['content'][0]['encrypted_content'] == 'segredo==' and volta[3]['content']['url'] == 'https://ibge.gov.br/censo'
+    assert len(ctx.conversa.fontes) == 1
+
+
+def test_parar_enquanto_o_modelo_pensa_calado(falso, contexto):
+    ctx = contexto()
+    falso.silencio, falso.roteiro = 15, [[texto('tarde demais')]]
+    threading.Timer(0.8, ctx.interromper).start()
+    inicio = time.monotonic()
+    agente.rodar(ctx, 'x')
+    assert time.monotonic() - inicio < 2 and ctx.tudo() == '' and ctx.tipos('aviso')[0]['texto'] == 'Parei.'
+    time.sleep(0.5)
+    assert falso.caiu is True                              # a ligação caiu do outro lado: o serviço para de gerar
 
 
 def test_codigo_conserta_e_roda(falso, contexto, projeto):
@@ -159,6 +190,7 @@ def test_pausa_do_servidor_continua_e_recusa_avisa(falso, contexto):
     agente.rodar(ctx, 'y')
     assert 'recusou' in ctx.tipos('erro')[0]['texto']
     agente.rodar(ctx, 'z')
+    assert [m['content'][0]['text'] for m in falso.pedidos[-1]['messages'] if m['role'] == 'user'] == ['x', 'z']      # o pedido recusado não volta
 
 
 @pytest.mark.parametrize('codigo, trecho', [(401, 'chave'), (404, 'modelo'), (400, 'recusou')])

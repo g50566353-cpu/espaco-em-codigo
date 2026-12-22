@@ -280,3 +280,4 @@
 2026-12-22 01:00 [espaco-em-codigo] session-start scan: files=31 parsed=31 principles=0
 2026-12-22 01:00 loaded task-observer — 5 open observations
 2026-12-22 01:01 [skill-observations] session-start scan: files=31 parsed=31 principles=0
+2026-12-22 01:11 [espaco-em-codigo] task: Zabelê personal AI app — logged: archive (claude-api, web search default and citations); extended 0026 (protocol late, 4th time) and 0008 (install gate, 3rd time); user corrections: none; incidents: gallery race, Esc-Esc deaf during waits and stop during silent thinking were app defects, fixed with tests, not skill findings

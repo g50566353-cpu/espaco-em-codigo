@@ -77,6 +77,7 @@ def ferramentas(conversa, cerebro, mesa=None) -> tuple[list, dict]:
     definicoes = [f.definicao(cerebro.real) for f in minhas]
     if cerebro.real:
         fundo = conversa.modo == 'pesquisa'
-        definicoes += [{'type': 'web_search_20260318', 'name': 'web_search', 'max_uses': 20 if fundo else 6},
-                       {'type': 'web_fetch_20260318', 'name': 'web_fetch', 'max_uses': 20 if fundo else 6, 'citations': {'enabled': True}, 'max_content_tokens': 30000}]
+        # "direct": sem isso, os resultados passam por um filtro em código e as citações deixam de ser garantidas
+        definicoes += [{'type': 'web_search_20260318', 'name': 'web_search', 'allowed_callers': ['direct'], 'max_uses': 20 if fundo else 6},
+                       {'type': 'web_fetch_20260318', 'name': 'web_fetch', 'allowed_callers': ['direct'], 'max_uses': 20 if fundo else 6, 'citations': {'enabled': True}, 'max_content_tokens': 30000}]
     return definicoes, {f.nome: f for f in minhas}

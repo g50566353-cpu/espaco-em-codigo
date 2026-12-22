@@ -80,7 +80,7 @@ function selo() {
   const c = S.conversa, a = S.estado.ajustes;
   $('selo').textContent = S.modo === 'imagens' ? '' : (c?.cerebro || a.cerebro) === 'claude' ? (S.estado.modelos[c?.modelo || a.modelo_claude] || c?.modelo || '').split(' (')[0] : `Grátis · ${c?.modelo || a.modelo_gratis}`;
 }
-const mostrarGasto = (v) => { $('gasto').textContent = v > 0 ? `US$ ${v < 0.01 ? '<0,01' : v.toFixed(2).replace('.', ',')}` : ''; $('gasto').title = 'Gasto estimado desta conversa, sem contar a busca na web'; };
+const mostrarGasto = (v) => { $('gasto').textContent = v > 0 ? `US$ ${v < 0.01 ? '<0,01' : v.toFixed(2).replace('.', ',')}` : ''; $('gasto').title = 'Gasto estimado desta conversa, com as buscas na web'; };
 
 function escolha(rotulo, itens, atual, ao) {
   const s = el('select'); s.setAttribute('aria-label', rotulo);

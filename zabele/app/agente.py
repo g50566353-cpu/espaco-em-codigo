@@ -91,16 +91,18 @@ def laco(ctx: Contexto, cerebro: Cerebro, mesa=None) -> None:
     conv = ctx.conversa
     sistema = modos.sistema(conv, cerebro, ctx.ajustes['nome'])
     definicoes, minhas = modos.ferramentas(conv, cerebro, mesa)
+    inicio = len(conv.mensagens) - 1               # onde está a mensagem que a pessoa acabou de mandar
     for _ in range(modos.VOLTAS[conv.modo]):
         if ctx.parar.is_set():
             raise Parou
-        resposta = cerebro.turno(ctx.emitir, ctx.parar, lambda b: citacoes(ctx, b), sistema=sistema, mensagens=conv.mensagens, ferramentas=definicoes,
+        resposta = cerebro.turno(ctx.emitir, ctx.parar, lambda b, prontos: citacoes(ctx, b, prontos), sistema=sistema, mensagens=conv.mensagens, ferramentas=definicoes,
                                  esforco=modos.ESFORCO[conv.modo], container=conv.recipiente or None)
         conv.custo += custo(conv.modelo, resposta.usage)
         if getattr(resposta, 'container', None):
             conv.recipiente = resposta.container.id
         motivo = resposta.stop_reason
-        if motivo == 'refusal':                    # a resposta recusada não entra no histórico
+        if motivo == 'refusal':                    # o pedido recusado sai do histórico, senão seria recusado de novo junto com o próximo
+            del conv.mensagens[inicio:]
             raise Falha('O modelo recusou este pedido por segurança. Tente explicar de outro jeito.')
         if resposta.content:
             conv.mensagens.append({'role': 'assistant', 'content': [b.to_dict() for b in resposta.content]})
@@ -201,12 +203,25 @@ def na_tela(ctx: Contexto, bloco, mesa: Mesa) -> dict:
     return r
 
 
-def citacoes(ctx: Contexto, bloco) -> None:
+def paginas_abertas(ctx: Contexto, prontos: list) -> list[tuple[str, str]]:
+    """As páginas que o Claude abriu nesta conversa, na ordem: (endereço, título)."""
+    antigos = [b for m in ctx.conversa.mensagens if m['role'] == 'assistant' and isinstance(m['content'], list) for b in m['content']]
+    paginas = []
+    for b in antigos + [b.to_dict() for b in prontos if b.type == 'web_fetch_tool_result']:
+        if b['type'] == 'web_fetch_tool_result' and b['content'].get('type') == 'web_fetch_result':
+            paginas.append((b['content']['url'], b['content']['content'].get('title') or ''))
+    return paginas
+
+
+def citacoes(ctx: Contexto, bloco, prontos: list) -> None:
     """Quando um trecho citado pelo Claude termina, põe o número das páginas logo depois dele."""
     numeros = []
     for c in getattr(bloco, 'citations', None) or []:
-        titulo = getattr(c, 'document_title', None) or getattr(c, 'title', None) or ''
-        url = getattr(c, 'url', None) or (titulo if titulo.startswith('http') else '')
+        url, titulo = getattr(c, 'url', None), getattr(c, 'title', None)
+        if not url:                                # a citação de uma página aberta traz só a posição e o título do documento
+            titulo, posicao, paginas = getattr(c, 'document_title', None) or '', getattr(c, 'document_index', -1), paginas_abertas(ctx, prontos)
+            iguais = {u for u, t in paginas if t and t == titulo}
+            url = iguais.pop() if len(iguais) == 1 else paginas[posicao][0] if 0 <= posicao < len(paginas) else ''
         if url.startswith(('http://', 'https://')):
             n = fonte(ctx, url, titulo or url)
             if n not in numeros:

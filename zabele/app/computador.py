@@ -140,6 +140,7 @@ class Mesa(BetaAbstractComputerToolset20260801):
 
     def close(self):
         """No fim ou na parada, nada fica apertado e o teclado volta a ser o da pessoa."""
+        super().close()
         if self.segurado:
             self.rato.release(self.mouse_mod.Button.left)
         if hasattr(self.teclado, 'devolver'):

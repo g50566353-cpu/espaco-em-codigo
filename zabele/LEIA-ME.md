@@ -15,7 +15,7 @@ Uma IA pessoal que roda no seu computador e abre no navegador. O nome vem de uma
 Precisa do Python 3.11 ou mais novo ([python.org/downloads](https://www.python.org/downloads/)).
 
 - **Windows:** dois cliques em `iniciar.bat`.
-- **Mac:** dois cliques em `iniciar.command`.
+- **Mac:** dois cliques em `iniciar.command`. Se o Mac bloquear por ser um arquivo baixado, abra Ajustes do Sistema > Privacidade e Segurança e clique em "Abrir Mesmo Assim".
 - **Linux:** `./iniciar.sh` no terminal.
 
 Na primeira vez, o iniciador mostra a lista de pacotes (`requirements.txt`, todos do pypi.org) e só instala se você responder `s`. Tudo fica na pasta `.venv`, aqui dentro.
@@ -26,7 +26,7 @@ O navegador abre sozinho. O endereço tem uma senha que muda a cada vez: use sem
 
 A Zabelê é o aplicativo. Quem pensa é um modelo, e você escolhe qual em **Ajustes**.
 
-- **Claude** (pago por uso). Crie uma chave em [platform.claude.com](https://platform.claude.com) e cole nos Ajustes. É o mais capaz e o melhor para Código e Computador. O padrão é o Opus 5.6, e o gasto estimado aparece ao lado do botão de enviar.
+- **Claude** (pago por uso). Crie uma chave em [platform.claude.com](https://platform.claude.com) e cole nos Ajustes. É o mais capaz e o melhor para Código e Computador. O padrão é o Opus 5.6, e o gasto estimado aparece ao lado do botão de enviar. A busca na web custa US$ 10 por mil buscas, além do texto, e já entra na conta.
 - **Grátis.** Use o FreeLLMAPI: abra o programa, copie a chave unificada da página Keys e cole nos Ajustes. O programa de mesa usa `http://127.0.0.1:31415`, e a versão de servidor usa a porta 3001. A qualidade depende do modelo que ele escolher. O modo Computador precisa de um modelo que enxergue imagens.
 
 **Imagens** vão para qualquer serviço com a rota `/v1/images/generations`: o próprio FreeLLMAPI ou `https://gen.pollinations.ai`, com uma chave de lá. O Claude não cria imagens, então esta parte precisa de um desses dois mesmo quando o cérebro é o Claude.

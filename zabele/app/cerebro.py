@@ -3,6 +3,10 @@
 O mesmo caminho serve aos dois cérebros. O "claude" fala com a API da Anthropic. O "gratis" fala com um serviço local
 que entende o mesmo protocolo (o FreeLLMAPI, por exemplo), mas sem os recursos que só a API real tem: busca na web do
 servidor, ferramenta de computador, troca automática de modelo e pensamento adaptativo."""
+import queue
+import socket
+import threading
+
 import anthropic
 
 from . import ajustes, cofre
@@ -59,35 +63,77 @@ class Cerebro:
         """Faz um pedido e devolve a mensagem inteira. O texto vai saindo por emitir()."""
         for tentativa in range(3):
             try:
-                with self.cliente.beta.messages.stream(**self.pedido(**pedido)) as fluxo:
-                    for ev in fluxo:
-                        if parar.is_set():
-                            raise Parou
-                        if ev.type == 'text':
-                            emitir({'tipo': 'texto', 'texto': ev.text})
-                        elif ev.type == 'thinking':
-                            emitir({'tipo': 'pensando', 'texto': ev.thinking})
-                        elif ev.type == 'content_block_start':
-                            bloco = ev.content_block
-                            if bloco.type == 'thinking':
-                                emitir({'tipo': 'pensando', 'texto': ''})
-                            elif bloco.type == 'tool_use':
-                                emitir({'tipo': 'preparando', 'nome': bloco.name})
-                        elif ev.type == 'content_block_stop' and ev.content_block.type == 'text':
-                            ao_citar(ev.content_block)
-                    return fluxo.get_final_message()
+                return self.receber(emitir, parar, ao_citar, self.pedido(**pedido))
             except ValueError:
                 # o SDK não conseguiu ler o JSON de uma ferramenta: pede de novo, no máximo duas vezes
                 if tentativa == 2:
                     raise
                 emitir({'tipo': 'refazer'})
 
+    def receber(self, emitir, parar, ao_citar, pedido):
+        """A leitura fica em outra linha de execução. O modelo pode passar minutos pensando em silêncio, e o Parar tem
+        de valer nesse tempo também, não só quando chega o próximo pedaço."""
+        fila, aberto = queue.Queue(), []
+
+        def ler():
+            try:
+                with self.cliente.beta.messages.stream(**pedido) as fluxo:
+                    aberto.append(fluxo)
+                    for ev in fluxo:
+                        if parar.is_set():
+                            return
+                        fila.put(('evento', ev))
+                    fila.put(('fim', fluxo.get_final_message()))
+            except BaseException as erro:             # segue para quem está esperando do outro lado da fila
+                fila.put(('erro', erro))
+        threading.Thread(target=ler, daemon=True).start()
+        prontos = []                                  # os blocos que já terminaram, para achar o endereço de uma citação
+        while True:
+            if parar.is_set():
+                desligar(aberto)
+                raise Parou
+            try:
+                tipo, ev = fila.get(timeout=0.15)
+            except queue.Empty:
+                continue
+            if tipo == 'fim':
+                return ev
+            if tipo == 'erro':
+                raise ev
+            if ev.type == 'text':
+                emitir({'tipo': 'texto', 'texto': ev.text})
+            elif ev.type == 'thinking':
+                emitir({'tipo': 'pensando', 'texto': ev.thinking})
+            elif ev.type == 'content_block_start':
+                if ev.content_block.type == 'thinking':
+                    emitir({'tipo': 'pensando', 'texto': ''})
+                elif ev.content_block.type in ('tool_use', 'server_tool_use'):
+                    emitir({'tipo': 'preparando', 'nome': ev.content_block.name})
+            elif ev.type == 'content_block_stop':
+                bloco = ev.content_block
+                prontos.append(bloco)
+                if bloco.type == 'text':
+                    ao_citar(bloco, prontos)
+                elif bloco.type == 'server_tool_use' and bloco.name in ('web_search', 'web_fetch'):
+                    emitir({'tipo': 'ferramenta', 'nome': bloco.name, 'resumo': str(bloco.input.get('query') or bloco.input.get('url') or '')[:300]})
+                    emitir({'tipo': 'preparando', 'nome': bloco.name})
+
+
+def desligar(aberto: list) -> None:
+    """Corta a ligação de verdade, para o serviço parar de gerar (e de cobrar) uma resposta que ninguém vai ler."""
+    for fluxo in aberto:
+        try:
+            fluxo.response.extensions['network_stream'].get_extra_info('socket').shutdown(socket.SHUT_RDWR)
+        except Exception:                             # já fechada, ou uma versão sem esse acesso: a leitura termina sozinha
+            pass
+
 
 def custo(modelo: str, uso) -> float:
     if modelo not in PRECOS or uso is None:
         return 0.0
     entrada, saida, lido = PRECOS[modelo]
-    return ((uso.input_tokens or 0) * entrada + (uso.output_tokens or 0) * saida + (uso.cache_read_input_tokens or 0) * lido
+    buscas = getattr(getattr(uso, 'server_tool_use', None), 'web_search_requests', 0) or 0      # US$ 10 por mil buscas
+    return buscas * 0.01 + ((uso.input_tokens or 0) * entrada + (uso.output_tokens or 0) * saida + (uso.cache_read_input_tokens or 0) * lido
             + (uso.cache_creation_input_tokens or 0) * entrada * 1.25) / 1e6
 
 

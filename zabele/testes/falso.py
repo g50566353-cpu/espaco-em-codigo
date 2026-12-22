@@ -10,7 +10,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from PIL import Image
 
-CAMPOS = {'text': {'type', 'text', 'citations'}, 'thinking': {'type', 'thinking', 'signature'}, 'tool_use': {'type', 'id', 'name', 'input', 'toolset_name', 'caller'}}
+SERVIDOR = {'web_search_tool_result', 'web_fetch_tool_result'}
+CAMPOS = {'server_tool_use': {'type', 'id', 'name', 'input', 'caller'}, **{t: {'type', 'tool_use_id', 'content', 'caller'} for t in SERVIDOR}, 'text': {'type', 'text', 'citations'}, 'thinking': {'type', 'thinking', 'signature'}, 'tool_use': {'type', 'id', 'name', 'input', 'toolset_name', 'caller'}}
 
 
 def texto(t, **k):
@@ -25,7 +26,7 @@ def usar(nome, entrada, **k):
 class Falso:
     def __init__(self):
         self.roteiro, self.pedidos, self.problemas, self.cabecalhos, self.imagens = [], [], [], [], []
-        self.pausa, self.erro_imagem = 0, None
+        self.pausa, self.silencio, self.erro_imagem, self.recusou, self.caiu = 0, 0, None, False, None
         dono = self
 
         class Rota(BaseHTTPRequestHandler):
@@ -78,8 +79,16 @@ class Falso:
                     self.wfile.write(f'event: {tipo}\ndata: {json.dumps({"type": tipo, **k})}\n\n'.encode())
                     self.wfile.flush()
                 ev('message_start', message={'id': 'msg_1', 'type': 'message', 'role': 'assistant', 'model': corpo['model'], 'content': [], 'stop_reason': None, 'stop_sequence': None, 'usage': {'input_tokens': 1000, 'output_tokens': 1}})
+                if dono.silencio:                          # pensa calado, como o modelo de verdade
+                    self.connection.settimeout(dono.silencio)
+                    try:
+                        dono.caiu = self.connection.recv(1) == b''
+                    except TimeoutError:
+                        dono.caiu = False
                 for i, b in enumerate(blocos):
-                    if b['type'] == 'text':
+                    if b['type'] in SERVIDOR:
+                        ev('content_block_start', index=i, content_block=b)
+                    elif b['type'] == 'text':
                         ev('content_block_start', index=i, content_block={'type': 'text', 'text': ''})
                         for c in b.get('citations', []):
                             ev('content_block_delta', index=i, delta={'type': 'citations_delta', 'citation': c})
@@ -96,7 +105,8 @@ class Falso:
                         for p in range(0, len(bruto), 40):
                             ev('content_block_delta', index=i, delta={'type': 'input_json_delta', 'partial_json': bruto[p:p + 40]})
                     ev('content_block_stop', index=i)
-                ev('message_delta', delta={'stop_reason': motivo, 'stop_sequence': None}, usage={'output_tokens': 500})
+                dono.recusou = motivo == 'refusal'
+                ev('message_delta', delta={'stop_reason': motivo, 'stop_sequence': None}, usage={'output_tokens': 500, 'server_tool_use': {'web_search_requests': sum(b.get('name') == 'web_search' for b in blocos), 'web_fetch_requests': 0}})
                 ev('message_stop')
 
         self.servidor = ThreadingHTTPServer(('127.0.0.1', 0), Rota)
@@ -106,7 +116,7 @@ class Falso:
 
     def conferir(self, corpo):
         m = corpo['messages']
-        if self.pedidos and self.pedidos[-1].get('system') == corpo.get('system') and m[:len(self.pedidos[-1]['messages'])] != self.pedidos[-1]['messages']:
+        if self.pedidos and not self.recusou and self.pedidos[-1].get('system') == corpo.get('system') and m[:len(self.pedidos[-1]['messages'])] != self.pedidos[-1]['messages']:
             self.problemas.append('o histórico foi editado')
         for i, msg in enumerate(m):
             if not msg['content']:
