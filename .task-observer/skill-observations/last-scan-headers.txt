@@ -680,3 +680,24 @@ next_actor: review
 use_evidence:
 escalated:
 ---
+# 0032-web-search-default-and-citations.md
+id: 32
+title: "The API skill recommends the dynamic-filtering web search as the default without saying that citations are only documented for direct calls, or that page-fetch citations carry no URL"
+status: open
+type: open-source
+skill: [claude-api]
+proposes_skill: []
+target_file: []
+siblings_checked: "none — no family registry (skill-observations/skill-families.md absent) and no other installed skill covers the Messages API server tools"
+area: "API Drift table, web search / web fetch row; Server Tools quick reference"
+date: 2026-12-22
+session_context: "Building a personal assistant app whose research mode shows numbered sources"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "run: grep -rn -i citation over the skill's markdown filtered on search, fetch and filter -> no line about allowed_callers and citations; NOT RUN against the live API, no key in the session"
+next_actor: review
+use_evidence:
+escalated:
+---

@@ -1,0 +1,1491 @@
+{
+ "titulo": "E se os seus ossos fossem indestrutíveis?",
+ "estilo": "vivo",
+ "poeira": false,
+ "cauda": 1.7,
+ "extra": "extra.js",
+ "objetos": {},
+ "planos": [
+  {
+   "de": "inicio",
+   "novo": "o ossão e o martelo erguido",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.95,
+      2.75,
+      0.3
+     ],
+     "az": -9,
+     "el": 5,
+     "dist": 10.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.95,
+      2.75,
+      0.3
+     ],
+     "az": -5,
+     "el": 5,
+     "dist": 10.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "osso"
+  },
+  {
+   "de": "A1:indestrutiveis",
+   "novo": "o martelo bate e se parte",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.95,
+      2.75,
+      0.3
+     ],
+     "az": -5,
+     "el": 5,
+     "dist": 10.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      1.0,
+      2.75,
+      0.3
+     ],
+     "az": 2,
+     "el": 4,
+     "dist": 10.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "osso"
+  },
+  {
+   "de": "A2",
+   "novo": "o mascote na beira do telhado",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -5.05,
+      5.6,
+      -1.3
+     ],
+     "az": 18,
+     "el": -8,
+     "dist": 6.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -5.05,
+      5.75,
+      -1.3
+     ],
+     "az": 10,
+     "el": -6,
+     "dist": 5.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "A2:cai",
+   "novo": "ele despenca",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -5.05,
+      5.75,
+      -1.3
+     ],
+     "az": 10,
+     "el": -6,
+     "dist": 5.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -4.97,
+      1.7,
+      0.5
+     ],
+     "az": 6,
+     "el": 4,
+     "dist": 7.6,
+     "mm": 28
+    },
+    "curva": "parte"
+   },
+   "heroi": "mascote",
+   "borrao": false
+  },
+  {
+   "de": "A2.2+0.06",
+   "novo": "ele bate no chão",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -4.97,
+      1.7,
+      0.5
+     ],
+     "az": 6,
+     "el": 4,
+     "dist": 7.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -4.95,
+      1.25,
+      0.6
+     ],
+     "az": 6,
+     "el": 6,
+     "dist": 7.4,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "mascote",
+   "borrao": false
+  },
+  {
+   "de": "A2.3",
+   "novo": "o raio X: tudo inteiro",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -4.95,
+      1.25,
+      0.6
+     ],
+     "az": 6,
+     "el": 6,
+     "dist": 7.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -3.4,
+      2.1,
+      0.2
+     ],
+     "az": 2,
+     "el": 4,
+     "dist": 10.0,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "esqueleto"
+  },
+  {
+   "de": "A3",
+   "novo": "a capa de super-herói",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -3.4,
+      2.1,
+      0.2
+     ],
+     "az": 2,
+     "el": 4,
+     "dist": 10.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -3.55,
+      2.0,
+      0.3
+     ],
+     "az": -4,
+     "el": 3,
+     "dist": 9.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "A3.2",
+   "novo": "o alarme vermelho",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -3.55,
+      2.0,
+      0.3
+     ],
+     "az": -4,
+     "el": 3,
+     "dist": 9.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -3.15,
+      2.15,
+      0.1
+     ],
+     "az": 3,
+     "el": 3,
+     "dist": 8.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "esqueleto"
+  },
+  {
+   "de": "B1",
+   "novo": "o esqueleto cai e para",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -3.0,
+      2.3,
+      0.1
+     ],
+     "az": -3,
+     "el": 2,
+     "dist": 6.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -3.0,
+      2.35,
+      0.1
+     ],
+     "az": 0,
+     "el": 2,
+     "dist": 6.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "cranio"
+  },
+  {
+   "de": "B1.2",
+   "novo": "o cérebro solto",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -3.0,
+      2.35,
+      0.1
+     ],
+     "az": 0,
+     "el": 2,
+     "dist": 6.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -3.0,
+      2.78,
+      0.2
+     ],
+     "az": 3,
+     "el": 2,
+     "dist": 3.5,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "cerebro"
+  },
+  {
+   "de": "B1.3",
+   "novo": "ele desce",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -3.0,
+      2.78,
+      0.2
+     ],
+     "az": 3,
+     "el": 2,
+     "dist": 3.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -3.0,
+      2.84,
+      0.2
+     ],
+     "az": -3,
+     "el": 1,
+     "dist": 3.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "cerebro"
+  },
+  {
+   "de": "B1.4",
+   "novo": "ele bate no fundo",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -3.0,
+      2.84,
+      0.2
+     ],
+     "az": -3,
+     "el": 1,
+     "dist": 3.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -3.0,
+      2.84,
+      0.2
+     ],
+     "az": -6,
+     "el": 1,
+     "dist": 2.8,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "cerebro"
+  },
+  {
+   "de": "B2",
+   "novo": "o coração desce",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -2.95,
+      1.75,
+      0.3
+     ],
+     "az": 0,
+     "el": 1,
+     "dist": 3.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -2.92,
+      1.72,
+      0.3
+     ],
+     "az": 4,
+     "el": 1,
+     "dist": 2.7,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "coracao"
+  },
+  {
+   "de": "B2.2",
+   "novo": "a artéria se abre",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -2.92,
+      1.72,
+      0.3
+     ],
+     "az": 4,
+     "el": 1,
+     "dist": 2.7,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -2.86,
+      1.8,
+      0.3
+     ],
+     "az": 9,
+     "el": 1,
+     "dist": 2.2,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "arteria"
+  },
+  {
+   "de": "C1",
+   "novo": "o mascote de frente",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.2,
+      1.35,
+      1.2
+     ],
+     "az": -8,
+     "el": 4,
+     "dist": 5.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.0,
+      1.35,
+      1.2
+     ],
+     "az": -3,
+     "el": 4,
+     "dist": 5.2,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "C2",
+   "novo": "o ouro sai: osso de verdade",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.2,
+      2.2,
+      0.2
+     ],
+     "az": -10,
+     "el": 4,
+     "dist": 8.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      1.25,
+      2.2,
+      0.2
+     ],
+     "az": -4,
+     "el": 4,
+     "dist": 7.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "osso"
+  },
+  {
+   "de": "C2.2",
+   "novo": "os comilões mordem",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.25,
+      2.2,
+      0.2
+     ],
+     "az": -4,
+     "el": 4,
+     "dist": 7.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      1.35,
+      2.5,
+      0.2
+     ],
+     "az": -10,
+     "el": 3,
+     "dist": 5.4,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "comiloes"
+  },
+  {
+   "de": "C2.4",
+   "novo": "os obreiros tapam",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.35,
+      2.5,
+      0.2
+     ],
+     "az": -10,
+     "el": 3,
+     "dist": 5.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      1.3,
+      2.3,
+      0.2
+     ],
+     "az": 5,
+     "el": 3,
+     "dist": 8.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "obreiros"
+  },
+  {
+   "de": "C3",
+   "novo": "o relógio dispara",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.3,
+      2.3,
+      0.2
+     ],
+     "az": 5,
+     "el": 3,
+     "dist": 8.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.9,
+      2.65,
+      0.2
+     ],
+     "az": -2,
+     "el": 4,
+     "dist": 8.8,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "relogio"
+  },
+  {
+   "de": "C3.2",
+   "novo": "o osso novo sobe",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.9,
+      2.65,
+      0.2
+     ],
+     "az": -2,
+     "el": 4,
+     "dist": 8.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      1.1,
+      2.5,
+      0.2
+     ],
+     "az": 5,
+     "el": 4,
+     "dist": 8.2,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "osso"
+  },
+  {
+   "de": "D1",
+   "novo": "a obra",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.1,
+      2.5,
+      0.2
+     ],
+     "az": 5,
+     "el": 4,
+     "dist": 8.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      1.6,
+      2.2,
+      0.2
+     ],
+     "az": -4,
+     "el": 3,
+     "dist": 7.8,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "obreiros"
+  },
+  {
+   "de": "D1.3",
+   "novo": "o ouro cobre e o dente bate",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.6,
+      2.2,
+      0.2
+     ],
+     "az": -4,
+     "el": 3,
+     "dist": 7.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      1.5,
+      2.6,
+      0.2
+     ],
+     "az": -10,
+     "el": 2,
+     "dist": 5.8,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "comiloes"
+  },
+  {
+   "de": "D2",
+   "novo": "a porta de cofre",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.5,
+      2.6,
+      0.2
+     ],
+     "az": -10,
+     "el": 2,
+     "dist": 5.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      1.45,
+      2.1,
+      0.5
+     ],
+     "az": -8,
+     "el": 4,
+     "dist": 4.4,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "cofre"
+  },
+  {
+   "de": "D2.2",
+   "novo": "o cofre se abre",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.45,
+      2.1,
+      0.5
+     ],
+     "az": -8,
+     "el": 4,
+     "dist": 4.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      1.42,
+      1.98,
+      0.5
+     ],
+     "az": 4,
+     "el": 3,
+     "dist": 3.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "cofre"
+  },
+  {
+   "de": "D3",
+   "novo": "o vaso e o coração",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.66,
+      2.2,
+      0.4
+     ],
+     "az": -9,
+     "el": 4,
+     "dist": 8.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.62,
+      2.25,
+      0.4
+     ],
+     "az": -4,
+     "el": 4,
+     "dist": 8.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "coracao2"
+  },
+  {
+   "de": "D3.2",
+   "novo": "o cálcio viaja",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.62,
+      2.25,
+      0.4
+     ],
+     "az": -4,
+     "el": 4,
+     "dist": 8.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.6,
+      2.2,
+      0.4
+     ],
+     "az": 3,
+     "el": 4,
+     "dist": 7.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "calcio"
+  },
+  {
+   "de": "D4",
+   "novo": "o cofre tranca",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.6,
+      2.2,
+      0.4
+     ],
+     "az": 3,
+     "el": 4,
+     "dist": 7.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.75,
+      2.15,
+      0.4
+     ],
+     "az": -3,
+     "el": 4,
+     "dist": 7.2,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "cofre"
+  },
+  {
+   "de": "D4.2",
+   "novo": "o coração falha",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.75,
+      2.15,
+      0.4
+     ],
+     "az": -3,
+     "el": 4,
+     "dist": 7.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.25,
+      2.3,
+      0.5
+     ],
+     "az": -8,
+     "el": 2,
+     "dist": 5.0,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "coracao2"
+  },
+  {
+   "de": "E1",
+   "novo": "a médica e o osso",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.6,
+      1.7,
+      0.4
+     ],
+     "az": -9,
+     "el": 4,
+     "dist": 6.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.75,
+      1.95,
+      0.4
+     ],
+     "az": -2,
+     "el": 4,
+     "dist": 7.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "medica"
+  },
+  {
+   "de": "E1.3",
+   "novo": "o osso que não se renova",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.75,
+      1.95,
+      0.4
+     ],
+     "az": -2,
+     "el": 4,
+     "dist": 7.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      1.0,
+      2.15,
+      0.3
+     ],
+     "az": 4,
+     "el": 4,
+     "dist": 7.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "osso"
+  },
+  {
+   "de": "E2",
+   "novo": "vira mármore",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.0,
+      2.15,
+      0.3
+     ],
+     "az": 4,
+     "el": 4,
+     "dist": 7.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      1.35,
+      2.3,
+      0.3
+     ],
+     "az": -3,
+     "el": 3,
+     "dist": 7.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "marmore"
+  },
+  {
+   "de": "E2.3",
+   "novo": "um toque e ele parte",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.35,
+      2.3,
+      0.3
+     ],
+     "az": -3,
+     "el": 3,
+     "dist": 7.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      2.0,
+      2.1,
+      0.3
+     ],
+     "az": 3,
+     "el": 5,
+     "dist": 10.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "quebra"
+  },
+  {
+   "de": "Q1",
+   "novo": "o mascote de braço engessado",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.1,
+      1.4,
+      1.6
+     ],
+     "az": 6,
+     "el": 5,
+     "dist": 5.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.2,
+      1.4,
+      1.6
+     ],
+     "az": -2,
+     "el": 4,
+     "dist": 4.9,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "Q1.3",
+   "novo": "ele acena",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.2,
+      1.4,
+      1.6
+     ],
+     "az": -2,
+     "el": 4,
+     "dist": 4.9,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.25,
+      1.4,
+      1.6
+     ],
+     "az": -8,
+     "el": 4,
+     "dist": 5.3,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  }
+ ],
+ "eventos": [
+  {
+   "tipo": "som",
+   "em": "A1:indestrutiveis+0.28",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "A2.2+0.06",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "A2.3",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "A3:armadilha",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "B1:para",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "B1.4+0.12",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "B2:rasgar",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "C1",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "C2:comendo",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "C2:construindo",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "C3",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "D1:para",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "D2:cofre",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "D3.2",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "D4:trancado",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "E2.2",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "E2.3+0.14",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "Q1.2",
+   "nota": "plim"
+  },
+  {
+   "tipo": "tremor",
+   "em": "A1:indestrutiveis+0.28",
+   "forca": 0.006,
+   "dur": 0.35
+  },
+  {
+   "tipo": "tremor",
+   "em": "A2.2+0.06",
+   "forca": 0.008,
+   "dur": 0.4
+  },
+  {
+   "tipo": "tremor",
+   "em": "B1:para",
+   "forca": 0.004,
+   "dur": 0.25
+  },
+  {
+   "tipo": "tremor",
+   "em": "D4:trancado",
+   "forca": 0.002,
+   "dur": 0.2
+  },
+  {
+   "tipo": "tremor",
+   "em": "E2.3+0.76",
+   "forca": 0.004,
+   "dur": 0.3
+  },
+  {
+   "tipo": "tremor",
+   "nome": "mascote",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "osso",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "martelo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "esqueleto",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "cranio",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "cerebro",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "coracao",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "arteria",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "comiloes",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "obreiros",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "relogio",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "cofre",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "calcio",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "sangue",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "coracao2",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "medica",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "marmore",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "quebra",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "gesso",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  }
+ ]
+}

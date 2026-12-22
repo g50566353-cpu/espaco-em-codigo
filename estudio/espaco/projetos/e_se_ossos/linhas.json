@@ -1,0 +1,1502 @@
+{
+ "titulo": "E se os seus ossos fossem indestrutíveis?",
+ "total": 53.744,
+ "linhas": [
+  {
+   "id": "A1",
+   "texto": "E se os seus ossos fossem indestrutíveis?",
+   "t0": 0.25,
+   "t1": 2.662,
+   "dur": 2.412,
+   "pausa": 0.12,
+   "arquivo": "voz_final/A1.wav",
+   "pedacos": [
+    {
+     "texto": "E se os seus ossos",
+     "bruto": "E se os seus *ossos*",
+     "ouro": [
+      "ossos"
+     ],
+     "ver": [
+      "osso"
+     ],
+     "t0": 0.25,
+     "t1": 0.65,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 0.25,
+       "t1": 0.29
+      },
+      {
+       "t": "se",
+       "t0": 0.29,
+       "t1": 0.33
+      },
+      {
+       "t": "os",
+       "t0": 0.37,
+       "t1": 0.37
+      },
+      {
+       "t": "seus",
+       "t0": 0.39,
+       "t1": 0.41
+      },
+      {
+       "t": "ossos",
+       "t0": 0.45,
+       "t1": 0.65
+      }
+     ]
+    },
+    {
+     "texto": "fossem indestrutíveis?",
+     "bruto": "fossem *indestrutíveis*?",
+     "ouro": [
+      "indestrutíveis"
+     ],
+     "ver": [
+      "osso",
+      "martelo"
+     ],
+     "t0": 0.73,
+     "t1": 2.602,
+     "palavras": [
+      {
+       "t": "fossem",
+       "t0": 0.73,
+       "t1": 1.41
+      },
+      {
+       "t": "indestrutíveis?",
+       "t0": 1.45,
+       "t1": 2.602
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "texto": "Você cai do telhado, bate no chão e nada quebra.",
+   "t0": 2.782,
+   "t1": 6.674,
+   "dur": 3.892,
+   "pausa": 0.12,
+   "arquivo": "voz_final/A2.wav",
+   "pedacos": [
+    {
+     "texto": "Você cai do telhado,",
+     "bruto": "Você cai do telhado,",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 2.822,
+     "t1": 4.214,
+     "palavras": [
+      {
+       "t": "Você",
+       "t0": 2.822,
+       "t1": 3.414
+      },
+      {
+       "t": "cai",
+       "t0": 3.474,
+       "t1": 3.654
+      },
+      {
+       "t": "do",
+       "t0": 3.734,
+       "t1": 3.841
+      },
+      {
+       "t": "telhado,",
+       "t0": 3.894,
+       "t1": 4.214
+      }
+     ]
+    },
+    {
+     "texto": "bate no chão",
+     "bruto": "bate no chão",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 4.294,
+     "t1": 5.174,
+     "palavras": [
+      {
+       "t": "bate",
+       "t0": 4.294,
+       "t1": 4.694
+      },
+      {
+       "t": "no",
+       "t0": 4.754,
+       "t1": 4.874
+      },
+      {
+       "t": "chão",
+       "t0": 4.934,
+       "t1": 5.174
+      }
+     ]
+    },
+    {
+     "texto": "e nada quebra.",
+     "bruto": "e nada quebra.",
+     "ouro": [],
+     "ver": [
+      "esqueleto"
+     ],
+     "t0": 5.214,
+     "t1": 6.614,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 5.214,
+       "t1": 5.254
+      },
+      {
+       "t": "nada",
+       "t0": 5.374,
+       "t1": 5.974
+      },
+      {
+       "t": "quebra.",
+       "t0": 6.054,
+       "t1": 6.614
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "texto": "Parece um superpoder. Mas é uma armadilha.",
+   "t0": 6.794,
+   "t1": 9.534,
+   "dur": 2.74,
+   "pausa": 0.12,
+   "arquivo": "voz_final/A3.wav",
+   "pedacos": [
+    {
+     "texto": "Parece um superpoder.",
+     "bruto": "Parece um superpoder.",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 6.834,
+     "t1": 8.074,
+     "palavras": [
+      {
+       "t": "Parece",
+       "t0": 6.834,
+       "t1": 7.074
+      },
+      {
+       "t": "um",
+       "t0": 7.114,
+       "t1": 7.154
+      },
+      {
+       "t": "superpoder.",
+       "t0": 7.314,
+       "t1": 8.074
+      }
+     ]
+    },
+    {
+     "texto": "Mas é uma armadilha.",
+     "bruto": "Mas é uma *armadilha*.",
+     "ouro": [
+      "armadilha"
+     ],
+     "ver": [
+      "esqueleto"
+     ],
+     "t0": 8.274,
+     "t1": 9.474,
+     "palavras": [
+      {
+       "t": "Mas",
+       "t0": 8.274,
+       "t1": 8.434
+      },
+      {
+       "t": "é",
+       "t0": 8.474,
+       "t1": 8.514
+      },
+      {
+       "t": "uma",
+       "t0": 8.554,
+       "t1": 8.594
+      },
+      {
+       "t": "armadilha.",
+       "t0": 8.674,
+       "t1": 9.474
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "texto": "O crânio para na hora. O cérebro, não. Ele continua descendo e bate lá dentro.",
+   "t0": 9.654,
+   "t1": 15.274,
+   "dur": 5.62,
+   "pausa": 0.12,
+   "arquivo": "voz_final/B1.wav",
+   "pedacos": [
+    {
+     "texto": "O crânio para na hora.",
+     "bruto": "O crânio para na hora.",
+     "ouro": [],
+     "ver": [
+      "cranio"
+     ],
+     "t0": 9.694,
+     "t1": 11.214,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 9.694,
+       "t1": 9.774
+      },
+      {
+       "t": "crânio",
+       "t0": 9.854,
+       "t1": 10.334
+      },
+      {
+       "t": "para",
+       "t0": 10.414,
+       "t1": 10.494
+      },
+      {
+       "t": "na",
+       "t0": 10.574,
+       "t1": 10.654
+      },
+      {
+       "t": "hora.",
+       "t0": 10.734,
+       "t1": 11.214
+      }
+     ]
+    },
+    {
+     "texto": "O cérebro, não.",
+     "bruto": "O *cérebro*, não.",
+     "ouro": [
+      "cérebro"
+     ],
+     "ver": [
+      "cerebro"
+     ],
+     "t0": 11.374,
+     "t1": 12.574,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 11.374,
+       "t1": 11.454
+      },
+      {
+       "t": "cérebro,",
+       "t0": 11.534,
+       "t1": 12.174
+      },
+      {
+       "t": "não.",
+       "t0": 12.214,
+       "t1": 12.574
+      }
+     ]
+    },
+    {
+     "texto": "Ele continua descendo",
+     "bruto": "Ele continua descendo",
+     "ouro": [],
+     "ver": [
+      "cerebro"
+     ],
+     "t0": 12.734,
+     "t1": 13.854,
+     "palavras": [
+      {
+       "t": "Ele",
+       "t0": 12.734,
+       "t1": 12.814
+      },
+      {
+       "t": "continua",
+       "t0": 12.894,
+       "t1": 13.214
+      },
+      {
+       "t": "descendo",
+       "t0": 13.294,
+       "t1": 13.854
+      }
+     ]
+    },
+    {
+     "texto": "e bate lá dentro.",
+     "bruto": "e bate lá dentro.",
+     "ouro": [],
+     "ver": [
+      "cerebro"
+     ],
+     "t0": 13.934,
+     "t1": 15.214,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 13.934,
+       "t1": 14.094
+      },
+      {
+       "t": "bate",
+       "t0": 14.254,
+       "t1": 14.414
+      },
+      {
+       "t": "lá",
+       "t0": 14.494,
+       "t1": 14.654
+      },
+      {
+       "t": "dentro.",
+       "t0": 14.734,
+       "t1": 15.214
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "texto": "O coração vai junto, e o tranco pode rasgar a maior artéria do corpo.",
+   "t0": 15.394,
+   "t1": 19.414,
+   "dur": 4.02,
+   "pausa": 0.12,
+   "arquivo": "voz_final/B2.wav",
+   "pedacos": [
+    {
+     "texto": "O coração vai junto,",
+     "bruto": "O *coração* vai junto,",
+     "ouro": [
+      "coração"
+     ],
+     "ver": [
+      "coracao"
+     ],
+     "t0": 15.434,
+     "t1": 16.714,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 15.434,
+       "t1": 15.514
+      },
+      {
+       "t": "coração",
+       "t0": 15.594,
+       "t1": 15.914
+      },
+      {
+       "t": "vai",
+       "t0": 15.994,
+       "t1": 16.074
+      },
+      {
+       "t": "junto,",
+       "t0": 16.154,
+       "t1": 16.714
+      }
+     ]
+    },
+    {
+     "texto": "e o tranco pode rasgar",
+     "bruto": "e o tranco pode rasgar",
+     "ouro": [],
+     "ver": [
+      "arteria"
+     ],
+     "t0": 16.754,
+     "t1": 17.914,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 16.754,
+       "t1": 16.794
+      },
+      {
+       "t": "o",
+       "t0": 16.834,
+       "t1": 16.874
+      },
+      {
+       "t": "tranco",
+       "t0": 16.954,
+       "t1": 17.274
+      },
+      {
+       "t": "pode",
+       "t0": 17.354,
+       "t1": 17.514
+      },
+      {
+       "t": "rasgar",
+       "t0": 17.634,
+       "t1": 17.914
+      }
+     ]
+    },
+    {
+     "texto": "a maior artéria do corpo.",
+     "bruto": "a maior *artéria* do corpo.",
+     "ouro": [
+      "artéria"
+     ],
+     "ver": [
+      "arteria"
+     ],
+     "t0": 17.941,
+     "t1": 19.354,
+     "palavras": [
+      {
+       "t": "a",
+       "t0": 17.941,
+       "t1": 17.967
+      },
+      {
+       "t": "maior",
+       "t0": 17.994,
+       "t1": 18.394
+      },
+      {
+       "t": "artéria",
+       "t0": 18.514,
+       "t1": 18.794
+      },
+      {
+       "t": "do",
+       "t0": 18.834,
+       "t1": 18.874
+      },
+      {
+       "t": "corpo.",
+       "t0": 18.954,
+       "t1": 19.354
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "texto": "E o pior nem é a queda.",
+   "t0": 19.534,
+   "t1": 21.234,
+   "dur": 1.7,
+   "pausa": 0.12,
+   "arquivo": "voz_final/C1.wav",
+   "pedacos": [
+    {
+     "texto": "E o pior",
+     "bruto": "E o pior",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 19.574,
+     "t1": 20.134,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 19.574,
+       "t1": 19.654
+      },
+      {
+       "t": "o",
+       "t0": 19.694,
+       "t1": 19.734
+      },
+      {
+       "t": "pior",
+       "t0": 19.814,
+       "t1": 20.134
+      }
+     ]
+    },
+    {
+     "texto": "nem é a queda.",
+     "bruto": "nem é a queda.",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 20.294,
+     "t1": 21.174,
+     "palavras": [
+      {
+       "t": "nem",
+       "t0": 20.294,
+       "t1": 20.454
+      },
+      {
+       "t": "é",
+       "t0": 20.494,
+       "t1": 20.534
+      },
+      {
+       "t": "a",
+       "t0": 20.574,
+       "t1": 20.614
+      },
+      {
+       "t": "queda.",
+       "t0": 20.694,
+       "t1": 21.174
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "texto": "Agora mesmo, tem células comendo o seu osso velho, e outras construindo um novo.",
+   "t0": 21.354,
+   "t1": 26.174,
+   "dur": 4.82,
+   "pausa": 0.12,
+   "arquivo": "voz_final/C2.wav",
+   "pedacos": [
+    {
+     "texto": "Agora mesmo,",
+     "bruto": "Agora mesmo,",
+     "ouro": [],
+     "ver": [
+      "osso"
+     ],
+     "t0": 21.394,
+     "t1": 22.194,
+     "palavras": [
+      {
+       "t": "Agora",
+       "t0": 21.394,
+       "t1": 21.714
+      },
+      {
+       "t": "mesmo,",
+       "t0": 21.794,
+       "t1": 22.194
+      }
+     ]
+    },
+    {
+     "texto": "tem células comendo",
+     "bruto": "tem células *comendo*",
+     "ouro": [
+      "comendo"
+     ],
+     "ver": [
+      "comiloes"
+     ],
+     "t0": 22.274,
+     "t1": 23.314,
+     "palavras": [
+      {
+       "t": "tem",
+       "t0": 22.274,
+       "t1": 22.354
+      },
+      {
+       "t": "células",
+       "t0": 22.394,
+       "t1": 22.754
+      },
+      {
+       "t": "comendo",
+       "t0": 22.834,
+       "t1": 23.314
+      }
+     ]
+    },
+    {
+     "texto": "o seu osso velho,",
+     "bruto": "o seu osso velho,",
+     "ouro": [],
+     "ver": [
+      "comiloes"
+     ],
+     "t0": 23.341,
+     "t1": 24.354,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 23.341,
+       "t1": 23.367
+      },
+      {
+       "t": "seu",
+       "t0": 23.394,
+       "t1": 23.554
+      },
+      {
+       "t": "osso",
+       "t0": 23.634,
+       "t1": 23.794
+      },
+      {
+       "t": "velho,",
+       "t0": 23.874,
+       "t1": 24.354
+      }
+     ]
+    },
+    {
+     "texto": "e outras construindo um novo.",
+     "bruto": "e outras construindo um novo.",
+     "ouro": [],
+     "ver": [
+      "obreiros"
+     ],
+     "t0": 24.394,
+     "t1": 26.114,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 24.394,
+       "t1": 24.434
+      },
+      {
+       "t": "outras",
+       "t0": 24.514,
+       "t1": 24.914
+      },
+      {
+       "t": "construindo",
+       "t0": 24.994,
+       "t1": 25.474
+      },
+      {
+       "t": "um",
+       "t0": 25.514,
+       "t1": 25.554
+      },
+      {
+       "t": "novo.",
+       "t0": 25.634,
+       "t1": 26.114
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "texto": "Em uns dez anos, o esqueleto inteiro já foi trocado.",
+   "t0": 26.294,
+   "t1": 29.434,
+   "dur": 3.14,
+   "pausa": 0.12,
+   "arquivo": "voz_final/C3.wav",
+   "pedacos": [
+    {
+     "texto": "Em uns dez anos,",
+     "bruto": "Em uns *dez anos*,",
+     "ouro": [
+      "dez anos"
+     ],
+     "ver": [
+      "relogio"
+     ],
+     "t0": 26.334,
+     "t1": 27.321,
+     "palavras": [
+      {
+       "t": "Em",
+       "t0": 26.334,
+       "t1": 26.414
+      },
+      {
+       "t": "uns",
+       "t0": 26.494,
+       "t1": 26.574
+      },
+      {
+       "t": "dez",
+       "t0": 26.654,
+       "t1": 26.894
+      },
+      {
+       "t": "anos,",
+       "t0": 26.974,
+       "t1": 27.321
+      }
+     ]
+    },
+    {
+     "texto": "o esqueleto inteiro",
+     "bruto": "o esqueleto inteiro",
+     "ouro": [],
+     "ver": [
+      "osso"
+     ],
+     "t0": 27.347,
+     "t1": 28.254,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 27.347,
+       "t1": 27.374
+      },
+      {
+       "t": "esqueleto",
+       "t0": 27.454,
+       "t1": 27.854
+      },
+      {
+       "t": "inteiro",
+       "t0": 28.014,
+       "t1": 28.254
+      }
+     ]
+    },
+    {
+     "texto": "já foi trocado.",
+     "bruto": "já foi trocado.",
+     "ouro": [],
+     "ver": [
+      "osso"
+     ],
+     "t0": 28.334,
+     "t1": 29.374,
+     "palavras": [
+      {
+       "t": "já",
+       "t0": 28.334,
+       "t1": 28.414
+      },
+      {
+       "t": "foi",
+       "t0": 28.494,
+       "t1": 28.574
+      },
+      {
+       "t": "trocado.",
+       "t0": 28.614,
+       "t1": 29.374
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "texto": "É essa obra que mantém ele forte. No indestrutível, ela para.",
+   "t0": 29.554,
+   "t1": 33.694,
+   "dur": 4.14,
+   "pausa": 0.12,
+   "arquivo": "voz_final/D1.wav",
+   "pedacos": [
+    {
+     "texto": "É essa obra",
+     "bruto": "É essa *obra*",
+     "ouro": [
+      "obra"
+     ],
+     "ver": [
+      "obreiros"
+     ],
+     "t0": 29.594,
+     "t1": 30.314,
+     "palavras": [
+      {
+       "t": "É",
+       "t0": 29.594,
+       "t1": 29.674
+      },
+      {
+       "t": "essa",
+       "t0": 29.834,
+       "t1": 29.994
+      },
+      {
+       "t": "obra",
+       "t0": 30.074,
+       "t1": 30.314
+      }
+     ]
+    },
+    {
+     "texto": "que mantém ele forte.",
+     "bruto": "que mantém ele forte.",
+     "ouro": [],
+     "ver": [
+      "osso"
+     ],
+     "t0": 30.354,
+     "t1": 31.434,
+     "palavras": [
+      {
+       "t": "que",
+       "t0": 30.354,
+       "t1": 30.394
+      },
+      {
+       "t": "mantém",
+       "t0": 30.474,
+       "t1": 30.714
+      },
+      {
+       "t": "ele",
+       "t0": 30.834,
+       "t1": 30.954
+      },
+      {
+       "t": "forte.",
+       "t0": 31.114,
+       "t1": 31.434
+      }
+     ]
+    },
+    {
+     "texto": "No indestrutível, ela para.",
+     "bruto": "No indestrutível, ela para.",
+     "ouro": [],
+     "ver": [
+      "comiloes"
+     ],
+     "t0": 31.674,
+     "t1": 33.634,
+     "palavras": [
+      {
+       "t": "No",
+       "t0": 31.674,
+       "t1": 31.754
+      },
+      {
+       "t": "indestrutível,",
+       "t0": 31.874,
+       "t1": 32.794
+      },
+      {
+       "t": "ela",
+       "t0": 32.874,
+       "t1": 32.954
+      },
+      {
+       "t": "para.",
+       "t0": 33.114,
+       "t1": 33.634
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D2",
+   "texto": "E tem mais: o osso é o cofre que guarda o seu cálcio.",
+   "t0": 33.814,
+   "t1": 37.404,
+   "dur": 3.59,
+   "pausa": 0.12,
+   "arquivo": "voz_final/D2.wav",
+   "pedacos": [
+    {
+     "texto": "E tem mais:",
+     "bruto": "E tem mais:",
+     "ouro": [],
+     "ver": [
+      "cofre"
+     ],
+     "t0": 33.854,
+     "t1": 34.814,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 33.854,
+       "t1": 33.934
+      },
+      {
+       "t": "tem",
+       "t0": 34.014,
+       "t1": 34.094
+      },
+      {
+       "t": "mais:",
+       "t0": 34.174,
+       "t1": 34.814
+      }
+     ]
+    },
+    {
+     "texto": "o osso é o cofre",
+     "bruto": "o osso é o *cofre*",
+     "ouro": [
+      "cofre"
+     ],
+     "ver": [
+      "cofre"
+     ],
+     "t0": 34.894,
+     "t1": 35.934,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 34.894,
+       "t1": 34.974
+      },
+      {
+       "t": "osso",
+       "t0": 35.094,
+       "t1": 35.294
+      },
+      {
+       "t": "é",
+       "t0": 35.374,
+       "t1": 35.427
+      },
+      {
+       "t": "o",
+       "t0": 35.481,
+       "t1": 35.534
+      },
+      {
+       "t": "cofre",
+       "t0": 35.614,
+       "t1": 35.934
+      }
+     ]
+    },
+    {
+     "texto": "que guarda o seu cálcio.",
+     "bruto": "que guarda o seu *cálcio*.",
+     "ouro": [
+      "cálcio"
+     ],
+     "ver": [
+      "calcio"
+     ],
+     "t0": 36.014,
+     "t1": 37.374,
+     "palavras": [
+      {
+       "t": "que",
+       "t0": 36.014,
+       "t1": 36.094
+      },
+      {
+       "t": "guarda",
+       "t0": 36.214,
+       "t1": 36.361
+      },
+      {
+       "t": "o",
+       "t0": 36.387,
+       "t1": 36.414
+      },
+      {
+       "t": "seu",
+       "t0": 36.454,
+       "t1": 36.654
+      },
+      {
+       "t": "cálcio.",
+       "t0": 36.734,
+       "t1": 37.374
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D3",
+   "texto": "Quando falta no sangue, o corpo tira de lá.",
+   "t0": 37.524,
+   "t1": 40.034,
+   "dur": 2.51,
+   "pausa": 0.12,
+   "arquivo": "voz_final/D3.wav",
+   "pedacos": [
+    {
+     "texto": "Quando falta no sangue,",
+     "bruto": "Quando falta no sangue,",
+     "ouro": [],
+     "ver": [
+      "sangue"
+     ],
+     "t0": 37.564,
+     "t1": 38.644,
+     "palavras": [
+      {
+       "t": "Quando",
+       "t0": 37.564,
+       "t1": 37.764
+      },
+      {
+       "t": "falta",
+       "t0": 37.804,
+       "t1": 38.004
+      },
+      {
+       "t": "no",
+       "t0": 38.084,
+       "t1": 38.164
+      },
+      {
+       "t": "sangue,",
+       "t0": 38.244,
+       "t1": 38.644
+      }
+     ]
+    },
+    {
+     "texto": "o corpo tira de lá.",
+     "bruto": "o corpo tira de lá.",
+     "ouro": [],
+     "ver": [
+      "calcio"
+     ],
+     "t0": 38.724,
+     "t1": 40.004,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 38.724,
+       "t1": 38.764
+      },
+      {
+       "t": "corpo",
+       "t0": 38.804,
+       "t1": 39.124
+      },
+      {
+       "t": "tira",
+       "t0": 39.177,
+       "t1": 39.284
+      },
+      {
+       "t": "de",
+       "t0": 39.364,
+       "t1": 39.444
+      },
+      {
+       "t": "lá.",
+       "t0": 39.524,
+       "t1": 40.004
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D4",
+   "texto": "Com o cofre trancado, o coração pode perder o ritmo.",
+   "t0": 40.154,
+   "t1": 43.334,
+   "dur": 3.18,
+   "pausa": 0.12,
+   "arquivo": "voz_final/D4.wav",
+   "pedacos": [
+    {
+     "texto": "Com o cofre trancado,",
+     "bruto": "Com o cofre trancado,",
+     "ouro": [],
+     "ver": [
+      "cofre"
+     ],
+     "t0": 40.194,
+     "t1": 41.354,
+     "palavras": [
+      {
+       "t": "Com",
+       "t0": 40.194,
+       "t1": 40.234
+      },
+      {
+       "t": "o",
+       "t0": 40.274,
+       "t1": 40.314
+      },
+      {
+       "t": "cofre",
+       "t0": 40.394,
+       "t1": 40.634
+      },
+      {
+       "t": "trancado,",
+       "t0": 40.714,
+       "t1": 41.354
+      }
+     ]
+    },
+    {
+     "texto": "o coração pode",
+     "bruto": "o coração pode",
+     "ouro": [],
+     "ver": [
+      "coracao2"
+     ],
+     "t0": 41.434,
+     "t1": 42.154,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 41.434,
+       "t1": 41.514
+      },
+      {
+       "t": "coração",
+       "t0": 41.594,
+       "t1": 41.914
+      },
+      {
+       "t": "pode",
+       "t0": 41.954,
+       "t1": 42.154
+      }
+     ]
+    },
+    {
+     "texto": "perder o ritmo.",
+     "bruto": "perder o *ritmo*.",
+     "ouro": [
+      "ritmo"
+     ],
+     "ver": [
+      "coracao2"
+     ],
+     "t0": 42.234,
+     "t1": 43.274,
+     "palavras": [
+      {
+       "t": "perder",
+       "t0": 42.234,
+       "t1": 42.474
+      },
+      {
+       "t": "o",
+       "t0": 42.514,
+       "t1": 42.554
+      },
+      {
+       "t": "ritmo.",
+       "t0": 42.674,
+       "t1": 43.274
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E1",
+   "texto": "E tem um caso real: numa doença rara, o osso não se renova.",
+   "t0": 43.454,
+   "t1": 47.314,
+   "dur": 3.86,
+   "pausa": 0.12,
+   "arquivo": "voz_final/E1.wav",
+   "pedacos": [
+    {
+     "texto": "E tem um caso real:",
+     "bruto": "E tem um caso real:",
+     "ouro": [],
+     "ver": [
+      "medica"
+     ],
+     "t0": 43.494,
+     "t1": 44.694,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 43.494,
+       "t1": 43.574
+      },
+      {
+       "t": "tem",
+       "t0": 43.614,
+       "t1": 43.654
+      },
+      {
+       "t": "um",
+       "t0": 43.734,
+       "t1": 43.814
+      },
+      {
+       "t": "caso",
+       "t0": 43.894,
+       "t1": 44.054
+      },
+      {
+       "t": "real:",
+       "t0": 44.214,
+       "t1": 44.694
+      }
+     ]
+    },
+    {
+     "texto": "numa doença rara,",
+     "bruto": "numa doença rara,",
+     "ouro": [],
+     "ver": [
+      "medica"
+     ],
+     "t0": 44.774,
+     "t1": 45.734,
+     "palavras": [
+      {
+       "t": "numa",
+       "t0": 44.774,
+       "t1": 44.894
+      },
+      {
+       "t": "doença",
+       "t0": 44.934,
+       "t1": 45.254
+      },
+      {
+       "t": "rara,",
+       "t0": 45.334,
+       "t1": 45.734
+      }
+     ]
+    },
+    {
+     "texto": "o osso não se renova.",
+     "bruto": "o osso não se renova.",
+     "ouro": [],
+     "ver": [
+      "osso"
+     ],
+     "t0": 45.774,
+     "t1": 47.254,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 45.774,
+       "t1": 45.814
+      },
+      {
+       "t": "osso",
+       "t0": 45.894,
+       "t1": 46.214
+      },
+      {
+       "t": "não",
+       "t0": 46.267,
+       "t1": 46.374
+      },
+      {
+       "t": "se",
+       "t0": 46.454,
+       "t1": 46.534
+      },
+      {
+       "t": "renova.",
+       "t0": 46.654,
+       "t1": 47.254
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "texto": "Ele fica denso como mármore... e quebra mais fácil.",
+   "t0": 47.434,
+   "t1": 50.944,
+   "dur": 3.51,
+   "pausa": 0.12,
+   "arquivo": "voz_final/E2.wav",
+   "pedacos": [
+    {
+     "texto": "Ele fica denso",
+     "bruto": "Ele fica denso",
+     "ouro": [],
+     "ver": [
+      "marmore"
+     ],
+     "t0": 47.474,
+     "t1": 48.354,
+     "palavras": [
+      {
+       "t": "Ele",
+       "t0": 47.474,
+       "t1": 47.554
+      },
+      {
+       "t": "fica",
+       "t0": 47.634,
+       "t1": 47.954
+      },
+      {
+       "t": "denso",
+       "t0": 48.034,
+       "t1": 48.354
+      }
+     ]
+    },
+    {
+     "texto": "como mármore...",
+     "bruto": "como *mármore*...",
+     "ouro": [
+      "mármore"
+     ],
+     "ver": [
+      "marmore"
+     ],
+     "t0": 48.434,
+     "t1": 49.434,
+     "palavras": [
+      {
+       "t": "como",
+       "t0": 48.434,
+       "t1": 48.514
+      },
+      {
+       "t": "mármore...",
+       "t0": 48.674,
+       "t1": 49.434
+      }
+     ]
+    },
+    {
+     "texto": "e quebra mais fácil.",
+     "bruto": "e quebra *mais fácil*.",
+     "ouro": [
+      "mais fácil"
+     ],
+     "ver": [
+      "quebra"
+     ],
+     "t0": 49.474,
+     "t1": 50.914,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 49.474,
+       "t1": 49.554
+      },
+      {
+       "t": "quebra",
+       "t0": 49.634,
+       "t1": 49.954
+      },
+      {
+       "t": "mais",
+       "t0": 49.994,
+       "t1": 50.114
+      },
+      {
+       "t": "fácil.",
+       "t0": 50.194,
+       "t1": 50.914
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q1",
+   "texto": "E você, já quebrou algum osso? Comenta aí.",
+   "t0": 51.064,
+   "t1": 53.624,
+   "dur": 2.56,
+   "pausa": 0.12,
+   "arquivo": "voz_final/Q1.wav",
+   "pedacos": [
+    {
+     "texto": "E você,",
+     "bruto": "E você,",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 51.104,
+     "t1": 51.704,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 51.104,
+       "t1": 51.144
+      },
+      {
+       "t": "você,",
+       "t0": 51.184,
+       "t1": 51.704
+      }
+     ]
+    },
+    {
+     "texto": "já quebrou algum osso?",
+     "bruto": "já quebrou algum osso?",
+     "ouro": [],
+     "ver": [
+      "gesso"
+     ],
+     "t0": 51.784,
+     "t1": 52.984,
+     "palavras": [
+      {
+       "t": "já",
+       "t0": 51.784,
+       "t1": 51.837
+      },
+      {
+       "t": "quebrou",
+       "t0": 51.864,
+       "t1": 52.104
+      },
+      {
+       "t": "algum",
+       "t0": 52.184,
+       "t1": 52.344
+      },
+      {
+       "t": "osso?",
+       "t0": 52.464,
+       "t1": 52.984
+      }
+     ]
+    },
+    {
+     "texto": "Comenta aí.",
+     "bruto": "Comenta aí.",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 53.064,
+     "t1": 53.704,
+     "palavras": [
+      {
+       "t": "Comenta",
+       "t0": 53.064,
+       "t1": 53.304
+      },
+      {
+       "t": "aí.",
+       "t0": 53.344,
+       "t1": 53.704
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "voz": "final"
+}

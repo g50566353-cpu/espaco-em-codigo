@@ -1,0 +1,159 @@
+{
+ "titulo": "E se os seus ossos fossem indestrutíveis?",
+ "pergunta_mae": "E se os seus ossos fossem indestrutíveis?",
+ "perfil": "@Procureiea",
+ "fontes": [
+  "O cérebro bate no crânio por dentro numa parada brusca, mesmo sem fratura. StatPearls: https://www.ncbi.nlm.nih.gov/books/NBK536965/",
+  "Quedas altas e outras desacelerações bruscas podem romper a aorta, a maior artéria do corpo, num ponto em que ela é presa. StatPearls: https://www.ncbi.nlm.nih.gov/books/NBK459337/",
+  "Osteoclastos desfazem o osso velho e osteoblastos fazem o novo; o esqueleto do adulto é trocado em cerca de dez anos. PubMed: https://pubmed.ncbi.nlm.nih.gov/23781526/",
+  "Quase todo o cálcio do corpo fica nos ossos e dentes. NIH: https://ods.od.nih.gov/factsheets/calcium-consumer/",
+  "O corpo tira cálcio do osso para manter o nível do sangue. Manual MSD: https://www.msdmanuals.com/home/hormonal-and-metabolic-disorders/electrolyte-balance/overview-of-calciums-role-in-the-body",
+  "Cálcio baixo no sangue pode alterar o ritmo do coração. Cleveland Clinic: https://my.clevelandclinic.org/health/diseases/23143-hypocalcemia",
+  "Osteopetrose (\"ossos de mármore\"): o osso velho não é reciclado, fica denso e quebra com facilidade. Manual MSD: https://www.msdmanuals.com/pt-br/casa/problemas-de-sa%C3%BAde-infantil/dist%C3%BArbios-%C3%B3sseos-nas-crian%C3%A7as/osteopetroses",
+  "A maquete é ilustrativa e não está em escala: as células são microscópicas, o ossão, o cofre e a tela de raio X são figuras."
+ ],
+ "voz_guia": {
+  "mac": "Luciana",
+  "taxa": 190
+ },
+ "voz_final": {
+  "servico": "elevenlabs",
+  "id": "hzcQtaL2e6Qrqg03np6e",
+  "modelo": "eleven_v4"
+ },
+ "falas": [
+  {
+   "id": "A1",
+   "pausa": 0.12,
+   "pedacos": [
+    "E se os seus *ossos*|osso",
+    "fossem *indestrutíveis*?|osso,martelo"
+   ]
+  },
+  {
+   "id": "A2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Você cai do telhado,|mascote",
+    "bate no chão|mascote",
+    "e nada quebra.|esqueleto"
+   ]
+  },
+  {
+   "id": "A3",
+   "pausa": 0.12,
+   "pedacos": [
+    "Parece um superpoder.|mascote",
+    "Mas é uma *armadilha*.|esqueleto"
+   ]
+  },
+  {
+   "id": "B1",
+   "pausa": 0.12,
+   "pedacos": [
+    "O crânio para na hora.|cranio",
+    "O *cérebro*, não.|cerebro",
+    "Ele continua descendo|cerebro",
+    "e bate lá dentro.|cerebro"
+   ]
+  },
+  {
+   "id": "B2",
+   "pausa": 0.12,
+   "pedacos": [
+    "O *coração* vai junto,|coracao",
+    "e o tranco pode rasgar|arteria",
+    "a maior *artéria* do corpo.|arteria"
+   ]
+  },
+  {
+   "id": "C1",
+   "pausa": 0.12,
+   "pedacos": [
+    "E o pior|mascote",
+    "nem é a queda.|mascote"
+   ]
+  },
+  {
+   "id": "C2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Agora mesmo,|osso",
+    "tem células *comendo*|comiloes",
+    "o seu osso velho,|comiloes",
+    "e outras construindo um novo.|obreiros"
+   ]
+  },
+  {
+   "id": "C3",
+   "pausa": 0.12,
+   "pedacos": [
+    "Em uns *dez anos*,|relogio",
+    "o esqueleto inteiro|osso",
+    "já foi trocado.|osso"
+   ]
+  },
+  {
+   "id": "D1",
+   "pausa": 0.12,
+   "pedacos": [
+    "É essa *obra*|obreiros",
+    "que mantém ele forte.|osso",
+    "No indestrutível, ela para.|comiloes"
+   ]
+  },
+  {
+   "id": "D2",
+   "pausa": 0.12,
+   "pedacos": [
+    "E tem mais:|cofre",
+    "o osso é o *cofre*|cofre",
+    "que guarda o seu *cálcio*.|calcio"
+   ]
+  },
+  {
+   "id": "D3",
+   "pausa": 0.12,
+   "pedacos": [
+    "Quando falta no sangue,|sangue",
+    "o corpo tira de lá.|calcio"
+   ]
+  },
+  {
+   "id": "D4",
+   "pausa": 0.12,
+   "pedacos": [
+    "Com o cofre trancado,|cofre",
+    "o coração pode|coracao2",
+    "perder o *ritmo*.|coracao2"
+   ]
+  },
+  {
+   "id": "E1",
+   "pausa": 0.12,
+   "pedacos": [
+    "E tem um caso real:|medica",
+    "numa doença rara,|medica",
+    "o osso não se renova.|osso"
+   ]
+  },
+  {
+   "id": "E2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Ele fica denso|marmore",
+    "como *mármore*...|marmore",
+    "e quebra *mais fácil*.|quebra"
+   ]
+  },
+  {
+   "id": "Q1",
+   "pausa": 0.12,
+   "pedacos": [
+    "E você,|mascote",
+    "já quebrou algum osso?|gesso",
+    "Comenta aí.|mascote"
+   ]
+  }
+ ]
+}
