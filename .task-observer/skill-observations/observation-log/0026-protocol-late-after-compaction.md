@@ -19,6 +19,7 @@ next_actor: review
 use_evidence:
   - 2026-12-18 used — recurred after a second compaction on a video task, the task-list call and a paid-flow status poll came before the scan
   - 2026-12-21 used — third occurrence on a car video, the scene was written and drafted before the scan ran
+  - 2026-12-22 used — fourth occurrence on an app build, the server, the page and the first test run came before the scan
 escalated:
 ---
 
@@ -31,3 +32,5 @@ escalated:
 **Recurrence (2026-12-18):** after another compaction, during a video build, a task-list call and an ElevenLabs flow status poll ran before the scan. Second occurrence of the same rule break with no fix in between, so the barrier (hook) is the only proposal that fits.
 
 **Recurrence (2026-12-21):** after another compaction, the scene file, the plan and a full draft render came before the scan. The resumed context even listed the protocol as step 1 of its next steps, and it was still skipped. Third occurrence; the hook remains the only proposal that fits.
+
+**Recurrence (2026-12-22):** after another compaction, the server module, the whole page and the first test run came before the scan, although the summary listed the protocol first and quoted this entry. Fourth occurrence; written reminders do not work here, only the hook does.

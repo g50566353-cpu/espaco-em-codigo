@@ -1,0 +1,11 @@
+# Tudo vem do PyPI (https://pypi.org). O iniciador mostra esta lista e pergunta antes de instalar.
+anthropic>=2.24,<3        # SDK oficial da Anthropic: conversa com o Claude ou com o FreeLLMAPI
+starlette>=1.11,<2        # servidor local
+uvicorn>=0.58,<1          # servidor local
+httpx>=0.29,<1            # imagens e páginas da web
+keyring>=25.7,<26         # cofre de senhas do sistema
+pillow>=13,<14            # imagens e capturas de tela
+mss>=10.2,<11             # captura de tela
+pynput>=1.8,<2            # mouse, teclado e atalhos de parada
+ddgs>=9.16,<10            # busca na web sem chave (só no cérebro grátis)
+trafilatura>=2.4,<3       # tira o texto limpo de uma página (só no cérebro grátis)
