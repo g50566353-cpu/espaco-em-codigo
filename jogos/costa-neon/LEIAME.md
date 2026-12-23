@@ -68,3 +68,7 @@ O jogo mede o tempo de cada quadro e baixa sozinho a resolução, as sombras e o
 ## Licença de terceiros
 
 Three.js r160, licença MIT (`lib/THREE_LICENSE`).
+
+## Página privada
+
+O jogo também está em uma página privada do Claude: https://claude.ai/artifact/Q3WwdRcSYViETd28cRpxAt. Ela usa os arquivos separados (`index.html`, `estilo.css`, `src/` e `lib/`), e não o `COSTA-NEON.html`, porque a página bloqueia módulos em endereços `data:`.
