@@ -562,7 +562,7 @@ target_file: [".claude/settings.json"]
 siblings_checked: "none — no family registry (skill-observations/skill-families.md absent) and no installed sibling of task-observer; the fix proposed is a project hook, not skill text"
 area: "references/environments.md, Compaction behaviour (the barrier paragraph); the activation block in the project instruction file"
 date: 2026-12-15
-session_context: "Building a new level for a browser platformer, on the first turn after a context compaction; Adding weapons, officers on foot and smarter pedestrians to an open-world browser game"
+session_context: "Building a new level for a browser platformer, on the first turn after a context compaction; Adding weapons, officers on foot and smarter pedestrians to an open-world browser game; Costa Neon 2, city visual layer, context after a further compaction"
 parked_until:
 resolved:
 resolution:
@@ -763,6 +763,48 @@ resolved:
 resolution:
 reference:
 commands_verified: none
+next_actor: review
+use_evidence:
+escalated:
+---
+# 0036-reinforcements-spawn-at-hidden-player.md
+id: 36
+title: "Reinforcements spawned around the hidden player's true position, so hiding worked in most runs and failed for a reason no perception check could see"
+status: open
+type: open-source
+skill: [game-ai]
+proposes_skill: []
+target_file: []
+siblings_checked: "none — no family registry (skill-observations/skill-families.md absent); ai-behavior-trees-utility-ai excluded (assumed), it owns decision runtimes, not spawning or perception"
+area: "Gotchas, Perception (the omniscient AI entry, SKILL.md line 78)"
+date: 2026-12-23
+session_context: "Costa Neon 2, officers on foot in an open-world browser game, final test round at 40 and 144 Hz"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "`grep -n -i 'spawn|reinforce|omniscient' game-ai/SKILL.md` run, one hit at line 78 about the live position, nothing about spawners"
+next_actor: review
+use_evidence:
+escalated:
+---
+# 0037-headless-pointer-lock-event-storm.md
+id: 37
+title: "Headless Chromium floods the page with mouse events while the pointer is locked, which filled gigabytes and looked like a memory leak in the game"
+status: open
+type: open-source
+skill: [threejs-scene-setup]
+proposes_skill: []
+target_file: []
+siblings_checked: "none — no family registry (skill-observations/skill-families.md absent); camera-systems and fps-shooter excluded (assumed), they own look control, not the headless smoke check"
+area: "Verify, the headless smoke test"
+date: 2026-12-23
+session_context: "Costa Neon 2, browser tests killed by the kernel for lack of memory"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "`grep -rn -i 'pointer.?lock' threejs-scene-setup fps-shooter camera-systems input-systems game-universe-studio` run, no hits"
 next_actor: review
 use_evidence:
 escalated:

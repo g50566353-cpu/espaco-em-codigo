@@ -1,0 +1,11 @@
+{
+  "name": "costa-neon",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Costa Neon: jogo 3D de mundo aberto no navegador, sem dependências para instalar.",
+  "scripts": {
+    "dev": "node ferramentas/servir.mjs",
+    "montar": "node ferramentas/montar.mjs"
+  }
+}

@@ -5,10 +5,11 @@ Protótipo jogável de mundo aberto em 3D, no navegador. Cidade litorânea fict�
 ## Abrir
 
 - **Mais fácil:** dê dois cliques em `COSTA-NEON.html`. É um arquivo só, funciona sem internet e sem instalar nada.
-- **Para mexer no código:** sirva esta pasta por HTTP e abra `index.html`.
+- **Para mexer no código sem instalar nada:** abra o [editor online](https://stackblitz.com/github/g50566353-cpu/espaco-em-codigo/tree/jogo-sete-sois/jogos/costa-neon?title=Costa%20Neon). O código fica de um lado e o jogo do outro. Quem edita mexe em uma cópia própria; este repositório não muda.
+- **Para mexer no código no seu computador:** com o Node.js instalado, rode o comando abaixo nesta pasta e abra `http://localhost:3000`. A página recarrega sozinha quando um arquivo muda.
 
   ```bash
-  python3 -m http.server 8000
+  npm run dev
   ```
 
 Precisa de um navegador atual com WebGL 2. Só o Chromium (base do Chrome e do Edge) foi testado; Firefox e Safari 16.4 em diante devem funcionar, mas não foram testados.
