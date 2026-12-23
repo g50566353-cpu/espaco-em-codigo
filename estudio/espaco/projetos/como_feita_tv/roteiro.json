@@ -1,0 +1,176 @@
+{
+ "titulo": "Como é feita uma TV",
+ "pergunta_mae": "Como um monte de areia vira uma TV?",
+ "perfil": "@Procureiea",
+ "fontes": [
+  "Como foram conferidas: as páginas abaixo foram lidas pelos trechos que a busca citou delas, em 23 de dezembro de 2026; a rede desta sessão não abre os sites inteiros.",
+  "Areia, calha e vidro que se forma no ar: a matéria-prima, 'principalmente areia', derrete num tanque; o vidro líquido enche uma calha com fundo em V, transborda pelos dois lados, e as duas folhas se juntam na ponta de baixo e esfriam no ar, sem que nada toque as faces de fora. Corning: https://www.corning.com/emea/en/innovation/the-glass-age/science-of-glass/how-it-works-cornings-fusion-process.html",
+  "Folha de três metros: a chapa Gen 10.5 mede 2.940 por 3.370 mm (Corning, 2015): https://www.corning.com/worldwide/en/about-us/news-events/news-releases/2015/12/corning-to-invest-in-lcd-glass-substrate-facility-in-hefei.html",
+  "Oito TVs por folha: uma chapa Gen 10.5 rende oito telas de 65 polegadas (The Elec, 2021): https://www.thelec.net/news/articleView.html?idxno=2789",
+  "A poeira: a tela 'pode facilmente sair com defeito por causa de poeira fina', por isso a sala tem de ser extremamente limpa (patente US 7616288): https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7616288 ; as pessoas entram e saem por uma sala de ducha de ar (Riverdi): https://riverdi.com/blog/why-you-need-a-cleanroom-for-lcd-industrial-production",
+  "Um vidro com transistores, outro com os filtros vermelho, verde e azul, e o cristal líquido no meio; depois os vidros são colados e cortados (Wikipedia, LCD manufacturing): https://en.wikipedia.org/wiki/LCD_manufacturing ; o cristal pode ser pingado num vidro antes de juntar o outro (patente US 6219126): https://patents.google.com/patent/US6219126",
+  "Uns vinte e cinco milhões é conta: uma tela 4K tem 3.840 x 2.160 pontos, cada um com três partes de cor e um transistor por parte: 24,9 milhões. O interruptor da fala é o transistor.",
+  "Cenoura: em 1888 o botânico austríaco Friedrich Reinitzer estudava compostos de colesterol da cenoura quando achou o cristal líquido (Kent State University): https://www.kent.edu/amlci/what-are-liquid-crystals ; https://www.personal.kent.edu/~mgu/LCD/discovery_lc.htm",
+  "A luz de trás fica sempre acesa, e o cristal de cada ponto deixa passar mais ou menos luz (Explain that Stuff): https://explainthatstuff.com/lcdtv.html ; (Expert Reviews): https://www.expertreviews.co.uk/technology/tvs-home-cinema/how-lcd-tv-works",
+  "Manaus: 13,4 milhões de TVs em 2025, o que dá 1,1 milhão por mês, e cerca de 1,17 milhão em janeiro de 2026 (Mundo Conectado): https://www.mundoconectado.com.br/smart-tvs/producao-tvs-manaus/ ; a maior parte dos painéis chega pronta da China, e a montagem final é feita lá (Showmetech): https://www.showmetech.com.br/tcl-mostra-fabricas-em-manaus/",
+  "A maquete é ilustrativa e fora de escala: na vida real são três fábricas (a do vidro, a do painel e a da montagem), e o caminho leva muito mais etapas."
+ ],
+ "voz_guia": {
+  "mac": "Luciana",
+  "taxa": 190
+ },
+ "voz_final": {
+  "servico": "elevenlabs",
+  "id": "hzcQtaL2e6Qrqg03np6e",
+  "modelo": "eleven_v4"
+ },
+ "falas": [
+  {
+   "id": "A1",
+   "pausa": 0.12,
+   "pedacos": [
+    "A *tela* dessa TV|tv",
+    "já foi|tv",
+    "um monte de *areia*!|areia"
+   ]
+  },
+  {
+   "id": "A2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Vem comigo|mascote",
+    "pela *fábrica*.|fabrica"
+   ]
+  },
+  {
+   "id": "B1",
+   "pausa": 0.12,
+   "pedacos": [
+    "A areia *derrete*,|forno",
+    "vira vidro líquido|vidro",
+    "e *transborda*|calha",
+    "dos dois lados de uma calha.|calha"
+   ]
+  },
+  {
+   "id": "B2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Embaixo, as duas cascatas|calha",
+    "se juntam *no ar*,|folha",
+    "sem encostar em nada.|folha"
+   ]
+  },
+  {
+   "id": "B3",
+   "pausa": 0.12,
+   "pedacos": [
+    "Sai uma folha|folha",
+    "de *três metros*,|folha,regua",
+    "que dá *oito* TVs.|oito"
+   ]
+  },
+  {
+   "id": "C1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Mas ela tem um *inimigo*:|folha",
+    "o grão de *poeira*.|poeira"
+   ]
+  },
+  {
+   "id": "C2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Um só já pode|poeira",
+    "estragar um *pontinho* da tela.|pontinho"
+   ]
+  },
+  {
+   "id": "C3",
+   "pausa": 0.12,
+   "pedacos": [
+    "Então, pra entrar,|pessoal",
+    "todo mundo toma|pessoal",
+    "um *banho de vento*.|vento"
+   ]
+  },
+  {
+   "id": "D1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Num vidro, eles imprimem|vidro1",
+    "uns *vinte e cinco milhões*|chavinhas",
+    "de interruptores.|chavinhas"
+   ]
+  },
+  {
+   "id": "D2",
+   "pausa": 0.12,
+   "pedacos": [
+    "No outro, vão as cores:|vidro2",
+    "*vermelho*,|vermelho",
+    "*verde*|verde",
+    "e *azul*.|azul"
+   ]
+  },
+  {
+   "id": "D3",
+   "pausa": 0.12,
+   "pedacos": [
+    "No meio, pingam|gotas",
+    "o *cristal líquido*,|gotas",
+    "que um cientista achou|cientista",
+    "estudando *cenoura*!|cenoura"
+   ]
+  },
+  {
+   "id": "E1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Fecha tudo|sanduiche",
+    "que nem *sanduíche*,|sanduiche",
+    "e acende uma *luz* atrás.|luz"
+   ]
+  },
+  {
+   "id": "E2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Aí o cristal vira|janelinhas",
+    "uma *janelinha*,|janelinhas",
+    "que deixa a luz passar|janelinhas",
+    "ou não.|janelinhas"
+   ]
+  },
+  {
+   "id": "F1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Entra a *placa*,|placa",
+    "fecha a *tampa*,|tampa",
+    "e no teste ela...|tvteste",
+    "*liga*!|tvteste"
+   ]
+  },
+  {
+   "id": "F2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Só em *Manaus*,|fila",
+    "eles montam mais de|fila",
+    "*um milhão* por mês!|fila"
+   ]
+  },
+  {
+   "id": "Q1",
+   "pausa": 0,
+   "pedacos": [
+    "E você:|mascote",
+    "vê TV no *sofá*|sofa",
+    "ou na *cama*?|cama",
+    "*Comenta* aí.|mascote"
+   ]
+  }
+ ]
+}
