@@ -198,7 +198,7 @@ export function montar({ THREE, scene, tempo, registrar }) {
       REG('tv', V(1.35, 1.75, 0), 1.3); REG('areia', V(XA, 0.8, ZA), 1.0);
 
       // ---------- B: derrete, transborda, junta no ar ----------
-      const enche = ease(t, tt.vira - 0.15, tt.trans), YT0 = 4.48, yf = t < tt.trans - 0.05 ? 5 : t < C('b2') ? lerp(4.42, 3.0, ease(t, tt.trans - 0.05, tt.b2 - 0.1)) : t < tt.noar - 0.1 ? lerp(3.0, 2.3, ease(t, tt.b2, tt.noar - 0.1)) : 2.3;
+      const enche = ease(t, tt.vira - 0.15, tt.trans - 0.1), YT0 = 4.48, yf = t < tt.trans - 0.12 ? 5 : t < C('b2') ? lerp(4.42, 3.0, ease(t, tt.trans - 0.12, tt.lados + 0.55)) : t < tt.noar - 0.1 ? lerp(3.0, 2.3, ease(t, tt.b2, tt.noar - 0.1)) : 2.3;
       const yfo = t < tt.noar - 0.12 ? 9 : lerp(2.4, 0.42, ease(t, tt.noar - 0.12, tt.sem + 0.55));
       ca.mPoca.uniforms.uTopo.value = lerp(3.6, 4.4, enche); ca.mCasca.uniforms.uFrente.value = yf; ca.mFolha.uniforms.uFrente.value = yfo; ca.mFolha.uniforms.uTopo.value = 2.36; ca.jorro.visible = t > tt.vira - 0.35; for (const a of [ca.mPoca, ca.mCasca, ca.mFolha, ca.mJ]) a.uniforms.uT.value = t;
       const quente = 0.5 + 0.5 * Math.sin(t * 9); ca.mBrasa.color.setRGB(1, 0.42 + 0.14 * quente, 0.08); ca.janela.scale.setScalar(1 + 0.02 * quente);
@@ -221,11 +221,11 @@ export function montar({ THREE, scene, tempo, registrar }) {
 
       // ---------- C1 e C2: a poeira estraga um pontinho ----------
       const px = 0.62, py = 0.56, PP = V(X.FOLHA + (px - 0.5) * 3.1, YF + (py - 0.5) * 1.83, 0);
-      telaC.visible = est('c1', 'c3') && t > tt.c2 - 0.34; imC.uniforms.uB.value = t < tt.c2 - 0.2 ? 0.0 : ease(t, tt.c2 - 0.15, tt.c2 + 0.15); telaC.scale.setScalar(Math.max(0.01, est('c1', 'c3') ? pop(entre(t, tt.c2 - 0.35, tt.c2 - 0.05)) : 0.01));
+      telaC.visible = est('c1', 'c3') && t > tt.c2 - 0.34; imC.uniforms.uB.value = 1; telaC.scale.setScalar(Math.max(0.01, est('c1', 'c3') ? pop(entre(t, tt.c2 - 0.35, tt.c2 - 0.05)) : 0.01));
       const pousa = tt.poe + 0.12, sai = ease(t, tt.estr + 0.05, tt.pont - 0.02); imC.uniforms.uPonto.value.set(px, py, t > pousa ? 0.052 : 0);
       po.g.visible = est('c1', 'd1');
       if (est('c1', 'c3')) {
-        const e = entre(t, tt.inim - 0.35, pousa), p = V(lerp(X.FOLHA + 3.6, PP.x, CS(e)), lerp(YF + 2.6, PP.y, e) + 0.55 * Math.sin(e * PI * 2.5) * (1 - e), lerp(2.6, 0.5, e)); p.x += 0.95 * sai; p.y += 0.62 * sai; p.z += 0.25 * sai;
+        const e = entre(t, tt.c1 + 0.1, pousa), p = V(lerp(X.FOLHA + 3.6, PP.x, CS(e)), lerp(YF + 2.6, PP.y, e) + 0.55 * Math.sin(e * PI * 2.5) * (1 - e), lerp(2.6, 0.5, e)); p.x += 0.95 * sai; p.y += 0.62 * sai; p.z += 0.25 * sai;
         const q = t - pousa, am = q > 0 ? 1 - 0.3 * Math.exp(-q * 7) * Math.cos(q * 22) : 1; po.g.position.copy(p); po.g.scale.set(0.42 * (2 - am), 0.42 * am, 0.42); po.g.rotation.set(0, lerp(-0.9, 0, e) - 0.35 * sai, 0.12 * Math.sin(t * 8)); REG('poeira', p, 0.5); estoura(t, pousa, V(PP.x, PP.y, 0.95), 1.1, '#FFFFFF', 8, 0.5);
       }
       aneis.forEach((a, i) => { const k = est('c2', 'c3') ? pop(entre(t, tt.pont - 0.2 + i * 0.12, tt.pont + 0.1 + i * 0.12)) : 0; a.visible = k > 0.01; a.position.set(PP.x, PP.y, 0.12); a.scale.setScalar(Math.max(0.01, k * (0.75 + 0.5 * i + 0.07 * Math.sin(t * 12)))); if (k > 0.4) REG('pontinho', PP, 0.52); });
@@ -283,7 +283,7 @@ export function montar({ THREE, scene, tempo, registrar }) {
       // ---------- F2: a fila de Manaus ----------
       const PASSO = 3.5, ritmo = 0.42, n = (t - tt.f2) / ritmo, anda = Math.floor(n) + CS(clamp((n - Math.floor(n)) / 0.6));
       filas.forEach((q) => { const L = NF * PASSO, x = ((q.i * PASSO + anda * PASSO + (q.z === -2.5 ? 0 : PASSO / 2)) % L + L) % L; q.g.visible = t >= C('f2') - 0.3; q.g.position.set(X.PORTAO - 1 + x, 0.34, q.z); q.g.rotation.y = 1.0; });
-      aves.forEach(({ v, i }) => { v.g.visible = t >= C('f2'); const u = t - tt.f2, q = t >= C('q1'); const x0 = q ? X.SALA : X.PORTAO + 12, w = q ? t - tt.q1 : u; v.g.position.set(x0 + (i ? 5 - 2.2 * w : -5 + 2.4 * w), (q ? 4.6 : 6.6) + i * 0.9 + 0.3 * Math.sin(t * 3 + i), q ? -2.5 : 5.5 - 3 * i); v.g.rotation.y = i ? -PI / 2 : PI / 2; v.animar('Voar', t * 1.3 + i); });
+      aves.forEach(({ v, i }) => { v.g.visible = t >= C('f2'); const u = t - tt.f2, q = t >= C('q1'); const x0 = q ? X.SALA : X.PORTAO + 12, w = q ? t - tt.q1 : u; v.g.position.set(x0 + (i ? 5 - 2.2 * w : -5 + 2.4 * w), (q ? 4.6 : i ? 8.6 : 4.3) + (q ? i * 0.9 : 0) + 0.3 * Math.sin(t * 3 + i), q ? -2.5 : 5.5 - 3 * i); v.g.rotation.y = i ? -PI / 2 : PI / 2; v.animar('Voar', t * 1.3 + i); });
       if (est('f2', 'q1')) REG('fila', V(X.PORTAO + 6, 1.7, -2.5), 1.9);
 
       // ---------- Q1: o sofá e a cama ----------
@@ -298,7 +298,7 @@ export function montar({ THREE, scene, tempo, registrar }) {
       const passos = (v) => { m.pernaE.rotation.x = 0.6 * Math.sin(t * 11) * v; m.pernaD.rotation.x = -0.6 * Math.sin(t * 11) * v; m.bracoE.rotation.x = -0.5 * Math.sin(t * 11) * v; m.bracoD.rotation.x = 0.5 * Math.sin(t * 11) * v; };
       if (t < C('a2')) { x = -0.35; z = 2.35; ry = t < tt.ja ? 0.4 : lerp(0.4, -0.5, ease(t, tt.ja, tt.monte)); if (t < tt.ja) aponta(1); else aponta(-1, ease(t, tt.ja + 0.1, tt.monte)); ex = t > tt.ja + 0.1 ? 'chocado' : 'feliz'; }
       else if (t < C('b1')) { const k = ease(t, tt.fab - 0.05, tt.fab + 0.25); x = -0.35 + 2.4 * k * entre(t, tt.fab, tt.b1); z = 2.6; ry = 1.3 * k; ex = 'rindo'; m.bracoD.rotation.z = (2.4 + 0.3 * Math.sin(t * 14)) * (1 - k); passos(k); }
-      else if (t < C('b3')) { x = X.VIDRO + 1.45; z = 2.2; ry = -0.75; m.gCabeca.rotation.x = -0.22; ex = t > tt.noar ? 'chocado' : 'surpreso'; aponta(-1, janela(t, tt.trans, tt.b2 + 0.4) + janela(t, tt.sem, tt.b3)); }
+      else if (t < C('b3')) { { const k = ease(t, tt.noar - 0.4, tt.sem + 0.2); x = X.VIDRO + 1.45 + 1.4 * k; z = 2.2 - 0.6 * k; } ry = -0.75; m.gCabeca.rotation.x = -0.22; ex = t > tt.noar ? 'chocado' : 'surpreso'; aponta(-1, janela(t, tt.trans, tt.b2 + 0.4) + janela(t, tt.sem, tt.b3)); }
       else if (t < C('c3')) { x = X.FOLHA - 1.75; z = 1.7; ry = 0.6; const o = janela(t, tt.oito, tt.c1 - 0.05, 0.2, 0.1); festa(o); y = 0.18 * o * Math.abs(Math.sin(t * 9)); ex = o > 0.3 ? 'rindo' : t > tt.pont - 0.1 ? 'triste' : t > tt.inim ? 'chocado' : 'surpreso'; if (t > tt.c1) { aponta(1, janela(t, tt.pont - 0.2, tt.c3)); } }
       else if (t < C('d1')) { const e = ease(t, tt.c3 - 0.3, tt.todo + 0.1); x = X.DUCHA - 3.6 * (1 - e); z = 0.45; y = 0.12; ry = e < 0.97 ? PI / 2 : 0; if (e < 0.97) passos(1); macacao = 1; festa(0.75 * sopro); ex = t > tt.banho ? 'rindo' : 'surpreso'; m.gCabeca.rotation.z = 0.1 * Math.sin(t * 19) * sopro; }
       else if (t < C('d2')) { x = X.IMP - 2.0; z = 1.6; ry = 0.7; m.gCabeca.rotation.x = -0.24 * ease(t, tt.vinte - 0.3, tt.vinte); ex = t > tt.vinte ? 'chocado' : 'surpreso'; aponta(1, ease(t, tt.vinte - 0.1, tt.vinte + 0.2)); }

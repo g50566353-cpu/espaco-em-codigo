@@ -9,7 +9,7 @@ target_file: [estudio/espaco/ferramentas/voz_final.mjs]
 siblings_checked: "none — no family registry in this workspace (skill-families.md absent)"
 area: "Step 5: the cost check before the paid voice (voz-final without --confirmo)"
 date: 2026-11-29
-session_context: "Vênus short, user asked for 45 to 60 s; rascunho with espeak-ng guide voice (taxa 190) ran 53.0 s; ElevenLabs Lotus on eleven_multilingual_v2 at default speed"
+session_context: "Vênus short, user asked for 45 to 60 s; rascunho with espeak-ng guide voice (taxa 190) ran 53.0 s; ElevenLabs Lotus on eleven_multilingual_v2 at default speed; TV video, Lotus voice"
 parked_until:
 resolved:
 resolution:
@@ -30,3 +30,5 @@ escalated:
 **Suggested improvement:** Make `voz-final` without `--confirmo` print a predicted final duration (characters ÷ about 20 per second for ElevenLabs voices, or a per-voice rate kept in the perfil, plus the pauses and the cauda). When the request names a range and the prediction falls outside it, set the voice's `speed` (0.7–1.2) in the generation, or lengthen the pauses, before asking for the yes — rather than time-stretching after.
 
 **Principle:** A number the user fixed (here, the length) is checked against a prediction before the irreversible paid step, not measured after it.
+
+**Counter-example (2026-12-23).** In the "Como é feita uma TV" project the silent guide (timings estimated from the text, no audio) gave 50.1 s and the Lotus take came out at 53.2 s (54.7 s with the gaps), about 6% longer. So the guide's error is not a fixed 20% in one direction: it depends on the guide mode and on the voice. The rule should be a tolerance band and a re-check of the plan after the paid voice, not a correction factor.
