@@ -90,12 +90,12 @@ export class Transito {
     if (quer < 0.3 && c.vf < 0.8) k.freioMao = true;
   }
 
-  nascer(tipo, longe = 90) {
+  nascer(tipo, longe = 90, serve = null, tentativas = 12) {
     const { foco } = this.m;
-    for (let t = 0; t < 12; t++) {
+    for (let t = 0; t < tentativas; t++) {
       const eixo = sorteia(['z', 'x']), L = eixo === 'z' ? Z : X, i = Math.floor(acaso(0, eixo === 'z' ? 7 : 8)), k = Math.floor(acaso(0, L.length - 1)), s = sorteia([1, -1]), v = { eixo, i, s, f: sorteia([0, 1]) };
       const p = naFaixa(v, L[k] + acaso(20, 68)), d = dist(p.x - foco.x, p.z - foco.z);
-      if (d < longe || d > 215 || (d < 165 && this.m.visivel(p.x, p.z, 165)) || this.m.frota.lista.some((c) => dist(c.x - p.x, c.z - p.z) < 13)) continue;
+      if (d < longe || d > 215 || (serve && !serve(p.x, p.z, d)) || (d < 165 && this.m.visivel(p.x, p.z, 165)) || this.m.frota.lista.some((c) => dist(c.x - p.x, c.z - p.z) < 13)) continue;
       const c = this.m.frota.criar(tipo, p.x, p.z, angVia(v), 'transito');
       c.via = v; c.prox = s > 0 ? k + 1 : k; c.motorista = 'npc'; this.zera(c); c.vx = Math.sin(c.a) * 9; c.vz = Math.cos(c.a) * 9; c.vf = 9;
       return c;

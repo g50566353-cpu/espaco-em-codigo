@@ -16,7 +16,7 @@ export class Entrada {
     document.addEventListener('visibilitychange', () => { if (document.hidden) { this.limpa(); alem.perdeuFoco(); } });
     // Com o mouse preso, o navegador usa o ESC para soltar: soltar o mouse é o próprio pedido de pausa.
     document.addEventListener('pointerlockchange', () => { const tinha = this.trava; this.trava = document.pointerLockElement === tela; if (tinha && !this.trava && this.ativo) alem.soltouMouse(); });
-    document.addEventListener('pointerlockerror', () => { this.trava = false; });
+    document.addEventListener('pointerlockerror', () => { this.trava = false; alem.semMouse(); });
     addEventListener('mousemove', (e) => { if (!this.ativo || !(this.trava || this.arrasta)) return; this.ox += limitar(e.movementX || 0, -160, 160); this.oy += limitar(e.movementY || 0, -160, 160); });
     tela.addEventListener('mousedown', () => { this.arrasta = true; if (this.ativo && !this.trava) this.prende(); });
     addEventListener('mouseup', () => { this.arrasta = false; });
@@ -25,7 +25,7 @@ export class Entrada {
   /** Prende o mouse. Se o navegador recusar, girar arrastando continua funcionando. */
   prende() {
     if (this.toque || !this.tela.requestPointerLock) return;
-    try { const r = this.tela.requestPointerLock(); r?.catch?.(() => {}); } catch { /* sem trava: arrastar funciona */ }
+    try { const r = this.tela.requestPointerLock(); r?.catch?.(() => this.alem.semMouse()); } catch { this.alem.semMouse(); }
   }
   solta() { if (document.pointerLockElement) document.exitPointerLock(); }
   limpa() { this.t.clear(); this.apertou.clear(); this.ox = this.oy = 0; this.pino.x = this.pino.y = 0; this.bot = {}; this.arrasta = false; }

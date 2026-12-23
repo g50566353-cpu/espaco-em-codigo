@@ -11,7 +11,7 @@ Protótipo jogável de mundo aberto em 3D, no navegador. Cidade litorânea fict�
   python3 -m http.server 8000
   ```
 
-Precisa de um navegador atual com WebGL 2 (Chrome, Edge, Firefox ou Safari 16.4 em diante).
+Precisa de um navegador atual com WebGL 2. Só o Chromium (base do Chrome e do Edge) foi testado; Firefox e Safari 16.4 em diante devem funcionar, mas não foram testados.
 
 ## Controles
 
@@ -55,7 +55,7 @@ node ferramentas/montar.mjs
 
 ## Testes
 
-Um robô joga pelas mesmas intenções do jogador. Precisa do Playwright com Chromium.
+Um robô joga pelas mesmas intenções do jogador. Precisa do Playwright com Chromium. Nas missões ele tem até três tentativas, porque o trânsito e a polícia mudam a cada partida; as derrotas aparecem no resultado. Para testar outra taxa de quadros, use `HZ=144` ou `HZ=40` antes do comando.
 
 ```bash
 for t in transito policia missoes1 missoes2 missoes3 missoes4 bordas tela arquivo; do node testes/robo.cjs $t; done
@@ -63,7 +63,7 @@ for t in transito policia missoes1 missoes2 missoes3 missoes4 bordas tela arquiv
 
 ## Desempenho
 
-O jogo mede o tempo de cada quadro e baixa sozinho a resolução, as sombras e o brilho quando a média passa de 21 ms. Nos testes, a cena típica teve de 150 a 190 chamadas de desenho e cerca de 650 mil triângulos, já com as sombras, e a simulação custou menos de 1 ms por passo. A taxa de quadros em placa de vídeo real não foi medida.
+O jogo mede o tempo de cada quadro e baixa sozinho a resolução, as sombras e o brilho quando a média passa de 21 ms. Se baixar não ajudar, ele devolve a imagem boa; se a média melhorar por 20 segundos, tenta subir de novo. Nos testes, a cena típica teve de 150 a 190 chamadas de desenho e cerca de 650 mil triângulos, já com as sombras, e a simulação custou menos de 1 ms por passo. A taxa de quadros em placa de vídeo real não foi medida.
 
 ## Licença de terceiros
 

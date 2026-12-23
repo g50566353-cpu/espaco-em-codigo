@@ -287,3 +287,6 @@
 2026-12-22 22:49 [espaco-em-codigo] bones video (e_se_ossos): logged 0033 (pack characters twice the asked height), 0034 (hero prop silhouette checked too late); 0026 extended (5th late session start). Incidents not logged: ElevenLabs balance unreadable, already covered by 0023; user correction 'ossos, não óculos' is a dictation slip in the request, not a method issue
 2026-12-23 12:00 [espaco-em-codigo] session-start scan: files=34 parsed=34 principles=0
 2026-12-23 12:00 loaded task-observer — 5 open observations
+2026-12-23 12:40 loaded task-observer — 5 open observations
+2026-12-23 12:40 [espaco-em-codigo] session-start scan: files=34 parsed=34 principles=0
+2026-12-23 12:51 [espaco-em-codigo] checkpoint: Costa Neon (jogo de mundo aberto) entregue — logged 0035 (single-start pursuit test passed while half of other starts lost the police); extended 0026 (sixth late start after a compaction) and 0028 (use_evidence: short-lived messages in the overlap check); user corrections: none; incidents: police pursuit defect (0035), camera inside a patrol car and overlapping messages fixed as ordinary work

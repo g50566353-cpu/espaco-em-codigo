@@ -18,7 +18,7 @@ export class Hud {
   dica(t) { this.poe('dica', t); this.mostra('dica', 2600); }
   titulo(a, b) { this.e.titulo.innerHTML = `<small>${b}</small>${a}`; this.e.titulo.className = 'on'; clearTimeout(this.tm.titulo); this.tm.titulo = setTimeout(() => { this.e.titulo.className = ''; }, 2600); }
   resultado(ok, nome, txt, v) { this.e.missao.classList.remove('on'); this.e.titulo.innerHTML = `<small>${nome}</small>${ok ? 'Missão cumprida' : 'Missão falhou'}<em>${ok ? '+' + real(v) + ' · ' : ''}${txt}</em>`; this.e.titulo.className = 'on ' + (ok ? 'bom' : 'ruim'); clearTimeout(this.tm.titulo); this.tm.titulo = setTimeout(() => { this.e.titulo.className = ''; }, 4200); }
-  contagem(n) { this.poe('conta', String(n)); this.e.conta.classList.remove('on'); void this.e.conta.offsetWidth; this.mostra('conta', 850); }
+  contagem(n) { this.poe('conta', String(n)); this.mostra('conta', 850); }
   pisca(t) { this.contagem(t); }
   manobra(t, fim) { if (!t) { this.e.manobra.classList.remove('on'); return; } this.poe('manobra', t); this.classe('manobra', 'fim', !!fim); this.mostra('manobra', fim ? 1700 : 400); }
   missao(t, s, extra) { this.e.missao.classList.add('on'); this.poe('mtxt', t); const q = Math.max(0, Math.ceil(s)); this.poe('mtempo', `${Math.floor(q / 60)}:${String(q % 60).padStart(2, '0')}`); this.classe('mtempo', 'pouco', q <= 10); this.poe('mextra', extra || ''); }

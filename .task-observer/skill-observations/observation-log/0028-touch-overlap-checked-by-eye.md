@@ -17,6 +17,7 @@ reference:
 commands_verified: "run — a Playwright script read getBoundingClientRect of every visible button and HUD block at 8 landscape sizes (568x320 to 1024x768) in combat and build states and found 63 overlaps; after the layout fix it found 0"
 next_actor:
 use_evidence:
+  - 2026-12-23 used — adding short-lived messages to the overlap check found seven failing screen sizes on a new game
 escalated:
 ---
 

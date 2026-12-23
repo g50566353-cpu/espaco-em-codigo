@@ -56,7 +56,7 @@ m.frota = new Frota(cena, geral, {
 });
 m.policia = new Policia(m); m.transito = new Transito(m);
 m.jogador = new Jogador(m, 283.4, 6, Math.PI);
-m.entrada = new Entrada(tela, { pausa: () => (estado === 'jogo' ? pausar() : estado === 'pausa' && continuar()), perdeuFoco: () => estado === 'jogo' && pausar(), soltouMouse: () => estado === 'jogo' && pausar() });
+m.entrada = new Entrada(tela, { pausa: () => (estado === 'jogo' ? pausar() : estado === 'pausa' && continuar()), perdeuFoco: () => estado === 'jogo' && pausar(), soltouMouse: () => estado === 'jogo' && pausar(), semMouse: () => estado === 'jogo' && m.hud.dica('Clique na tela para girar a câmera') });
 m.missoes = new Missoes(cena, m); m.hud = new Hud(m);
 m.jogador.dinheiro = Math.max(0, Number(guardado.dinheiro) || 0); Object.assign(m.missoes.feitas, guardado.feitas); if (guardado.radio >= 0) m.som.estacao = guardado.radio | 0;
 m.ganha = (v) => { m.jogador.dinheiro += v; m.som.dinheiro(); };
@@ -130,22 +130,33 @@ function ajusta() {
   cam3.aspect = w / h; cam3.updateProjectionMatrix(); m.efeitos.escala(b.y, 62); document.body.classList.toggle('empe', TOQUE && h > w);
 }
 addEventListener('resize', () => { ajusta(); if (estado === 'pausa') desenha(); });
-let soma = 0, conta = 0, folga = 0;
-/** Se a média passa de 21 ms por dois segundos, baixa um nível. Só sobe com muita folga, e uma vez. */
-function mede(dt) { soma += dt; conta++; if (soma < 2) return; const med = soma / conta; soma = conta = 0; if (med > 0.021 && nivel < NIVEIS.length - 1) { nivel++; folga = -99; ajusta(); } else if (med < 0.0125 && nivel > 0 && ++folga > 5) { nivel--; folga = -99; ajusta(); } }
+let soma = 0, conta = 0, aquece = 3, antesQ = 0, folga = 0, subiu = 0, fixo = false;
+/**
+ * Qualidade automática, medida em janelas de 2 s. Baixa um nível quando a média passa de 21 ms.
+ * Se baixar não ajudou (tela travada em 30 quadros, por exemplo), devolve a imagem boa e para de mexer.
+ * Depois de 20 s estáveis tenta subir de novo, no máximo duas vezes.
+ */
+function mede(dt) {
+  if (aquece > 0) { aquece -= dt; return; }
+  soma += dt; conta++; if (soma < 2 || fixo) return;
+  const med = soma / conta; soma = conta = 0;
+  if (antesQ) { const ganhou = med < antesQ * 0.9; antesQ = 0; if (!ganhou && med > 0.021) { nivel--; fixo = true; ajusta(); return; } }
+  if (med > 0.021 && nivel < NIVEIS.length - 1) { antesQ = med; nivel++; folga = 0; aquece = 0.6; ajusta(); }
+  else if (med < 0.0176 && nivel > (TOQUE ? 2 : 0) && subiu < 2 && ++folga >= 10) { nivel--; subiu++; folga = 0; aquece = 0.6; ajusta(); }
+}
 
 // ---------- estados ----------
 ajusta();
 let quadroAtivo = true, estado = 'menu', antes = 0, giroMenu = 0;
 const PARADO = { x: 0, y: 0, corre: false, pula: false, freioMao: false, entra: false, radio: false, buzina: false, ox: 0, oy: 0 };
 function mudar(e) { estado = e; m.jogando = e !== 'menu'; document.body.dataset.estado = e; m.entrada.ativo = e === 'jogo'; m.entrada.limpa(); }
-function jogar() { mudar('jogo'); m.som.acorda(); m.som.pausa(false); m.entrada.prende(); m.camera.corta(Math.PI); tela.focus?.(); }
+function jogar() { mudar('jogo'); aquece = 3; m.som.acorda(); m.som.pausa(false); m.entrada.prende(); m.camera.corta(Math.PI); tela.focus?.(); }
 function pausar() { mudar('pausa'); m.som.pausa(true); m.entrada.solta(); m.salva(); $('#continuar').focus(); }
-function continuar() { mudar('jogo'); m.som.pausa(false); m.entrada.prende(); }
+function continuar() { mudar('jogo'); aquece = 1; soma = conta = 0; m.som.pausa(false); m.entrada.prende(); }
 $('#jogar').onclick = jogar; $('#continuar').onclick = continuar;
 $('#reiniciar').onclick = () => { m.salva(); location.reload(); };
 $('#zerar').onclick = (e) => { const b = e.currentTarget; if (!b.dataset.certeza) { b.dataset.certeza = 1; b.textContent = 'Apagar tudo mesmo?'; setTimeout(() => { delete b.dataset.certeza; b.textContent = 'Apagar progresso'; }, 3000); return; } try { localStorage.removeItem(CHAVE); } catch { /* nada salvo */ } m.jogador.dinheiro = 0; m.missoes.feitas = {}; b.textContent = 'Progresso apagado'; };
-if (TOQUE) m.entrada.ligaToque($('#toque'));
+if (TOQUE) { m.entrada.ligaToque($('#toque')); $('#centro').append($('#dica'), $('#carronome'), $('#bairro')); }
 addEventListener('beforeunload', () => estado !== 'menu' && m.salva());
 
 function quadro(agora) {
@@ -160,5 +171,7 @@ function quadro(agora) {
   m.camera.passo(m.jogador, i, dt); m.hud.passo(dt); m.som.passo(m, dt); desenha(); if (real < 0.25) mede(real);
 }
 // Porta para os testes: simula sem desenhar e lê o estado.
-window.__jogo = { m, passo: (n, i = {}, dt = 1 / 60) => { for (let k = 0; k < n; k++) { const q = { ...PARADO, ...(typeof i === 'function' ? i(k) : i) }; passo(dt, q); m.camera.passo(m.jogador, q, dt); } }, desenha: () => { m.hud.passo(0.016); desenha(); }, info: () => ({ ...renderer.info.render }), estado: () => estado, jogar, pausar, nivel: () => nivel, congela: () => { quadroAtivo = false; }, NEUTRO, alturaChao };
+// Cada unidade vale 1/60 s; window.DT muda o tamanho do passo sem mudar o tempo simulado.
+let sobra = 0, pend = {};
+window.__jogo = { m, passo: (n, i = {}) => { const dt = window.DT || 1 / 60; for (let k = 0; k < n; k++) { const q = { ...PARADO, ...(typeof i === 'function' ? i(k) : i) }; for (const u of ['pula', 'entra', 'radio']) q[u] = pend[u] = pend[u] || q[u]; sobra += 1 / 60; while (sobra >= dt - 1e-9) { sobra -= dt; passo(dt, q); m.camera.passo(m.jogador, q, dt); q.pula = q.entra = q.radio = false; pend = {}; } } }, mede, ajuste: () => ({ nivel, fixo }), desenha: () => { m.hud.passo(0.016); desenha(); }, info: () => ({ ...renderer.info.render }), estado: () => estado, jogar, pausar, nivel: () => nivel, congela: () => { quadroAtivo = false; }, NEUTRO, alturaChao };
 desenha(); $('#carrega').hidden = true; mudar('menu'); $('#total').textContent = m.jogador.dinheiro ? `Guardado: $${m.jogador.dinheiro.toLocaleString('pt-BR')}` : ''; $('#jogar').focus(); requestAnimationFrame((t) => { antes = t; quadro(t); });

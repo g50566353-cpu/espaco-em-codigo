@@ -21,6 +21,7 @@ use_evidence:
   - 2026-12-21 used — third occurrence on a car video, the scene was written and drafted before the scan ran
   - 2026-12-22 used — fourth occurrence on an app build, the server, the page and the first test run came before the scan
   - 2026-12-22 used — fifth occurrence on the bones video, a file-reading batch and a search batch came before the scan
+  - 2026-12-23 used — sixth occurrence on an open-world game, test edits, a commit and a review came before the scan
 escalated:
 ---
 
@@ -37,3 +38,5 @@ escalated:
 **Recurrence (2026-12-22):** after another compaction, the server module, the whole page and the first test run came before the scan, although the summary listed the protocol first and quoted this entry. Fourth occurrence; written reminders do not work here, only the hook does.
 
 **Recurrence (2026-12-22, second of the day):** after another compaction, on the bones video, one batch of file reads and one batch of searches came before the scan. The summary again listed the protocol as step 1. Fifth occurrence.
+
+**Recurrence (2026-12-23):** after another compaction, on an open-world browser game, several edit-and-test calls, a commit and a review call came before the scan. A later compaction in the same task did run the protocol first. Sixth occurrence.

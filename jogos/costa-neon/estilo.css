@@ -24,15 +24,18 @@ html, body { height: 100%; overflow: hidden; background: var(--noite); color: va
 .linha { display: grid; grid-template-columns: 52px 1fr; align-items: center; gap: 8px; font-size: 14px; margin-top: 6px; }
 #nitro i { background: var(--ciano); } #nitro.usa i { background: #fff; } #carrovida i { background: var(--ouro); } #carrovida.baixo i { background: #ff4a68; }
 #missao { position: absolute; top: calc(18px + var(--st)); left: calc(24px + var(--sl)); max-width: min(430px, 46vw); display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 14px; align-items: baseline; font-size: 19px; line-height: 1.25; opacity: 0; transition: opacity .3s; padding: 8px 14px; border-radius: 8px; background: rgb(23 11 43 / .58); } #missao.on { opacity: 1; }
-#mtempo { font-size: 30px; font-variant-numeric: tabular-nums; } #mtempo.pouco { color: #ff6b80; } #mextra { grid-column: 1 / -1; color: var(--ouro); font-size: 17px; min-height: 21px; }
-#aviso, #dica, #manobra, #conta, #titulo, #carronome, #bairro { position: absolute; left: 50%; transform: translateX(-50%); text-align: center; opacity: 0; transition: opacity .2s; white-space: nowrap; }
-#aviso.on, #dica.on, #manobra.on, #conta.on, #titulo.on, #carronome.on, #bairro.on { opacity: 1; }
-#aviso { top: 17%; font-size: 22px; } #aviso.ruim { color: #ff9aa8; } #aviso.bom { color: #8dffc2; }
-#dica { bottom: 21%; font-size: 20px; padding: 6px 14px; border-radius: 6px; background: rgb(23 11 43 / .72); text-shadow: none; }
-#manobra { top: 27%; font-size: 30px; font-style: italic; color: var(--ouro); } #manobra.fim { color: #8dffc2; }
-#conta { top: 34%; font-size: 92px; line-height: 1; font-style: italic; }
-#titulo { top: 33%; font-size: clamp(34px, 6vw, 64px); line-height: 1.05; font-style: italic; } #titulo small { display: block; font-size: 22px; font-style: normal; color: var(--ciano); } #titulo em { display: block; font-size: 22px; font-style: normal; margin-top: 8px; } #titulo.bom { color: #a6ffd0; } #titulo.ruim { color: #ff9aa8; }
-#bairro { left: auto; right: calc(24px + var(--sr)); transform: none; bottom: calc(200px + var(--sb)); font-size: 24px; font-style: italic; color: #ffd0ec; } #carronome { bottom: 14%; font-size: 24px; font-style: italic; }
+#mtempo { font-size: 30px; font-variant-numeric: tabular-nums; } #mtempo.pouco { color: #ff6b80; } #missao:not(.on) { visibility: hidden; } #mextra { grid-column: 1 / -1; color: var(--ouro); font-size: 17px; min-height: 21px; }
+/* Avisos numa pilha só: nunca ficam uns sobre os outros nem sobre o painel. */
+#centro, #baixo { position: absolute; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; width: max-content; max-width: min(900px, 94vw); }
+#centro { top: max(21%, 132px); } #baixo { bottom: calc(26px + var(--sb)); max-width: calc(100vw - 500px); }
+#aviso, #dica, #manobra, #conta, #titulo, #carronome { display: none; } #aviso.on, #dica.on, #manobra.on, #conta.on, #titulo.on, #carronome.on { display: block; animation: surge .18s ease-out; }
+@keyframes surge { from { opacity: 0; transform: translateY(6px); } }
+#aviso { font-size: 22px; } #aviso.ruim { color: #ff9aa8; } #aviso.bom { color: #8dffc2; }
+#dica { font-size: 20px; padding: 6px 14px; border-radius: 6px; background: rgb(23 11 43 / .72); text-shadow: none; }
+#manobra { font-size: 30px; font-style: italic; color: var(--ouro); } #manobra.fim { color: #8dffc2; }
+#conta { font-size: 92px; line-height: 1; font-style: italic; }
+#titulo { font-size: clamp(34px, 6vw, 64px); line-height: 1.05; font-style: italic; } #titulo small { display: block; font-size: 22px; font-style: normal; color: var(--ciano); } #titulo em { display: block; font-size: 22px; font-style: normal; margin-top: 8px; } #titulo.bom { color: #a6ffd0; } #titulo.ruim { color: #ff9aa8; }
+#bairro { position: absolute; right: calc(24px + var(--sr)); bottom: calc(196px + var(--sb)); font-size: 24px; font-style: italic; color: #ffd0ec; opacity: 0; transition: opacity .3s; } #bairro.on { opacity: 1; } #carronome { font-size: 24px; font-style: italic; }
 #fim { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; opacity: 0; transition: opacity .6s; } #fim.on { opacity: 1; } #fim b { font-size: clamp(60px, 13vw, 150px); font-style: italic; line-height: 1; color: #ff6b80; } #fim.preso b { color: #7fb0ff; } #fim span { font-size: 24px; }
 
 .camada { position: fixed; inset: 0; display: none; flex-direction: column; padding: calc(clamp(20px, 6vh, 64px) + var(--st)) calc(clamp(24px, 7vw, 110px) + var(--sr)) calc(clamp(18px, 5vh, 48px) + var(--sb)) calc(clamp(24px, 7vw, 110px) + var(--sl)); overflow: auto; }
@@ -57,9 +60,14 @@ button { font: inherit; font-weight: 700; color: var(--papel); background: rgb(2
 /* No toque, o mapa sobe para a esquerda e o painel encolhe: os polegares ficam com a parte de baixo. */
 .toque #canto { top: calc(12px + var(--st)); bottom: auto; width: 116px; } .toque #mapa { width: 116px; height: 116px; } .toque #missao { left: calc(156px + var(--sl)); top: calc(56px + var(--st)); font-size: 15px; max-width: 36vw; } .toque #mtempo { font-size: 20px; } .toque #mextra { font-size: 14px; }
 .toque #painel { bottom: auto; top: calc(92px + var(--st)); width: 128px; } .toque .velo b { font-size: 32px; } .toque .velo span, .toque #radio { font-size: 13px; } .toque .linha { font-size: 0; grid-template-columns: 1fr; margin-top: 4px; } .toque .linha span { display: none; }
-.toque #topo { top: calc(10px + var(--st)); } .toque #estrelas i { width: 18px; height: 18px; } .toque #estrelas { height: 18px; } .toque #grana { font-size: 22px; margin-top: 2px; } .toque #soma { font-size: 15px; min-height: 18px; } .toque #bairro { bottom: auto; top: 41%; right: auto; left: 50%; transform: translateX(-50%); font-size: 18px; } .toque #dica { bottom: 34%; font-size: 16px; } .toque #carronome { bottom: 44%; font-size: 18px; }
+.toque #topo { top: calc(10px + var(--st)); } .toque #estrelas i { width: 18px; height: 18px; } .toque #estrelas { height: 18px; } .toque #grana { font-size: 22px; margin-top: 2px; } .toque #soma { font-size: 15px; min-height: 18px; } .toque #bairro { position: static; font-size: 16px; } .toque #bairro:not(.on) { display: none; } .toque #dica { font-size: 14px; padding: 4px 10px; } .toque #carronome, .toque #manobra { font-size: 18px; } .toque #aviso { font-size: 15px; } .toque #titulo { font-size: 24px; } .toque #titulo small, .toque #titulo em { font-size: 13px; margin: 0; } .toque #conta { font-size: 46px; }
+/* Na tela pequena entra um aviso por vez, o mais importante primeiro. */
+.toque #centro { top: calc(150px + var(--st)); max-width: calc(100vw - 300px); } .toque #centro > .on ~ * { display: none; }
+@media (max-height: 560px) { #centro > .on ~ * { display: none; } }
 .toque.ape [data-b=acel], .toque.ape [data-b=re], .toque.ape [data-b=radio] { display: none; } .toque.ape #toque [data-b=freio] { right: calc(30px + var(--sr)); bottom: calc(30px + var(--sb)); } .toque.ape #toque [data-b=entra] { right: calc(108px + var(--sr)); bottom: calc(30px + var(--sb)); }
-@media (max-height: 350px) { .toque #painel { right: calc(156px + var(--sr)); top: calc(10px + var(--st)); width: 84px; } .toque .velo b { font-size: 26px; } .toque #radio { font-size: 11px; } .toque #missao { left: calc(148px + var(--sl)); width: 172px; max-width: 172px; padding: 5px 9px; column-gap: 8px; font-size: 13px; } .toque #mtempo { font-size: 16px; } .toque #mextra { font-size: 12px; min-height: 0; } .toque #bairro { top: 43%; } .toque #carronome { bottom: 36%; font-size: 15px; } }
+@media (max-height: 350px) { .toque #painel { right: calc(156px + var(--sr)); top: calc(10px + var(--st)); width: 84px; } .toque .velo b { font-size: 26px; } .toque #radio { font-size: 11px; } .toque #missao { left: calc(148px + var(--sl)); width: 172px; max-width: 172px; padding: 5px 9px; column-gap: 8px; font-size: 13px; } .toque #mtempo { font-size: 16px; } .toque #mextra { font-size: 12px; min-height: 0; } .toque #centro { top: calc(134px + var(--st)); } .toque #centro > * { white-space: nowrap; line-height: 1.15; } .toque #aviso, .toque #dica { font-size: 12px; } .toque #dica { padding: 1px 8px; } .toque #manobra, .toque #carronome, .toque #bairro { font-size: 15px; } .toque #conta { font-size: 40px; }
+  /* O título da missão ocupa o lugar do painel da missão enquanto aparece. */
+  .toque #titulo { font-size: 19px; margin-top: -34px; } .toque #titulo small, .toque #titulo em { font-size: 11px; } .toque #hud:has(#titulo.on) #missao { visibility: hidden; } }
 .empe #gire { display: grid; }
 @media (max-height: 620px) { h1 { font-size: 15vh; } .grande { font-size: 24px; padding: 8px 40px; } dl { font-size: 14px; } .teclas h2 { font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) { #estrelas.oculto i.on { animation-duration: 1.4s; } }

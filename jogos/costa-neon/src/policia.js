@@ -48,6 +48,8 @@ export class Policia {
 
   frotaPolicial(dt) {
     const m = this.m, l = m.frota.lista; this.t -= dt; if (this.t > 0) return; this.t = 0.6;
+    // Enquanto a busca está quente, quem ficou muito para trás sai e um reforço entra na frente do jogador.
+    const quente = this.oculto < 3, a = m.jogador.carro || m.jogador.p, v = Math.hypot(a.vx || 0, a.vz || 0);
     let n = 0;
     for (const c of [...l]) {
       if (c.papel === 'transito' && c.tipo === 'policia' && dist(c.x - m.foco.x, c.z - m.foco.z) < 160) this.recruta(c);
@@ -55,11 +57,14 @@ export class Policia {
       const d = dist(c.x - m.foco.x, c.z - m.foco.z);
       if (c.vida <= 0) { c.papel = 'largado'; c.motorista = null; continue; }
       if (d > 230 && !m.visivel(c.x, c.z, 170)) { m.frota.remover(c); continue; }
+      c.longe = d > 105 && !c.ve ? (c.longe || 0) + 0.6 : 0;
+      if (quente && c.longe > 3.5 && !m.visivel(c.x, c.z, 170)) { m.frota.remover(c); continue; }
       n++;
     }
-    if (n < FROTA[this.estrelas]) { const c = m.transito.nascer('policia', 75); if (c) this.recruta(c); }
+    const naFrente = (x, z, d) => d < 150 && (v < 8 || ((x - a.x) * a.vx + (z - a.z) * a.vz) / (d * v) > 0.2);
+    if (n < FROTA[this.estrelas] && (quente || n < 2)) { const c = m.transito.nascer('policia', 75, naFrente, 40) || m.transito.nascer('policia', 75); if (c) this.recruta(c); }
   }
-  recruta(c) { c.papel = 'perseguicao'; c.vejo = 0; c.ve = false; c.travado = 0; c.re = 0; c.rt = 0; c.lado = acaso(-1, 1); }
+  recruta(c) { c.papel = 'perseguicao'; c.vejo = 0; c.ve = false; c.longe = 0; c.travado = 0; c.re = 0; c.rt = 0; c.lado = acaso(-1, 1); }
 
   persegue(c, alvo, dt) {
     const k = c.ctl, m = this.m, d = dist(alvo.x - c.x, alvo.z - c.z), aPe = !m.jogador.carro; k.nitro = false; k.freioMao = false;
