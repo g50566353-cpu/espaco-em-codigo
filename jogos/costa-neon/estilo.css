@@ -78,4 +78,98 @@ button { font: inherit; font-weight: 700; color: var(--papel); background: rgb(2
   .toque #titulo { font-size: 19px; margin-top: -34px; } .toque #titulo small, .toque #titulo em { font-size: 11px; } .toque #hud:has(#titulo.on) #missao { visibility: hidden; } }
 .empe #gire { display: grid; }
 @media (max-height: 620px) { h1 { font-size: 15vh; } .grande { font-size: 24px; padding: 8px 40px; } dl { font-size: 14px; } .teclas h2 { font-size: 16px; } }
+/* Cidade, menu e navegação */
+.marca { margin: 0 0 auto; transform:rotate(-4deg); }
+.local { display:flex; align-items:center; gap:12px; margin-bottom:1.1em; font:900 clamp(11px,1.9vh,20px) "Segoe UI", sans-serif; color:var(--ciano); letter-spacing:.29em; }
+.local i { width:2.5em; height:1.4em; background:linear-gradient(transparent 53%,var(--noite) 54% 59%,transparent 60% 69%,var(--noite) 70% 76%,transparent 77% 86%,var(--noite) 87% 93%,transparent 94%),linear-gradient(#ffb158,var(--rosa)); border-radius:3em 3em 0 0; }
+#menu { background:linear-gradient(93deg,#140b2dde,#190b29ab 30%,transparent 69%),linear-gradient(0deg,#180b30c4,transparent 42%); }
+#menu h1 { font:italic 400 clamp(62px,15.5vh,172px)/.83 Impact,"Arial Black",sans-serif; text-transform:uppercase; letter-spacing:.01em; filter:drop-shadow(3px 4px #29113e); }
+#menu h1 em { padding-left:.43em; }
+#menu #jogar { font:900 italic clamp(22px,3.8vh,39px) var(--f); border-radius:6px; padding:.37em 1.6em; }
+#jogar::after { content:' ▶'; font-size:.64em; padding-left:1.2em; }
+#total { font-size:clamp(14px,2.2vh,21px); font-weight:700; color:#b5ffdc; }
+.atalhos { display:flex; align-items:center; gap:8px; font-weight:600; }
+.atalhos kbd:not(:first-child){ margin-left:14px; }
+kbd { display:inline-grid; place-items:center; border:1px solid #faedff91; border-bottom-width:2px; border-radius:.3em; font:800 .86em var(--f); padding:.15em .46em; }
+#abrirMapa { position:absolute; pointer-events:auto; left:calc(157px + var(--sl)); bottom:calc(52px + var(--sb)); border:1px solid #fff7; background:#1c1035ed; padding:4px 9px; font-size:15px; border-radius:6px; }
+body:not([data-estado=jogo]) #abrirMapa { display:none; }
+#guia,#busca { position:absolute; display:flex; gap:12px; align-items:center; font-size:clamp(15px,2.2vh,21px); font-weight:700; padding:9px 15px; background:#160a2cd9; border-radius:8px; }
+#guia { top:calc(22px + var(--st)); left:calc(24px + var(--sl)); border-left:3px solid #ffdc49; }
+#guia i { display:block; width:1.25em; height:1.46em; background:#ffe14d; clip-path:polygon(50% 0,100% 100%,50% 78%,0 100%); }
+#guia span:not(:empty) { display:block; margin-top:3px; font-weight:500; color:#f1d9fa; font-size:.94em; }
+#guia.emMissao { top:calc(110px + var(--st)); font-size:16px; padding:6px 12px; }
+#busca { right:calc(200px + var(--sr)); top:calc(18px + var(--st)); color:#8dffc2; display:grid; gap:6px; }
+#busca.perigo { color:#ff829b; }
+#busca div { background:#0008; height:4px; border-radius:3px; overflow:hidden; }
+#busca i { display:block; height:100%; background:currentColor; }
+#atlas { position:fixed; z-index:6; inset:0; display:grid; place-content:center; background:radial-gradient(ellipse at 8% 10%,#381c55df,#120a23f5 68%); backdrop-filter:blur(9px); }
+.atlas-painel { width:min(92vw,141vh,1510px); font:500 clamp(14px,2.02vh,22px)/1.24 var(--f); }
+#atlas header,#atlas footer,.atlas-sub { display:flex; align-items:center; justify-content:space-between; }
+#atlas header { margin-bottom:2.1vh; }
+#atlas small,.atlas-sub { font:bold .79em "Segoe UI",sans-serif; color:var(--ciano); letter-spacing:.15em; }
+#atlas h2 { font-size:clamp(30px,6vh,65px); line-height:.95; font-style:italic; letter-spacing:-.025em; margin-top:.1em; }
+#atlas button { font-size:1em; padding:.49em .88em; }
+#atlas kbd { margin-left:.6em; }
+.atlas-corpo { display:grid; grid-template-columns:min(74vh,54vw,800px) 1fr; gap:min(3vw,5vh); }
+.atlas-carta { position:relative; border:1px solid #b098cc66; overflow:hidden; border-radius:12px; background:#1c122f; }
+#cidade { display:block; width:100%; aspect-ratio:1; cursor:crosshair; touch-action:manipulation; }
+.norte,.escala { position:absolute; font-size:.82em; font-weight:800; pointer-events:none; text-shadow:0 1px 3px black; }
+.norte { top:4%; right:4%; }
+.escala { bottom:1.05%; left:5%; text-align:center; width:14.0845%; border-top:2px solid #fff; }
+#atlas aside { height:min(74vh,54vw,800px); overflow:auto; padding:0 7px 0 2px; scrollbar-color:#755387 transparent; scrollbar-width:thin; }
+.atlas-sub { margin-bottom:1.4vh; }
+#concluidas { font-size:1.1em; color:#ffdaee; }
+#roteiro { display:grid; gap:.72vh; }
+#roteiro button { display:flex; justify-content:flex-start; align-items:center; text-align:left; gap:1em; min-height:7.1vh; padding:.54em .86em; border:1px solid #ffffff1f; background:#f3d4ff0c; }
+#roteiro button:hover:not(:disabled),#roteiro button[aria-pressed=true] { border-color:var(--tom); background:#7660bd33; }
+#roteiro button:disabled { cursor:default; }
+#roteiro i { display:grid; flex-shrink:0; place-items:center; font-weight:900; font-size:1.04em; background:var(--tom); color:#1a0b2c; width:1.95em; height:1.95em; border-radius:50%; }
+#roteiro span { display:block; font-size:.88em; color:#decbe7; font-weight:500; }
+#roteiro b { font-size:1.12em; }
+#roteiro strong { margin-left:auto; color:#9bffd1; font-size:.97em; white-space:nowrap; }
+#destino { border-top:1px solid #ffeaf329; margin-top:1.6vh; padding-top:1.45vh; }
+#destino b { color:#ffe164; }
+#destino p { color:#eddef6; margin:.4em 0 .55em; }
+#atlas #limparRota { border:1px solid #eee4fc73; font-size:.94em; padding:.42em .92em; }
+#atlas footer { margin-top:1.93vh; gap:1.4em; font-size:.95em; justify-content:flex-start; color:#f2e6fc; }
+#atlas footer i { display:inline-block; width:.75em; height:.75em; margin-right:.35em; border-radius:50%; background:#fff; }
+#atlas footer span:nth-child(2) i { background:#ffec64; }
+#atlas footer span:nth-child(3) i { background:#76ffd3; }
+#atlas footer span:nth-child(4) i { background:#ff537d; }
+#atlas footer em { margin-left:auto; color:#c0afd8; font-style:normal; }
+.toque .atalhos,.toque kbd { display:none; }
+.toque #abrirMapa { top:calc(92px + var(--st)); left:calc(102px + var(--sl)); bottom:auto; padding:6px 10px; }
+.toque #guia,.toque #guia.emMissao { left:calc(152px + var(--sl)); top:calc(12px + var(--st)); padding:5px 9px; font-size:13px; max-width:29vw; }
+.toque #busca { top:calc(8px + var(--st)); right:calc(145px + var(--sr)); font-size:13px; padding:4px 8px; }
+@media(max-height:620px),(max-width:930px){
+ #menu h1 { font-size:13vh; } .local { margin-bottom:.55em; }
+ .atalhos { font-size:13px; } #menu #jogar { font-size:21px; }
+ .atlas-painel { width:93vw; font-size:clamp(12px,2.22vh,15px); }
+ #atlas header { margin-bottom:1.6vh; } #atlas h2 { font-size:6.2vh; } #atlas small { display:none; }
+ #atlas footer em { display:none; }
+ .atlas-corpo { grid-template-columns:min(76vh,48vw) 1fr; gap:2vw; }
+ #atlas aside { height:min(76vh,48vw); }
+ #roteiro button { min-height:39px; padding:.32em .58em; gap:.6em; }
+ #pausa { gap:7px; justify-content:flex-start; } #pausa button { padding:5px 18px; font-size:17px; }
+ #pausa .tit { font-size:9vh; } #pausa p { font-size:15px; }
+ #busca { top:53px; } #guia.emMissao { top:100px; }
+}
+@media(max-height:460px) {
+ .toque #busca { right:calc(137px + var(--sr)); top:4px; font-size:12px; }
+ .toque #guia,.toque #guia.emMissao { max-width:calc(50vw - 192px); font-size:12px; }
+ .toque #guia span { display:none; }
+ .toque #guia i { flex-shrink:0; }
+}
+@media(max-width:695px) { .toque #guia,.toque #guia.emMissao {display:none;} .toque #busca{right:calc(130px + var(--sr));top:18px;} }
+@media(max-aspect-ratio:1/1) {
+ .atlas-corpo { display:block; } .atlas-carta { width:min(85vw,49vh); margin:auto; } #atlas aside { height:31vh; margin-top:1.5vh; }
+ #atlas footer { font-size:12px; gap:1em; }
+}
+@media(max-height:500px) and (min-aspect-ratio:19/10) {
+ #roteiro { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1vh; }
+ #roteiro button { position:relative; min-height:12vh; align-items:center; gap:6px; padding:.45em; }
+ #roteiro strong { display:none; }
+ #roteiro b { font-size:1.04em; }
+ #destino p { margin:.17em 0 .32em; }
+}
 @media (prefers-reduced-motion: reduce) { #estrelas.oculto i.on { animation-duration: 1.4s; } }

@@ -2,6 +2,14 @@
 
 Protótipo jogável de mundo aberto em 3D, no navegador. Cidade litorânea fictícia (Baía Coral) ao pôr do sol, com neon, praia, trânsito, polícia e missões. Nome, mapa, carros, letreiros e músicas são originais.
 
+## Mapa e progresso
+
+Pressione **M** ou toque no botão **Mapa** para abrir Baía Coral. O relógio da missão para durante a consulta. Selecione um desafio para ver as regras, o prêmio de referência e o caminho até o feixe de luz. Um clique na cidade cria um destino livre. A missão em andamento tem prioridade sobre o destino livre.
+
+O conversível Brisa fica ao lado do personagem. Entre com **E** e acelere com **W** para chegar à Volta da Orla. O painel mostra a direção do próximo trecho, a distância em linha reta e o tempo até perder uma estrela fora de vista. Se falhar, o GPS volta a indicar o ponto de partida.
+
+Ao vencer, o jogo salva o menor tempo de cada corrida e fuga ou a maior integridade do carro em cada entrega. A marca aparece no mapa. Salvamentos antigos continuam válidos no mesmo navegador e endereço. Arquivos locais e sites usam armazenamentos separados.
+
 ## Abrir
 
 - **Mais fácil:** dê dois cliques em `COSTA-NEON.html`. É um arquivo só, funciona sem internet e sem instalar nada.
@@ -28,6 +36,7 @@ Precisa de um navegador atual com WebGL 2. Só o Chromium (base do Chrome e do E
 | E ou F | entrar no carro | sair |
 | R | recarregar | trocar ou desligar a rádio |
 | H | | buzina |
+| M | mapa e missões | mapa e missões |
 | ESC ou P | pausa | pausa |
 
 No celular aparecem botões na tela, com o aparelho deitado.
@@ -69,6 +78,8 @@ Um robô joga pelas mesmas intenções do jogador. Precisa do Playwright com Chr
 ```bash
 for t in transito policia combate guardas npc missoes1 missoes2 missoes3 missoes4 bordas tela arquivo; do node testes/robo.cjs $t; done
 ```
+
+Para conferir também o mapa, os comandos, a largada, o salvamento e a navegação por toque no arquivo único, rode `node testes/navegacao.cjs` com Playwright e Chromium. A variável `CANAL=chrome` permite usar o Chrome instalado.
 
 ## Desempenho
 

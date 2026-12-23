@@ -1,5 +1,5 @@
 // Painel: estrelas, dinheiro, vida, velocímetro, rádio, avisos, missão e minimapa.
-import { X, Z, MEIA_RUA, quarteiroes, predios, PRAIA, rota, bairro, rampas } from 'jogo/mapa.js';
+import { X, Z, MEIA_RUA, quarteiroes, predios, PRAIA, bairro, rampas } from 'jogo/mapa.js';
 import { MISSOES } from 'jogo/missoes.js';
 import { dist } from 'jogo/base.js';
 import { ARMAS } from 'jogo/armas_modelo.js';
@@ -7,7 +7,7 @@ import { emServico } from 'jogo/policia.js';
 
 const $ = (s) => document.querySelector(s), ESC = 1.5, OX = 330, OZ = 370;
 const COR = { corrida: '#19f0ff', fuga: '#ff4a68', entrega: '#ffc23a' }, LETRA = { corrida: 'C', fuga: 'F', entrega: 'E' };
-export const real = (v) => '$' + Math.round(v).toLocaleString('pt-BR');
+export const real = (v) => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
 export class Hud {
   constructor(m) {
     this.m = m; this.e = Object.fromEntries(['estrelas', 'grana', 'soma', 'vida', 'nitro', 'vel', 'radio', 'painel', 'missao', 'mtxt', 'mtempo', 'mextra', 'aviso', 'dica', 'titulo', 'conta', 'manobra', 'fim', 'bairro', 'carrovida', 'mapa', 'carronome', 'colete', 'arma', 'armanome', 'municao', 'mira', 'golpe'].map((k) => [k, $('#' + k)]));
@@ -48,6 +48,7 @@ export class Hud {
     this.poe('radio', m.som?.nomeRadio() || 'Rádio desligada');
     const b = bairro(J.x, J.z); if (b !== this.bairro) { this.bairro = b; this.poe('bairro', b); this.mostra('bairro', 3000); }
     if (J.estado === 'pe' && !m.missoes.ativa?.espera) { const k = J.carroPerto(); if (k && !J.tBriga && !J.mirando && !this.e.dica.classList.contains('on')) { this.poe('dica', (m.entrada.toque ? '' : 'E  ') + `Entrar: ${k.e.nome}`); this.mostra('dica', 350); } }
+    this.m.nav.passo();
     if (this.fr++ % 2 === 0) this.mini();
   }
   barra(k, v) { const q = Math.round(Math.max(0, Math.min(1, v)) * 200) / 2; if (this.txt['b' + k] !== q) { this.txt['b' + k] = q; this.e[k].firstElementChild.style.width = q + '%'; this.e[k].classList.toggle('baixo', q < 30); } }
@@ -68,11 +69,19 @@ export class Hud {
     const tela = (x, z) => { const dx = (x - J.x) * k, dz = (z - J.z) * k, s = Math.sin(a), q = Math.cos(a); return [R - (dx * q - dz * s), R - (dx * s + dz * q)]; };
     g.save(); g.clearRect(0, 0, W, W); g.beginPath(); g.arc(R, R, R - 2, 0, 7); g.clip(); g.fillStyle = '#1b1430'; g.fillRect(0, 0, W, W);
     g.save(); g.translate(R, R); g.rotate(a + Math.PI); g.scale(k / ESC, k / ESC); g.drawImage(this.base, -(J.x + OX) * ESC, -(J.z + OZ) * ESC); g.restore();
-    const d = m.missoes.destino();
-    if (d) { g.strokeStyle = '#ffe14d'; g.lineWidth = 5; g.lineJoin = 'round'; g.beginPath(); rota(J.x, J.z, d.x, d.z).forEach((p, i) => { const [x, y] = tela(p.x, p.z); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); }
+    const d = m.nav.destino();
+    if (d) { g.strokeStyle = '#ffe14d'; g.lineWidth = 5; g.lineJoin = 'round'; g.beginPath(); m.nav.pontos.forEach((p, i) => { const [x, y] = tela(p.x, p.z); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); }
     const prende = (x, y) => { const dx = x - R, dy = y - R, l = Math.hypot(dx, dy), L = R - 13; return l > L ? [R + (dx / l) * L, R + (dy / l) * L] : [x, y]; };
     const bola = (x, y, r, c, t) => { g.fillStyle = '#150a26'; g.beginPath(); g.arc(x, y, r + 2, 0, 7); g.fill(); g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); if (t) { g.fillStyle = '#150a26'; g.font = `800 ${r * 1.5}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, x, y + 0.5); } };
-    if (!m.missoes.ativa) for (const q of MISSOES) bola(...prende(...tela(q.x, q.z)), 9, COR[q.tipo], LETRA[q.tipo]);
+    if (!d) {
+      const usados = [];
+      const ordem = [...MISSOES].sort((a,b) => dist(a.x-J.x,a.z-J.z)-dist(b.x-J.x,b.z-J.z));
+      for (const q of ordem) {
+        const p = prende(...tela(q.x, q.z));
+        if (usados.some(([x,y])=>dist(p[0]-x,p[1]-y)<23)) continue;
+        usados.push(p); bola(...p, 9, COR[q.tipo], LETRA[q.tipo]);
+      }
+    }
     if (d) bola(...prende(...tela(d.x, d.z)), 8, '#ffe14d');
     for (const it of m.combate.itens) if (!(it.volta > 0) && dist(it.x - J.x, it.z - J.z) < 75) { const [x, y] = tela(it.x, it.z); g.fillStyle = '#150a26'; g.fillRect(x - 5, y - 5, 10, 10); g.fillStyle = it.tipo === 'vida' ? '#6dffb0' : it.tipo === 'colete' ? '#7fb0ff' : '#ffffff'; g.fillRect(x - 3.4, y - 3.4, 6.8, 6.8); }
     const pis = (m.tempo * 4) % 1 < 0.5; for (const c of m.frota.lista) if (c.tipo === 'policia' && (c.motorista === 'npc' || c.papel === 'equipe') && dist(c.x - J.x, c.z - J.z) < 170) { const p = tela(c.x, c.z); bola(...(emServico(c) ? prende(...p) : p), 6, emServico(c) ? (pis ? '#ff3b5c' : '#4a86ff') : '#8fb4ff'); }

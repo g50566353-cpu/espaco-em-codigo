@@ -13,7 +13,8 @@ import { Policia, emServico } from 'jogo/policia.js';
 import { Jogador } from 'jogo/jogador.js';
 import { Camera } from 'jogo/camera.js';
 import { Missoes } from 'jogo/missoes.js';
-import { Hud } from 'jogo/hud.js';
+import { Hud, real } from 'jogo/hud.js';
+import { Navegacao } from 'jogo/navegacao.js';
 import { Som } from 'jogo/audio.js';
 import { Entrada, PARADO, UNICAS } from 'jogo/entrada.js';
 import { Combate } from 'jogo/combate.js';
@@ -59,12 +60,13 @@ m.frota = new Frota(cena, geral, {
   pouso(c, t, q) { if (c === m.jogador.carro) { m.missoes.pouso(c, t); if (t > 0.3) { m.camera.treme = Math.min(0.8, q / 18); m.som.batida(q * 0.5, c.x, c.z); } } if (t > 0.3) for (let k = 0; k < 8; k++) m.efeitos.solta('poeira', c.x + acaso(-1.4, 1.4), c.y + 0.2, c.z + acaso(-1.4, 1.4), acaso(-2, 2), 0.6, acaso(-2, 2)); },
 });
 m.combate = new Combate(cena, m, geral); m.pedestres = new Pedestres(m); m.guardas = new Guardas(m); m.policia = new Policia(m); m.transito = new Transito(m);
-m.jogador = new Jogador(m, 283.4, 6, Math.PI);
-m.entrada = new Entrada(tela, { pausa: () => (estado === 'jogo' ? pausar() : estado === 'pausa' && continuar()), perdeuFoco: () => estado === 'jogo' && pausar(), soltouMouse: () => estado === 'jogo' && pausar(), semMouse: () => estado === 'jogo' && m.hud.dica('Clique na tela para girar a câmera') });
+m.jogador = new Jogador(m, 281.33, 60.5, Math.PI);
+m.entrada = new Entrada(tela, { pausa: () => (estado === 'jogo' ? pausar() : estado === 'mapa' ? alternaMapa() : estado === 'pausa' && continuar()), mapa: alternaMapa, perdeuFoco: () => estado === 'jogo' && pausar(), soltouMouse: () => estado === 'jogo' && pausar(), semMouse: () => estado === 'jogo' && m.hud.dica('Clique na tela para girar a câmera') });
 m.missoes = new Missoes(cena, m); m.hud = new Hud(m);
 m.jogador.guarda(guardado.armas); m.jogador.dinheiro = Math.max(0, Number(guardado.dinheiro) || 0); Object.assign(m.missoes.feitas, guardado.feitas); if (guardado.radio >= 0) m.som.estacao = guardado.radio | 0;
 m.ganha = (v) => { m.jogador.dinheiro += v; m.som.dinheiro(); };
-m.salva = () => { try { localStorage.setItem(CHAVE, JSON.stringify({ dinheiro: m.jogador.dinheiro, feitas: m.missoes.feitas, radio: m.som.estacao, armas: m.jogador.armas })); } catch { /* modo privado */ } };
+m.missoes.restauraRecordes(guardado.recordes);
+m.salva = () => { try { localStorage.setItem(CHAVE, JSON.stringify({ dinheiro: m.jogador.dinheiro, feitas: m.missoes.feitas, recordes: m.missoes.recordes, radio: m.som.estacao, armas: m.jogador.armas })); } catch { /* modo privado */ } };
 m.armado = () => m.jogador.estado === 'pe' && m.jogador.arma !== 'punhos';
 /** Barulho ou briga: avisa quem está perto, a pé ou dirigindo. */
 m.alerta = (x, z, R, tipo, quem) => { m.pedestres.alerta(x, z, R, tipo, quem); if (tipo !== 'briga') for (const c of m.frota.lista) if (c.papel === 'transito' && dist(c.x - x, c.z - z) < R * 0.6) m.transito.panico(c, x, z); };
@@ -74,7 +76,10 @@ m.visivel = (x, z, R) => {
   if ((dx * Math.sin(m.camera.a) + dz * Math.cos(m.camera.a)) / d < Math.cos(Math.atan(Math.tan((cam3.fov * Math.PI) / 360) * cam3.aspect) + 0.16)) return false;
   return ve(p.x, p.z, x, z);
 };
-m.frota.criar('esportivo', X[6] + VAGA, -4, Math.PI, 'parado', 0xff2a5f); m.frota.criar('conversivel', X[6] + VAGA, 13, Math.PI, 'parado', 0x35d0c0);
+m.frota.criar('esportivo', X[6] + VAGA, -4, Math.PI, 'parado', 0xff2a5f);
+// Saída junto à porta do Brisa, com a Volta da Orla à frente.
+m.frota.criar('conversivel', X[6] + 8.3, 60.3, Math.PI - 0.24, 'parado', 0x35d0c0);
+m.nav = new Navegacao(m);
 m.camera.corta(Math.PI);
 
 // ---------- simulação, sem desenho ----------
@@ -181,15 +186,28 @@ function mudar(e) { estado = e; m.jogando = e !== 'menu'; document.body.dataset.
 function jogar() { mudar('jogo'); aquece = 3; m.som.acorda(); m.som.pausa(false); m.entrada.prende(); m.camera.corta(Math.PI); tela.focus?.(); }
 function pausar() { mudar('pausa'); m.som.pausa(true); m.entrada.solta(); m.salva(); $('#continuar').focus(); }
 function continuar() { mudar('jogo'); aquece = 1; soma = conta = 0; m.som.pausa(false); m.entrada.prende(); }
+let antesDoMapa = 'jogo';
+function alternaMapa() {
+  if (estado === 'mapa') {
+    $('#atlas').hidden = true;
+    if (antesDoMapa === 'pausa') { mudar('pausa'); $('#verMapa').focus(); }
+    else { continuar(); tela.focus(); }
+  } else if (estado === 'jogo' || estado === 'pausa') {
+    antesDoMapa = estado;
+    mudar('mapa'); m.som.pausa(true); m.entrada.solta();
+    $('#atlas').hidden = false; m.nav.abrir(); $('#fecharMapa').focus();
+  }
+}
+$('#abrirMapa').onclick = $('#fecharMapa').onclick = $('#verMapa').onclick = alternaMapa;
 $('#jogar').onclick = jogar; $('#continuar').onclick = continuar;
 $('#reiniciar').onclick = () => { m.salva(); location.reload(); };
-$('#zerar').onclick = (e) => { const b = e.currentTarget; if (!b.dataset.certeza) { b.dataset.certeza = 1; b.textContent = 'Apagar tudo mesmo?'; setTimeout(() => { delete b.dataset.certeza; b.textContent = 'Apagar progresso'; }, 3000); return; } try { localStorage.removeItem(CHAVE); } catch { /* nada salvo */ } m.jogador.dinheiro = 0; m.missoes.feitas = {}; b.textContent = 'Progresso apagado'; };
+$('#zerar').onclick = (e) => { const b = e.currentTarget; if (!b.dataset.certeza) { b.dataset.certeza = 1; b.textContent = 'Apagar tudo mesmo?'; setTimeout(() => { delete b.dataset.certeza; b.textContent = 'Apagar progresso'; }, 3000); return; } try { localStorage.removeItem(CHAVE); } catch { /* nada salvo */ } m.jogador.dinheiro = 0; m.missoes.feitas = {}; m.missoes.recordes = {}; b.textContent = 'Progresso apagado'; };
 if (TOQUE) { m.entrada.ligaToque($('#toque')); $('#centro').append($('#dica'), $('#carronome'), $('#bairro')); }
 addEventListener('beforeunload', () => estado !== 'menu' && m.salva());
 
 function quadro(agora) {
   requestAnimationFrame(quadro); if (!quadroAtivo) return; const real = Math.max(0, (agora - antes) / 1000) || 0.016; antes = agora; let dt = Math.min(real, 0.05); if (m.parada > 0) { m.parada -= real; dt *= 0.12; }   // golpe que pega segura a cena por um instante
-  if (estado === 'pausa') return;
+  if (estado === 'pausa' || estado === 'mapa') return;
   if (estado === 'menu') {
     // Cidade viva atrás do menu: a câmera sobrevoa a orla.
     giroMenu += dt * 0.045; passo(dt, PARADO); const a = Math.PI + Math.sin(giroMenu) * 0.5; m.camera.a = a; cam3.position.set(276.5, 3.4 + Math.sin(giroMenu * 1.3) * 0.9, 58 - Math.sin(giroMenu * 0.7) * 16); cam3.lookAt(276 + Math.sin(giroMenu) * 9, 7.5, 0); if (cam3.fov !== 58) { cam3.fov = 58; cam3.updateProjectionMatrix(); } desenha(); return;
@@ -202,4 +220,6 @@ function quadro(agora) {
 // Cada unidade vale 1/60 s; window.DT muda o tamanho do passo sem mudar o tempo simulado.
 let sobra = 0, pend = {};
 window.__jogo = { m, passo: (n, i = {}) => { const dt = window.DT || 1 / 60; for (let k = 0; k < n; k++) { const q = { ...PARADO, ...(typeof i === 'function' ? i(k) : i) }; for (const u in UNICAS) { if (q[u] !== UNICAS[u]) pend[u] = q[u]; q[u] = pend[u] ?? UNICAS[u]; } sobra += 1 / 60; while (sobra >= dt - 1e-9) { sobra -= dt; passo(dt, q); m.camera.passo(m.jogador, q, dt); Object.assign(q, UNICAS); pend = {}; } } }, mede, ajuste: () => ({ nivel, fixo }), desenha: () => { m.hud.passo(0.016); desenha(); }, info: () => ({ ...renderer.info.render }), estado: () => estado, jogar, pausar, nivel: (n) => { if (n >= 0) { nivel = n; ajusta(); } return nivel; }, congela: () => { quadroAtivo = false; }, NEUTRO, alturaChao };
-desenha(); $('#carrega').hidden = true; mudar('menu'); $('#total').textContent = m.jogador.dinheiro ? `Guardado: $${m.jogador.dinheiro.toLocaleString('pt-BR')}` : ''; $('#jogar').focus(); requestAnimationFrame((t) => { antes = t; quadro(t); });
+desenha(); $('#carrega').hidden = true; mudar('menu');
+$('#total').textContent = m.nav.resumo() + '  •  ' + real(m.jogador.dinheiro);
+$('#jogar').focus(); requestAnimationFrame((t) => { antes = t; quadro(t); });

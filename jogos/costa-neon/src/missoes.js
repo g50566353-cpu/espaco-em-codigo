@@ -20,6 +20,7 @@ export class Missoes {
   constructor(cena, m) {
     this.m = m; this.ativa = null; this.feitas = {}; this.pausa = 0; this.marcas = MISSOES.map((q) => this.feixe(cena, CORES[q.tipo], q.x, q.z)); this.alvo = this.feixe(cena, CORES.fim, 0, 0, 1.6); this.alvo.visible = false; this.prox = this.feixe(cena, CORES.corrida, 0, 0, 1.2); this.prox.visible = false;
     this.drift = 0; this.tDrift = 0;
+    this.recordes = {};
   }
   feixe(cena, cor, x, z, e = 1) {
     const g = new THREE.Group(), geo = new THREE.CylinderGeometry(R * 0.92, R * 0.92, 1, 28, 1, true); geo.translate(0, 0.5, 0);
@@ -56,8 +57,30 @@ export class Missoes {
     this.ativa = null; this.pausa = 4; this.alvo.visible = this.prox.visible = false;
   }
   falha(motivo) { if (!this.ativa) return; const n = this.ativa.q.nome; this.encerra(); this.m.hud.resultado(false, n, motivo); this.m.som?.falhou(); }
+  restauraRecordes(dados) {
+    for (const q of MISSOES) {
+      const v = dados?.[q.id];
+      if (Number.isFinite(v) && v > 0 && v <= (q.tipo === 'entrega' ? 100 : 240)) this.recordes[q.id] = v;
+    }
+  }
+  marca(q) {
+    const v = this.recordes[q.id];
+    if (!v) return '';
+    return q.tipo === 'entrega' ? v + '% intacto' : v.toFixed(1).replace('.', ',') + ' s';
+  }
   vence(valor, extra) {
-    const q = this.ativa.q; this.feitas[q.id] = (this.feitas[q.id] || 0) + 1; this.encerra(); this.m.ganha(valor); this.m.hud.resultado(true, q.nome, extra, valor); this.m.som?.venceu(); this.m.salva();
+    const {q, t, carro} = this.ativa;
+    const entrega = q.tipo === 'entrega';
+    const v = entrega ? Math.ceil(carro.vida * 100 / carro.e.vida) : Math.max(0.1, Math.round(t * 10) / 10);
+    const anterior = this.recordes[q.id];
+    if (!anterior || (entrega ? v > anterior : v < anterior)) {
+      this.recordes[q.id] = v;
+      extra += ' · ' + (anterior ? 'Novo recorde!' : 'Marca pessoal');
+    }
+    this.feitas[q.id] = (this.feitas[q.id] || 0) + 1;
+    this.encerra(); this.m.ganha(valor);
+    this.m.hud.resultado(true, q.nome, extra, valor);
+    this.m.som?.venceu(); this.m.salva();
   }
 
   passo(dt, i) {
@@ -68,7 +91,12 @@ export class Missoes {
     if (J.estado === 'fim') return;
     if (!a) {
       const q = this.perto(); if (!q) this.saiu = true;
-      if (q && this.saiu && !this.pausa && (J.estado === 'pe' || J.estado === 'carro')) { this.saiu = false; this.comeca(q); }
+      if (q && !this.pausa && (J.estado === 'pe' || J.estado === 'carro')) {
+        const motivo = q.tipo === 'corrida' && !J.carro ? 'carro' : m.policia.estrelas && q.tipo !== 'fuga' ? 'policia' : '';
+        if (this.saiu || (this.bloqueio && motivo !== this.bloqueio)) {
+          this.saiu = false; this.bloqueio = motivo; this.comeca(q);
+        }
+      }
       return;
     }
     const q = a.q, d = this.destino(), falta = dist(d.x - J.x, d.z - J.z);
@@ -82,19 +110,20 @@ export class Missoes {
       a.fora = J.carro ? 0 : a.fora + dt;
       m.hud.missao(`${q.nome}: ponto ${a.k + 1} de ${q.pontos.length}`, resta, J.carro ? '' : `Volte ao carro: ${Math.ceil(10 - a.fora)}`);
       if (a.fora > 10) return this.falha('Você largou o carro');
-      if (falta < 9.5 && J.carro) { a.k++; m.som?.bipe(true); if (a.k >= q.pontos.length) return this.vence(q.premio + Math.round(resta) * 20, `Tempo: ${a.t.toFixed(1)} s`); m.hud.pisca(`${a.k}/${q.pontos.length}`); }
+      if (falta < 9.5 && J.carro) { a.k++; m.som?.bipe(true); if (a.k >= q.pontos.length) return this.vence(q.premio + Math.round(resta) * 20, `Tempo de ${a.t.toFixed(1).replace('.', ',')} s`); m.hud.pisca(`${a.k}/${q.pontos.length}`); }
     } else if (q.tipo === 'fuga') {
       this.poe(this.alvo, d.x, d.z); this.alvo.visible = true; this.alvo.scale.set(1.6, 1, 1.6);
       const colado = m.policia.estrelas && m.policia.perto < 13 && m.policia.visto;
       m.hud.missao(`${q.nome}: chegue ao esconderijo`, resta, falta < 7 && colado ? 'Polícia colada: abra distância e volte' : '');
-      if (falta < 6 && !colado) { m.policia.soltaTodos(); return this.vence(q.premio, 'Polícia despistada'); }
+      if (falta < 6 && !colado) { m.policia.soltaTodos(); return this.vence(q.premio, 'Fuga em ' + a.t.toFixed(1).replace('.', ',') + ' s'); }
     } else {
       const c = a.carro, dentro = J.carro === c; this.alvo.visible = true; this.alvo.scale.set(1.4, 1, 1.4); this.poe(this.alvo, d.x, d.z);
       if (c.vida <= 0 || c.destruido || c.removido) return this.falha('O carro foi destruído');
       if (c.agua) { a.molhado = (a.molhado || 0) + dt; if (a.molhado > 3) return this.falha('O carro afundou no mar'); }
       a.fora = dentro || !a.pegou ? 0 : a.fora + dt; if (dentro) a.pegou = true; if (a.fora > 25) return this.falha('Você abandonou a encomenda');
-      m.hud.missao(dentro ? `${q.nome}: entregue sem bater` : `${q.nome}: entre no Falena GT`, resta, `Carro: ${Math.ceil(c.vida)}%`);
-      if (dentro && falta < 5.5 && Math.abs(c.vf) < 7) { const v = Math.round(q.premio * (0.4 + 0.6 * (c.vida / c.e.vida))); return this.vence(v, `Carro entregue com ${Math.ceil(c.vida)}%`); }
+      const integridade = Math.ceil(100 * c.vida / c.e.vida);
+      m.hud.missao(dentro ? `${q.nome}: entregue sem bater` : `${q.nome}: entre no Falena GT`, resta, dentro && falta < 8 && Math.abs(c.vf) >= 7 ? 'Freie para entregar' : `Carro: ${integridade}%`);
+      if (dentro && falta < 5.5 && Math.abs(c.vf) < 7) { const v = Math.round(q.premio * (0.4 + 0.6 * (c.vida / c.e.vida))); return this.vence(v, `Carro entregue com ${integridade}%`); }
     }
     if (this.ativa && resta <= 0) this.falha('O tempo acabou');
   }
@@ -103,7 +132,7 @@ export class Missoes {
   manobras(dt) {
     const m = this.m, c = m.jogador.estado === 'carro' ? m.jogador.carro : null;
     if (c && c.drift && c.vf > 4) { this.tDrift += dt; this.solta = 0.45; this.drift += Math.abs(c.vl) * dt * 5; if (this.tDrift > 0.7) m.hud.manobra(`DRIFT ${Math.round(this.drift)}`); }
-    else if (this.tDrift > 0) { this.solta -= dt; if (this.solta <= 0 || !c) { if (this.tDrift > 0.9 && c && !this.bateu) { const v = Math.round(this.drift / 5) * 5; m.ganha(v); m.hud.manobra(`DRIFT +$${v}`, true); } else m.hud.manobra(null); this.tDrift = this.drift = 0; this.bateu = false; } }
+    else if (this.tDrift > 0) { this.solta -= dt; if (this.solta <= 0 || !c) { if (this.tDrift > 0.9 && c && !this.bateu) { const v = Math.round(this.drift / 5) * 5; m.ganha(v); m.hud.manobra(`DRIFT +R$ ${v.toLocaleString('pt-BR')}`, true); } else m.hud.manobra(null); this.tDrift = this.drift = 0; this.bateu = false; } }
   }
-  pouso(c, t) { if (c !== this.m.jogador.carro || t < 0.75) return; const v = Math.round((t * 160) / 10) * 10; this.m.ganha(v); this.m.hud.manobra(`SALTO ${t.toFixed(1)} s +$${v}`, true); }
+  pouso(c, t) { if (c !== this.m.jogador.carro || t < 0.75) return; const v = Math.round((t * 160) / 10) * 10; this.m.ganha(v); this.m.hud.manobra(`SALTO ${t.toFixed(1).replace('.', ',')} s +R$ ${v.toLocaleString('pt-BR')}`, true); }
 }

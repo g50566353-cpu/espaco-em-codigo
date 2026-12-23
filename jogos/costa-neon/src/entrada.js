@@ -12,6 +12,7 @@ export class Entrada {
     addEventListener('keydown', (e) => {
       if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(e.code) && this.ativo) e.preventDefault();
       if (e.repeat) return;
+      if (e.code === 'KeyM') { e.preventDefault(); alem.mapa(); return; }
       if (e.code === 'Escape' || e.code === 'KeyP') { alem.pausa(); return; }
       this.t.add(e.code); this.apertou.add(e.code);
     });
@@ -34,7 +35,7 @@ export class Entrada {
     try { const r = this.tela.requestPointerLock(); r?.catch?.(() => { this.recusou = true; this.alem.semMouse(); }); } catch { this.recusou = true; this.alem.semMouse(); }
   }
   solta() { if (document.pointerLockElement) document.exitPointerLock(); }
-  limpa() { this.t.clear(); this.apertou.clear(); this.ox = this.oy = 0; this.pino.x = this.pino.y = 0; this.bot = {}; this.arrasta = false; }
+  limpa() { this.t.clear(); this.apertou.clear(); this.ox = this.oy = this.roda = 0; this.pino.x = this.pino.y = 0; this.bot = {}; this.arrasta = false; }
   tem(...c) { return c.some((k) => this.t.has(k)); }
   foi(...c) { return c.some((k) => this.apertou.has(k)); }
   /** Lê as intenções do quadro e zera os toques únicos. */

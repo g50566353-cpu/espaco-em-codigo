@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Costa Neon</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23170b2b'/%3E%3Cpath d='M6 25L11 7L21 25L26 7' stroke='%23ff3fb4' fill='none' stroke-width='4'/%3E%3C/svg%3E">
 <meta name="claude:search" content="Costa Neon é um jogo 3D de mundo aberto numa cidade de praia ao pôr do sol, com neon, palmeiras, trânsito e polícia. A pessoa anda a pé, luta, usa armas, entra nos carros, faz drift, foge de policiais que descem da viatura e cumpre seis missões. Jogo de carros e ação em terceira pessoa, com teclado e mouse ou botões na tela.">
 <link rel="stylesheet" href="estilo.css">
 <script type="importmap">{ "imports": { "three": "./lib/three.module.min.js", "jogo/": "./src/" } }</script>
@@ -26,6 +27,9 @@
   <div id="mira"><i></i><i></i><i></i><i></i><b></b></div><div id="golpe"></div>
   <div id="arma"><b id="municao"></b><span id="armanome"></span></div>
   <div id="bairro"></div><div id="fim"></div>
+  <div id="guia" hidden><i></i><div><b></b><span></span></div></div>
+  <div id="busca" hidden><span></span><div><i></i></div></div>
+  <button id="abrirMapa" aria-label="Abrir mapa da cidade"><kbd>M</kbd> Mapa</button>
 </div>
 
 <div id="toque">
@@ -34,9 +38,12 @@
 </div>
 
 <main id="menu" class="camada">
-  <h1><span>Costa</span><em>Neon</em></h1>
+  <div class="marca"><div class="local"><i></i> BAÍA CORAL</div>
+    <h1><span>Costa</span><em>Neon</em></h1>
+  </div>
   <button id="jogar" class="grande">Jogar</button>
   <p id="total"></p>
+  <p class="atalhos"><kbd>M</kbd> Mapa e missões <kbd>Esc</kbd> Pausa</p>
   <div class="teclas">
     <section><h2>A pé</h2><dl><dt>W A S D</dt><dd>andar</dd><dt>Shift</dt><dd>correr</dd><dt>Espaço</dt><dd>pular</dd><dt>Mouse</dt><dd>girar a câmera</dd><dt>E ou F</dt><dd>entrar no carro</dd></dl></section>
     <section><h2>Luta e armas</h2><dl><dt>Clique ou J</dt><dd>socar ou atirar</dd><dt>Direito ou K</dt><dd>mirar ou defender</dd><dt>1 a 5, Q</dt><dd>trocar de arma</dd><dt>R</dt><dd>recarregar</dd></dl></section>
@@ -48,11 +55,30 @@
 <div id="pausa" class="camada">
   <h2 class="tit">Pausa</h2>
   <button id="continuar" class="grande">Continuar</button>
+  <button id="verMapa">Mapa e missões</button>
   <button id="reiniciar">Voltar ao início</button>
   <button id="zerar">Apagar progresso</button>
   <p>Marcadores de luz no mapa: <b class="c">C</b> corrida, <b class="f">F</b> fuga, <b class="e">E</b> entrega.</p>
 </div>
 
+<section id="atlas" hidden aria-labelledby="nomeCidade">
+  <div class="atlas-painel">
+    <header><div><small>COSTA NEON &nbsp; / &nbsp; MAPA</small><h2 id="nomeCidade">Baía Coral</h2></div><button id="fecharMapa" aria-label="Fechar mapa">Voltar <kbd>M</kbd></button></header>
+    <div class="atlas-corpo">
+      <div class="atlas-carta">
+        <canvas id="cidade" width="1420" height="1420" aria-label="Mapa de Baía Coral. Clique para marcar destino."></canvas>
+        <span class="norte">▲ N</span>
+        <span class="escala">100 m</span>
+      </div>
+      <aside>
+        <div class="atlas-sub">MISSÕES <span id="concluidas"></span></div>
+        <div id="roteiro"></div>
+        <div id="destino"><b></b><p></p><button id="limparRota">Remover rota</button></div>
+      </aside>
+    </div>
+    <footer><span><i></i> Você</span><span><i></i> Rota</span><span><i></i> Veículo</span><span><i></i> Polícia</span><em>Selecione uma missão ou marque um ponto no mapa.</em></footer>
+  </div>
+</section>
 <div id="gire">Vire o celular de lado para jogar.</div>
 <div id="carrega">Montando a cidade…</div>
 <div id="erro" hidden><h2>O jogo não abriu</h2><p></p></div>
