@@ -86,7 +86,7 @@ export class Combate {
   }
   fereCarro(c, dano, quem, dp) {
     const m = this.m, J = m.jogador; if (c.destruido) return; c.autor = quem; if (c.vida > 0) { c.vida = Math.max(0, c.vida - dano * (c.blindagem ?? 1)); if (c.vida <= 0) c.fogo = 0; }
-    if (c === J.carro && quem !== J.p) { if (Math.random() < 0.4) J.machuca(dp * 0.5, 'tiro'); return; }
+    if (c === J.carro && quem !== J.p) { if (Math.random() < 0.3) J.machuca(dp * 0.4, 'tiro'); return; }
     if (quem === J.p) { if (c.tipo === 'policia' && (c.motorista === 'npc' || c.papel === 'equipe')) m.policia.minimo(2, 'Tiro em viatura'); if (c.papel === 'transito') m.transito.panico(c, J.x, J.z); }
   }
 

@@ -25,18 +25,20 @@ function perfil(P, z) {
   for (let k = 1; k < A.length; k++) { const d = (B[k] - A[k]) / h, da = O === A ? d : (d + (A[k] - O[k]) / (A[0] - O[0])) / 2, db = D === B ? d : (d + (D[k] - B[k]) / (D[0] - B[0])) / 2, lim = (q) => (d === 0 || q * d < 0 ? 0 : Math.sign(d) * Math.min(Math.abs(q), Math.abs(d) * 3)), a = lim(da), b = lim(db), t2 = t * t, t3 = t2 * t; r.push((2 * t3 - 3 * t2 + 1) * A[k] + (t3 - 2 * t2 + t) * h * a + (-2 * t3 + 3 * t2) * B[k] + (t3 - t2) * h * b); }
   return r;
 }
+/** Meia largura da lateral na posição z e na altura y: a chapa é mais estreita embaixo e no ombro. */
+function flanco(P, z, y, bojo = 0.045) { const [w, y0, y1] = perfil(P, z), t = limitar((y - y0) / (y1 - y0), 0, 1); return w * (0.93 + 0.07 * Math.sin(Math.min(1, t * 1.5) * 1.5708)) - (t > 0.6 ? (t - 0.6) ** 2 * 0.62 * w * 0.6 : 0) + (t > 0.46 && t < 0.66 ? bojo * 0.35 : 0); }
 /**
  * Carroceria. P: [z, meia largura, y do fundo, y do ombro (linha dos vidros), y do centro do capô].
  * A lateral abre arcos de roda de verdade; portas, capô e mala ganham fendas; a saia fica preta.
  */
-function lataria(m, e, P, cor, { portas = [], saia = 0.07, fendas = [], bojo = 0.045 } = {}) {
+function lataria(m, e, P, cor, { portas = [], saia = 0.07, fendas = [], bojo = 0.045, dentro = [9, 9] } = {}) {
   const z0 = P[0][0], z1 = P[P.length - 1][0], R = e.roda + 0.075, NZ = leve ? 9 : 26, NA = leve ? 5 : 12, zs = new Set(); for (let k = 0; k <= NZ; k++) zs.add(+(z0 + ((z1 - z0) * k) / NZ).toFixed(3));
   for (const s of [1, -1]) for (let k = 0; k <= NA; k++) zs.add(+(s * e.eixo + Math.cos((k / NA) * Math.PI) * R).toFixed(3));
   if (leve) portas = fendas = []; for (const f of [...portas, ...fendas]) for (const d of [-0.009, 0.009]) zs.add(+(f + d).toFixed(3));
   const Z = [...zs].sort((a, b) => a - b).filter((z, i, l) => !i || z - l[i - 1] > 0.004), escuro = new THREE.Color(cor).multiplyScalar(0.12).getHex();
   const lado = (z) => {                          // pontos de baixo para cima, até o meio do carro
     const [w, y0, y1, yc] = perfil(P, z); let b = y0; for (const c of [e.eixo, -e.eixo]) { const d = Math.abs(z - c); if (d < R) b = Math.max(b, e.roda + Math.sqrt(R * R - d * d)); } b = Math.min(b, y1 - 0.09);
-    const h = y1 - y0, q = (t) => Math.max(b, y0 + h * t), larg = (y) => { const t = limitar((y - y0) / h, 0, 1); return w * (0.93 + 0.07 * Math.sin(Math.min(1, t * 1.5) * 1.5708)) - (t > 0.6 ? (t - 0.6) ** 2 * 0.62 * w * 0.6 : 0) + (t > 0.46 && t < 0.66 ? bojo * 0.35 : 0); };
+    const h = y1 - y0, q = (t) => Math.max(b, y0 + h * t), larg = (y) => flanco(P, z, y, bojo);
     const L = (leve ? [b, Math.max(b, y0 + saia), q(0.5), q(0.9)] : [b, Math.max(b, y0 + saia), q(0.34), q(0.52), q(0.64), q(0.82), q(0.94)]).map((y, i) => [larg(y) - (i ? 0 : 0.02), y]);
     if (leve) L.push([w * 0.8, y1 + (yc - y1) * 0.3], [0, yc]); else L.push([w * 0.86, y1 + (yc - y1) * 0.12], [w * 0.62, y1 + (yc - y1) * 0.66], [w * 0.3, y1 + (yc - y1) * 0.95], [0, yc]); return L;
   };
@@ -45,7 +47,7 @@ function lataria(m, e, P, cor, { portas = [], saia = 0.07, fendas = [], bojo = 0
     const a = S[i], b = S[i + 1], zm = (Z[i] + Z[i + 1]) / 2, n = a.length;
     for (let k = 0; k < n - 1; k++) {
       if (a[k + 1][1] - a[k][1] < 1e-4 && b[k + 1][1] - b[k][1] < 1e-4 && k < (leve ? 3 : 6)) continue;
-      const preto = (k === 0 && saia > 0) , f = (k > 0 && k < 6 && fenda(zm)) || (k > 6 && corte(zm)), c = preto ? 0x18151f : f ? escuro : cor, mt = preto ? PRETO : f ? FENDA : PINT;
+      const preto = (k === 0 && saia > 0) , f = (k > 0 && k < 6 && fenda(zm)) || (k > 6 && corte(zm)), forro = !leve && k > 6 && zm > dentro[0] && zm < dentro[1], c = preto ? 0x18151f : forro ? 0x1b1722 : f ? escuro : cor, mt = preto ? PRETO : forro ? TEC : f ? FENDA : PINT;
       for (const s of [1, -1]) { const p = (q, z) => V(s * q[0], q[1], z), A = p(a[k], Z[i]), B = p(b[k], Z[i + 1]), C = p(b[k + 1], Z[i + 1]), D = p(a[k + 1], Z[i]); if (s > 0) m.quad(B, A, D, C, c, mt); else m.quad(A, B, C, D, c, mt); }
     }
   }
@@ -85,9 +87,9 @@ function cabine(m, v, { y0, y1, base: [a, b, w], teto: [c, d, u], cor, corTeto =
   for (const [zz, s] of [[zb, 1], [za, -1]]) { const G = (t, q) => { const p = lat(1, 0, t); return V(p.x * q, p.y, zz(t) + s * 0.05 * (1 - q * q)); }; for (let i = 0; i < n; i++) for (let k = 0; k < 6; k++) { const q0 = (k / 6) * 2 - 1, q1 = ((k + 1) / 6) * 2 - 1, t0 = i / n, t1 = (i + 1) / n; if (s > 0) v.quad(G(t0, q0), G(t0, q1), G(t1, q1), G(t1, q0), VC, VM); else v.quad(G(t0, q1), G(t0, q0), G(t1, q0), G(t1, q1), VC, VM); } }
   for (let k = 0; k < 2; k++) m.em(-0.1 - k * 0.5 + 0.35, y0 + 0.03, b - 0.02, 0, -0.3, 0).caixa(0, 0, 0, 0.44, 0.012, 0.02, 0x0c0a10, PRETO, BX); m.solta();
 }
-function interior(m, { y, yb, z, larg = 0.36, tras = true, couro = 0x2c2430, painel = 0.62 }) {
+function interior(m, { y, yb, z, larg = 0.36, tras = true, couro = 0x3b2f42, painel = 0.62, alto = 0.52 }) {
   if (leve) return; m.caixa(0, yb - 0.34, z - 0.25, larg * 4, 0.03, 2.1, 0x14111a, TEC, BX);
-  const banco = (x, zz) => { m.caixa(x, yb - 0.3, zz, 0.5, 0.14, 0.5, couro, TEC, { afina: 0.06 }); m.em(x, yb - 0.2, zz - 0.25, 0, -0.18).caixa(0, 0, 0, 0.48, 0.52, 0.12, couro, TEC, { afina: 0.1 }); m.caixa(0, 0.55, 0, 0.26, 0.16, 0.09, couro, TEC, BX); m.solta(); };
+  const banco = (x, zz) => { m.caixa(x, yb - 0.3, zz, 0.5, 0.14, 0.5, couro, TEC, { afina: 0.06 }); m.em(x, yb - 0.2, zz - 0.25, 0, -0.18).caixa(0, 0, 0, 0.48, alto, 0.12, couro, TEC, { afina: 0.1 }); m.caixa(0, alto + 0.03, 0, 0.26, 0.16, 0.09, couro, TEC, BX); m.solta(); };
   for (const x of [larg, -larg]) banco(x, z); if (tras) for (const x of [larg, -larg]) banco(x, z - 0.82);
   m.caixa(0, y - 0.1, z + painel, larg * 3.9, 0.16, 0.26, 0x1a1620, TEC, BX); m.caixa(larg, y + 0.05, z + painel - 0.08, 0.3, 0.05, 0.06, 0x39d6ff, [0.4, 0, 0.7], BX);
   m.em(larg, y + 0.0, z + painel - 0.24, 0, -0.42); for (let k = 0; k < 12; k++) { const a = k * 0.5236, b = a + 0.5236; m.tubo(V(Math.cos(a) * 0.17, Math.sin(a) * 0.17, 0), V(Math.cos(b) * 0.17, Math.sin(b) * 0.17, 0), 0.014, 0.014, 0x0e0c12, PRETO, 5); } m.caixa(0, -0.02, 0, 0.3, 0.04, 0.02, 0x0e0c12, PRETO, BX); m.solta();
@@ -96,36 +98,41 @@ function interior(m, { y, yb, z, larg = 0.36, tras = true, couro = 0x2c2430, pai
 function farol(m, x, y, z, l, h, giro = 0) { if (leve) { m.em(x, y, z, giro).caixa(0, -h / 2, 0, l, h, 0.08, 0xfff2d4, [0.3, 0, 2.2], BX); m.solta(); return; } m.em(x, y, z, giro); m.caixa(0, -h / 2 - 0.02, -0.06, l + 0.04, h + 0.04, 0.12, 0x0f0d14, LISO, BX); const n = l > 0.34 ? 2 : 1; for (let k = 0; k < n; k++) { const q = n === 1 ? 0 : (k - 0.5) * l * 0.5; m.em(x + Math.cos(giro) * q, y, z - Math.sin(giro) * q, giro, Math.PI / 2).cilindro(0, 0.045, 0, h * 0.4, h * 0.44, 0.03, 0xd8d4e4, CROMO, 12); m.cilindro(0, 0.066, 0, h * 0.27, h * 0.27, 0.014, 0xfff2d4, [0.2, 0, 2.6], 10); } m.em(x, y, z, giro).caixa(0, h / 2 - 0.012, 0.045, l * 0.96, 0.016, 0.03, 0xfff6e8, [0.3, 0, 1.6], BX); m.solta(); }
 function lanterna(m, x, y, z, l, h, giro = 0) { if (leve) { m.em(x, y, z, giro).caixa(0, -h / 2, -0.04, l, h, 0.08, 0xff2030, [0.3, 0, 1.3], BX); m.solta(); return; } m.em(x, y, z, giro).caixa(0, -h / 2 - 0.015, -0.03, l + 0.03, h + 0.03, 0.08, 0x18060c, LISO, BX); m.caixa(0, -h / 2, -0.05, l, h, 0.1, 0x8a0c18, [0.15, 0, 0.35], BX); m.caixa(0, h * 0.18, -0.075, l * 0.94, h * 0.16, 0.06, 0xff2a38, [0.3, 0, 1.9], BX); m.caixa(0, -h * 0.3, -0.075, l * 0.94, h * 0.12, 0.06, 0xff2a38, [0.3, 0, 1.5], BX); m.solta(); }
 function placa(m, y, z, s) { m.em(0, y, z, s > 0 ? 0 : Math.PI).caixa(0, -0.07, 0, 0.48, 0.15, 0.02, 0xf4f0ea, [0.5, 0, 0.06], BX); m.caixa(0, 0.045, 0.004, 0.48, 0.034, 0.02, 0x2a58c8, [0.5, 0, 0.1], BX); for (let k = 0; k < 7; k++) m.caixa(-0.18 + k * 0.06, -0.05, 0.006, 0.032, 0.07, 0.018, 0x1c1a26, PRETO, BX); m.solta(); }
-function acessorios(m, e, P, cor, { espelho = [0.62, 0.98], macanetas = [], ym = 0.74, zf, zt, escapes = 2, choque = 0.3, grade = null, yp = [0.4, 0.56] }) {
+function acessorios(m, e, P, cor, { espelho = [0.62, 0.98], macanetas = [], ym = 0.74, zf, zt, escapes = 2, choque = 0.3, grade = null, yp = [0.4, 0.56], faixa = [-0.13, -0.05, 0.08], corChoque = cor }) {
   if (leve) { for (const [z, s] of [[zf, 1], [zt, -1]]) m.caixa(0, choque - 0.09, z, e.W * 0.78, 0.15, 0.12, 0x16131c, PRETO, BX); m.caixa(0, yp[1] - 0.07, zt - 0.05, 0.48, 0.15, 0.02, 0xf4f0ea, [0.5, 0, 0.06], BX); return; }
   const wEm = (z) => perfil(P, z)[0];
   for (const s of [1, -1]) {
     const x = s * (wEm(espelho[0]) + 0.02); m.tubo(V(x - s * 0.1, espelho[1] - 0.05, espelho[0]), V(x + s * 0.06, espelho[1] + 0.0, espelho[0] - 0.03), 0.018, 0.022, 0x14121a, PRETO, 6); m.bola(x + s * 0.13, espelho[1] + 0.035, espelho[0] - 0.02, 0.105, 0.075, 0.07, cor, PINT, 10, 6); m.caixa(x + s * 0.13, espelho[1] - 0.015, espelho[0] - 0.085, 0.16, 0.1, 0.012, 0xb8c4d8, [0.03, 1, 0], BX);
     for (const z of macanetas) { m.caixa(s * (wEm(z) - 0.004), ym, z, 0.03, 0.028, 0.17, 0xc8c6d2, CROMO, BX); m.caixa(s * (wEm(z) - 0.012), ym - 0.02, z, 0.02, 0.06, 0.2, 0x100e15, FENDA, BX); }
   }
-  for (const [z, s] of [[zf, 1], [zt, -1]]) { m.caixa(0, choque - 0.09, z + s * 0.0, e.W * 0.78, 0.15, 0.12, 0x16131c, PRETO, { baixo: true, afina: 0.08 }); m.caixa(0, choque - 0.13, z + s * 0.03, e.W * 0.7, 0.03, 0.14, 0x0e0c12, PRETO, BX); }
+  // Para-choque: uma faixa que abraça os cantos, preta embaixo e da cor do carro em cima.
+  for (const [z, s] of [[zf, 1], [zt, -1]]) {
+    const ini = Math.min(0.5, Math.abs(z) - e.eixo - e.roda - 0.1), w = (d) => wEm(z - s * d), M = [[w(ini) + 0.004, -ini], [w(ini * 0.6) + 0.014, -ini * 0.6], [w(ini * 0.28) + 0.012, -ini * 0.28], [w(0.03) * 0.985 + 0.01, 0.015], [w(0) * 0.8, 0.05], [w(0) * 0.4, 0.066]], O = [...M, ...M.slice().reverse().map(([x, d]) => [-x, d])];
+    const [b0, b1, b2] = faixa, N = [[b0 - 0.012, 0.05], [b0, 0], [b1, 0], [b1 + 0.006, 0.012], [b2, 0.006], [b2 + 0.03, 0.06]], pt = (i, k) => { const [x, d] = O[i], q = N[k][1]; return V(x - Math.sign(x) * q * (d < 0 ? 1 : 0.5), choque + N[k][0], z + s * (d - (d > 0 ? q : q * 0.3))); };
+    for (let i = 0; i < O.length - 1; i++) for (let k = 0; k < N.length - 1; k++) { const A = pt(i + 1, k), B = pt(i, k), C = pt(i, k + 1), D = pt(i + 1, k + 1), pr = k < 2 || !corChoque, c0 = pr ? 0x16131c : corChoque, mt = pr ? PRETO : PINT; if (s > 0) m.quad(A, B, C, D, c0, mt); else m.quad(B, A, D, C, c0, mt); }
+  }
   if (grade) { const [y, l, h] = grade; m.caixa(0, y - h / 2, zf - 0.02, l, h, 0.07, 0x0b0a0f, FENDA, BX); const n = Math.max(2, Math.round(h / 0.045)); for (let k = 0; k < n; k++) m.caixa(0, y - h / 2 + (k + 0.5) * (h / n) - 0.007, zf - 0.002, l * 0.98, 0.014, 0.06, 0x9a98a6, CROMO, BX); m.em(0, y, zf + 0.04, 0, Math.PI / 2).cilindro(0, 0, 0, 0.055, 0.05, 0.02, 0xe8e6f0, CROMO, 14); m.solta(); }
-  placa(m, yp[0], zf + 0.07, 1); placa(m, yp[1], zt - 0.05, -1);
+  placa(m, yp[0], zf + 0.085, 1); placa(m, yp[1], zt - 0.05, -1);
   for (let k = 0; k < escapes; k++) { m.em(escapes === 1 ? 0.5 : k ? 0.5 : -0.5, choque - 0.1, zt - 0.02, 0, -Math.PI / 2).cilindro(0, 0, 0, 0.045, 0.05, 0.12, 0xc8c4d0, CROMO, 12, false); m.cilindro(0, 0.02, 0, 0.038, 0.038, 0.08, 0x08070a, FENDA, 10); m.solta(); }
 }
 const CONSTROI = {
   sedan(m, v, e, cor, tipo) {
     const P = [[-2.3, 0.7, 0.36, 0.72, 0.78], [-2.2, 0.84, 0.27, 0.86, 0.93], [-1.9, 0.9, 0.22, 0.93, 0.99], [-1.2, 0.925, 0.2, 0.94, 0.99], [0, 0.93, 0.19, 0.93, 0.97], [0.9, 0.93, 0.19, 0.91, 0.96], [1.6, 0.915, 0.2, 0.85, 0.91], [2.1, 0.86, 0.25, 0.72, 0.79], [2.3, 0.72, 0.36, 0.6, 0.66]];
-    lataria(m, e, P, cor, { portas: [-0.98, -0.12, 0.84], fendas: [0.98, 2.0, -1.72] });
-    cabine(m, v, { y0: 0.925, y1: 1.375, base: [-1.68, 1.06, 0.82], teto: [-1.0, 0.24, 0.63], cor, corTeto: tipo === 'policia' ? 0xf4f4f8 : cor, meio: 0.44 }); interior(m, { y: 0.88, yb: 0.62, z: -0.12, painel: 0.76 });
-    for (const s of [1, -1]) { farol(m, s * 0.58, 0.575, 2.285, 0.38, 0.135, s * 0.3); lanterna(m, s * 0.6, 0.7, -2.22, 0.4, 0.15, s * -0.24); m.caixa(s * 0.55, 0.3, 2.3, 0.16, 0.06, 0.05, 0xffe8c0, [0.3, 0, 1.1], BX); }
+    lataria(m, e, P, cor, { portas: [-0.98, -0.12, 0.84], fendas: [2.0, -1.72], dentro: [-1.66, 1.03] });
+    cabine(m, v, { y0: 0.925, y1: 1.375, base: [-1.68, 1.06, 0.82], teto: [-1.0, 0.24, 0.63], cor, corTeto: tipo === 'policia' ? 0xf4f4f8 : cor, meio: 0.44 }); interior(m, { y: 0.88, yb: 0.62, z: -0.12, painel: 0.76, alto: 0.65 });
+    for (const s of [1, -1]) { farol(m, s * 0.58, 0.575, 2.285, 0.38, 0.135, s * 0.3); lanterna(m, s * 0.6, 0.7, -2.22, 0.4, 0.15, s * -0.24); m.caixa(s * 0.55, 0.3, 2.345, 0.16, 0.05, 0.05, 0xffe8c0, [0.3, 0, 1.1], BX); }
     acessorios(m, e, P, cor, { espelho: [0.72, 0.98], macanetas: [-0.78, 0.1], zf: 2.31, zt: -2.3, grade: [0.56, 0.7, 0.14], yp: [0.34, 0.5], ym: 0.76 });
     if (tipo === 'taxi') { m.caixa(0, 1.41, -0.35, 0.62, 0.17, 0.24, 0xfff4c0, [0.4, 0, 1.5], { baixo: true, afina: 0.12 }); m.caixa(0, 1.405, -0.35, 0.7, 0.03, 0.3, 0x14121a, PRETO, BX); for (const s of [1, -1]) for (let k = 0; k < 24; k++) m.caixa(s * (perfil(P, -1.05 + k * 0.09)[0] + 0.012), k % 2 ? 0.55 : 0.6, -1.05 + k * 0.09, 0.02, 0.05, 0.09, 0x14121a, PRETO, BX); }
     if (tipo === 'policia') {
-      for (const s of [1, -1]) { for (let k = 0; k < 14; k++) { const z = -1.02 + k * 0.142, w = perfil(P, z)[0]; m.caixa(s * (w + 0.008), 0.34, z, 0.018, 0.48, 0.143, 0xf4f4f8, PINT, BX); m.caixa(s * (w + 0.016), 0.56, z, 0.014, 0.1, 0.143, 0x2f6bff, [0.4, 0, 0.35], BX); } }
+      const Y = [0.36, 0.46, 0.55, 0.66, 0.78], N = 12; for (const s of [1, -1]) for (let k = 0; k < N; k++) for (let q = 0; q < 4; q++) { const zz = (i) => -0.92 + (i / N) * 1.8, X = (z, y) => V(s * (flanco(P, z, y) + 0.007), y, z), A = X(zz(k + 1), Y[q]), B = X(zz(k), Y[q]), C = X(zz(k), Y[q + 1]), D = X(zz(k + 1), Y[q + 1]), c = q === 2 ? 0x2f6bff : 0xf4f4f8, mt = q === 2 ? [0.4, 0, 0.35] : PINT; if (s > 0) m.quad(A, B, C, D, c, mt); else m.quad(B, A, D, C, c, mt); }
       m.caixa(0, 1.42, -0.35, 1.18, 0.035, 0.3, 0x14121a, PRETO, BX); m.caixa(0, 1.445, -0.35, 0.2, 0.09, 0.26, 0xd8d8e4, LISO, BX); for (const s of [1, -1]) m.caixa(s * 0.35, 1.445, -0.35, 0.46, 0.1, 0.26, s > 0 ? 0xc81c2c : 0x1c4ae0, [0.15, 0, 0.5], { baixo: true, afina: 0.08 });
       for (const s of [0.36, -0.36]) m.caixa(s, 0.3, 2.42, 0.06, 0.42, 0.08, 0x101016, PRETO, BX); for (const y of [0.36, 0.54, 0.68]) m.tubo(V(-0.62, y, 2.43), V(0.62, y, 2.43), 0.022, 0.022, 0x16161e, PRETO, 6); m.tubo(V(-0.5, 0.95, -1.9), V(-0.5, 1.6, -2.02), 0.008, 0.004, 0x101016, PRETO, 5);
     }
   },
   esportivo(m, v, e, cor) {
     const P = [[-2.2, 0.8, 0.36, 0.68, 0.72], [-2.08, 0.92, 0.26, 0.83, 0.86], [-1.7, 0.98, 0.18, 0.89, 0.88], [-1.25, 0.98, 0.15, 0.9, 0.85], [-0.6, 0.945, 0.14, 0.82, 0.8], [0.1, 0.92, 0.14, 0.74, 0.76], [0.8, 0.935, 0.14, 0.76, 0.75], [1.35, 0.97, 0.15, 0.77, 0.7], [1.85, 0.93, 0.16, 0.62, 0.58], [2.12, 0.82, 0.19, 0.46, 0.46], [2.22, 0.7, 0.25, 0.38, 0.4]];
-    lataria(m, e, P, cor, { portas: [-0.62, 0.74], fendas: [1.9, 0.86], saia: 0.06 });
-    cabine(m, v, { y0: 0.76, y1: 1.075, base: [-1.75, 1.02, 0.8], teto: [-0.7, 0.0, 0.56], cor, meio: 0.42, abaula: 0.035 }); interior(m, { y: 0.74, yb: 0.46, z: -0.22, tras: false, couro: 0x5a1830, painel: 0.7 });
+    lataria(m, e, P, cor, { portas: [-0.62, 0.74], fendas: [1.9], saia: 0.06, dentro: [-1.73, 0.99] });
+    cabine(m, v, { y0: 0.76, y1: 1.075, base: [-1.75, 1.02, 0.8], teto: [-0.7, 0.0, 0.56], cor, meio: 0.42, abaula: 0.035 }); interior(m, { y: 0.74, yb: 0.46, z: -0.22, tras: false, alto: 0.53, couro: 0x5a1830, painel: 0.7 });
     for (const s of [1, -1]) {
       farol(m, s * 0.68, 0.455, 2.15, 0.4, 0.085, s * 0.5); m.em(s * 0.66, 0.525, 2.12, s * 0.5).caixa(0, 0, 0, 0.44, 0.012, 0.05, 0x8ff4ff, [0.3, 0, 1.8], BX); m.solta(); lanterna(m, s * 0.58, 0.7, -2.13, 0.56, 0.08, s * -0.16);
       m.caixa(s * 0.955, 0.36, -0.5, 0.06, 0.22, 0.5, 0x0b0a0f, FENDA, { baixo: true, afina: 0.2 }); m.caixa(s * 0.95, 0.18, 0, 0.09, 0.05, 1.7, 0x14121a, PRETO, BX);      // entrada de ar e saia
@@ -133,11 +140,11 @@ const CONSTROI = {
       for (let k = 0; k < 4; k++) m.em(s * 0.4, 0.775 - k * 0.012, 0.95 + k * 0.1, 0, -0.35).caixa(0, 0, 0, 0.26, 0.012, 0.05, 0x0f0d14, FENDA, BX); m.solta();
     }
     m.caixa(0, 1.1, -1.98, 1.76, 0.035, 0.32, cor, PINT, { baixo: true, afina: 0.03 }); m.caixa(0, 0.68, -2.17, 1.0, 0.03, 0.05, 0xff2a38, [0.3, 0, 1.7], BX); m.caixa(0, 0.2, -2.14, 1.3, 0.12, 0.14, 0x0e0c12, PRETO, BX); for (let k = -3; k <= 3; k++) m.caixa(k * 0.18, 0.14, -2.16, 0.02, 0.16, 0.2, 0x18151f, PRETO, BX); m.caixa(0, 0.12, 2.16, 1.62, 0.03, 0.24, 0x14121a, PRETO, BX);
-    acessorios(m, e, P, cor, { espelho: [0.62, 0.84], macanetas: [-0.4], zf: 2.22, zt: -2.18, choque: 0.32, yp: [0.33, 0.48], ym: 0.62 });
+    acessorios(m, e, P, cor, { espelho: [0.62, 0.84], macanetas: [-0.4], zf: 2.22, zt: -2.18, choque: 0.3, faixa: [-0.1, -0.04, 0.03], corChoque: 0, yp: [0.31, 0.48], ym: 0.62 });
   },
   conversivel(m, v, e, cor) {
     const P = [[-2.25, 0.68, 0.38, 0.74, 0.78], [-2.15, 0.83, 0.27, 0.87, 0.91], [-1.8, 0.92, 0.2, 0.94, 0.95], [-1.42, 0.94, 0.19, 0.95, 0.95], [-1.4, 0.94, 0.19, 0.95, 0.6], [0.66, 0.94, 0.18, 0.92, 0.6], [0.7, 0.94, 0.18, 0.92, 0.95], [1.4, 0.93, 0.19, 0.87, 0.92], [2.0, 0.87, 0.23, 0.76, 0.8], [2.26, 0.72, 0.34, 0.62, 0.66]];
-    lataria(m, e, P, cor, { portas: [-0.62, 0.66], fendas: [1.95, -1.6] });
+    lataria(m, e, P, cor, { portas: [-0.62, 0.66], fendas: [1.95, -1.6], dentro: [-1.41, 0.67] });
     interior(m, { y: 0.92, yb: 0.92, z: -0.42, couro: 0xf3e6d4, painel: 0.86 }); for (const s of [1, -1]) { m.caixa(s * 0.84, 0.9, -0.36, 0.13, 0.05, 2.04, 0x2a1c26, TEC, BX); m.caixa(s * 0.36, 1.2, -1.36, 0.05, 0.02, 0.05, 0xc8c6d2, CROMO, BX); m.tubo(V(s * 0.2, 0.95, -1.36), V(s * 0.2, 1.2, -1.34), 0.022, 0.022, 0xc8c6d2, CROMO, 7); m.tubo(V(s * 0.52, 0.95, -1.36), V(s * 0.52, 1.2, -1.34), 0.022, 0.022, 0xc8c6d2, CROMO, 7); m.tubo(V(s * 0.2, 1.2, -1.34), V(s * 0.52, 1.2, -1.34), 0.022, 0.022, 0xc8c6d2, CROMO, 7); }
     m.caixa(0, 0.93, -1.62, 1.5, 0.11, 0.38, 0x3a2832, TEC, { afina: 0.14 });                          // capota dobrada
     const G = (t, q) => V(q * (0.8 - t * 0.13), 0.93 + t * 0.4, 0.86 - t * 0.42 + 0.06 * (1 - q * q)); for (let i = 0; i < 4; i++) for (let k = 0; k < 6; k++) { const q0 = (k / 6) * 2 - 1, q1 = ((k + 1) / 6) * 2 - 1; v.quad(G(i / 4, q0), G(i / 4, q1), G((i + 1) / 4, q1), G((i + 1) / 4, q0), 0x24304a, [0.03, 0.2, 0]); v.quad(G(i / 4, q1), G(i / 4, q0), G((i + 1) / 4, q0), G((i + 1) / 4, q1), 0x24304a, [0.03, 0.2, 0]); }
@@ -147,17 +154,17 @@ const CONSTROI = {
   },
   picape(m, v, e, cor) {
     const P = [[-2.58, 0.88, 0.52, 1.02, 1.04], [-2.5, 0.97, 0.44, 1.12, 1.12], [-0.72, 1.0, 0.38, 1.13, 1.12], [0.4, 1.0, 0.37, 1.13, 1.14], [1.3, 1.0, 0.37, 1.13, 1.2], [2.2, 0.98, 0.42, 1.06, 1.14], [2.5, 0.92, 0.48, 0.96, 1.02], [2.58, 0.86, 0.54, 0.9, 0.95]];
-    lataria(m, e, P, cor, { portas: [-0.52, 0.28, 1.06], fendas: [1.24], saia: 0.1 });
-    cabine(m, v, { y0: 1.12, y1: 1.76, base: [-0.66, 1.16, 0.88], teto: [-0.5, 0.52, 0.74], cor, meio: 0.46, abaula: 0.04 }); interior(m, { y: 1.12, yb: 0.94, z: 0.1, tras: false, painel: 0.72, larg: 0.4 });
+    lataria(m, e, P, cor, { portas: [-0.52, 0.28, 1.06], fendas: [1.24], saia: 0.1, dentro: [-0.64, 1.13] });
+    cabine(m, v, { y0: 1.12, y1: 1.76, base: [-0.66, 1.16, 0.88], teto: [-0.5, 0.52, 0.74], cor, meio: 0.46, abaula: 0.04 }); interior(m, { y: 1.12, yb: 0.94, z: 0.1, tras: false, alto: 0.66, painel: 0.72, larg: 0.4 });
     m.caixa(0, 1.115, -1.62, 1.62, 0.03, 1.72, 0x17141c, FENDA, BX); for (let k = 0; k < 9; k++) m.caixa(-0.72 + k * 0.18, 1.14, -1.62, 0.05, 0.014, 1.7, 0x2a2630, PRETO, BX);
     for (const s of [1, -1]) { m.caixa(s * 0.89, 1.1, -1.62, 0.16, 0.2, 1.86, cor, PINT, { baixo: true, afina: 0.05 }); m.caixa(s * 0.89, 1.3, -1.62, 0.17, 0.025, 1.86, 0x14121a, PRETO, BX); farol(m, s * 0.7, 0.78, 2.575, 0.32, 0.2, s * 0.12); lanterna(m, s * 0.86, 0.86, -2.55, 0.16, 0.34, 0); m.tubo(V(s * 0.62, 1.32, -0.78), V(s * 0.62, 1.78, -0.74), 0.035, 0.035, 0x14121a, PRETO, 8); m.caixa(s * 1.0, 0.38, 0.28, 0.16, 0.05, 1.6, 0x14121a, PRETO, BX); }
     m.tubo(V(-0.64, 1.78, -0.74), V(0.64, 1.78, -0.74), 0.035, 0.035, 0x14121a, PRETO, 8); m.caixa(0, 1.1, -2.5, 1.66, 0.2, 0.1, cor, PINT, BX); m.caixa(0, 1.14, -1.3, 0.7, 0.32, 0.5, 0x4a5a6a, LISO, { afina: 0.04 }); m.em(-0.45, 1.36, -1.95, 0.4, Math.PI / 2 * 0).cilindro(0, 0, 0, 0.34, 0.34, 0.22, 0x17141d, [0.9, 0, 0], 16); m.solta();
     for (let k = 0; k < 4; k++) m.em(-0.42 + k * 0.28, 1.86, 0.44, 0, Math.PI / 2).cilindro(0, 0, 0, 0.07, 0.08, 0.05, 0xfff2cf, [0.3, 0, 1.5], 10); m.solta(); m.caixa(0, 1.8, 0.42, 1.2, 0.05, 0.08, 0x14121a, PRETO, BX);
-    acessorios(m, e, P, cor, { espelho: [0.86, 1.22], macanetas: [-0.34, 0.46], zf: 2.6, zt: -2.57, choque: 0.52, grade: [0.8, 0.98, 0.24], yp: [0.55, 0.72], ym: 0.96, escapes: 1 }); m.tubo(V(-0.7, 0.66, 2.7), V(0.7, 0.66, 2.7), 0.035, 0.035, 0xc8c6d2, CROMO, 8); for (const s of [1, -1]) m.tubo(V(s * 0.5, 0.44, 2.58), V(s * 0.5, 0.92, 2.7), 0.03, 0.03, 0xc8c6d2, CROMO, 7);
+    acessorios(m, e, P, cor, { espelho: [0.86, 1.22], macanetas: [-0.34, 0.46], zf: 2.6, zt: -2.57, choque: 0.52, corChoque: 0, grade: [0.8, 0.98, 0.24], yp: [0.55, 0.72], ym: 0.96, escapes: 1 }); m.tubo(V(-0.7, 0.66, 2.7), V(0.7, 0.66, 2.7), 0.035, 0.035, 0xc8c6d2, CROMO, 8); for (const s of [1, -1]) m.tubo(V(s * 0.5, 0.44, 2.58), V(s * 0.5, 0.92, 2.7), 0.03, 0.03, 0xc8c6d2, CROMO, 7);
   },
   van(m, v, e, cor) {
     const P = [[-2.33, 0.8, 0.38, 0.98, 1.0], [-2.24, 0.91, 0.27, 1.05, 1.06], [-1.6, 0.955, 0.22, 1.06, 1.07], [0, 0.96, 0.21, 1.06, 1.07], [1.6, 0.955, 0.22, 1.06, 1.07], [2.16, 0.92, 0.27, 1.05, 1.06], [2.33, 0.8, 0.38, 0.99, 1.0]];
-    lataria(m, e, P, cor, { portas: [-0.72, 0.5, 1.5], bojo: 0.03 });
+    lataria(m, e, P, cor, { portas: [-0.72, 0.5, 1.5], bojo: 0.03, dentro: [-2.2, 2.18] });
     cabine(m, v, { y0: 1.055, y1: 1.93, base: [-2.22, 2.2, 0.9], teto: [-2.02, 1.72, 0.78], cor: 0xfdf4ea, meio: 0.6, abaula: 0.07, tresVidros: true }); interior(m, { y: 1.1, yb: 1.06, z: 1.2, tras: true, couro: 0xb86a4a, painel: 0.62, larg: 0.4 });
     for (const s of [1, -1]) { m.em(s * 0.6, 0.66, 2.28, s * 0.12, Math.PI / 2).cilindro(0, 0, 0, 0.17, 0.165, 0.05, 0xe4e2ec, CROMO, 18); m.cilindro(0, 0.045, 0, 0.13, 0.12, 0.014, 0xfff2d4, [0.2, 0, 2.3], 16); m.solta(); lanterna(m, s * 0.72, 0.72, -2.29, 0.16, 0.3, s * -0.16); m.caixa(s * 0.955, 1.01, 0, 0.02, 0.035, 4.0, 0xfdf4ea, PINT, BX); m.tubo(V(s * 0.6, 2.05, -1.7), V(s * 0.6, 2.05, 1.2), 0.022, 0.022, 0xc8c6d2, CROMO, 6); for (const z of [-1.5, -0.2, 1]) m.tubo(V(s * 0.6, 1.94, z), V(s * 0.6, 2.05, z), 0.016, 0.016, 0xc8c6d2, CROMO, 5); }
     m.casco([[-1.75, 0.02], [-1.5, 0.2], [-0.4, 0.29], [0.7, 0.25], [1.3, 0.1], [1.42, 0.01]].map(([z, w]) => Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * 6.283; return V(Math.cos(a) * w, 2.1 + Math.sin(a) * 0.035 + (z > 0.9 ? (z - 0.9) * 0.08 : 0), z); })), (i) => (i % 2 ? 0xff7eb6 : 0xfff1dc), LISO); m.casco([V(0, 0.62, 2.35)].map(() => Array.from({ length: 3 }, (_, i) => V([-0.2, 0.2, 0][i], [0.8, 0.8, 0.52][i], 2.335))).concat([Array.from({ length: 3 }, (_, i) => V([-0.16, 0.16, 0][i], [0.77, 0.77, 0.57][i], 2.36))]), 0xfdf4ea, PINT);
