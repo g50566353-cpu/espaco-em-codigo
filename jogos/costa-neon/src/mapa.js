@@ -313,3 +313,19 @@ for (let z = -312; z <= 312; z += 13) {
 }
 for (const z of [-200, 20, 215]) { enfeites.push({ tipo: 'posto', x: 326, z }); solido(326, z, 4.6, 4.6, 6); }
 rampa(304, -110, 0, 12, 6.5, 2.6); rampa(304, 120, Math.PI, 12, 6.5, 2.6); rampa(306, 262, Math.PI, 12, 6.5, 2.4);
+
+// ---------- vida da calçada ----------
+// Sorteio próprio: acrescentar coisas aqui não muda o resto da cidade.
+export const pontos = [], quiosques = [];
+const r2 = semente(77), vago = (x, z, R) => { const p = { x, z }; return !empurrar(p, R) && !objetos.some((o) => Math.hypot(o.x - x, o.z - z) < R + 0.7) && !postes.some((o) => Math.hypot(o.x - x, o.z - z) < R + 0.4) && !naRua(x, z); };
+for (const p of predios) {
+  if (p.semColisor || p.tipo === 'torre') continue;
+  for (let f = 0; f < 4; f++) {
+    const a = f * Math.PI / 2, sx = Math.round(Math.sin(a)), sz = Math.round(Math.cos(a)), L = f % 2 ? p.lz : p.lx, D = (f % 2 ? p.lx : p.lz) / 2, bx = p.x + sx * (D + 0.85), bz = p.z + sz * (D + 0.85), na = !naRua(p.x + sx * (D + 3), p.z + sz * (D + 3)) && naRua(p.x + sx * (D + 7), p.z + sz * (D + 7)); if (!na) continue;
+    for (let k = -L / 2 + 2.4; k < L / 2 - 2; k += 2.9) { const x = bx + (f % 2 ? 0 : k), z = bz + (f % 2 ? k : 0), q = r2(); if (q > 0.36 || !vago(x, z, 0.5)) continue; obj(q < 0.13 ? 'mesa' : q < 0.27 ? 'vaso' : q < 0.32 ? 'maquina' : 'cavalete', x, z, a); }
+  }
+}
+// Pontos de ônibus e placas de rua.
+for (const [i, j, s] of [[6, 1, -1], [6, 4, -1], [6, 6, -1], [3, 2, 1], [2, 3, -1], [1, 5, 1], [4, 1, -1], [5, 3, 1], [0, 4, 1], [3, 6, -1]]) { const x = X[i] + s * 12.6, z = Z[j] + 38; if (!vago(x, z, 1.9)) continue; pontos.push({ x, z, ang: s > 0 ? -Math.PI / 2 : Math.PI / 2 }); solido(x + s * 0.75, z, 0.16, 3.8, 2.5, true); }
+// Quiosques no calçadão.
+for (const z of [-245, -150, -34, 74, 170, 296]) for (let d = 0; d < 12; d += 3) if (vago(297.6, z + d, 2.6)) { quiosques.push({ x: 297.6, z: z + d }); solido(297.6, z + d, 3.4, 3.4, 3); for (const k of [-1, 1]) if (vago(294.4, z + d + k * 3.6, 0.7)) obj('mesa', 294.4, z + d + k * 3.6); break; }

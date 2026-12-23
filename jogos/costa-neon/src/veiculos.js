@@ -1,6 +1,6 @@
 // Frota: física arcade única para jogador, trânsito e polícia, colisões e desenho dos carros.
 import * as THREE from 'three';
-import { MODELOS, CORES, geometriaCarro, geometriaRoda } from 'jogo/carros_modelo.js';
+import { MODELOS, CORES, geometriaCarro, geometriaRoda, aqueceCarros } from 'jogo/carros_modelo.js';
 import { alturaChao, empurrar, NIVEL_MAR } from 'jogo/mapa.js';
 import { limitar, mistura, amortece, dist, sorteia } from 'jogo/base.js';
 
@@ -10,17 +10,20 @@ export const NEUTRO = Object.freeze({ acel: 0, dir: 0, freioMao: false, nitro: f
 export class Frota {
   /** eventos: { batida(carro, forca, x, z, outro), pouso(carro, tempoAr, queda) } */
   constructor(cena, material, eventos) {
-    this.cena = cena; this.mat = material; this.ev = eventos; this.lista = []; this.livres = [];
+    this.cena = cena; this.mat = material; this.ev = eventos; this.lista = []; this.livres = []; aqueceCarros();
+    // Vidro: escuro e reflexivo de lado, mais claro de frente, para se ver quem dirige.
+    this.vidro = material.clone(); this.vidro.onBeforeCompile = (s) => { material.onBeforeCompile(s); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'float fv = pow(1.0 - abs(dot(normalize(vViewPosition), normal)), 2.2); diffuseColor.a = mix(0.42, 0.96, fv);\n#include <opaque_fragment>'); }; this.vidro.customProgramCacheKey = () => 'vidro'; this.vidro.transparent = true; this.vidro.depthWrite = false; this.vidro.envMapIntensity = 1.3;
     this.rodas = new THREE.InstancedMesh(geometriaRoda(), material, MAX * 4);
     this.rodas.castShadow = true; this.rodas.frustumCulled = false; this.rodas.count = 0; cena.add(this.rodas);
+    this.rodasL = new THREE.InstancedMesh(geometriaRoda(true), material, MAX * 4); this.rodasL.castShadow = true; this.rodasL.frustumCulled = false; this.rodasL.count = 0; cena.add(this.rodasL);
   }
   criar(tipo, x, z, a, papel = 'parado', cor = sorteia(CORES[tipo])) {
-    const e = MODELOS[tipo], malha = this.livres.pop() || new THREE.Mesh(undefined, this.mat);
-    malha.geometry = geometriaCarro(tipo, cor); malha.castShadow = malha.receiveShadow = true; malha.rotation.order = 'YXZ'; malha.visible = true;
+    const e = MODELOS[tipo], malha = this.livres.pop() || new THREE.Mesh(undefined, this.mat), g = geometriaCarro(tipo, cor);
+    malha.geometry = g.lata; if (!malha.children.length) { const v = new THREE.Mesh(g.vidro, this.vidro); v.renderOrder = 4; v.matrixAutoUpdate = false; malha.add(v); } malha.children[0].geometry = g.vidro; malha.children[0].visible = true; malha.castShadow = malha.receiveShadow = true; malha.rotation.order = 'YXZ'; malha.visible = true;
     this.cena.add(malha);
     const c = {
       tipo, e, cor, papel, malha, x, z, a, y: alturaChao(x, z), vx: 0, vz: 0, vy: 0, w: 0, dir: 0, vf: 0, vl: 0, arfa: 0, rola: 0, incl: 0,
-      ar: 0, noAr: false, giroRoda: 0, vida: e.vida, nitro: 1, usandoNitro: false, drift: false, motorista: null, fogo: 0, destruido: false,
+      ar: 0, noAr: false, giroRoda: 0, vida: e.vida, nitro: 1, usandoNitro: false, drift: false, motorista: null, fogo: 0, destruido: false, g, leve: false,
       ctl: { ...NEUTRO }, r: e.W * 0.52, off: [e.L * 0.34, 0, -e.L * 0.34], agua: false, solto: 0, luzFreio: false, raiva: 0,
     };
     this.lista.push(c);
@@ -155,21 +158,23 @@ export class Frota {
     this.ev.batida?.(c, forca, x, z, outro);
   }
 
-  desenha() {
-    let n = 0;
+  /** Longe do olho (x, z) o carro usa a malha leve, sem vidro transparente. */
+  desenha(ox = 0, oz = 0) {
+    let n = 0, nl = 0;
     for (const c of this.lista) {
       const m = c.malha, e = c.e;
       m.position.set(c.x, c.y, c.z); m.rotation.set(-c.arfa, c.a, c.incl);
       m.updateMatrix(); m.matrixAutoUpdate = false; m.matrixWorldNeedsUpdate = true;
-      if (n + 4 > MAX * 4) continue;
+      const d = dist(c.x - ox, c.z - oz), leve = d > (c.leve ? 40 : 46); if (leve !== c.leve) { c.leve = leve; m.geometry = leve ? c.g.longe : c.g.lata; m.children[0].visible = !leve; }
+      if (n + nl + 4 > MAX * 4 || d > 260) continue; const R = leve ? this.rodasL : this.rodas;
       for (let k = 0; k < 4; k++) {
         const f = k < 2 ? 1 : -1, s = k % 2 ? 1 : -1;
         E.set(c.giroRoda, k < 2 ? -c.dir * 0.42 : 0, 0, 'YXZ'); Q.setFromEuler(E);
         A.compose(P.set(s * (e.W / 2 - 0.1), e.roda, f * e.eixo), Q, S.set(1, e.roda, e.roda)); A.premultiply(m.matrix);
-        this.rodas.setMatrixAt(n++, A);
+        R.setMatrixAt(leve ? nl++ : n++, A);
       }
     }
-    this.rodas.count = n; this.rodas.instanceMatrix.needsUpdate = true;
+    this.rodas.count = n; this.rodasL.count = nl; this.rodas.instanceMatrix.needsUpdate = this.rodasL.instanceMatrix.needsUpdate = true;
   }
 }
 const A = new THREE.Matrix4(), P = new THREE.Vector3(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), E = new THREE.Euler();

@@ -36,6 +36,8 @@ export function criarCeu(renderer, cena) {
   // Reflexo: uma foto do céu, tirada uma vez, com chão roxo por baixo.
   const mini = new THREE.Scene(), c2 = new THREE.Mesh(ceu.geometry, mat), chao = new THREE.Mesh(new THREE.CircleGeometry(9, 24), new THREE.MeshBasicMaterial({ color: 0x4a2f55 }));
   chao.rotation.x = -Math.PI / 2; chao.position.y = -0.6; mini.add(c2, chao);
+  // Fileiras de prédios acesos em volta (menos no mar): é o que os carros e vidros espelham.
+  for (let k = 0; k < 34; k++) { const a = 0.95 + (k / 34) * 4.4, h = 0.9 + ((k * 7) % 11) * 0.22, p = new THREE.Mesh(new THREE.BoxGeometry(0.8, h, 0.8), new THREE.MeshBasicMaterial({ color: [0x3a2b52, 0x2c2a4c, 0x4c3150][k % 3] })), n = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.07, 0.84), new THREE.MeshBasicMaterial({ color: new THREE.Color([0x19f0ff, 0xff2bd0, 0xffb02e, 0x9b5bff][k % 4]).multiplyScalar(2.4) })), v = new THREE.Mesh(new THREE.BoxGeometry(0.83, 0.16, 0.83), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffc98a).multiplyScalar(1.5) })); p.position.set(Math.cos(a) * 6, h / 2 - 0.6, Math.sin(a) * 6); n.position.set(p.position.x, h - 0.6, p.position.z); v.position.set(p.position.x, -0.42, p.position.z); mini.add(p, n, v); }
   const pm = new THREE.PMREMGenerator(renderer);
   cena.environment = pm.fromScene(mini, 0.02, 0.1, 50).texture;
   pm.dispose();

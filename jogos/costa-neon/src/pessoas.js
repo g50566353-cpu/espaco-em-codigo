@@ -32,7 +32,7 @@ export class Pessoas {
     this.lista.push(p); return p;
   }
   remover(p) { const i = this.lista.indexOf(p); if (i >= 0) this.lista.splice(i, 1); p.removido = true; }
-  desenha(cam) { this.corpos.desenha(this.lista, cam); }
+  desenha(cam, extras = []) { this.corpos.desenha(extras.length ? this.lista.concat(extras) : this.lista, cam); }
 
   derrubar(p, vx, vz, forca) {
     if (p.estado === 'caido' && !p.nocaute) return false;

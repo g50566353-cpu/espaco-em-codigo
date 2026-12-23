@@ -12,9 +12,9 @@ const vec = (v) => `vec3(${v.x.toFixed(4)},${v.y.toFixed(4)},${v.z.toFixed(4)})`
 export const GLSL_CEU = /* glsl */`
 vec3 corCeu(vec3 d){
   float h = max(d.y, 0.0), s = max(dot(d, ${vec(SOL_CEU)}), 0.0);
-  vec3 c = mix(vec3(1.0,0.36,0.22), vec3(0.93,0.24,0.42), smoothstep(0.0,0.13,h));
-  c = mix(c, vec3(0.46,0.17,0.55), smoothstep(0.09,0.34,h));
-  c = mix(c, vec3(0.13,0.08,0.36), smoothstep(0.28,0.85,h));
+  vec3 c = mix(vec3(1.0,0.43,0.22), vec3(0.94,0.33,0.38), smoothstep(0.0,0.12,h));
+  c = mix(c, vec3(0.44,0.24,0.55), smoothstep(0.08,0.32,h));
+  c = mix(c, vec3(0.08,0.12,0.38), smoothstep(0.24,0.80,h));
   c += vec3(1.0,0.45,0.10) * pow(s, 6.0) * 0.34 * (1.0 - smoothstep(0.0,0.5,h));
   c += vec3(1.0,0.62,0.25) * pow(s, 160.0) * 0.8;
   return c;
@@ -31,8 +31,74 @@ CH.fog_fragment = `#ifdef USE_FOG
  gl_FragColor.rgb = mix(gl_FragColor.rgb, corCeu(fd), ff);
 #endif`;
 
+/** Ruído contínuo de 256 pixels: R = manchas grandes, G = grão fino. Serve a parede, calçada e asfalto. */
+export const RUIDO = (() => {
+  const N = 256, d = new Uint8Array(N * N * 4), r = semente(41), oit = (c) => { const g = Array.from({ length: c * c }, () => r()); return (x, y) => { const u = (x / N) * c, v = (y / N) * c, i = Math.floor(u), j = Math.floor(v), s = (t) => t * t * (3 - 2 * t), a = s(u - i), b = s(v - j), G = (p, q) => g[(q % c) * c + (p % c)]; return (G(i, j) * (1 - a) + G(i + 1, j) * a) * (1 - b) + (G(i, j + 1) * (1 - a) + G(i + 1, j + 1) * a) * b; }; };
+  const a = [4, 8, 16, 32].map(oit), b = [32, 64, 128].map(oit);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const k = (y * N + x) * 4, p = a[0](x, y) * 0.45 + a[1](x, y) * 0.28 + a[2](x, y) * 0.17 + a[3](x, y) * 0.1, q = b[0](x, y) * 0.4 + b[1](x, y) * 0.35 + b[2](x, y) * 0.25; d[k] = p * 255; d[k + 1] = q * 255; d[k + 2] = r() * 255; d[k + 3] = 255; }
+  const t = new THREE.DataTexture(d, N, N); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t;
+})();
+/** Posição e normal do mundo no fragmento; só para malhas paradas na origem. */
+const mundo = (s) => {
+  s.uniforms.rd = { value: RUIDO };
+  s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vPw; varying vec3 vNw;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvPw = position; vNw = normal;');
+  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vPw; varying vec3 vNw; uniform sampler2D rd;\nvec2 plano(){ return abs(vNw.y) > 0.5 ? vPw.xz : vec2(vPw.x + vPw.z, vPw.y); }');
+};
+/** Desgaste: manchas, grão, escorridos sob as lajes e pé de parede sujo. */
+const DESGASTE = `{ vec2 q = plano(); float mg = texture2D(rd, q*0.021).r, gr = texture2D(rd, q*0.31).g; diffuseColor.rgb *= 0.80 + mg*0.26 + gr*0.16;
+  if (abs(vNw.y) < 0.5) { float esc = texture2D(rd, vec2(q.x*0.22, q.y*0.012)).g; diffuseColor.rgb *= 1.0 - smoothstep(0.55,0.85,esc)*0.10; diffuseColor.rgb *= mix(vec3(0.72,0.66,0.66), vec3(1.0), smoothstep(0.1,1.5,vPw.y + mg*0.8)); } }`;
+/** Relevo miúdo no chão, para a luz rasante do sol pegar. */
+const RELEVO = (f, k) => `if (vNw.y > 0.5) { float a = texture2D(rd, vPw.xz*${f}).g, b = texture2D(rd, vPw.xz*${f} + vec2(0.004,0.0)).g, c = texture2D(rd, vPw.xz*${f} + vec2(0.0,0.004)).g; float longe = 1.0 - smoothstep(18.0, 60.0, length(vViewPosition)); normal = normalize(normal + (viewMatrix * vec4(a-b, 0.0, a-c, 0.0)).xyz * ${k} * longe); }`;
+/** Luz somada que respeita a névoa: some com a distância em vez de clarear o horizonte. */
+export function somaComNevoa(m) { m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <fog_fragment>', '#ifdef USE_FOG\n gl_FragColor.rgb *= exp(-fogDensity*fogDensity*vFogDepth*vFogDepth*1.6);\n#endif'); }; m.customProgramCacheKey = () => 'soma'; return m; }
+
+/** Asfalto: remendos, trincas, poças que espelham o céu. */
+export function materialAsfalto(map) {
+  const m = new THREE.MeshStandardMaterial({ map, color: 0x9d97a6, roughness: 0.72, metalness: 0, envMapIntensity: 0.9 });
+  m.onBeforeCompile = (s) => {
+    s.uniforms.rd = { value: RUIDO };
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vPw; varying vec3 vNw;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvPw = (modelMatrix*vec4(position,1.0)).xyz; vNw = normal;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vPw; varying vec3 vNw; uniform sampler2D rd; float molhado;')
+      .replace('#include <map_fragment>', `#include <map_fragment>
+        float A1 = texture2D(rd, vPw.xz*0.013).r, A2 = texture2D(rd, vPw.xz*0.047 + 0.3).r, A3 = texture2D(rd, vPw.xz*0.9).g;
+        molhado = smoothstep(0.545, 0.64, A1*0.62 + A2*0.38); diffuseColor.rgb *= 0.74 + A2*0.30 + A3*0.26;
+        float tr = abs(texture2D(rd, vPw.xz*0.034 + 0.7).r - 0.5); diffuseColor.rgb *= mix(0.45, 1.0, smoothstep(0.0, 0.0045 + fwidth(tr), tr));
+        diffuseColor.rgb *= 1.0 - molhado*0.55;`)
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(0.62 + A3*0.3, 0.07, molhado);')
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + RELEVO('0.8', '(1.5 * (1.0 - molhado))'));
+  };
+  m.customProgramCacheKey = () => 'asfalto'; return m;
+}
+/** Uma sala vista pela janela: paredes, teto com luz, piso e móveis, calculados no próprio vidro. */
+const SALA = `
+float hs(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }
+vec3 sala(vec2 p, vec2 t, float prof, vec3 d, float h, float loja){
+  d.z = max(d.z, 0.04); d.x = abs(d.x) < 1e-3 ? 1e-3 : d.x; d.y = abs(d.y) < 1e-3 ? 1e-3 : d.y;
+  float tx = ((d.x > 0.0 ? t.x : 0.0) - p.x)/d.x, ty = ((d.y > 0.0 ? t.y : 0.0) - p.y)/d.y, tz = prof/d.z, m = min(tx, min(ty, tz));
+  vec3 q = vec3(p, 0.0) + d*m, base = mix(mix(vec3(0.95,0.80,0.62), vec3(0.62,0.80,0.84), step(0.45,h)), vec3(0.92,0.62,0.70), step(0.78,h)), c = base;
+  float u = q.x/t.x, v = q.y/t.y;
+  if (m == tz) {
+    if (loja > 0.5) { float pr = step(0.10, fract(v*4.0)), it = hs(floor(vec2(u*13.0, v*4.0)) + h*91.0); c = mix(vec3(0.25,0.16,0.14), mix(base, 0.5 + 0.5*cos(6.28*(it + vec3(0.0,0.33,0.67))), 0.75), pr*step(0.16, fract(u*13.0))*step(it*0.7, 1.0 - fract(v*4.0) + 0.25)); }
+    else { if (v < 0.30 && u > 0.12 + h*0.2 && u < 0.62 + h*0.3) c = mix(vec3(0.28,0.12,0.22), vec3(0.12,0.24,0.34), h); else if (abs(u - 0.4 - h*0.2) < 0.15 && abs(v - 0.62) < 0.13) c = 0.5 + 0.4*cos(6.28*(h*3.0 + vec3(0.0,0.3,0.6))); else if (u > 0.86) c = vec3(0.30,0.18,0.14); }
+  } else if (m == ty) { if (d.y > 0.0) { float l = length((q.xz - vec2(t.x*0.5, prof*0.45))); c = vec3(0.9) + vec3(1.0,0.86,0.6)*3.5*smoothstep(0.42, 0.28, l); } else c = mix(vec3(0.42,0.26,0.18), vec3(0.30,0.18,0.13), step(0.5, fract(q.x*3.0))); }
+  else if (loja > 0.5) { float w = q.z/prof*9.0, it = hs(floor(vec2(w, v*4.0)) + h*57.0); c = mix(vec3(0.25,0.16,0.14), mix(base, 0.5 + 0.5*cos(6.28*(it + vec3(0.0,0.33,0.67))), 0.7), step(0.10, fract(v*4.0))*step(0.16, fract(w))*step(it*0.7, 1.25 - fract(v*4.0)))*0.8; }
+  else c = base*0.62;
+  vec3 L = vec3(t.x*0.5, t.y*0.92, prof*0.45); return c*(1.25/(1.0 + 0.22*dot(q-L, q-L)));
+}`;
+/** Vitrine: loja com prateleiras atrás do vidro. A UV chega em metros. */
+export function materialVitrine() {
+  const m = new THREE.MeshStandardMaterial({ vertexColors: true, color: 0xffffff, roughness: 0.07, metalness: 0.0, envMapIntensity: 1.2 });
+  m.onBeforeCompile = (s) => {
+    mundo(s); s.vertexShader = s.vertexShader.replace('varying vec3 vPw;', 'varying vec3 vPw; varying vec2 vM;').replace('vPw = position;', 'vPw = position; vM = uv;');
+    s.fragmentShader = s.fragmentShader.replace('varying vec3 vPw;', 'varying vec3 vPw; varying vec2 vM;').replace('void main() {', SALA + '\nvoid main() {')
+      .replace('#include <emissivemap_fragment>', `{ vec3 vd = normalize(vPw - cameraPosition), tg = vec3(vNw.z, 0.0, -vNw.x); float h = hs(floor(vPw.xz*0.23) + 3.1); vec3 cl = vColor.rgb; diffuseColor.rgb = vec3(0.03,0.035,0.05);
+        totalEmissiveRadiance += sala(vM, vec2(3.4, 2.1), 3.2, vec3(dot(vd,tg), vd.y, -dot(vd,vNw)), h, 1.0) * mix(vec3(1.0), cl*1.5, 0.55) * 0.95; }`);
+  };
+  m.customProgramCacheKey = () => 'vitrine'; return m;
+}
+
 /** Material único da cidade, dos carros e das pessoas: cor por vértice + [rugosidade, metal, brilho]. */
-export function materialGeral(op = {}) {
+export function materialGeral({ cidade = false, ...op } = {}) {
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 1, envMapIntensity: 0.75, ...op });
   m.onBeforeCompile = (s) => {
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aMat; varying vec3 vMat;')
@@ -41,8 +107,9 @@ export function materialGeral(op = {}) {
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vMat.x;')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vMat.y;')
       .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += diffuseColor.rgb * vMat.z;');
+    if (cidade) { mundo(s); s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\nif (vMat.z < 0.3 && vMat.x > 0.45) ' + DESGASTE).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + RELEVO('0.55', '1.1')); }
   };
-  m.customProgramCacheKey = () => 'geral';
+  m.customProgramCacheKey = () => (cidade ? 'cidade' : 'geral');
   return m;
 }
 
@@ -103,7 +170,25 @@ export function materialFachada(tipo) {
     g.scale(0.25, 0.25);
     cada(g, (g, x, y, w, h) => { g.fillStyle = 'rgb(255,45,90)'; g.fillRect(x, y, w, h); });
   }), false);
-  const m = new THREE.MeshStandardMaterial({ map, emissiveMap: luz, emissive: 0xffffff, emissiveIntensity: 1.05, roughnessMap: rug, metalnessMap: rug, roughness: 1, metalness: 1, vertexColors: true, envMapIntensity: 1.1 });
+  const [W, H] = FACHADAS[tipo].uvm, g = (v) => v.toFixed(4), m = new THREE.MeshStandardMaterial({ map, emissiveMap: luz, emissive: 0xffffff, emissiveIntensity: 1.05, roughnessMap: rug, metalnessMap: rug, roughness: 1, metalness: 1, vertexColors: true, envMapIntensity: 1.1 });
+  // De perto, cada janela mostra uma sala com profundidade; de longe fica a textura, que é mais barata e não cintila.
+  m.onBeforeCompile = (s) => {
+    mundo(s); s.fragmentShader = s.fragmentShader.replace('void main() {', SALA + '\nvoid main() {')
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        vec2 cu = vMapUv*vec2(${g(nx)},${g(ny)}), cf = fract(cu), ci = floor(cu); vec2 J0 = vec2(${g(janela[0])}, ${g(1 - janela[1] - janela[3])}), J1 = vec2(${g(janela[0] + janela[2])}, ${g(1 - janela[1])});
+        bool vidro = abs(vNw.y) < 0.5 && cf.x > J0.x && cf.x < J1.x && cf.y > J0.y && cf.y < J1.y; if (!vidro) ${DESGASTE}`)
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        vec3 vd = vPw - cameraPosition; float dc = length(vd); vd /= dc;
+        if (vidro && dc < 125.0) {
+          vec2 q = (cf - J0)/(J1 - J0), tam = (J1 - J0)*vec2(${g(W / nx)},${g(H / ny)}); vec3 tg = vec3(vNw.z, 0.0, -vNw.x); float k = 1.0 - smoothstep(70.0, 122.0, dc), h = hs(ci + floor(dot(vPw, vNw)*0.5)*1.7);
+          vec3 lz = texture2D(emissiveMap, (ci + vec2(J0.x + (J1.x - J0.x)*0.06, J1.y - (J1.y - J0.y)*0.1))/vec2(${g(nx)},${g(ny)}), -3.0).rgb, lz2 = texture2D(emissiveMap, (ci + vec2(J1.x - (J1.x - J0.x)*0.06, J1.y - (J1.y - J0.y)*0.1))/vec2(${g(nx)},${g(ny)}), -3.0).rgb; lz = max(lz, lz2); float on = step(0.12, max(lz.r, lz.b));
+          vec3 sl = sala(q*tam, tam, 3.4, vec3(dot(vd,tg), vd.y, -dot(vd,vNw)), h, 0.0) * mix(vec3(0.035,0.045,0.085), lz*1.15 + 0.06, on);
+          float ct = h > 0.55 ? 0.10 + (h - 0.55)*0.7 : 0.0, dobra = 0.75 + 0.25*sin(q.x*tam.x*42.0); if (q.x < ct || q.x > 1.0 - ct) sl = mix(vec3(0.05,0.04,0.07), vec3(0.62,0.44,0.42)*max(lz, 0.25), on)*dobra;
+          float cx = min(min(q.x, 1.0-q.x)*tam.x, min(q.y, 1.0-q.y)*tam.y), mt = abs(q.x - 0.5)*tam.x, fr = smoothstep(0.035, 0.05, min(cx, mt + 0.012));
+          totalEmissiveRadiance = mix(totalEmissiveRadiance, sl*fr, k); diffuseColor.rgb = mix(diffuseColor.rgb, mix(vColor.rgb*0.75, vec3(0.02,0.025,0.04), fr), k);
+        }`);
+  };
+  m.customProgramCacheKey = () => 'fachada-' + tipo;
   return m;
 }
 
@@ -149,4 +234,8 @@ export function texturaBrilho() {
     d.addColorStop(0, '#fff'); d.addColorStop(0.18, '#a8a8a8'); d.addColorStop(0.45, '#383838'); d.addColorStop(1, '#000');
     g.fillStyle = d; g.fillRect(0, 0, 64, 64);
   }));
+}
+/** Leque de luz do farol: nasce estreito embaixo e abre para cima. */
+export function texturaLeque() {
+  return textura(tela(64, 128, (g, w, h) => { const d = g.createImageData(w, h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = 1 - y / h, ab = 0.16 + v * 0.34, u = Math.abs(x / w - 0.5), k = Math.max(0, 1 - (u / ab) ** 2) * Math.min(1, v * 9) * (1 - v) ** 1.5 * 255, i = (y * w + x) * 4; d.data[i] = d.data[i + 1] = d.data[i + 2] = k; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); }));
 }

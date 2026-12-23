@@ -3,9 +3,10 @@ import * as THREE from 'three';
 import { criarCidade, vento } from 'jogo/cidade.js';
 import { criarCeu, criarMar } from 'jogo/ceu_mar.js';
 import { Pos } from 'jogo/pos.js';
-import { SOL_LUZ, materialGeral } from 'jogo/materiais.js';
+import { SOL_LUZ, SOL_CEU, materialGeral } from 'jogo/materiais.js';
 import { Frota, NEUTRO } from 'jogo/veiculos.js';
 import { Pessoas } from 'jogo/pessoas.js';
+import { visual, visualPolicial } from 'jogo/corpo.js';
 import { Efeitos } from 'jogo/efeitos.js';
 import { Transito, sinal } from 'jogo/transito.js';
 import { Policia, emServico } from 'jogo/policia.js';
@@ -36,9 +37,9 @@ const ceu = criarCeu(renderer, cena), mar = criarMar(cena), cidade = criarCidade
 const sol = new THREE.DirectionalLight(0xffa466, 3.5); sol.castShadow = true;
 sol.shadow.mapSize.set(2048, 2048); sol.shadow.bias = -0.0005; sol.shadow.normalBias = 0.05;
 Object.assign(sol.shadow.camera, { left: -75, right: 75, top: 75, bottom: -75, near: 1, far: 420 });
-cena.add(sol, sol.target, new THREE.HemisphereLight(0xa98cff, 0xff8f86, 0.95));
+cena.add(sol, sol.target, new THREE.HemisphereLight(0x9db0ff, 0xd99080, 0.95));
 const giro = [new THREE.PointLight(0x2f6bff, 0, 26, 1.6), new THREE.PointLight(0xff2a3c, 0, 26, 1.6)]; cena.add(...giro);
-const pos = new Pos(renderer);
+const pos = new Pos(renderer); pos.sol.copy(SOL_CEU);
 
 // ---------- mundo ----------
 const m = { tempo: 0, foco: { x: 0, z: 0 }, som: new Som() };
@@ -117,7 +118,9 @@ function desenha() {
   let vtr = null, vd = 70;
   for (const c of m.frota.lista) {
     const d = dist(c.x - m.foco.x, c.z - m.foco.z); if (d > 170 || c.destruido) continue; const s = Math.sin(c.a), q = Math.cos(c.a), h = c.e.L / 2, w = c.e.W * 0.32, y = c.y + c.e.H * 0.44;
-    for (const l of [1, -1]) { if (c.motorista) L.poe(c.x + s * (h + 0.08) - q * l * w, y, c.z + q * (h + 0.08) + s * l * w, 1.25, 1.5, 1.25, 0.85, 0.5); if (c.motorista || c.luzFreio) L.poe(c.x - s * (h + 0.1) - q * l * w, y + 0.05, c.z - q * (h + 0.1) + s * l * w, c.luzFreio ? 1.5 : 0.8, 2.2, 0.12, 0.14, c.luzFreio ? 0.9 : 0.45); }
+    const vx = cam3.position.x - c.x, vz = cam3.position.z - c.z, vf = (vx * s + vz * q) / dist(vx, vz), ff = Math.max(0, vf) ** 1.4, ft = Math.max(0, -vf) ** 1.2;
+    for (const l of [1, -1]) { if (c.motorista && ff > 0.02) L.poe(c.x + s * (h + 0.08) - q * l * w, y, c.z + q * (h + 0.08) + s * l * w, 1.25, 1.5, 1.25, 0.85, 0.5 * ff); if ((c.motorista || c.luzFreio) && ft > 0.02) L.poe(c.x - s * (h + 0.1) - q * l * w, y + 0.05, c.z - q * (h + 0.1) + s * l * w, c.luzFreio ? 1.5 : 0.8, 2.2, 0.12, 0.14, (c.luzFreio ? 0.9 : 0.45) * ft); }
+    if (c.motorista && d < 95) m.efeitos.leque(c);
     if (emServico(c) || (c === m.jogador.carro && c.tipo === 'policia' && m.policia.estrelas)) {
       const f = (t * 5 + c.e.L + (c.lado || 0)) % 1; for (const l of [1, -1]) { const on = l > 0 ? f < 0.5 : f >= 0.5; L.poe(c.x - s * 0.35 - q * l * 0.38, c.y + 1.52, c.z - q * 0.35 + s * l * 0.38, on ? 3.4 : 0.7, l > 0 ? 3.2 : 0.2, 0.25, l > 0 ? 0.3 : 3.4, on ? 1 : 0.5); }
       if (d < vd) { vd = d; vtr = c; }
@@ -127,18 +130,28 @@ function desenha() {
   // Sombra acompanha o jogador em passos de um texel, para não tremer.
   const px = 150 / 2048, F = m.foco, ca = m.camera.a, bx = F.x + Math.sin(ca) * 34, bz = F.z + Math.cos(ca) * 34; AL.set(bx, 0, bz).applyQuaternion(QI); AL.x = Math.round(AL.x / px) * px; AL.y = Math.round(AL.y / px) * px; AL.applyQuaternion(QS);
   sol.target.position.copy(AL); sol.position.copy(AL).addScaledVector(SOL_LUZ, 210);
-  m.frota.desenha(); m.pessoas.desenha({ x: cam3.position.x, z: cam3.position.z, a: m.camera.a }); m.combate.desenha(t); m.efeitos.desenha(m.foco);
+  m.frota.desenha(cam3.position.x, cam3.position.z); m.pessoas.desenha({ x: cam3.position.x, z: cam3.position.z, a: m.camera.a }, ocupantes()); m.combate.desenha(t); m.efeitos.desenha(m.foco);
   const c = m.jogador.carro; pos.nitro += ((c?.usandoNitro ? 1 : 0) - pos.nitro) * 0.12; pos.dano = Math.max(m.jogador.dor || 0, m.jogador.vida < 28 && estado === 'jogo' ? 0.3 + 0.12 * Math.sin(t * 6) : 0); pos.pb += ((m.jogador.estado === 'fim' ? 0.85 : 0) - pos.pb) * 0.05;
+  const N = NIVEIS[nivel]; cidade.perto(cam3.position.x, cam3.position.z, N.fino, N.ao ? 85 : 0);
   renderer.info.reset(); pos.desenha(cena, cam3);
+}
+/** Quem dirige aparece atrás do vidro nos carros próximos. Só desenho: não entra na simulação. */
+function ocupantes() {
+  const l = [], K = cam3.position;
+  for (const c of m.frota.lista) {
+    if (c.motorista !== 'npc' || c.leve || dist(c.x - K.x, c.z - K.z) > 36) continue; const [ax, ay, az, esc] = c.e.assento, S = Math.sin(c.a), Q = Math.cos(c.a), pol = c.tipo === 'policia';
+    for (const s of pol && !c.dentro ? [1, -1] : [1]) { const k = s > 0 ? 'moto' : 'carona', o = (c[k] ||= { v: pol ? visualPolicial() : visual(), vel: 0, fase: 0, chao: true, visivel: true, sentado: 1, banco: s < 0, esc, dentro: true }); o.a = c.a; o.x = c.x + Q * ax * s + S * az; o.z = c.z - S * ax * s + Q * az; o.y = c.y + ay; o.olhaX = s > 0 ? -c.dir * 0.5 : 0; l.push(o); }
+  }
+  return l;
 }
 const QS = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(SOL_LUZ, new THREE.Vector3(), new THREE.Vector3(0, 1, 0))), QI = QS.clone().invert(), AL = new THREE.Vector3();
 
 // ---------- tamanho e qualidade automática ----------
-const NIVEIS = [{ px: 1.5, sombra: 2048, brilho: true, am: 4 }, { px: 1.15, sombra: 2048, brilho: true, am: 4 }, { px: 1, sombra: 1024, brilho: true, am: 0 }, { px: 0.8, sombra: 1024, brilho: false, am: 0 }, { px: 0.62, sombra: 1024, brilho: false, am: 0 }];
+const NIVEIS = [{ px: 1.5, sombra: 2048, brilho: true, am: 4, ao: true, raios: true, fino: 150 }, { px: 1.15, sombra: 2048, brilho: true, am: 4, ao: true, raios: true, fino: 130 }, { px: 1, sombra: 1024, brilho: true, am: 0, raios: true, fino: 105 }, { px: 0.8, sombra: 1024, brilho: false, am: 0, fino: 85 }, { px: 0.62, sombra: 1024, brilho: false, am: 0, fino: 70 }];
 let nivel = TOQUE ? 2 : 0;
 function ajusta() {
   const n = NIVEIS[nivel], w = innerWidth, h = innerHeight; renderer.setPixelRatio(n.px < 1 ? n.px : Math.min(devicePixelRatio || 1, n.px));
-  renderer.setSize(w, h, false); const b = renderer.getDrawingBufferSize(new THREE.Vector2()); pos.amostras(n.am); pos.tamanho(b.x, b.y); pos.brilho = n.brilho;
+  renderer.setSize(w, h, false); const b = renderer.getDrawingBufferSize(new THREE.Vector2()); pos.amostras(n.am); pos.tamanho(b.x, b.y); pos.brilho = n.brilho; pos.sombra = !!n.ao; pos.raios = !!n.raios;
   if (sol.shadow.mapSize.x !== n.sombra) { sol.shadow.mapSize.set(n.sombra, n.sombra); sol.shadow.map?.dispose(); sol.shadow.map = null; }
   cam3.aspect = w / h; cam3.updateProjectionMatrix(); m.efeitos.escala(b.y, 62); document.body.classList.toggle('empe', TOQUE && h > w);
 }

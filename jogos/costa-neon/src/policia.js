@@ -31,7 +31,7 @@ export class Policia {
   passo(dt) {
     const m = this.m, J = m.jogador, alvo = J.carro || J.p, vj = J.carro ? Math.hypot(J.carro.vx, J.carro.vz) : 0;
     // Com a busca fria, só reconhece de perto: quem está a pé se mistura na rua.
-    const alcance = this.oculto < 3 ? 115 : J.carro ? 80 : 38; let perto = 1e9, visto = false, pertoG = 1e9; this.armado = Math.max(0, this.armado - dt);
+    const alcance = this.oculto < 3 || J.carro ? 115 : 38; let perto = 1e9, visto = false, pertoG = 1e9; this.armado = Math.max(0, this.armado - dt);
     for (const c of m.frota.lista) {
       if (c.papel === 'equipe') c.ve = !!c.equipe?.some((g) => g.ve);
       if (c.tipo !== 'policia' || c.motorista !== 'npc') continue;
@@ -63,7 +63,7 @@ export class Policia {
     const quente = this.oculto < 3, a = m.jogador.carro || m.jogador.p, v = Math.hypot(a.vx || 0, a.vz || 0);
     let n = 0;
     for (const c of [...l]) {
-      if (quente && c.papel === 'transito' && c.tipo === 'policia' && dist(c.x - m.foco.x, c.z - m.foco.z) < 160) this.recruta(c);
+      if ((quente || m.jogador.carro) && c.papel === 'transito' && c.tipo === 'policia' && dist(c.x - m.foco.x, c.z - m.foco.z) < 160) this.recruta(c);
       if (!emServico(c)) continue;
       const d = dist(c.x - m.foco.x, c.z - m.foco.z);
       if (c.vida <= 0) { if (c.papel === 'equipe') { for (const g of c.equipe || []) g.carro = null; c.equipe = null; } c.papel = 'largado'; c.motorista = null; continue; }
@@ -87,8 +87,8 @@ export class Policia {
       x = alvo.x + (alvo.vx || 0) * ad + Math.cos(a) * of; z = alvo.z + (alvo.vz || 0) * ad - Math.sin(a) * of;
       if (aPe) vmax = Math.min(vmax, Math.max(0, d - (m.guardas.hostil ? 13 : 7)) * 0.9); else if (Math.hypot(alvo.vx, alvo.vz) < 4) vmax = Math.min(vmax, Math.max(0, d - 4.9) * 0.8);
     } else {
-      // Logo que perde de vista ainda adivinha para onde ele foi; depois só conhece o último lugar visto.
-      const u = this.oculto < 3 || !this.ultimo ? alvo : this.ultimo; c.rt -= dt; if (c.rt <= 0 || !c.cam) { c.rt = 0.35; c.cam = rota(c.x, c.z, u.x, u.z); }
+      // Um carro em fuga é seguido pelo rádio; quem foge a pé, depois de 3 s, só pelo último lugar em que foi visto.
+      const u = this.oculto < 3 || !aPe || !this.ultimo ? alvo : this.ultimo; c.rt -= dt; if (c.rt <= 0 || !c.cam) { c.rt = 0.35; c.cam = rota(c.x, c.z, u.x, u.z); }
       const p = c.cam.find((q) => dist(q.x - c.x, q.z - c.z) > 9) || u; x = p.x; z = p.z;
       vmax = Math.min(vmax, 9 + dist(x - c.x, z - c.z) * 0.62);
     }

@@ -1,7 +1,7 @@
 // Efeitos: marcas de pneu, fumaça, faíscas, fogo, brilhos de luz e objetos derrubáveis da rua.
 import * as THREE from 'three';
 import { Malha, V } from 'jogo/malha.js';
-import { texturaBrilho } from 'jogo/materiais.js';
+import { texturaBrilho, texturaLeque, somaComNevoa } from 'jogo/materiais.js';
 import { objetos, postes, alturaChao, perto } from 'jogo/mapa.js';
 import { acaso, dist } from 'jogo/base.js';
 
@@ -34,15 +34,23 @@ const FORMAS = {
   banco: (m) => { for (const s of [0.7, -0.7]) m.caixa(s, 0, 0, 0.1, 0.44, 0.46, 0x3a3444, ME); for (let k = 0; k < 3; k++) { m.caixa(0, 0.44, -0.17 + k * 0.17, 1.8, 0.05, 0.13, 0xc98a5a, T, { baixo: true }); m.caixa(0, 0.58 + k * 0.15, -0.27 - k * 0.03, 1.8, 0.12, 0.05, 0xc98a5a, T, { baixo: true }); } },
   guardasol: (m) => { m.cilindro(0, -0.2, 0, 0.03, 0.03, 2.5, 0xffffff, T, 6); for (let k = 0; k < 10; k++) { const a = k * 0.6283, b = a + 0.6283, c = k % 2 ? 0xffffff : 0xff5a8a, A = V(Math.sin(a) * 1.4, 1.95, Math.cos(a) * 1.4), B = V(Math.sin(b) * 1.4, 1.95, Math.cos(b) * 1.4), C = V(0, 2.4, 0); m.tri(A, B, C, c, T); m.tri(B, A, C, c, T); } },
   cadeira: (m) => { m.caixa(0, 0.24, 0.25, 0.6, 0.05, 1.2, 0x35c6c0, T, { baixo: true }); m.em(0, 0.26, -0.35, 0, -0.75).caixa(0, 0, -0.03, 0.6, 0.72, 0.05, 0x35c6c0, T, { baixo: true }); m.solta(); for (const s of [0.26, -0.26]) for (const z of [-0.3, 0.75]) m.caixa(s, 0, z, 0.05, 0.25, 0.05, 0xffffff, T); },
+  mesa: (m) => { m.cilindro(0, 0, 0, 0.26, 0.22, 0.04, 0x4a4458, ME, 12); m.cilindro(0, 0.04, 0, 0.035, 0.035, 0.7, 0x4a4458, ME, 7); m.cilindro(0, 0.74, 0, 0.42, 0.42, 0.035, 0xf4ece4, [0.4, 0, 0], 16); m.cilindro(0.12, 0.775, 0.08, 0.035, 0.045, 0.1, 0xffffff, [0.3, 0, 0], 8); m.cilindro(-0.14, 0.775, -0.06, 0.03, 0.036, 0.13, 0xff8a4a, [0.15, 0, 0.2], 8);
+    for (const a of [0.5, 3.6]) { m.em(Math.sin(a) * 0.72, 0, Math.cos(a) * 0.72, a); for (const [x, z] of [[-0.17, -0.17], [0.17, -0.17], [-0.17, 0.17], [0.17, 0.17]]) m.tubo(V(x, 0, z), V(x * 0.9, 0.44, z * 0.9), 0.014, 0.014, 0x4a4458, ME, 5); m.caixa(0, 0.44, 0, 0.4, 0.035, 0.4, 0x35c6c0, T, { baixo: true }); m.caixa(0, 0.56, 0.19, 0.38, 0.32, 0.03, 0x35c6c0, T, { baixo: true, afina: 0.1 }); for (const d of [-0.16, 0.16]) m.tubo(V(d, 0.44, 0.18), V(d, 0.6, 0.2), 0.012, 0.012, 0x4a4458, ME, 5); } m.solta(); m.cilindro(0, 0.77, 0, 0.02, 0.02, 1.4, 0xe8e0e8, ME, 6); for (let k = 0; k < 8; k++) { const a = k * 0.7854, b = a + 0.7854, c = k % 2 ? 0xfff4ea : 0xff6f91, A = V(Math.sin(a) * 1.05, 1.95, Math.cos(a) * 1.05), B = V(Math.sin(b) * 1.05, 1.95, Math.cos(b) * 1.05), C = V(0, 2.3, 0); m.tri(A, B, C, c, T); m.tri(B, A, C, c, T); } },
+  vaso: (m) => { m.cilindro(0, 0, 0, 0.26, 0.38, 0.5, 0xd98a62, T, 14, false); m.cilindro(0, 0.5, 0, 0.42, 0.42, 0.07, 0xe89a70, T, 14); m.cilindro(0, 0.55, 0, 0.36, 0.36, 0.03, 0x4a3428, T, 12); for (let k = 0; k < 13; k++) { const a = k * 2.4, h = 0.7 + (k % 4) * 0.18, l = 0.34 + (k % 3) * 0.1, s = Math.sin(a), c = Math.cos(a), A = V(s * 0.05, 0.56, c * 0.05), B = V(s * l * 0.6 - c * 0.08, 0.56 + h * 0.75, c * l * 0.6 + s * 0.08), D = V(s * l * 0.6 + c * 0.08, 0.56 + h * 0.75, c * l * 0.6 - s * 0.08), F = V(s * l * 1.25, 0.5 + h * 0.8, c * l * 1.25), g = [0x3f9b57, 0x58b565, 0x2f7f4d][k % 3]; for (const [p, q, r] of [[A, D, B], [A, B, D], [B, D, F], [D, B, F]]) m.tri(p, q, r, g, [0.6, 0, 0]); } },
+  maquina: (m) => { m.caixa(0, 0, 0, 0.92, 1.85, 0.74, 0xe0344a, [0.35, 0.2, 0]); m.caixa(-0.1, 0.55, 0.375, 0.62, 1.15, 0.02, 0x9fe8ff, [0.15, 0, 0.55], { baixo: true }); for (let j = 0; j < 4; j++) for (let k = 0; k < 5; k++) m.caixa(-0.34 + k * 0.12, 0.62 + j * 0.27, 0.392, 0.07, 0.17, 0.02, [0xff5a5a, 0xffc23a, 0x3fbf7a, 0x7a5cff, 0xff8fd0][(k + j) % 5], [0.4, 0, 0.35], { baixo: true }); m.caixa(0.33, 1.05, 0.38, 0.16, 0.3, 0.02, 0x1c1824, ME, { baixo: true }); m.caixa(0.33, 1.26, 0.392, 0.1, 0.05, 0.02, 0x4dff9a, [0.4, 0, 1.4], { baixo: true }); m.caixa(-0.1, 0.2, 0.38, 0.6, 0.2, 0.02, 0x1c1824, ME, { baixo: true }); m.caixa(0, 1.72, 0.38, 0.86, 0.1, 0.02, 0xfff4ea, [0.4, 0, 1.2], { baixo: true }); },
+  cavalete: (m) => { for (const s of [1, -1]) { m.em(0, 0, s * 0.2, 0, -s * 0.2).caixa(0, 0, 0, 0.62, 1.02, 0.03, 0x6a4028, T, { baixo: true }); m.caixa(0, 0.12, s * 0.018, 0.52, 0.8, 0.02, 0x1f2a28, T, { baixo: true }); for (let k = 0; k < 4; k++) m.caixa(k % 2 ? 0.02 : -0.04, 0.72 - k * 0.15, s * 0.03, 0.34 - k * 0.03, 0.045, 0.012, [0xfff4ea, 0xffc23a, 0xff8fb0, 0x8fe9ff][k], [0.6, 0, 0.2], { baixo: true }); } m.solta(); },
   poste: (m) => { m.cilindro(0, 0, 0, 0.16, 0.14, 0.6, 0x3f3850, ME, 8); m.cilindro(0, 0.6, 0, 0.08, 0.055, 6, 0x3f3850, ME, 8); m.caixa(0, 6.5, 0.8, 0.09, 0.09, 1.7, 0x3f3850, ME, { baixo: true }); m.caixa(0, 6.4, 1.6, 0.26, 0.12, 0.7, 0x3f3850, ME, { baixo: true }); m.caixa(0, 6.36, 1.6, 0.2, 0.05, 0.6, 0xffd9a0, [0.4, 0, 4], { baixo: true }); },
 };
-const FISICA = { cone: [0.25, 0.03, 0.2], lixeira: [0.35, 0.1, 0.5], hidrante: [0.2, 0.2, 0.5], jornal: [0.32, 0.1, 0.5], banco: [0.6, 0.12, 0.35], guardasol: [0.3, 0.04, 0.4], cadeira: [0.5, 0.06, 0.3], poste: [0.2, 0.22, 0.2] };   // raio, perda de velocidade, altura do centro
+const FISICA = { cone: [0.25, 0.03, 0.2], lixeira: [0.35, 0.1, 0.5], hidrante: [0.2, 0.2, 0.5], jornal: [0.32, 0.1, 0.5], banco: [0.6, 0.12, 0.35], guardasol: [0.3, 0.04, 0.4], cadeira: [0.5, 0.06, 0.3], mesa: [0.6, 0.08, 0.7], vaso: [0.38, 0.14, 0.5], maquina: [0.5, 0.3, 0.9], cavalete: [0.35, 0.04, 0.5], poste: [0.2, 0.22, 0.2] };   // raio, perda de velocidade, altura do centro
 
 export class Efeitos {
   constructor(cena, mat) {
     const tex = texturaBrilho();
     this.fumo = new Nuvem(cena, 700, false, tex); this.luz = new Nuvem(cena, 900, true, tex);
-    this.part = []; this.faros = [];
+    this.part = [];
+    // Luz no chão: uma poça por poste aceso e um leque à frente de cada carro ligado.
+    const quad = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), chao = (t, cor, n) => { const im = new THREE.InstancedMesh(quad, somaComNevoa(new THREE.MeshBasicMaterial({ map: t, color: cor, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -5 })), n); im.frustumCulled = false; im.count = 0; im.renderOrder = 3; cena.add(im); return im; };
+    this.pocas = chao(tex, new THREE.Color(1.0, 0.62, 0.32).multiplyScalar(0.55), 160); this.leques = chao(texturaLeque(), new THREE.Color(1.0, 0.86, 0.62).multiplyScalar(0.7), 48); this.nLeque = 0;
     // Marcas de pneu num anel de quadriláteros: a mais velha some primeiro.
     const N = (this.nMarca = 1800); this.iMarca = 0;
     this.mg = new THREE.BufferGeometry(); this.mp = new Float32Array(N * 12); this.ma = new Float32Array(N * 4); const ix = new Uint16Array(N * 6);
@@ -57,12 +65,18 @@ export class Efeitos {
       (this.porTipo[o.tipo] ||= []).push(o); o.i = this.porTipo[o.tipo].length - 1;
     }
     this.im = {};
-    for (const [t, l] of Object.entries(this.porTipo)) { const m = new Malha(); FORMAS[t](m); const im = new THREE.InstancedMesh(m.suaviza(30).geo(), mat, l.length); im.castShadow = im.receiveShadow = true; im.frustumCulled = false; this.im[t] = im; l.forEach((o) => this.matriz(o)); cena.add(im); }
+    for (const [t, l] of Object.entries(this.porTipo)) { const m = new Malha(); FORMAS[t](m); const im = new THREE.InstancedMesh(m.suaviza(30).geo(), mat, l.length); im.castShadow = im.receiveShadow = true; im.frustumCulled = false; im.count = 0; this.im[t] = im; l.forEach((o) => this.matriz(o)); cena.add(im); }
     this.vivos = new Set(); this.jatos = [];
     this.furos = new THREE.InstancedMesh(new THREE.CircleGeometry(0.055, 8), new THREE.MeshBasicMaterial({ color: 0x140e16, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }), 90); this.furos.count = 0; this.iFuro = 0; this.furos.frustumCulled = false; cena.add(this.furos);
   }
   ch(x, z) { return Math.floor(x / 12) * 1000 + Math.floor(z / 12); }
-  matriz(o) { E.set(o.rx, o.a, o.rz, 'YXZ'); M4.compose(P.set(o.x, o.y, o.z), Q.setFromEuler(E), UM); this.im[o.tipo].setMatrixAt(o.i, M4); this.im[o.tipo].instanceMatrix.needsUpdate = true; }
+  matriz(o) { E.set(o.rx, o.a, o.rz, 'YXZ'); M4.compose(P.set(o.x, o.y, o.z), Q.setFromEuler(E), UM); (o.mat ||= new Float32Array(16)).set(M4.elements); this.mexeu = true; }
+  /** Só entram na placa de vídeo os objetos próximos. Refaz a lista quando algo se mexe ou a câmera anda 4 m. */
+  recorta(foco) {
+    if (!this.mexeu && this.rx !== undefined && Math.hypot(foco.x - this.rx, foco.z - this.rz) < 4) return;
+    this.mexeu = false; this.rx = foco.x; this.rz = foco.z;
+    for (const [t, l] of Object.entries(this.porTipo)) { const im = this.im[t], R = t === 'poste' || t === 'guardasol' ? 230 : 110, R2 = R * R; let n = 0; for (const o of l) { const dx = o.x - foco.x, dz = o.z - foco.z; if (dx * dx + dz * dz < R2) im.instanceMatrix.array.set(o.mat, 16 * n++); } im.count = n; im.instanceMatrix.needsUpdate = true; }
+  }
   pertoObj(x, z, fn) { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const o of this.grade.get(this.ch(x + i * 12, z + j * 12)) || []) if (!o.solto) fn(o); }
   /** Pessoa a pé não atravessa objeto pesado. */
   seguraPe(p) { this.pertoObj(p.x, p.z, (o) => { if (o.tipo === 'cone' || o.tipo === 'cadeira') return; const r = FISICA[o.tipo][0] * 0.8 + 0.28, dx = p.x - o.x, dz = p.z - o.z, d = dist(dx, dz); if (d < r) { p.x = o.x + (dx / d) * r; p.z = o.z + (dz / d) * r; } }); }
@@ -131,14 +145,19 @@ export class Efeitos {
     this.part = this.part.filter((p) => { p.t += dt; if (p.t > p.vida) return false; const g = p.d[7]; p.vy += g * dt; const f = Math.exp(-(p.tipo === 'fumo' || p.tipo === 'escuro' || p.tipo === 'poeira' ? 1.8 : 0.4) * dt); p.vx *= f; p.vz *= f; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; if (p.y < 0.05) { p.y = 0.05; p.vy *= -0.3; } return true; });
     this.clarao = Math.max(0, (this.clarao || 0) - dt * 2.2);
   }
+  /** Leque de farol no chão, à frente do carro. */
+  leque(c, k = 1) { if (this.nLeque >= 48) return; const s = Math.sin(c.a), q = Math.cos(c.a), L = 13, x = c.x + s * (c.e.L / 2 + L / 2 - 0.4), z = c.z + q * (c.e.L / 2 + L / 2 - 0.4); E.set(0, c.a, 0, 'YXZ'); M4.compose(P.set(x, c.y + 0.05, z), Q.setFromEuler(E), S3.set(7.5 * k, 1, L)); this.leques.setMatrixAt(this.nLeque++, M4); }
   desenha(foco) {
+    this.recorta(foco);
+    this.leques.count = this.nLeque; this.leques.instanceMatrix.needsUpdate = true; this.nLeque = 0; let np = 0;
     for (const p of this.part) { const k = p.t / p.vida, [, t0, t1, r, g, b, a] = p.d, tam = t0 + (t1 - t0) * k, n = SOMA.has(p.tipo) ? this.luz : this.fumo; n.poe(p.x, p.y, p.z, tam, r, g, b, a * (1 - k) * Math.min(1, k * 8 + 0.2)); }
     if (this.clarao > 0) this.luz.poe(this.cx, this.cy + 1, this.cz, 26 * this.clarao, 2.6, 1.3, 0.5, this.clarao);
-    for (const o of this.porTipo.poste) { if (o.solto) continue; const dx = o.x - foco.x, dz = o.z - foco.z; if (dx * dx + dz * dz > 32000) continue; const s = Math.sin(o.a), c = Math.cos(o.a); this.luz.poe(o.x + s * 1.6, o.y + 6.3, o.z + c * 1.6, 2.6, 1.3, 0.72, 0.34, 0.55); }
+    for (const o of this.porTipo.poste) { if (o.solto) continue; const dx = o.x - foco.x, dz = o.z - foco.z; if (dx * dx + dz * dz > 32000) continue; const s = Math.sin(o.a), c = Math.cos(o.a); this.luz.poe(o.x + s * 1.6, o.y + 6.3, o.z + c * 1.6, 2.6, 1.3, 0.72, 0.34, 0.55); if (np < 160 && dx * dx + dz * dz < 19000) { M4.makeScale(13, 1, 13).setPosition(o.x + s * 2.4, 0.06, o.z + c * 2.4); this.pocas.setMatrixAt(np++, M4); } }
+    this.pocas.count = np; this.pocas.instanceMatrix.needsUpdate = true;
     this.fumo.fecha(); this.luz.fecha();
     if (this.sujo) { this.mg.attributes.position.needsUpdate = this.mg.attributes.al.needsUpdate = true; this.sujo = false; }
   }
   escala(alturaPx, fov) { const e = alturaPx / (2 * Math.tan((fov * Math.PI) / 360)); this.fumo.o.material.uniforms.esc.value = e; this.luz.o.material.uniforms.esc.value = e; }
 }
 const SOMA = new Set(['faisca', 'fogo', 'nitro', 'clarao', 'impacto']);
-const E = new THREE.Euler(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), UM = new THREE.Vector3(1, 1, 1), M4 = new THREE.Matrix4();
+const E = new THREE.Euler(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S3 = new THREE.Vector3(), UM = new THREE.Vector3(1, 1, 1), M4 = new THREE.Matrix4();

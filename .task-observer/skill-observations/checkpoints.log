@@ -291,3 +291,8 @@
 2026-12-23 12:40 [espaco-em-codigo] session-start scan: files=34 parsed=34 principles=0
 2026-12-23 12:51 [espaco-em-codigo] checkpoint: Costa Neon (jogo de mundo aberto) entregue — logged 0035 (single-start pursuit test passed while half of other starts lost the police); extended 0026 (sixth late start after a compaction) and 0028 (use_evidence: short-lived messages in the overlap check); user corrections: none; incidents: police pursuit defect (0035), camera inside a patrol car and overlapping messages fixed as ordinary work
 2026-12-23 13:54 [espaco-em-codigo] checkpoint: Costa Neon hospedado como página privada — none logged; user corrections: none; incidents: single-file build unusable under the page's script policy, found by reading the pages guide before the first publish, so nothing failed
+2026-12-23 14:23 loaded game-ai — 2 open observations
+2026-12-23 14:29 loaded task-observer — 5 open observations
+2026-12-23 14:29 [espaco-em-codigo] session-start scan: files=35 parsed=35 principles=0
+2026-12-23 14:50 loaded task-observer — 5 open observations
+2026-12-23 14:50 [espaco-em-codigo] session-start scan: files=35 parsed=35 principles=0

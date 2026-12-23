@@ -42,7 +42,7 @@ export class Jogador {
     let lugar = null;
     for (const [l, e] of [[-1, 0.75], [1, 0.75], [-1, 1.6], [1, 1.6]]) { const q = this.porta(c, l, e), t = { ...q }; empurrar(t, 0.34, c.y); if (dist(t.x - q.x, t.z - q.z) < 0.25 && !m.frota.lista.some((o) => o !== c && distCarro(o, q.x, q.z) < 0.3)) { lugar = q; break; } }
     if (!lugar) { lugar = { x: c.x - Math.sin(c.a) * (c.e.L / 2 + 0.8), z: c.z - Math.cos(c.a) * (c.e.L / 2 + 0.8) }; empurrar(lugar, 0.34, c.y); }
-    Object.assign(this.p, { x: lugar.x, z: lugar.z, y: alturaChao(lugar.x, lugar.z), a: c.a, vel: 0, vx: 0, vz: 0, vy: 0, chao: true, sentado: 0, visivel: true });
+    Object.assign(this.p, { x: lugar.x, z: lugar.z, y: alturaChao(lugar.x, lugar.z), a: c.a, vel: 0, vx: 0, vz: 0, vy: 0, chao: true, sentado: 0, visivel: true, esc: 1, kx: 0, kz: 0 });
     c.papel = 'largado'; c.motorista = null; Object.assign(c.ctl, NEUTRO, { freioMao: true });
     this.carro = null; this.estado = 'pe'; this.trocou = 0.3; m.som?.porta();
   }
@@ -110,9 +110,9 @@ export class Jogador {
     if (this.querSair) { k.acel = c.vf > 1 ? -1 : 0; k.freioMao = true; k.nitro = false; if (Math.hypot(c.vx, c.vz) < 4.5) { this.sair(); return; } }
     if (!this.carro) return;
     if (i.buzina) m.som?.buzinaJogador(true); else m.som?.buzinaJogador(false);
-    // Corpo sentado: aparece no conversível; nos outros o vidro escuro esconde.
-    const aberto = c.tipo === 'conversivel', S = Math.sin(c.a), Q = Math.cos(c.a);
-    p.visivel = aberto; p.sentado = 1; p.a = c.a; p.vel = 0; p.chao = true; p.x = c.x + Q * 0.36 - S * 0.52; p.z = c.z - S * 0.36 - Q * 0.52; p.y = c.y + 0.46;
+    // Corpo sentado ao volante, visível pelo vidro.
+    const [ax, ay, az, esc] = c.e.assento, S = Math.sin(c.a), Q = Math.cos(c.a);
+    p.visivel = true; p.sentado = 1; p.esc = esc; p.a = c.a; p.rel = 0; p.vel = 0; p.chao = true; p.x = c.x + Q * ax + S * az; p.z = c.z - S * ax + Q * az; p.y = c.y + ay;
     if (c.destruido) { this.sair(true); this.machuca(65, 'explosão'); }
   }
 }

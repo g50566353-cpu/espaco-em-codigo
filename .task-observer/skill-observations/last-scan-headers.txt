@@ -562,7 +562,7 @@ target_file: [".claude/settings.json"]
 siblings_checked: "none — no family registry (skill-observations/skill-families.md absent) and no installed sibling of task-observer; the fix proposed is a project hook, not skill text"
 area: "references/environments.md, Compaction behaviour (the barrier paragraph); the activation block in the project instruction file"
 date: 2026-12-15
-session_context: "Building a new level for a browser platformer, on the first turn after a context compaction"
+session_context: "Building a new level for a browser platformer, on the first turn after a context compaction; Adding weapons, officers on foot and smarter pedestrians to an open-world browser game"
 parked_until:
 resolved:
 resolution:
@@ -574,6 +574,7 @@ use_evidence:
   - 2026-12-21 used — third occurrence on a car video, the scene was written and drafted before the scan ran
   - 2026-12-22 used — fourth occurrence on an app build, the server, the page and the first test run came before the scan
   - 2026-12-22 used — fifth occurrence on the bones video, a file-reading batch and a search batch came before the scan
+  - 2026-12-23 used — sixth occurrence on an open-world game, test edits, a commit and a review came before the scan
 escalated:
 ---
 # 0027-steering-zero-distance-nan.md
@@ -616,6 +617,7 @@ reference:
 commands_verified: "run — a Playwright script read getBoundingClientRect of every visible button and HUD block at 8 landscape sizes (568x320 to 1024x768) in combat and build states and found 63 overlaps; after the layout fix it found 0"
 next_actor:
 use_evidence:
+  - 2026-12-23 used — adding short-lived messages to the overlap check found seven failing screen sizes on a new game
 escalated:
 ---
 # 0029-cores-vivas-fora-do-espaco.md
@@ -735,6 +737,27 @@ siblings_checked: "none — no family registry (skill-observations/skill-familie
 area: "extra.js guidance, order of work before the plan"
 date: 2026-12-22
 session_context: "Modelling a giant prop in code as the main object of a short explainer video"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: none
+next_actor: review
+use_evidence:
+escalated:
+---
+# 0035-single-start-pursuit-test-passed.md
+id: 35
+title: "A pursuit test with one vehicle and one start passed while half of other starts lost the police in fifteen seconds"
+status: open
+type: open-source
+skill: [game-ai]
+proposes_skill: []
+target_file: []
+siblings_checked: "none — no family registry (skill-observations/skill-families.md absent); ai-behavior-trees-utility-ai excluded (assumed), it owns decision runtimes, not chase verification"
+area: "Workflow step 6, Verify with runnable checks"
+date: 2026-12-23
+session_context: "Building police pursuit for an open-world browser game and checking it with a headless robot"
 parked_until:
 resolved:
 resolution:

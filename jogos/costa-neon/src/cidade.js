@@ -1,7 +1,8 @@
 // Malhas da cidade a partir do mapa: ruas, prédios, neon, letreiros, palmeiras e praia.
 import * as THREE from 'three';
 import { Malha, V } from 'jogo/malha.js';
-import { materialGeral, materialFachada, FACHADAS, atlasPlacas, texturaRuido, texturaBrilho } from 'jogo/materiais.js';
+import { materialGeral, materialFachada, FACHADAS, atlasPlacas, texturaRuido, texturaBrilho, materialAsfalto, materialVitrine, somaComNevoa } from 'jogo/materiais.js';
+import { detalhar } from 'jogo/detalhes.js';
 import * as M from 'jogo/mapa.js';
 import { semente } from 'jogo/base.js';
 
@@ -11,14 +12,14 @@ const FOSCO = [0.9, 0, 0], METAL = [0.35, 0.8, 0], LUZ = [0.5, 0, 2.2];
 
 export function criarCidade(cena) {
   const r = semente(7);
-  const geral = materialGeral(), fachadas = Object.fromEntries(Object.keys(FACHADAS).map((k) => [k, materialFachada(k)]));
+  const geral = materialGeral({ cidade: true }), solto = materialGeral(), vitr = materialVitrine(), fachadas = Object.fromEntries(Object.keys(FACHADAS).map((k) => [k, materialFachada(k)]));
   const neon = new THREE.MeshBasicMaterial({ vertexColors: true, color: new THREE.Color(2.6, 2.6, 2.6) });
   const atlas = atlasPlacas(), placas = new THREE.MeshBasicMaterial({ map: atlas.tex, color: new THREE.Color(1.7, 1.7, 1.7) });
-  const brilho = new THREE.MeshBasicMaterial({ vertexColors: true, map: gradiente(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
+  const op = { vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }, brilho = somaComNevoa(new THREE.MeshBasicMaterial({ ...op, map: gradiente() })), poca = somaComNevoa(new THREE.MeshBasicMaterial({ ...op, map: texturaBrilho(), polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }));
   const setores = new Map();
   const S = (x, z) => {
     const k = chave(x, z);
-    if (!setores.has(k)) setores.set(k, { geral: new Malha(), torre: new Malha(), medio: new Malha(), deco: new Malha(), neon: new Malha(), placas: new Malha(), brilho: new Malha() });
+    if (!setores.has(k)) setores.set(k, { geral: new Malha(), torre: new Malha(), medio: new Malha(), deco: new Malha(), neon: new Malha(), placas: new Malha(), brilho: new Malha(), loja: new Malha(), poca: new Malha() });
     return setores.get(k);
   };
 
@@ -26,20 +27,26 @@ export function criarCidade(cena) {
   M.predios.forEach((p) => predio(S(p.x, p.z), p, r, atlas));
   M.enfeites.forEach((e) => enfeite(S(e.x, e.z), e, r));
   for (const q of M.rampas) rampa(S(q.x, q.z), q);
+  // Detalhe miúdo em blocos menores, desenhados só de perto: de longe a textura da fachada já conta a história.
+  const finos = new Map(), F = 64, fino = (x, z) => { const i = Math.floor(x / F), j = Math.floor(z / F), k = `${i},${j}`; if (!finos.has(k)) finos.set(k, { m: new Malha(), x: (i + 0.5) * F, z: (j + 0.5) * F }); return finos.get(k).m; };
+  detalhar((x, z) => { const s = S(x, z); return { geral: fino(x, z), neon: s.neon, placas: s.placas, poca: s.poca }; }, atlas);
   horizonte(cena, fachadas.torre, r);
 
   for (const s of setores.values()) for (const [k, m] of Object.entries(s)) {
     if (m.vazia) continue;
-    const mesh = new THREE.Mesh(m.geo(), k === 'geral' ? geral : k === 'neon' ? neon : k === 'placas' ? placas : k === 'brilho' ? brilho : fachadas[k]);
-    mesh.castShadow = k !== 'neon' && k !== 'brilho' && k !== 'placas';
+    const mesh = new THREE.Mesh(m.geo(), k === 'geral' ? geral : k === 'neon' ? neon : k === 'placas' ? placas : k === 'brilho' ? brilho : k === 'poca' ? poca : k === 'loja' ? vitr : fachadas[k]);
+    mesh.castShadow = !['neon', 'brilho', 'placas', 'poca', 'loja'].includes(k);
     mesh.receiveShadow = mesh.castShadow;
-    if (k === 'brilho') mesh.renderOrder = 3;
+    if (k === 'brilho' || k === 'poca') mesh.renderOrder = 3;
     mesh.matrixAutoUpdate = false;
     cena.add(mesh);
   }
-  palmeiras(cena, geral, r);
-  const sinais = semaforos(cena, geral);
-  return { geral, sinais };
+  const blocos = [...finos.values()].filter((b) => !b.m.vazia).map((b) => { const q = new THREE.Mesh(b.m.geo(), geral); b.m = null; q.matrixAutoUpdate = false; q.receiveShadow = true; cena.add(q); return { q, x: b.x, z: b.z }; });
+  /** Mostra os blocos de detalhe perto da câmera; só os mais próximos fazem sombra. */
+  const perto = (x, z, alcance, sombra) => { for (const b of blocos) { const d = Math.hypot(b.x - x, b.z - z); b.q.visible = d < alcance; b.q.castShadow = d < sombra; } };
+  palmeiras(cena, solto, r);
+  const sinais = semaforos(cena, solto);
+  return { geral, sinais, perto };
 }
 
 function gradiente() {
@@ -52,7 +59,7 @@ function gradiente() {
 function chao(cena, S) {
   // Asfalto: um plano só, com ruído.
   const t = texturaRuido('#1c1626', '#8c8494', 34); t.repeat.set(30, 34);
-  const asf = new THREE.Mesh(new THREE.PlaneGeometry(640, 720).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: t, color: 0xb4a9bd, roughness: 0.6, metalness: 0.05, envMapIntensity: 0.55 }));
+  const asf = new THREE.Mesh(new THREE.PlaneGeometry(640, 720).rotateX(-Math.PI / 2), materialAsfalto(t));
   asf.position.x = -28; asf.receiveShadow = true; cena.add(asf);
 
   const pinta = new Map();
@@ -134,7 +141,7 @@ function predio(s, p, r, atlas) {
   const { x, z, lx, lz, alt, tipo } = p, y = p.base, fx = tipo === 'loja' ? 'deco' : tipo, F = s[fx], uvm = FACHADAS[fx].uvm;
   const branco = new THREE.Color(p.cor).lerp(new THREE.Color(0xffffff), 0.45).getHex(), escuro = new THREE.Color(p.cor).multiplyScalar(0.55).getHex();
   const base = tipo === 'loja' ? 0 : 4;
-  const uo = Math.floor(r() * 8) / 8;
+  const uo = Math.floor(r() * 8) / 8; p.uo = uo;
   if (base) {                                                   // térreo com vitrines
     s.geral.caixa(x, y, z, lx - 0.6, base, lz - 0.6, escuro, FOSCO, { topo: false });
     vitrine(s, x, y, z, lx - 0.6, lz - 0.6, r);
@@ -187,11 +194,23 @@ function vitrine(s, x, y, z, lx, lz, r) {
     for (let k = 0; k < n; k++) {
       const a = (k - (n - 1) / 2) * 4.2;
       if (k === n >> 1) g.caixa(a, 0, D / 2 + 0.02, 1.8, 2.6, 0.08, 0x3a2438, [0.3, 0.2, 0], {});
-      else g.caixa(a, 0.55, D / 2 + 0.02, 3.4, 2.1, 0.08, r() < 0.7 ? c : 0x4a4668, r() < 0.7 ? VID : [0.1, 0.5, 0.05]);
+      else { r(); r(); const Z = D / 2 + 0.05; s.loja.em(x, y, z, ang).quad(V(a - 1.7, 0.55, Z), V(a + 1.7, 0.55, Z), V(a + 1.7, 2.65, Z), V(a - 1.7, 2.65, Z), c, VID, [[0, 0], [3.4, 0], [3.4, 2.1], [0, 2.1]]); s.loja.solta(); for (const [mx, my, lx2, ly2] of [[a, 0.49, 3.6, 0.08], [a, 2.63, 3.6, 0.08], [a - 1.74, 0.49, 0.09, 2.2], [a + 1.74, 0.49, 0.09, 2.2], [a, 0.55, 0.04, 2.1]]) g.caixa(mx, my, D / 2 + 0.05, lx2, ly2, 0.1, 0x2a2436, METAL, { baixo: true }); }
     }
     if (n > 1) g.caixa(0, 2.85, D / 2 + 0.55, Math.min(L - 1, n * 4.2), 0.16, 1.2, r.um([0xff6f91, 0x35c6c0, 0xffb347, 0xf5f0ff, 0x8f6be8]), FOSCO, { baixo: true });
   }
   s.geral.solta();
+}
+
+/** Arbusto: gomos redondos cobertos de folhas soltas e flores. A normal sai do centro, para o volume ler como um só. */
+function arbusto(g, x, y, z, q, flor) {
+  const s = semente(Math.floor(x * 31 + z * 17) + 9000), n0 = g.p.length, FO = [0.75, 0, 0], VD = [0x3d8a55, 0x2f7a49, 0x4c9c5c];
+  for (let k = 0; k < 4; k++) { const a = k * 1.9 + s() * 0.8, d = k ? q * 0.5 : 0, R = q * (k ? s.entre(0.5, 0.68) : 0.85); g.bola(x + Math.sin(a) * d, y + R * 0.72, z + Math.cos(a) * d, R, R * 0.88, R, s.um(VD), FO, 8, 5); }
+  for (let k = 0; k < 90; k++) {
+    const a = s() * 6.283, t = s.entre(0.05, 1.45), R = q * s.entre(0.9, 1.08), d = V(Math.sin(a) * Math.cos(t), Math.sin(t), Math.cos(a) * Math.cos(t)), c = V(x + d.x * R, y + 0.1 + d.y * R * 1.05, z + d.z * R), u = V(d.z, 0.3, -d.x).normalize().multiplyScalar(0.09), w = d.clone().multiplyScalar(0.05).add(V(0, 0.1, 0)), f = flor !== 0x4fa566 && k % 4 === 0;
+    if (f) { g.bola(c.x, c.y, c.z, 0.06, 0.06, 0.06, flor, FO, 5, 3); continue; }
+    const A = c.clone().sub(u), B = c.clone().add(u), C = c.clone().add(w), cor = s.um([0x4fa566, 0x5fb573, 0x35854f]); g.tri(A, B, C, cor, FO); g.tri(B, A, C, cor, FO);
+  }
+  for (let i = n0; i < g.p.length; i += 3) { const v = V(g.p[i] - x, (g.p[i + 1] - y) * 1.1 + 0.25, g.p[i + 2] - z).normalize(); g.n[i] = v.x; g.n[i + 1] = v.y; g.n[i + 2] = v.z; }
 }
 
 function enfeite(s, e, r) {
@@ -202,7 +221,7 @@ function enfeite(s, e, r) {
     g.solta();
     for (let k = 0; k < 26; k++) {
       const a = r() * 6.28, R = r.entre(14, 29), X = x + Math.cos(a) * R, Zz = z + Math.sin(a) * R; if (Math.abs(X - x) < 4 || Math.abs(Zz - z) < 4) continue;
-      const q = r.entre(0.5, 1.1); g.cilindro(X, y, Zz, q * 0.8, q, q * 0.8, 0x3d8a55, FOSCO, 7); g.cilindro(X, y + q * 0.8, Zz, q, 0.2, q * 0.6, r.um([0xff6fa8, 0x4fa566, 0xffa95c]), FOSCO, 7);
+      const q = r.entre(0.5, 1.1); arbusto(g, X, y, Zz, q, r.um([0xff6fa8, 0x4fa566, 0xffa95c]));
     }
   } else if (e.tipo === 'fonte') {
     g.cilindro(x, y, z, 4.6, 4.4, 0.9, 0xf2dcd8, FOSCO, 24); g.cilindro(x, y + 0.9, z, 4, 4, 0.03, 0x35c9d6, [0.08, 0.2, 0.55], 24);

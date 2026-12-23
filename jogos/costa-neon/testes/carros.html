@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>Prova de carros</title><style>body{margin:0;background:#8a7a9a}canvas{display:block}</style><canvas id="c"></canvas>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js", "jogo/": "../src/" } }</script>
+<script type="module">
+// Bancada: todos os modelos de carro fora do jogo, para conferir a forma.
+import * as THREE from 'three'; import { Frota } from 'jogo/veiculos.js'; import { CORES } from 'jogo/carros_modelo.js'; import { materialGeral } from 'jogo/materiais.js'; import { criarCeu } from 'jogo/ceu_mar.js';
+const r = new THREE.WebGLRenderer({ canvas: document.querySelector('#c'), antialias: true, preserveDrawingBuffer: true }), W = innerWidth, H = innerHeight; r.setSize(W, H); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.9; r.shadowMap.enabled = true;
+const cena = new THREE.Scene(), q = new URLSearchParams(location.search), a = +(q.get('a') || 0.6), cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 400); criarCeu(r, cena); const sol = new THREE.DirectionalLight(0xffe0c0, 3); sol.position.set(6, 9, 12); sol.castShadow = true; Object.assign(sol.shadow.camera, { left: -14, right: 14, top: 10, bottom: -10 }); sol.shadow.mapSize.set(2048, 2048); sol.shadow.normalBias = 0.03; cena.add(sol, new THREE.HemisphereLight(0xc8c0ff, 0xff9f96, 1.1));
+const chao = new THREE.Mesh(new THREE.PlaneGeometry(80, 80).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x8a7f92 })); chao.receiveShadow = true; cena.add(chao);
+const f = new Frota(cena, materialGeral(), {}), l = (q.get('t') || 'sedan,taxi,policia,esportivo,conversivel,picape,van').split(','), n = l.length;
+l.forEach((t, i) => { const lin = n > 4 ? Math.floor(i / 4) : 0, col = n > 4 ? i % 4 : i, c = f.criar(t, (col - (Math.min(n, 4) - 1) / 2) * 5, 0, a, 'parado', CORES[t][+(q.get('c') || 0) % CORES[t].length]); c.y = 0; c.x += lin * 2.4; c.z = 3 - lin * 6; c.dir = 0.5; });
+f.desenha(q.get('longe') ? 999 : 0, 0); const D = +(q.get('d') || 21); cam.position.set(0, D * 0.27, D); cam.lookAt(0, 0.5, 0); r.render(cena, cam); window.pronto = { ch: r.info.render.calls, tri: r.info.render.triangles };
+</script>
