@@ -296,3 +296,4 @@
 2026-12-23 14:29 [espaco-em-codigo] session-start scan: files=35 parsed=35 principles=0
 2026-12-23 14:50 loaded task-observer — 5 open observations
 2026-12-23 14:50 [espaco-em-codigo] session-start scan: files=35 parsed=35 principles=0
+2026-12-23 16:15 [espaco-em-codigo] checkpoint Costa Neon 2: 0026 extended (8th occurrence, protocol late after compaction); 0036 reinforcements spawn at hidden player; 0037 headless pointer lock event storm. No user correction this session. Incidents not logged: touch weapon panel overlap (repeat of 0028, caught by the widened test), quality steps stuck at level 0 (project tuning), empty test sample (project test setup).
