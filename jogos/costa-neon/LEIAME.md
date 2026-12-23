@@ -21,8 +21,11 @@ Precisa de um navegador atual com WebGL 2. Só o Chromium (base do Chrome e do E
 | Shift | correr | nitro |
 | Espaço | pular | freio de mão (drift) |
 | Mouse | girar a câmera | olhar em volta |
+| Clique esquerdo ou J | socar, bater ou atirar | atirar (pistola ou submetralhadora) |
+| Clique direito ou K | mirar; de mãos vazias, defender | |
+| 1 a 5, Q ou roda do mouse | trocar de arma | |
 | E ou F | entrar no carro | sair |
-| R | | trocar ou desligar a rádio |
+| R | recarregar | trocar ou desligar a rádio |
 | H | | buzina |
 | ESC ou P | pausa | pausa |
 
@@ -33,6 +36,9 @@ No celular aparecem botões na tela, com o aparelho deitado.
 - **Missões:** 6, duas de cada tipo. Corrida por pontos (C), fuga da polícia (F) e entrega de carro sem bater (E). Entre no feixe de luz para começar.
 - **Dinheiro:** missões, drifts com mais de 0,9 s e saltos com mais de 0,75 s no ar. Fica salvo no navegador.
 - **Procurado:** bater em viatura, atropelar, derrubar objetos, roubar carro na frente da polícia e passar de 108 km/h perto dela. Fique 7 segundos fora da vista para começar a perder estrelas.
+- **Armas:** punhos, taco, pistola, submetralhadora e escopeta. Ficam espalhadas pela cidade, com munição, colete e curativo, e aparecem no minimapa. Um tiro ou uma briga à vista de alguém chama a polícia.
+- **Polícia a pé:** os policiais descem da viatura, cercam, dão voz de prisão e, com 3 estrelas ou se você estiver atirando, trocam tiros usando a viatura como proteção. Voltam para o carro quando você foge.
+- **Pedestres:** cada um tem um jeito (medroso, curioso, cidadão ou valente). Eles conversam, sentam, atravessam no sinal, fogem, se rendem, filmam, ligam para a polícia ou revidam.
 - **Preso ou apagado:** você volta na delegacia ou no hospital e perde 10% do dinheiro (no mínimo $150 ou $100, se tiver).
 
 ## Código
@@ -40,7 +46,9 @@ No celular aparecem botões na tela, com o aparelho deitado.
 | Arquivo | Papel |
 |---|---|
 | `src/mapa.js` | ruas, prédios, colisores, chão, linha de visão e rotas, sem Three.js |
-| `src/cidade.js`, `malha.js`, `materiais.js`, `ceu_mar.js`, `pos.js` | visual da cidade, céu, mar e acabamento da imagem |
+| `src/combate.js`, `armas_modelo.js` | armas, socos, mira, dano e itens |
+| `src/corpo.js`, `pedestres.js`, `guardas.js` | modelo e poses das pessoas, comportamento dos pedestres e dos policiais a pé |
+| `src/cidade.js`, `detalhes.js`, `malha.js`, `materiais.js`, `ceu_mar.js`, `pos.js` | visual da cidade, céu, mar e acabamento da imagem |
 | `src/veiculos.js`, `carros_modelo.js` | física arcade única para todos os carros, e os modelos |
 | `src/transito.js`, `policia.js`, `pessoas.js` | trânsito, perseguição e pedestres |
 | `src/jogador.js`, `camera.js`, `entrada.js` | jogador, câmera, teclado, mouse e toque |
@@ -58,12 +66,12 @@ node ferramentas/montar.mjs
 Um robô joga pelas mesmas intenções do jogador. Precisa do Playwright com Chromium. Nas missões ele tem até três tentativas, porque o trânsito e a polícia mudam a cada partida; as derrotas aparecem no resultado. Para testar outra taxa de quadros, use `HZ=144` ou `HZ=40` antes do comando.
 
 ```bash
-for t in transito policia missoes1 missoes2 missoes3 missoes4 bordas tela arquivo; do node testes/robo.cjs $t; done
+for t in transito policia combate guardas npc missoes1 missoes2 missoes3 missoes4 bordas tela arquivo; do node testes/robo.cjs $t; done
 ```
 
 ## Desempenho
 
-O jogo mede o tempo de cada quadro e baixa sozinho a resolução, as sombras e o brilho quando a média passa de 21 ms. Se baixar não ajudar, ele devolve a imagem boa; se a média melhorar por 20 segundos, tenta subir de novo. Nos testes, a cena típica teve de 150 a 190 chamadas de desenho e cerca de 650 mil triângulos, já com as sombras, e a simulação custou menos de 1 ms por passo. A taxa de quadros em placa de vídeo real não foi medida.
+O jogo mede o tempo de cada quadro e baixa sozinho a resolução, as sombras e o brilho quando a média passa de 21 ms. Se dois degraus seguidos não ajudarem, ele devolve a imagem boa; se a média melhorar por 20 segundos, tenta subir de novo. Nos testes, a cena típica teve de 200 a 250 chamadas de desenho e de 700 a 900 mil triângulos, já com as sombras, e a simulação custou menos de 1 ms por passo. A imagem no nível mais alto custa quase o dobro da primeira versão (medido por software, sem placa de vídeo); o nível 3 custa quase o mesmo que ela. A taxa de quadros em placa de vídeo real não foi medida.
 
 ## Licença de terceiros
 

@@ -73,7 +73,8 @@ export class Policia {
       n++;
     }
     const naFrente = (x, z, d) => d < 150 && (v < 8 || ((x - a.x) * a.vx + (z - a.z) * a.vz) / (d * v) > 0.2);
-    if (n < FROTA[this.estrelas] && (quente || n < 2)) { const c = m.transito.nascer('policia', 75, naFrente, 40) || m.transito.nascer('policia', 75); if (c) this.recruta(c); }
+    // Reforço nasce em volta do jogador; se ele está escondido a pé, seria entregar o esconderijo.
+    if (n < FROTA[this.estrelas] && (quente || (n < 2 && m.jogador.carro))) { const c = m.transito.nascer('policia', 75, naFrente, 40) || m.transito.nascer('policia', 75); if (c) this.recruta(c); }
   }
   recruta(c) { c.papel = 'perseguicao'; c.motorista = 'npc'; c.vejo = 0; c.ve = false; c.longe = 0; c.travado = 0; c.re = 0; c.rt = 0; c.lado = acaso(-1, 1); }
 

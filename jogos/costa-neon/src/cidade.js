@@ -20,7 +20,7 @@ export function criarCidade(cena) {
   const S = (x, z) => {
     const k = chave(x, z);
     if (!setores.has(k)) setores.set(k, { geral: new Malha(), torre: new Malha(), medio: new Malha(), deco: new Malha(), neon: new Malha(), placas: new Malha(), brilho: new Malha(), loja: new Malha(), poca: new Malha() });
-    return setores.get(k);
+    const s = setores.get(k); for (const m of Object.values(s)) m.compacta(); return s;
   };
 
   chao(cena, S);
@@ -28,7 +28,7 @@ export function criarCidade(cena) {
   M.enfeites.forEach((e) => enfeite(S(e.x, e.z), e, r));
   for (const q of M.rampas) rampa(S(q.x, q.z), q);
   // Detalhe miúdo em blocos menores, desenhados só de perto: de longe a textura da fachada já conta a história.
-  const finos = new Map(), F = 64, fino = (x, z) => { const i = Math.floor(x / F), j = Math.floor(z / F), k = `${i},${j}`; if (!finos.has(k)) finos.set(k, { m: new Malha(), x: (i + 0.5) * F, z: (j + 0.5) * F }); return finos.get(k).m; };
+  const finos = new Map(), F = 64, fino = (x, z) => { const i = Math.floor(x / F), j = Math.floor(z / F), k = `${i},${j}`; if (!finos.has(k)) finos.set(k, { m: new Malha(), x: (i + 0.5) * F, z: (j + 0.5) * F }); return finos.get(k).m.compacta(); };
   detalhar((x, z) => { const s = S(x, z); return { geral: fino(x, z), neon: s.neon, placas: s.placas, poca: s.poca }; }, atlas);
   horizonte(cena, fachadas.torre, r);
 
@@ -40,12 +40,14 @@ export function criarCidade(cena) {
     if (k === 'brilho' || k === 'poca') mesh.renderOrder = 3;
     mesh.matrixAutoUpdate = false;
     cena.add(mesh);
+    m.p = m.n = m.c = m.u = m.m = null;
   }
   const blocos = [...finos.values()].filter((b) => !b.m.vazia).map((b) => { const q = new THREE.Mesh(b.m.geo(), geral); b.m = null; q.matrixAutoUpdate = false; q.receiveShadow = true; cena.add(q); return { q, x: b.x, z: b.z }; });
   /** Mostra os blocos de detalhe perto da câmera; só os mais próximos fazem sombra. */
   const perto = (x, z, alcance, sombra) => { for (const b of blocos) { const d = Math.hypot(b.x - x, b.z - z); b.q.visible = d < alcance; b.q.castShadow = d < sombra; } };
   palmeiras(cena, solto, r);
   const sinais = semaforos(cena, solto);
+  setores.clear(); finos.clear();   // as listas de construção somam mais de 100 MB; o que fica é a malha pronta
   return { geral, sinais, perto };
 }
 

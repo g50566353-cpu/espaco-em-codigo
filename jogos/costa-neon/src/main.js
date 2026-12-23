@@ -147,7 +147,7 @@ function ocupantes() {
 const QS = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(SOL_LUZ, new THREE.Vector3(), new THREE.Vector3(0, 1, 0))), QI = QS.clone().invert(), AL = new THREE.Vector3();
 
 // ---------- tamanho e qualidade automática ----------
-const NIVEIS = [{ px: 1.5, sombra: 2048, brilho: true, am: 4, ao: true, raios: true, fino: 150 }, { px: 1.15, sombra: 2048, brilho: true, am: 4, ao: true, raios: true, fino: 130 }, { px: 1, sombra: 1024, brilho: true, am: 0, raios: true, fino: 105 }, { px: 0.8, sombra: 1024, brilho: false, am: 0, fino: 85 }, { px: 0.62, sombra: 1024, brilho: false, am: 0, fino: 70 }];
+const NIVEIS = [{ px: 1.5, sombra: 2048, brilho: true, am: 4, ao: true, raios: true, fino: 150 }, { px: 1.15, sombra: 2048, brilho: true, am: 2, raios: true, fino: 125 }, { px: 1, sombra: 1024, brilho: true, am: 0, raios: true, fino: 105 }, { px: 0.8, sombra: 1024, brilho: false, am: 0, fino: 85 }, { px: 0.62, sombra: 1024, brilho: false, am: 0, fino: 70 }];
 let nivel = TOQUE ? 2 : 0;
 function ajusta() {
   const n = NIVEIS[nivel], w = innerWidth, h = innerHeight; renderer.setPixelRatio(n.px < 1 ? n.px : Math.min(devicePixelRatio || 1, n.px));
@@ -156,17 +156,20 @@ function ajusta() {
   cam3.aspect = w / h; cam3.updateProjectionMatrix(); m.efeitos.escala(b.y, 62); document.body.classList.toggle('empe', TOQUE && h > w);
 }
 addEventListener('resize', () => { ajusta(); if (estado === 'pausa') desenha(); });
-let soma = 0, conta = 0, aquece = 3, antesQ = 0, folga = 0, subiu = 0, fixo = false;
+let tentou = 0, soma = 0, conta = 0, aquece = 3, antesQ = 0, folga = 0, subiu = 0, fixo = false;
 /**
  * Qualidade automática, medida em janelas de 2 s. Baixa um nível quando a média passa de 21 ms.
- * Se baixar não ajudou (tela travada em 30 quadros, por exemplo), devolve a imagem boa e para de mexer.
+ * Se dois degraus seguidos não ajudaram (tela travada em 30 quadros, por exemplo), devolve a imagem boa e para de mexer.
  * Depois de 20 s estáveis tenta subir de novo, no máximo duas vezes.
  */
 function mede(dt) {
   if (aquece > 0) { aquece -= dt; return; }
   soma += dt; conta++; if (soma < 2 || fixo) return;
   const med = soma / conta; soma = conta = 0;
-  if (antesQ) { const ganhou = med < antesQ * 0.9; antesQ = 0; if (!ganhou && med > 0.021) { nivel--; fixo = true; ajusta(); return; } }
+  if (antesQ) {
+    if (med >= antesQ * 0.9 && med > 0.021) { if (++tentou < 2 && nivel < NIVEIS.length - 1) { nivel++; aquece = 0.6; } else { nivel -= tentou; fixo = true; } ajusta(); return; }
+    antesQ = tentou = 0;
+  }
   if (med > 0.021 && nivel < NIVEIS.length - 1) { antesQ = med; nivel++; folga = 0; aquece = 0.6; ajusta(); }
   else if (med < 0.0176 && nivel > (TOQUE ? 2 : 0) && subiu < 2 && ++folga >= 10) { nivel--; subiu++; folga = 0; aquece = 0.6; ajusta(); }
 }
@@ -198,5 +201,5 @@ function quadro(agora) {
 // Porta para os testes: simula sem desenhar e lê o estado.
 // Cada unidade vale 1/60 s; window.DT muda o tamanho do passo sem mudar o tempo simulado.
 let sobra = 0, pend = {};
-window.__jogo = { m, passo: (n, i = {}) => { const dt = window.DT || 1 / 60; for (let k = 0; k < n; k++) { const q = { ...PARADO, ...(typeof i === 'function' ? i(k) : i) }; for (const u in UNICAS) { if (q[u] !== UNICAS[u]) pend[u] = q[u]; q[u] = pend[u] ?? UNICAS[u]; } sobra += 1 / 60; while (sobra >= dt - 1e-9) { sobra -= dt; passo(dt, q); m.camera.passo(m.jogador, q, dt); Object.assign(q, UNICAS); pend = {}; } } }, mede, ajuste: () => ({ nivel, fixo }), desenha: () => { m.hud.passo(0.016); desenha(); }, info: () => ({ ...renderer.info.render }), estado: () => estado, jogar, pausar, nivel: () => nivel, congela: () => { quadroAtivo = false; }, NEUTRO, alturaChao };
+window.__jogo = { m, passo: (n, i = {}) => { const dt = window.DT || 1 / 60; for (let k = 0; k < n; k++) { const q = { ...PARADO, ...(typeof i === 'function' ? i(k) : i) }; for (const u in UNICAS) { if (q[u] !== UNICAS[u]) pend[u] = q[u]; q[u] = pend[u] ?? UNICAS[u]; } sobra += 1 / 60; while (sobra >= dt - 1e-9) { sobra -= dt; passo(dt, q); m.camera.passo(m.jogador, q, dt); Object.assign(q, UNICAS); pend = {}; } } }, mede, ajuste: () => ({ nivel, fixo }), desenha: () => { m.hud.passo(0.016); desenha(); }, info: () => ({ ...renderer.info.render }), estado: () => estado, jogar, pausar, nivel: (n) => { if (n >= 0) { nivel = n; ajusta(); } return nivel; }, congela: () => { quadroAtivo = false; }, NEUTRO, alturaChao };
 desenha(); $('#carrega').hidden = true; mudar('menu'); $('#total').textContent = m.jogador.dinheiro ? `Guardado: $${m.jogador.dinheiro.toLocaleString('pt-BR')}` : ''; $('#jogar').focus(); requestAnimationFrame((t) => { antes = t; quadro(t); });

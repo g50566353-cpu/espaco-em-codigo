@@ -102,11 +102,22 @@ export class Malha {
     this.n = novo;
     return this;
   }
-  get vazia() { return !this.p.length; }
+  get vazia() { return !this.p.length && !this.feitos; }
+  /** Guarda o que já foi montado em vetores compactos (um terço da memória). Só entre uma peça e outra, em malhas grandes. */
+  compacta(min = 12000) {
+    if (this.p.length < min) return this;
+    this.feitos ||= []; this.feitos.push([this.p, this.n, this.c, this.u, this.m].map((l) => new Float32Array(l)));
+    this.p = []; this.n = []; this.c = []; this.u = []; this.m = []; return this;
+  }
   geo() {
-    const g = new THREE.BufferGeometry(), f = (l, t) => new THREE.Float32BufferAttribute(l, t);
-    g.setAttribute('position', f(this.p, 3)); g.setAttribute('normal', f(this.n, 3)); g.setAttribute('color', f(this.c, 3));
-    g.setAttribute('uv', f(this.u, 2)); g.setAttribute('aMat', f(this.m, 3));
+    const g = new THREE.BufferGeometry(), L = ['p', 'n', 'c', 'u', 'm'];
+    if (this.feitos) this.compacta(1);
+    L.forEach((k, i) => {
+      let l = this[k];
+      if (this.feitos) { l = new Float32Array(this.feitos.reduce((s, b) => s + b[i].length, 0)); let o = 0; for (const b of this.feitos) { l.set(b[i], o); o += b[i].length; b[i] = null; } } else l = new Float32Array(l);
+      g.setAttribute(['position', 'normal', 'color', 'uv', 'aMat'][i], new THREE.BufferAttribute(l, k === 'u' ? 2 : 3));
+    });
+    this.feitos &&= null;
     g.computeBoundingSphere();
     return g;
   }

@@ -129,6 +129,9 @@ export class Transito {
       if (!visto && (d > 235 || (lixo && d > 45) || (c.papel === 'largado' && d > 130))) { if (lixo) this.reciclados++; if (c.vaga) c.vaga.c = null; frota.remover(c); continue; }
       if (c.papel === 'transito') c.tipo === 'policia' ? pat++ : n++; else if (c.papel === 'parado') est++;
     }
+    // Carros largados não se acumulam: passou de 16, sai o mais longe que ninguém está vendo; passou de 22, sai o mais longe.
+    const larg = frota.lista.filter((c) => c.papel === 'largado' && !c.missao && c !== this.m.jogador.carro).map((c) => ({ c, d: dist(c.x - foco.x, c.z - foco.z) })).sort((a, b) => b.d - a.d);
+    if (larg.length > 16) { const q = larg.find((o) => o.d > 30 && !this.m.visivel(o.c.x, o.c.z, 170)) || (larg.length > 22 ? larg[0] : null); if (q) { if (q.c.vaga) q.c.vaga.c = null; frota.remover(q.c); } }
     if (n < this.alvo) this.nascer(sorteia(['sedan', 'sedan', 'sedan', 'taxi', 'conversivel', 'picape', 'van', 'esportivo']), n < this.alvo * 0.5 ? 45 : 90);
     // Sempre há patrulha rodando, mesmo sem estrelas.
     if (pat < 2 && !this.m.policia.estrelas) this.nascer('policia', 70);
