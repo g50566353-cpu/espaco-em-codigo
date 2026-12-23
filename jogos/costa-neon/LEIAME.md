@@ -1,0 +1,70 @@
+# Costa Neon
+
+Protótipo jogável de mundo aberto em 3D, no navegador. Cidade litorânea fictícia (Baía Coral) ao pôr do sol, com neon, praia, trânsito, polícia e missões. Nome, mapa, carros, letreiros e músicas são originais.
+
+## Abrir
+
+- **Mais fácil:** dê dois cliques em `COSTA-NEON.html`. É um arquivo só, funciona sem internet e sem instalar nada.
+- **Para mexer no código:** sirva esta pasta por HTTP e abra `index.html`.
+
+  ```bash
+  python3 -m http.server 8000
+  ```
+
+Precisa de um navegador atual com WebGL 2 (Chrome, Edge, Firefox ou Safari 16.4 em diante).
+
+## Controles
+
+| | A pé | No carro |
+|---|---|---|
+| W A S D ou setas | andar | acelerar, ré e virar |
+| Shift | correr | nitro |
+| Espaço | pular | freio de mão (drift) |
+| Mouse | girar a câmera | olhar em volta |
+| E ou F | entrar no carro | sair |
+| R | | trocar ou desligar a rádio |
+| H | | buzina |
+| ESC ou P | pausa | pausa |
+
+No celular aparecem botões na tela, com o aparelho deitado.
+
+## O que tem
+
+- **Missões:** 6, duas de cada tipo. Corrida por pontos (C), fuga da polícia (F) e entrega de carro sem bater (E). Entre no feixe de luz para começar.
+- **Dinheiro:** missões, drifts com mais de 0,9 s e saltos com mais de 0,75 s no ar. Fica salvo no navegador.
+- **Procurado:** bater em viatura, atropelar, derrubar objetos, roubar carro na frente da polícia e passar de 108 km/h perto dela. Fique 7 segundos fora da vista para começar a perder estrelas.
+- **Preso ou apagado:** você volta na delegacia ou no hospital e perde 10% do dinheiro (no mínimo $150 ou $100, se tiver).
+
+## Código
+
+| Arquivo | Papel |
+|---|---|
+| `src/mapa.js` | ruas, prédios, colisores, chão, linha de visão e rotas, sem Three.js |
+| `src/cidade.js`, `malha.js`, `materiais.js`, `ceu_mar.js`, `pos.js` | visual da cidade, céu, mar e acabamento da imagem |
+| `src/veiculos.js`, `carros_modelo.js` | física arcade única para todos os carros, e os modelos |
+| `src/transito.js`, `policia.js`, `pessoas.js` | trânsito, perseguição e pedestres |
+| `src/jogador.js`, `camera.js`, `entrada.js` | jogador, câmera, teclado, mouse e toque |
+| `src/missoes.js`, `hud.js`, `audio.js`, `efeitos.js` | missões, painel, som e partículas |
+| `src/main.js` | junta tudo, menu, pausa e qualidade automática |
+
+Os módulos se importam pelo nome `jogo/arquivo.js`. Depois de mudar algo, monte o arquivo único de novo:
+
+```bash
+node ferramentas/montar.mjs
+```
+
+## Testes
+
+Um robô joga pelas mesmas intenções do jogador. Precisa do Playwright com Chromium.
+
+```bash
+for t in transito policia missoes1 missoes2 missoes3 missoes4 bordas tela arquivo; do node testes/robo.cjs $t; done
+```
+
+## Desempenho
+
+O jogo mede o tempo de cada quadro e baixa sozinho a resolução, as sombras e o brilho quando a média passa de 21 ms. Nos testes, a cena típica teve de 150 a 190 chamadas de desenho e cerca de 650 mil triângulos, já com as sombras, e a simulação custou menos de 1 ms por passo. A taxa de quadros em placa de vídeo real não foi medida.
+
+## Licença de terceiros
+
+Three.js r160, licença MIT (`lib/THREE_LICENSE`).

@@ -1,0 +1,109 @@
+// Missões (corrida, fuga, entrega), marcadores de luz no chão e dinheiro por manobra.
+import * as THREE from 'three';
+import { alturaChao } from 'jogo/mapa.js';
+import { dist } from 'jogo/base.js';
+import { NEUTRO } from 'jogo/veiculos.js';
+
+export const MISSOES = [
+  { id: 'c1', tipo: 'corrida', nome: 'Volta da Orla', x: 286.5, z: 38, premio: 1500, pontos: [[270, -45], [270, -225], [90, -225], [90, -45], [180, -45], [180, 135], [270, 135], [270, 45]] },
+  { id: 'c2', tipo: 'corrida', nome: 'Circuito do Centro', x: -225, z: 23, premio: 2500, pontos: [[-180, -45], [-180, -225], [-90, -225], [-90, -45], [0, -45], [0, -135], [90, -135], [90, 45], [-90, 45], [-90, 135], [-270, 135], [-270, -45]] },
+  { id: 'f1', tipo: 'fuga', nome: 'Saída Quente', x: -45, z: 203, premio: 2000, estrelas: 2, fim: [-122, -255] },
+  { id: 'f2', tipo: 'fuga', nome: 'Noite no Porto', x: 45, z: -247, premio: 3500, estrelas: 3, fim: [-212, 193] },
+  { id: 'e1', tipo: 'entrega', nome: 'Encomenda Falena', x: 57, z: -78, premio: 2200, carro: [62, -98, 0], cor: 0xffd21a, fim: [-225, -22], folga: 24 },
+  { id: 'e2', tipo: 'entrega', nome: 'Carro do Colecionador', x: 147, z: 102, premio: 3200, carro: [152, 84, 0], cor: 0x7b2bff, fim: [286.5, -285], folga: 14 },
+];
+const CORES = { corrida: 0x19f0ff, fuga: 0xff3b5c, entrega: 0xffc23a, fim: 0x4dff9a };
+export const ROTULO = { corrida: 'Corrida', fuga: 'Fuga', entrega: 'Entrega' };
+const R = 3.4;
+
+export class Missoes {
+  constructor(cena, m) {
+    this.m = m; this.ativa = null; this.feitas = {}; this.pausa = 0; this.marcas = MISSOES.map((q) => this.feixe(cena, CORES[q.tipo], q.x, q.z)); this.alvo = this.feixe(cena, CORES.fim, 0, 0, 1.6); this.alvo.visible = false; this.prox = this.feixe(cena, CORES.corrida, 0, 0, 1.2); this.prox.visible = false;
+    this.drift = 0; this.tDrift = 0;
+  }
+  feixe(cena, cor, x, z, e = 1) {
+    const g = new THREE.Group(), geo = new THREE.CylinderGeometry(R * 0.92, R * 0.92, 1, 28, 1, true); geo.translate(0, 0.5, 0);
+    const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { c: { value: new THREE.Color(cor) }, t: { value: 0 } }, vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }', fragmentShader: 'varying vec2 u; uniform vec3 c; uniform float t; void main(){ float f = pow(1.0-u.y,1.7); float r = 0.72+0.28*sin(u.y*46.0-t*5.0); gl_FragColor = vec4(c*f*r, f*0.55); }' });
+    const cil = new THREE.Mesh(geo, mat); cil.scale.y = 17; const aro = new THREE.Mesh(new THREE.TorusGeometry(R, 0.09, 6, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: new THREE.Color(cor).multiplyScalar(2.4) }));
+    aro.position.y = 0.12; g.add(cil, aro); g.scale.set(e, 1, e); g.userData.mat = mat; g.renderOrder = 7; this.poe(g, x, z); cena.add(g); return g;
+  }
+  poe(g, x, z) { g.position.set(x, alturaChao(x, z), z); }
+
+  perto() { const J = this.m.jogador; return MISSOES.find((q) => dist(q.x - J.x, q.z - J.z) < R + 0.4) || null; }
+  comeca(q) {
+    const m = this.m, J = m.jogador;
+    if (q.tipo === 'corrida' && !J.carro) { m.hud.dica('Volte com um carro para correr'); return; }
+    if (m.policia.estrelas && q.tipo !== 'fuga') { m.hud.dica('Despiste a polícia antes'); return; }
+    const a = (this.ativa = { q, k: 0, t: 0, fora: 0 });
+    m.hud.titulo(q.nome, ROTULO[q.tipo]); m.som?.missao();
+    if (q.tipo === 'corrida') { let L = 0, p = [q.x, q.z]; for (const c of q.pontos) { L += Math.abs(c[0] - p[0]) + Math.abs(c[1] - p[1]); p = c; } a.limite = Math.round(L / 19 + 10); a.espera = 3; a.carro = J.carro; }
+    else if (q.tipo === 'fuga') { m.policia.define(q.estrelas); a.limite = 240; }
+    else {
+      for (const c of [...m.frota.lista]) if (c !== J.carro && dist(c.x - q.carro[0], c.z - q.carro[1]) < 6) m.frota.remover(c);
+      a.carro = m.frota.criar('esportivo', q.carro[0], q.carro[1], q.carro[2], 'parado', q.cor); a.carro.missao = true; a.carro.blindagem = 0.8;
+      a.limite = Math.round((Math.abs(q.fim[0] - q.carro[0]) + Math.abs(q.fim[1] - q.carro[1])) / 15 + q.folga + 18);
+    }
+  }
+  /** Destino atual, para o minimapa e a rota. */
+  destino() {
+    const a = this.ativa; if (!a) return null; const q = a.q;
+    if (q.tipo === 'corrida') return { x: q.pontos[a.k][0], z: q.pontos[a.k][1] };
+    if (q.tipo === 'entrega' && this.m.jogador.carro !== a.carro) return { x: a.carro.x, z: a.carro.z };
+    return { x: q.fim[0], z: q.fim[1] };
+  }
+  encerra() {
+    const a = this.ativa; if (a?.carro?.missao) { a.carro.missao = false; if (a.carro !== this.m.jogador.carro) a.carro.papel = 'largado'; }
+    this.ativa = null; this.pausa = 4; this.alvo.visible = this.prox.visible = false;
+  }
+  falha(motivo) { if (!this.ativa) return; const n = this.ativa.q.nome; this.encerra(); this.m.hud.resultado(false, n, motivo); this.m.som?.falhou(); }
+  vence(valor, extra) {
+    const q = this.ativa.q; this.feitas[q.id] = (this.feitas[q.id] || 0) + 1; this.encerra(); this.m.ganha(valor); this.m.hud.resultado(true, q.nome, extra, valor); this.m.som?.venceu(); this.m.salva();
+  }
+
+  passo(dt, i) {
+    const m = this.m, J = m.jogador, a = this.ativa; this.pausa = Math.max(0, this.pausa - dt);
+    this.manobras(dt);
+    this.marcas.forEach((g, k) => { g.visible = !a && m.jogando; g.userData.mat.uniforms.t.value = m.tempo; });
+    for (const g of [this.alvo, this.prox]) g.userData.mat.uniforms.t.value = m.tempo;
+    if (J.estado === 'fim') return;
+    if (!a) {
+      const q = this.perto(); if (!q) this.saiu = true;
+      if (q && this.saiu && !this.pausa && (J.estado === 'pe' || J.estado === 'carro')) { this.saiu = false; this.comeca(q); }
+      return;
+    }
+    const q = a.q, d = this.destino(), falta = dist(d.x - J.x, d.z - J.z);
+    if (a.espera > 0) {                                         // largada: 3, 2, 1
+      const n = Math.ceil(a.espera); if (n !== a.n) { a.n = n; m.hud.contagem(n); m.som?.bipe(false); } a.espera -= dt; if (J.carro) { Object.assign(J.carro.ctl, NEUTRO, { freioMao: true }); J.carro.vx *= 0.9; J.carro.vz *= 0.9; }
+      if (a.espera <= 0) { m.hud.contagem('VAI!'); m.som?.bipe(true); }
+    } else a.t += dt;
+    const resta = a.limite - a.t;
+    if (q.tipo === 'corrida') {
+      this.poe(this.alvo, d.x, d.z); this.alvo.visible = true; this.alvo.scale.set(2.3, 1, 2.3); const p = q.pontos[a.k + 1]; this.prox.visible = !!p; if (p) this.poe(this.prox, p[0], p[1]);
+      a.fora = J.carro ? 0 : a.fora + dt;
+      m.hud.missao(`${q.nome}: ponto ${a.k + 1} de ${q.pontos.length}`, resta, J.carro ? '' : `Volte ao carro: ${Math.ceil(10 - a.fora)}`);
+      if (a.fora > 10) return this.falha('Você largou o carro');
+      if (falta < 9.5 && J.carro) { a.k++; m.som?.bipe(true); if (a.k >= q.pontos.length) return this.vence(q.premio + Math.round(resta) * 20, `Tempo: ${a.t.toFixed(1)} s`); m.hud.pisca(`${a.k}/${q.pontos.length}`); }
+    } else if (q.tipo === 'fuga') {
+      this.poe(this.alvo, d.x, d.z); this.alvo.visible = true; this.alvo.scale.set(1.6, 1, 1.6);
+      const colado = m.policia.estrelas && m.policia.perto < 13 && m.policia.visto;
+      m.hud.missao(`${q.nome}: chegue ao esconderijo`, resta, falta < 7 && colado ? 'Polícia colada: abra distância e volte' : '');
+      if (falta < 6 && !colado) { m.policia.soltaTodos(); return this.vence(q.premio, 'Polícia despistada'); }
+    } else {
+      const c = a.carro, dentro = J.carro === c; this.alvo.visible = true; this.alvo.scale.set(1.4, 1, 1.4); this.poe(this.alvo, d.x, d.z);
+      if (c.vida <= 0 || c.destruido || c.removido) return this.falha('O carro foi destruído');
+      if (c.agua) { a.molhado = (a.molhado || 0) + dt; if (a.molhado > 3) return this.falha('O carro afundou no mar'); }
+      a.fora = dentro || !a.pegou ? 0 : a.fora + dt; if (dentro) a.pegou = true; if (a.fora > 25) return this.falha('Você abandonou a encomenda');
+      m.hud.missao(dentro ? `${q.nome}: entregue sem bater` : `${q.nome}: entre no Falena GT`, resta, `Carro: ${Math.ceil(c.vida)}%`);
+      if (dentro && falta < 5.5 && Math.abs(c.vf) < 7) { const v = Math.round(q.premio * (0.4 + 0.6 * (c.vida / c.e.vida))); return this.vence(v, `Carro entregue com ${Math.ceil(c.vida)}%`); }
+    }
+    if (this.ativa && resta <= 0) this.falha('O tempo acabou');
+  }
+
+  /** Dinheiro por drift longo; paga uma vez, quando o drift termina. */
+  manobras(dt) {
+    const m = this.m, c = m.jogador.estado === 'carro' ? m.jogador.carro : null;
+    if (c && c.drift && c.vf > 4) { this.tDrift += dt; this.solta = 0.45; this.drift += Math.abs(c.vl) * dt * 5; if (this.tDrift > 0.7) m.hud.manobra(`DRIFT ${Math.round(this.drift)}`); }
+    else if (this.tDrift > 0) { this.solta -= dt; if (this.solta <= 0 || !c) { if (this.tDrift > 0.9 && c && !this.bateu) { const v = Math.round(this.drift / 5) * 5; m.ganha(v); m.hud.manobra(`DRIFT +$${v}`, true); } else m.hud.manobra(null); this.tDrift = this.drift = 0; this.bateu = false; } }
+  }
+  pouso(c, t) { if (c !== this.m.jogador.carro || t < 0.75) return; const v = Math.round((t * 160) / 10) * 10; this.m.ganha(v); this.m.hud.manobra(`SALTO ${t.toFixed(1)} s +$${v}`, true); }
+}

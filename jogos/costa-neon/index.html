@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Costa Neon</title>
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js", "jogo/": "./src/" } }</script>
+</head>
+<body data-estado="carrega">
+<canvas id="c" tabindex="-1" aria-label="Costa Neon, jogo em 3D"></canvas>
+
+<div id="hud" aria-hidden="true">
+  <div id="topo"><div id="estrelas"></div><div id="grana">$0</div><div id="soma"></div></div>
+  <div id="missao"><span id="mtxt"></span><b id="mtempo"></b><span id="mextra"></span></div>
+  <div id="canto"><canvas id="mapa" width="300" height="300"></canvas><div id="vida" class="barra"><i></i></div></div>
+  <div id="painel">
+    <div id="radio"></div>
+    <div class="velo"><b id="vel">0</b><span>km/h</span></div>
+    <div class="linha"><span>Nitro</span><div id="nitro" class="barra"><i></i></div></div>
+    <div class="linha"><span>Carro</span><div id="carrovida" class="barra"><i></i></div></div>
+  </div>
+  <div id="bairro"></div><div id="carronome"></div><div id="aviso"></div><div id="dica"></div><div id="manobra"></div><div id="conta"></div><div id="titulo"></div><div id="fim"></div>
+</div>
+
+<div id="toque">
+  <div id="pino"><i></i></div>
+  <button class="tela" data-b="entra">Entrar</button><button class="tela" data-b="freio">Freio</button><button class="tela" data-b="nitro">Turbo</button><button class="tela" data-b="acel">Acelera</button><button class="tela" data-b="re">Ré</button><button class="tela" data-b="radio">Rádio</button><button class="tela" data-b="pausa">Pausa</button>
+</div>
+
+<main id="menu" class="camada">
+  <h1><span>Costa</span><em>Neon</em></h1>
+  <button id="jogar" class="grande">Jogar</button>
+  <p id="total"></p>
+  <div class="teclas">
+    <section><h2>A pé</h2><dl><dt>W A S D</dt><dd>andar</dd><dt>Shift</dt><dd>correr</dd><dt>Espaço</dt><dd>pular</dd><dt>Mouse</dt><dd>girar a câmera</dd><dt>E ou F</dt><dd>entrar no carro</dd></dl></section>
+    <section><h2>No carro</h2><dl><dt>W S</dt><dd>acelerar e ré</dd><dt>A D</dt><dd>virar</dd><dt>Espaço</dt><dd>freio de mão</dd><dt>Shift</dt><dd>nitro</dd><dt>R</dt><dd>trocar a rádio</dd><dt>H</dt><dd>buzina</dd></dl></section>
+  </div>
+  <p class="toque-dica">No celular: alavanca à esquerda, arraste para olhar, botões à direita.</p>
+</main>
+
+<div id="pausa" class="camada">
+  <h2 class="tit">Pausa</h2>
+  <button id="continuar" class="grande">Continuar</button>
+  <button id="reiniciar">Voltar ao início</button>
+  <button id="zerar">Apagar progresso</button>
+  <p>Marcadores de luz no mapa: <b class="c">C</b> corrida, <b class="f">F</b> fuga, <b class="e">E</b> entrega.</p>
+</div>
+
+<div id="gire">Vire o celular de lado para jogar.</div>
+<div id="carrega">Montando a cidade…</div>
+<div id="erro" hidden><h2>O jogo não abriu</h2><p></p></div>
+<noscript>Este jogo precisa de JavaScript ligado.</noscript>
+<script type="module">import 'jogo/main.js';</script>
+</body>
+</html>

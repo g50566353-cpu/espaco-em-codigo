@@ -1,0 +1,85 @@
+// Procurado: infrações somam calor, calor vira estrelas; viaturas perseguem por visão e por rota.
+import { rota, ve } from 'jogo/mapa.js';
+import { acaso, limitar, difAng, dist } from 'jogo/base.js';
+import { encaixa } from 'jogo/transito.js';
+
+const FROTA = [0, 2, 3, 4, 5, 6], RAPIDEZ = [0, 34, 40, 45, 50, 55];
+export class Policia {
+  constructor(m) { this.m = m; this.limpa(); this.t = 0; this.preso = 0; }
+  limpa() { this.calor = 0; this.estrelas = 0; this.visto = false; this.oculto = 0; this.piso = 0; this.espera = 0; }
+  /** Quem viu? Uma viatura com motorista perto e com visão livre. */
+  testemunha(x, z, raio = 65) { return this.m.frota.lista.some((c) => c.tipo === 'policia' && c.motorista === 'npc' && dist(c.x - x, c.z - z) < raio && ve(c.x, c.z, x, z)); }
+  crime(valor, motivo) {
+    if (this.m.jogador.estado === 'fim') return;
+    const antes = this.estrelas; this.calor = Math.min(5.99, this.calor + valor); this.estrelas = Math.min(5, Math.floor(this.calor + 1e-6));
+    this.oculto = 0;
+    if (this.estrelas > antes) { this.calor = Math.max(this.calor, this.estrelas); this.m.hud.aviso(motivo, 'ruim'); this.m.som?.estrela(); }
+  }
+  define(n) { this.calor = n; this.estrelas = n; this.oculto = 0; }
+  soltaTodos() {
+    for (const c of this.m.frota.lista) if (c.papel === 'perseguicao') { c.papel = 'transito'; encaixa(c); this.m.transito.zera(c); }
+    this.limpa();
+  }
+
+  passo(dt) {
+    const m = this.m, J = m.jogador, alvo = J.carro || J.p, vj = J.carro ? Math.hypot(J.carro.vx, J.carro.vz) : 0;
+    let perto = 1e9, visto = false;
+    for (const c of m.frota.lista) {
+      if (c.tipo !== 'policia' || c.motorista !== 'npc') continue;
+      const d = dist(c.x - alvo.x, c.z - alvo.z); perto = Math.min(perto, d);
+      if (c.papel === 'perseguicao') { c.vejo -= dt; if (c.vejo <= 0) { c.vejo = 0.2 + Math.random() * 0.1; c.ve = d < 22 || (d < 115 && ve(c.x, c.z, alvo.x, alvo.z)); } if (c.ve) visto = true; }
+    }
+    this.perto = perto;
+    // Correr perto da polícia: mais de 108 km/h a menos de 45 m.
+    if (vj > 30 && perto < 45 && !this.estrelas && J.estado === 'carro') this.crime(dt * 0.75, 'Excesso de velocidade perto da polícia'); else if (!this.estrelas) this.calor = Math.max(0, this.calor - dt * 0.03);
+
+    if (this.estrelas) {
+      this.visto = visto;
+      if (visto) { this.oculto = 0; this.espera += dt; } else this.oculto += dt;
+      if (this.oculto > 7) { this.oculto = 3.2; this.estrelas--; this.calor = this.estrelas; if (!this.estrelas) { this.soltaTodos(); m.hud.aviso('Você despistou a polícia', 'bom'); m.som?.livre(); } }
+      this.frotaPolicial(dt);
+    }
+    for (const c of m.frota.lista) if (c.papel === 'perseguicao') this.persegue(c, alvo, dt);
+    // Preso: parado com viatura colada.
+    const lento = J.estado === 'carro' ? vj < 2.2 : J.estado === 'pe' ? J.p.vel < 2 || perto < 3.4 : false;
+    this.preso = this.estrelas && lento && perto < (J.carro ? 6.2 : 5.5) ? this.preso + dt : Math.max(0, this.preso - dt * 2);
+    if (this.preso > 2.6) { this.preso = 0; J.encerra('preso'); }
+  }
+
+  frotaPolicial(dt) {
+    const m = this.m, l = m.frota.lista; this.t -= dt; if (this.t > 0) return; this.t = 0.6;
+    let n = 0;
+    for (const c of [...l]) {
+      if (c.papel === 'transito' && c.tipo === 'policia' && dist(c.x - m.foco.x, c.z - m.foco.z) < 160) this.recruta(c);
+      if (c.papel !== 'perseguicao') continue;
+      const d = dist(c.x - m.foco.x, c.z - m.foco.z);
+      if (c.vida <= 0) { c.papel = 'largado'; c.motorista = null; continue; }
+      if (d > 230 && !m.visivel(c.x, c.z, 170)) { m.frota.remover(c); continue; }
+      n++;
+    }
+    if (n < FROTA[this.estrelas]) { const c = m.transito.nascer('policia', 75); if (c) this.recruta(c); }
+  }
+  recruta(c) { c.papel = 'perseguicao'; c.vejo = 0; c.ve = false; c.travado = 0; c.re = 0; c.rt = 0; c.lado = acaso(-1, 1); }
+
+  persegue(c, alvo, dt) {
+    const k = c.ctl, m = this.m, d = dist(alvo.x - c.x, alvo.z - c.z), aPe = !m.jogador.carro; k.nitro = false; k.freioMao = false;
+    if (c.solto > 0) { c.solto -= dt * 1.6; k.acel = 0; return; }
+    if (c.re > 0) { c.re -= dt; k.acel = -1; k.dir = c.reDir; return; }
+    let x, z, vmax = RAPIDEZ[this.estrelas] || 34;
+    if (c.ve && d < 95) {
+      const ad = Math.min(0.9, d / 34), of = d > 14 ? c.lado * 3 : 0, a = Math.atan2(alvo.x - c.x, alvo.z - c.z);
+      x = alvo.x + (alvo.vx || 0) * ad + Math.cos(a) * of; z = alvo.z + (alvo.vz || 0) * ad - Math.sin(a) * of;
+      if (aPe) vmax = Math.min(vmax, Math.max(0, d - 5) * 0.9); else if (Math.hypot(alvo.vx, alvo.vz) < 4) vmax = Math.min(vmax, Math.max(0, d - 4.9) * 0.8);
+    } else {
+      c.rt -= dt; if (c.rt <= 0 || !c.cam) { c.rt = 0.35; c.cam = rota(c.x, c.z, alvo.x, alvo.z); }
+      const p = c.cam.find((q) => dist(q.x - c.x, q.z - c.z) > 9) || alvo; x = p.x; z = p.z;
+      vmax = Math.min(vmax, 9 + dist(x - c.x, z - c.z) * 0.62);
+    }
+    const dif = difAng(c.a, Math.atan2(x - c.x, z - c.z)), ab = Math.abs(dif);
+    k.dir = limitar(-dif * 2.3, -1, 1);
+    if (ab > 0.7) vmax = Math.min(vmax, 13); if (ab > 1.3 && c.vf > 11) k.freioMao = true;
+    k.acel = c.vf > vmax + 1.5 ? -0.9 : c.vf > vmax ? 0 : 1; if (vmax < 0.6 && c.vf < 1) { k.acel = 0; k.freioMao = true; }
+    c.travado = Math.abs(c.vf) < 1.3 && vmax > 4 && d > 6 ? c.travado + dt : 0;
+    if (c.travado > 0.9) { c.travado = 0; c.re = acaso(0.8, 1.4); c.reDir = dif > 0 ? 1 : -1; }
+  }
+}

@@ -1,0 +1,315 @@
+// Mapa da Baía Coral em dados puros: ruas, prédios, colisores, chão, visão e rotas.
+// Física, câmera, polícia, minimapa e malhas leem daqui, então nunca discordam.
+// Eixos: +x é leste (praia e mar), +z é sul. Frente de quem tem ângulo a = (sen a, cos a).
+import { semente, limitar } from 'jogo/base.js';
+
+export const PASSO = 90;            // distância entre eixos de ruas
+export const MEIA_RUA = 10;         // meia largura da avenida
+export const MEIO_LOTE = 30.5;      // meia largura útil do quarteirão, sem calçada
+export const FAIXAS = [2.7, 6.1];   // centro das faixas a partir do eixo
+export const VAGA = 8.85;           // centro do carro estacionado
+export const CALCADA = 0.15;
+export const X = Array.from({ length: 7 }, (_, i) => -270 + PASSO * i);
+export const Z = Array.from({ length: 8 }, (_, j) => -315 + PASSO * j);
+export const LIM = { x0: -284, x1: 357, z0: -329, z1: 329 };
+export const PRAIA = 293;           // onde acaba o calçadão
+export const NIVEL_MAR = -0.42;
+
+// D torre, M médio, A art déco, L lojas, P parque, E pátio com rampas, H hospital, G delegacia
+export const PLANTA = [
+  'MLMEAA',
+  'LDDMPA',
+  'MDDLHA',
+  'EDPDMA',
+  'MDDGLA',
+  'LMEMPA',
+  'MLMLEA',
+];
+const r = semente(1986);
+
+export const predios = [];      // {x,z,lx,lz,alt,tipo,cor,face,neon,placa}
+export const palmeiras = [];    // {x,z,e,g}
+export const postes = [];       // {x,z,ang}
+export const objetos = [];      // derrubáveis: {tipo,x,z,ang}
+export const rampas = [];       // {x,z,ang,comp,larg,alt}
+export const vagas = [];        // {x,z,ang}
+export const semaforos = [];    // {x,z,ang,eixo}
+export const enfeites = [];     // sem colisão própria: {tipo,x,z,...}
+export const quarteiroes = [];  // {i,j,x,z,tipo}
+
+// ---------- colisores ----------
+const CEL = 20, GX0 = -420, GZ0 = -420, GN = 42;
+const grade = Array.from({ length: GN * GN }, () => []);
+export const colisores = [];
+/** fino = poste ou tronco: segura carro, mas não atrapalha câmera nem visão. */
+export function solido(x, z, lx, lz, alt = 99, fino = false) {
+  const c = { x0: x - lx / 2, x1: x + lx / 2, z0: z - lz / 2, z1: z + lz / 2, alt, fino, marca: 0 };
+  colisores.push(c);
+  const a = limitar(Math.floor((c.x0 - GX0) / CEL), 0, GN - 1), b = limitar(Math.floor((c.x1 - GX0) / CEL), 0, GN - 1);
+  const d = limitar(Math.floor((c.z0 - GZ0) / CEL), 0, GN - 1), e = limitar(Math.floor((c.z1 - GZ0) / CEL), 0, GN - 1);
+  for (let i = a; i <= b; i++) for (let j = d; j <= e; j++) grade[j * GN + i].push(c);
+  return c;
+}
+let marca = 0;
+/** Chama fn(colisor) uma vez para cada colisor perto do ponto. */
+export function perto(x, z, raio, fn) {
+  marca++;
+  const a = limitar(Math.floor((x - raio - GX0) / CEL), 0, GN - 1), b = limitar(Math.floor((x + raio - GX0) / CEL), 0, GN - 1);
+  const d = limitar(Math.floor((z - raio - GZ0) / CEL), 0, GN - 1), e = limitar(Math.floor((z + raio - GZ0) / CEL), 0, GN - 1);
+  for (let i = a; i <= b; i++) for (let j = d; j <= e; j++) for (const c of grade[j * GN + i]) {
+    if (c.marca === marca) continue;
+    c.marca = marca;
+    fn(c);
+  }
+}
+/**
+ * Empurra um círculo para fora dos colisores.
+ * Devolve null ou {nx,nz,prof} do contato mais fundo e já corrige p.x e p.z.
+ */
+export function empurrar(p, raio, y = 0) {
+  let pior = null;
+  perto(p.x, p.z, raio, (c) => {
+    if (y > c.alt) return;
+    const qx = limitar(p.x, c.x0, c.x1), qz = limitar(p.z, c.z0, c.z1);
+    let dx = p.x - qx, dz = p.z - qz;
+    const d2 = dx * dx + dz * dz;
+    if (d2 >= raio * raio) return;
+    let nx, nz, prof;
+    if (d2 > 1e-9) {
+      const d = Math.sqrt(d2);
+      nx = dx / d; nz = dz / d; prof = raio - d;
+    } else {                               // centro dentro da caixa: sai pelo lado mais perto
+      const e = p.x - c.x0, w = c.x1 - p.x, n = p.z - c.z0, s = c.z1 - p.z, m = Math.min(e, w, n, s);
+      nx = m === e ? -1 : m === w ? 1 : 0; nz = nx ? 0 : m === n ? -1 : 1; prof = m + raio;
+    }
+    p.x += nx * prof; p.z += nz * prof;
+    if (!pior || prof > pior.prof) pior = { nx, nz, prof };
+  });
+  // Bordas do mapa: última garantia de que ninguém cai no vazio.
+  const lx = limitar(p.x, LIM.x0 + raio, LIM.x1 - raio), lz = limitar(p.z, LIM.z0 + raio, LIM.z1 - raio);
+  if (lx !== p.x) { pior = { nx: Math.sign(lx - p.x), nz: 0, prof: Math.abs(lx - p.x) }; p.x = lx; }
+  if (lz !== p.z) { pior = { nx: 0, nz: Math.sign(lz - p.z), prof: Math.abs(lz - p.z) }; p.z = lz; }
+  return pior;
+}
+/** Fração livre (0 a 1) do segmento até o primeiro prédio. 1 = caminho livre. */
+export function raio(x0, y0, z0, x1, y1, z1, folga = 0) {
+  const dx = x1 - x0, dy = y1 - y0, dz = z1 - z0, n = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 16));
+  let t = 1;
+  for (let k = 0; k < n; k++) {
+    const m = (k + 0.5) / n;
+    perto(x0 + dx * m, z0 + dz * m, 9 + folga, (c) => {
+      if (c.fino) return;
+      let a = 0, b = t;
+      for (const [o, d, lo, hi] of [[x0, dx, c.x0 - folga, c.x1 + folga], [z0, dz, c.z0 - folga, c.z1 + folga], [y0, dy, -5, c.alt + folga]]) {
+        if (Math.abs(d) < 1e-9) { if (o < lo || o > hi) return; continue; }
+        let u = (lo - o) / d, v = (hi - o) / d;
+        if (u > v) { const w = u; u = v; v = w; }
+        if (u > a) a = u;
+        if (v < b) b = v;
+        if (a > b) return;
+      }
+      if (a < t) t = a;
+    });
+    if (t < (k + 1) / n) break;
+  }
+  return t;
+}
+export const ve = (ax, az, bx, bz) => raio(ax, 1.4, az, bx, 1.4, bz) >= 0.999;
+
+// ---------- chão ----------
+export const naRua = (x, z) => {
+  if (x > X[6] + MEIA_RUA || x < X[0] - MEIA_RUA || z < Z[0] - MEIA_RUA || z > Z[7] + MEIA_RUA) return false;
+  const mx = (((x + 270) % PASSO) + PASSO) % PASSO, mz = (((z + 315) % PASSO) + PASSO) % PASSO;
+  return mx <= MEIA_RUA || mx >= PASSO - MEIA_RUA || mz <= MEIA_RUA || mz >= PASSO - MEIA_RUA;
+};
+const gradeRampa = new Map();
+export function alturaChao(x, z) {
+  let h;
+  if (x > PRAIA) {
+    const d = x - PRAIA;
+    h = CALCADA - d * 0.008 - Math.max(0, d - 44) * 0.06 + Math.sin(z * 0.11) * Math.sin(d * 0.13) * 0.05 * Math.min(1, d / 6);
+  } else h = naRua(x, z) ? 0 : CALCADA;
+  const l = gradeRampa.get(Math.floor(x / 24) * 1000 + Math.floor(z / 24));
+  if (l) for (const q of l) {
+    const s = Math.sin(q.ang), c = Math.cos(q.ang), dx = x - q.x, dz = z - q.z;
+    const f = dx * s + dz * c, lado = -dx * c + dz * s;
+    if (Math.abs(lado) > q.larg / 2 || Math.abs(f) > q.comp / 2) continue;
+    const t = f / q.comp + 0.5;
+    h = Math.max(h, CALCADA + q.alt * (0.55 * t + 0.45 * t * t));
+  }
+  return h;
+}
+function rampa(x, z, ang, comp = 11, larg = 6, alt = 2.3) {
+  const q = { x, z, ang, comp, larg, alt };
+  rampas.push(q);
+  const R = Math.hypot(comp, larg) / 2;
+  for (let i = Math.floor((x - R) / 24); i <= Math.floor((x + R) / 24); i++)
+    for (let j = Math.floor((z - R) / 24); j <= Math.floor((z + R) / 24); j++) {
+      const k = i * 1000 + j;
+      if (!gradeRampa.has(k)) gradeRampa.set(k, []);
+      gradeRampa.get(k).push(q);
+    }
+}
+
+// ---------- rotas pelas avenidas ----------
+const maisPerto = (l, v) => l.reduce((m, q) => (Math.abs(q - v) < Math.abs(m - v) ? q : m), l[0]);
+export const naVia = (x, z) => {
+  const vx = maisPerto(X, x), hz = maisPerto(Z, z);
+  return Math.abs(vx - x) < Math.abs(hz - z)
+    ? { eixo: 'z', x: vx, z: limitar(z, Z[0], Z[7]) } : { eixo: 'x', x: limitar(x, X[0], X[6]), z: hz };
+};
+/** Pontos do caminho por ruas entre dois lugares, incluindo o destino real. */
+export function rota(x0, z0, x1, z1) {
+  const a = naVia(x0, z0), b = naVia(x1, z1), p = [{ x: a.x, z: a.z }];
+  if (a.eixo !== b.eixo) p.push(a.eixo === 'z' ? { x: a.x, z: b.z } : { x: b.x, z: a.z });
+  else if (a.eixo === 'z' && a.x !== b.x) {
+    const h = Z.reduce((m, q) => (Math.abs(q - a.z) + Math.abs(q - b.z) < Math.abs(m - a.z) + Math.abs(m - b.z) ? q : m));
+    p.push({ x: a.x, z: h }, { x: b.x, z: h });
+  } else if (a.eixo === 'x' && a.z !== b.z) {
+    const v = X.reduce((m, q) => (Math.abs(q - a.x) + Math.abs(q - b.x) < Math.abs(m - a.x) + Math.abs(m - b.x) ? q : m));
+    p.push({ x: v, z: a.z }, { x: v, z: b.z });
+  }
+  p.push({ x: b.x, z: b.z }, { x: x1, z: z1 });
+  return p.filter((q, i) => !i || Math.hypot(q.x - p[i - 1].x, q.z - p[i - 1].z) > 0.5);
+}
+
+export function bairro(x, z) {
+  if (x > PRAIA) return 'Praia Coral';
+  if (x > 170) return 'Orla Art Déco';
+  if (x > -190 && x < 10 && z > -230 && z < 140) return 'Centro';
+  if (z > 130) return 'Vila Maresia';
+  if (z < -220) return 'Porto Norte';
+  return 'Baixada das Palmeiras';
+}
+
+// ---------- montagem da cidade ----------
+const PASTEL = [0xffb3c7, 0xffd7a8, 0xa8e6df, 0xfff0c2, 0xc9b6f2, 0xf7a58b, 0xb7e3b0, 0xffe1ea];
+const CONCRETO = [0xd8cfd6, 0xc7b9c9, 0xe6d2c4, 0xb9b3c9, 0xd9bfae, 0xcfd4dd];
+const VIDRO = [0x6f7fa8, 0x7a6f9e, 0x4f7d92, 0x8a6a8f, 0x5b6c99];
+const NEON = [0x19f0ff, 0xff2bd0, 0xff5a8a, 0x9b5bff, 0xffb02e, 0x2effb0];
+let placa = 0;
+function predio(x, z, lx, lz, alt, tipo, extra = {}) {
+  const cor = r.um(tipo === 'deco' || tipo === 'loja' ? PASTEL : tipo === 'torre' ? VIDRO : CONCRETO);
+  const p = { x, z, lx, lz, alt, tipo, cor, neon: r.um(NEON), face: 0, base: CALCADA, ...extra };
+  predios.push(p);
+  if (!extra.semColisor) solido(x, z, lx, lz, alt + CALCADA);
+  return p;
+}
+const comPlaca = (p, face) => { p.placa = placa++; p.face = face; return p; };
+
+function palmeira(x, z, e = r.entre(0.85, 1.25)) {
+  palmeiras.push({ x, z, e, g: r() * 6.28 });
+  solido(x, z, 0.6, 0.6, 8, true);
+}
+const obj = (tipo, x, z, ang = 0) => objetos.push({ tipo, x, z, ang });
+
+PLANTA.forEach((linha, j) => [...linha].forEach((tipo, i) => {
+  const cx = X[i] + PASSO / 2, cz = Z[j] + PASSO / 2;
+  quarteiroes.push({ i, j, x: cx, z: cz, tipo });
+  const M = MEIO_LOTE;
+  if (tipo === 'D') {
+    if (r() < 0.5) {
+      predio(cx, cz, 54, 54, 9, 'loja', { neonBase: true });
+      predio(cx, cz, 32, 32, r.entre(62, 108), 'torre', { base: 9, semColisor: true });
+    } else {
+      comPlaca(predio(cx - 15, cz - 14, 28, 30, r.entre(48, 92), 'torre'), 0);
+      predio(cx + 16, cz + 14, 26, 30, r.entre(40, 78), 'torre');
+      comPlaca(predio(cx + 17, cz - 17, 24, 24, r.entre(10, 18), 'medio'), 1);
+      predio(cx - 17, cz + 18, 24, 22, r.entre(12, 24), 'medio');
+    }
+  } else if (tipo === 'M') {
+    for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+      const lx = r.entre(22, 27), lz = r.entre(22, 27);
+      const p = predio(cx + a * (M - lx / 2), cz + b * (M - lz / 2), lx, lz, r.entre(13, 36), 'medio');
+      if (r() < 0.6) comPlaca(p, a > 0 ? 1 : 3);
+    }
+  } else if (tipo === 'A') {
+    for (const a of [-1, 1]) for (const b of [-1, 0, 1]) {
+      const lx = r.entre(24, 28), lz = r.entre(16.5, 18.5);
+      comPlaca(predio(cx + a * (M - lx / 2), cz + b * 20.6, lx, lz, r.entre(8.5, 17), 'deco'), a > 0 ? 1 : 3);
+    }
+  } else if (tipo === 'L') {
+    comPlaca(predio(cx, cz - 21, 58, 18, r.entre(5.5, 8), 'loja', { neonBase: true }), 2);
+    comPlaca(predio(cx - 21, cz + 12, 18, 34, r.entre(5.5, 10), 'loja', { neonBase: true }), 1);
+    for (let k = 0; k < 5; k++) { vagas.push({ x: cx + 2 + k * 5.4, z: cz + 24, ang: 0, patio: true }); }
+    palmeira(cx + 28, cz - 6); palmeira(cx + 28, cz + 10);
+  } else if (tipo === 'P') {
+    enfeites.push({ tipo: 'parque', x: cx, z: cz });
+    enfeites.push({ tipo: 'fonte', x: cx, z: cz });
+    solido(cx, cz, 9, 9, 1.4);
+    for (let k = 0; k < 14; k++) {
+      const a = (k / 14) * 6.283, R = k % 2 ? 25 : 16;
+      palmeira(cx + Math.cos(a) * R, cz + Math.sin(a) * R);
+    }
+    for (let k = 0; k < 6; k++) { const a = (k / 6) * 6.283 + 0.3; obj('banco', cx + Math.cos(a) * 11, cz + Math.sin(a) * 11, -a - Math.PI / 2); }
+  } else if (tipo === 'E') {
+    enfeites.push({ tipo: 'patio', x: cx, z: cz });
+    rampa(cx - 12, cz - 4, 0); rampa(cx + 12, cz + 4, Math.PI);
+    for (const [a, b, h] of [[-26, -26, 5.2], [26, 26, 2.6], [-26, 20, 2.6]]) {
+      enfeites.push({ tipo: 'container', x: cx + a, z: cz + b, n: h > 3 ? 2 : 1, cor: r.um([0xe2543f, 0x2f8fb5, 0xe0a030, 0x7a4fb0]) });
+      solido(cx + a, cz + b, 2.6, 6.2, h);
+    }
+    for (let k = 0; k < 7; k++) obj('cone', cx - 27 + k * 3, cz + 28);
+    for (let k = 0; k < 5; k++) obj('cone', cx + k * 0.01, cz - 20 + k * 9);
+  } else {
+    const hosp = tipo === 'H';
+    comPlaca(predio(cx - 9, cz - 4, 40, 34, 15, 'medio', { cor: hosp ? 0xf4f1f5 : 0xb8c4e0, neon: hosp ? 0xff3b5c : 0x3b7bff, fixa: hosp ? 'HOSPITAL' : 'POLÍCIA' }), 1);
+    for (let k = 0; k < 4; k++) vagas.push({ x: cx + 22, z: cz - 18 + k * 9, ang: Math.PI / 2, patio: true, policia: !hosp });
+    palmeira(cx + 28, cz + 26); palmeira(cx - 26, cz + 26);
+  }
+}));
+
+// Fecho do mapa a oeste, norte e sul: fileira de prédios sólidos e molhes de pedra na praia.
+for (let z = -300; z <= 300; z += 30) predio(-303, z, 34, 29, r.entre(12, 40), 'medio', { semColisor: true });
+for (let x = -270; x <= 270; x += 30) for (const s of [-1, 1]) predio(x, s * 348, 29, 34, r.entre(12, 44), 'medio', { semColisor: true });
+solido(-294, 0, 18, 760); solido(0, -339, 640, 18); solido(0, 339, 640, 18);
+for (const s of [-1, 1]) { enfeites.push({ tipo: 'molhe', x: 330, z: s * 335 }); solido(330, s * 337, 90, 14, 4); }
+
+// Calçadas: palmeiras, postes, lixeiras, vagas na rua.
+const livreCruz = (l, v) => l.every((q) => Math.abs(q - v) > 16);
+X.forEach((x, i) => {
+  const denso = i === 6 || i === 2 || i === 4;
+  for (let z = Z[0] - 6; z <= Z[7] + 6; z += 15) {
+    if (!livreCruz(Z, z)) continue;
+    for (const s of [-1, 1]) {
+      if (denso) palmeira(x + s * 12, z + (s > 0 ? 4 : 0));
+      if (Math.round((z - Z[0]) / 15) % 2) postes.push({ x: x + s * 11.2, z: z + 7, ang: s > 0 ? -Math.PI / 2 : Math.PI / 2 });
+      const q = r();
+      if (q < 0.16) obj('lixeira', x + s * 13.3, z + 3); else if (q < 0.24) obj('hidrante', x + s * 11.1, z - 3); else if (q < 0.32) obj('jornal', x + s * 13.5, z - 2, s > 0 ? -Math.PI / 2 : Math.PI / 2);
+      if (r() < 0.3) vagas.push({ x: x + s * VAGA, z, ang: s > 0 ? Math.PI : 0 });
+    }
+  }
+});
+Z.forEach((z, j) => {
+  for (let x = X[0] - 6; x <= X[6] + 6; x += 15) {
+    if (!livreCruz(X, x)) continue;
+    for (const s of [-1, 1]) {
+      if (j === 1 || j === 3 || j === 5) palmeira(x, z + s * 12);
+      if (Math.round((x - X[0]) / 15) % 2) postes.push({ x: x + 7, z: z + s * 11.2, ang: s > 0 ? Math.PI : 0 });
+      const q = r();
+      if (q < 0.14) obj('lixeira', x + 3, z + s * 13.3); else if (q < 0.2) obj('hidrante', x - 3, z + s * 11.1); else if (q < 0.27) obj('banco', x - 4, z + s * 13.2, s > 0 ? Math.PI : 0);
+      if (r() < 0.3) vagas.push({ x, z: z + s * VAGA, ang: s > 0 ? Math.PI / 2 : -Math.PI / 2 });
+    }
+  }
+});
+// Um semáforo por entrada de cruzamento, do lado direito de quem chega.
+for (let i = 0; i < 7; i++) for (let j = 0; j < 8; j++) for (const d of [-1, 1]) {
+  if (Z[j - d] !== undefined) semaforos.push({ x: X[i] - d * 11, z: Z[j] - d * 11.2, ang: d > 0 ? 0 : Math.PI, eixo: 'z' });
+  if (X[i - d] !== undefined) semaforos.push({ x: X[i] - d * 11.2, z: Z[j] + d * 11, ang: d > 0 ? Math.PI / 2 : -Math.PI / 2, eixo: 'x' });
+}
+for (const s of semaforos) solido(s.x, s.z, 0.3, 0.3, 6, true);
+// Obra na pista: cones para atropelar.
+for (const [x, z] of [[X[1] + 45, Z[2] + 6.4], [X[4] + 45, Z[5] - 6.4], [X[3] - 6.4, Z[4] + 45]]) {
+  enfeites.push({ tipo: 'obra', x, z });
+  for (let k = -3; k <= 3; k++) obj('cone', x + (Math.abs(z) % 90 === 45 ? 0 : k * 2.4), z + (Math.abs(z) % 90 === 45 ? k * 2.4 : 0));
+}
+// Praia: palmeiras, guarda-sóis, cadeiras, postos salva-vidas e rampas.
+for (let z = -312; z <= 312; z += 13) {
+  if (r() < 0.6) palmeira(PRAIA + r.entre(2, 7), z + r.entre(-3, 3), r.entre(0.95, 1.35));
+  if (Math.abs(z) % 104 > 26 && r() < 0.85) {
+    const x = r.entre(312, 334), q = z + r.entre(-4, 4);
+    obj('guardasol', x, q); obj('cadeira', x + 1.7, q + 0.6, Math.PI / 2); if (r() < 0.6) obj('cadeira', x + 1.7, q - 1.2, Math.PI / 2);
+  }
+}
+for (const z of [-200, 20, 215]) { enfeites.push({ tipo: 'posto', x: 326, z }); solido(326, z, 4.6, 4.6, 6); }
+rampa(304, -110, 0, 12, 6.5, 2.6); rampa(304, 120, Math.PI, 12, 6.5, 2.6); rampa(306, 262, Math.PI, 12, 6.5, 2.4);

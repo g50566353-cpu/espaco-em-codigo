@@ -1,0 +1,68 @@
+// Painel: estrelas, dinheiro, vida, velocímetro, rádio, avisos, missão e minimapa.
+import { X, Z, MEIA_RUA, quarteiroes, predios, PRAIA, rota, bairro, rampas } from 'jogo/mapa.js';
+import { MISSOES } from 'jogo/missoes.js';
+import { dist } from 'jogo/base.js';
+
+const $ = (s) => document.querySelector(s), ESC = 1.5, OX = 330, OZ = 370;
+const COR = { corrida: '#19f0ff', fuga: '#ff4a68', entrega: '#ffc23a' }, LETRA = { corrida: 'C', fuga: 'F', entrega: 'E' };
+export const real = (v) => '$' + Math.round(v).toLocaleString('pt-BR');
+export class Hud {
+  constructor(m) {
+    this.m = m; this.e = Object.fromEntries(['estrelas', 'grana', 'soma', 'vida', 'nitro', 'vel', 'radio', 'painel', 'missao', 'mtxt', 'mtempo', 'mextra', 'aviso', 'dica', 'titulo', 'conta', 'manobra', 'fim', 'bairro', 'carrovida', 'mapa', 'carronome'].map((k) => [k, $('#' + k)]));
+    this.e.estrelas.innerHTML = '<i></i>'.repeat(5); this.g = this.e.mapa.getContext('2d'); this.base = this.desenhaBase(); this.txt = {}; this.tm = {}; this.fr = 0; this.dinheiro = -1;
+  }
+  poe(k, v) { if (this.txt[k] !== v) { this.txt[k] = v; this.e[k].textContent = v; } }
+  classe(k, c, on) { const q = k + c; if (this.txt[q] !== on) { this.txt[q] = on; this.e[k].classList.toggle(c, on); } }
+  mostra(k, ms) { this.e[k].classList.add('on'); clearTimeout(this.tm[k]); if (ms) this.tm[k] = setTimeout(() => this.e[k].classList.remove('on'), ms); }
+  aviso(t, tipo = '') { this.poe('aviso', t); this.e.aviso.className = 'on ' + tipo; clearTimeout(this.tm.aviso); this.tm.aviso = setTimeout(() => { this.e.aviso.className = ''; }, 2600); }
+  dica(t) { this.poe('dica', t); this.mostra('dica', 2600); }
+  titulo(a, b) { this.e.titulo.innerHTML = `<small>${b}</small>${a}`; this.e.titulo.className = 'on'; clearTimeout(this.tm.titulo); this.tm.titulo = setTimeout(() => { this.e.titulo.className = ''; }, 2600); }
+  resultado(ok, nome, txt, v) { this.e.missao.classList.remove('on'); this.e.titulo.innerHTML = `<small>${nome}</small>${ok ? 'Missão cumprida' : 'Missão falhou'}<em>${ok ? '+' + real(v) + ' · ' : ''}${txt}</em>`; this.e.titulo.className = 'on ' + (ok ? 'bom' : 'ruim'); clearTimeout(this.tm.titulo); this.tm.titulo = setTimeout(() => { this.e.titulo.className = ''; }, 4200); }
+  contagem(n) { this.poe('conta', String(n)); this.e.conta.classList.remove('on'); void this.e.conta.offsetWidth; this.mostra('conta', 850); }
+  pisca(t) { this.contagem(t); }
+  manobra(t, fim) { if (!t) { this.e.manobra.classList.remove('on'); return; } this.poe('manobra', t); this.classe('manobra', 'fim', !!fim); this.mostra('manobra', fim ? 1700 : 400); }
+  missao(t, s, extra) { this.e.missao.classList.add('on'); this.poe('mtxt', t); const q = Math.max(0, Math.ceil(s)); this.poe('mtempo', `${Math.floor(q / 60)}:${String(q % 60).padStart(2, '0')}`); this.classe('mtempo', 'pouco', q <= 10); this.poe('mextra', extra || ''); }
+  fim(tipo, multa) { this.e.fim.className = tipo ? 'on ' + tipo : ''; if (tipo) this.e.fim.innerHTML = `<b>${tipo === 'preso' ? 'PRESO' : 'APAGOU'}</b><span>${multa ? 'Perdeu ' + real(multa) : ''}</span>`; }
+  carro(c) { this.poe('carronome', c.e.nome); this.mostra('carronome', 2600); }
+
+  passo(dt) {
+    const m = this.m, J = m.jogador, P = m.policia, c = J.carro && J.estado !== 'entrando' ? J.carro : null;
+    if (J.dinheiro !== this.dinheiro) { if (this.dinheiro >= 0) { const d = J.dinheiro - this.dinheiro; this.poe('soma', (d > 0 ? '+' : '-') + real(Math.abs(d))); this.classe('soma', 'menos', d < 0); this.mostra('soma', 1800); } this.dinheiro = J.dinheiro; this.poe('grana', real(J.dinheiro)); }
+    const est = P.estrelas + (P.estrelas && !P.visto ? 'o' : ''); if (this.est !== est) { this.est = est; [...this.e.estrelas.children].forEach((s, i) => s.classList.toggle('on', i < P.estrelas)); this.e.estrelas.classList.toggle('oculto', P.estrelas > 0 && !P.visto); this.e.estrelas.classList.toggle('ha', P.estrelas > 0); }
+    this.barra('vida', J.vida / 100); this.classe('painel', 'on', !!c);
+    if (c) { this.poe('vel', String(Math.round(Math.hypot(c.vx, c.vz) * 3.6))); this.barra('nitro', c.nitro); this.barra('carrovida', c.vida / c.e.vida); this.classe('nitro', 'usa', c.usandoNitro); }
+    if (m.entrada.toque && this.ape !== !c) { this.ape = !c; document.body.classList.toggle('ape', !c); const t = (n, v) => { $(`#toque [data-b=${n}]`).textContent = v; }; t('freio', c ? 'Freio' : 'Pular'); t('nitro', c ? 'Turbo' : 'Correr'); t('entra', c ? 'Sair' : 'Entrar'); }
+    this.poe('radio', m.som?.nomeRadio() || 'Rádio desligada');
+    const b = bairro(J.x, J.z); if (b !== this.bairro) { this.bairro = b; this.poe('bairro', b); this.mostra('bairro', 3000); }
+    if (J.estado === 'pe' && !m.missoes.ativa?.espera) { const k = J.carroPerto(); if (k && !this.e.dica.classList.contains('on')) { this.poe('dica', (m.entrada.toque ? '' : 'E  ') + `Entrar: ${k.e.nome}`); this.mostra('dica', 350); } }
+    if (this.fr++ % 2 === 0) this.mini();
+  }
+  barra(k, v) { const q = Math.round(Math.max(0, Math.min(1, v)) * 200) / 2; if (this.txt['b' + k] !== q) { this.txt['b' + k] = q; this.e[k].firstElementChild.style.width = q + '%'; this.e[k].classList.toggle('baixo', q < 30); } }
+
+  /** Mapa parado, desenhado uma vez só. */
+  desenhaBase() {
+    const c = document.createElement('canvas'); c.width = 780 * ESC; c.height = 740 * ESC; const g = c.getContext('2d'); g.scale(ESC, ESC); g.translate(OX, OZ);
+    g.fillStyle = '#1b1430'; g.fillRect(-400, -400, 900, 900); g.fillStyle = '#1d5a78'; g.fillRect(350, -400, 500, 900); g.fillStyle = '#c99a78'; g.fillRect(PRAIA, -330, 57, 660); g.fillStyle = '#4b3b63'; g.fillRect(-284, -329, PRAIA + 284, 658);
+    for (const q of quarteiroes) { g.fillStyle = { P: '#2f7a52', E: '#5a5070' }[q.tipo] || '#3a2d55'; g.fillRect(q.x - 35, q.z - 35, 70, 70); }
+    g.fillStyle = '#6d5a94'; for (const p of predios) if (p.z > -330 && p.z < 330 && p.x > -290) g.fillRect(p.x - p.lx / 2, p.z - p.lz / 2, p.lx, p.lz);
+    g.fillStyle = '#b9a7d6'; for (const x of X) g.fillRect(x - MEIA_RUA * 0.8, Z[0] - 8, MEIA_RUA * 1.6, 646); for (const z of Z) g.fillRect(X[0] - 8, z - MEIA_RUA * 0.8, 556, MEIA_RUA * 1.6);
+    g.fillStyle = '#ff7eb6'; for (const r of rampas) g.fillRect(r.x - 3, r.z - 5, 6, 10);
+    return c;
+  }
+  mini() {
+    const g = this.g, W = this.e.mapa.width, R = W / 2, m = this.m, J = m.jogador, v = J.carro ? Math.hypot(J.carro.vx, J.carro.vz) : 0;
+    this.z = (this.z ?? 1.5) + ((J.carro ? 1.5 - Math.min(0.55, v / 80) : 1.9) - (this.z ?? 1.5)) * 0.08; const k = this.z * (W / 220), a = m.camera.a;
+    const tela = (x, z) => { const dx = (x - J.x) * k, dz = (z - J.z) * k, s = Math.sin(a), q = Math.cos(a); return [R - (dx * q - dz * s), R - (dx * s + dz * q)]; };
+    g.save(); g.clearRect(0, 0, W, W); g.beginPath(); g.arc(R, R, R - 2, 0, 7); g.clip(); g.fillStyle = '#1b1430'; g.fillRect(0, 0, W, W);
+    g.save(); g.translate(R, R); g.rotate(a + Math.PI); g.scale(k / ESC, k / ESC); g.drawImage(this.base, -(J.x + OX) * ESC, -(J.z + OZ) * ESC); g.restore();
+    const d = m.missoes.destino();
+    if (d) { g.strokeStyle = '#ffe14d'; g.lineWidth = 5; g.lineJoin = 'round'; g.beginPath(); rota(J.x, J.z, d.x, d.z).forEach((p, i) => { const [x, y] = tela(p.x, p.z); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); }
+    const prende = (x, y) => { const dx = x - R, dy = y - R, l = Math.hypot(dx, dy), L = R - 13; return l > L ? [R + (dx / l) * L, R + (dy / l) * L] : [x, y]; };
+    const bola = (x, y, r, c, t) => { g.fillStyle = '#150a26'; g.beginPath(); g.arc(x, y, r + 2, 0, 7); g.fill(); g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); if (t) { g.fillStyle = '#150a26'; g.font = `800 ${r * 1.5}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, x, y + 0.5); } };
+    if (!m.missoes.ativa) for (const q of MISSOES) bola(...prende(...tela(q.x, q.z)), 9, COR[q.tipo], LETRA[q.tipo]);
+    if (d) bola(...prende(...tela(d.x, d.z)), 8, '#ffe14d');
+    const pis = (m.tempo * 4) % 1 < 0.5; for (const c of m.frota.lista) if (c.tipo === 'policia' && c.motorista === 'npc' && dist(c.x - J.x, c.z - J.z) < 170) { const p = tela(c.x, c.z); bola(...(c.papel === 'perseguicao' ? prende(...p) : p), 6, c.papel === 'perseguicao' ? (pis ? '#ff3b5c' : '#4a86ff') : '#8fb4ff'); }
+    g.translate(R, R); g.rotate(a - (J.carro || J.p).a); g.fillStyle = '#fff'; g.strokeStyle = '#150a26'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -12); g.lineTo(8.5, 9); g.lineTo(0, 4.5); g.lineTo(-8.5, 9); g.closePath(); g.stroke(); g.fill(); g.restore();
+    const s = Math.sin(a), q = Math.cos(a), N = [R - s * (R - 13), R + q * (R - 13)]; g.fillStyle = '#150a26cc'; g.beginPath(); g.arc(N[0], N[1], 10, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '800 13px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('N', N[0], N[1] + 1);
+  }
+}
