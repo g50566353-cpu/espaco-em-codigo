@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { Malha, V } from 'jogo/malha.js';
 import { texturaBrilho } from 'jogo/materiais.js';
-import { objetos, postes, alturaChao } from 'jogo/mapa.js';
+import { objetos, postes, alturaChao, perto } from 'jogo/mapa.js';
 import { acaso, dist } from 'jogo/base.js';
 
 /** Pontos com cor, tamanho em metros e transparência próprios. */
@@ -59,6 +59,7 @@ export class Efeitos {
     this.im = {};
     for (const [t, l] of Object.entries(this.porTipo)) { const m = new Malha(); FORMAS[t](m); const im = new THREE.InstancedMesh(m.suaviza(30).geo(), mat, l.length); im.castShadow = im.receiveShadow = true; im.frustumCulled = false; this.im[t] = im; l.forEach((o) => this.matriz(o)); cena.add(im); }
     this.vivos = new Set(); this.jatos = [];
+    this.furos = new THREE.InstancedMesh(new THREE.CircleGeometry(0.055, 8), new THREE.MeshBasicMaterial({ color: 0x140e16, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }), 90); this.furos.count = 0; this.iFuro = 0; this.furos.frustumCulled = false; cena.add(this.furos);
   }
   ch(x, z) { return Math.floor(x / 12) * 1000 + Math.floor(z / 12); }
   matriz(o) { E.set(o.rx, o.a, o.rz, 'YXZ'); M4.compose(P.set(o.x, o.y, o.z), Q.setFromEuler(E), UM); this.im[o.tipo].setMatrixAt(o.i, M4); this.im[o.tipo].instanceMatrix.needsUpdate = true; }
@@ -98,8 +99,13 @@ export class Efeitos {
   /** tipo: fumo, escuro, poeira, agua (normais); faisca, fogo, nitro (somam luz) */
   solta(tipo, x, y, z, vx = 0, vy = 0, vz = 0) {
     if (this.part.length > 640) return;
-    const D = { fumo: [1.25, 1.5, 4.6, 0.92, 0.8, 0.9, 0.3, 0.5], escuro: [1.8, 0.7, 3.2, 0.1, 0.08, 0.11, 0.6, 1.4], poeira: [1.0, 1.0, 3.6, 0.85, 0.6, 0.5, 0.35, 0.2], agua: [1.0, 0.3, 0.9, 0.75, 0.9, 1, 0.5, -16], faisca: [0.45, 0.14, 0.05, 3, 1.7, 0.6, 1, -14], fogo: [0.6, 1.1, 0.5, 2.4, 0.75, 0.15, 0.75, 3], nitro: [0.16, 0.42, 0.12, 0.5, 1.4, 3.2, 0.9, 0] }[tipo];
+    const D = { fumo: [1.25, 1.5, 4.6, 0.92, 0.8, 0.9, 0.3, 0.5], escuro: [1.8, 0.7, 3.2, 0.1, 0.08, 0.11, 0.6, 1.4], poeira: [1.0, 1.0, 3.6, 0.85, 0.6, 0.5, 0.35, 0.2], agua: [1.0, 0.3, 0.9, 0.75, 0.9, 1, 0.5, -16], faisca: [0.45, 0.14, 0.05, 3, 1.7, 0.6, 1, -14], fogo: [0.6, 1.1, 0.5, 2.4, 0.75, 0.15, 0.75, 3], nitro: [0.16, 0.42, 0.12, 0.5, 1.4, 3.2, 0.9, 0], clarao: [0.05, 0.42, 0.2, 2.6, 1.5, 0.6, 0.9, 0], impacto: [0.13, 0.35, 0.95, 1.6, 1.4, 1.1, 0.75, 0], fumaca: [0.7, 0.16, 0.8, 0.75, 0.7, 0.8, 0.28, 0.4], lasca: [0.6, 0.12, 0.7, 0.72, 0.62, 0.66, 0.6, -1.5], tecido: [0.35, 0.1, 0.3, 0.95, 0.85, 0.9, 0.5, -3] }[tipo];
     this.part.push({ tipo, x, y, z, vx, vy, vz, t: 0, d: D, vida: D[0] * acaso(0.75, 1.25) });
+  }
+  /** Marca na parede atingida: acha a face mais próxima do ponto. O mais velho dá lugar ao novo. */
+  furo(h) {
+    let md = 0.3, a = null, x = h.x, z = h.z; perto(h.x, h.z, 0.5, (c) => { if (h.y > c.alt || h.x < c.x0 - 0.2 || h.x > c.x1 + 0.2 || h.z < c.z0 - 0.2 || h.z > c.z1 + 0.2) return; for (const [d, r, px, pz] of [[Math.abs(h.x - c.x0), -Math.PI / 2, c.x0 - 0.02, h.z], [Math.abs(h.x - c.x1), Math.PI / 2, c.x1 + 0.02, h.z], [Math.abs(h.z - c.z0), Math.PI, h.x, c.z0 - 0.02], [Math.abs(h.z - c.z1), 0, h.x, c.z1 + 0.02]]) if (d < md) { md = d; a = r; x = px; z = pz; } });
+    if (a === null) return; M4.compose(P.set(x, h.y, z), Q.setFromEuler(E.set(0, a, 0, 'YXZ')), UM); const i = this.iFuro++ % 90; this.furos.setMatrixAt(i, M4); this.furos.count = Math.min(90, this.iFuro); this.furos.instanceMatrix.needsUpdate = true;
   }
   explode(x, y, z) {
     for (let k = 0; k < 34; k++) { const a = acaso(0, 6.28), v = acaso(1, 7); this.solta('fogo', x + acaso(-1, 1), y + acaso(0, 1), z + acaso(-1, 1), Math.cos(a) * v, acaso(1, 7), Math.sin(a) * v); if (k % 2) this.solta('escuro', x, y + 0.8, z, Math.cos(a) * v * 0.5, acaso(1, 4), Math.sin(a) * v * 0.5); this.solta('faisca', x, y + 0.6, z, Math.cos(a) * v * 2, acaso(3, 11), Math.sin(a) * v * 2); }
@@ -126,7 +132,7 @@ export class Efeitos {
     this.clarao = Math.max(0, (this.clarao || 0) - dt * 2.2);
   }
   desenha(foco) {
-    for (const p of this.part) { const k = p.t / p.vida, [, t0, t1, r, g, b, a] = p.d, tam = t0 + (t1 - t0) * k, n = p.tipo === 'faisca' || p.tipo === 'fogo' || p.tipo === 'nitro' ? this.luz : this.fumo; n.poe(p.x, p.y, p.z, tam, r, g, b, a * (1 - k) * Math.min(1, k * 8 + 0.2)); }
+    for (const p of this.part) { const k = p.t / p.vida, [, t0, t1, r, g, b, a] = p.d, tam = t0 + (t1 - t0) * k, n = SOMA.has(p.tipo) ? this.luz : this.fumo; n.poe(p.x, p.y, p.z, tam, r, g, b, a * (1 - k) * Math.min(1, k * 8 + 0.2)); }
     if (this.clarao > 0) this.luz.poe(this.cx, this.cy + 1, this.cz, 26 * this.clarao, 2.6, 1.3, 0.5, this.clarao);
     for (const o of this.porTipo.poste) { if (o.solto) continue; const dx = o.x - foco.x, dz = o.z - foco.z; if (dx * dx + dz * dz > 32000) continue; const s = Math.sin(o.a), c = Math.cos(o.a); this.luz.poe(o.x + s * 1.6, o.y + 6.3, o.z + c * 1.6, 2.6, 1.3, 0.72, 0.34, 0.55); }
     this.fumo.fecha(); this.luz.fecha();
@@ -134,4 +140,5 @@ export class Efeitos {
   }
   escala(alturaPx, fov) { const e = alturaPx / (2 * Math.tan((fov * Math.PI) / 360)); this.fumo.o.material.uniforms.esc.value = e; this.luz.o.material.uniforms.esc.value = e; }
 }
+const SOMA = new Set(['faisca', 'fogo', 'nitro', 'clarao', 'impacto']);
 const E = new THREE.Euler(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), UM = new THREE.Vector3(1, 1, 1), M4 = new THREE.Matrix4();

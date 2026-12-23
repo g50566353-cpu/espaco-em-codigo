@@ -51,10 +51,10 @@ export class Transito {
     const m = this.m, k = c.ctl, v = c.via, [, L] = eixos(v);
     k.nitro = false; k.freioMao = false;
     if (c.solto > 0) { c.solto -= dt; k.acel = 0; k.dir = 0; if (c.solto <= 0 && Math.abs(difAng(c.a, angVia(v))) > 1.9 && !c.curva) encaixa(c); return; }
-    let alvo, quer = c.cruzeiro;
+    if (c.panico > 0) c.panico -= dt; const medo = c.panico > 0; let alvo, quer = medo ? 23 : c.cruzeiro;
     if (c.curva) {
       while (c.curva.length && dist(c.curva[0].x - c.x, c.curva[0].z - c.z) < 3.2) c.curva.shift();
-      if (!c.curva.length) c.curva = null; else { alvo = c.curva[Math.min(1, c.curva.length - 1)]; quer = Math.min(quer, 6.4); }
+      if (!c.curva.length) c.curva = null; else { alvo = c.curva[Math.min(1, c.curva.length - 1)]; quer = Math.min(quer, medo ? 10 : 6.4); }
     }
     if (!alvo) {
       const u = v.eixo === 'z' ? c.z : c.x, falta = (L[c.prox] - u) * v.s;
@@ -62,7 +62,7 @@ export class Transito {
       if (c.plano && c.plano !== 'reto') quer = Math.min(quer, 5.5 + Math.max(0, falta - 12) * 0.5);
       // Para antes da faixa de pedestres no vermelho; no amarelo, só se ainda dá.
       const luz = sinal(m.tempo, v.eixo), linha = falta - 17.5;
-      if (linha > -2 && linha < 34 && (luz === 0 || (luz === 1 && linha > c.vf * 0.5))) quer = Math.min(quer, Math.max(0, linha) * 0.75), (c.noSinal = linha < 14);
+      if (!medo && linha > -2 && linha < 34 && (luz === 0 || (luz === 1 && linha > c.vf * 0.5))) quer = Math.min(quer, Math.max(0, linha) * 0.75), (c.noSinal = linha < 14);
       else c.noSinal = false;
       if (falta < 11.5) { vira(c); if (c.curva) alvo = c.curva[1]; }
       alvo ||= naFaixa(c.via, u + v.s * (7 + Math.max(0, c.vf) * 0.55));
@@ -102,7 +102,17 @@ export class Transito {
     }
     return null;
   }
-  zera(c) { c.cruzeiro = acaso(10.5, 14.5); c.espera = 0; c.buzina = 0; c.preso = 0; c.re = 0; c.curva = null; c.plano = null; c.quieto = 0; }
+  zera(c) { c.cruzeiro = acaso(10.5, 14.5); c.espera = 0; c.buzina = 0; c.preso = 0; c.re = 0; c.curva = null; c.plano = null; c.quieto = 0; c.panico = 0; }
+  /** Motorista ouviu tiro ou explosão: acelera e fura o sinal, ou larga o carro e corre se estiver preso. */
+  panico(c, x, z) {
+    if (c.papel !== 'transito' || c.tipo === 'policia' || c.panico > 0) return; c.panico = acaso(6, 10);
+    if (Math.abs(c.vf) < 2.5 && dist(c.x - x, c.z - z) < 22 && Math.random() < 0.45) this.desce(c, null, x, z);
+  }
+  /** Tira o motorista do carro: para brigar com alguém ou para fugir de um ponto. */
+  desce(c, alvo, x = c.x, z = c.z) {
+    const m = this.m, q = m.jogador.porta(c, -1, 0.6), p = m.pedestres.prepara(m.pessoas.criar(q.x, q.z, c.a)); c.papel = 'largado'; c.motorista = null; c.via = null; Object.assign(c.ctl, { acel: 0, dir: 0, freioMao: true, nitro: false }); m.som?.porta();
+    if (alvo) { p.jeito = 'valente'; p.vida = 85; m.pedestres.briga(p, alvo); } else m.pedestres.foge(p, x, z, 12); return p;
+  }
 
   passo(dt) {
     const { frota, foco } = this.m;
@@ -113,7 +123,7 @@ export class Transito {
     this.t -= dt; if (this.t > 0) return; this.t = 0.25;
     let n = 0, pat = 0, est = 0;
     for (const c of [...frota.lista]) {
-      if (c.missao || c === this.m.jogador.carro || c.papel === 'perseguicao') continue;
+      if (c.missao || c === this.m.jogador.carro || c.papel === 'perseguicao' || c.papel === 'equipe') continue;
       const d = dist(c.x - foco.x, c.z - foco.z), visto = d < 170 && this.m.visivel(c.x, c.z, 170);
       const lixo = c.papel === 'transito' && (c.quieto > 22 || !naRua(c.x, c.z) && c.quieto > 6 || c.vida <= 0);
       if (!visto && (d > 235 || (lixo && d > 45) || (c.papel === 'largado' && d > 130))) { if (lixo) this.reciclados++; if (c.vaga) c.vaga.c = null; frota.remover(c); continue; }

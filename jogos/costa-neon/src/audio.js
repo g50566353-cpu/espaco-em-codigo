@@ -54,7 +54,7 @@ export class Som {
       this.vai(this.vento.g.gain, limitar(v / 60, 0, 1) ** 2 * 0.1); this.vai(this.jato.g.gain, c.usandoNitro ? 0.4 : 0, 0.05); this.vai(this.jato.f.frequency, 700 + v * 22);
     } else { for (const g of [this.mG, this.pneu.g, this.pneu2.g, this.vento.g, this.jato.g, this.bG]) this.vai(g.gain, 0, 0.09); }
     this.vai(this.mar.g.gain, limitar((J.x - 190) / 150, 0, 1) * (0.1 + 0.05 * Math.sin(m.tempo * 0.7)), 0.2);
-    let d = 1e9; for (const p of m.frota.lista) if (p.papel === 'perseguicao') d = Math.min(d, dist(p.x - J.x, p.z - J.z));
+    let d = 1e9; for (const p of m.frota.lista) if (p.papel === 'perseguicao' || p.papel === 'equipe') d = Math.min(d, dist(p.x - J.x, p.z - J.z));
     this.vai(this.sG.gain, d < 220 ? 0.15 / (1 + d / 24) + 0.012 : 0, 0.1); const u = d < 34 ? Math.abs(((m.tempo * 3.4) % 1) * 2 - 1) : 0.5 - 0.5 * Math.cos(m.tempo * 1.9); this.vai(this.s1.frequency, 640 + u * 720, 0.02); this.vai(this.s2.frequency, 645 + u * 722, 0.02);
     const toca = !!c && this.estacao < RADIOS.length && J.estado !== 'fim'; this.vai(this.musica.gain, toca ? 0.72 : 0, 0.12); if (toca) this.sequencia();
   }
@@ -78,6 +78,19 @@ export class Som {
 
   vol(x, z, a = 26) { return this.ouvinte ? 1 / (1 + dist(x - this.ouvinte.x, z - this.ouvinte.z) / a) ** 1.5 : 1; }
   batida(f, x, z) { if (!this.ok || this.c.currentTime < (this.ub || 0)) return; this.ub = this.c.currentTime + 0.07; const v = limitar(f / 26, 0.06, 1) * this.vol(x, z), t = this.c.currentTime; this.chiado(t, 0.12 + v * 0.32, v * 0.9, 'lowpass', 900 + v * 2600); this.nota('triangle', 120, t, 0.2, v * 0.7, this.fx, { ate: 38 }); if (v > 0.35) this.chiado(t + 0.05, 0.5, v * 0.18, 'highpass', 4200); }
+  /** Tiro: estalo agudo, corpo grave e uma cauda que imita o eco entre os prédios. */
+  tiro(id, x, z) {
+    if (!this.ok) return; const t = this.c.currentTime, v = this.vol(x, z, 46), [g, f, d, h] = { pistola: [0.75, 2100, 0.13, 165], metralha: [0.5, 2700, 0.09, 210], escopeta: [1.05, 1300, 0.24, 105] }[id];
+    this.chiado(t, 0.018, v * g, 'highpass', 3600); this.chiado(t, d, v * g * 1.1, 'lowpass', f); this.nota('triangle', h, t, d * 0.9, v * g * 0.8, this.fx, { ate: 42 }); this.chiado(t + 0.07, id === 'metralha' ? 0.22 : 0.55, v * g * 0.16, 'bandpass', 620);
+  }
+  soco(x, z, k = 1) { if (!this.ok) return; const t = this.c.currentTime, v = this.vol(x, z) * k; this.nota('sine', 150, t, 0.11, v * 0.75, this.fx, { ate: 46 }); this.chiado(t, 0.05, v * 0.5, 'bandpass', 900); }
+  golpe() { if (this.ok) this.chiado(this.c.currentTime + 0.05, 0.1, 0.13, 'bandpass', 1300); }
+  saca() { if (this.ok) { const t = this.c.currentTime; this.chiado(t, 0.035, 0.2, 'highpass', 2600); this.nota('square', 900, t + 0.05, 0.02, 0.05); } }
+  vazio() { if (this.ok) this.nota('square', 1500, this.c.currentTime, 0.018, 0.09); }
+  recarrega(d) { if (!this.ok) return; const t = this.c.currentTime; for (const [k, f] of [[0.15, 1700], [0.62, 1200], [0.88, 2300]]) { this.chiado(t + d * k, 0.04, 0.24, 'bandpass', f); this.nota('square', f * 0.4, t + d * k, 0.025, 0.05); } }
+  item() { this.toca([76, 83, 88], 'triangle', 0.13, 0.055, 0.16); }
+  /** Susto curto de pedestre; no máximo um a cada meio segundo. */
+  grito(x, z, fem) { if (!this.ok || this.c.currentTime < (this.ug || 0)) return; const t = this.c.currentTime, f = (fem ? 620 : 330) * acaso(0.9, 1.15), v = this.vol(x, z, 14) * 0.11; this.ug = t + 0.5; this.nota('sawtooth', f, t, 0.34, v, this.fx, { ate: f * 0.72, filtro: 2400, at: 0.04 }); this.nota('triangle', f * 2.02, t, 0.28, v * 0.6, this.fx, { ate: f * 1.4, at: 0.04 }); }
   objeto(x, z) { if (!this.ok) return; const t = this.c.currentTime, v = this.vol(x, z); this.nota('square', acaso(140, 260), t, 0.09, v * 0.16, this.fx, { ate: 70 }); this.chiado(t, 0.1, v * 0.26, 'bandpass', 1800); }
   explosao(x, z) { if (!this.ok) return; const t = this.c.currentTime, v = this.vol(x, z, 60); this.chiado(t, 1.6, v * 1.1, 'lowpass', 700); this.nota('sine', 90, t, 1.1, v, this.fx, { ate: 24 }); }
   buzina(x, z) { if (!this.ok) return; const t = this.c.currentTime, v = this.vol(x, z) * 0.09, f = acaso(330, 460); for (const d of [0, 0.22]) { this.nota('square', f, t + d, 0.17, v); this.nota('square', f * 1.26, t + d, 0.17, v); } }

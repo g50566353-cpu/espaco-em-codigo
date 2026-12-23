@@ -67,6 +67,24 @@ export class Malha {
     }
     return this;
   }
+  /** Elipsoide: cabeças, capacetes, espelhos, folhagem. */
+  bola(x, y, z, rx, ry, rz, hex, mat, n = 8, k = 6, y0 = -1, y1 = 1) {
+    const an = [], a0 = Math.asin(y0), a1 = Math.asin(y1);
+    for (let i = 0; i <= k; i++) { const t = a0 + ((a1 - a0) * i) / k, c = Math.max(0.001, Math.cos(t)), s = Math.sin(t); an.push(Array.from({ length: n }, (_, j) => { const u = (j / n) * 6.28319; return V(x + Math.sin(u) * c * rx, y + s * ry, z + Math.cos(u) * c * rz); })); }
+    return this.casco(an, hex, mat, { fecha: y0 > -0.99 || y1 < 0.99 });
+  }
+  /** Tubo entre dois pontos. */
+  tubo(a, b, r0, r1, hex, mat, n = 6) {
+    const d = b.clone().sub(a).normalize(), u = Math.abs(d.y) > 0.9 ? V(1, 0, 0) : V(0, 1, 0), p = u.clone().cross(d).normalize(), q = d.clone().cross(p);
+    const an = [[a, r0], [b, r1]].map(([c, r]) => Array.from({ length: n }, (_, j) => { const t = (j / n) * 6.28319; return c.clone().addScaledVector(p, Math.cos(t) * r).addScaledVector(q, Math.sin(t) * r); }));
+    return this.casco(an, hex, mat);
+  }
+  /** Espelha em x (mão direita a partir da esquerda), sem virar as faces do avesso. */
+  espelha() {
+    for (const l of [this.p, this.n]) for (let i = 0; i < l.length; i += 3) l[i] *= -1;
+    for (const [l, n] of [[this.p, 3], [this.n, 3], [this.c, 3], [this.m, 3], [this.u, 2]]) for (let t = 0; t < l.length; t += n * 3) for (let k = 0; k < n; k++) { const a = l[t + n + k]; l[t + n + k] = l[t + n * 2 + k]; l[t + n * 2 + k] = a; }
+    return this;
+  }
   /** Suaviza as normais entre faces que se encontram com ângulo menor que o limite (graus). */
   suaviza(graus = 40) {
     const lim = Math.cos((graus * Math.PI) / 180), mapa = new Map(), { p, n } = this, q = p.length / 3, novo = n.slice();

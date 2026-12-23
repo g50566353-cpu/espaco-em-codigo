@@ -2,11 +2,16 @@
 import { alturaChao, empurrar, NIVEL_MAR } from 'jogo/mapa.js';
 import { amortece, difAng, dist, limitar, acaso } from 'jogo/base.js';
 import { distCarro, NEUTRO } from 'jogo/veiculos.js';
+import { VISUAL_JOGADOR } from 'jogo/corpo.js';
+import { contraCarros } from 'jogo/pessoas.js';
+import { ARMAS } from 'jogo/armas_modelo.js';
 
-export const VISUAL = { pele: 0xd99a6c, cabelo: 0x2a1a14, camisa: 0xff4f9a, calca: 0xf4ead8, perna: 0xf4ead8, tenis: 0xffffff, branco: 0xffffff, oculos: true };
+const INICIO = () => ({ punhos: {}, pistola: { pente: 12, reserva: 36 } });
 const VOLTA = { preso: { x: 45, z: 123.4, a: Math.PI / 2 }, apagou: { x: 135, z: -56.6, a: Math.PI / 2 } };
 export class Jogador {
-  constructor(m, x, z, a) { this.m = m; this.p = m.pessoas.criar(x, z, a, VISUAL, 'jogador'); this.p.esc = 1; this.p.estado = 'jogador'; this.carro = null; this.estado = 'pe'; this.vida = 100; this.dinheiro = 0; this.semDano = 0; this.t = 0; }
+  constructor(m, x, z, a) { this.m = m; this.p = m.pessoas.criar(x, z, a, VISUAL_JOGADOR, 'jogador'); this.p.esc = 1; this.p.estado = 'jogador'; this.carro = null; this.estado = 'pe'; this.vida = 100; this.dinheiro = 0; this.semDano = 0; this.t = 0; this.colete = 0; this.armas = INICIO(); this.arma = 'punhos'; this.recarga = this.tMira = this.tBriga = 0; }
+  /** Armas do progresso salvo; o que vier estranho é ignorado. */
+  guarda(l) { for (const [k, v] of Object.entries(l || {})) { const A = ARMAS[k]; if (!A || !v || typeof v !== 'object') continue; this.armas[k] = A.pente ? { pente: limitar(v.pente | 0, 0, A.pente), reserva: limitar(v.reserva | 0, 0, A.reserva) } : {}; } }
   get x() { return (this.carro || this.p).x; }
   get z() { return (this.carro || this.p).z; }
 
@@ -18,9 +23,11 @@ export class Jogador {
   entrar(c) {
     const m = this.m;
     if (c.motorista === 'npc') {                         // tira o motorista
-      const s = this.porta(c, -1), ped = m.pessoas.criar(s.x, s.z, c.a); ped.estado = 'foge'; ped.a = c.a + Math.PI / 2 + acaso(-0.6, 0.6);
-      if (c.tipo === 'policia') m.policia.crime(2, 'Roubo de viatura'); else if (m.policia.testemunha(c.x, c.z)) m.policia.crime(1, 'Roubo de carro à vista da polícia');
-    } else if (c.tipo === 'policia' && c.papel === 'parado') m.policia.crime(1, 'Roubo de viatura');
+      const s = this.porta(c, -1);
+      if (c.tipo === 'policia') { m.guardas.nasce(s.x, s.z, c.a, null, -1).bravo = 8; m.policia.minimo(2, 'Roubo de viatura'); } else { const q = m.pedestres.prepara(m.pessoas.criar(s.x, s.z, c.a + Math.PI / 2 + acaso(-0.6, 0.6))); if (q.jeito === 'valente' && !m.armado()) m.pedestres.briga(q, this.p); else m.pedestres.foge(q, c.x, c.z, 9); }
+      if (c.tipo === 'policia') { /* já contou acima */ } else if (m.policia.testemunha(c.x, c.z)) m.policia.crime(1, 'Roubo de carro à vista da polícia');
+    } else if (c.papel === 'equipe') { for (const g of c.equipe || []) g.carro = null; c.equipe = null; c.dentro = 0; m.policia.minimo(2, 'Roubo de viatura'); }
+    else if (c.tipo === 'policia' && c.papel === 'parado') m.policia.crime(1, 'Roubo de viatura');
     if (c.vaga) { c.vaga.c = null; c.vaga = null; }
     c.via = null; c.papel = 'jogador'; c.blindagem ??= 0.7; c.motorista = 'jogador'; Object.assign(c.ctl, NEUTRO); c.solto = 0;
     this.carro = c; this.estado = 'entrando'; this.t = 0; this.de = { x: this.p.x, z: this.p.z };
@@ -40,7 +47,7 @@ export class Jogador {
     this.carro = null; this.estado = 'pe'; this.trocou = 0.3; m.som?.porta();
   }
   machuca(v, motivo) {
-    if (this.estado === 'fim' || this.semProt > 0) return; this.vida -= v; this.semDano = 0; this.dor = Math.min(1, (this.dor || 0) + v / 30);
+    if (this.estado === 'fim' || this.semProt > 0) return; if (this.colete > 0 && motivo !== 'queda') { const a = Math.min(this.colete, v * 0.7); this.colete -= a; v -= a; } this.vida -= v; this.semDano = 0; this.dor = Math.min(1, (this.dor || 0) + v / 30);
     if (this.vida <= 0) { this.vida = 0; this.encerra('apagou', motivo); }
   }
   encerra(tipo) {
@@ -52,8 +59,9 @@ export class Jogador {
   volta() {
     const m = this.m, v = VOLTA[this.fim]; if (this.carro) this.sair(true);
     this.dinheiro -= this.multa; this.vida = 100; this.dor = 0; this.semProt = 3;
-    Object.assign(this.p, { x: v.x, z: v.z, y: alturaChao(v.x, v.z), a: v.a, vel: 0, tomba: 0, vy: 0, chao: true, visivel: true, sentado: 0 });
-    m.policia.soltaTodos(); for (const c of [...m.frota.lista]) if (c.tipo === 'policia' && dist(c.x - v.x, c.z - v.z) < 60 && c.motorista) m.frota.remover(c);
+    Object.assign(this.p, { x: v.x, z: v.z, y: alturaChao(v.x, v.z), a: v.a, vel: 0, tomba: 0, vy: 0, chao: true, visivel: true, sentado: 0, kx: 0, kz: 0, mira: 0, golpe: null, guarda: false });
+    if (this.fim === 'preso') { this.armas = INICIO(); this.arma = 'punhos'; this.colete = 0; } this.recarga = this.tMira = this.tBriga = 0;
+    m.policia.soltaTodos(); for (const g of m.guardas.lista) if (dist(g.x - v.x, g.z - v.z) < 60) m.guardas.sai(g); for (const c of [...m.frota.lista]) if (c.tipo === 'policia' && dist(c.x - v.x, c.z - v.z) < 60 && c.motorista) m.frota.remover(c);
     for (const c of m.frota.lista) if (distCarro(c, v.x, v.z) < 1.5) { c.x += 6; }
     this.estado = 'pe'; m.camera.corta(v.a); m.hud.fim(null); m.salva();
   }
@@ -63,7 +71,7 @@ export class Jogador {
     if (this.semDano > 6 && this.vida > 0) this.vida = Math.min(100, this.vida + dt * 4);
     if (this.estado === 'fim') { if (!this.carro) p.tomba += ((this.fim === 'apagou' ? 1 : 0) - p.tomba) * amortece(5, dt); p.vel = 0; if (this.t > 3.6) this.volta(); return; }
     if (this.estado === 'entrando') {
-      const c = this.carro, q = this.porta(c, -1, 0.35), k = limitar(this.t / 0.42, 0, 1); p.x = this.de.x + (q.x - this.de.x) * k; p.z = this.de.z + (q.z - this.de.z) * k; p.a += difAng(p.a, c.a - Math.PI / 2) * amortece(12, dt); p.vel = 2.4; p.fase += dt * 9;
+      const c = this.carro, q = this.porta(c, -1, 0.35), k = limitar(this.t / 0.42, 0, 1); p.x = this.de.x + (q.x - this.de.x) * k; p.z = this.de.z + (q.z - this.de.z) * k; p.a += difAng(p.a, c.a - Math.PI / 2) * amortece(12, dt); p.vel = 2.4; p.rel = 0; p.fase += dt * 9;
       Object.assign(c.ctl, NEUTRO, { freioMao: true });
       if (k >= 1) { this.estado = 'carro'; p.vel = 0; m.hud.carro(c); }
       return;
@@ -72,25 +80,22 @@ export class Jogador {
     // ---------- a pé ----------
     if (i.entra && !this.trocou) { const c = this.carroPerto(); if (c) { if (Math.hypot(c.vx, c.vz) < 7.5) { this.entrar(c); return; } } }
     const ca = m.camera.a, s = Math.sin(ca), q = Math.cos(ca), n = Math.hypot(i.x, i.y), mx = s * i.y - q * i.x, mz = q * i.y + s * i.x;
-    const agua = p.y < NIVEL_MAR - 0.1, alvo = n > 0.08 ? Math.min(1, n) * (i.corre ? 6.6 : 3.1) * (agua ? 0.45 : 1) : 0;
+    // Com a arma apontada (ou a guarda alta) o corpo olha para a câmera e as pernas andam para onde a pessoa pedir.
+    const trava = this.mirando || this.tMira > 0 || p.guarda, lento = p.guarda ? 1.7 : this.mirando ? 2.3 : this.tMira > 0 ? 3.4 : 9;
+    const agua = p.y < NIVEL_MAR - 0.1, alvo = n > 0.08 && !p.golpe ? Math.min(lento, Math.min(1, n) * (i.corre ? 6.6 : 3.1)) * (agua ? 0.45 : 1) : 0;
     p.vel += (alvo - p.vel) * amortece(p.chao ? (alvo ? 9 : 13) : 2, dt);
-    if (alvo) p.a += difAng(p.a, Math.atan2(mx, mz)) * amortece(p.chao ? 12 : 4, dt);
+    if (alvo) { const d = Math.atan2(mx, mz); p.rumo = trava && p.vel > 0.6 ? p.rumo + difAng(p.rumo, d) * amortece(p.chao ? 14 : 4, dt) : trava ? d : p.a; if (!trava) { p.a += difAng(p.a, d) * amortece(p.chao ? 12 : 4, dt); p.rumo = p.a; } } else if (!trava) p.rumo = p.a;
+    if (trava) p.a += difAng(p.a, ca) * amortece(20, dt); p.rel = trava ? difAng(p.a, p.rumo) : 0;
     if (i.pula) this.pulo = 0.13; else this.pulo = Math.max(0, (this.pulo || 0) - dt);
     this.solo = p.chao ? 0.1 : Math.max(0, (this.solo || 0) - dt);
     if (this.pulo > 0 && this.solo > 0) { p.vy = 6.4; p.chao = false; this.pulo = this.solo = 0; m.som?.pulo(); }
-    p.vx = Math.sin(p.a) * p.vel; p.vz = Math.cos(p.a) * p.vel;
-    const ax = p.x, az = p.z; p.x += p.vx * dt; p.z += p.vz * dt;
+    p.vx = Math.sin(p.rumo) * p.vel; p.vz = Math.cos(p.rumo) * p.vel;
+    const ax = p.x, az = p.z, atrito = Math.exp(-8 * dt); p.x += (p.vx + p.kx) * dt; p.z += (p.vz + p.kz) * dt; p.kx *= atrito; p.kz *= atrito;
     if (alturaChao(p.x, p.z) > p.y + 0.55) { p.x = ax; p.z = az; }
     empurrar(p, 0.34, p.y); m.efeitos.seguraPe(p);
     // Carros são sólidos para quem está a pé; rápidos, atropelam.
-    for (const c of m.frota.lista) {
-      const dx = p.x - c.x, dz = p.z - c.z; if (dx * dx + dz * dz > 16 || p.y > c.y + c.e.H * 0.8) continue;
-      const S = Math.sin(c.a), Q = Math.cos(c.a), f = dx * S + dz * Q, l = -dx * Q + dz * S, hf = c.e.L / 2 + 0.3, hl = c.e.W / 2 + 0.3;
-      if (Math.abs(f) >= hf || Math.abs(l) >= hl) continue;
-      const pf = hf - Math.abs(f), pl = hl - Math.abs(l); let nf = 0, nl = 0; if (pl < pf) nl = pl * (Math.sign(l) || 1); else nf = pf * (Math.sign(f) || 1);
-      p.x += S * nf - Q * nl; p.z += Q * nf + S * nl;
-      const v = Math.hypot(c.vx, c.vz); if (v > 6 && !this.semProt) { this.machuca(v * 2.1, 'atropelado'); this.semProt = 0.8; p.vy = 3.5; p.chao = false; p.vel = 0; p.x += c.vx * 0.12; p.z += c.vz * 0.12; m.som?.batida(v * 0.6, p.x, p.z); }
-    }
+    const c = contraCarros(p, m.frota.lista), v = c ? Math.hypot(c.vx, c.vz) : 0;
+    if (v > 6 && !this.semProt) { this.machuca(v * 2.1, 'atropelado'); this.semProt = 0.8; p.vy = 3.5; p.chao = false; p.vel = 0; p.x += c.vx * 0.12; p.z += c.vz * 0.12; m.som?.batida(v * 0.6, p.x, p.z); }
     empurrar(p, 0.34, p.y);
     const h = alturaChao(p.x, p.z);
     if (!p.chao || p.y > h + 0.25) { p.vy -= 18 * dt; p.y += p.vy * dt; p.chao = false; if (p.y <= h) { p.y = h; p.chao = true; if (p.vy < -11) this.machuca((-p.vy - 10) * 5, 'queda'); p.vy = 0; } } else { p.y += (h - p.y) * amortece(22, dt); p.vy = 0; }

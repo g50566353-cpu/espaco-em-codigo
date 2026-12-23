@@ -8,13 +8,16 @@ import { Frota, NEUTRO } from 'jogo/veiculos.js';
 import { Pessoas } from 'jogo/pessoas.js';
 import { Efeitos } from 'jogo/efeitos.js';
 import { Transito, sinal } from 'jogo/transito.js';
-import { Policia } from 'jogo/policia.js';
+import { Policia, emServico } from 'jogo/policia.js';
 import { Jogador } from 'jogo/jogador.js';
 import { Camera } from 'jogo/camera.js';
 import { Missoes } from 'jogo/missoes.js';
 import { Hud } from 'jogo/hud.js';
 import { Som } from 'jogo/audio.js';
-import { Entrada } from 'jogo/entrada.js';
+import { Entrada, PARADO, UNICAS } from 'jogo/entrada.js';
+import { Combate } from 'jogo/combate.js';
+import { Pedestres } from 'jogo/pedestres.js';
+import { Guardas } from 'jogo/guardas.js';
 import { ve, alturaChao, X, VAGA } from 'jogo/mapa.js';
 import { dist, limitar, acaso } from 'jogo/base.js';
 
@@ -40,7 +43,7 @@ const pos = new Pos(renderer);
 // ---------- mundo ----------
 const m = { tempo: 0, foco: { x: 0, z: 0 }, som: new Som() };
 m.camera = new Camera(cam3);
-m.efeitos = new Efeitos(cena, geral); m.pessoas = new Pessoas(cena, geral);
+m.efeitos = new Efeitos(cena, geral); m.pessoas = new Pessoas(cena, geral); m.pessoas.m = m;
 m.frota = new Frota(cena, geral, {
   batida(c, f, x, z, o) {
     const eu = m.jogador?.carro, J = c === eu || o === eu; if (dist(x - m.foco.x, z - m.foco.z) < 90) { m.efeitos.faiscas(x, c.y + 0.5, z, Math.min(16, 3 + (f | 0)), c.vx, c.vz); m.som.batida(f, x, z); }
@@ -50,17 +53,20 @@ m.frota = new Frota(cena, geral, {
     const outro = c === eu ? o : c;
     let culpa = false; if (outro) { const dx = outro.x - eu.x, dz = outro.z - eu.z, d = dist(dx, dz), meu = (eu.px * dx + eu.pz * dz) / d, dele = -(outro.px * dx + outro.pz * dz) / d; culpa = meu > 4 && meu > dele; }
     if (outro?.tipo === 'policia' && outro.motorista === 'npc' && f > 3 && c === eu && culpa && m.tempo > (m.tVtr || 0)) { m.tVtr = m.tempo + 3; m.policia.crime(m.policia.estrelas ? 0.5 : 1, 'Batida em viatura'); }
-    else if (outro?.motorista === 'npc' && f > 7 && c === eu && culpa) m.policia.crime(m.policia.testemunha(x, z) ? 0.6 : 0.2, 'Batida no trânsito');
+    else if (outro?.motorista === 'npc' && f > 7 && c === eu && culpa) { m.policia.crime(m.policia.testemunha(x, z) ? 0.6 : 0.2, 'Batida no trânsito'); if (outro.papel === 'transito' && outro.tipo !== 'policia' && !outro.irado) { outro.irado = Math.random() < 0.3 ? 1.4 : -1; } }
   },
   pouso(c, t, q) { if (c === m.jogador.carro) { m.missoes.pouso(c, t); if (t > 0.3) { m.camera.treme = Math.min(0.8, q / 18); m.som.batida(q * 0.5, c.x, c.z); } } if (t > 0.3) for (let k = 0; k < 8; k++) m.efeitos.solta('poeira', c.x + acaso(-1.4, 1.4), c.y + 0.2, c.z + acaso(-1.4, 1.4), acaso(-2, 2), 0.6, acaso(-2, 2)); },
 });
-m.policia = new Policia(m); m.transito = new Transito(m);
+m.combate = new Combate(cena, m, geral); m.pedestres = new Pedestres(m); m.guardas = new Guardas(m); m.policia = new Policia(m); m.transito = new Transito(m);
 m.jogador = new Jogador(m, 283.4, 6, Math.PI);
 m.entrada = new Entrada(tela, { pausa: () => (estado === 'jogo' ? pausar() : estado === 'pausa' && continuar()), perdeuFoco: () => estado === 'jogo' && pausar(), soltouMouse: () => estado === 'jogo' && pausar(), semMouse: () => estado === 'jogo' && m.hud.dica('Clique na tela para girar a câmera') });
 m.missoes = new Missoes(cena, m); m.hud = new Hud(m);
-m.jogador.dinheiro = Math.max(0, Number(guardado.dinheiro) || 0); Object.assign(m.missoes.feitas, guardado.feitas); if (guardado.radio >= 0) m.som.estacao = guardado.radio | 0;
+m.jogador.guarda(guardado.armas); m.jogador.dinheiro = Math.max(0, Number(guardado.dinheiro) || 0); Object.assign(m.missoes.feitas, guardado.feitas); if (guardado.radio >= 0) m.som.estacao = guardado.radio | 0;
 m.ganha = (v) => { m.jogador.dinheiro += v; m.som.dinheiro(); };
-m.salva = () => { try { localStorage.setItem(CHAVE, JSON.stringify({ dinheiro: m.jogador.dinheiro, feitas: m.missoes.feitas, radio: m.som.estacao })); } catch { /* modo privado */ } };
+m.salva = () => { try { localStorage.setItem(CHAVE, JSON.stringify({ dinheiro: m.jogador.dinheiro, feitas: m.missoes.feitas, radio: m.som.estacao, armas: m.jogador.armas })); } catch { /* modo privado */ } };
+m.armado = () => m.jogador.estado === 'pe' && m.jogador.arma !== 'punhos';
+/** Barulho ou briga: avisa quem está perto, a pé ou dirigindo. */
+m.alerta = (x, z, R, tipo, quem) => { m.pedestres.alerta(x, z, R, tipo, quem); if (tipo !== 'briga') for (const c of m.frota.lista) if (c.papel === 'transito' && dist(c.x - x, c.z - z) < R * 0.6) m.transito.panico(c, x, z); };
 /** O ponto está à vista? Serve para nada nascer nem sumir na frente do jogador. */
 m.visivel = (x, z, R) => {
   const p = cam3.position, dx = x - p.x, dz = z - p.z, d = dist(dx, dz); if (d > R) return false; if (d < 14) return true;
@@ -74,19 +80,26 @@ m.camera.corta(Math.PI);
 function passo(dt, i) {
   m.tempo += dt; const J = m.jogador, f = J.carro || J.p; m.foco.x = f.x; m.foco.z = f.z;
   if (i.radio && J.carro) { m.som.trocaRadio(); m.hud.dica(m.som.nomeRadio()); m.salva(); }
-  J.passo(i, dt); m.transito.passo(dt); m.policia.passo(dt); m.missoes.passo(dt, i); m.frota.passo(dt);
-  m.pessoas.passo(dt, m.frota.lista, J); if ((m.tPov = (m.tPov || 0) - dt) < 0) { m.tPov = 0.3; m.pessoas.povoar(m.foco, m.visivel); }
+  J.passo(i, dt); m.combate.jogador(i, dt); m.transito.passo(dt); m.policia.passo(dt); m.guardas.passo(dt); m.pedestres.passo(dt); m.combate.passo(dt); m.missoes.passo(dt, i); m.frota.passo(dt); m.entrada.ape = !J.carro;
+  if ((m.tPov = (m.tPov || 0) - dt) < 0) { m.tPov = 0.3; m.pedestres.povoar(m.foco, m.visivel); m.pessoas.limpaCaidos(0.3, m.visivel); }
   for (const c of [...m.frota.lista]) {
     const v = Math.hypot(c.vx, c.vz), perto = dist(c.x - m.foco.x, c.z - m.foco.z) < 110;
     if (v > 1.4) m.efeitos.atropelaObjetos(c, (c, o, v) => { if (perto) { m.som.objeto(o.x0, o.z0); m.efeitos.faiscas(o.x0, 0.5, o.z0, 3); } if (c === J.carro) m.policia.crime(m.policia.testemunha(c.x, c.z) ? 0.4 : 0.2, 'Destruição na via pública'); });
-    if (v > 3.4 && perto) for (const p of m.pessoas.lista) {
-      if (p.papel !== 'pedestre') continue; const dx = p.x - c.x, dz = p.z - c.z; if (dx * dx + dz * dz > 14) continue; const s = Math.sin(c.a), q = Math.cos(c.a);
-      if (Math.abs(dx * s + dz * q) < c.e.L / 2 + 0.3 && Math.abs(-dx * q + dz * s) < c.e.W / 2 + 0.25 && m.pessoas.derrubar(p, c.vx, c.vz, v)) { m.som.batida(v * 0.35, p.x, p.z); if (c === J.carro) m.policia.crime(1, 'Atropelamento'); }
+    if (c.irado > 0 && (c.irado -= dt) <= 0 && c.papel === 'transito' && J.carro && Math.hypot(J.carro.vx, J.carro.vz) < 6 && dist(c.x - J.x, c.z - J.z) < 14) m.transito.desce(c, J.p);
+    if (v > 3.4 && perto) for (const p of [...m.pessoas.lista]) {
+      if (p.papel === 'jogador' || p.nocaute || (p.papel === 'guarda' && c !== J.carro)) continue; const dx = p.x - c.x, dz = p.z - c.z; if (dx * dx + dz * dz > 14) continue; const s = Math.sin(c.a), q = Math.cos(c.a);
+      if (Math.abs(dx * s + dz * q) < c.e.L / 2 + 0.3 && Math.abs(-dx * q + dz * s) < c.e.W / 2 + 0.25 && m.pessoas.derrubar(p, c.vx, c.vz, v)) { m.som.batida(v * 0.35, p.x, p.z); m.combate.fere(p, v * 3.6, { x: c.x, z: c.z, quem: c === J.carro ? J.p : null, tipo: 'carro', forca: v * 0.3 }); if (c === J.carro && p.papel === 'pedestre') m.policia.crime(1, 'Atropelamento'); }
     }
     if (perto) efeitosCarro(c, v, dt);
-    if (c.vida <= 0 && !c.destruido) { c.fogo += dt; if (c.fogo > (c === J.carro ? 4 : 5)) { c.destruido = true; c.vy = 6; c.noAr = true; m.efeitos.explode(c.x, c.y, c.z); m.som.explosao(c.x, c.z); m.camera.treme = Math.max(m.camera.treme, limitar(1.2 - dist(c.x - J.x, c.z - J.z) / 40, 0, 1)); const d = dist(c.x - J.x, c.z - J.z); if (d < 7 && c !== J.carro) J.machuca(60 * (1 - d / 8), 'explosão'); c.motorista = c === J.carro ? c.motorista : null; if (c !== J.carro) c.papel = 'largado'; } }
+    if (c.vida <= 0 && !c.destruido) { c.fogo += dt; if (c.fogo > (c === J.carro ? 4 : 5)) { c.destruido = true; c.vy = 6; c.noAr = true; m.efeitos.explode(c.x, c.y, c.z); m.som.explosao(c.x, c.z); m.camera.treme = Math.max(m.camera.treme, limitar(1.2 - dist(c.x - J.x, c.z - J.z) / 40, 0, 1)); const d = dist(c.x - J.x, c.z - J.z); if (d < 7 && c !== J.carro) J.machuca(60 * (1 - d / 8), 'explosão'); explodiu(c); c.motorista = c === J.carro ? c.motorista : null; if (c !== J.carro) c.papel = 'largado'; } }
   }
   m.efeitos.passoObjetos(dt, m.foco); m.efeitos.passo(dt);
+}
+/** A explosão derruba quem está perto, fere outros carros e assusta a rua. */
+function explodiu(c) {
+  for (const p of [...m.pessoas.lista]) { if (p.papel === 'jogador' || p.nocaute) continue; const dx = p.x - c.x, dz = p.z - c.z, d = dist(dx, dz); if (d > 7.5) continue; m.pessoas.derrubar(p, (dx / d) * 9, (dz / d) * 9, 12); m.combate.fere(p, 110 * (1 - d / 9), { x: c.x, z: c.z, quem: c.autor || null, tipo: 'explosao', forca: 5 }); }
+  for (const o of m.frota.lista) { const d = dist(o.x - c.x, o.z - c.z); if (o !== c && d < 7) o.vida = Math.max(0, o.vida - 45 * (1 - d / 8)); }
+  m.alerta(c.x, c.z, 75, 'explosao', null); if (c.autor === m.jogador.p) { if (m.policia.testemunha(c.x, c.z)) m.policia.minimo(2, 'Explosão'); else m.pedestres.testemunham(c.x, c.z, 1, null); }
 }
 function efeitosCarro(c, v, dt) {
   const E = m.efeitos, s = Math.sin(c.a), q = Math.cos(c.a), tras = c.e.L / 2, chance = (n) => Math.random() < n * dt;
@@ -105,7 +118,7 @@ function desenha() {
   for (const c of m.frota.lista) {
     const d = dist(c.x - m.foco.x, c.z - m.foco.z); if (d > 170 || c.destruido) continue; const s = Math.sin(c.a), q = Math.cos(c.a), h = c.e.L / 2, w = c.e.W * 0.32, y = c.y + c.e.H * 0.44;
     for (const l of [1, -1]) { if (c.motorista) L.poe(c.x + s * (h + 0.08) - q * l * w, y, c.z + q * (h + 0.08) + s * l * w, 1.25, 1.5, 1.25, 0.85, 0.5); if (c.motorista || c.luzFreio) L.poe(c.x - s * (h + 0.1) - q * l * w, y + 0.05, c.z - q * (h + 0.1) + s * l * w, c.luzFreio ? 1.5 : 0.8, 2.2, 0.12, 0.14, c.luzFreio ? 0.9 : 0.45); }
-    if (c.papel === 'perseguicao' || (c === m.jogador.carro && c.tipo === 'policia' && m.policia.estrelas)) {
+    if (emServico(c) || (c === m.jogador.carro && c.tipo === 'policia' && m.policia.estrelas)) {
       const f = (t * 5 + c.e.L + (c.lado || 0)) % 1; for (const l of [1, -1]) { const on = l > 0 ? f < 0.5 : f >= 0.5; L.poe(c.x - s * 0.35 - q * l * 0.38, c.y + 1.52, c.z - q * 0.35 + s * l * 0.38, on ? 3.4 : 0.7, l > 0 ? 3.2 : 0.2, 0.25, l > 0 ? 0.3 : 3.4, on ? 1 : 0.5); }
       if (d < vd) { vd = d; vtr = c; }
     }
@@ -114,7 +127,7 @@ function desenha() {
   // Sombra acompanha o jogador em passos de um texel, para não tremer.
   const px = 150 / 2048, F = m.foco, ca = m.camera.a, bx = F.x + Math.sin(ca) * 34, bz = F.z + Math.cos(ca) * 34; AL.set(bx, 0, bz).applyQuaternion(QI); AL.x = Math.round(AL.x / px) * px; AL.y = Math.round(AL.y / px) * px; AL.applyQuaternion(QS);
   sol.target.position.copy(AL); sol.position.copy(AL).addScaledVector(SOL_LUZ, 210);
-  m.frota.desenha(); m.pessoas.desenha(); m.efeitos.desenha(m.foco);
+  m.frota.desenha(); m.pessoas.desenha({ x: cam3.position.x, z: cam3.position.z, a: m.camera.a }); m.combate.desenha(t); m.efeitos.desenha(m.foco);
   const c = m.jogador.carro; pos.nitro += ((c?.usandoNitro ? 1 : 0) - pos.nitro) * 0.12; pos.dano = Math.max(m.jogador.dor || 0, m.jogador.vida < 28 && estado === 'jogo' ? 0.3 + 0.12 * Math.sin(t * 6) : 0); pos.pb += ((m.jogador.estado === 'fim' ? 0.85 : 0) - pos.pb) * 0.05;
   renderer.info.reset(); pos.desenha(cena, cam3);
 }
@@ -148,7 +161,6 @@ function mede(dt) {
 // ---------- estados ----------
 ajusta();
 let quadroAtivo = true, estado = 'menu', antes = 0, giroMenu = 0;
-const PARADO = { x: 0, y: 0, corre: false, pula: false, freioMao: false, entra: false, radio: false, buzina: false, ox: 0, oy: 0 };
 function mudar(e) { estado = e; m.jogando = e !== 'menu'; document.body.dataset.estado = e; m.entrada.ativo = e === 'jogo'; m.entrada.limpa(); }
 function jogar() { mudar('jogo'); aquece = 3; m.som.acorda(); m.som.pausa(false); m.entrada.prende(); m.camera.corta(Math.PI); tela.focus?.(); }
 function pausar() { mudar('pausa'); m.som.pausa(true); m.entrada.solta(); m.salva(); $('#continuar').focus(); }
@@ -160,18 +172,18 @@ if (TOQUE) { m.entrada.ligaToque($('#toque')); $('#centro').append($('#dica'), $
 addEventListener('beforeunload', () => estado !== 'menu' && m.salva());
 
 function quadro(agora) {
-  requestAnimationFrame(quadro); if (!quadroAtivo) return; const real = Math.max(0, (agora - antes) / 1000) || 0.016; antes = agora; const dt = Math.min(real, 0.05);
+  requestAnimationFrame(quadro); if (!quadroAtivo) return; const real = Math.max(0, (agora - antes) / 1000) || 0.016; antes = agora; let dt = Math.min(real, 0.05); if (m.parada > 0) { m.parada -= real; dt *= 0.12; }   // golpe que pega segura a cena por um instante
   if (estado === 'pausa') return;
   if (estado === 'menu') {
     // Cidade viva atrás do menu: a câmera sobrevoa a orla.
     giroMenu += dt * 0.045; passo(dt, PARADO); const a = Math.PI + Math.sin(giroMenu) * 0.5; m.camera.a = a; cam3.position.set(276.5, 3.4 + Math.sin(giroMenu * 1.3) * 0.9, 58 - Math.sin(giroMenu * 0.7) * 16); cam3.lookAt(276 + Math.sin(giroMenu) * 9, 7.5, 0); if (cam3.fov !== 58) { cam3.fov = 58; cam3.updateProjectionMatrix(); } desenha(); return;
   }
   const i = m.entrada.le(), n = dt > 0.024 ? 2 : 1;
-  for (let k = 0; k < n; k++) passo(dt / n, k ? { ...i, pula: false, entra: false, radio: false } : i);
+  for (let k = 0; k < n; k++) passo(dt / n, k ? { ...i, ...UNICAS } : i);
   m.camera.passo(m.jogador, i, dt); m.hud.passo(dt); m.som.passo(m, dt); desenha(); if (real < 0.25) mede(real);
 }
 // Porta para os testes: simula sem desenhar e lê o estado.
 // Cada unidade vale 1/60 s; window.DT muda o tamanho do passo sem mudar o tempo simulado.
 let sobra = 0, pend = {};
-window.__jogo = { m, passo: (n, i = {}) => { const dt = window.DT || 1 / 60; for (let k = 0; k < n; k++) { const q = { ...PARADO, ...(typeof i === 'function' ? i(k) : i) }; for (const u of ['pula', 'entra', 'radio']) q[u] = pend[u] = pend[u] || q[u]; sobra += 1 / 60; while (sobra >= dt - 1e-9) { sobra -= dt; passo(dt, q); m.camera.passo(m.jogador, q, dt); q.pula = q.entra = q.radio = false; pend = {}; } } }, mede, ajuste: () => ({ nivel, fixo }), desenha: () => { m.hud.passo(0.016); desenha(); }, info: () => ({ ...renderer.info.render }), estado: () => estado, jogar, pausar, nivel: () => nivel, congela: () => { quadroAtivo = false; }, NEUTRO, alturaChao };
+window.__jogo = { m, passo: (n, i = {}) => { const dt = window.DT || 1 / 60; for (let k = 0; k < n; k++) { const q = { ...PARADO, ...(typeof i === 'function' ? i(k) : i) }; for (const u in UNICAS) { if (q[u] !== UNICAS[u]) pend[u] = q[u]; q[u] = pend[u] ?? UNICAS[u]; } sobra += 1 / 60; while (sobra >= dt - 1e-9) { sobra -= dt; passo(dt, q); m.camera.passo(m.jogador, q, dt); Object.assign(q, UNICAS); pend = {}; } } }, mede, ajuste: () => ({ nivel, fixo }), desenha: () => { m.hud.passo(0.016); desenha(); }, info: () => ({ ...renderer.info.render }), estado: () => estado, jogar, pausar, nivel: () => nivel, congela: () => { quadroAtivo = false; }, NEUTRO, alturaChao };
 desenha(); $('#carrega').hidden = true; mudar('menu'); $('#total').textContent = m.jogador.dinheiro ? `Guardado: $${m.jogador.dinheiro.toLocaleString('pt-BR')}` : ''; $('#jogar').focus(); requestAnimationFrame((t) => { antes = t; quadro(t); });

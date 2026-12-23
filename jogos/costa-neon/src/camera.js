@@ -7,7 +7,7 @@ export class Camera {
   constructor(cam) { this.cam = cam; this.a = 0; this.i = 0.16; this.d = 4; this.alt = 1.55; this.alvo = new THREE.Vector3(); this.livre = 1; this.ocioso = 9; this.fov = 62; this.treme = 0; this.novo = true; this.lado = 0; }
   /** Corte seco: usado ao renascer, para não atravessar a cidade voando. */
   corta(a) { this.a = a; this.i = 0.16; this.novo = true; }
-  passo(J, e, dt, sens = 1) {
+  passo(J, e, dt, sens = J.mirando ? 0.55 : 1) {
     const carros = J.m.frota.lista;
     const c = J.estado === 'pe' ? null : J.carro, mexeu = Math.abs(e.ox) + Math.abs(e.oy) > 0.3;
     this.a -= e.ox * 0.0024 * sens; this.i = limitar(this.i + e.oy * 0.0021 * sens, -0.35, 1.15);
@@ -22,13 +22,13 @@ export class Camera {
       }
       dist = c.e.L * 0.5 + 3.7 + k * 1.5; alt = c.e.H * 0.72 + 0.35; x = c.x; y = c.y; z = c.z;
       fov = 62 + k * 11 + (c.usandoNitro ? 13 : 0);
-    } else { const p = J.p; dist = 3.9; alt = 1.5; x = p.x; y = p.y; z = p.z; fov = 62 + (p.vel > 4.5 ? 4 : 0); }
+    } else { const p = J.p; const mi = J.mirando, ti = J.tMira > 0; dist = mi ? 2 : ti ? 3.1 : 3.9; alt = mi ? 1.58 : 1.5; x = p.x; y = p.y; z = p.z; fov = mi ? 47 : 62 + (p.vel > 4.5 ? 4 : 0); }
     if (this.novo) { this.alvo.set(x, y, z); this.d = dist; this.alt = alt; this.novo = false; this.livre = 1; }
     // Durante a troca a pé/carro o alvo desliza; depois acompanha sem atraso visível.
     if (this.modo !== !!c) { this.modo = !!c; this.troca = 0.75; } this.troca = Math.max(0, (this.troca || 0) - dt);
     const g = this.troca > 0 ? amortece(7, dt) : 1; this.alvo.x += (x - this.alvo.x) * g; this.alvo.z += (z - this.alvo.z) * g; this.alvo.y += (y - this.alvo.y) * amortece(this.troca > 0 ? 7 : 13, dt);
-    this.d += (dist - this.d) * amortece(4.5, dt); this.alt += (alt - this.alt) * amortece(5, dt); this.fov += (fov - this.fov) * amortece(c?.usandoNitro ? 6 : 3.4, dt);
-    const lado = c ? 0 : 0.32; this.lado += (lado - this.lado) * amortece(5, dt);
+    this.d += (dist - this.d) * amortece(J.mirando ? 11 : 4.5, dt); this.alt += (alt - this.alt) * amortece(5, dt); this.fov += (fov - this.fov) * amortece(J.mirando ? 11 : c?.usandoNitro ? 6 : 4.4, dt);
+    const lado = c ? 0 : J.mirando ? 0.62 : J.tMira > 0 ? 0.52 : 0.34; this.lado += (lado - this.lado) * amortece(9, dt);
     const s = Math.sin(this.a), q = Math.cos(this.a), ci = Math.cos(this.i), si = Math.sin(this.i);
     const tx = this.alvo.x - q * this.lado, ty = this.alvo.y + this.alt, tz = this.alvo.z + s * this.lado;
     let cx = tx - s * ci * this.d, cy = ty + si * this.d + (c ? 0.35 : 0), cz = tz - q * ci * this.d;
