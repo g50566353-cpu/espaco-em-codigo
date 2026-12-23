@@ -9,7 +9,7 @@ target_file: [".claude/settings.json"]
 siblings_checked: "none — no family registry (skill-observations/skill-families.md absent) and no installed sibling of task-observer; the fix proposed is a project hook, not skill text"
 area: "references/environments.md, Compaction behaviour (the barrier paragraph); the activation block in the project instruction file"
 date: 2026-12-15
-session_context: "Building a new level for a browser platformer, on the first turn after a context compaction; Adding weapons, officers on foot and smarter pedestrians to an open-world browser game; Costa Neon 2, city visual layer, context after a further compaction"
+session_context: "Building a new level for a browser platformer, on the first turn after a context compaction; Adding weapons, officers on foot and smarter pedestrians to an open-world browser game; Costa Neon 2, city visual layer, context after a further compaction; Costa Neon 2 delivery, page update and online editor link"
 parked_until:
 resolved:
 resolution:
@@ -44,3 +44,5 @@ escalated:
 **Recurrence (2026-12-23, second of the day):** after another compaction of the same game task, the review call, a skill lookup and five batches of game code came before the scan. The summary listed the protocol first, with every command written out. Seventh occurrence; only the hook is left as a fix.
 
 **Recurrence (2026-12-23, third of the day):** after another compaction of the same game task, a fix-and-render batch, a file read and the whole city visual layer (one new module, seven edited files, two renders) came before the scan. The summary opened with the protocol, listed every command and said it had been skipped seven times. The tools were called in the first message anyway. Eighth occurrence; the hook is the only remaining fix, and it needs the user's approval because it changes the project settings.
+
+Ninth occurrence. After the compaction the first call was a test run, and three user turns (final tests and delivery, page update, editor link request) passed before the protocol ran. The activation block was in context the whole time and the summary itself named the batch as the first step. A written rule and a written reminder both failed again, which supports the structural fix: a session-start hook on compaction that runs the scan by itself.
