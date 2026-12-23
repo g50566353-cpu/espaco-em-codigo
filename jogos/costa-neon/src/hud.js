@@ -1,11 +1,11 @@
 // Painel: estrelas, dinheiro, vida, velocímetro, rádio, avisos, missão e minimapa.
-import { X, Z, MEIA_RUA, quarteiroes, predios, PRAIA, bairro, rampas } from 'jogo/mapa.js';
+import { lojas, VIAS as X, Z, MEIA_RUA, quarteiroes, predios, PRAIA, bairro, rampas } from 'jogo/mapa.js';
 import { MISSOES } from 'jogo/missoes.js';
 import { dist } from 'jogo/base.js';
 import { ARMAS } from 'jogo/armas_modelo.js';
 import { emServico } from 'jogo/policia.js';
 
-const $ = (s) => document.querySelector(s), ESC = 1.5, OX = 330, OZ = 370;
+const $ = (s) => document.querySelector(s), ESC = 1.5, OX = 930, OZ = 370;
 const COR = { corrida: '#19f0ff', fuga: '#ff4a68', entrega: '#ffc23a' }, LETRA = { corrida: 'C', fuga: 'F', entrega: 'E' };
 export const real = (v) => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
 export class Hud {
@@ -49,17 +49,28 @@ export class Hud {
     const b = bairro(J.x, J.z); if (b !== this.bairro) { this.bairro = b; this.poe('bairro', b); this.mostra('bairro', 3000); }
     if (J.estado === 'pe' && !m.missoes.ativa?.espera) { const k = J.carroPerto(); if (k && !J.tBriga && !J.mirando && !this.e.dica.classList.contains('on')) { this.poe('dica', (m.entrada.toque ? '' : 'E  ') + `Entrar: ${k.e.nome}`); this.mostra('dica', 350); } }
     this.m.nav.passo();
+    if(c){const voo=c.tipo==='aviao';
+      if(this.tipoAnterior!==c.tipo){
+        $('#nomeIntegridade').textContent=voo?'Avião':c.tipo==='moto'?'Moto':'Carro';
+        $('#nitro').parentNode.hidden=voo;
+        if(m.entrada.toque){$('#toque [data-b=acel]').textContent=voo?'Subir':'Acelera';$('#toque [data-b=re]').textContent=voo?'Descer':'Ré';}
+        this.tipoAnterior=c.tipo;
+      }
+    }else this.tipoAnterior=null;
     if (this.fr++ % 2 === 0) this.mini();
   }
   barra(k, v) { const q = Math.round(Math.max(0, Math.min(1, v)) * 200) / 2; if (this.txt['b' + k] !== q) { this.txt['b' + k] = q; this.e[k].firstElementChild.style.width = q + '%'; this.e[k].classList.toggle('baixo', q < 30); } }
 
   /** Mapa parado, desenhado uma vez só. */
   desenhaBase() {
-    const c = document.createElement('canvas'); c.width = 780 * ESC; c.height = 740 * ESC; const g = c.getContext('2d'); g.scale(ESC, ESC); g.translate(OX, OZ);
-    g.fillStyle = '#1b1430'; g.fillRect(-400, -400, 900, 900); g.fillStyle = '#1d5a78'; g.fillRect(350, -400, 500, 900); g.fillStyle = '#c99a78'; g.fillRect(PRAIA, -330, 57, 660); g.fillStyle = '#4b3b63'; g.fillRect(-284, -329, PRAIA + 284, 658);
+    const c = document.createElement('canvas'); c.width = 1380 * ESC; c.height = 740 * ESC; const g = c.getContext('2d'); g.scale(ESC, ESC); g.translate(OX, OZ);
+    g.fillStyle = '#1b1430'; g.fillRect(-930, -400, 1380, 900); g.fillStyle = '#1d5a78'; g.fillRect(350, -400, 500, 900); g.fillStyle = '#c99a78'; g.fillRect(PRAIA, -330, 57, 660); g.fillStyle = '#4b3b63'; g.fillRect(-890, -329, PRAIA + 890, 658);
     for (const q of quarteiroes) { g.fillStyle = { P: '#2f7a52', E: '#5a5070' }[q.tipo] || '#3a2d55'; g.fillRect(q.x - 35, q.z - 35, 70, 70); }
-    g.fillStyle = '#6d5a94'; for (const p of predios) if (p.z > -330 && p.z < 330 && p.x > -290) g.fillRect(p.x - p.lx / 2, p.z - p.lz / 2, p.lx, p.lz);
-    g.fillStyle = '#b9a7d6'; for (const x of X) g.fillRect(x - MEIA_RUA * 0.8, Z[0] - 8, MEIA_RUA * 1.6, 646); for (const z of Z) g.fillRect(X[0] - 8, z - MEIA_RUA * 0.8, 556, MEIA_RUA * 1.6);
+    g.fillStyle = '#6d5a94'; for (const p of predios) if (p.z > -330 && p.z < 330 && p.x > -890) g.fillRect(p.x - p.lx / 2, p.z - p.lz / 2, p.lx, p.lz);
+    g.fillStyle = '#b9a7d6'; for (const x of X) g.fillRect(x - MEIA_RUA * 0.8, Z[0] - 8, MEIA_RUA * 1.6, 646); for (const z of Z) g.fillRect(X[0] - 8, z - MEIA_RUA * 0.8, 916, MEIA_RUA * 1.6);
+    g.fillStyle='#726689';g.fillRect(-823,-290,46,580);g.fillRect(-766,-270,28,540);
+    g.fillStyle='#fff';for(let z=-270;z<280;z+=28)g.fillRect(-801,z,2,13);
+    g.fillStyle='#2ef2bf';for(const l of lojas)g.fillRect(l.x-8,l.z-8,16,16);
     g.fillStyle = '#ff7eb6'; for (const r of rampas) g.fillRect(r.x - 3, r.z - 5, 6, 10);
     return c;
   }
@@ -84,6 +95,8 @@ export class Hud {
     }
     if (d) bola(...prende(...tela(d.x, d.z)), 8, '#ffe14d');
     for (const it of m.combate.itens) if (!(it.volta > 0) && dist(it.x - J.x, it.z - J.z) < 75) { const [x, y] = tela(it.x, it.z); g.fillStyle = '#150a26'; g.fillRect(x - 5, y - 5, 10, 10); g.fillStyle = it.tipo === 'vida' ? '#6dffb0' : it.tipo === 'colete' ? '#7fb0ff' : '#ffffff'; g.fillRect(x - 3.4, y - 3.4, 6.8, 6.8); }
+    for(const l of lojas)if(dist(J.x-l.x,J.z-l.z)<90)bola(...tela(l.x,l.z),8,'#41ffcb','L');
+    for(const v of m.frota.lista)if(v.fixo&&!v.motorista&&!v.destruido&&dist(J.x-v.x,J.z-v.z)<90)bola(...tela(v.x,v.z),8,'#f4eaff',v.tipo==='moto'?'M':'✈');
     const pis = (m.tempo * 4) % 1 < 0.5; for (const c of m.frota.lista) if (c.tipo === 'policia' && (c.motorista === 'npc' || c.papel === 'equipe') && dist(c.x - J.x, c.z - J.z) < 170) { const p = tela(c.x, c.z); bola(...(emServico(c) ? prende(...p) : p), 6, emServico(c) ? (pis ? '#ff3b5c' : '#4a86ff') : '#8fb4ff'); }
     for (const p of m.pessoas.lista) if (p.papel === 'guarda' && !p.nocaute) bola(...tela(p.x, p.z), 3.4, pis ? '#ff3b5c' : '#4a86ff'); else if (p.alvoB === J.p) bola(...tela(p.x, p.z), 3.4, '#ff8a3a');
     if (m.pedestres.ligando) bola(...prende(...tela(m.pedestres.ligando.x, m.pedestres.ligando.z)), 7, pis ? '#ffe14d' : '#ffffff', '!');

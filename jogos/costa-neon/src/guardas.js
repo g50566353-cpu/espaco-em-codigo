@@ -47,7 +47,7 @@ export class Guardas {
       if (m.pessoas.caindo(g, dt)) { g.mira = 0; continue; } g.levantou = false; if (g.estado === 'anda') g.estado = 'age';
       g.t += dt; g.pensa -= dt; g.bravo = Math.max(0, (g.bravo || 0) - dt); g.tTiro -= dt; const c = g.carro && !g.carro.removido && !g.carro.destruido && g.carro.vida > 0 && (g.carro.papel === 'equipe') ? g.carro : null;
       const dx = alvo.x - g.x, dz = alvo.z - g.z, d = dist(dx, dz), aj = Math.atan2(dx, dz);
-      if (g.pensa <= 0) { g.pensa = acaso(0.14, 0.24); g.ve = P.estrelas > 0 && d < 65 && (d < 5 || ve(g.x, g.z, alvo.x, alvo.z)); }
+      if (g.pensa <= 0) { g.pensa = acaso(0.14, 0.24); g.ve = alvo.y<13 && P.estrelas > 0 && d < 65 && (d < 5 || ve(g.x, g.z, alvo.x, alvo.z)); }
       if (g.ve) P.ultimo = { x: alvo.x, z: alvo.z };
       // Volta para o carro quando o jogador foge dirigindo ou quando acabou.
       if (P.estrelas && g.estado !== 'volta' && c && jc && vj > 6 && d > 13) { g.estado = 'volta'; g.t = 0; } if (g.estado === 'volta' && P.estrelas && !(jc && vj > 4) && d < 30) g.estado = 'age';

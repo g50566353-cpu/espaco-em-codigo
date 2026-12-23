@@ -1,10 +1,11 @@
 // Frota: física arcade única para jogador, trânsito e polícia, colisões e desenho dos carros.
 import * as THREE from 'three';
+import { voar } from 'jogo/aeronautica.js';
 import { MODELOS, CORES, geometriaCarro, geometriaRoda, aqueceCarros } from 'jogo/carros_modelo.js';
 import { alturaChao, empurrar, NIVEL_MAR } from 'jogo/mapa.js';
 import { limitar, mistura, amortece, dist, sorteia } from 'jogo/base.js';
 
-const G = 22, MAX = 72;
+const G = 19, MAX = 88;
 export const NEUTRO = Object.freeze({ acel: 0, dir: 0, freioMao: false, nitro: false });
 
 export class Frota {
@@ -31,7 +32,7 @@ export class Frota {
   }
   remover(c) {
     const i = this.lista.indexOf(c); if (i < 0) return;
-    this.lista.splice(i, 1); this.cena.remove(c.malha); this.livres.push(c.malha); c.removido = true;
+    this.lista.splice(i, 1); this.cena.remove(c.malha); if(c.malha.children[1])c.malha.remove(c.malha.children[1]);this.livres.push(c.malha); c.removido = true;
   }
 
   passo(dt) {
@@ -43,6 +44,9 @@ export class Frota {
   mover(c, k, dt) {
     const e = c.e, parado = c.papel === 'parado' && !c.motorista && Math.abs(c.vx) + Math.abs(c.vz) + Math.abs(c.w) < 0.02 && !c.noAr;
     if (parado) { c.vx = c.vz = c.w = c.vf = c.vl = 0; c.drift = false; c.usandoNitro = false; return; }
+    if(c.tipo==='aviao')return voar(this,c,k,dt);
+    const moto=c.tipo==='moto', areia=c.x>293;
+    const grip=areia?(c.tipo==='picape'?.87:.63):1;
     const s = Math.sin(c.a), q = Math.cos(c.a);
     let vf = c.vx * s + c.vz * q, vl = -c.vx * q + c.vz * s;
     const morto = c.destruido || c.vida <= 0;
@@ -54,10 +58,10 @@ export class Frota {
     c.luzFreio = (acel < 0 && vf > 0.5) || k.freioMao;
 
     if (!c.noAr) {
-      const vmax = e.vmax * (nitro ? 1.24 : 1), rap = Math.abs(vf);
-      if (acel > 0) vf += (vf < -0.5 ? 26 : e.acel * (nitro ? 1.9 : 1) * Math.max(0, 1 - (vf / vmax) ** 2) + (vf < 12 ? 2.5 : 0)) * acel * dt;
-      else if (acel < 0) vf += (vf > 0.6 ? 27 : 10 * Math.max(0, 1 + vf / 12)) * acel * dt;
-      else vf -= Math.sign(vf) * Math.min(rap, 3.2 * dt);
+      const vmax = e.vmax * grip * (nitro ? 1.24 : 1), rap = Math.abs(vf);
+      if (acel > 0) vf += (vf < -0.5 ? 26 : e.acel * grip * (nitro ? 1.9 : 1) * Math.max(0, 1 - (vf / vmax) ** 2) + (vf < 12 ? 2.5 : 0)) * acel * dt;
+      else if (acel < 0) vf += (vf > 0.6 ? 25*grip : 10 * Math.max(0, 1 + vf / 12)) * acel * dt;
+      else vf -= Math.sign(vf) * Math.min(rap, (areia?6.4:2.8) * dt);
       if (vf > vmax) vf += (vmax - vf) * amortece(1.2, dt);
       if (k.freioMao) vf -= Math.sign(vf) * Math.min(Math.abs(vf), 8.5 * dt);
       if (morto) vf *= Math.exp(-1.2 * dt);
@@ -65,18 +69,23 @@ export class Frota {
       // Direção: fecha com a velocidade e respeita um limite de aceleração lateral.
       const esterco = mistura(0.58, 0.10, Math.min(1, rap / 46)) * e.giro;
       let w = -(vf * Math.tan(c.dir * esterco)) / (e.eixo * 2);
-      const lim = (k.freioMao ? 46 : c.drift ? 36 : 25) / Math.max(rap, 6);
+      const lim = (k.freioMao ? 46 : c.drift ? 36 : moto?31:25)*grip / Math.max(rap, 6);
       if (k.freioMao && rap > 5) w *= 1.7;
       w = limitar(w, -lim, lim); w = limitar(w, -2.9, 2.9);
       c.w += (w - c.w) * amortece(k.freioMao || c.drift ? 5 : 10, dt);
       // Aderência: pouca com freio de mão, e volta aos poucos no fim do drift.
       const ader = k.freioMao ? 1.0 : c.drift ? (acel > 0 ? 1.9 : 2.8) : 9, antes = vl;
-      vl *= Math.exp(-ader * dt);
+      const carga = limitar(Math.abs(c.w * vf)/32,0,1);
+      // Perda progressiva de tração nas curvas e recuperação ao soltar o freio.
+      c.tracao = (c.tracao ?? 1) + ((k.freioMao?.56:1)-(c.tracao??1))*amortece(k.freioMao?11:4,dt);
+      vl *= Math.exp(-ader * grip * c.tracao * (1-.1*carga) * dt);
       if (Math.abs(antes) > 3 && vf > 0) vf += (Math.abs(antes) - Math.abs(vl)) * 0.24;
       c.drift = Math.abs(vl) > (c.drift ? 2.2 : 3.6) && rap > 5;
-      c.incl += (limitar(-c.w * vf * 0.0042, -0.085, 0.085) - c.incl) * amortece(7, dt);
+      c.incl += ((moto?limitar(-c.w*vf*.027,-.66,.66):limitar(c.w * vf * 0.0042, -0.085, 0.085)) - c.incl) * amortece(7, dt);
     } else { c.w *= Math.exp(-0.7 * dt); c.drift = false; }
 
+    const peso=limitar((vf-(c.vx*s+c.vz*q))/dt*.003,-.078,.055);
+    c.transferencia=((c.transferencia||0)+(peso-(c.transferencia||0))*amortece(7,dt));
     c.vx = s * vf - q * vl; c.vz = q * vf + s * vl;
     c.a += c.w * dt;
     const ax = c.x, az = c.z;
@@ -119,7 +128,7 @@ export class Frota {
       c.x += p.x - ox; c.z += p.z - oz;
       const vn = c.vx * b.nx + c.vz * b.nz;
       if (vn < 0) {
-        const j = -vn * 1.25;
+        const j = -vn * (1.08 + Math.min(.12, -vn*.005));
         c.vx += b.nx * j; c.vz += b.nz * j;
         const tx = -b.nz, tz = b.nx, vt = c.vx * tx + c.vz * tz, at = Math.min(Math.abs(vt), -vn * 0.25) * Math.sign(vt);
         c.vx -= tx * at; c.vz -= tz * at;
@@ -163,14 +172,22 @@ export class Frota {
     let n = 0, nl = 0;
     for (const c of this.lista) {
       const m = c.malha, e = c.e;
-      m.position.set(c.x, c.y, c.z); m.rotation.set(-c.arfa, c.a, c.incl);
+      m.position.set(c.x, c.y, c.z); m.rotation.set(-c.arfa-(c.transferencia||0), c.a, c.incl);
       m.updateMatrix(); m.matrixAutoUpdate = false; m.matrixWorldNeedsUpdate = true;
       const d = dist(c.x - ox, c.z - oz), leve = d > (c.leve ? 40 : 46); if (leve !== c.leve) { c.leve = leve; m.geometry = leve ? c.g.longe : c.g.lata; m.children[0].visible = !leve; }
+      if(c.tipo==='aviao') {
+        if(!m.children[1]){
+          const helice=new THREE.Mesh(new THREE.BoxGeometry(.14,2.22,.065),new THREE.MeshStandardMaterial({color:0x282435}));
+          helice.position.set(0,1.19,3.74);m.add(helice);
+        }
+        m.children[1].rotation.z=c.motorista?performance.now()*.034:0.6;continue;
+      }
       if (n + nl + 4 > MAX * 4 || d > 260) continue; const R = leve ? this.rodasL : this.rodas;
       for (let k = 0; k < 4; k++) {
+        if(c.tipo==="moto" && k%2)continue;
         const f = k < 2 ? 1 : -1, s = k % 2 ? 1 : -1;
         E.set(c.giroRoda, k < 2 ? -c.dir * 0.42 : 0, 0, 'YXZ'); Q.setFromEuler(E);
-        A.compose(P.set(s * (e.W / 2 - 0.1), e.roda, f * e.eixo), Q, S.set(1, e.roda, e.roda)); A.premultiply(m.matrix);
+        A.compose(P.set(c.tipo==="moto"?0:s * (e.W / 2 - 0.1), e.roda, f * e.eixo), Q, S.set(1, e.roda, e.roda)); A.premultiply(m.matrix);
         R.setMatrixAt(leve ? nl++ : n++, A);
       }
     }

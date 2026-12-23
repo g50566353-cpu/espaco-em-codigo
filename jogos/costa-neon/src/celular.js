@@ -1,0 +1,117 @@
+import { capitulos, paradas } from 'jogo/vida_urbana.js';
+import { real } from 'jogo/hud.js';
+import { bairro, lojas } from 'jogo/mapa.js';
+const $=id=>document.getElementById(id);
+const apps=[
+  ['historia','História','#ffc953','M4 3h16v14H9l-5 4V3m4 5h8m-8 4h5'],
+  ['gps','Lojas','#51e3c3','M4 10h16v11H4zM2 10l3-7h14l3 7M9 21v-7h6v7'],
+  ['onibus','Ônibus','#86cdff','M4 18V5q0-2 2-2h12q2 0 2 2v13H4m2 0v3m12-3v3M4 11h16M7 15h1m8 0h1'],
+  ['frete','Trabalho','#ff8596','M3 6h18v15H3zM9 6V3h6v3M3 12h18m-9-1v3'],
+  ['banco','Banco','#acff84','M2 8l10-6 10 6H2m4 3v7m6-7v7m6-7v7M3 21h18'],
+  ['oficina','Oficina','#fdab70','M3 15l2-6 3-4h8l3 4 2 6v4H3zM5 10h14M6 15h2m8 0h2'],
+  ['musica','Rádio','#dfacff','M8 17V5l12-2v12M8 9l12-2M8 17a3 3 0 1 1-3-3h3m12 1a3 3 0 1 1-3-3h3'],
+  ['foto','Câmera','#fd9ddf','M2 7h5l2-3h6l2 3h5v14H2zM16 14a4 4 0 1 1-8 0 4 4 0 0 1 8 0'],
+  ['mapa','Mapa','#70ebfa','M2 5l7-2 6 2 7-2v16l-7 2-6-2-7 2zM9 3v16m6-14v16']
+];
+export function celular(m,fechar,mapa,fotografar){
+  const u=m.vidaUrbana,j=m.jogador,t=$('apps'),titulo=$('appTitulo'),aviso=$('notificacao');
+  function tag(tipo,txt,classe=''){
+    const el=document.createElement(tipo);el.textContent=txt;el.className=classe;t.append(el);return el;
+  }
+  function botao(txt,fn,classe=''){
+    const b=tag('button',txt,classe);b.onclick=fn;return b;
+  }
+  function gasto(preco,fn){
+    if(j.dinheiro<preco){aviso.textContent='Saldo insuficiente';return;}
+    j.dinheiro-=preco;fn();m.salva();
+  }
+  function tela(id='inicio',msg=''){
+    t.replaceChildren();t.scrollTop=0;
+    aviso.textContent=msg;
+    const app=apps.find(a=>a[0]===id);
+    titulo.textContent=app?app[1]:id==='loja'?u.caixa()?.nome:'Baía Coral';
+    $('appVoltar').hidden=id==='inicio';
+    $('saldoCel').textContent=real(j.dinheiro);
+    const cap=capitulos[u.etapa];
+    if(id==='inicio'){
+      tag('small',bairro(j.x,j.z).toUpperCase());
+      const hero=botao('',()=>tela('historia'),'chamada');
+      hero.innerHTML='<small>FREQUÊNCIA 87   /   '+(u.etapa===7?'FIM':'CAP. 0'+(u.etapa+1))+'</small><strong>'+cap[1]+'</strong><span>'+cap[0]+'   →</span>';
+      const area=tag('div','','icones');
+      for(const [nome,label,cor,d] of apps){
+        const b=botao('',()=>nome==='mapa'?mapa():tela(nome));
+        b.dataset.app=nome;b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" style="background:'+cor+'"><path d="'+d+'"/></svg>'+label;
+        area.append(b);
+      }
+    }else if(id==='historia'){
+      tag('small','FREQUÊNCIA 87   /   '+(u.etapa===7?'EPÍLOGO':'CAPÍTULO '+(u.etapa+1)+' DE 7'));
+      tag('h3',cap[1]);tag('strong',cap[0]);tag('p',cap[2],'fala');
+      if(u.etapa===7){
+        tag('p',u.final==='bairro'?'Os moradores fundaram a Cooperativa Coral. Sua comida agora é grátis em todas as lojas.':'A reportagem virou capa. O jornal contratou você para as entregas e paga um adicional por pedido.');
+      }else if(m.missoes.ativa||u.trabalho)tag('p','Termine a atividade atual para acompanhar a história.');
+      else if(u.etapa===6){
+        for(const [dest,txt,v] of [['bairro','Publicar no bairro · R$ 2.500',2500],['jornal','Exclusiva do jornal · R$ 4.000',4000]]){
+          botao(txt,()=>{u.final=dest;u.guiando=false;u.avanca(v);tela('historia','+'+real(v));},'principal');
+        }
+      }else{
+        botao(u.guiando?'Voltar ao objetivo':'Seguir história',()=>{u.seguir();fechar();},'principal');
+        if(u.guiando)botao('Pausar história e explorar',()=>{u.guiando=false;fechar();});
+      }
+      for(let a=u.etapa-1;a>=0;a--){tag('small',capitulos[a][0]);tag('p',capitulos[a][2]);}
+    }else if(id==='loja'){
+      tag('p','Escolha no balcão. O pedido é consumido na hora.');
+      for(let [item,preco,fn] of [
+        ['Pão de queijo · +30 de vida',14,()=>j.vida=Math.min(100,j.vida+30)],
+        ['Prato feito · vida completa',35,()=>j.vida=100],
+        ['Café forte · corrida rápida por 90 s',9,()=>u.energia=90]
+      ]){
+        if(u.final==='bairro')preco=0;
+        botao(item+' • '+real(preco),()=>gasto(preco,()=>{fn();m.hud.dica(item);fechar();}));
+      }
+      tag('small','VIDA   '+Math.round(j.vida)+' / 100');
+      tag('p','Para assaltar, volte ao jogo e segure G no caixa. No toque, segure o botão do balcão. O saque só entra na carteira depois da fuga.');
+    }else if(id==='onibus'){
+      tag('p','Passe livre municipal. Viaje a pé, fora de perseguições e entregas.');
+      paradas.forEach(([nome,x,z,a])=>botao(nome,()=>{
+        if(!u.viagem({x,z,a})){aviso.textContent='Desça ou conclua a etapa de transporte.';return;}
+        m.hud.dica('Chegada · '+nome);fechar();
+      }));
+    }else if(id==='gps'){
+      tag('p','Marque a entrada no GPS. Entre pela porta iluminada e use E no caixa.');
+      for(const l of [...lojas].sort((a,b)=>Math.hypot(j.x-a.x,j.z-a.z)-Math.hypot(j.x-b.x,j.z-b.z))){
+        botao(l.nome+'  ·  '+Math.round(Math.hypot(j.x-l.x,j.z-l.z))+' m',()=>{
+          if(m.missoes.ativa || u.trabalho){aviso.textContent='Termine a atividade primeiro.';return;}
+          u.guiando=false;m.nav.pin={...l.porta,nome:l.nome};fechar();
+        });
+      }
+    }else if(id==='frete'){
+      tag('h3','Entrega expressa');tag('small',u.entregas+' PEDIDOS CONCLUÍDOS');
+      tag('p','Leve uma encomenda ao balcão marcado em 125 segundos. Ganhe '+real(u.final==='jornal'?330:180)+' mais R$ 3 por segundo de sobra.');
+      if(u.trabalho)botao('Cancelar entrega',()=>{u.trabalho=null;tela('frete','Pedido cancelado');});
+      else if(u.guiando || m.missoes.ativa || m.policia.estrelas)tag('p','Pause a história ou termine a missão e despiste a polícia antes de trabalhar.');
+      else botao('Aceitar pedido',()=>{if(u.iniciarFrete()){fechar();m.som.bipe(true);}},'principal');
+    }else if(id==='banco'){
+      tag('small','SALDO PROTEGIDO');tag('h3',real(u.banco));tag('p','O dinheiro guardado fica protegido das multas. Operações disponíveis fora de perseguições.');
+      if(!m.policia.estrelas && !u.saque){
+        const transferir=v=>{j.dinheiro-=v;u.banco+=v;m.salva();tela('banco','Transferência concluída');};
+        for(const v of [100,500])if(j.dinheiro>v)botao('Depositar '+real(v),()=>transferir(v));
+        if(j.dinheiro>0)botao('Depositar tudo',()=>transferir(j.dinheiro));
+        if(u.banco>0)botao('Sacar tudo',()=>transferir(-u.banco));
+      }
+    }else if(id==='oficina'){
+      const c=j.carro;
+      tag('p','Assistência móvel. Pare o veículo, fora de missão ou perseguição. O serviço recupera a integridade do veículo.');
+      if(!c||c.noAr||Math.hypot(c.vx,c.vz)>1||m.policia.estrelas||m.missoes.ativa||c.vida<=0)tag('small','SERVIÇO INDISPONÍVEL');
+      else if(c.vida>=c.e.vida)tag('p','Seu veículo está em ótimo estado.');
+      else botao('Reparar '+c.e.nome+' · R$ 95',()=>gasto(95,()=>{c.vida=c.e.vida;tela('oficina','Reparo concluído');}),'principal');
+    }else if(id==='musica'){
+      tag('small','RÁDIO DO VEÍCULO');tag('h3',m.som.nomeRadio());tag('p','Sua seleção toca quando você dirige.');
+      botao('Próxima estação',()=>{m.som.trocaRadio();m.salva();tela('musica');},'principal');
+    }else if(id==='foto'){
+      const img=tag('img','');img.alt='Foto de '+bairro(j.x,j.z);img.src=fotografar();
+      tag('p',img.alt);const a=tag('a','Salvar foto');a.href=img.src;a.download='Costa-Neon-'+Date.now()+'.jpg';
+    }
+  }
+  $('appVoltar').onclick=()=>tela();$('fecharCel').onclick=fechar;
+  return tela;
+}

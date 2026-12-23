@@ -1,5 +1,8 @@
 // Ponto de entrada: monta o mundo, roda a simulação separada do desenho e cuida de menu e pausa.
 import * as THREE from 'three';
+import { VidaUrbana } from 'jogo/vida_urbana.js';
+import { celular } from 'jogo/celular.js';
+import { construirComercio } from 'jogo/comercio.js';
 import { criarCidade, vento } from 'jogo/cidade.js';
 import { criarCeu, criarMar } from 'jogo/ceu_mar.js';
 import { Pos } from 'jogo/pos.js';
@@ -35,6 +38,7 @@ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadow
 const cena = new THREE.Scene(); cena.fog = new THREE.FogExp2(0xffffff, 0.0021);
 const cam3 = new THREE.PerspectiveCamera(62, 1, 0.25, 1500);
 const ceu = criarCeu(renderer, cena), mar = criarMar(cena), cidade = criarCidade(cena), geral = materialGeral();
+construirComercio(cena,geral);
 const sol = new THREE.DirectionalLight(0xffa466, 3.5); sol.castShadow = true;
 sol.shadow.mapSize.set(2048, 2048); sol.shadow.bias = -0.0005; sol.shadow.normalBias = 0.05;
 Object.assign(sol.shadow.camera, { left: -75, right: 75, top: 75, bottom: -75, near: 1, far: 420 });
@@ -61,12 +65,12 @@ m.frota = new Frota(cena, geral, {
 });
 m.combate = new Combate(cena, m, geral); m.pedestres = new Pedestres(m); m.guardas = new Guardas(m); m.policia = new Policia(m); m.transito = new Transito(m);
 m.jogador = new Jogador(m, 281.33, 60.5, Math.PI);
-m.entrada = new Entrada(tela, { pausa: () => (estado === 'jogo' ? pausar() : estado === 'mapa' ? alternaMapa() : estado === 'pausa' && continuar()), mapa: alternaMapa, perdeuFoco: () => estado === 'jogo' && pausar(), soltouMouse: () => estado === 'jogo' && pausar(), semMouse: () => estado === 'jogo' && m.hud.dica('Clique na tela para girar a câmera') });
+m.entrada = new Entrada(tela, { celular: () => alternaCelular(), pausa: () => (estado === 'celular' ? alternaCelular() : estado === 'jogo' ? pausar() : estado === 'mapa' ? alternaMapa() : estado === 'pausa' && continuar()), mapa: alternaMapa, perdeuFoco: () => estado === 'jogo' && pausar(), soltouMouse: () => estado === 'jogo' && pausar(), semMouse: () => estado === 'jogo' && m.hud.dica('Clique na tela para girar a câmera') });
 m.missoes = new Missoes(cena, m); m.hud = new Hud(m);
 m.jogador.guarda(guardado.armas); m.jogador.dinheiro = Math.max(0, Number(guardado.dinheiro) || 0); Object.assign(m.missoes.feitas, guardado.feitas); if (guardado.radio >= 0) m.som.estacao = guardado.radio | 0;
 m.ganha = (v) => { m.jogador.dinheiro += v; m.som.dinheiro(); };
 m.missoes.restauraRecordes(guardado.recordes);
-m.salva = () => { try { localStorage.setItem(CHAVE, JSON.stringify({ dinheiro: m.jogador.dinheiro, feitas: m.missoes.feitas, recordes: m.missoes.recordes, radio: m.som.estacao, armas: m.jogador.armas })); } catch { /* modo privado */ } };
+m.salva = () => { try { localStorage.setItem(CHAVE, JSON.stringify({ dinheiro: m.jogador.dinheiro, feitas: m.missoes.feitas, recordes: m.missoes.recordes, radio: m.som.estacao, armas: m.jogador.armas, cidade:m.vidaUrbana?.dados() })); } catch { /* modo privado */ } };
 m.armado = () => m.jogador.estado === 'pe' && m.jogador.arma !== 'punhos';
 /** Barulho ou briga: avisa quem está perto, a pé ou dirigindo. */
 m.alerta = (x, z, R, tipo, quem) => { m.pedestres.alerta(x, z, R, tipo, quem); if (tipo !== 'briga') for (const c of m.frota.lista) if (c.papel === 'transito' && dist(c.x - x, c.z - z) < R * 0.6) m.transito.panico(c, x, z); };
@@ -79,17 +83,31 @@ m.visivel = (x, z, R) => {
 m.frota.criar('esportivo', X[6] + VAGA, -4, Math.PI, 'parado', 0xff2a5f);
 // Saída junto à porta do Brisa, com a Volta da Orla à frente.
 m.frota.criar('conversivel', X[6] + 8.3, 60.3, Math.PI - 0.24, 'parado', 0x35d0c0);
+m.vidaUrbana=new VidaUrbana(m,cena,guardado.cidade);
 m.nav = new Navegacao(m);
+for (const [tipo,x,z,a,cor] of [
+  ['moto',284,67,Math.PI,0xff5532], ['moto',-373,72,0,0x00dfbc],
+  ['moto',-645,130,Math.PI,0xff5532],['moto',82,-68,0,0x00dfbc],
+  ['aviao',-800,221,Math.PI,0xff5c1c],['aviao',-752,-221,0,0x00aacd]
+]) {
+  const c=m.frota.criar(tipo,x,z,a,'parado',cor);
+  c.fixo={x,z,a};
+}
 m.camera.corta(Math.PI);
 
 // ---------- simulação, sem desenho ----------
 function passo(dt, i) {
   m.tempo += dt; const J = m.jogador, f = J.carro || J.p; m.foco.x = f.x; m.foco.z = f.z;
   if (i.radio && J.carro) { m.som.trocaRadio(); m.hud.dica(m.som.nomeRadio()); m.salva(); }
+  if(m.jogando){
+    m.vidaUrbana.passo(dt,i);
+    if(estado==='celular')return;
+  }
   J.passo(i, dt); m.combate.jogador(i, dt); m.transito.passo(dt); m.policia.passo(dt); m.guardas.passo(dt); m.pedestres.passo(dt); m.combate.passo(dt); m.missoes.passo(dt, i); m.frota.passo(dt); m.entrada.ape = !J.carro;
   if ((m.tPov = (m.tPov || 0) - dt) < 0) { m.tPov = 0.3; m.pedestres.povoar(m.foco, m.visivel); m.pessoas.limpaCaidos(0.3, m.visivel); }
   for (const c of [...m.frota.lista]) {
     const v = Math.hypot(c.vx, c.vz), perto = dist(c.x - m.foco.x, c.z - m.foco.z) < 110;
+    if(c.y>3.5 && c.vida>0)continue;
     if (v > 1.4) m.efeitos.atropelaObjetos(c, (c, o, v) => { if (perto) { m.som.objeto(o.x0, o.z0); m.efeitos.faiscas(o.x0, 0.5, o.z0, 3); } if (c === J.carro) m.policia.crime(m.policia.testemunha(c.x, c.z) ? 0.4 : 0.2, 'Destruição na via pública'); });
     if (c.irado > 0 && (c.irado -= dt) <= 0 && c.papel === 'transito' && J.carro && Math.hypot(J.carro.vx, J.carro.vz) < 6 && dist(c.x - J.x, c.z - J.z) < 14) m.transito.desce(c, J.p);
     if (v > 3.4 && perto) for (const p of [...m.pessoas.lista]) {
@@ -125,7 +143,7 @@ function desenha() {
     const d = dist(c.x - m.foco.x, c.z - m.foco.z); if (d > 170 || c.destruido) continue; const s = Math.sin(c.a), q = Math.cos(c.a), h = c.e.L / 2, w = c.e.W * 0.32, y = c.y + c.e.H * 0.44;
     const vx = cam3.position.x - c.x, vz = cam3.position.z - c.z, vf = (vx * s + vz * q) / dist(vx, vz), ff = Math.max(0, vf) ** 1.4, ft = Math.max(0, -vf) ** 1.2;
     for (const l of [1, -1]) { if (c.motorista && ff > 0.02) L.poe(c.x + s * (h + 0.08) - q * l * w, y, c.z + q * (h + 0.08) + s * l * w, 1.25, 1.5, 1.25, 0.85, 0.5 * ff); if ((c.motorista || c.luzFreio) && ft > 0.02) L.poe(c.x - s * (h + 0.1) - q * l * w, y + 0.05, c.z - q * (h + 0.1) + s * l * w, c.luzFreio ? 1.5 : 0.8, 2.2, 0.12, 0.14, (c.luzFreio ? 0.9 : 0.45) * ft); }
-    if (c.motorista && d < 95) m.efeitos.leque(c);
+    if (c.motorista && c.y<3 && d < 95) m.efeitos.leque(c);
     if (emServico(c) || (c === m.jogador.carro && c.tipo === 'policia' && m.policia.estrelas)) {
       const f = (t * 5 + c.e.L + (c.lado || 0)) % 1; for (const l of [1, -1]) { const on = l > 0 ? f < 0.5 : f >= 0.5; L.poe(c.x - s * 0.35 - q * l * 0.38, c.y + 1.52, c.z - q * 0.35 + s * l * 0.38, on ? 3.4 : 0.7, l > 0 ? 3.2 : 0.2, 0.25, l > 0 ? 0.3 : 3.4, on ? 1 : 0.5); }
       if (d < vd) { vd = d; vtr = c; }
@@ -182,7 +200,18 @@ function mede(dt) {
 // ---------- estados ----------
 ajusta();
 let quadroAtivo = true, estado = 'menu', antes = 0, giroMenu = 0;
-function mudar(e) { estado = e; m.jogando = e !== 'menu'; document.body.dataset.estado = e; m.entrada.ativo = e === 'jogo'; m.entrada.limpa(); }
+const mostrarApp=celular(m,()=>alternaCelular(),()=>{
+  $('#celular').hidden=true;mudar('jogo');alternaMapa();
+},()=>{desenha();return tela.toDataURL('image/jpeg',.93);});
+function alternaCelular(app){
+  if(estado==='celular'){$('#celular').hidden=true;continuar();tela.focus();return;}
+  if(estado!=='jogo'||m.jogador.estado==='fim')return;
+  mudar('celular');m.som.pausa(true);m.entrada.solta();m.salva();
+  $('#celular').hidden=false;mostrarApp(app);$('#fecharCel').focus();
+}
+m.abrirCelular=alternaCelular;
+$('#abrirCel').onclick=()=>alternaCelular();
+function mudar(e) {m.vidaUrbana.tocar=false; estado = e; m.jogando = e !== 'menu'; document.body.dataset.estado = e; m.entrada.ativo = e === 'jogo'; m.entrada.limpa(); }
 function jogar() { mudar('jogo'); aquece = 3; m.som.acorda(); m.som.pausa(false); m.entrada.prende(); m.camera.corta(Math.PI); tela.focus?.(); }
 function pausar() { mudar('pausa'); m.som.pausa(true); m.entrada.solta(); m.salva(); $('#continuar').focus(); }
 function continuar() { mudar('jogo'); aquece = 1; soma = conta = 0; m.som.pausa(false); m.entrada.prende(); }
@@ -201,19 +230,19 @@ function alternaMapa() {
 $('#abrirMapa').onclick = $('#fecharMapa').onclick = $('#verMapa').onclick = alternaMapa;
 $('#jogar').onclick = jogar; $('#continuar').onclick = continuar;
 $('#reiniciar').onclick = () => { m.salva(); location.reload(); };
-$('#zerar').onclick = (e) => { const b = e.currentTarget; if (!b.dataset.certeza) { b.dataset.certeza = 1; b.textContent = 'Apagar tudo mesmo?'; setTimeout(() => { delete b.dataset.certeza; b.textContent = 'Apagar progresso'; }, 3000); return; } try { localStorage.removeItem(CHAVE); } catch { /* nada salvo */ } m.jogador.dinheiro = 0; m.missoes.feitas = {}; m.missoes.recordes = {}; b.textContent = 'Progresso apagado'; };
+$('#zerar').onclick = (e) => { const b = e.currentTarget; if (!b.dataset.certeza) { b.dataset.certeza = 1; b.textContent = 'Apagar tudo mesmo?'; setTimeout(() => { delete b.dataset.certeza; b.textContent = 'Apagar progresso'; }, 3000); return; } try { localStorage.removeItem(CHAVE); } catch { /* nada salvo */ } m.jogador.dinheiro = 0; m.missoes.feitas = {}; m.missoes.recordes = {}; Object.assign(m.vidaUrbana,{etapa:0,final:'',banco:0,entregas:0,energia:0,guiando:false,saque:0,trabalho:null});m.vidaUrbana.bloqueios.fill(0);m.nav.pin=null;m.salva(); b.textContent = 'Progresso apagado'; };
 if (TOQUE) { m.entrada.ligaToque($('#toque')); $('#centro').append($('#dica'), $('#carronome'), $('#bairro')); }
 addEventListener('beforeunload', () => estado !== 'menu' && m.salva());
 
 function quadro(agora) {
   requestAnimationFrame(quadro); if (!quadroAtivo) return; const real = Math.max(0, (agora - antes) / 1000) || 0.016; antes = agora; let dt = Math.min(real, 0.05); if (m.parada > 0) { m.parada -= real; dt *= 0.12; }   // golpe que pega segura a cena por um instante
-  if (estado === 'pausa' || estado === 'mapa') return;
+  if (estado === 'pausa' || estado === 'mapa'||estado==='celular') return;
   if (estado === 'menu') {
     // Cidade viva atrás do menu: a câmera sobrevoa a orla.
     giroMenu += dt * 0.045; passo(dt, PARADO); const a = Math.PI + Math.sin(giroMenu) * 0.5; m.camera.a = a; cam3.position.set(276.5, 3.4 + Math.sin(giroMenu * 1.3) * 0.9, 58 - Math.sin(giroMenu * 0.7) * 16); cam3.lookAt(276 + Math.sin(giroMenu) * 9, 7.5, 0); if (cam3.fov !== 58) { cam3.fov = 58; cam3.updateProjectionMatrix(); } desenha(); return;
   }
   const i = m.entrada.le(), n = dt > 0.024 ? 2 : 1;
-  for (let k = 0; k < n; k++) passo(dt / n, k ? { ...i, ...UNICAS } : i);
+  for (let k = 0; k < n && estado==="jogo"; k++) passo(dt / n, k ? { ...i, ...UNICAS } : i);
   m.camera.passo(m.jogador, i, dt); m.hud.passo(dt); m.som.passo(m, dt); desenha(); if (real < 0.25) mede(real);
 }
 // Porta para os testes: simula sem desenhar e lê o estado.

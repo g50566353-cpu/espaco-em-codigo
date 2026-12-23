@@ -1,5 +1,5 @@
 // Trânsito: carros que seguem faixas, param no sinal, freiam para não bater e somem longe da vista.
-import { X, Z, FAIXAS, MEIA_RUA, vagas, naRua } from 'jogo/mapa.js';
+import { VIAS as X, Z, FAIXAS, MEIA_RUA, vagas, naRua } from 'jogo/mapa.js';
 import { acaso, sorteia, limitar, difAng, dist } from 'jogo/base.js';
 
 export const CICLO = 24;
@@ -70,7 +70,7 @@ export class Transito {
     // Olha o corredor à frente: carros, jogador e gente.
     const s = Math.sin(c.a), q = Math.cos(c.a); let bloqueio = null, livre = 99;
     const olha = (x, z, larg, meio, quem) => { const dx = x - c.x, dz = z - c.z, f = dx * s + dz * q; if (f < 1 || f > 32) return; if (Math.abs(-dx * q + dz * s) > larg) return; const g = f - c.e.L / 2 - meio; if (g < livre) { livre = g; bloqueio = quem; } };
-    for (const o of m.frota.lista) if (o !== c) olha(o.x, o.z, 1.75, o.e.L / 2, o);
+    for (const o of m.frota.lista) if (o !== c && o.y<2) olha(o.x, o.z, 1.75, o.e.L / 2, o);
     for (const p of m.pessoas.lista) if (p.visivel && !p.sentado && p.estado !== 'caido') olha(p.x, p.z, 1.6, 0.6, p);
     if (livre < 99) quer = Math.min(quer, Math.max(0, livre - 1.8) * 0.85);
     if (bloqueio && livre < 7 && c.vf < 1.5) {
@@ -93,7 +93,7 @@ export class Transito {
   nascer(tipo, longe = 90, serve = null, tentativas = 12) {
     const { foco } = this.m;
     for (let t = 0; t < tentativas; t++) {
-      const eixo = sorteia(['z', 'x']), L = eixo === 'z' ? Z : X, i = Math.floor(acaso(0, eixo === 'z' ? 7 : 8)), k = Math.floor(acaso(0, L.length - 1)), s = sorteia([1, -1]), v = { eixo, i, s, f: sorteia([0, 1]) };
+      const eixo = sorteia(['z', 'x']), L = eixo === 'z' ? Z : X, i = Math.floor(acaso(0, eixo === 'z' ? X.length : Z.length)), k = Math.floor(acaso(0, L.length - 1)), s = sorteia([1, -1]), v = { eixo, i, s, f: sorteia([0, 1]) };
       const p = naFaixa(v, L[k] + acaso(20, 68)), d = dist(p.x - foco.x, p.z - foco.z);
       if (d < longe || d > 215 || (serve && !serve(p.x, p.z, d)) || (d < 165 && this.m.visivel(p.x, p.z, 165)) || this.m.frota.lista.some((c) => dist(c.x - p.x, c.z - p.z) < 13)) continue;
       const c = this.m.frota.criar(tipo, p.x, p.z, angVia(v), 'transito');
@@ -123,14 +123,14 @@ export class Transito {
     this.t -= dt; if (this.t > 0) return; this.t = 0.25;
     let n = 0, pat = 0, est = 0;
     for (const c of [...frota.lista]) {
-      if (c.missao || c === this.m.jogador.carro || c.papel === 'perseguicao' || c.papel === 'equipe') continue;
+      if (c.fixo || c.missao || c === this.m.jogador.carro || c.papel === 'perseguicao' || c.papel === 'equipe') continue;
       const d = dist(c.x - foco.x, c.z - foco.z), visto = d < 170 && this.m.visivel(c.x, c.z, 170);
       const lixo = c.papel === 'transito' && (c.quieto > 22 || !naRua(c.x, c.z) && c.quieto > 6 || c.vida <= 0);
       if (!visto && (d > 235 || (lixo && d > 45) || (c.papel === 'largado' && d > 130))) { if (lixo) this.reciclados++; if (c.vaga) c.vaga.c = null; frota.remover(c); continue; }
       if (c.papel === 'transito') c.tipo === 'policia' ? pat++ : n++; else if (c.papel === 'parado') est++;
     }
     // Carros largados não se acumulam: passou de 16, sai o mais longe que ninguém está vendo; passou de 22, sai o mais longe.
-    const larg = frota.lista.filter((c) => c.papel === 'largado' && !c.missao && c !== this.m.jogador.carro).map((c) => ({ c, d: dist(c.x - foco.x, c.z - foco.z) })).sort((a, b) => b.d - a.d);
+    const larg = frota.lista.filter((c) => c.papel === 'largado' && !c.fixo && !c.missao && c !== this.m.jogador.carro).map((c) => ({ c, d: dist(c.x - foco.x, c.z - foco.z) })).sort((a, b) => b.d - a.d);
     if (larg.length > 16) { const q = larg.find((o) => o.d > 30 && !this.m.visivel(o.c.x, o.c.z, 170)) || (larg.length > 22 ? larg[0] : null); if (q) { if (q.c.vaga) q.c.vaga.c = null; frota.remover(q.c); } }
     if (n < this.alvo) this.nascer(sorteia(['sedan', 'sedan', 'sedan', 'taxi', 'conversivel', 'picape', 'van', 'esportivo']), n < this.alvo * 0.5 ? 45 : 90);
     // Sempre há patrulha rodando, mesmo sem estrelas.

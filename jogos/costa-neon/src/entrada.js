@@ -3,7 +3,7 @@ import { limitar } from 'jogo/base.js';
 
 /** Nenhuma intenção. Quem simula parte daqui; ações de um toque só ficam em UNICAS. */
 export const PARADO = Object.freeze({ x: 0, y: 0, corre: false, pula: false, freioMao: false, entra: false, radio: false, buzina: false, ox: 0, oy: 0, atira: false, atirou: false, mira: false, recarrega: false, troca: 0, arma: -1 });
-export const UNICAS = Object.freeze({ pula: false, entra: false, radio: false, atirou: false, recarrega: false, troca: 0, arma: -1 });
+export const UNICAS = Object.freeze({ pousa:false, pula: false, entra: false, radio: false, atirou: false, recarrega: false, troca: 0, arma: -1 });
 
 export class Entrada {
   constructor(tela, alem) {
@@ -12,6 +12,7 @@ export class Entrada {
     addEventListener('keydown', (e) => {
       if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(e.code) && this.ativo) e.preventDefault();
       if (e.repeat) return;
+      if(e.code==='KeyC'){e.preventDefault();alem.celular();return;}
       if (e.code === 'KeyM') { e.preventDefault(); alem.mapa(); return; }
       if (e.code === 'Escape' || e.code === 'KeyP') { alem.pausa(); return; }
       this.t.add(e.code); this.apertou.add(e.code);
@@ -45,7 +46,7 @@ export class Entrada {
       x: limitar(e(this.tem('KeyD', 'ArrowRight'), this.tem('KeyA', 'ArrowLeft')) + this.pino.x, -1, 1),
       y: limitar(e(this.tem('KeyW', 'ArrowUp') || (!pe && b.acel), this.tem('KeyS', 'ArrowDown') || (!pe && b.re)) + this.pino.y, -1, 1),
       corre: this.tem('ShiftLeft', 'ShiftRight') || !!b.nitro, pula: this.foi('Space') || !!b.pulou, freioMao: this.tem('Space') || !!b.freio,
-      entra: this.foi('KeyE', 'KeyF') || !!b.entrou, radio: this.foi('KeyR') || !!b.radio, buzina: this.tem('KeyH'), ox: this.ox, oy: this.oy,
+      assalta:this.tem("KeyG"),pousa:this.foi("KeyO"),entra: this.foi('KeyE', 'KeyF') || !!b.entrou, radio: this.foi('KeyR') || !!b.radio, buzina: this.tem('KeyH'), ox: this.ox, oy: this.oy,
       atira: this.tem('M0', 'KeyJ') || !!(pe && b.acel) || !!b.fogo, atirou: this.foi('M0', 'KeyJ') || !!(pe && b.bateu), mira: this.tem('M2', 'KeyK') || !!(pe && b.mira), recarrega: this.foi('KeyR'), troca: this.foi('KeyQ') || b.trocou ? 1 : this.roda, arma: n,
     };
     this.ox = this.oy = 0; this.apertou.clear(); this.roda = 0; b.pulou = b.entrou = b.radio = b.bateu = b.trocou = false;

@@ -39,6 +39,7 @@ export class Policia {
       if (c.papel === 'perseguicao') { c.vejo -= dt; if (c.vejo <= 0) { c.vejo = 0.2 + Math.random() * 0.1; c.ve = d < 22 || (d < alcance && ve(c.x, c.z, alvo.x, alvo.z)); } if (c.ve) { visto = true; this.ultimo = { x: alvo.x, z: alvo.z }; } }
     }
     for (const g of m.guardas.lista) { const d = dist(g.x - alvo.x, g.z - alvo.z); pertoG = Math.min(pertoG, d); if (g.ve && g.estado !== 'caido') visto = true; }
+    if(alvo.y>13){perto=pertoG=1e9;visto=false;}
     this.perto = Math.min(perto, pertoG); this.pertoG = pertoG;
     // Correr perto da polícia: mais de 108 km/h a menos de 45 m.
     if (vj > 30 && perto < 45 && !this.estrelas && J.estado === 'carro') this.crime(dt * 0.75, 'Excesso de velocidade perto da polícia'); else if (!this.estrelas) this.calor = Math.max(0, this.calor - dt * 0.03);

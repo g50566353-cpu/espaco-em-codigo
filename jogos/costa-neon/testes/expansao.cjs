@@ -1,0 +1,82 @@
+// Executar com Playwright e CANAL=chrome. As viagens longas entre bairros são abreviadas.
+const {chromium}=require('playwright');
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
+const assert=require('node:assert/strict');
+(async()=>{
+  const browser=await chromium.launch({channel:process.env.CANAL,headless:true});
+  try{
+    const p=await browser.newPage({viewport:{width:1280,height:720}});
+    const erros=[];
+    p.on('pageerror',e=>{console.log(e.message.slice(0,120));erros.push(e.message.slice(0,120))});
+    p.on('console',e=>{if(e.type()==='error')erros.push(e.text().slice(0,140));});
+    p.on('console',e=>{if(e.type()==='log')console.log(e.text().slice(0,185));});
+    await p.goto(pathToFileURL(path.join(__dirname,'../COSTA-NEON.html')).href);
+    await p.waitForFunction(()=>window.__jogo);
+    await p.evaluate(()=>{__jogo.congela();__jogo.m.entrada.prende=()=>{};});
+    await p.click('#jogar');await p.keyboard.press('c');
+    await p.click('[data-app=historia]');await p.click('#apps .principal');
+    await p.evaluate(async()=>{
+      const {lojas,quarteiroes,empurrar}=await import('jogo/mapa.js');
+      const {paradas}=await import('jogo/vida_urbana.js');
+      const {m,passo}=__jogo,u=m.vidaUrbana,j=m.jogador;
+      const ok=(b,t)=>{if(!b)throw Error(t);console.log('OK · '+t);};
+      const e=()=>passo(1,{entra:true}),fecha=()=>document.getElementById('fecharCel').click();
+      const viajar=n=>{const [,x,z,a]=paradas[n];ok(u.viagem({x,z,a}),'Linha '+paradas[n][0]);passo(3);};
+      const loja=(l)=>{
+        Object.assign(j.p,l.porta,{vel:0,y:.15,a:l.ang+Math.PI,vx:0,vz:0});
+        m.camera.corta(l.ang+Math.PI);j.trocou=0;
+        passo(118,{y:1,corre:true});passo(12);
+        ok(u.caixa()===l,'Entrar a pé em '+l.nome);
+      };
+      const aviao=(n)=>{
+        viajar(n);e();passo(34);const c=j.carro;
+        ok(c?.tipo==='aviao','Embarque');
+        passo(500,{y:1});
+        ok(c.noAr && c.y>90,'Decolagem e subida');
+        e();ok(j.carro===c,'Saída bloqueada em voo');
+        passo(1,{pousa:true});passo(1920);
+        console.log('Pouso',c.x,c.y,c.z,c.vf,c.vida);
+        ok(!c.noAr && c.vf<1 && c.x<-740 && Math.abs(c.z)<265 && c.vida>0,'Pouso assistido');
+        e();passo(32);ok(!j.carro,'Desembarque');
+      };
+      ok(quarteiroes.length===70 && lojas.length===14,'Cidade expandida');
+      ok(u.guiando,'História iniciada pelo celular');
+      for(const l of lojas)loja(l);
+      viajar(1);passo(129,{y:1,corre:true});passo(12);e();
+      ok(u.etapa===1 && __jogo.estado()==='celular','Contrato de Lia');fecha();
+      const moto=m.frota.lista.find(c=>c.tipo==='moto');
+      Object.assign(j.p,{x:moto.x+1.2,z:moto.z,vel:0});e();passo(36);
+      ok(j.carro===moto,'Montar na Fagulha');
+      passo(38,{y:1,x:.35});ok(Math.abs(moto.incl)>.01,'Inclinação em curva');
+      const fim=u.destino();Object.assign(moto,{x:fim.x,z:fim.z,vx:0,vz:0,vf:0,w:0});passo(3);
+      ok(u.etapa===2,'Transporte do documento');
+      e();passo(32);loja(lojas.find(l=>l.x===-495));e();ok(u.etapa===3,'Arquivo de Beto');fecha();
+      aviao(4);ok(u.etapa===5 && m.policia.estrelas>=2,'Foto, pouso e denúncia');
+      m.policia.soltaTodos();loja(lojas.find(l=>l.x===45 && l.z===-111));e();
+      ok(u.etapa===6,'Provas entregues na rádio');
+      document.querySelector('#apps .principal').click();fecha();
+      ok(u.etapa===7 && u.final==='bairro','Final da cooperativa');
+      aviao(5);
+      loja(lojas[0]);j.vida=52;e();document.querySelector('#apps button').click();
+      ok(j.vida>75 && __jogo.estado()==='jogo','Comprar e comer');
+      const antes=j.dinheiro;passo(80,{assalta:true});passo(1);
+      ok(!u.saque,'Assalto interrompido');
+      passo(146,{assalta:true});
+      ok(u.saque>0 && m.policia.estrelas>=2 && j.dinheiro===antes,'Assalto com alarme e saque condicional');
+      passo(75);ok(m.frota.lista.some(v=>v.papel==='perseguicao'||v.papel==='equipe'),'Resposta policial');
+      Object.assign(j.p,lojas[0].porta);m.policia.soltaTodos();passo(2);
+      ok(!u.saque && j.dinheiro>antes && u.bloqueios[0]>0,'Recompensa única após fuga');
+      ok(u.iniciarFrete(),'Aceitar entrega');loja(u.trabalho.loja);e();
+      ok(u.entregas===1 && !u.trabalho,'Concluir entrega expressa');
+      const borda={x:-950,z:380};empurrar(borda,.4);ok(borda.x>-890 && borda.z<329,'Limite oeste');
+      m.salva();
+    });
+    await p.keyboard.press('c');await p.click('[data-app=banco]');await p.getByRole('button',{name:'Depositar R$ 100',exact:true}).click({timeout:4000});
+    await p.reload();await p.waitForFunction(()=>window.__jogo);
+    const salvo=await p.evaluate(()=>__jogo.m.vidaUrbana.dados());
+    assert.equal(salvo.etapa,7);assert.equal(salvo.entregas,1);assert.equal(salvo.banco,100);assert.equal(salvo.final,'bairro');
+    assert.deepEqual(erros,[]);
+    console.log('OK · histórico, banco e entregas salvos, nenhum erro no console');
+  }finally{await browser.close();}
+})().catch(e=>{console.error(e.message.slice(0,230));process.exitCode=1;});

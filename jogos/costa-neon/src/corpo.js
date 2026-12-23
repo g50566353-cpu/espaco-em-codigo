@@ -140,11 +140,11 @@ export class Corpos {
     const v = Math.min(1, p.vel / 1.5), c = limitar((p.vel - 2) / 4, 0, 1), am = (0.55 * v + 0.45 * c) * (p.chao ? 1 : 0.5), s = Math.sin(p.fase), k = Math.cos(p.fase), se = p.sentado || 0, ag = p.agacha || 0, mi = p.mira || 0, re = p.rende || 0;
     const da = p.danca ? Math.sin(p.fase * 2) : 0, resp = Math.sin(p.fase * 0.4 + p.esc * 90) * 0.02 * (1 - v), rel = p.rel || 0, cr = Math.cos(rel), sr = Math.sin(rel), dor = p.dor || 0;
     const alt = 0.91 - 0.03 * am * Math.abs(k) + (p.danca ? Math.abs(da) * 0.05 - 0.03 : 0) - ag * 0.44 - mi * 0.015;
-    E.set(-(p.tomba || 0) * 1.5, p.a, p.danca ? da * 0.12 : 0, 'YXZ');
+    E.set(-(p.tomba || 0) * 1.5, p.a, p.motoIncl || (p.danca ? da * 0.12 : 0), 'YXZ');
     B.compose(P.set(p.x, p.y + (se ? (p.banco ? -0.43 : -0.42) : 0) + (p.tomba || 0) * 0.12, p.z), Q.setFromEuler(E), S.setScalar(p.esc));
     // Golpe: 0 → 1 → 0, com preparo rápido e volta mais lenta.
     const g = p.golpe, gt = g ? g.t / g.dur : 0, gk = g ? (gt < 0.22 ? -0.25 * (gt / 0.22) : gt < 0.42 ? -0.25 + 1.25 * ((gt - 0.22) / 0.2) : Math.max(0, 1 - (gt - 0.42) / 0.58)) : 0, lut = p.luta || 0;
-    let giro = 0, incl = 0.05 + 0.2 * c * (1 - mi) - se * 0.18 + resp * 0.3 - dor * 0.35 + ag * 0.5;
+    let giro = 0, incl = 0.05 + 0.2 * c * (1 - mi) - se * (p.piloto ? -.28 : .18) + resp * 0.3 - dor * 0.35 + ag * 0.5;
     if (g) { if (g.tipo === 'jab') giro = -0.45 * gk; else if (g.tipo === 'cruz') giro = 0.6 * gk; else if (g.tipo === 'chute') { giro = 0.25 * gk; incl -= 0.35 * gk; } else if (g.tipo === 'taco') giro = 1.15 - 2.2 * limitar((gt - 0.12) / 0.4, 0, 1) * (1 - 0.5 * limitar((gt - 0.6) / 0.4, 0, 1)); }
     else if (!mi) giro = -s * am * 0.09;
     const q = poe(v3.saia ? 'saia' : 'quadril', B, 0, alt, 0, 0, s * am * 0.08);
@@ -186,7 +186,7 @@ export class Corpos {
     }
     // ---- pernas ----
     for (const l of [1, -1]) {
-      const b = l * s; let cx = se ? -1.42 : b * am * 0.95 * cr - 0.12 * c - ar * (l > 0 ? 0.9 : 0.1) - ag * 1.55, jo = se ? 1.3 : (0.12 + Math.max(0, -Math.cos(p.fase + (l > 0 ? 0 : Math.PI))) * (0.75 + 0.7 * c)) * am + ar * 0.8 + 0.04 + ag * 2.2, cz = b * am * 0.42 * sr + l * (0.02 + 0.1 * (lut + mi) * (1 - v)), pe = -ag * 0.6;
+      const b = l * s; let cx = se ? (p.piloto?-.96:-1.42) : b * am * 0.95 * cr - 0.12 * c - ar * (l > 0 ? 0.9 : 0.1) - ag * 1.55, jo = se ? 1.3 : (0.12 + Math.max(0, -Math.cos(p.fase + (l > 0 ? 0 : Math.PI))) * (0.75 + 0.7 * c)) * am + ar * 0.8 + 0.04 + ag * 2.2, cz = (p.piloto?l*.36:0)+b * am * 0.42 * sr + l * (0.02 + 0.1 * (lut + mi) * (1 - v)), pe = -ag * 0.6;
       if ((lut || mi) && !se && v < 0.5) { cx += l * -0.16 * Math.max(lut, mi); jo += 0.12; }
       if (g?.tipo === 'chute' && l < 0) { const u = Math.max(0, gk); cx = -1.55 * u - 0.9 * Math.min(0, gk); jo = 0.15 + 1.3 * (1 - u) * (gt < 0.42 ? 1 : 0.4); }
       if (p.pendura) { cx = 0.1; jo = 0.3; }

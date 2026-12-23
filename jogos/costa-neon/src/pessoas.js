@@ -7,7 +7,7 @@ import { Corpos, visual } from 'jogo/corpo.js';
 export function contraCarros(p, carros) {
   let r = null;
   for (const c of carros) {
-    const dx = p.x - c.x, dz = p.z - c.z; if (dx * dx + dz * dz > 16 || p.y > c.y + c.e.H * 0.8) continue;
+    const dx = p.x - c.x, dz = p.z - c.z; if (c.y>p.y+1.8 || dx * dx + dz * dz > 16 || p.y > c.y + c.e.H * 0.8) continue;
     const S = Math.sin(c.a), Q = Math.cos(c.a), f = dx * S + dz * Q, l = -dx * Q + dz * S, hf = c.e.L / 2 + 0.3, hl = c.e.W / 2 + 0.3;
     if (Math.abs(f) >= hf || Math.abs(l) >= hl) continue;
     const pf = hf - Math.abs(f), pl = hl - Math.abs(l); let nf = 0, nl = 0; if (pl < pf) nl = pl * (Math.sign(l) || 1); else nf = pf * (Math.sign(f) || 1);

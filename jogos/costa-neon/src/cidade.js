@@ -60,29 +60,29 @@ function gradiente() {
 
 function chao(cena, S) {
   // Asfalto: um plano só, com ruído.
-  const t = texturaRuido('#1c1626', '#8c8494', 34); t.repeat.set(30, 34);
-  const asf = new THREE.Mesh(new THREE.PlaneGeometry(640, 720).rotateX(-Math.PI / 2), materialAsfalto(t));
-  asf.position.x = -28; asf.receiveShadow = true; cena.add(asf);
+  const t = texturaRuido('#1c1626', '#8c8494', 34); t.repeat.set(58, 34);
+  const asf = new THREE.Mesh(new THREE.PlaneGeometry(1240, 720).rotateX(-Math.PI / 2), materialAsfalto(t));
+  asf.position.x = -328; asf.receiveShadow = true; cena.add(asf);
 
   const pinta = new Map();
   const T = (x, z) => { const k = chave(x, z); if (!pinta.has(k)) pinta.set(k, new Malha()); return pinta.get(k); };
   const BR = 0xf2e8ee, AM = 0xffc04a, TINTA = [0.7, 0, 0.12], y = 0.012;
   const cruz = (l, v, f = 13.6) => l.some((q) => Math.abs(q - v) < f);
-  for (const x of M.X) for (let z = M.Z[0]; z < M.Z[7]; z += 6) {
+  for (const x of M.VIAS) for (let z = M.Z[0]; z < M.Z[7]; z += 6) {
     const m = z + 3; if (cruz(M.Z, m, 15)) continue;
     for (const s of [-1, 1]) { T(x, m).chapa(x + s * 0.22, y, m, 0.16, 6, AM, TINTA); T(x, m).chapa(x + s * 4.4, y, m, 0.16, 2.6, BR, TINTA); }
   }
-  for (const z of M.Z) for (let x = M.X[0]; x < M.X[6]; x += 6) {
-    const m = x + 3; if (cruz(M.X, m, 15)) continue;
+  for (const z of M.Z) for (let x = M.VIAS[0]; x < M.VIAS.at(-1); x += 6) {
+    const m = x + 3; if (cruz(M.VIAS, m, 15)) continue;
     for (const s of [-1, 1]) { T(m, z).chapa(m, y, z + s * 0.22, 6, 0.16, AM, TINTA); T(m, z).chapa(m, y, z + s * 4.4, 2.6, 0.16, BR, TINTA); }
   }
-  M.X.forEach((x, i) => M.Z.forEach((z, j) => {
+  M.VIAS.forEach((x, i) => M.Z.forEach((z, j) => {
     for (const d of [-1, 1]) {
       if (M.Z[j + d] !== undefined) {
         for (let k = -8.4; k <= 8.5; k += 1.4) T(x, z).chapa(x + k, y, z + d * 12.1, 0.7, 2.6, BR, TINTA);
         T(x, z).chapa(x + d * 4.9, y, z + d * 14.6, 9, 0.35, BR, TINTA);
       }
-      if (M.X[i + d] !== undefined) {
+      if (M.VIAS[i + d] !== undefined) {
         for (let k = -8.4; k <= 8.5; k += 1.4) T(x, z).chapa(x + d * 12.1, y, z + k, 2.6, 0.7, BR, TINTA);
         T(x, z).chapa(x + d * 14.6, y, z - d * 4.9, 0.35, 9, BR, TINTA);
       }
@@ -102,8 +102,8 @@ function chao(cena, S) {
     }
   }
   const b = S(0, 0).geral;
-  b.caixa(-284, 0, 0, 8, M.CALCADA, 660, 0xcdb4b9, FOSCO, { corTopo: 0xe3c6c4 });
-  for (const s of [-1, 1]) b.caixa(6, 0, s * 329, 588, M.CALCADA, 8, 0xcdb4b9, FOSCO, { corTopo: 0xe3c6c4 });
+  
+  for (const s of [-1, 1]) b.caixa(-174, 0, s * 329, 948, M.CALCADA, 8, 0xcdb4b9, FOSCO, { corTopo: 0xe3c6c4 });
   // Calçadão em ondas, como nas orlas brasileiras.
   for (let z = -330; z < 330; z += 60) {
     const m = S(287, z + 30).geral;
@@ -270,7 +270,7 @@ function horizonte(cena, mat, r) {
   for (let k = 0; k < 90; k++) {
     const a = r.entre(0.32, 1.68) * Math.PI, R = r.entre(470, 640), h = r.entre(30, 150) * (r() < 0.3 ? 1.3 : 0.8), l = r.entre(28, 50);
     const x = Math.cos(a) * R - 20, z = Math.sin(a) * R * 1.05;
-    if (x > 250) continue;
+    if (x > 250 || Math.abs(z)<385) continue;
     m.caixa(x, 0, z, l, h, l, 0x7a6f9e, FOSCO, { uvm: FACHADAS.torre.uvm });
     if (r() < 0.6) n.caixa(x, h, z, l, 0.9, l, r.um(CORES2), FOSCO);
   }

@@ -2,6 +2,17 @@
 
 Protótipo jogável de mundo aberto em 3D, no navegador. Cidade litorânea fictícia (Baía Coral) ao pôr do sol, com neon, praia, trânsito, polícia e missões. Nome, mapa, carros, letreiros e músicas são originais.
 
+## Versão 3.0 · Frequência 87
+
+Baía Coral agora tem 70 quarteirões, a Vila do Trilho, o Jardim dos Ipês e o Aeroporto do Farol. As seis missões originais ficam disponíveis no modo livre.
+
+- **C** abre o celular de Dani. Entre em **História** e escolha **Seguir história**. Siga o losango dourado até o Café da Lia. São sete capítulos com duas decisões finais possíveis. Pause a história no celular para jogar os desafios avulsos. Ao voltar ao jogo, retome pelo celular.
+- **M** mostra as avenidas e os pontos de interesse. Marque uma das 14 lojas verdes, uma das quatro motos ou um dos dois aviões. No celular, use **Ônibus** para viajar instantaneamente entre paradas a pé e fora de perseguições.
+- **E** no balcão permite falar com o contato da história, concluir uma entrega ou comprar comida e café. Segurar **G** por 2,4 segundos ativa um assalto. No toque, segure o botão do balcão. Saia da loja e perca as estrelas para receber o saque. Se for preso ou desmaiar antes, perde o saque. Cada caixa leva três minutos para reabrir.
+- **W** na pista acelera e faz decolar. Mantenha a tecla até atravessar o arco da campanha. Solte para nivelar. **A/D** viram, **S** desce e **O** liga ou desliga o pouso assistido. O avião faz uma curva automática perto da borda. Pare antes de usar **E** para sair.
+- **Trabalho** oferece entregas de 125 segundos. **Banco** guarda dinheiro, **Oficina** conserta veículos parados, **Câmera** permite baixar uma foto do jogo e **Rádio** troca a estação.
+- O saldo, a etapa da campanha, a escolha final e as entregas concluídas ficam no navegador. A posição, o veículo, as atividades temporárias e as perseguições não são mantidos ao fechar o jogo. O armazenamento depende da origem que o navegador atribui à prévia.
+
 ## Mapa e progresso
 
 Pressione **M** ou toque no botão **Mapa** para abrir Baía Coral. O relógio da missão para durante a consulta. Selecione um desafio para ver as regras, o prêmio de referência e o caminho até o feixe de luz. Um clique na cidade cria um destino livre. A missão em andamento tem prioridade sobre o destino livre.
@@ -33,7 +44,10 @@ Precisa de um navegador atual com WebGL 2. Só o Chromium (base do Chrome e do E
 | Clique esquerdo ou J | socar, bater ou atirar | atirar (pistola ou submetralhadora) |
 | Clique direito ou K | mirar; de mãos vazias, defender | |
 | 1 a 5, Q ou roda do mouse | trocar de arma | |
-| E ou F | entrar no carro | sair |
+| E ou F | entrar no veículo ou usar o balcão | sair |
+| C | celular | celular |
+| G | segurar no caixa para assaltar | |
+| O | | pouso assistido |
 | R | recarregar | trocar ou desligar a rádio |
 | H | | buzina |
 | M | mapa e missões | mapa e missões |
@@ -84,6 +98,8 @@ Para conferir também o mapa, os comandos, a largada, o salvamento e a navegaç�
 ## Desempenho
 
 O jogo mede o tempo de cada quadro e baixa sozinho a resolução, as sombras e o brilho quando a média passa de 21 ms. Se dois degraus seguidos não ajudarem, ele devolve a imagem boa; se a média melhorar por 20 segundos, tenta subir de novo. Nos testes, a cena típica teve de 200 a 250 chamadas de desenho e de 700 a 900 mil triângulos, já com as sombras, e a simulação custou menos de 1 ms por passo. A imagem no nível mais alto custa quase o dobro da primeira versão (medido por software, sem placa de vídeo); o nível 3 custa quase o mesmo que ela. A taxa de quadros em placa de vídeo real não foi medida.
+
+O teste `node testes/expansao.cjs` percorre a campanha e as 14 lojas. Usa atalhos de posição nos deslocamentos longos e isola o pagamento depois da fuga. A perseguição em si é verificada separadamente pelo teste `policia`. Os números de desempenho acima são históricos e não medem a versão 3.0.
 
 ## Licença de terceiros
 

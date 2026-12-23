@@ -17,7 +17,7 @@ export class Jogador {
 
   carroPerto() {
     let melhor = null, md = 2.6;
-    for (const c of this.m.frota.lista) { if (c.destruido || c.vida <= 0) continue; const d = distCarro(c, this.p.x, this.p.z); if (d < md) { md = d; melhor = c; } }
+    for (const c of this.m.frota.lista) { if (c.y>this.p.y+2.5 || c.destruido || c.vida <= 0) continue; const d = distCarro(c, this.p.x, this.p.z); if (d < md) { md = d; melhor = c; } }
     return melhor;
   }
   entrar(c) {
@@ -37,6 +37,8 @@ export class Jogador {
   porta(c, lado, extra = 0.75) { const s = Math.sin(c.a), q = Math.cos(c.a), l = lado * (c.e.W / 2 + extra); return { x: c.x - q * l + s * 0.2, z: c.z + s * l + q * 0.2 }; }
   sair(forca = false) {
     const c = this.carro, m = this.m; if (!c) return;
+    if (!forca && c.tipo==='aviao' && c.noAr){m.hud.dica('Pouse antes de sair · O para pouso automático');return;}
+    this.p.piloto=false;this.p.motoIncl=0;
     if (!forca && Math.hypot(c.vx, c.vz) > 4.5) { this.querSair = true; return; }
     this.querSair = false;
     let lugar = null;
@@ -82,7 +84,7 @@ export class Jogador {
     const ca = m.camera.a, s = Math.sin(ca), q = Math.cos(ca), n = Math.hypot(i.x, i.y), mx = s * i.y - q * i.x, mz = q * i.y + s * i.x;
     // Com a arma apontada (ou a guarda alta) o corpo olha para a câmera e as pernas andam para onde a pessoa pedir.
     const trava = this.mirando || this.tMira > 0 || p.guarda, lento = p.guarda ? 1.7 : this.mirando ? 2.3 : this.tMira > 0 ? 3.4 : 9;
-    const agua = p.y < NIVEL_MAR - 0.1, alvo = n > 0.08 && !p.golpe ? Math.min(lento, Math.min(1, n) * (i.corre ? 6.6 : 3.1)) * (agua ? 0.45 : 1) : 0;
+    const agua = p.y < NIVEL_MAR - 0.1, alvo = n > 0.08 && !p.golpe ? Math.min(lento, Math.min(1, n) * (i.corre ? (m.vidaUrbana?.energia?8.8:6.6) : 3.1)) * (agua ? 0.45 : 1) : 0;
     p.vel += (alvo - p.vel) * amortece(p.chao ? (alvo ? 9 : 13) : 2, dt);
     if (alvo) { const d = Math.atan2(mx, mz); p.rumo = trava && p.vel > 0.6 ? p.rumo + difAng(p.rumo, d) * amortece(p.chao ? 14 : 4, dt) : trava ? d : p.a; if (!trava) { p.a += difAng(p.a, d) * amortece(p.chao ? 12 : 4, dt); p.rumo = p.a; } } else if (!trava) p.rumo = p.a;
     if (trava) p.a += difAng(p.a, ca) * amortece(20, dt); p.rel = trava ? difAng(p.a, p.rumo) : 0;
@@ -113,6 +115,8 @@ export class Jogador {
     // Corpo sentado ao volante, visível pelo vidro.
     const [ax, ay, az, esc] = c.e.assento, S = Math.sin(c.a), Q = Math.cos(c.a);
     p.visivel = true; p.sentado = 1; p.esc = esc; p.a = c.a; p.rel = 0; p.vel = 0; p.chao = true; p.x = c.x + Q * ax + S * az; p.z = c.z - S * ax + Q * az; p.y = c.y + ay;
+    if(c.tipo==='moto'){p.piloto=true;p.motoIncl=c.incl;p.x-=Q*c.incl*.43;p.z+=S*c.incl*.43;}
+    if(c.tipo==='aviao')p.visivel=false;
     if (c.destruido) { this.sair(true); this.machuca(65, 'explosão'); }
   }
 }

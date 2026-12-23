@@ -1,5 +1,5 @@
 // Pedestres: rotina (andar, conversar, sentar, atravessar no sinal) e reações com personalidade.
-import { X, Z, PASSO, PRAIA, ve, naRua } from 'jogo/mapa.js';
+import { VIAS as X, Z, PASSO, PRAIA, ve, naRua } from 'jogo/mapa.js';
 import { acaso, sorteia, dist, limitar } from 'jogo/base.js';
 import { sinal } from 'jogo/transito.js';
 import { desvia } from 'jogo/pessoas.js';
@@ -23,7 +23,7 @@ export class Pedestres {
         const p = this.prepara(m.pessoas.criar(x < PRAIA ? 287 : x, z, acaso(0, 6.28))); if (x < PRAIA) p.rota = { calcadao: true, s: sorteia([1, -1]) }; else { p.estado = 'praia'; p.danca = Math.random() < 0.45; }
         return;
       }
-      if (x < X[0] || x > X[6] || z < Z[0] || z > Z[7]) continue;
+      if (x < X[0] || x > X.at(-1) || z < Z[0] || z > Z[7]) continue;
       const i = Math.floor((x - X[0]) / PASSO), j = Math.floor((z - Z[0]) / PASSO), cx = X[0] + (i + 0.5) * PASSO, cz = Z[0] + (j + 0.5) * PASSO, lado = Math.floor(acaso(0, 4)), u = acaso(-30, 30), M = 33.1, q = [[u, -M], [M, u], [u, M], [-M, u]][lado];
       if (visivel(cx + q[0], cz + q[1], 75)) continue;
       const p = this.prepara(m.pessoas.criar(cx + q[0], cz + q[1])); p.rota = { cx, cz, lado, s: sorteia([1, -1]), M: acaso(31.9, 33.9) }; return;
@@ -103,7 +103,7 @@ export class Pedestres {
       const b = m.pessoas.andar(p, ang, vel, dt, { carros: longe ? null : carros, olha, foco: !longe }); if (b && est === 'foge') p.tRumo = 0; else if (b && est === 'anda' && p.rota && !p.cruza) { p.trava = (p.trava || 0) + dt; if (p.trava > 1.5) { p.trava = 0; p.rota.s = -(p.rota.s || 1); } }
     }
   }
-  vemCarro(p, e, carros) { for (const c of carros) { const dx = c.x - (p.x + e.dx * 10), dz = c.z - (p.z + e.dz * 10), d = dist(dx, dz); if (d < 26 && Math.hypot(c.vx, c.vz) > 5 && -(c.vx * dx + c.vz * dz) / (d * Math.hypot(c.vx, c.vz)) > 0.6) return true; } return false; }
+  vemCarro(p, e, carros) { for (const c of carros) { if(c.y>2.3)continue;const dx = c.x - (p.x + e.dx * 10), dz = c.z - (p.z + e.dz * 10), d = dist(dx, dz); if (d < 26 && Math.hypot(c.vx, c.vz) > 5 && -(c.vx * dx + c.vz * dz) / (d * Math.hypot(c.vx, c.vz)) > 0.6) return true; } return false; }
   carroVindo(p, carros, J) {
     if (p.estado === 'senta') return;
     for (const c of carros) {
@@ -130,14 +130,14 @@ export class Pedestres {
     let vel = p.passada || 1.35;
     if (p.rota?.calcadao) { if (p.z * p.rota.s > 318) p.rota.s *= -1; return [Math.atan2(limitar(287.6 + p.mao - p.x, -1, 1) * 0.6, p.rota.s), vel]; }
     if (!p.rota) {
-      const i = limitar(Math.floor((p.x - X[0]) / PASSO), 0, 5), j = limitar(Math.floor((p.z - Z[0]) / PASSO), 0, 6), cx = X[0] + (i + 0.5) * PASSO, cz = Z[0] + (j + 0.5) * PASSO, x = p.x - cx, z = p.z - cz;
+      const i = limitar(Math.floor((p.x - X[0]) / PASSO), 0, X.length-2), j = limitar(Math.floor((p.z - Z[0]) / PASSO), 0, 6), cx = X[0] + (i + 0.5) * PASSO, cz = Z[0] + (j + 0.5) * PASSO, x = p.x - cx, z = p.z - cz;
       if (p.x > 281) { p.rota = { calcadao: true, s: sorteia([1, -1]) }; return [p.a, vel]; }
       p.rota = { cx, cz, s: sorteia([1, -1]), M: acaso(31.9, 33.9), lado: Math.abs(x) > Math.abs(z) ? (x > 0 ? 1 : 3) : z > 0 ? 2 : 0 };
     }
     const { cx, cz, M, s } = p.rota, x = p.x - cx, z = p.z - cz; let l = p.rota.lado; const H0 = l % 2 === 0, sen = (l === 0 || l === 1 ? 1 : -1) * s;
     if ((H0 ? x : z) * sen > M - 0.6) {
       const i = Math.round((cx - X[0]) / PASSO - 0.5) + (H0 ? sen : 0), j = Math.round((cz - Z[0]) / PASSO - 0.5) + (H0 ? 0 : sen);
-      if (!(p.cruza > 0) && i >= 0 && i < 6 && j >= 0 && j < 7 && Math.random() < 0.42) { p.estado = 'espera'; p.t = 0; p.cruzE = { dx: H0 ? sen : 0, dz: H0 ? 0 : sen, eixo: H0 ? 'z' : 'x' }; return [null, 0]; }
+      if (!(p.cruza > 0) && i >= 0 && i < X.length-1 && j >= 0 && j < 7 && Math.random() < 0.42) { p.estado = 'espera'; p.t = 0; p.cruzE = { dx: H0 ? sen : 0, dz: H0 ? 0 : sen, eixo: H0 ? 'z' : 'x' }; return [null, 0]; }
       p.rota.lado = l = (l + s + 4) % 4; p.cruza = 0;
     }
     const H = l % 2 === 0, SE = (l === 0 || l === 1 ? 1 : -1) * s, fix = l === 0 || l === 3 ? -M : M, erro = limitar(fix - (H ? z : x), -1, 1); return [H ? Math.atan2(SE, erro * 0.8) : Math.atan2(erro * 0.8, SE), vel];

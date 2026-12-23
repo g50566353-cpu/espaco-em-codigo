@@ -3,7 +3,10 @@ import * as THREE from 'three';
 import { Malha, V } from 'jogo/malha.js';
 import { limitar } from 'jogo/base.js';
 
+import { moto, aviao } from 'jogo/aeronautica.js';
 export const MODELOS = {
+  moto: { nome:'Fagulha 650', L:2.22,W:.79,H:1.29,eixo:.78,roda:.334,vmax:57,acel:18,giro:.84,massa:.36,vida:80,assento:[0,.42,-.34,1] },
+  aviao: { nome:'Albatroz 7', L:7.8,W:1.75,H:2.8,eixo:1.6,roda:.25,vmax:69,acel:12,giro:.8,massa:2,vida:165,assento:[0,1.04,.63,.86] },
   sedan: { nome: 'Maré', L: 4.6, W: 1.86, H: 1.42, eixo: 1.38, roda: 0.34, vmax: 43, acel: 10.5, giro: 1, massa: 1.25, vida: 100, assento: [0.36, 0.1, -0.1, 0.88] },
   taxi: { nome: 'Táxi Coral', L: 4.6, W: 1.86, H: 1.42, eixo: 1.38, roda: 0.34, vmax: 43, acel: 10.5, giro: 1, massa: 1.25, vida: 100, assento: [0.36, 0.1, -0.1, 0.88], base: 'sedan' },
   policia: { nome: 'Viatura', L: 4.6, W: 1.86, H: 1.42, eixo: 1.38, roda: 0.34, vmax: 52, acel: 14, giro: 1.08, massa: 1.45, vida: 130, assento: [0.36, 0.1, -0.1, 0.88], base: 'sedan' },
@@ -13,6 +16,7 @@ export const MODELOS = {
   van: { nome: 'Kombinha', L: 4.7, W: 1.92, H: 2.02, eixo: 1.4, roda: 0.34, vmax: 34, acel: 8, giro: 0.9, massa: 1.6, vida: 120, assento: [0.4, 0.53, 1.22, 0.94] },
 };
 export const CORES = {
+  moto:[0xff5532,0x00dfbc],aviao:[0xff5c1c,0x00aacd],
   sedan: [0xf2f2f6, 0x2c3e78, 0x8f1f3a, 0x3b3f4c, 0x3fa7a0, 0xc9b28a], taxi: [0xffc21f], policia: [0x14161f],
   esportivo: [0xff2a5f, 0xffd21a, 0x12d8e8, 0xff6a13, 0x7b2bff], conversivel: [0xff7eb6, 0x35d0c0, 0xfff1dc, 0xff4d4d],
   picape: [0xb4392f, 0x2f6fae, 0xe8e0d6, 0x3b5a45], van: [0xf6a35c, 0x58b9c9, 0xe86a92],
@@ -115,7 +119,7 @@ function acessorios(m, e, P, cor, { espelho = [0.62, 0.98], macanetas = [], ym =
   placa(m, yp[0], zf + 0.085, 1); placa(m, yp[1], zt - 0.05, -1);
   for (let k = 0; k < escapes; k++) { m.em(escapes === 1 ? 0.5 : k ? 0.5 : -0.5, choque - 0.1, zt - 0.02, 0, -Math.PI / 2).cilindro(0, 0, 0, 0.045, 0.05, 0.12, 0xc8c4d0, CROMO, 12, false); m.cilindro(0, 0.02, 0, 0.038, 0.038, 0.08, 0x08070a, FENDA, 10); m.solta(); }
 }
-const CONSTROI = {
+const CONSTROI = {moto,aviao,
   sedan(m, v, e, cor, tipo) {
     const P = [[-2.3, 0.7, 0.36, 0.72, 0.78], [-2.2, 0.84, 0.27, 0.86, 0.93], [-1.9, 0.9, 0.22, 0.93, 0.99], [-1.2, 0.925, 0.2, 0.94, 0.99], [0, 0.93, 0.19, 0.93, 0.97], [0.9, 0.93, 0.19, 0.91, 0.96], [1.6, 0.915, 0.2, 0.85, 0.91], [2.1, 0.86, 0.25, 0.72, 0.79], [2.3, 0.72, 0.36, 0.6, 0.66]];
     lataria(m, e, P, cor, { portas: [-0.98, -0.12, 0.84], fendas: [2.0, -1.72], dentro: [-1.66, 1.03] });

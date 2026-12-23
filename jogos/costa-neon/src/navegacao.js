@@ -1,13 +1,13 @@
 // A mesma projeção serve para o mapa da cidade e para a rota no minimapa.
 import { MISSOES, ROTULO } from 'jogo/missoes.js';
-import { bairro, empurrar, LIM, naVia, rota, ve } from 'jogo/mapa.js';
+import { lojas, bairro, empurrar, LIM, naVia, rota, ve } from 'jogo/mapa.js';
 import { real } from 'jogo/hud.js';
 
 export const CORES = { corrida: '#19f0ff', fuga: '#ff6c84', entrega: '#ffc23a' };
 const GPS = '#ffec64', FUNDO = '#160b2b';
 const $ = id => document.getElementById(id);
 const distancia = (a,b) => Math.hypot(a.x-b.x,a.z-b.z);
-const origem = { x: -319, z: -355 }, lado = 710;
+const origem = { x: -920, z: -655 }, lado = 1310;
 const texto = (e,t) => { if (e.textContent !== t) e.textContent = t; };
 const instrucao = q => q.tipo === 'corrida' ? 'Entre de carro no feixe azul e cruze os pontos a tempo.'
   : q.tipo === 'fuga' ? 'Entre no feixe vermelho e alcance o esconderijo sem a polícia na cola.'
@@ -16,6 +16,7 @@ const marcadores = { corrida: 'C', fuga: 'F', entrega: 'E' };
 const total = m => MISSOES.filter(q => m.missoes.feitas[q.id] > 0).length;
 function caminho(j,d) {
   if (!d) return [];
+  if(j.carro?.tipo==="aviao")return [{x:j.x,z:j.z},d];
   if (distancia(j,d) < 49 && ve(j.x,j.z,d.x,d.z)) return [{x:j.x,z:j.z},d];
   const pontos = rota(j.x,j.z,d.x,d.z);
   return [{x:j.x,z:j.z},...pontos];
@@ -54,6 +55,10 @@ export class Navegacao {
       if(m.missoes.ativa)return;
       const r=this.canvas.getBoundingClientRect();
       let p={x:origem.x+lado*(e.clientX-r.left)/r.width,z:origem.z+lado*(e.clientY-r.top)/r.height};
+      const loja=lojas.find(l=>distancia(l,p)<19);
+      if(loja){this.seleciona({...loja.porta,nome:loja.nome});return;}
+      const veiculo=m.frota.lista.find(c=>c.fixo && distancia(c,p)<21 && !c.motorista);
+      if(veiculo){this.seleciona({x:veiculo.x,z:veiculo.z,nome:veiculo.e.nome});return;}
       const q=MISSOES.find(q=>distancia(q,p)<19);
       if(q){this.seleciona(q);return;}
       if(this.pin&&distancia(this.pin,p)<11){this.seleciona(null);return;}
@@ -66,16 +71,17 @@ export class Navegacao {
   }
   resumo(){return total(this.m)+' de '+MISSOES.length+' missões concluídas';}
   seleciona(q){
-    if(this.m.missoes.ativa)return;
+    if(this.m.missoes.ativa||this.m.vidaUrbana.trabalho)return;
+    this.m.vidaUrbana.guiando=false;
     this.pin=q;this.abrir();
   }
-  destino(){return this.m.missoes.destino()||this.pin;}
+  destino(){return this.m.missoes.destino()||this.m.vidaUrbana.destino()||this.pin;}
   abrir(){
-    const {missoes:ms,jogador:j}=this.m,ativa=ms.ativa,d=this.destino(),q=ativa?.q||this.pin;
+    const {missoes:ms,jogador:j}=this.m,ativa=ms.ativa,d=this.destino(),q=ativa?.q||d||this.pin;
     $('concluidas').textContent=total(this.m)+' / '+MISSOES.length;
     this.botoes.forEach((btn,i)=>{
       const v=MISSOES[i],feita=ms.feitas[v.id]>0;
-      btn.disabled=!!ativa;
+      btn.disabled=!!ativa||!!this.m.vidaUrbana.trabalho;
       btn.setAttribute('aria-pressed',String(v===q));
       const marca=ms.marca(v);
       btn.querySelector('span').textContent=ROTULO[v.tipo]+' · '+Math.round(distancia(j,v))+' m'+(feita?' · ✓ '+(marca||'Concluída'):'');
@@ -88,18 +94,20 @@ export class Navegacao {
     const recorde=q?.id&&ms.marca(q);
     info.querySelector('b').textContent=(ativa?'Missão em andamento':d?q.nome:'Explore a cidade')+(recorde?' · Melhor marca '+recorde:'');
     info.querySelector('p').textContent=ativa?ativa.q.nome+' · '+Math.round(distancia(j,d))+' m até o objetivo.'
-      :q?.id?instrucao(q):d?'Destino marcado a '+Math.round(distancia(j,d))+' m.':'Escolha uma missão ou toque na cidade para traçar a rota.';
-    $('limparRota').hidden=!this.pin||!!ativa;
+      :q?.id?instrucao(q):d?.dica?d.dica:d?'Destino marcado a '+Math.round(distancia(j,d))+' m.':'Escolha uma missão ou toque na cidade para traçar a rota.';
+    $('limparRota').hidden=(!this.pin&&!this.m.vidaUrbana.guiando)||!!ativa;
     this.desenha(d,q);
   }
   desenha(d,q){
     const {jogador:j,hud,frota}=this.m,ctx=this.canvas.getContext('2d'),s=this.canvas.width/lado;
     ctx.save();ctx.scale(s,s);ctx.translate(-origem.x,-origem.z);
     ctx.fillStyle=FUNDO;ctx.fillRect(origem.x,origem.z,lado,lado);
-    ctx.drawImage(hud.base,-330,-370,780,740);
-    for(const [t,x,z] of [['PORTO NORTE',-118,-272],['CENTRO',-48,-101],['VILA MARESIA',-107,179],['BAIXADA',125,-184],['ORLA ART DÉCO',213,18],['PRAIA CORAL',323,202]]){
+    ctx.drawImage(hud.base,-930,-370,1380,740);
+    legenda(ctx,'L    Lojas       M    Motos       ✈    Aviões',-265,-480,'#7affd9',39,false);
+    legenda(ctx,'C   /   Celular para viagens e história',-265,467,'#ffd575',32,false);
+    for(const [t,x,z] of [['AEROPORTO',-785,93],['JARDIM DOS IPÊS',-540,-180],['VILA DO TRILHO',-365,89],['PORTO NORTE',-118,-272],['CENTRO',-48,-101],['VILA MARESIA',-107,179],['BAIXADA',125,-184],['ORLA ART DÉCO',213,18],['PRAIA CORAL',323,202]]){
       ctx.save();ctx.translate(x,z);if(x>300)ctx.rotate(-Math.PI/2);
-      legenda(ctx,t,0,0,'#f4def5',12);ctx.restore();
+      legenda(ctx,t,0,0,'#f4def5',16);ctx.restore();
     }
     for(const c of frota.lista){
       if(c.destruido||c===j.carro)continue;
@@ -110,6 +118,10 @@ export class Navegacao {
       ctx.beginPath();ctx.lineJoin=ctx.lineCap='round';
       caminho(j,d).forEach((p,i)=>i?ctx.lineTo(p.x,p.z):ctx.moveTo(p.x,p.z));
       ctx.strokeStyle=FUNDO;ctx.lineWidth=8;ctx.stroke();ctx.strokeStyle=GPS;ctx.lineWidth=4.5;ctx.stroke();
+    }
+    for(const l of lojas){circulo(ctx,l.x,l.z,13,'#39ffc6');legenda(ctx,'L',l.x,l.z,FUNDO,17,false);}
+    for(const c of frota.lista)if(c.fixo&&!c.destruido&&!c.motorista){
+      circulo(ctx,c.x,c.z,14,'#f5edff');legenda(ctx,c.tipo==='moto'?'M':'✈',c.x,c.z,FUNDO,18,false);
     }
     for(const v of MISSOES){
       if(v===q&&!this.m.missoes.ativa)circulo(ctx,v.x,v.z,19.5,GPS);
@@ -141,7 +153,7 @@ export class Navegacao {
     const d=this.destino();
     this.pontos=caminho(j,d);
     this.inicio ??= this.m.tempo;
-    const sugere=!d&&!total(this.m)&&!p.estrelas&&this.m.tempo-this.inicio<35;
+    const sugere=!j.carro?.fixo&&!this.m.vidaUrbana.interior()&&!d&&!total(this.m)&&!p.estrelas&&this.m.tempo-this.inicio<35;
     this.painel.hidden=(!d&&!sugere)||j.estado==='fim'||ativa?.espera>0;
     this.painel.classList.toggle('emMissao',!!ativa);
     if(this.painel.hidden)return;
@@ -151,6 +163,6 @@ export class Navegacao {
     const corrida=alvo.tipo==='corrida'&&!j.carro;
     const nome=ativa?'Objetivo':alvo.nome;
     texto(this.painel.querySelector('b'),nome+' · '+r+' m');
-    texto(this.painel.querySelector('span'),ativa?'':corrida?'Pegue um carro para correr':alvo.id?'Entre no feixe '+({corrida:'azul',fuga:'vermelho',entrega:'amarelo'}[alvo.tipo]):'Destino marcado');
+    texto(this.painel.querySelector('span'),ativa?'':alvo.dica?alvo.dica:corrida?'Pegue um carro para correr':alvo.id?'Entre no feixe '+({corrida:'azul',fuga:'vermelho',entrega:'amarelo'}[alvo.tipo]):'Destino marcado');
   }
 }

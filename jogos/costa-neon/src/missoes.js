@@ -86,10 +86,11 @@ export class Missoes {
   passo(dt, i) {
     const m = this.m, J = m.jogador, a = this.ativa; this.pausa = Math.max(0, this.pausa - dt);
     this.manobras(dt);
-    this.marcas.forEach((g, k) => { g.visible = !a && m.jogando; g.userData.mat.uniforms.t.value = m.tempo; });
+    this.marcas.forEach((g, k) => { g.visible = !a && m.jogando && !m.vidaUrbana?.guiando && !m.vidaUrbana?.trabalho; g.userData.mat.uniforms.t.value = m.tempo; });
     for (const g of [this.alvo, this.prox]) g.userData.mat.uniforms.t.value = m.tempo;
     if (J.estado === 'fim') return;
     if (!a) {
+      if (J.carro?.tipo==='aviao' || m.vidaUrbana?.guiando || m.vidaUrbana?.trabalho)return;
       const q = this.perto(); if (!q) this.saiu = true;
       if (q && !this.pausa && (J.estado === 'pe' || J.estado === 'carro')) {
         const motivo = q.tipo === 'corrida' && !J.carro ? 'carro' : m.policia.estrelas && q.tipo !== 'fuga' ? 'policia' : '';
@@ -134,5 +135,5 @@ export class Missoes {
     if (c && c.drift && c.vf > 4) { this.tDrift += dt; this.solta = 0.45; this.drift += Math.abs(c.vl) * dt * 5; if (this.tDrift > 0.7) m.hud.manobra(`DRIFT ${Math.round(this.drift)}`); }
     else if (this.tDrift > 0) { this.solta -= dt; if (this.solta <= 0 || !c) { if (this.tDrift > 0.9 && c && !this.bateu) { const v = Math.round(this.drift / 5) * 5; m.ganha(v); m.hud.manobra(`DRIFT +R$ ${v.toLocaleString('pt-BR')}`, true); } else m.hud.manobra(null); this.tDrift = this.drift = 0; this.bateu = false; } }
   }
-  pouso(c, t) { if (c !== this.m.jogador.carro || t < 0.75) return; const v = Math.round((t * 160) / 10) * 10; this.m.ganha(v); this.m.hud.manobra(`SALTO ${t.toFixed(1).replace('.', ',')} s +R$ ${v.toLocaleString('pt-BR')}`, true); }
+  pouso(c, t) { if (c !== this.m.jogador.carro || c.tipo==="aviao" || t < 0.75) return; const v = Math.round((t * 160) / 10) * 10; this.m.ganha(v); this.m.hud.manobra(`SALTO ${t.toFixed(1).replace('.', ',')} s +R$ ${v.toLocaleString('pt-BR')}`, true); }
 }

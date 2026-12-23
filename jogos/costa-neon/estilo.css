@@ -115,7 +115,7 @@ body:not([data-estado=jogo]) #abrirMapa { display:none; }
 #cidade { display:block; width:100%; aspect-ratio:1; cursor:crosshair; touch-action:manipulation; }
 .norte,.escala { position:absolute; font-size:.82em; font-weight:800; pointer-events:none; text-shadow:0 1px 3px black; }
 .norte { top:4%; right:4%; }
-.escala { bottom:1.05%; left:5%; text-align:center; width:14.0845%; border-top:2px solid #fff; }
+.escala { bottom:1.05%; left:5%; text-align:center; width:7.6336%; border-top:2px solid #fff; }
 #atlas aside { height:min(74vh,54vw,800px); overflow:auto; padding:0 7px 0 2px; scrollbar-color:#755387 transparent; scrollbar-width:thin; }
 .atlas-sub { margin-bottom:1.4vh; }
 #concluidas { font-size:1.1em; color:#ffdaee; }
@@ -173,3 +173,37 @@ body:not([data-estado=jogo]) #abrirMapa { display:none; }
  #destino p { margin:.17em 0 .32em; }
 }
 @media (prefers-reduced-motion: reduce) { #estrelas.oculto i.on { animation-duration: 1.4s; } }
+
+
+#abrirCel,#acao {position:absolute;pointer-events:auto;border:1px solid #fff6;padding:5px 10px;background:#170f30ed;border-radius:7px;font-size:15px;z-index:3;touch-action:none;}
+#abrirCel {left:calc(157px + var(--sl));bottom:calc(89px + var(--sb));color:#71ffdd}
+#acao {bottom:calc(102px + var(--sb));left:50%;transform:translateX(-50%);max-width:48vw;color:#ffdb6c;padding:9px 14px;}
+body:not([data-estado=jogo]) :is(#abrirCel,#acao){display:none}
+#celular{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:linear-gradient(90deg,#11072170,#110721bf);backdrop-filter:blur(3px);font:500 16px/1.4 "Segoe UI",sans-serif}
+.aparelho{width:min(358px,96vw);height:min(642px,96vh);display:flex;flex-direction:column;overflow:hidden;border:5px solid #190e2b;outline:1px solid #9ba1cf90;border-radius:32px;background:radial-gradient(circle at 8% 42%,#422461,transparent 59%),linear-gradient(155deg,#161b3c,#291333 72%,#4b1939);box-shadow:0 22px 85px #090419b3;padding:13px 12px 10px}
+.status,#celular header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 9px}
+.status{font-size:11px;font-weight:800;letter-spacing:.09em;color:#79f5df}
+#celular header{font-size:23px;margin:8px 0}
+#celular button,#apps a{display:block;text-decoration:none;color:white;background:#ffffff10;border:1px solid #ffffff25;border-radius:13px;font:700 15px/1.4 "Segoe UI",sans-serif;padding:11px 12px;text-align:left}
+#celular button:hover,#apps a:hover{background:#ffffff29;border-color:#cbbde8}
+#celular header button{padding:0;width:34px;height:34px;text-align:center;border-radius:50%;font-size:24px;line-height:1}
+#fecharCel{margin-left:auto}
+#apps{display:flex;flex-direction:column;flex:1;gap:11px;overflow:auto;scrollbar-width:thin;scrollbar-color:#a393bc transparent;padding:5px 9px 12px;touch-action:pan-y}
+#apps>*{flex-shrink:0}#apps small{font-size:11px;letter-spacing:.1em;font-weight:800;color:#8bffea}
+#apps .chamada{display:grid;gap:7px;padding:17px;background:linear-gradient(110deg,#862b5a,#462562);border-color:#ff96b975}
+#apps .chamada small{color:#ffdd84}#apps .chamada span{font-size:14px;font-weight:500}
+#apps .chamada strong,#apps h3{font-size:26px;line-height:1.12;letter-spacing:-.03em}
+#apps .icones{display:grid;grid-template-columns:repeat(3,1fr);gap:9px 4px;margin-top:4px}
+#apps .icones button{display:grid;place-items:center;gap:5px;padding:5px;background:transparent;border-color:transparent;font-size:13px}
+#apps .icones button:hover{background:#fff1}
+#apps svg{width:49px;height:49px;padding:11px;border-radius:15px;stroke:#1c1437;stroke-width:1.95;stroke-linejoin:round;stroke-linecap:round;fill:none}
+#apps img{width:100%;border-radius:12px}
+#apps .fala{background:#ffffff13;border-radius:2px 16px 16px 16px;padding:14px}
+#apps p{color:#ebdef2}
+#apps .principal,#apps a{background:#5dfcce;color:#191431;text-align:center}
+#notificacao{color:#ffda72;font-size:13px;text-align:center}
+.toque #abrirCel{top:calc(92px + var(--st));left:calc(186px + var(--sl));bottom:auto}
+.toque #acao{font-size:13px;bottom:calc(32px + var(--sb));max-width:38vw}
+@media(max-width:720px){#acao{font-size:13px;bottom:28%;max-width:65vw}#abrirCel{font-size:13px}}
+@media(max-height:480px){.aparelho{width:min(96vw,490px);padding:6px 11px}#celular header{margin:1px;font-size:17px}#apps{gap:7px}#apps .icones{grid-template-columns:repeat(5,1fr);gap:2px}#apps .icones button{font-size:11px;padding:2px}#apps svg{width:33px;height:33px;padding:6px;border-radius:10px}#apps .chamada{padding:8px;gap:1px}#apps .chamada strong{font-size:19px}#apps .chamada span{font-size:12px}}
+
