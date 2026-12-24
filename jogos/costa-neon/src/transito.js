@@ -132,13 +132,13 @@ export class Transito {
     // Carros largados não se acumulam: passou de 16, sai o mais longe que ninguém está vendo; passou de 22, sai o mais longe.
     const larg = frota.lista.filter((c) => c.papel === 'largado' && !c.fixo && !c.missao && c !== this.m.jogador.carro).map((c) => ({ c, d: dist(c.x - foco.x, c.z - foco.z) })).sort((a, b) => b.d - a.d);
     if (larg.length > 16) { const q = larg.find((o) => o.d > 30 && !this.m.visivel(o.c.x, o.c.z, 170)) || (larg.length > 22 ? larg[0] : null); if (q) { if (q.c.vaga) q.c.vaga.c = null; frota.remover(q.c); } }
-    if (n < this.alvo) this.nascer(sorteia(['sedan', 'sedan', 'sedan', 'taxi', 'conversivel', 'picape', 'van', 'esportivo']), n < this.alvo * 0.5 ? 45 : 90);
+    if (n < this.alvo) this.nascer(sorteia(['sedan', 'sedan', 'sedan', 'taxi', 'conversivel', 'picape', 'van', 'compacto', 'utilitario', 'pista', 'trilha', 'gt', 'esportivo']), n < this.alvo * 0.5 ? 45 : 90);
     // Sempre há patrulha rodando, mesmo sem estrelas.
     if (pat < 2 && !this.m.policia.estrelas) this.nascer('policia', 70);
     if (est < this.estacionados) for (let t = 0; t < 14; t++) {
       const v = sorteia(vagas), d = dist(v.x - foco.x, v.z - foco.z);
       if (v.c || d > 135 || d < 14 || this.m.visivel(v.x, v.z, 110) || frota.lista.some((c) => dist(c.x - v.x, c.z - v.z) < 5.4)) continue;
-      const c = frota.criar(v.policia ? 'policia' : sorteia(['sedan', 'esportivo', 'conversivel', 'picape', 'van', 'esportivo', 'conversivel']), v.x, v.z, v.ang, 'parado'); c.vaga = v; v.c = c; break;
+      const c = frota.criar(v.policia ? 'policia' : sorteia(['sedan', 'esportivo', 'conversivel', 'picape', 'van', 'compacto', 'utilitario', 'pista', 'trilha', 'gt', 'esportivo', 'conversivel']), v.x, v.z, v.ang, 'parado'); c.vaga = v; v.c = c; break;
     }
   }
 }

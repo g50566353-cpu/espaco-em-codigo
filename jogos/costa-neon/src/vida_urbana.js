@@ -6,7 +6,7 @@ import { distCarro } from 'jogo/veiculos.js';
 import { real } from 'jogo/hud.js';
 
 const d=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
-const perto=(j,tipo)=>j.m.frota.lista.filter(c=>c.tipo===tipo && c.fixo && c.vida>0)
+const perto=(j,tipo)=>j.m.frota.lista.filter(c=>(c.tipo===tipo || tipo==='moto'&&c.e.duas) && c.fixo && c.vida>0)
   .sort((a,b)=>d(a,j)-d(b,j))[0];
 const lia=lojas.find(l=>l.ang), arquivo=lojas.find(l=>l.x===-495),
   radio=lojas.find(l=>l.x===45 && l.z===-111);
@@ -59,7 +59,7 @@ export class VidaUrbana {
     const moto=perto(j,'moto'),aviao=perto(j,'aviao');
     switch(this.etapa){
       case 0:return rotaLoja(j,lia,'A pé · E no balcão para falar com Lia');
-      case 1:return c?.tipo==='moto'?ponto(arquivo.porta,arquivo.nome,'Chegue de moto ao estacionamento'):ponto(moto||lia.porta,'Pegue uma moto','E ao lado da Fagulha');
+      case 1:return c?.e.duas?ponto(arquivo.porta,arquivo.nome,'Chegue de moto ao estacionamento'):ponto(moto||lia.porta,'Pegue uma moto','E ao lado da moto');
       case 2:return rotaLoja(j,arquivo,'Desça e fale com Beto no caixa · E');
       case 3:return c?.tipo==='aviao'?ponto(this.arco(c),'Cruze o arco a 100 m','Segure W desde a largada'):ponto(aviao||{x:-800,z:221},'Embarque no Albatroz','E ao lado do avião');
       case 4:return c?.tipo==='aviao'?ponto({x:-800,z:0},'Pouse no aeroporto','O para pousar · E para sair'):ponto({x:-798,z:221},'Volte ao aeroporto','Encontre Iara na pista');
@@ -137,7 +137,7 @@ export class VidaUrbana {
     }
     this.anel.visible=this.guiando && this.etapa===3 && c?.tipo==='aviao';
     if(this.guiando){
-      if(this.etapa===1 && c?.tipo==='moto' && d(j,arquivo.porta)<21)this.avanca(300);
+      if(this.etapa===1 && c?.e.duas && d(j,arquivo.porta)<21)this.avanca(300);
       else if(this.anel.visible){
         const a=this.arco(c);this.anel.position.set(a.x,100,a.z);
         if(Math.abs(c.z-a.z)<4 && Math.hypot(c.x-a.x,c.y-100)<27){this.avanca(650);this.anel.visible=false;}
@@ -194,5 +194,6 @@ export const paradas=[
   ['Orla • Fagulha',285.5,67,Math.PI],['Café da Lia',258,69.4,-Math.PI/2],['Centro • Rádio',radio.porta.x,radio.porta.z+1,Math.PI],
   ['Jardim dos Ipês',arquivo.porta.x,arquivo.porta.z+1,Math.PI],
   ['Aeroporto • Pista 01',-798,221,Math.PI],['Aeroporto • Pista 19',-750,-221,0],
-  ['Terminal • Moto',-643.5,130,Math.PI]
+  ['Terminal • Moto',-643.5,130,Math.PI],
+  ['Enseada • Farol',285,-442,Math.PI/2],['Parque da Serra • Campo',-204,360,Math.PI/2]
 ];

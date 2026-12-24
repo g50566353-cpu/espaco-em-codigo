@@ -105,10 +105,10 @@ export class Navegacao {
     const {jogador:j,hud,frota}=this.m,ctx=this.canvas.getContext('2d'),s=this.canvas.width/lado;
     ctx.save();ctx.scale(s,s);ctx.translate(-origem.x,-origem.z);
     ctx.fillStyle=FUNDO;ctx.fillRect(origem.x,origem.z,lado,lado);
-    ctx.drawImage(hud.base,-930,-370,1380,740);
-    legenda(ctx,'⌂   Casas     L   Lojas     M   Motos     ✈   Aviões',-265,-480,'#7affd9',39,false);
-    legenda(ctx,'C   /   Celular para viagens e história',-265,467,'#ffd575',32,false);
-    for(const [t,x,z] of [['AEROPORTO',-785,93],['JARDIM DOS IPÊS',-540,-180],['VILA DO TRILHO',-365,89],['PORTO NORTE',-118,-272],['CENTRO',-48,-101],['VILA MARESIA',-107,179],['BAIXADA',125,-184],['ORLA ART DÉCO',213,18],['PRAIA CORAL',323,202]]){
+    ctx.drawImage(hud.base,-930,-550,1380,1100);
+    legenda(ctx,'⌂   Casas     L   Lojas     M   Motos     C   Carros     ✈   Aviões',-265,-591,'#7affd9',33,false);
+    legenda(ctx,'C   /   Celular para viagens e história',-265,586,'#ffd575',32,false);
+    for(const [t,x,z] of [['ENSEADA DOS VENTOS',-225,-432],['PARQUE DA SERRA',-207,414],['AEROPORTO',-785,93],['JARDIM DOS IPÊS',-540,-180],['VILA DO TRILHO',-365,89],['PORTO NORTE',-118,-272],['CENTRO',-48,-101],['VILA MARESIA',-107,179],['BAIXADA',125,-184],['ORLA ART DÉCO',213,18],['PRAIA CORAL',323,202]]){
       ctx.save();ctx.translate(x,z);if(x>300)ctx.rotate(-Math.PI/2);
       legenda(ctx,t,0,0,'#f4def5',16);ctx.restore();
     }
@@ -125,7 +125,7 @@ export class Navegacao {
     for(const h of casas){circulo(ctx,h.x,h.z,17,this.m.moradia.tem(h)?'#ffc566':'#fff6ed');legenda(ctx,'⌂',h.x,h.z-1,FUNDO,25,false);}
     for(const l of lojas){circulo(ctx,l.x,l.z,13,'#39ffc6');legenda(ctx,'L',l.x,l.z,FUNDO,17,false);}
     for(const c of frota.lista)if(c.fixo&&!c.destruido&&!c.motorista){
-      circulo(ctx,c.x,c.z,14,'#f5edff');legenda(ctx,c.tipo==='moto'?'M':'✈',c.x,c.z,FUNDO,18,false);
+      circulo(ctx,c.x,c.z,14,'#f5edff');legenda(ctx,c.e.duas?'M':c.tipo==='aviao'?'✈':'C',c.x,c.z,FUNDO,18,false);
     }
     for(const v of MISSOES){
       if(v===q&&!this.m.missoes.ativa)circulo(ctx,v.x,v.z,19.5,GPS);
@@ -149,7 +149,7 @@ export class Navegacao {
     if(!this.buscador.hidden){
       const preso=p.preso>.15;
       const progresso=preso?p.preso/(j.carro?2.6:1.5):p.oculto/7;
-      texto(this.buscador.firstElementChild,preso?'Risco de prisão':p.visto?'Em perseguição':'Fora de vista · '+Math.max(1,Math.ceil(7-p.oculto))+' s');
+      texto(this.buscador.firstElementChild,preso?'Risco de prisão':p.visto?'Em perseguição':'Busca · −1 ★ em '+Math.max(1,Math.ceil(7-p.oculto))+' s');
       this.buscador.classList.toggle('perigo',preso||p.visto);
       this.buscador.lastElementChild.hidden=p.visto&&!preso;
       this.buscador.querySelector('i').style.width=Math.round(Math.min(1,progresso)*100)+'%';

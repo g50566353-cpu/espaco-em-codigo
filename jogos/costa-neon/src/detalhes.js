@@ -11,10 +11,10 @@ export function detalhar(S, atlas) {
   const luz = (x, z, lx, lz, cor, k = 0.5, y = 0.03) => S(x, z).poca.chapa(x, y, z, lx, lz, new THREE.Color(cor).multiplyScalar(k).getHex(), FOS, [[0, 0], [1, 0], [1, 1], [0, 1]]);
 
   for (const p of M.predios) {
-    const s = S(p.x, p.z), g = s.geral, y = p.base, claro = branco(p.cor), esc = mais(p.cor, 0.6), fora = Math.abs(p.x) > 295 || Math.abs(p.z) > 330;
+    const s = S(p.x, p.z), g = s.geral, y = p.base, claro = branco(p.cor), esc = mais(p.cor, 0.6), fora = Math.abs(p.x) > 295 || Math.abs(p.z) > 510;
     for (let f = 0; f < 4; f++) {
       const a = f * Math.PI / 2, sx = Math.sin(a), sz = Math.cos(a), L = f % 2 ? p.lz : p.lx, D = (f % 2 ? p.lx : p.lz) / 2, X = p.x + sx * (D + 5), Z = p.z + sz * (D + 5), rua = M.naRua(X, Z) || X > 278 && !fora;
-      if (fora && !(Math.abs(X) < 295 && Math.abs(Z) < 330)) continue;
+      if (fora && !(Math.abs(X) < 295 && Math.abs(Z) < 510)) continue;
       const at = () => g.em(p.x + sx * D, y, p.z + sz * D, a);
       if (p.tipo === 'medio' && rua) {
         // Sacadas onde a textura já marca uma: laje, guarda-corpo e, às vezes, planta ou varal.
@@ -53,7 +53,7 @@ export function detalhar(S, atlas) {
   M.X.forEach((x) => M.Z.forEach((z, j) => { for (const d of [-1, 1]) if (M.Z[j + d] !== undefined) for (const l of [2.7, 6.1]) seta(x + d * l * 1, z + d * 23, d > 0 ? Math.PI : 0, 0); }));
   M.Z.forEach((z) => M.X.forEach((x, i) => { for (const d of [-1, 1]) if (M.X[i + d] !== undefined) for (const l of [2.7, 6.1]) seta(x + d * 23, z - d * l, d > 0 ? -Math.PI / 2 : Math.PI / 2, 0); }));
   for (let k = 0; k < 210; k++) {
-    const v = r() < 0.5, l = v ? M.X : M.Z, c = r.um(l), o = r.um([-7.6, -4.4, 0.9, 4.4, 7.6]) + r.entre(-0.5, 0.5), t = v ? r.entre(M.Z[0], M.Z[7]) : r.entre(M.X[0], M.X[6]), x = v ? c + o : t, z = v ? t : c + o, g = S(x, z).geral, q = r();
+    const v = r() < 0.5, l = v ? M.X : M.Z, c = r.um(l), o = r.um([-7.6, -4.4, 0.9, 4.4, 7.6]) + r.entre(-0.5, 0.5), t = v ? r.entre(M.Z[0], M.Z.at(-1)) : r.entre(M.X[0], M.X[6]), x = v ? c + o : t, z = v ? t : c + o, g = S(x, z).geral, q = r();
     if (q < 0.4) { g.cilindro(x, 0.0, z, 0.46, 0.46, 0.014, 0x3a3540, [0.45, 0.7, 0], 16); g.cilindro(x, 0.014, z, 0.36, 0.36, 0.004, 0x55505c, [0.4, 0.8, 0], 16); for (let e = -2; e <= 2; e++) g.chapa(x, 0.02, z + e * 0.13, 0.5, 0.05, 0x2a2630, MET); }
     else g.em(x, 0.009, z, r() < 0.8 ? 0 : r()).chapa(0, 0, 0, r.entre(1.2, 3.6), r.entre(1, 4.2), r.um([0x35303c, 0x2c2833, 0x443e4a]), [0.95, 0, 0]); g.solta();
   }
@@ -79,6 +79,6 @@ export function detalhar(S, atlas) {
     for (let t = n0; t < g.n.length; t += 3) { g.n[t] = 0; g.n[t + 1] = 1; g.n[t + 2] = 0; }
     if (k % 5 === 0) g.bola(x, Y + h, z, 0.06, 0.045, 0.06, r.um([0xff7ab0, 0xffe06a, 0xffffff, 0xff8a5a]), [0.7, 0, 0.15], 6, 3);
   }
-  for (let k = 0; k < 150; k++) { const x = r.entre(298, 344), z = r.entre(-312, 312), g = S(x, z).geral; g.bola(x, M.alturaChao(x, z) + 0.01, z, r.entre(0.03, 0.09), 0.03, r.entre(0.03, 0.08), r.um([0xfff0e6, 0xe8b8a4, 0xc99a8a, 0xf6d8c8]), FOS, 6, 3); }
+  for (let k = 0; k < 150; k++) { const x = r.entre(298, 344), z = r.entre(-493, 493), g = S(x, z).geral; g.bola(x, M.alturaChao(x, z) + 0.01, z, r.entre(0.03, 0.09), 0.03, r.entre(0.03, 0.08), r.um([0xfff0e6, 0xe8b8a4, 0xc99a8a, 0xf6d8c8]), FOS, 6, 3); }
   for (const [x, z, a, c] of [[304, -205, 0.4, 0x35c6c0], [304.7, -205.4, 0.7, 0xff7eb6], [322, 26.5, 1.2, 0xffc23a], [322.8, 27, 0.9, 0xff5a5a], [323.4, 26.4, 1.4, 0x7a5cff], [307, 208, 0.2, 0x3fbf7a]]) { const g = S(x, z).geral.em(x, M.alturaChao(x, z) - 0.25, z, a, -0.12); g.casco([[0, 0.12], [0.3, 0.24], [1.1, 0.29], [1.8, 0.23], [2.25, 0.09], [2.36, 0.015]].map(([h, w]) => Array.from({ length: 10 }, (_, i) => { const t = (i / 10) * 6.283; return V(Math.sin(t) * w, h, Math.cos(t) * 0.035); })), (i) => (i === 2 ? 0xfffaf4 : c), [0.25, 0.1, 0]); g.solta(); }
 }

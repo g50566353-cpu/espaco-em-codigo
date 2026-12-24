@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { voar } from 'jogo/aeronautica.js';
 import { MODELOS, CORES, geometriaCarro, geometriaRoda, aqueceCarros } from 'jogo/carros_modelo.js';
-import { alturaChao, empurrar, NIVEL_MAR } from 'jogo/mapa.js';
+import { alturaChao, empurrar, NIVEL_MAR, naRua } from 'jogo/mapa.js';
 import { limitar, mistura, amortece, dist, sorteia } from 'jogo/base.js';
 
 const G = 19, MAX = 88;
@@ -45,8 +45,13 @@ export class Frota {
     const e = c.e, parado = c.papel === 'parado' && !c.motorista && Math.abs(c.vx) + Math.abs(c.vz) + Math.abs(c.w) < 0.02 && !c.noAr;
     if (parado) { c.vx = c.vz = c.w = c.vf = c.vl = 0; c.drift = false; c.usandoNitro = false; return; }
     if(c.tipo==='aviao')return voar(this,c,k,dt);
-    const moto=c.tipo==='moto', areia=c.x>293;
-    const grip=areia?(c.tipo==='picape'?.87:.63):1;
+    const moto=!!e.duas, areia=c.x>293;
+    const praia=e.terra?.95:c.tipo==='picape'?.87:.63;
+    const pista=areia?praia:naRua(c.x,c.z)||c.x<-640?1:.91;
+    // Filtra a transição entre pisos. Pneu em escorregamento deixa menos aderência para frear.
+    c.piso=(c.piso??pista)+(pista-(c.piso??pista))*amortece(13,dt);
+    const grip=c.piso;
+    const freio=(moto?25:e.massa>1.55?21:e.vmax>50?27:24)*grip*(1-.22*Math.min(1,Math.abs(c.vl)/8));
     const s = Math.sin(c.a), q = Math.cos(c.a);
     let vf = c.vx * s + c.vz * q, vl = -c.vx * q + c.vz * s;
     const morto = c.destruido || c.vida <= 0;
@@ -59,17 +64,19 @@ export class Frota {
 
     if (!c.noAr) {
       const vmax = e.vmax * grip * (nitro ? 1.24 : 1), rap = Math.abs(vf);
-      if (acel > 0) vf += (vf < -0.5 ? 26 : e.acel * grip * (nitro ? 1.9 : 1) * Math.max(0, 1 - (vf / vmax) ** 2) + (vf < 12 ? 2.5 : 0)) * acel * dt;
-      else if (acel < 0) vf += (vf > 0.6 ? 25*grip : 10 * Math.max(0, 1 + vf / 12)) * acel * dt;
-      else vf -= Math.sign(vf) * Math.min(rap, (areia?6.4:2.8) * dt);
+      if (acel > 0) vf += (vf < -0.5 ? freio : e.acel * grip * (nitro ? 1.9 : 1) * Math.max(0, 1 - (vf / vmax) ** 2) + (vf < 12 ? 2.5 : 0)) * acel * dt;
+      else if (acel < 0) vf += (vf > 0.6 ? freio : 10 * Math.max(0, 1 + vf / 12)) * acel * dt;
+      else vf -= Math.sign(vf) * Math.min(rap, ((areia?5.6:1.55)+rap*rap*.00145) * dt);
       if (vf > vmax) vf += (vmax - vf) * amortece(1.2, dt);
-      if (k.freioMao) vf -= Math.sign(vf) * Math.min(Math.abs(vf), 8.5 * dt);
+      if (k.freioMao) vf -= Math.sign(vf) * Math.min(Math.abs(vf), (moto?10:8.5)*grip * dt);
       if (morto) vf *= Math.exp(-1.2 * dt);
       if (c.agua) { const f = Math.exp(-3.2 * dt); vf *= f; vl *= f; }
       // Direção: fecha com a velocidade e respeita um limite de aceleração lateral.
       const esterco = mistura(0.58, 0.10, Math.min(1, rap / 46)) * e.giro;
       let w = -(vf * Math.tan(c.dir * esterco)) / (e.eixo * 2);
-      const lim = (k.freioMao ? 46 : c.drift ? 36 : moto?31:25)*grip / Math.max(rap, 6);
+      const usandoFreio=acel*vf<0;
+      const lateral=(usandoFreio?.82:1)*(e.massa>1.55?.91:1);
+      const lim = lateral*(k.freioMao ? 46 : c.drift ? 36 : moto?31:25)*grip / Math.max(rap, 6);
       if (k.freioMao && rap > 5) w *= 1.7;
       w = limitar(w, -lim, lim); w = limitar(w, -2.9, 2.9);
       c.w += (w - c.w) * amortece(k.freioMao || c.drift ? 5 : 10, dt);
@@ -85,7 +92,12 @@ export class Frota {
     } else { c.w *= Math.exp(-0.7 * dt); c.drift = false; }
 
     const peso=limitar((vf-(c.vx*s+c.vz*q))/dt*.003,-.078,.055);
-    c.transferencia=((c.transferencia||0)+(peso-(c.transferencia||0))*amortece(7,dt));
+    // Mola amortecida da suspensão. As rodas compensam o movimento da carroceria.
+    const rigidez=moto?165:e.massa>1.55?85:125;
+    c.osc=((c.osc||0)+(peso-(c.transferencia||0))*rigidez*dt)*Math.exp(-12*dt);
+    c.transferencia=limitar((c.transferencia||0)+c.osc*dt,-.093,.076);
+    c.mola=((c.mola||0)-(c.afunda||0)*152*dt)*Math.exp(-11*dt);
+    c.afunda=limitar((c.afunda||0)+c.mola*dt,-.11,.06);
     c.vx = s * vf - q * vl; c.vz = q * vf + s * vl;
     c.a += c.w * dt;
     const ax = c.x, az = c.z;
@@ -107,8 +119,8 @@ export class Frota {
       if (c.noAr) { c.ar += dt; c.arfa += (limitar(c.vy * 0.022, -0.3, 0.3) - c.arfa) * amortece(1.6, dt); }
     } else {
       const sobe = (h - c.y) / dt;
-      if (c.noAr) { const queda = -c.vy; c.noAr = false; this.ev.pouso?.(c, c.ar, queda); if (queda > 15) this.dano(c, (queda - 9) * 0.9, c.x, c.z, null); c.ar = 0; c.vy = 0; }
-      else c.vy = limitar(sobe, -4, 15);
+      if (c.noAr) { const queda = -c.vy; c.noAr = false; c.mola=-Math.min(2,queda*.21); this.ev.pouso?.(c, c.ar, queda); if (queda > 15) this.dano(c, (queda - 9) * 0.9, c.x, c.z, null); c.ar = 0; c.vy = 0; }
+      else c.vy = limitar(sobe, -4, h>.18?15:1.25);
       c.y = h;
       c.arfa += (Math.atan2(hf - hb, e.eixo * 2.7) - c.arfa) * amortece(16, dt);
     }
@@ -147,19 +159,28 @@ export class Frota {
       let m = null;
       for (const o of a.off) for (const p of b.off) {
         const ax = a.x + sa * o, az = a.z + ca * o, bx = b.x + sb * p, bz = b.z + cb * p, d = dist(bx - ax, bz - az), f = a.r + b.r - d;
-        if (f > 0 && (!m || f > m.f)) m = { f, nx: (bx - ax) / d, nz: (bz - az) / d, o, p, x: (ax + bx) / 2, z: (az + bz) / 2 };
+        if (f > 0 && (!m || f > m.f)) m = { f, nx:d>1e-6?(bx-ax)/d:ca, nz:d>1e-6?(bz-az)/d:-sa, o, p, x: (ax + bx) / 2, z: (az + bz) / 2 };
       }
       if (!m) continue;
       const ia = 1 / a.e.massa, ib = 1 / b.e.massa, t = ia + ib;
       a.x -= m.nx * m.f * (ia / t); a.z -= m.nz * m.f * (ia / t); b.x += m.nx * m.f * (ib / t); b.z += m.nz * m.f * (ib / t);
       const vn = (b.vx - a.vx) * m.nx + (b.vz - a.vz) * m.nz;
       if (vn >= 0) continue;
-      const J = (-vn * 1.3) / t;
+      // Impulso no ponto de contato: uma pancada fora do centro também gira os veículos.
+      const ra=m.o*(ca*m.nx-sa*m.nz),rb=m.p*(cb*m.nx-sb*m.nz);
+      const invA=12*ia/(a.e.L*a.e.L+a.e.W*a.e.W),invB=12*ib/(b.e.L*b.e.L+b.e.W*b.e.W);
+      const J = -vn*(1.09+.12*Math.exp(vn/10))/(t+ra*ra*invA+rb*rb*invB);
+      const vt=(b.vz-a.vz)*m.nx-(b.vx-a.vx)*m.nz;
+      const atrito=limitar(-vt/t,-.26*J,.26*J);
+      a.vx+=m.nz*atrito*ia;a.vz-=m.nx*atrito*ia;
+      b.vx-=m.nz*atrito*ib;b.vz+=m.nx*atrito*ib;
       a.vx -= m.nx * J * ia; a.vz -= m.nz * J * ia; b.vx += m.nx * J * ib; b.vz += m.nz * J * ib;
-      a.w = limitar(a.w - (ca * m.o * m.nx - sa * m.o * m.nz) * J * ia * 0.17, -3.4, 3.4);
-      b.w = limitar(b.w + (cb * m.p * m.nx - sb * m.p * m.nz) * J * ib * 0.17, -3.4, 3.4);
+      a.w = limitar(a.w - ra*J*invA, -3.4, 3.4);
+      b.w = limitar(b.w + rb*J*invB, -3.4, 3.4);
       if (b.papel === 'parado' && !b.motorista) b.vx += 1e-3;
-      if (-vn > 2) { a.solto = b.solto = Math.min(1.2, -vn * 0.07); this.dano(a, -vn * 0.8, m.x, m.z, b); this.dano(b, -vn * 0.8, m.x, m.z, a); }
+      if (-vn > 2) { a.solto = b.solto = Math.min(1.2, -vn * 0.07); // Dano acompanha a variação de velocidade, menor para o veículo mais pesado.
+        this.dano(a, Math.min(-vn*1.05,J*ia*1.34), m.x, m.z, b);
+        this.dano(b, Math.min(-vn*1.05,J*ib*1.34), m.x, m.z, a); }
     }
   }
   dano(c, forca, x, z, outro) {
@@ -172,7 +193,7 @@ export class Frota {
     let n = 0, nl = 0;
     for (const c of this.lista) {
       const m = c.malha, e = c.e;
-      m.position.set(c.x, c.y, c.z); m.rotation.set(-c.arfa-(c.transferencia||0), c.a, c.incl);
+      m.position.set(c.x, c.y+(c.afunda||0), c.z); m.rotation.set(-c.arfa-(c.transferencia||0), c.a, c.incl);
       m.updateMatrix(); m.matrixAutoUpdate = false; m.matrixWorldNeedsUpdate = true;
       const d = dist(c.x - ox, c.z - oz), leve = d > (c.leve ? 40 : 46); if (leve !== c.leve) { c.leve = leve; m.geometry = leve ? c.g.longe : c.g.lata; m.children[0].visible = !leve; }
       if(c.tipo==='aviao') {
@@ -184,10 +205,10 @@ export class Frota {
       }
       if (n + nl + 4 > MAX * 4 || d > 260) continue; const R = leve ? this.rodasL : this.rodas;
       for (let k = 0; k < 4; k++) {
-        if(c.tipo==="moto" && k%2)continue;
+        if(e.duas && k%2)continue;
         const f = k < 2 ? 1 : -1, s = k % 2 ? 1 : -1;
         E.set(c.giroRoda, k < 2 ? -c.dir * 0.42 : 0, 0, 'YXZ'); Q.setFromEuler(E);
-        A.compose(P.set(c.tipo==="moto"?0:s * (e.W / 2 - 0.1), e.roda, f * e.eixo), Q, S.set(1, e.roda, e.roda)); A.premultiply(m.matrix);
+        A.compose(P.set(e.duas?0:s * (e.W / 2 - 0.1), e.roda-(c.afunda||0)-f*e.eixo*(c.transferencia||0)-(e.duas?0:s*(e.W/2-.1)*c.incl), f * e.eixo), Q, S.set(1, e.roda, e.roda)); A.premultiply(m.matrix);
         R.setMatrixAt(leve ? nl++ : n++, A);
       }
     }

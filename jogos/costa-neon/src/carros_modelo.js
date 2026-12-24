@@ -5,7 +5,12 @@ import { limitar } from 'jogo/base.js';
 
 import { moto, aviao } from 'jogo/aeronautica.js';
 export const MODELOS = {
-  moto: { nome:'Fagulha 650', L:2.22,W:.79,H:1.29,eixo:.78,roda:.334,vmax:57,acel:18,giro:.84,massa:.36,vida:80,assento:[0,.42,-.34,1] },
+  trilha:{nome:'Vereda 300',duas:true,terra:true,base:'moto',L:2.26,W:.81,H:1.42,eixo:.78,roda:.354,vmax:45,acel:15,giro:.98,massa:.33,vida:95,assento:[0,.46,-.34,1]},
+  pista:{nome:'Raio 900 R',duas:true,base:'moto',L:2.26,W:.79,H:1.29,eixo:.78,roda:.335,vmax:65,acel:20.2,giro:.77,massa:.39,vida:79,assento:[0,.42,-.34,1]},
+  compacto:{nome:'Pingo 1.4',L:3.76,W:1.7,H:1.5,eixo:1.16,roda:.308,vmax:39,acel:11.4,giro:1.04,massa:1.02,vida:94,assento:[.33,.14,-.12,.87]},
+  utilitario:{nome:'Serra Alto 4x4',terra:true,base:'compacto',L:4.96,W:2.06,H:1.89,eixo:1.5,roda:.415,vmax:44,acel:10.6,giro:.95,massa:1.88,vida:155,assento:[.4,.35,-.12,.96]},
+  gt:{nome:'Flecha GT',base:'compacto',L:4.56,W:1.94,H:1.34,eixo:1.37,roda:.35,vmax:58,acel:15,giro:1.03,massa:1.38,vida:115,assento:[.36,.04,-.16,.86]},
+  moto: { duas:true,nome:'Fagulha 650', L:2.22,W:.79,H:1.29,eixo:.78,roda:.334,vmax:57,acel:18,giro:.84,massa:.36,vida:80,assento:[0,.42,-.34,1] },
   aviao: { nome:'Albatroz 7', L:7.8,W:1.75,H:2.8,eixo:1.6,roda:.25,vmax:69,acel:12,giro:.8,massa:2,vida:165,assento:[0,1.04,.63,.86] },
   sedan: { nome: 'Maré', L: 4.6, W: 1.86, H: 1.42, eixo: 1.38, roda: 0.34, vmax: 43, acel: 10.5, giro: 1, massa: 1.25, vida: 100, assento: [0.36, 0.1, -0.1, 0.88] },
   taxi: { nome: 'Táxi Coral', L: 4.6, W: 1.86, H: 1.42, eixo: 1.38, roda: 0.34, vmax: 43, acel: 10.5, giro: 1, massa: 1.25, vida: 100, assento: [0.36, 0.1, -0.1, 0.88], base: 'sedan' },
@@ -16,6 +21,8 @@ export const MODELOS = {
   van: { nome: 'Kombinha', L: 4.7, W: 1.92, H: 2.02, eixo: 1.4, roda: 0.34, vmax: 34, acel: 8, giro: 0.9, massa: 1.6, vida: 120, assento: [0.4, 0.53, 1.22, 0.94] },
 };
 export const CORES = {
+  trilha:[0x9acb26,0xeb5b16],pista:[0x3064fe,0xf12648],
+  compacto:[0xffffde,0xffb31f,0x196980],utilitario:[0x536747,0xa3aeae,0x29354f],gt:[0x8a3eab,0xf24a20,0x1b779b],
   moto:[0xff5532,0x00dfbc],aviao:[0xff5c1c,0x00aacd],
   sedan: [0xf2f2f6, 0x2c3e78, 0x8f1f3a, 0x3b3f4c, 0x3fa7a0, 0xc9b28a], taxi: [0xffc21f], policia: [0x14161f],
   esportivo: [0xff2a5f, 0xffd21a, 0x12d8e8, 0xff6a13, 0x7b2bff], conversivel: [0xff7eb6, 0x35d0c0, 0xfff1dc, 0xff4d4d],
@@ -129,6 +136,35 @@ function acessorios(m, e, P, cor, { espelho = [0.62, 0.98], macanetas = [], ym =
   for (let k = 0; k < escapes; k++) { m.em(escapes === 1 ? 0.5 : k ? 0.5 : -0.5, choque - 0.1, zt - 0.02, 0, -Math.PI / 2).cilindro(0, 0, 0, 0.045, 0.05, 0.12, 0xc8c4d0, CROMO, 12, false); m.cilindro(0, 0.02, 0, 0.038, 0.038, 0.08, 0x08070a, FENDA, 10); m.solta(); }
 }
 const CONSTROI = {moto,aviao,
+  compacto(m,v,e,cor,tipo){
+    const suv=tipo==='utilitario',gt=tipo==='gt',a=e.L/2,w=e.W/2,y=suv?1.13:gt?.87:.94,h=e.H-.06;
+    const traseira=gt?-1.68:-a+.16,frente=gt?.96:a*.47;
+    const P=[[-a,.83*w,.34,y-.14,y-.11],[-a+.14,.96*w,.24,y-.02,y],
+      [-e.eixo,w,.22,y,y+.04],[0,w,.2,y,y+.04],[e.eixo,.986*w,.22,y-.044,y],
+      [a-.16,.94*w,.24,y-.16,y-.11],[a,.78*w,.32,y-.27,y-.2]];
+    lataria(m,e,P,cor,{portas:gt?[-.77,.84]:[-e.eixo+.22,-.12,.74],saia:suv?.14:.067,dentro:[traseira,frente],fendas:[a-.3,-a+.15]});
+    cabine(m,v,{y0:y,y1:h,base:[traseira,frente,.91*w],teto:[gt?-.81:traseira+.25,gt?.08:.35,.744*w],cor,corTeto:gt?cor:0x222737,tresVidros:suv});
+    interior(m,{y:y-.04,yb:y-.31,z:-.12,larg:e.assento[0],tras:!gt,couro:gt?0x92372b:0x302c33,painel:frente-.11,alto:.64});
+    for(const s of [-1,1]){
+      farol(m,s*w*.64,y-.313,a-.025,w*.47,gt?.095:.16,s*.22);
+      lanterna(m,s*w*.65,y-.22,-a+.013,gt?.36:.29,gt?.12:.26,-s*.14);
+      if(suv){
+        m.caixa(s*.65,h+.07,-.65,.065,.075,1.87,0xb6bfbe,CROMO,BX);
+        m.caixa(s*w,.19,0,.13,.094,1.94,0x1b1a22,PRETO,BX);
+        for(const z of [-1.5,.21])m.caixa(s*.65,h-.025,z,.079,.134,.116,0x22212d,PRETO,BX);
+      }
+      if(gt){
+        m.caixa(s*.57,y,-a+.26,.052,.18,.13,0x232131,PRETO,BX);
+        m.caixa(s*.56,.22,a-.011,.38,.16,.088,0x211f29,PRETO,BX);
+        m.caixa(s*.52,y-.239,-a-.04,.29,.032,.033,0xff9850,[.35,0,1.3],BX);
+      }
+    }
+    if(gt){
+      m.caixa(0,y+.17,-a+.23,1.72,.044,.32,0x191b24,PINT,BX);
+      m.caixa(0,y-.21,-a-.022,1.15,.046,.045,0xff1429,[.28,0,1.8],BX);
+    }else m.caixa(0,h-.013,traseira+.19,1.5*w,.05,.32,cor,PINT,BX);
+    acessorios(m,e,P,cor,{espelho:[frente-.18,y+.06],macanetas:gt?[-.51]:[-.78,.08],zf:a,zt:-a,grade:[y-.35,.68,.17],yp:[.38,y-.4],ym:y-.16,choque:suv?.42:.29,corChoque:suv?0x191d28:cor,escapes:gt?2:1});
+  },
   sedan(m, v, e, cor, tipo) {
     const P = [[-2.3, 0.7, 0.36, 0.72, 0.78], [-2.2, 0.84, 0.27, 0.86, 0.93], [-1.9, 0.9, 0.22, 0.93, 0.99], [-1.2, 0.925, 0.2, 0.94, 0.99], [0, 0.93, 0.19, 0.93, 0.97], [0.9, 0.93, 0.19, 0.91, 0.96], [1.6, 0.915, 0.2, 0.85, 0.91], [2.1, 0.86, 0.25, 0.72, 0.79], [2.3, 0.72, 0.36, 0.6, 0.66]];
     lataria(m, e, P, cor, { portas: [-0.98, -0.12, 0.84], fendas: [2.0, -1.72], dentro: [-1.66, 1.03] });

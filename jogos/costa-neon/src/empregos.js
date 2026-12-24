@@ -54,7 +54,7 @@ export function passoServico(m,dt){
   if(t.tipo==='taxi'){
     if(t.embarcou && (c!==t.embarcou||c.vida<=0)){encerrarServico(u,'Você deixou o passageiro');return '';}
     const perto=distancia(j,t.embarcou?t.fim:t.origem)<7;
-    const valido=c&&j.estado==='carro'&&!['policia','aviao','moto'].includes(c.tipo);
+    const valido=c&&j.estado==='carro'&&!c.e.duas&&!['policia','aviao'].includes(c.tipo);
     const parado=valido&&Math.hypot(c.vx,c.vz)<1.2;
     t.tempoParado=perto && parado?t.tempoParado+dt:0;
     if(perto)msg=!valido?'Use um carro civil':parado?(t.embarcou?'Desembarcando…':'Embarcando…'):'Pare o carro';

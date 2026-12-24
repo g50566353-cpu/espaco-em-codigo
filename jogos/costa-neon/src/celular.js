@@ -63,7 +63,11 @@ export function celular(m,fechar,mapa,fotografar){
       for(let a=u.etapa-1;a>=0;a--){tag('small',capitulos[a][0]);tag('p',capitulos[a][2]);}
     }else if(id==='loja'){
       tag('p','Escolha no balcão. O pedido é consumido na hora.');
+      const perfil=u.caixa()?.perfil;
+      const extra=perfil==='horta'?['Vitamina de frutas · +55 de vida',19,()=>j.vida=Math.min(100,j.vida+55)]:
+        perfil==='cafe'?['Café com broa · +25 de vida e corrida rápida',18,()=>{j.vida=Math.min(100,j.vida+25);u.energia=110;}]:null;
       for(let [item,preco,fn] of [
+        ...(extra?[extra]:[]),
         ['Pão de queijo · +30 de vida',14,()=>j.vida=Math.min(100,j.vida+30)],
         ['Prato feito · vida completa',35,()=>j.vida=100],
         ['Café forte · corrida rápida por 90 s',9,()=>u.energia=90]
@@ -152,6 +156,13 @@ export function celular(m,fechar,mapa,fotografar){
       if(!c||c.noAr||Math.hypot(c.vx,c.vz)>1||m.policia.estrelas||m.missoes.ativa||c.vida<=0)tag('small','SERVIÇO INDISPONÍVEL');
       else if(c.vida>=c.e.vida)tag('p','Seu veículo está em ótimo estado.');
       else botao('Reparar '+c.e.nome+' · R$ 95',()=>gasto(95,()=>{c.vida=c.e.vida;tela('oficina','Reparo concluído');}),'principal');
+      tag('h3','Onde encontrar veículos');
+      for(const v of m.frota.lista.filter(v=>v.fixo&&!v.motorista&&v.vida>0&&!v.agua).sort((a,b)=>Math.hypot(a.x-j.x,a.z-j.z)-Math.hypot(b.x-j.x,b.z-j.z))){
+        botao(v.e.nome+' · '+Math.round(Math.hypot(j.x-v.x,j.z-v.z))+' m',()=>{
+          if(m.missoes.ativa||u.trabalho){aviso.textContent='Termine a atividade primeiro.';return;}
+          u.guiando=false;m.nav.pin={x:v.x,z:v.z,nome:v.e.nome};fechar();
+        });
+      }
     }else if(id==='musica'){
       tag('small','RÁDIO DO VEÍCULO');tag('h3',m.som.nomeRadio());tag('p','Sua seleção toca quando você dirige.');
       botao('Próxima estação',()=>{m.som.trocaRadio();m.salva();tela('musica');},'principal');

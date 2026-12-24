@@ -4,7 +4,7 @@ import { limitar, amortece, difAng } from 'jogo/base.js';
 import { perto, alturaChao, LIM, lojas } from 'jogo/mapa.js';
 
 const preto=0x181726, branco=0xfff3de, cromo=[.18,.86,0], aceso=[.25,0,2.7], tinta=[.22,.4,0];
-export function moto(m,v,e,cor) {
+export function moto(m,v,e,cor,tipo) {
   const tubo=(a,b,r,c)=>m.tubo(V(...a),V(...b),r,r,c,cromo,9);
   for(const s of [-1,1]){
     const x=s*.14;
@@ -27,6 +27,28 @@ export function moto(m,v,e,cor) {
   m.bola(0,.97,.62,.195,.218,.139,cor,tinta);
   m.bola(0,.98,.739,.14,.089,.045,0xffe4a9,aceso);
   v.bola(0,1.17,.61,.18,.19,.05,0x354562);
+  if(tipo==='trilha'){
+    m.caixa(0,.84,.84,.26,.075,.58,cor,tinta,{afina:.1});
+    m.caixa(0,.79,-.68,.39,.14,.82,preto);
+    m.caixa(0,.91,-.86,.59,.36,.46,0x272b39,cromo,{baixo:true});
+    m.caixa(0,1.22,-.86,.64,.075,.51,0x7e8b97,cromo);
+    for(const s of [-1,1]){
+      m.caixa(.296*s,1,-.86,.04,.14,.3,cor);
+      m.caixa(.39*s,1.1,.52,.21,.077,.105,cor);
+      tubo([s*.167,.37,.76],[s*.167,1.1,.53],.037,0xedd265);
+    }
+  }else if(tipo==='pista'){
+    for(const s of [-1,1]){
+      m.bola(s*.197,.624,.325,.172,.342,.334,cor,tinta,12);
+      m.bola(s*.202,.969,.561,.151,.155,.278,cor,tinta,12);
+      m.caixa(s*.215,1,.804,.162,.049,.061,0xacf6ff,aceso);
+      m.caixa(s*.232,.45,-.73,.083,.089,.57,preto,cromo);
+      for(let i=0;i<3;i++)m.caixa(s*.36,.55+i*.055,.32-i*.028,.016,.022,.14,preto);
+    }
+    m.caixa(0,.265,.09,.51,.125,.69,cor,tinta);
+    m.bola(0,.84,-.83,.21,.12,.28,cor,tinta);
+    v.bola(0,1.176,.61,.246,.228,.114,0x263046);
+  }
 }
 export function aviao(m,v,e,cor) {
   m.bola(0,1.18,0,.75,.7,3.85,branco,tinta,18,12);
@@ -67,7 +89,7 @@ export function voar(frota,c,k,dt) {
   if(ar && !auto){
     // Inicia uma curva para o interior antes de chegar à borda.
     const x=c.x+Math.sin(c.a)*v*1.9,z=c.z+Math.cos(c.a)*v*1.9;
-    if(x<LIM.x0||x>LIM.x1||Math.abs(z)>320){
+    if(x<LIM.x0||x>LIM.x1||Math.abs(z)>LIM.z1-9){
       w=limitar(difAng(c.a,Math.atan2(-260-c.x,-c.z))*3,-1.65,1.65);
       c.retorno=true;
     }else c.retorno=false;
@@ -75,7 +97,7 @@ export function voar(frota,c,k,dt) {
   c.w+=(w-c.w)*amortece(5,dt);c.a+=c.w*dt;
   const s=Math.sin(c.a),q=Math.cos(c.a);
   c.vx=v*s;c.vz=v*q;c.vf=v;c.vl=0;c.luzFreio=freio;
-  c.x=limitar(c.x+c.vx*dt,LIM.x0+5,LIM.x1-5);c.z=limitar(c.z+c.vz*dt,-324,324);
+  c.x=limitar(c.x+c.vx*dt,LIM.x0+5,LIM.x1-5);c.z=limitar(c.z+c.vz*dt,LIM.z0+5,LIM.z1-5);
   if(!ar && v>24 && gas>0 && !freio)c.noAr=true;
   if(c.noAr){
     let alvoY=!motor?-19:auto?limitar(((c.aproxima?125:Math.max(-2,(c.z+62)*.3))-c.y)*1.6,-14,16):gas>0?18:gas<0?-8:0;
@@ -102,7 +124,7 @@ export function voar(frota,c,k,dt) {
     perto(x,z,.76,b=>{if(c.y+.25<b.alt && x>b.x0-.7&&x<b.x1+.7&&z>b.z0-.7&&z<b.z1+.7)impacto=true;});
   }
   if(impacto && v>0){
-    c.x=limitar(c.x-s*(.1+v*dt),LIM.x0+5,LIM.x1-5);c.z=limitar(c.z-q*(.1+v*dt),-324,324);
+    c.x=limitar(c.x-s*(.1+v*dt),LIM.x0+5,LIM.x1-5);c.z=limitar(c.z-q*(.1+v*dt),LIM.z0+5,LIM.z1-5);
     if(v>6)frota.dano(c,v,c.x,c.z,null);
     if(c.noAr){c.a+=Math.PI;c.pousar=false;}else if(motor)c.a+=Math.PI;
     c.vx=c.vz=c.vf=0;

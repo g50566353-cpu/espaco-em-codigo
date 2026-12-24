@@ -1,6 +1,6 @@
 // Câmera de 3ª pessoa: gira livre a pé, segue o carro com atraso nas curvas e não atravessa prédios.
 import * as THREE from 'three';
-import { raio, alturaChao } from 'jogo/mapa.js';
+import { raio, alturaChao, empurrar } from 'jogo/mapa.js';
 import { amortece, difAng, limitar, mistura } from 'jogo/base.js';
 
 export class Camera {
@@ -43,6 +43,11 @@ export class Camera {
     cy = Math.max(cy, alturaChao(cx, cz) + 0.35);
     this.treme = Math.max(0, this.treme - dt * 2.4); const T = this.treme ** 2 * 0.35, t = performance.now() * 0.03;
     this.cam.position.set(cx + Math.sin(t * 1.7) * T, cy + Math.sin(t * 2.3) * T, cz + Math.cos(t * 1.9) * T);
+    // O tremor e a transição entre carro e pedestre são posteriores ao raio principal.
+    // Revalidar a lente no ponto final também protege cantos e paredes estreitas.
+    const lente=this.cam.position;
+    for(let i=0;i<3;i++)if(!empurrar(lente,.16,lente.y-.12))break;
+    lente.y=Math.max(lente.y,alturaChao(lente.x,lente.z)+.26);
     this.cam.lookAt(tx + s * 2, ty - si * 2 * (c ? 0.6 : 1) + 0.05, tz + q * 2);
     if (Math.abs(this.cam.fov - this.fov) > 0.02) { this.cam.fov = this.fov; this.cam.updateProjectionMatrix(); }
   }

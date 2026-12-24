@@ -102,7 +102,7 @@ export function viasDetalhadas(cena){
     }
   }
   // Rede aérea e isoladores nos bairros de baixa altura.
-  for(const x of [-630,-450,-270,90,270])for(let z=-300;z<310;z+=45){
+  for(const x of [-630,-450,-270,90,270])for(let z=-480;z<490;z+=45){
     const g=setor(x,z),px=x-12.7;
     g.cilindro(px,0,z,.18,.113,8.8,0x908073,undefined,8);
     g.caixa(px,8.15,z,2.25,.127,.14,0x685650);

@@ -2,6 +2,19 @@
 
 Protótipo jogável de mundo aberto em 3D, no navegador. Cidade litorânea fictícia (Baía Coral) ao pôr do sol, com neon, praia, trânsito, polícia e missões. Nome, mapa, carros, letreiros e músicas são originais.
 
+## Versão 5.0 · Enseada dos Ventos e Parque da Serra
+
+- **C → Ônibus** leva ao farol da Enseada e ao campo do Parque da Serra. A cidade tem 110 quarteirões. Com a ampliação das duas extremidades da orla, a área delimitada para circular cresceu cerca de 55%.
+- **C → Oficina** lista os veículos de localização conhecida. Escolha um para marcar o GPS e use E a pé ao lado dele para entrar. Pingo 1.4, Serra Alto 4x4, Flecha GT, Vereda 300 e Raio 900 R também aparecem nas ruas. As três motos servem para a etapa de motofrete da história.
+- **C → Lojas** permite localizar 22 estabelecimentos abertos. Entre e use E no caixa. Nas novas padarias e hortifrutis, procure café com broa e vitamina de frutas.
+- **C → Casas** mostra oito imóveis para comprar. As quatro casas novas têm escritório, estante e quarto com divisória. Você pode escolher onde começar o jogo ao recarregar.
+- Frear durante a curva diminui a aderência lateral. Picapes, utilitários e motos de trilha conservam mais tração na areia. A suspensão reage a pousos e frenagens. A massa e o ponto de impacto afetam a rotação e os danos nas batidas.
+- **Perseguições** dependem da linha de visão. As viaturas recebem a última posição conhecida e se dividem na busca. Fique fora de vista até que a contagem termine para perder uma estrela.
+
+Abra `COSTA-NEON.html` para jogar offline ou rode `npm run dev` para servir o projeto. O progresso é local ao navegador e ao endereço da página. Os números de desempenho das versões anteriores não medem esta versão.
+
+Além dos testes anteriores, `node testes/enseada.cjs` verifica as novas casas, o embarque, a aceleração e a frenagem dos cinco veículos, a visão da polícia e os produtos das lojas. O teste usa atalhos entre endereços. Os trajetos das missões são testados separadamente pelo robô.
+
 ## Versão 4.0 · Baía Coral
 
 Abra o celular com **C**. A campanha Frequência 87 continua disponível. No modo livre, há três tipos de trabalho e quatro imóveis.

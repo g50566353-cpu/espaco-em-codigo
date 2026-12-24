@@ -18,12 +18,52 @@ export function construirComercio(cena,mat) {
   for(const l of lojas) {
     const m=new Malha(),c=l.cor;
     const box=(...args)=>m.caixa(...args);
+    const cafe=l.perfil==='cafe',horta=l.perfil==='horta';
+    if(cafe||horta){
+      // Toldos de lona, ripado de fundo e iluminação pendente sobre o caixa.
+      for(let i=-9;i<=9;i++){
+        box(i*.79,3.3,9.22,.79,.13,2.52,i%2?creme:c,undefined,{baixo:true});
+        box(i*.79,3.05,10.43,.79,.31,.1,i%2?creme:c);
+        box(i*.8,.17,-7.54,.766,4.72,.08,cafe?0x654230:0x2b5a46);
+      }
+      for(const i of [-2,0,2]){
+        m.cilindro(i,2.72,-4.25,.022,.022,2.34,metal);
+        m.cilindro(i,2.57,-4.25,.41,.12,.42,0x995027);
+        m.bola(i,2.55,-4.25,.22,.12,.22,0xffda98,luz);
+      }
+    }
     box(0,0,0,16,.04,16,creme);
     for(let x=-7;x<=7;x++)for(let z=-7;z<=7;z++)if((x+z)%2===0)m.chapa(x,.045,z,.99,.99,0xd4c4bc);
     box(0,5,0,16.5,.4,16.5,pedra,undefined,{baixo:true});
     box(0,3.22,7.8,16,1.83,.5,pedra);
     for(const {u,v,w,d,h,tipo} of l.objetos) {
-      if(tipo==='estante'){
+      if(tipo==='estante'&&horta){
+        box(u,0,v,w,.68,d,0x8a5634);
+        for(let j=-2;j<=2;j++){
+          box(u,.68,v+j*1.37,w,.15,1.32,0xc79760);
+          for(const s of [-1,1])box(u+s*.58,.74,v+j*1.37,.085,.23,1.31,0xb67b45);
+          for(let k=0;k<12;k++){
+            const x=u+((k%3)-1)*.307,z=v+j*1.37+(Math.floor(k/3)-1.5)*.306;
+            m.bola(x,.945,z,.153,.157,.153,[0xf29d17,0x86bb34,0xd5392a,0xd5bc37,0x77314b][j+2],undefined,7,4);
+            m.bola(x+.045,1.096,z,.056,.028,.044,0x385621,undefined,5,3);
+          }
+        }
+      }else if(tipo==='estante'&&cafe){
+        box(u,0,v,w,.81,d,0x7f4837);
+        for(const s of [-1,1])box(u+s*.55,.15,v,.1,.73,d,0xba764a);
+        box(u,.82,v,w+.1,.12,d,creme);
+        for(let j=-3;j<=3;j++){
+          box(u,.94,v+j*.93,.92,.057,.86,0x61422f);
+          for(const s of [-1,1]){
+            m.bola(u+s*.197,1.108,v+j*.93,.174,.132,.364,0xe49237);
+            for(let i=-1;i<=1;i++)m.bola(u+s*.197,1.227,v+j*.93+i*.14,.093,.012,.031,creme);
+          }
+        }
+        for(const s of [-1,1])box(u+s*.53,.98,v,.046,.07,d,0x607f8a,[.13,.62,.22]);
+        for(const t of [-1,1])for(const s of [-1,1])box(u+s*.52,.98,v+t*3.39,.052,.54,.05,metal);
+        for(const s of [-1,1])box(u+s*.51,1.47,v,.055,.06,d,metal);
+        box(u,1.47,v,.14,.058,d,0x92b4bd,[.16,.59,0],{baixo:true});
+      }else if(tipo==='estante'){
         box(u,0,v,.24,h,d,metal);
         for(let j=0;j<4;j++){
           box(u,.13+j*.45,v,w,.09,d,creme);
@@ -66,7 +106,7 @@ export function construirComercio(cena,mat) {
     const o=monta(cena,m,mat);o.position.set(l.x,.15,l.z);o.rotation.y=l.ang;
     const placa=(t,z,y,w,h)=>letreiro(cena,t,l.x+Math.sin(l.ang)*z,y,l.z+Math.cos(l.ang)*z,l.ang,w,h,'#fff4df');
     placa(l.nome.toUpperCase(),8.09,4.24,10,1.43);
-    placa('CAIXA   •   ABERTO',-7.59,3.17,6,1);
+    placa(horta?'HORTA   •   FRUTAS':cafe?'CAFÉ   •   PÃES':'CAIXA   •   ABERTO',-7.43,cafe||horta?3.98:3.17,6,1);
   }
   // Silhuetas atrás da zona jogável, visíveis durante o sobrevoo.
   const serra=new Malha();
@@ -74,7 +114,7 @@ export function construirComercio(cena,mat) {
   for(let k=0;k<130;k++){
     const lado=k%2?1:-1, u=Math.sin(k*293.47),v=Math.cos(k*17.33);
     const x=k<96?-1050+Math.floor(k/2)*29:-1060+v*47;
-    const z=k<96?lado*(572+u*99):v*605;
+    const z=k<96?lado*(766+u*99):v*605;
     serra.bola(x,-28,z,123+21*u,95+65*v,112+u*11,[0x346b60,0x365669,0x497265,0x396268][k%4],undefined,9,5);
   }
   monta(cena,serra,mat).castShadow=false;

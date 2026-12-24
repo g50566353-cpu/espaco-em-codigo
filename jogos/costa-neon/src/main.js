@@ -92,6 +92,8 @@ m.vidaUrbana=new VidaUrbana(m,cena,guardado.cidade);
 m.moradia=new Moradia(m,cena,geral,guardado.moradia);
 m.nav = new Navegacao(m);
 for (const [tipo,x,z,a,cor] of [
+  ['compacto',-34,-396.3,Math.PI/2],['utilitario',-234,396.3,-Math.PI/2],
+  ['gt',214,-396.3,Math.PI/2],['trilha',-188.7,363,0],['pista',284,-437,0],
   ['moto',284,67,Math.PI,0xff5532], ['moto',-373,72,0,0x00dfbc],
   ['moto',-645,130,Math.PI,0xff5532],['moto',82,-68,0,0x00dfbc],
   ['aviao',-800,221,Math.PI,0xff5c1c],['aviao',-752,-221,0,0x00aacd]
@@ -175,7 +177,7 @@ function ocupantes() {
   const passageiro=cliente(m.vidaUrbana.trabalho);if(passageiro)l.push(passageiro);
   for (const c of m.frota.lista) {
     if (c.motorista !== 'npc' || c.leve || dist(c.x - K.x, c.z - K.z) > 36) continue; const [ax, ay, az, esc] = c.e.assento, S = Math.sin(c.a), Q = Math.cos(c.a), pol = c.tipo === 'policia';
-    for (const s of pol && !c.dentro ? [1, -1] : [1]) { const k = s > 0 ? 'moto' : 'carona', o = (c[k] ||= { v: pol ? visualPolicial() : visual(), vel: 0, fase: 0, chao: true, visivel: true, sentado: 1, banco: s < 0, esc, dentro: true }); o.a = c.a; o.x = c.x + Q * ax * s + S * az; o.z = c.z - S * ax * s + Q * az; o.y = c.y + ay; o.olhaX = s > 0 ? -c.dir * 0.5 : 0; l.push(o); }
+    for (const s of pol && !c.dentro ? [1, -1] : [1]) { const k = s > 0 ? 'moto' : 'carona', o = (c[k] ||= { v: pol ? visualPolicial() : visual(), vel: 0, fase: 0, chao: true, visivel: true, sentado: 1, banco: s < 0, esc, dentro: true }); o.piloto=!!c.e.duas;o.motoIncl=c.e.duas?c.incl:0;o.a = c.a; o.x = c.x + Q * ax * s + S * az; o.z = c.z - S * ax * s + Q * az; o.y = c.y + ay; o.olhaX = s > 0 ? -c.dir * 0.5 : 0; l.push(o); }
   }
   return l;
 }

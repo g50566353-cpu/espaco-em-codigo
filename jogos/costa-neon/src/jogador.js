@@ -115,7 +115,7 @@ export class Jogador {
     // Corpo sentado ao volante, visível pelo vidro.
     const [ax, ay, az, esc] = c.e.assento, S = Math.sin(c.a), Q = Math.cos(c.a);
     p.visivel = true; p.sentado = 1; p.esc = esc; p.a = c.a; p.rel = 0; p.vel = 0; p.chao = true; p.x = c.x + Q * ax + S * az; p.z = c.z - S * ax + Q * az; p.y = c.y + ay;
-    if(c.tipo==='moto'){p.piloto=true;p.motoIncl=c.incl;p.x-=Q*c.incl*.43;p.z+=S*c.incl*.43;}
+    if(c.e.duas){p.piloto=true;p.motoIncl=c.incl;p.x-=Q*c.incl*.43;p.z+=S*c.incl*.43;}
     if(c.tipo==='aviao')p.visivel=false;
     if (c.destruido) { this.sair(true); this.machuca(65, 'explosão'); }
   }

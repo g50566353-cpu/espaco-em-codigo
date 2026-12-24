@@ -6,7 +6,11 @@ export const casas=[
   ['trilho','Casa do Trilho',-405,-180,1800,0x6baf9c,'Vila do Trilho'],
   ['vila','Casa das Buganvílias',-135,180,3600,0xf0ae65,'Vila Maresia'],
   ['porto','Chalé do Cais',-45,-270,5900,0x829ec9,'Porto Norte'],
-  ['sol','Villa Poente',135,0,9200,0xead9c3,'Baixada das Palmeiras']
+  ['sol','Villa Poente',135,0,9200,0xead9c3,'Baixada das Palmeiras'],
+  ['vento','Casa dos Ventos',-495,-450,2600,0x74b5c8,'Enseada dos Ventos'],
+  ['duna','Vila das Dunas',135,-360,7600,0xeac087,'Enseada dos Ventos'],
+  ['serra','Refúgio da Serra',-315,360,4200,0x8da77c,'Parque da Serra'],
+  ['ipe','Solar dos Ipês',45,450,10800,0xd88770,'Parque da Serra']
 ].map(([id,nome,cx,cz,preco,cor,bairro])=>({id,nome,cx,cz,preco,cor,bairro,x:cx+17,z:cz+16,porta:{x:cx+17,z:cz+25,a:Math.PI}}));
 
 export function planta(c,solido){
@@ -28,6 +32,11 @@ export function planta(c,solido){
   parte(5.6,.3,1.6,4.5,1.2,'sofa');
   parte(3,.3,1.35,2.45,.5,'mesa');
   parte(-7.5,2,1,4,2.65,'armario');
+  if(Math.abs(c.cz)>325){
+    parte(-3.18,-4.41,.21,4.57,3.32,'divisoria');
+    parte(-5.86,5.9,3.2,1.06,1.28,'escrivaninha');
+    parte(6.97,5.7,2.19,1.35,2.1,'livros');
+  }
   c.partes=detalhes;
 }
 
@@ -61,6 +70,23 @@ function construir(c,cena,mat) {
       case 'mesa':
         b(x,0,z,w-.4,.43,d-.4,azul);b(x,.43,z,w,.07,d,madeira,undefined,base);
         g.cilindro(x,.5,z,.14,.19,.33,branco);g.bola(x,.92,z,.29,.22,.3,0x307550);break;
+      case 'divisoria':
+        for(let j=-9;j<=9;j++)b(x,0,z+j*.235,w,h,.145,madeira);
+        b(x,0,z,w+.13,.51,d,madeira);b(x,3.3,z,w+.13,.12,d,madeira);break;
+      case 'escrivaninha':
+        b(x,.86,z,w,.1,d,madeira,undefined,base);
+        for(const s of [-1,1])b(x+1.34*s,0,z,.14,.86,.89,azul);
+        b(x,.96,z+.14,.117,.36,.12,azul);
+        b(x,1.194,z+.16,1.26,.76,.09,azul);
+        b(x,1.26,z+.09,1.14,.61,.055,0x226790,luz);
+        b(x,.96,z-.26,.91,.054,.31,azul);break;
+      case 'livros':
+        b(x,0,z+.56,w,h,.09,madeira);
+        for(let i=0;i<=4;i++){
+          b(x,i*.51,z,w,.075,d-.16,madeira);
+          if(i<4)for(let j=0;j<11;j++)b(x-.91+j*.178,.078+i*.51,z-.27,.161,.28+.076*Math.cos(j*3+i),.55,[0xc57149,azul,c.cor,branco,0x489a89][(i+j)%5]);
+        }
+        for(const s of [-1,1])b(x+s*1.05,0,z,.1,h,d-.16,madeira);break;
       case 'armario':
         forma(madeira);for(let i=-1;i<=1;i++)b(x+.51,.1,z+1.3*i,.09,2.42,1.23,0xc7916a);break;
     }
@@ -101,6 +127,21 @@ function construir(c,cena,mat) {
   for(let i=0;i<17;i++){
     const a=i*2.4;g.em(-2.67,.72,-5.8,a,.22+(i%5)*.26);
     g.bola(0,.63,0,.187,.72,.052,[0x226452,0x357447,0x76a447][i%3]);g.solta();
+  }
+  if(Math.abs(c.cz)>325){
+    if(c.cz>0){
+      // Duas águas com telha cerâmica.
+      for(const s of [-1,1])for(let i=0;i<19;i++)
+        b(s*(.23+.46*i),6.53-i*.11,0,.56,.16,14.94,i%2?0xa94b30:0xb95e3e);
+      for(let i=0;i<18;i++)b(0,4.61+i*.11,0,16.8-.91*i,.12,13.8,c.cor);
+    }else{
+      for(const s of [-1,1]){
+        b(0,4.6,6.91*s,17.35,.67,.23,branco);
+        b(s*8.43,4.6,0,.23,.67,13.8,branco);
+      }
+      g.cilindro(-4,4.62,-3,1.56,1.84,1.8,0x386792,undefined,20);
+      g.cilindro(-4,6.42,-3,1.94,1.8,.18,azul,undefined,20);
+    }
   }
   b(0,4.47,0,17.5,.16,14.6,branco,undefined,base);
   b(0,3.36,8.9,8.1,.24,4.6,madeira,undefined,base);

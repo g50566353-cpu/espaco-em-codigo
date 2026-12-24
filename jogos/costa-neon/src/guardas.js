@@ -8,7 +8,7 @@ import { distCarro } from 'jogo/veiculos.js';
 
 export const MAX_GUARDAS = 10;
 export class Guardas {
-  constructor(m) { this.m = m; this.total = 0; this.tiros = 0; this.acertos = 0; }
+  constructor(m) { this.m = m; this.total = 0; this.embarques=0; this.tiros = 0; this.acertos = 0; }
   get lista() { return this.m.pessoas.lista.filter((p) => p.papel === 'guarda' && !p.nocaute); }
   /** Quem persegue atira? Três estrelas, ou jogador que já usou arma. */
   get hostil() { return this.m.policia.estrelas >= 3 || this.m.policia.armado > 0; }
@@ -36,6 +36,7 @@ export class Guardas {
   dispensa() { for (const g of this.lista) { g.bravo = 0; g.estado = 'volta'; g.t = 0; g.golpe = null; } }
   recolhe(c) { for (const g of [...(c.equipe || [])]) this.m.pessoas.remover(g); c.equipe = null; }
   embarca(g) {
+    this.embarques++;
     const c = g.carro; this.m.pessoas.remover(g); c.equipe = c.equipe.filter((q) => q !== g); c.dentro = (c.dentro || 0) + 1;
     // Sai assim que os dois entram; se o parceiro está longe, não espera.
     if (c.equipe.some((q) => distCarro(c, q.x, q.z) < 14)) return; this.parte(c);
@@ -47,7 +48,7 @@ export class Guardas {
       if (m.pessoas.caindo(g, dt)) { g.mira = 0; continue; } g.levantou = false; if (g.estado === 'anda') g.estado = 'age';
       g.t += dt; g.pensa -= dt; g.bravo = Math.max(0, (g.bravo || 0) - dt); g.tTiro -= dt; const c = g.carro && !g.carro.removido && !g.carro.destruido && g.carro.vida > 0 && (g.carro.papel === 'equipe') ? g.carro : null;
       const dx = alvo.x - g.x, dz = alvo.z - g.z, d = dist(dx, dz), aj = Math.atan2(dx, dz);
-      if (g.pensa <= 0) { g.pensa = acaso(0.14, 0.24); g.ve = alvo.y<13 && P.estrelas > 0 && d < 65 && (d < 5 || ve(g.x, g.z, alvo.x, alvo.z)); }
+      if (g.pensa <= 0) { g.pensa = acaso(0.14, 0.24); g.ve = alvo.y<13 && P.estrelas > 0 && d < 65 && ve(g.x, g.z, alvo.x, alvo.z); }
       if (g.ve) P.ultimo = { x: alvo.x, z: alvo.z };
       // Volta para o carro quando o jogador foge dirigindo ou quando acabou.
       if (P.estrelas && g.estado !== 'volta' && c && jc && vj > 6 && d > 13) { g.estado = 'volta'; g.t = 0; } if (g.estado === 'volta' && P.estrelas && !(jc && vj > 4) && d < 30) g.estado = 'age';

@@ -1,7 +1,7 @@
 {
   "name": "costa-neon",
   "private": true,
-  "version": "4.0.0",
+  "version": "5.0.0",
   "type": "module",
   "description": "Costa Neon: jogo 3D de mundo aberto no navegador, sem dependências para instalar.",
   "scripts": {
