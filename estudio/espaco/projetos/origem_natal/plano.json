@@ -1,0 +1,1570 @@
+{
+ "titulo": "A origem do Natal",
+ "estilo": "vivo",
+ "poeira": false,
+ "cauda": 1.7,
+ "extra": "extra.js",
+ "objetos": {},
+ "planos": [
+  {
+   "de": "inicio",
+   "novo": "o Natal completo",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.45,
+      2.4,
+      0
+     ],
+     "az": 5,
+     "el": 5,
+     "dist": 18.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.45,
+      2.45,
+      0
+     ],
+     "az": 2,
+     "el": 6,
+     "dist": 19.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "natal"
+  },
+  {
+   "de": "A1.2",
+   "novo": "a árvore some",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.45,
+      2.45,
+      0
+     ],
+     "az": 2,
+     "el": 6,
+     "dist": 19.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.5,
+      2.5,
+      0
+     ],
+     "az": 0,
+     "el": 6,
+     "dist": 19.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "arvore"
+  },
+  {
+   "de": "A1.3",
+   "novo": "o Papai Noel some",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.5,
+      2.5,
+      0
+     ],
+     "az": 0,
+     "el": 6,
+     "dist": 19.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.4,
+      2.4,
+      0
+     ],
+     "az": -2,
+     "el": 6,
+     "dist": 19.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "noel"
+  },
+  {
+   "de": "A1.4",
+   "novo": "o calendário some",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.4,
+      2.4,
+      0
+     ],
+     "az": -2,
+     "el": 6,
+     "dist": 19.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.2,
+      2.4,
+      0
+     ],
+     "az": -3,
+     "el": 6,
+     "dist": 18.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "calendario"
+  },
+  {
+   "de": "A2",
+   "novo": "a praça vazia",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.2,
+      2.4,
+      0
+     ],
+     "az": -3,
+     "el": 6,
+     "dist": 18.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.4,
+      1.6,
+      1.6
+     ],
+     "az": 0,
+     "el": 6,
+     "dist": 11.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "B1",
+   "novo": "a estrela chega ao estábulo",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.6,
+      3.4,
+      -1
+     ],
+     "az": 8,
+     "el": 3,
+     "dist": 15.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      3.0,
+      -1
+     ],
+     "az": 2,
+     "el": 4,
+     "dist": 13.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "estrela"
+  },
+  {
+   "de": "B1.3",
+   "novo": "o menino na manjedoura",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      3.0,
+      -1
+     ],
+     "az": 2,
+     "el": 4,
+     "dist": 13.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.7,
+      -1
+     ],
+     "az": 0,
+     "el": 8,
+     "dist": 9.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "jesus"
+  },
+  {
+   "de": "B1.4",
+   "novo": "Belém",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.7,
+      -1
+     ],
+     "az": 0,
+     "el": 8,
+     "dist": 9.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.6,
+      -1
+     ],
+     "az": -3,
+     "el": 7,
+     "dist": 13.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "estabulo"
+  },
+  {
+   "de": "B2",
+   "novo": "a Bíblia aberta",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.6,
+      -1
+     ],
+     "az": -3,
+     "el": 7,
+     "dist": 13.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.2,
+      2.1,
+      1
+     ],
+     "az": 3,
+     "el": 7,
+     "dist": 10.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "biblia"
+  },
+  {
+   "de": "C1",
+   "novo": "o calendário sem dia",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -3.9,
+      2.4,
+      -0.4
+     ],
+     "az": 4,
+     "el": 7,
+     "dist": 12.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -4.6,
+      2.8,
+      -0.8
+     ],
+     "az": -4,
+     "el": 6,
+     "dist": 14.2,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "calendario"
+  },
+  {
+   "de": "C1.3",
+   "novo": "Roma",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -4.6,
+      2.8,
+      -0.8
+     ],
+     "az": -4,
+     "el": 6,
+     "dist": 14.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -6.0,
+      3.0,
+      -1.8
+     ],
+     "az": -4,
+     "el": 6,
+     "dist": 16.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "roma"
+  },
+  {
+   "de": "C2",
+   "novo": "a página vira: 25",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -6.0,
+      3.0,
+      -1.8
+     ],
+     "az": -4,
+     "el": 6,
+     "dist": 16.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -3.7,
+      2.3,
+      0
+     ],
+     "az": 2,
+     "el": 5,
+     "dist": 9.6,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "calendario"
+  },
+  {
+   "de": "C3",
+   "novo": "o Sol nasce atrás do templo",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -3.7,
+      2.3,
+      0
+     ],
+     "az": 2,
+     "el": 5,
+     "dist": 9.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -6.0,
+      4.3,
+      -2.6
+     ],
+     "az": -4,
+     "el": 2,
+     "dist": 17.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "sol"
+  },
+  {
+   "de": "C4",
+   "novo": "o calendário volta para março",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -6.0,
+      4.3,
+      -2.6
+     ],
+     "az": -4,
+     "el": 2,
+     "dist": 17.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -3.6,
+      2.9,
+      0
+     ],
+     "az": 3,
+     "el": 5,
+     "dist": 11.2,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "calendario"
+  },
+  {
+   "de": "C4.2",
+   "novo": "nove meses passam",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -3.6,
+      2.9,
+      0
+     ],
+     "az": 3,
+     "el": 5,
+     "dist": 11.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -3.7,
+      3.0,
+      0
+     ],
+     "az": 0,
+     "el": 4,
+     "dist": 10.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "calendario"
+  },
+  {
+   "de": "D1",
+   "novo": "a casa e o bispo",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      7.5,
+      2.4,
+      0
+     ],
+     "az": -9,
+     "el": 7,
+     "dist": 13.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      7.9,
+      2.5,
+      0
+     ],
+     "az": -2,
+     "el": 6,
+     "dist": 14.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "nicolau"
+  },
+  {
+   "de": "D1.3",
+   "novo": "o ouro voa",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      7.9,
+      2.5,
+      0
+     ],
+     "az": -2,
+     "el": 6,
+     "dist": 14.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      8.1,
+      2.2,
+      0
+     ],
+     "az": 3,
+     "el": 5,
+     "dist": 12.8,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "ouro"
+  },
+  {
+   "de": "D2",
+   "novo": "ele olha para a gente",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      8.1,
+      2.2,
+      0
+     ],
+     "az": 3,
+     "el": 5,
+     "dist": 12.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      6.6,
+      1.7,
+      1
+     ],
+     "az": 0,
+     "el": 4,
+     "dist": 9.8,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "nicolau"
+  },
+  {
+   "de": "E1",
+   "novo": "o ano 1223",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.4,
+      3.3,
+      -0.8
+     ],
+     "az": 9,
+     "el": 7,
+     "dist": 14.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      3.1,
+      -0.8
+     ],
+     "az": 3,
+     "el": 6,
+     "dist": 14.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "ano"
+  },
+  {
+   "de": "E1.2",
+   "novo": "Francisco",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      3.1,
+      -0.8
+     ],
+     "az": 3,
+     "el": 6,
+     "dist": 14.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.4,
+      2.3,
+      -0.4
+     ],
+     "az": 4,
+     "el": 6,
+     "dist": 13.2,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "francisco"
+  },
+  {
+   "de": "E1.3",
+   "novo": "o presépio vivo",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.4,
+      2.3,
+      -0.4
+     ],
+     "az": 4,
+     "el": 6,
+     "dist": 13.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.5,
+      -0.8
+     ],
+     "az": -2,
+     "el": 7,
+     "dist": 14.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "estabulo"
+  },
+  {
+   "de": "E2",
+   "novo": "a árvore cresce",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      3.2,
+      3.2,
+      -1.4
+     ],
+     "az": 7,
+     "el": 4,
+     "dist": 15.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      3.9,
+      3.5,
+      -1.4
+     ],
+     "az": 0,
+     "el": 3,
+     "dist": 17.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "arvore"
+  },
+  {
+   "de": "E2.3",
+   "novo": "as maçãs",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      3.9,
+      3.5,
+      -1.4
+     ],
+     "az": 0,
+     "el": 3,
+     "dist": 17.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      3.7,
+      3.4,
+      -1.4
+     ],
+     "az": -5,
+     "el": 3,
+     "dist": 15.8,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "macas"
+  },
+  {
+   "de": "F1",
+   "novo": "Nicolau de novo",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      7.0,
+      2.1,
+      0.4
+     ],
+     "az": 7,
+     "el": 6,
+     "dist": 12.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      6.9,
+      2.4,
+      0
+     ],
+     "az": 2,
+     "el": 5,
+     "dist": 14.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "nicolau"
+  },
+  {
+   "de": "F1.3",
+   "novo": "vira Sinterklaas",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      6.9,
+      2.4,
+      0
+     ],
+     "az": 2,
+     "el": 5,
+     "dist": 14.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      7.0,
+      2.1,
+      0.4
+     ],
+     "az": 0,
+     "el": 5,
+     "dist": 13.2,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "sinter"
+  },
+  {
+   "de": "F2",
+   "novo": "a placa muda",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      7.0,
+      2.1,
+      0.4
+     ],
+     "az": 0,
+     "el": 5,
+     "dist": 13.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      6.8,
+      2.0,
+      0.6
+     ],
+     "az": -2,
+     "el": 5,
+     "dist": 12.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "noel"
+  },
+  {
+   "de": "F2.2",
+   "novo": "vira Papai Noel",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      6.8,
+      2.0,
+      0.6
+     ],
+     "az": -2,
+     "el": 5,
+     "dist": 12.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      6.9,
+      1.8,
+      0.8
+     ],
+     "az": 0,
+     "el": 5,
+     "dist": 12.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "noel"
+  },
+  {
+   "de": "F3",
+   "novo": "a roupa vermelha",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      6.9,
+      1.8,
+      0.8
+     ],
+     "az": 0,
+     "el": 5,
+     "dist": 12.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      7.0,
+      1.7,
+      0.8
+     ],
+     "az": 3,
+     "el": 4,
+     "dist": 11.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "noel"
+  },
+  {
+   "de": "F3.2",
+   "novo": "o refrigerante",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      7.0,
+      1.7,
+      0.8
+     ],
+     "az": 3,
+     "el": 4,
+     "dist": 11.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      7.3,
+      1.9,
+      0.8
+     ],
+     "az": 0,
+     "el": 4,
+     "dist": 12.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "refri"
+  },
+  {
+   "de": "F3.4",
+   "novo": "o quadro antigo",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      7.3,
+      1.9,
+      0.8
+     ],
+     "az": 0,
+     "el": 4,
+     "dist": 12.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      7.4,
+      2.5,
+      0.8
+     ],
+     "az": -2,
+     "el": 4,
+     "dist": 13.2,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "quadro"
+  },
+  {
+   "de": "Q1",
+   "novo": "o Natal completo de volta",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.2,
+      2.2,
+      0
+     ],
+     "az": -7,
+     "el": 7,
+     "dist": 16.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.45,
+      2.4,
+      0
+     ],
+     "az": 0,
+     "el": 6,
+     "dist": 18.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "Q1.2",
+   "novo": "a árvore",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.45,
+      2.4,
+      0
+     ],
+     "az": 0,
+     "el": 6,
+     "dist": 18.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.7,
+      2.6,
+      0
+     ],
+     "az": 3,
+     "el": 6,
+     "dist": 19.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "arvore"
+  },
+  {
+   "de": "Q1.3",
+   "novo": "o presépio",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.7,
+      2.6,
+      0
+     ],
+     "az": 3,
+     "el": 6,
+     "dist": 19.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.4,
+      2.4,
+      0
+     ],
+     "az": 0,
+     "el": 6,
+     "dist": 18.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "estabulo"
+  },
+  {
+   "de": "Q1.4",
+   "novo": "ele acena",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.4,
+      2.4,
+      0
+     ],
+     "az": 0,
+     "el": 6,
+     "dist": 18.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.45,
+      2.5,
+      0
+     ],
+     "az": -2,
+     "el": 6,
+     "dist": 19.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  }
+ ],
+ "eventos": [
+  {
+   "tipo": "som",
+   "em": "A1.2",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "A1.3",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "A1:data",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "A2:tudo",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "B1:nascimento",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "B1:jesus",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "B2:dia",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "C1:trezentos",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "C1:roma",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "C2:vinte",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "C3:sol",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "C4:nove",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "D1:bispo",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "D1:ouro",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "D1:janela",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "D2",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "E1:mil",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "E1:francisco",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "E1:boi",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "E1:burro",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "E2:arvore",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "E2:macas",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "F1:holanda",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "F1:virou",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "F2",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "F2:santa",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "F2:nosso",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "F3:refrigerante",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "F3:mais",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "Q1",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:arvore",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:presepio",
+   "nota": "tique"
+  },
+  {
+   "tipo": "tremor",
+   "em": "C2:vinte",
+   "forca": 0.002,
+   "dur": 0.2
+  },
+  {
+   "tipo": "tremor",
+   "nome": "natal",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "arvore",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "noel",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "calendario",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "mascote",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "estrela",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "jesus",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "estabulo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "biblia",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "ano",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "roma",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "sol",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "conta",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "nicolau",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "ouro",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "janela",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "francisco",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "boi",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "burro",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "placa",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "macas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "sinter",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "refri",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "quadro",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  }
+ ]
+}

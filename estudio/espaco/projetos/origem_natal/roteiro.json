@@ -1,0 +1,171 @@
+{
+ "titulo": "A origem do Natal",
+ "pergunta_mae": "De onde veio o Natal que a gente conhece?",
+ "perfil": "@Procureiea",
+ "fontes": [
+  "Os Evangelhos não dizem o dia nem a época do ano em que Jesus nasceu. Biblical Archaeology Society: https://www.biblicalarchaeology.org/daily/people-cultures-in-the-Bible/Jesus-historical-Jesus/how-december-25-became-christmas/",
+  "Antes do século 3, a maioria dos cristãos não comemorava o nascimento de Jesus. National Geographic: https://www.nationalgeographic.com/history/article/christmas-jesus-birthday-ancient-rome-saturnalia-sol-invictus",
+  "O registro mais antigo que restou do 25 de dezembro é o Cronógrafo de 354, feito em Roma; a lista copiada nele é datada de 336. https://en.wikipedia.org/wiki/Chronograph_of_354 e https://www.christianitytoday.com/history/2008/august/why-december-25.html",
+  "Por que 25 de dezembro: a festa romana do Sol está no mesmo livro, mas nenhum texto da época diz que a data foi escolhida por causa dela; a outra explicação é a conta de nove meses a partir de 25 de março. https://www.biblicalarchaeology.org/daily/people-cultures-in-the-Bible/Jesus-historical-Jesus/how-december-25-became-christmas/ e https://penelope.uchicago.edu/encyclopaedia_romana/calendar/invictus.html",
+  "Nicolau, bispo de Mira (na atual Turquia) nos anos 300, e a lenda do ouro dado em segredo a uma família pobre. Christianity Today: https://www.christianitytoday.com/history/2008/august/real-saint-nicholas.html",
+  "De São Nicolau a Sinterklaas e Santa Claus. https://en.wikipedia.org/wiki/Saint_Nicholas",
+  "São Francisco e o presépio vivo de Greccio, no Natal de 1223, com boi e burro. Vatican News: https://www.vaticannews.va/pt/igreja/news/2023-12/800-anos-presepio.html ; a ressalva de que ele não inventou sozinho o presépio de hoje. IHU: https://www.ihu.unisinos.br/categorias/635517-sera-que-sao-francisco-inventou-o-presepio-de-natal-como-o-conhecemos",
+  "Árvores enfeitadas com maçãs e rosas de papel em Estrasburgo, em 1605 (cidade de língua alemã, hoje na França). National Geographic: https://www.nationalgeographic.com/travel/article/christmas-tree-customs e History: https://www.history.com/articles/history-of-christmas-trees",
+  "A própria Coca-Cola diz que o casaco vermelho do Papai Noel é anterior aos anúncios dela, de 1931. https://www.coca-colacompany.com/about-us/history/haddon-sundblom-and-the-coca-cola-santas",
+  "Os sites não abrem neste ambiente: os fatos foram conferidos pelos trechos que a busca mostrou. A maquete é ilustrativa e fora de escala."
+ ],
+ "voz_guia": {
+  "mac": "Luciana",
+  "taxa": 190
+ },
+ "voz_final": {
+  "servico": "elevenlabs",
+  "id": "hzcQtaL2e6Qrqg03np6e",
+  "modelo": "eleven_v4"
+ },
+ "falas": [
+  {
+   "id": "A1",
+   "pausa": 0.12,
+   "pedacos": [
+    "O *primeiro* Natal|natal",
+    "não tinha *árvore*,|arvore",
+    "nem *Papai Noel*,|noel",
+    "nem *data*!|calendario"
+   ]
+  },
+  {
+   "id": "A2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Então, de onde|mascote",
+    "veio *tudo isso*?|mascote"
+   ]
+  },
+  {
+   "id": "B1",
+   "pausa": 0.12,
+   "pedacos": [
+    "*Natal* quer dizer|estrela",
+    "*nascimento*:|estrela",
+    "o de *Jesus*,|jesus",
+    "em *Belém*.|estabulo"
+   ]
+  },
+  {
+   "id": "B2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Só que a *Bíblia*|biblia",
+    "não conta o *dia*.|biblia"
+   ]
+  },
+  {
+   "id": "C1",
+   "pausa": 0.12,
+   "pedacos": [
+    "A festa só aparece|calendario",
+    "uns *trezentos anos* depois,|ano",
+    "em *Roma*.|roma"
+   ]
+  },
+  {
+   "id": "C2",
+   "pausa": 0.12,
+   "pedacos": [
+    "E por que *vinte e cinco*|calendario",
+    "de *dezembro*?|calendario"
+   ]
+  },
+  {
+   "id": "C3",
+   "pausa": 0.12,
+   "pedacos": [
+    "Uns acham que foi|sol",
+    "pela festa do *Sol*.|sol"
+   ]
+  },
+  {
+   "id": "C4",
+   "pausa": 0.12,
+   "pedacos": [
+    "Outros, que foi *conta*:|calendario",
+    "*nove meses* depois de março.|calendario,conta"
+   ]
+  },
+  {
+   "id": "D1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Nessa época, diz a lenda,|nicolau",
+    "o bispo *Nicolau*|nicolau",
+    "jogava *ouro*|ouro",
+    "na janela dos pobres.|janela"
+   ]
+  },
+  {
+   "id": "D2",
+   "pausa": 0.12,
+   "pedacos": [
+    "*Guarda* esse nome!|nicolau"
+   ]
+  },
+  {
+   "id": "E1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Em *mil duzentos e vinte e três*,|ano",
+    "São *Francisco*|francisco",
+    "monta um *presépio* vivo,|estabulo",
+    "com boi e burro.|boi,burro"
+   ]
+  },
+  {
+   "id": "E2",
+   "pausa": 0.12,
+   "pedacos": [
+    "E a *árvore*?|arvore",
+    "Vem da *Alemanha*,|arvore,placa",
+    "cheia de *maçãs*!|macas"
+   ]
+  },
+  {
+   "id": "F1",
+   "pausa": 0.12,
+   "pedacos": [
+    "E o *Nicolau*?|nicolau",
+    "Na *Holanda*,|nicolau,placa",
+    "virou *Sinterklaas*.|sinter"
+   ]
+  },
+  {
+   "id": "F2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Nos *Estados Unidos*,|noel,placa",
+    "*Santa Claus*:|noel",
+    "o nosso *Papai Noel*!|noel"
+   ]
+  },
+  {
+   "id": "F3",
+   "pausa": 0.12,
+   "pedacos": [
+    "E a roupa *vermelha*|noel",
+    "não foi invenção|refri",
+    "de *refrigerante*:|refri",
+    "é mais antiga.|noel"
+   ]
+  },
+  {
+   "id": "Q1",
+   "pausa": 0.12,
+   "pedacos": [
+    "E na sua casa:|mascote",
+    "tem *árvore*|arvore",
+    "ou *presépio*?|estabulo",
+    "*Comenta* aí.|mascote"
+   ]
+  }
+ ]
+}

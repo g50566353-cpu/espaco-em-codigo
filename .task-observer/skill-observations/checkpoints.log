@@ -306,3 +306,5 @@
 2026-12-23 22:21 [saida] session-start scan: files=37 parsed=37 principles=0
 2026-12-23 22:27 TV video, scene and draft: extended 0026 (session start protocol late after compaction, tenth time). User corrections: none. Incidents: ElevenLabs speech busy, not an observation because the service said so and nothing was charged; two check alerts fixed in the scene, task work.
 2026-12-23 22:39 TV video, voice and final: extended 0003 (guide duration can also be short) and 0023 (one take avoids a half-voiced video). User corrections: none. Incidents: push refused because the owner had pushed game commits, solved by a rebase with no shared files, ordinary git work.
+2026-12-24 15:13 loaded video-espaco — 14 open observations
+2026-12-24 15:22 Christmas video, script and scene: none logged. User corrections: none. Incidents: ElevenLabs speech busy again (nothing charged), the service's own limit, retried in a later turn; the pack loader lifting people off the floor is the known 0033 (box differs from the body), handled in the scene.

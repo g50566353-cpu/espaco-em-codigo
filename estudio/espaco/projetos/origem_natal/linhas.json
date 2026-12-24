@@ -1,0 +1,1578 @@
+{
+ "titulo": "A origem do Natal",
+ "total": 46.86,
+ "linhas": [
+  {
+   "id": "A1",
+   "texto": "O primeiro Natal não tinha árvore, nem Papai Noel, nem data!",
+   "t0": 0.25,
+   "t1": 3.698,
+   "dur": 3.448,
+   "pausa": 0.12,
+   "arquivo": "voz/A1.wav",
+   "pedacos": [
+    {
+     "texto": "O primeiro Natal",
+     "bruto": "O *primeiro* Natal",
+     "ouro": [
+      "primeiro"
+     ],
+     "ver": [
+      "natal"
+     ],
+     "t0": 0.27,
+     "t1": 1.112,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 0.27,
+       "t1": 0.366
+      },
+      {
+       "t": "primeiro",
+       "t0": 0.366,
+       "t1": 0.809
+      },
+      {
+       "t": "Natal",
+       "t0": 0.809,
+       "t1": 1.112
+      }
+     ]
+    },
+    {
+     "texto": "não tinha árvore,",
+     "bruto": "não tinha *árvore*,",
+     "ouro": [
+      "árvore"
+     ],
+     "ver": [
+      "arvore"
+     ],
+     "t0": 1.112,
+     "t1": 2.137,
+     "palavras": [
+      {
+       "t": "não",
+       "t0": 1.112,
+       "t1": 1.322
+      },
+      {
+       "t": "tinha",
+       "t0": 1.322,
+       "t1": 1.625
+      },
+      {
+       "t": "árvore,",
+       "t0": 1.625,
+       "t1": 2.137
+      }
+     ]
+    },
+    {
+     "texto": "nem Papai Noel,",
+     "bruto": "nem *Papai Noel*,",
+     "ouro": [
+      "Papai Noel"
+     ],
+     "ver": [
+      "noel"
+     ],
+     "t0": 2.137,
+     "t1": 3.069,
+     "palavras": [
+      {
+       "t": "nem",
+       "t0": 2.137,
+       "t1": 2.347
+      },
+      {
+       "t": "Papai",
+       "t0": 2.347,
+       "t1": 2.65
+      },
+      {
+       "t": "Noel,",
+       "t0": 2.65,
+       "t1": 3.069
+      }
+     ]
+    },
+    {
+     "texto": "nem data!",
+     "bruto": "nem *data*!",
+     "ouro": [
+      "data"
+     ],
+     "ver": [
+      "calendario"
+     ],
+     "t0": 3.069,
+     "t1": 3.698,
+     "palavras": [
+      {
+       "t": "nem",
+       "t0": 3.069,
+       "t1": 3.279
+      },
+      {
+       "t": "data!",
+       "t0": 3.279,
+       "t1": 3.698
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "texto": "Então, de onde veio tudo isso?",
+   "t0": 3.818,
+   "t1": 5.542,
+   "dur": 1.724,
+   "pausa": 0.12,
+   "arquivo": "voz/A2.wav",
+   "pedacos": [
+    {
+     "texto": "Então, de onde",
+     "bruto": "Então, de onde",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 3.838,
+     "t1": 4.658,
+     "palavras": [
+      {
+       "t": "Então,",
+       "t0": 3.838,
+       "t1": 4.26
+      },
+      {
+       "t": "de",
+       "t0": 4.26,
+       "t1": 4.415
+      },
+      {
+       "t": "onde",
+       "t0": 4.415,
+       "t1": 4.658
+      }
+     ]
+    },
+    {
+     "texto": "veio tudo isso?",
+     "bruto": "veio *tudo isso*?",
+     "ouro": [
+      "tudo isso"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 4.658,
+     "t1": 5.542,
+     "palavras": [
+      {
+       "t": "veio",
+       "t0": 4.658,
+       "t1": 4.901
+      },
+      {
+       "t": "tudo",
+       "t0": 4.901,
+       "t1": 5.144
+      },
+      {
+       "t": "isso?",
+       "t0": 5.144,
+       "t1": 5.542
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "texto": "Natal quer dizer nascimento: o de Jesus, em Belém.",
+   "t0": 5.662,
+   "t1": 8.559,
+   "dur": 2.897,
+   "pausa": 0.12,
+   "arquivo": "voz/B1.wav",
+   "pedacos": [
+    {
+     "texto": "Natal quer dizer",
+     "bruto": "*Natal* quer dizer",
+     "ouro": [
+      "Natal"
+     ],
+     "ver": [
+      "estrela"
+     ],
+     "t0": 5.682,
+     "t1": 6.513,
+     "palavras": [
+      {
+       "t": "Natal",
+       "t0": 5.682,
+       "t1": 5.961
+      },
+      {
+       "t": "quer",
+       "t0": 5.961,
+       "t1": 6.214
+      },
+      {
+       "t": "dizer",
+       "t0": 6.214,
+       "t1": 6.513
+      }
+     ]
+    },
+    {
+     "texto": "nascimento:",
+     "bruto": "*nascimento*:",
+     "ouro": [
+      "nascimento"
+     ],
+     "ver": [
+      "estrela"
+     ],
+     "t0": 6.513,
+     "t1": 7.202,
+     "palavras": [
+      {
+       "t": "nascimento:",
+       "t0": 6.513,
+       "t1": 7.202
+      }
+     ]
+    },
+    {
+     "texto": "o de Jesus,",
+     "bruto": "o de *Jesus*,",
+     "ouro": [
+      "Jesus"
+     ],
+     "ver": [
+      "jesus"
+     ],
+     "t0": 7.202,
+     "t1": 7.938,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 7.202,
+       "t1": 7.317
+      },
+      {
+       "t": "de",
+       "t0": 7.317,
+       "t1": 7.478
+      },
+      {
+       "t": "Jesus,",
+       "t0": 7.478,
+       "t1": 7.938
+      }
+     ]
+    },
+    {
+     "texto": "em Belém.",
+     "bruto": "em *Belém*.",
+     "ouro": [
+      "Belém"
+     ],
+     "ver": [
+      "estabulo"
+     ],
+     "t0": 7.938,
+     "t1": 8.559,
+     "palavras": [
+      {
+       "t": "em",
+       "t0": 7.938,
+       "t1": 8.099
+      },
+      {
+       "t": "Belém.",
+       "t0": 8.099,
+       "t1": 8.559
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "texto": "Só que a Bíblia não conta o dia.",
+   "t0": 8.679,
+   "t1": 10.403,
+   "dur": 1.724,
+   "pausa": 0.12,
+   "arquivo": "voz/B2.wav",
+   "pedacos": [
+    {
+     "texto": "Só que a Bíblia",
+     "bruto": "Só que a *Bíblia*",
+     "ouro": [
+      "Bíblia"
+     ],
+     "ver": [
+      "biblia"
+     ],
+     "t0": 8.699,
+     "t1": 9.465,
+     "palavras": [
+      {
+       "t": "Só",
+       "t0": 8.699,
+       "t1": 8.832
+      },
+      {
+       "t": "que",
+       "t0": 8.832,
+       "t1": 9.028
+      },
+      {
+       "t": "a",
+       "t0": 9.028,
+       "t1": 9.137
+      },
+      {
+       "t": "Bíblia",
+       "t0": 9.137,
+       "t1": 9.465
+      }
+     ]
+    },
+    {
+     "texto": "não conta o dia.",
+     "bruto": "não conta o *dia*.",
+     "ouro": [
+      "dia"
+     ],
+     "ver": [
+      "biblia"
+     ],
+     "t0": 9.465,
+     "t1": 10.403,
+     "palavras": [
+      {
+       "t": "não",
+       "t0": 9.465,
+       "t1": 9.661
+      },
+      {
+       "t": "conta",
+       "t0": 9.661,
+       "t1": 9.945
+      },
+      {
+       "t": "o",
+       "t0": 9.945,
+       "t1": 10.054
+      },
+      {
+       "t": "dia.",
+       "t0": 10.054,
+       "t1": 10.403
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "texto": "A festa só aparece uns trezentos anos depois, em Roma.",
+   "t0": 10.523,
+   "t1": 13.626,
+   "dur": 3.103,
+   "pausa": 0.12,
+   "arquivo": "voz/C1.wav",
+   "pedacos": [
+    {
+     "texto": "A festa só aparece",
+     "bruto": "A festa só aparece",
+     "ouro": [],
+     "ver": [
+      "calendario"
+     ],
+     "t0": 10.543,
+     "t1": 11.525,
+     "palavras": [
+      {
+       "t": "A",
+       "t0": 10.543,
+       "t1": 10.642
+      },
+      {
+       "t": "festa",
+       "t0": 10.642,
+       "t1": 10.953
+      },
+      {
+       "t": "só",
+       "t0": 10.953,
+       "t1": 11.12
+      },
+      {
+       "t": "aparece",
+       "t0": 11.12,
+       "t1": 11.525
+      }
+     ]
+    },
+    {
+     "texto": "uns trezentos anos depois,",
+     "bruto": "uns *trezentos anos* depois,",
+     "ouro": [
+      "trezentos anos"
+     ],
+     "ver": [
+      "ano"
+     ],
+     "t0": 11.525,
+     "t1": 13.029,
+     "palavras": [
+      {
+       "t": "uns",
+       "t0": 11.525,
+       "t1": 11.74
+      },
+      {
+       "t": "trezentos",
+       "t0": 11.74,
+       "t1": 12.242
+      },
+      {
+       "t": "anos",
+       "t0": 12.242,
+       "t1": 12.504
+      },
+      {
+       "t": "depois,",
+       "t0": 12.504,
+       "t1": 13.029
+      }
+     ]
+    },
+    {
+     "texto": "em Roma.",
+     "bruto": "em *Roma*.",
+     "ouro": [
+      "Roma"
+     ],
+     "ver": [
+      "roma"
+     ],
+     "t0": 13.029,
+     "t1": 13.626,
+     "palavras": [
+      {
+       "t": "em",
+       "t0": 13.029,
+       "t1": 13.196
+      },
+      {
+       "t": "Roma.",
+       "t0": 13.196,
+       "t1": 13.626
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "texto": "E por que vinte e cinco de dezembro?",
+   "t0": 13.746,
+   "t1": 15.746,
+   "dur": 2,
+   "pausa": 0.12,
+   "arquivo": "voz/C2.wav",
+   "pedacos": [
+    {
+     "texto": "E por que vinte e cinco",
+     "bruto": "E por que *vinte e cinco*",
+     "ouro": [
+      "vinte e cinco"
+     ],
+     "ver": [
+      "calendario"
+     ],
+     "t0": 13.766,
+     "t1": 14.987,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 13.766,
+       "t1": 13.861
+      },
+      {
+       "t": "por",
+       "t0": 13.861,
+       "t1": 14.068
+      },
+      {
+       "t": "que",
+       "t0": 14.068,
+       "t1": 14.275
+      },
+      {
+       "t": "vinte",
+       "t0": 14.275,
+       "t1": 14.574
+      },
+      {
+       "t": "e",
+       "t0": 14.574,
+       "t1": 14.689
+      },
+      {
+       "t": "cinco",
+       "t0": 14.689,
+       "t1": 14.987
+      }
+     ]
+    },
+    {
+     "texto": "de dezembro?",
+     "bruto": "de *dezembro*?",
+     "ouro": [
+      "dezembro"
+     ],
+     "ver": [
+      "calendario"
+     ],
+     "t0": 14.987,
+     "t1": 15.746,
+     "palavras": [
+      {
+       "t": "de",
+       "t0": 14.987,
+       "t1": 15.148
+      },
+      {
+       "t": "dezembro?",
+       "t0": 15.148,
+       "t1": 15.746
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "texto": "Uns acham que foi pela festa do Sol.",
+   "t0": 15.866,
+   "t1": 17.866,
+   "dur": 2,
+   "pausa": 0.12,
+   "arquivo": "voz/C3.wav",
+   "pedacos": [
+    {
+     "texto": "Uns acham que foi",
+     "bruto": "Uns acham que foi",
+     "ouro": [],
+     "ver": [
+      "sol"
+     ],
+     "t0": 15.886,
+     "t1": 16.786,
+     "palavras": [
+      {
+       "t": "Uns",
+       "t0": 15.886,
+       "t1": 16.073
+      },
+      {
+       "t": "acham",
+       "t0": 16.073,
+       "t1": 16.372
+      },
+      {
+       "t": "que",
+       "t0": 16.372,
+       "t1": 16.579
+      },
+      {
+       "t": "foi",
+       "t0": 16.579,
+       "t1": 16.786
+      }
+     ]
+    },
+    {
+     "texto": "pela festa do Sol.",
+     "bruto": "pela festa do *Sol*.",
+     "ouro": [
+      "Sol"
+     ],
+     "ver": [
+      "sol"
+     ],
+     "t0": 16.786,
+     "t1": 17.866,
+     "palavras": [
+      {
+       "t": "pela",
+       "t0": 16.786,
+       "t1": 17.038
+      },
+      {
+       "t": "festa",
+       "t0": 17.038,
+       "t1": 17.337
+      },
+      {
+       "t": "do",
+       "t0": 17.337,
+       "t1": 17.498
+      },
+      {
+       "t": "Sol.",
+       "t0": 17.498,
+       "t1": 17.866
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "texto": "Outros, que foi conta: nove meses depois de março.",
+   "t0": 17.986,
+   "t1": 20.883,
+   "dur": 2.897,
+   "pausa": 0.12,
+   "arquivo": "voz/C4.wav",
+   "pedacos": [
+    {
+     "texto": "Outros, que foi conta:",
+     "bruto": "Outros, que foi *conta*:",
+     "ouro": [
+      "conta"
+     ],
+     "ver": [
+      "calendario"
+     ],
+     "t0": 18.006,
+     "t1": 19.366,
+     "palavras": [
+      {
+       "t": "Outros,",
+       "t0": 18.006,
+       "t1": 18.492
+      },
+      {
+       "t": "que",
+       "t0": 18.492,
+       "t1": 18.699
+      },
+      {
+       "t": "foi",
+       "t0": 18.699,
+       "t1": 18.906
+      },
+      {
+       "t": "conta:",
+       "t0": 18.906,
+       "t1": 19.366
+      }
+     ]
+    },
+    {
+     "texto": "nove meses depois de março.",
+     "bruto": "*nove meses* depois de março.",
+     "ouro": [
+      "nove meses"
+     ],
+     "ver": [
+      "calendario",
+      "conta"
+     ],
+     "t0": 19.366,
+     "t1": 20.883,
+     "palavras": [
+      {
+       "t": "nove",
+       "t0": 19.366,
+       "t1": 19.618
+      },
+      {
+       "t": "meses",
+       "t0": 19.618,
+       "t1": 19.917
+      },
+      {
+       "t": "depois",
+       "t0": 19.917,
+       "t1": 20.262
+      },
+      {
+       "t": "de",
+       "t0": 20.262,
+       "t1": 20.423
+      },
+      {
+       "t": "março.",
+       "t0": 20.423,
+       "t1": 20.883
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "texto": "Nessa época, diz a lenda, o bispo Nicolau jogava ouro na janela dos pobres.",
+   "t0": 21.003,
+   "t1": 25.279,
+   "dur": 4.276,
+   "pausa": 0.12,
+   "arquivo": "voz/D1.wav",
+   "pedacos": [
+    {
+     "texto": "Nessa época, diz a lenda,",
+     "bruto": "Nessa época, diz a lenda,",
+     "ouro": [],
+     "ver": [
+      "nicolau"
+     ],
+     "t0": 21.023,
+     "t1": 22.586,
+     "palavras": [
+      {
+       "t": "Nessa",
+       "t0": 21.023,
+       "t1": 21.31
+      },
+      {
+       "t": "época,",
+       "t0": 21.31,
+       "t1": 21.783
+      },
+      {
+       "t": "diz",
+       "t0": 21.783,
+       "t1": 21.995
+      },
+      {
+       "t": "a",
+       "t0": 21.995,
+       "t1": 22.113
+      },
+      {
+       "t": "lenda,",
+       "t0": 22.113,
+       "t1": 22.586
+      }
+     ]
+    },
+    {
+     "texto": "o bispo Nicolau",
+     "bruto": "o bispo *Nicolau*",
+     "ouro": [
+      "Nicolau"
+     ],
+     "ver": [
+      "nicolau"
+     ],
+     "t0": 22.586,
+     "t1": 23.413,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 22.586,
+       "t1": 22.704
+      },
+      {
+       "t": "bispo",
+       "t0": 22.704,
+       "t1": 23.011
+      },
+      {
+       "t": "Nicolau",
+       "t0": 23.011,
+       "t1": 23.413
+      }
+     ]
+    },
+    {
+     "texto": "jogava ouro",
+     "bruto": "jogava *ouro*",
+     "ouro": [
+      "ouro"
+     ],
+     "ver": [
+      "ouro"
+     ],
+     "t0": 23.413,
+     "t1": 24.027,
+     "palavras": [
+      {
+       "t": "jogava",
+       "t0": 23.413,
+       "t1": 23.767
+      },
+      {
+       "t": "ouro",
+       "t0": 23.767,
+       "t1": 24.027
+      }
+     ]
+    },
+    {
+     "texto": "na janela dos pobres.",
+     "bruto": "na janela dos pobres.",
+     "ouro": [],
+     "ver": [
+      "janela"
+     ],
+     "t0": 24.027,
+     "t1": 25.279,
+     "palavras": [
+      {
+       "t": "na",
+       "t0": 24.027,
+       "t1": 24.192
+      },
+      {
+       "t": "janela",
+       "t0": 24.192,
+       "t1": 24.547
+      },
+      {
+       "t": "dos",
+       "t0": 24.547,
+       "t1": 24.759
+      },
+      {
+       "t": "pobres.",
+       "t0": 24.759,
+       "t1": 25.279
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D2",
+   "texto": "Guarda esse nome!",
+   "t0": 25.399,
+   "t1": 26.433,
+   "dur": 1.034,
+   "pausa": 0.12,
+   "arquivo": "voz/D2.wav",
+   "pedacos": [
+    {
+     "texto": "Guarda esse nome!",
+     "bruto": "*Guarda* esse nome!",
+     "ouro": [
+      "Guarda"
+     ],
+     "ver": [
+      "nicolau"
+     ],
+     "t0": 25.419,
+     "t1": 26.433,
+     "palavras": [
+      {
+       "t": "Guarda",
+       "t0": 25.419,
+       "t1": 25.751
+      },
+      {
+       "t": "esse",
+       "t0": 25.751,
+       "t1": 26.01
+      },
+      {
+       "t": "nome!",
+       "t0": 26.01,
+       "t1": 26.433
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E1",
+   "texto": "Em mil duzentos e vinte e três, São Francisco monta um presépio vivo, com boi e burro.",
+   "t0": 26.553,
+   "t1": 31.381,
+   "dur": 4.828,
+   "pausa": 0.12,
+   "arquivo": "voz/E1.wav",
+   "pedacos": [
+    {
+     "texto": "Em mil duzentos e vinte e três,",
+     "bruto": "Em *mil duzentos e vinte e três*,",
+     "ouro": [
+      "mil duzentos e vinte e três"
+     ],
+     "ver": [
+      "ano"
+     ],
+     "t0": 26.573,
+     "t1": 28.334,
+     "palavras": [
+      {
+       "t": "Em",
+       "t0": 26.573,
+       "t1": 26.717
+      },
+      {
+       "t": "mil",
+       "t0": 26.717,
+       "t1": 26.928
+      },
+      {
+       "t": "duzentos",
+       "t0": 26.928,
+       "t1": 27.373
+      },
+      {
+       "t": "e",
+       "t0": 27.373,
+       "t1": 27.49
+      },
+      {
+       "t": "vinte",
+       "t0": 27.49,
+       "t1": 27.795
+      },
+      {
+       "t": "e",
+       "t0": 27.795,
+       "t1": 27.912
+      },
+      {
+       "t": "três,",
+       "t0": 27.912,
+       "t1": 28.334
+      }
+     ]
+    },
+    {
+     "texto": "São Francisco",
+     "bruto": "São *Francisco*",
+     "ouro": [
+      "Francisco"
+     ],
+     "ver": [
+      "francisco"
+     ],
+     "t0": 28.334,
+     "t1": 29.037,
+     "palavras": [
+      {
+       "t": "São",
+       "t0": 28.334,
+       "t1": 28.545
+      },
+      {
+       "t": "Francisco",
+       "t0": 28.545,
+       "t1": 29.037
+      }
+     ]
+    },
+    {
+     "texto": "monta um presépio vivo,",
+     "bruto": "monta um *presépio* vivo,",
+     "ouro": [
+      "presépio"
+     ],
+     "ver": [
+      "estabulo"
+     ],
+     "t0": 29.037,
+     "t1": 30.373,
+     "palavras": [
+      {
+       "t": "monta",
+       "t0": 29.037,
+       "t1": 29.342
+      },
+      {
+       "t": "um",
+       "t0": 29.342,
+       "t1": 29.506
+      },
+      {
+       "t": "presépio",
+       "t0": 29.506,
+       "t1": 29.951
+      },
+      {
+       "t": "vivo,",
+       "t0": 29.951,
+       "t1": 30.373
+      }
+     ]
+    },
+    {
+     "texto": "com boi e burro.",
+     "bruto": "com boi e burro.",
+     "ouro": [],
+     "ver": [
+      "boi",
+      "burro"
+     ],
+     "t0": 30.373,
+     "t1": 31.381,
+     "palavras": [
+      {
+       "t": "com",
+       "t0": 30.373,
+       "t1": 30.584
+      },
+      {
+       "t": "boi",
+       "t0": 30.584,
+       "t1": 30.795
+      },
+      {
+       "t": "e",
+       "t0": 30.795,
+       "t1": 30.912
+      },
+      {
+       "t": "burro.",
+       "t0": 30.912,
+       "t1": 31.381
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "texto": "E a árvore? Vem da Alemanha, cheia de maçãs!",
+   "t0": 31.501,
+   "t1": 33.984,
+   "dur": 2.483,
+   "pausa": 0.12,
+   "arquivo": "voz/E2.wav",
+   "pedacos": [
+    {
+     "texto": "E a árvore?",
+     "bruto": "E a *árvore*?",
+     "ouro": [
+      "árvore"
+     ],
+     "ver": [
+      "arvore"
+     ],
+     "t0": 31.521,
+     "t1": 32.198,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 31.521,
+       "t1": 31.61
+      },
+      {
+       "t": "a",
+       "t0": 31.61,
+       "t1": 31.719
+      },
+      {
+       "t": "árvore?",
+       "t0": 31.719,
+       "t1": 32.198
+      }
+     ]
+    },
+    {
+     "texto": "Vem da Alemanha,",
+     "bruto": "Vem da *Alemanha*,",
+     "ouro": [
+      "Alemanha"
+     ],
+     "ver": [
+      "arvore",
+      "placa"
+     ],
+     "t0": 32.198,
+     "t1": 33.113,
+     "palavras": [
+      {
+       "t": "Vem",
+       "t0": 32.198,
+       "t1": 32.394
+      },
+      {
+       "t": "da",
+       "t0": 32.394,
+       "t1": 32.546
+      },
+      {
+       "t": "Alemanha,",
+       "t0": 32.546,
+       "t1": 33.113
+      }
+     ]
+    },
+    {
+     "texto": "cheia de maçãs!",
+     "bruto": "cheia de *maçãs*!",
+     "ouro": [
+      "maçãs"
+     ],
+     "ver": [
+      "macas"
+     ],
+     "t0": 33.113,
+     "t1": 33.984,
+     "palavras": [
+      {
+       "t": "cheia",
+       "t0": 33.113,
+       "t1": 33.396
+      },
+      {
+       "t": "de",
+       "t0": 33.396,
+       "t1": 33.548
+      },
+      {
+       "t": "maçãs!",
+       "t0": 33.548,
+       "t1": 33.984
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F1",
+   "texto": "E o Nicolau? Na Holanda, virou Sinterklaas.",
+   "t0": 34.104,
+   "t1": 36.656,
+   "dur": 2.552,
+   "pausa": 0.12,
+   "arquivo": "voz/F1.wav",
+   "pedacos": [
+    {
+     "texto": "E o Nicolau?",
+     "bruto": "E o *Nicolau*?",
+     "ouro": [
+      "Nicolau"
+     ],
+     "ver": [
+      "nicolau"
+     ],
+     "t0": 34.124,
+     "t1": 34.893,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 34.124,
+       "t1": 34.22
+      },
+      {
+       "t": "o",
+       "t0": 34.22,
+       "t1": 34.336
+      },
+      {
+       "t": "Nicolau?",
+       "t0": 34.336,
+       "t1": 34.893
+      }
+     ]
+    },
+    {
+     "texto": "Na Holanda,",
+     "bruto": "Na *Holanda*,",
+     "ouro": [
+      "Holanda"
+     ],
+     "ver": [
+      "nicolau",
+      "placa"
+     ],
+     "t0": 34.893,
+     "t1": 35.612,
+     "palavras": [
+      {
+       "t": "Na",
+       "t0": 34.893,
+       "t1": 35.055
+      },
+      {
+       "t": "Holanda,",
+       "t0": 35.055,
+       "t1": 35.612
+      }
+     ]
+    },
+    {
+     "texto": "virou Sinterklaas.",
+     "bruto": "virou *Sinterklaas*.",
+     "ouro": [
+      "Sinterklaas"
+     ],
+     "ver": [
+      "sinter"
+     ],
+     "t0": 35.612,
+     "t1": 36.656,
+     "palavras": [
+      {
+       "t": "virou",
+       "t0": 35.612,
+       "t1": 35.914
+      },
+      {
+       "t": "Sinterklaas.",
+       "t0": 35.914,
+       "t1": 36.656
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F2",
+   "texto": "Nos Estados Unidos, Santa Claus: o nosso Papai Noel!",
+   "t0": 36.776,
+   "t1": 39.81,
+   "dur": 3.034,
+   "pausa": 0.12,
+   "arquivo": "voz/F2.wav",
+   "pedacos": [
+    {
+     "texto": "Nos Estados Unidos,",
+     "bruto": "Nos *Estados Unidos*,",
+     "ouro": [
+      "Estados Unidos"
+     ],
+     "ver": [
+      "noel",
+      "placa"
+     ],
+     "t0": 36.796,
+     "t1": 37.896,
+     "palavras": [
+      {
+       "t": "Nos",
+       "t0": 36.796,
+       "t1": 36.986
+      },
+      {
+       "t": "Estados",
+       "t0": 36.986,
+       "t1": 37.383
+      },
+      {
+       "t": "Unidos,",
+       "t0": 37.383,
+       "t1": 37.896
+      }
+     ]
+    },
+    {
+     "texto": "Santa Claus:",
+     "bruto": "*Santa Claus*:",
+     "ouro": [
+      "Santa Claus"
+     ],
+     "ver": [
+      "noel"
+     ],
+     "t0": 37.896,
+     "t1": 38.666,
+     "palavras": [
+      {
+       "t": "Santa",
+       "t0": 37.896,
+       "t1": 38.2
+      },
+      {
+       "t": "Claus:",
+       "t0": 38.2,
+       "t1": 38.666
+      }
+     ]
+    },
+    {
+     "texto": "o nosso Papai Noel!",
+     "bruto": "o nosso *Papai Noel*!",
+     "ouro": [
+      "Papai Noel"
+     ],
+     "ver": [
+      "noel"
+     ],
+     "t0": 38.666,
+     "t1": 39.81,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 38.666,
+       "t1": 38.783
+      },
+      {
+       "t": "nosso",
+       "t0": 38.783,
+       "t1": 39.086
+      },
+      {
+       "t": "Papai",
+       "t0": 39.086,
+       "t1": 39.39
+      },
+      {
+       "t": "Noel!",
+       "t0": 39.39,
+       "t1": 39.81
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F3",
+   "texto": "E a roupa vermelha não foi invenção de refrigerante: é mais antiga.",
+   "t0": 39.93,
+   "t1": 43.792,
+   "dur": 3.862,
+   "pausa": 0.12,
+   "arquivo": "voz/F3.wav",
+   "pedacos": [
+    {
+     "texto": "E a roupa vermelha",
+     "bruto": "E a roupa *vermelha*",
+     "ouro": [
+      "vermelha"
+     ],
+     "ver": [
+      "noel"
+     ],
+     "t0": 39.95,
+     "t1": 40.957,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 39.95,
+       "t1": 40.052
+      },
+      {
+       "t": "a",
+       "t0": 40.052,
+       "t1": 40.174
+      },
+      {
+       "t": "roupa",
+       "t0": 40.174,
+       "t1": 40.492
+      },
+      {
+       "t": "vermelha",
+       "t0": 40.492,
+       "t1": 40.957
+      }
+     ]
+    },
+    {
+     "texto": "não foi invenção",
+     "bruto": "não foi invenção",
+     "ouro": [],
+     "ver": [
+      "refri"
+     ],
+     "t0": 40.957,
+     "t1": 41.861,
+     "palavras": [
+      {
+       "t": "não",
+       "t0": 40.957,
+       "t1": 41.177
+      },
+      {
+       "t": "foi",
+       "t0": 41.177,
+       "t1": 41.397
+      },
+      {
+       "t": "invenção",
+       "t0": 41.397,
+       "t1": 41.861
+      }
+     ]
+    },
+    {
+     "texto": "de refrigerante:",
+     "bruto": "de *refrigerante*:",
+     "ouro": [
+      "refrigerante"
+     ],
+     "ver": [
+      "refri"
+     ],
+     "t0": 41.861,
+     "t1": 42.863,
+     "palavras": [
+      {
+       "t": "de",
+       "t0": 41.861,
+       "t1": 42.032
+      },
+      {
+       "t": "refrigerante:",
+       "t0": 42.032,
+       "t1": 42.863
+      }
+     ]
+    },
+    {
+     "texto": "é mais antiga.",
+     "bruto": "é mais antiga.",
+     "ouro": [],
+     "ver": [
+      "noel"
+     ],
+     "t0": 42.863,
+     "t1": 43.792,
+     "palavras": [
+      {
+       "t": "é",
+       "t0": 42.863,
+       "t1": 42.985
+      },
+      {
+       "t": "mais",
+       "t0": 42.985,
+       "t1": 43.254
+      },
+      {
+       "t": "antiga.",
+       "t0": 43.254,
+       "t1": 43.792
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q1",
+   "texto": "E na sua casa: tem árvore ou presépio? Comenta aí.",
+   "t0": 43.912,
+   "t1": 46.74,
+   "dur": 2.828,
+   "pausa": 0.12,
+   "arquivo": "voz/Q1.wav",
+   "pedacos": [
+    {
+     "texto": "E na sua casa:",
+     "bruto": "E na sua casa:",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 43.932,
+     "t1": 44.78,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 43.932,
+       "t1": 44.023
+      },
+      {
+       "t": "na",
+       "t0": 44.023,
+       "t1": 44.179
+      },
+      {
+       "t": "sua",
+       "t0": 44.179,
+       "t1": 44.38
+      },
+      {
+       "t": "casa:",
+       "t0": 44.38,
+       "t1": 44.78
+      }
+     ]
+    },
+    {
+     "texto": "tem árvore",
+     "bruto": "tem *árvore*",
+     "ouro": [
+      "árvore"
+     ],
+     "ver": [
+      "arvore"
+     ],
+     "t0": 44.78,
+     "t1": 45.315,
+     "palavras": [
+      {
+       "t": "tem",
+       "t0": 44.78,
+       "t1": 44.981
+      },
+      {
+       "t": "árvore",
+       "t0": 44.981,
+       "t1": 45.315
+      }
+     ]
+    },
+    {
+     "texto": "ou presépio?",
+     "bruto": "ou *presépio*?",
+     "ouro": [
+      "presépio"
+     ],
+     "ver": [
+      "estabulo"
+     ],
+     "t0": 45.315,
+     "t1": 46.05,
+     "palavras": [
+      {
+       "t": "ou",
+       "t0": 45.315,
+       "t1": 45.471
+      },
+      {
+       "t": "presépio?",
+       "t0": 45.471,
+       "t1": 46.05
+      }
+     ]
+    },
+    {
+     "texto": "Comenta aí.",
+     "bruto": "*Comenta* aí.",
+     "ouro": [
+      "Comenta"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 46.05,
+     "t1": 46.74,
+     "palavras": [
+      {
+       "t": "Comenta",
+       "t0": 46.05,
+       "t1": 46.428
+      },
+      {
+       "t": "aí.",
+       "t0": 46.428,
+       "t1": 46.74
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "voz": "muda"
+}
