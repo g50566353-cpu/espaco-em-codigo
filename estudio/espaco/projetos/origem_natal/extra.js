@@ -161,7 +161,7 @@ export function montar({ THREE, scene, tempo, registrar }) {
 
       // ---------- Roma e a festa do Sol ----------
       const kR = est_('c1', 'd1') ? pop(entre(t, tt.trez + 0.1, tt.trez + 0.6)) : 0; rom.g.visible = kR > 0.01; rom.g.scale.setScalar(Math.max(0.001, kR)); if (kR > 0.4) REG('roma', V(XR, 3.0, ZR + 1), 2.6);
-      const kSol = est_('c3', 'd1') ? ease(t, tt.c3 + 0.05, tt.sol + 0.25) * (1 - ease(t, tt.c4 + 0.1, tt.c4 + 0.6)) : 0, pS = V(XR + 0.3, lerp(3.2, 7.35, kSol), ZR - 1.9); so.g.visible = kSol > 0.01; so.g.position.copy(pS); so.g.scale.setScalar(1.18); so.raios.rotation.z = t * 0.7; hSol(pS, 6.5, 6.5, 0.6 * kSol); if (kSol > 0.35) REG('sol', pS, 1.4);
+      const kSol = est_('c3', 'd1') ? ease(t, tt.c3 - 0.05, tt.c3 + 0.5) * (1 - ease(t, tt.c4 + 0.1, tt.c4 + 0.6)) : 0, pS = V(XR + 0.3, lerp(3.2, 7.35, kSol), ZR - 1.9); so.g.visible = kSol > 0.01; so.g.position.copy(pS); so.g.scale.setScalar(1.18); so.raios.rotation.z = t * 0.7; hSol(pS, 6.5, 6.5, 0.6 * kSol); if (kSol > 0.35) REG('sol', pS, 1.4);
       [[SOLT, XR + 0.1, ZR + 3.4, 0.3], [DAVI, XR + 1.55, ZR + 4.0, 0.1]].forEach(([v, x, z, ry], i) => { const k = est_('c1', 'd1') ? pop(entre(t, tt.roma - 0.2 + i * 0.12, tt.roma + 0.15 + i * 0.12)) : 0, f = janela(t, tt.sol, tt.c4 + 0.1); poePessoa(v, k, x, z, ry, 0); if (k > 0.01) v.animar(f > 0.3 ? 'Pular' : 'Acenar', t + i * 0.4); });
 
       // ---------- os anos ----------

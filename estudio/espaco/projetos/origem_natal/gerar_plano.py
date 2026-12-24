@@ -24,7 +24,7 @@ PLANOS = [
     ('C1', 'o calendário sem dia', 'calendario', cam(-4.6, 2.8, -0.8, -4, 6, 14.2), {'cam_de': cam(-3.9, 2.4, -0.4, 4, 7, 12.6)}),
     ('C1.3', 'Roma', 'roma', cam(-5.4, 3.0, -1.8, -4, 6, 17.6), {}),
     ('C2', 'a página vira: 25', 'calendario', cam(-3.55, 2.5, 0, 2, 5, 11.0), {'curva': 'chega'}),
-    ('C3', 'o Sol nasce atrás do templo', 'sol', cam(-6.0, 4.3, -2.6, -4, 2, 17.0), {}),
+    ('C3', 'o Sol nasce atrás do templo', 'sol', cam(-5.7, 4.3, -2.6, -4, 2, 18.0), {'curva': 'chega'}),
     ('C4', 'o calendário volta para março', 'calendario', cam(-3.5, 2.9, 0, 3, 5, 11.6), {'curva': 'chega'}),
     ('C4.2', 'nove meses passam', 'calendario', cam(-3.5, 3.0, 0, 0, 4, 11.2), {}),
     ('D1', 'a casa e o bispo', 'nicolau', cam(7.9, 2.5, 0, -2, 6, 14.6), {'cam_de': cam(7.5, 2.4, 0, -9, 7, 13.6)}),
