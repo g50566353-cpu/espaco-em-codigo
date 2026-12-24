@@ -58,7 +58,7 @@ target_file: [estudio/espaco/ferramentas/voz_final.mjs]
 siblings_checked: "none — no family registry in this workspace (skill-families.md absent)"
 area: "Step 5: the cost check before the paid voice (voz-final without --confirmo)"
 date: 2026-11-29
-session_context: "Vênus short, user asked for 45 to 60 s; rascunho with espeak-ng guide voice (taxa 190) ran 53.0 s; ElevenLabs Lotus on eleven_multilingual_v2 at default speed"
+session_context: "Vênus short, user asked for 45 to 60 s; rascunho with espeak-ng guide voice (taxa 190) ran 53.0 s; ElevenLabs Lotus on eleven_multilingual_v2 at default speed; TV video, Lotus voice"
 parked_until:
 resolved:
 resolution:
@@ -496,7 +496,7 @@ target_file: []
 siblings_checked: "none — no family registry in this workspace (skill-families.md absent)"
 area: "SKILL.md, Os portões item 5 (voz final); references/processo.md, Portão 5"
 date: 2026-12-07
-session_context: "Airplane video: final voice (Lotus, eleven_v4) through the ElevenLabs connector, one generation per line"
+session_context: "Airplane video: final voice (Lotus, eleven_v4) through the ElevenLabs connector, one generation per line; TV video, Lotus voice"
 parked_until:
 resolved:
 resolution:
@@ -562,7 +562,7 @@ target_file: [".claude/settings.json"]
 siblings_checked: "none — no family registry (skill-observations/skill-families.md absent) and no installed sibling of task-observer; the fix proposed is a project hook, not skill text"
 area: "references/environments.md, Compaction behaviour (the barrier paragraph); the activation block in the project instruction file"
 date: 2026-12-15
-session_context: "Building a new level for a browser platformer, on the first turn after a context compaction; Adding weapons, officers on foot and smarter pedestrians to an open-world browser game; Costa Neon 2, city visual layer, context after a further compaction; Costa Neon 2 delivery, page update and online editor link"
+session_context: "Building a new level for a browser platformer, on the first turn after a context compaction; Adding weapons, officers on foot and smarter pedestrians to an open-world browser game; Costa Neon 2, city visual layer, context after a further compaction; Costa Neon 2 delivery, page update and online editor link; TV video, resumed after compaction"
 parked_until:
 resolved:
 resolution:
