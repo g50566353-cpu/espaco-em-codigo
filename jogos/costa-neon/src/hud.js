@@ -1,12 +1,13 @@
 // Painel: estrelas, dinheiro, vida, velocímetro, rádio, avisos, missão e minimapa.
 import { lojas, VIAS as X, Z, MEIA_RUA, quarteiroes, predios, PRAIA, bairro, rampas } from 'jogo/mapa.js';
+import { casas } from 'jogo/imoveis.js';
 import { MISSOES } from 'jogo/missoes.js';
 import { dist } from 'jogo/base.js';
 import { ARMAS } from 'jogo/armas_modelo.js';
 import { emServico } from 'jogo/policia.js';
 
 const $ = (s) => document.querySelector(s), ESC = 1.5, OX = 930, OZ = 370;
-const COR = { corrida: '#19f0ff', fuga: '#ff4a68', entrega: '#ffc23a' }, LETRA = { corrida: 'C', fuga: 'F', entrega: 'E' };
+const COR = { apoio:'#63ffab', corrida: '#19f0ff', fuga: '#ff4a68', entrega: '#ffc23a' }, LETRA = { apoio:'A', corrida: 'C', fuga: 'F', entrega: 'E' };
 export const real = (v) => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
 export class Hud {
   constructor(m) {
@@ -95,6 +96,7 @@ export class Hud {
     }
     if (d) bola(...prende(...tela(d.x, d.z)), 8, '#ffe14d');
     for (const it of m.combate.itens) if (!(it.volta > 0) && dist(it.x - J.x, it.z - J.z) < 75) { const [x, y] = tela(it.x, it.z); g.fillStyle = '#150a26'; g.fillRect(x - 5, y - 5, 10, 10); g.fillStyle = it.tipo === 'vida' ? '#6dffb0' : it.tipo === 'colete' ? '#7fb0ff' : '#ffffff'; g.fillRect(x - 3.4, y - 3.4, 6.8, 6.8); }
+    for(const h of casas)if(dist(J.x-h.x,J.z-h.z)<90)bola(...tela(h.x,h.z),10,m.moradia.tem(h)?'#ffd776':'#fff','⌂');
     for(const l of lojas)if(dist(J.x-l.x,J.z-l.z)<90)bola(...tela(l.x,l.z),8,'#41ffcb','L');
     for(const v of m.frota.lista)if(v.fixo&&!v.motorista&&!v.destruido&&dist(J.x-v.x,J.z-v.z)<90)bola(...tela(v.x,v.z),8,'#f4eaff',v.tipo==='moto'?'M':'✈');
     const pis = (m.tempo * 4) % 1 < 0.5; for (const c of m.frota.lista) if (c.tipo === 'policia' && (c.motorista === 'npc' || c.papel === 'equipe') && dist(c.x - J.x, c.z - J.z) < 170) { const p = tela(c.x, c.z); bola(...(emServico(c) ? prende(...p) : p), 6, emServico(c) ? (pis ? '#ff3b5c' : '#4a86ff') : '#8fb4ff'); }

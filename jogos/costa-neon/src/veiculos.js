@@ -13,7 +13,7 @@ export class Frota {
   constructor(cena, material, eventos) {
     this.cena = cena; this.mat = material; this.ev = eventos; this.lista = []; this.livres = []; aqueceCarros();
     // Vidro: escuro e reflexivo de lado, mais claro de frente, para se ver quem dirige.
-    this.vidro = material.clone(); this.vidro.onBeforeCompile = (s) => { material.onBeforeCompile(s); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'float fv = pow(1.0 - abs(dot(normalize(vViewPosition), normal)), 2.2); diffuseColor.a = mix(0.42, 0.96, fv);\n#include <opaque_fragment>'); }; this.vidro.customProgramCacheKey = () => 'vidro'; this.vidro.transparent = true; this.vidro.depthWrite = false; this.vidro.envMapIntensity = 1.3;
+    this.vidro = material.clone(); this.vidro.onBeforeCompile = (s) => { material.onBeforeCompile(s); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'float fv = pow(1.0 - abs(dot(normalize(vViewPosition), normal)), 2.2); diffuseColor.a = mix(0.54, 0.97, fv);\n#include <opaque_fragment>'); }; this.vidro.customProgramCacheKey = () => 'vidro'; this.vidro.transparent = true; this.vidro.depthWrite = false; this.vidro.envMapIntensity = 1.47;
     this.rodas = new THREE.InstancedMesh(geometriaRoda(), material, MAX * 4);
     this.rodas.castShadow = true; this.rodas.frustumCulled = false; this.rodas.count = 0; cena.add(this.rodas);
     this.rodasL = new THREE.InstancedMesh(geometriaRoda(true), material, MAX * 4); this.rodasL.castShadow = true; this.rodasL.frustumCulled = false; this.rodasL.count = 0; cena.add(this.rodasL);

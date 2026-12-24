@@ -1,4 +1,5 @@
 // Comércio, campanha e serviços. O progresso durável é gravado junto com o saldo.
+import { passoServico,encerrarServico,alvoServico } from 'jogo/empregos.js';
 import * as T from 'three';
 import { lojas, alturaChao, empurrar } from 'jogo/mapa.js';
 import { distCarro } from 'jogo/veiculos.js';
@@ -27,7 +28,7 @@ export class VidaUrbana {
   constructor(m,cena,s={}) {
     this.m=m;this.etapa=Math.min(7,Math.max(0,s?.etapa|0));this.banco=Math.max(0,s?.banco|0);
     this.final=s?.final==='jornal'?'jornal':s?.final==='bairro'?'bairro':'';
-    this.entregas=Math.max(0,s?.entregas|0);this.energia=0;this.assalto=0;this.guiando=false;
+    this.corridas=Math.max(0,s?.corridas|0);this.consertos=Math.max(0,s?.consertos|0);this.entregas=Math.max(0,s?.entregas|0);this.energia=0;this.assalto=0;this.guiando=false;
     this.bloqueios=lojas.map((_,k)=>Math.min(180,Math.max(0,(s?.bloqueios?.[k]||0)-Date.now())/1000));
     this.anel=new T.Mesh(new T.TorusGeometry(27,1.15,8,64),new T.MeshBasicMaterial({color:0xffd125}));
     this.anel.visible=false;cena.add(this.anel);
@@ -39,7 +40,7 @@ export class VidaUrbana {
     this.acao.onpointerup=()=>{if(this.tocar && this.assalto<.38)this.usar=true;this.tocar=false;};
   }
   dados(){
-    return {etapa:this.etapa,banco:this.banco,final:this.final,entregas:this.entregas,
+    return {etapa:this.etapa,banco:this.banco,final:this.final,entregas:this.entregas,corridas:this.corridas,consertos:this.consertos,
       bloqueios:this.bloqueios.map(t=>t>0?Date.now()+t*1000:0)};
   }
   interior(){
@@ -52,6 +53,7 @@ export class VidaUrbana {
   }
   destino(){
     const j=this.m.jogador,c=j.carro;
+    if(this.trabalho?.tipo)return alvoServico(this.trabalho);
     if(this.trabalho)return rotaLoja(j,this.trabalho.loja,'Entrega · '+Math.ceil(this.trabalho.tempo)+' s · E no caixa');
     if(!this.guiando)return null;
     const moto=perto(j,'moto'),aviao=perto(j,'aviao');
@@ -123,7 +125,7 @@ export class VidaUrbana {
       }
     }
     if(j.estado==='fim'){
-      this.assalto=0;this.saque=0;this.trabalho=null;this.acao.hidden=true;this.anel.visible=this.sinal.visible=false;return;
+      this.assalto=0;this.saque=0;encerrarServico(this);this.acao.hidden=true;this.anel.visible=this.sinal.visible=false;return;
     }
     if(this.saque && this.interior()===this.roubada){m.policia.minimo(2,'Alarme ativo');m.policia.oculto=0;}
     if(this.saque&&!m.policia.estrelas){
@@ -131,7 +133,7 @@ export class VidaUrbana {
       this.saque=0;m.salva();
     }
     if(this.trabalho && (this.trabalho.tempo-=dt)<=0){
-      this.trabalho=null;m.hud.resultado(false,'Entrega expressa','O prazo acabou. Tente de novo no celular.');
+      encerrarServico(this,'O prazo acabou. Tente de novo no celular.');
     }
     this.anel.visible=this.guiando && this.etapa===3 && c?.tipo==='aviao';
     if(this.guiando){
@@ -143,12 +145,17 @@ export class VidaUrbana {
         this.avanca();m.policia.minimo(2,'Denúncia de Serpa');m.policia.oculto=0;
       }
     }
+    const servico=passoServico(m,dt);
     const alvo=this.destino();this.sinal.visible=!!alvo && d(j,alvo)<90 && !this.anel.visible && d(j,alvo)>2.5;
     if(this.sinal.visible){this.sinal.position.set(alvo.x,2.4+Math.sin(m.tempo*3)*.23,alvo.z);this.sinal.rotation.y=m.tempo*2;}
     const l=this.caixa(),k=lojas.indexOf(l);
     let dica='';
-    const usar=i.entra || this.usar;
-    if(l){
+    const usar=i.entra || this.usar, casa=m.moradia.perto();
+    if(casa && !this.saque){
+      this.assalto=0;
+      dica=(m.entrada.toque?'Toque':'E')+' · '+casa.nome+(m.moradia.tem(casa)?' · Minha casa':' · '+real(casa.preco));
+      if(usar){this.usar=false;i.entra=false;m.abrirCelular('casas');}
+    }else if(l){
       const ocupado=this.conversa(l)||this.trabalho?.loja===l;
       if(usar){this.usar=false;i.entra=false;if(!this.saque)this.interagir(l);}
       const espera=this.bloqueios[k];
@@ -179,6 +186,7 @@ export class VidaUrbana {
     
     if(this.saque && this.interior()===this.roubada)dica='Saia da loja · Alarme ativo';
     this.usar=false;
+    if(servico)dica=servico;
     this.acao.hidden=!dica;texto(this.acao,dica);
   }
 }

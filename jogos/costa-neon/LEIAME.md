@@ -2,6 +2,17 @@
 
 Protótipo jogável de mundo aberto em 3D, no navegador. Cidade litorânea fictícia (Baía Coral) ao pôr do sol, com neon, praia, trânsito, polícia e missões. Nome, mapa, carros, letreiros e músicas são originais.
 
+## Versão 4.0 · Baía Coral
+
+Abra o celular com **C**. A campanha Frequência 87 continua disponível. No modo livre, há três tipos de trabalho e quatro imóveis.
+
+- **Casas** mostra preços, rotas e um pedido de confirmação. A compra usa primeiro a carteira e depois o banco. Uma casa comprada pode ser escolhida como ponto de partida. Use **E** em casa para descansar ou trocar de roupa. A viagem rápida segue as regras do ônibus.
+- **Trabalho** oferece entregas, transporte de passageiros em veículo civil e socorro mecânico. No transporte, pare para o embarque e o desembarque. Para consertar, fique a pé junto ao veículo por quatro segundos. A polícia pode cancelar o serviço. Os contadores de trabalhos concluídos ficam no navegador.
+- **M** abre o mapa com doze missões. As seis novas são Reta do Farol, Copa dos Ipês, Último Trem, Relíquia do Cais, Plantão Coral e Rádio nos Bairros. Nas de apoio, pare por dois segundos em cada ponto verde.
+- A iluminação e os materiais continuam estilizados. A pintura dos veículos reflete uma versão simplificada dos prédios próximos. As sombras de contato e o nível de detalhe são ajustados para reduzir o custo gráfico.
+
+Para testar a compra e o salvamento, os trabalhos e as etapas das missões, rode `node testes/bairro.cjs`. Esse teste abrevia viagens. As rotas completas das missões novas são testadas pelo robô com `missoes5`, `missoes6` e `missoes7`. Use o mesmo navegador e origem para retomar um salvamento.
+
 ## Versão 3.0 · Frequência 87
 
 Baía Coral agora tem 70 quarteirões, a Vila do Trilho, o Jardim dos Ipês e o Aeroporto do Farol. As seis missões originais ficam disponíveis no modo livre.
@@ -57,7 +68,7 @@ No celular aparecem botões na tela, com o aparelho deitado.
 
 ## O que tem
 
-- **Missões:** 6, duas de cada tipo. Corrida por pontos (C), fuga da polícia (F) e entrega de carro sem bater (E). Entre no feixe de luz para começar.
+- **Missões:** 12, incluindo duas de apoio (A). Corrida por pontos (C), fuga da polícia (F) e entrega de carro sem bater (E). Entre no feixe de luz para começar.
 - **Dinheiro:** missões, drifts com mais de 0,9 s e saltos com mais de 0,75 s no ar. Fica salvo no navegador.
 - **Procurado:** bater em viatura, atropelar, derrubar objetos, roubar carro na frente da polícia e passar de 108 km/h perto dela. Fique 7 segundos fora da vista para começar a perder estrelas.
 - **Armas:** punhos, taco, pistola, submetralhadora e escopeta. Ficam espalhadas pela cidade, com munição, colete e curativo, e aparecem no minimapa. Um tiro ou uma briga à vista de alguém chama a polícia.
@@ -90,7 +101,7 @@ node ferramentas/montar.mjs
 Um robô joga pelas mesmas intenções do jogador. Precisa do Playwright com Chromium. Nas missões ele tem até três tentativas, porque o trânsito e a polícia mudam a cada partida; as derrotas aparecem no resultado. Para testar outra taxa de quadros, use `HZ=144` ou `HZ=40` antes do comando.
 
 ```bash
-for t in transito policia combate guardas npc missoes1 missoes2 missoes3 missoes4 bordas tela arquivo; do node testes/robo.cjs $t; done
+for t in transito policia combate guardas npc missoes1 missoes2 missoes3 missoes4 missoes5 missoes6 missoes7 bordas tela arquivo; do node testes/robo.cjs $t; done
 ```
 
 Para conferir também o mapa, os comandos, a largada, o salvamento e a navegação por toque no arquivo único, rode `node testes/navegacao.cjs` com Playwright e Chromium. A variável `CANAL=chrome` permite usar o Chrome instalado.
@@ -104,7 +115,3 @@ O teste `node testes/expansao.cjs` percorre a campanha e as 14 lojas. Usa atalho
 ## Licença de terceiros
 
 Three.js r160, licença MIT (`lib/THREE_LICENSE`).
-
-## Página privada
-
-O jogo também está em uma página privada do Claude: https://claude.ai/artifact/Q3WwdRcSYViETd28cRpxAt. Ela usa os arquivos separados (`index.html`, `estilo.css`, `src/` e `lib/`), e não o `COSTA-NEON.html`, porque a página bloqueia módulos em endereços `data:`.

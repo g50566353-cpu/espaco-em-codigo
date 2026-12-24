@@ -20,9 +20,9 @@ export function criarCeu(renderer, cena) {
       float s = dot(n, sol);
       if (n.y > 0.0) {
         vec2 u = n.xz / (n.y + 0.16);
-        float a = fb(u * vec2(1.5, 3.6) + vec2(t * 0.004, 0.0)), k = smoothstep(0.46, 0.74, a) * smoothstep(0.015, 0.12, n.y) * (1.0 - smoothstep(0.55, 0.95, n.y));
+        float a = fb(u * vec2(1.5, 3.6) + vec2(t * 0.004, 0.0)), k = smoothstep(0.42, 0.72, a) * smoothstep(0.015, 0.12, n.y) * (1.0 - smoothstep(0.55, 0.95, n.y));
         float borda = smoothstep(0.46, 0.60, a) - smoothstep(0.60, 0.80, a);
-        vec3 nuv = mix(vec3(0.50,0.17,0.42), vec3(1.0,0.50,0.38), pow(max(s,0.0), 1.5)) + vec3(1.0,0.55,0.35) * borda * (0.28 + 0.7 * pow(max(s,0.0), 4.0));
+        vec3 nuv = mix(vec3(0.58,0.54,0.63), vec3(1.0,0.70,0.49), pow(max(s,0.0), 1.5)) + vec3(1.0,0.55,0.35) * borda * (0.28 + 0.7 * pow(max(s,0.0), 4.0));
         c = mix(c, nuv, k * 0.72);
         vec2 e = floor(n.xz / (n.y + 0.4) * 130.0); float q = h2(e);
         c += vec3(0.9,0.85,1.0) * step(0.9965, q) * smoothstep(0.35, 0.8, n.y) * (1.0 - k) * 0.8;

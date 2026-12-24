@@ -12,9 +12,9 @@ const vec = (v) => `vec3(${v.x.toFixed(4)},${v.y.toFixed(4)},${v.z.toFixed(4)})`
 export const GLSL_CEU = /* glsl */`
 vec3 corCeu(vec3 d){
   float h = max(d.y, 0.0), s = max(dot(d, ${vec(SOL_CEU)}), 0.0);
-  vec3 c = mix(vec3(1.0,0.43,0.22), vec3(0.94,0.33,0.38), smoothstep(0.0,0.12,h));
-  c = mix(c, vec3(0.44,0.24,0.55), smoothstep(0.08,0.32,h));
-  c = mix(c, vec3(0.08,0.12,0.38), smoothstep(0.24,0.80,h));
+  vec3 c = mix(vec3(1.0,0.57,0.32), vec3(0.92,0.57,0.44), smoothstep(0.0,0.12,h));
+  c = mix(c, vec3(0.33,0.44,0.66), smoothstep(0.08,0.32,h));
+  c = mix(c, vec3(0.033,0.136,0.34), smoothstep(0.24,0.80,h));
   c += vec3(1.0,0.45,0.10) * pow(s, 6.0) * 0.34 * (1.0 - smoothstep(0.0,0.5,h));
   c += vec3(1.0,0.62,0.25) * pow(s, 160.0) * 0.8;
   return c;
@@ -63,8 +63,13 @@ export function materialAsfalto(map) {
         float A1 = texture2D(rd, vPw.xz*0.013).r, A2 = texture2D(rd, vPw.xz*0.047 + 0.3).r, A3 = texture2D(rd, vPw.xz*0.9).g;
         molhado = smoothstep(0.545, 0.64, A1*0.62 + A2*0.38); diffuseColor.rgb *= 0.74 + A2*0.30 + A3*0.26;
         float tr = abs(texture2D(rd, vPw.xz*0.034 + 0.7).r - 0.5); diffuseColor.rgb *= mix(0.45, 1.0, smoothstep(0.0, 0.0045 + fwidth(tr), tr));
-        diffuseColor.rgb *= 1.0 - molhado*0.55;`)
-      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(0.62 + A3*0.3, 0.07, molhado);')
+        vec2 eixo = abs(mod(vPw.xz+vec2(45.,0.),90.)-45.);
+        float via=mod(min(eixo.x,eixo.y),4.4);
+        float faixa=1.-smoothstep(.13,.58,abs(abs(via-2.2)-.8));
+        float borda=smoothstep(8.8,10.1,min(eixo.x,eixo.y));
+        diffuseColor.rgb *= (1.-faixa*(.11+.13*A2))*(1.-.43*borda)*(1.-molhado*.47);
+        diffuseColor.rgb += vec3(.024,.021,.017)*A3*borda;`)
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(0.53 + A3*0.29, 0.118, molhado);')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + RELEVO('0.8', '(1.5 * (1.0 - molhado))'));
   };
   m.customProgramCacheKey = () => 'asfalto'; return m;

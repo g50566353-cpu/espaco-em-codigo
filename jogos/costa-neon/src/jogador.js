@@ -17,7 +17,7 @@ export class Jogador {
 
   carroPerto() {
     let melhor = null, md = 2.6;
-    for (const c of this.m.frota.lista) { if (c.y>this.p.y+2.5 || c.destruido || c.vida <= 0) continue; const d = distCarro(c, this.p.x, this.p.z); if (d < md) { md = d; melhor = c; } }
+    for (const c of this.m.frota.lista) { if (c.emReparo || c.y>this.p.y+2.5 || c.destruido || c.vida <= 0) continue; const d = distCarro(c, this.p.x, this.p.z); if (d < md) { md = d; melhor = c; } }
     return melhor;
   }
   entrar(c) {

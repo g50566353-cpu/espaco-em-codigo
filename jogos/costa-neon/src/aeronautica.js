@@ -1,3 +1,4 @@
+import { casas } from 'jogo/imoveis.js';
 import { V } from 'jogo/malha.js';
 import { limitar, amortece, difAng } from 'jogo/base.js';
 import { perto, alturaChao, LIM, lojas } from 'jogo/mapa.js';
@@ -95,7 +96,7 @@ export function voar(frota,c,k,dt) {
   c.arfa+=(Math.atan2(c.vy,Math.max(24,v))*.68-c.arfa)*amortece(4,dt);
   c.incl+=((c.noAr?-c.w*.54:0)-c.incl)*amortece(4,dt);
   // Testa o nariz, fuselagem e pontas das asas contra prédios e obstáculos.
-  let impacto=c.y<5.6 && lojas.some(l=>Math.abs(l.x-c.x)<8 && Math.abs(l.z-c.z)<8);
+  let impacto=c.y<7 && casas.some(l=>Math.abs(l.x-c.x)<9 && Math.abs(l.z-c.z)<8) || c.y<5.6 && lojas.some(l=>Math.abs(l.x-c.x)<8 && Math.abs(l.z-c.z)<8);
   for (const [l,f] of [[0,3.2],[0,0],[-5.7,.2],[5.7,.2],[-3,.2],[3,.2]]){
     const x=c.x+l*q+f*s,z=c.z-l*s+f*q;
     perto(x,z,.76,b=>{if(c.y+.25<b.alt && x>b.x0-.7&&x<b.x1+.7&&z>b.z0-.7&&z<b.z1+.7)impacto=true;});

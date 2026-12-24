@@ -37,10 +37,10 @@ export class Pos {
         float o = mix(1.0, texture2D(ao,u).r, fao); c *= mix(vec3(o*o, o*sqrt(o), o*1.0), vec3(1.0), smoothstep(0.9, 2.5, max(c.r,c.g)));
         c += texture2D(rs,u).rgb*frs;
         c += (texture2D(b1,u).rgb*0.55+texture2D(b2,u).rgb*0.75)*forca;
-        c = aces(c*0.78);
-        float y = dot(c, vec3(0.3,0.59,0.11)); c = mix(vec3(y), c, 1.10);
+        c = aces(c*0.74);
+        float y = dot(c, vec3(0.3,0.59,0.11)); c = mix(vec3(y), c, 1.015);
         c = mix(c*vec3(0.94,1.0,1.08)+vec3(0.0,0.004,0.014), c*vec3(1.05,1.0,0.94), smoothstep(0.08,0.65,y));   // sombra fria, luz quente
-        c *= 1.0 - l*0.62; c = mix(c, vec3(0.75,0.02,0.08), dano*smoothstep(0.08,0.5,l)*0.75);
+        c *= 1.0 - l*0.48; c = mix(c, vec3(0.75,0.02,0.08), dano*smoothstep(0.08,0.5,l)*0.75);
         c = mix(vec3(dot(c,vec3(0.33))), c, 1.0-pb);
         c = mix(c*12.92, 1.055*pow(max(c,0.0),vec3(0.41666))-0.055, step(0.0031308,c));
         gl_FragColor = vec4(c,1.0); }`, { m: { value: null }, b1: { value: null }, b2: { value: null }, forca: { value: 0.9 }, nitro: { value: 0 }, dano: { value: 0 }, pb: { value: 0 }, ao: { value: null }, rs: { value: null }, fao: { value: 0 }, frs: { value: 0 }, px: { value: new THREE.Vector2() } });
@@ -73,7 +73,7 @@ export class Pos {
       bl(this.a, this.c, 1.4, 0); bl(this.c, this.d, 0, 1); bl(this.d, this.c, 1.6, 0); bl(this.c, this.d, 0, 1.6);
     }
     u.m.value = this.alvo.texture; u.b1.value = this.a.texture; u.b2.value = this.d.texture;
-    u.forca.value = this.brilho ? 0.9 : 0; u.nitro.value = this.nitro; u.dano.value = this.dano; u.pb.value = this.pb;
+    u.forca.value = this.brilho ? 0.58 : 0; u.nitro.value = this.nitro; u.dano.value = this.dano; u.pb.value = this.pb;
     this.passa(this.fim, null);
   }
 }

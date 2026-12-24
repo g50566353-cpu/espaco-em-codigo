@@ -21,7 +21,7 @@ export const CORES = {
   esportivo: [0xff2a5f, 0xffd21a, 0x12d8e8, 0xff6a13, 0x7b2bff], conversivel: [0xff7eb6, 0x35d0c0, 0xfff1dc, 0xff4d4d],
   picape: [0xb4392f, 0x2f6fae, 0xe8e0d6, 0x3b5a45], van: [0xf6a35c, 0x58b9c9, 0xe86a92],
 };
-const PINT = [0.2, 0.42, 0], PRETO = [0.7, 0.1, 0], FENDA = [0.95, 0, 0], CROMO = [0.12, 0.95, 0], LISO = [0.25, 0.3, 0], TEC = [0.85, 0, 0], BX = { baixo: true };
+const PINT = [0.148, 0.52, 0], PRETO = [0.7, 0.1, 0], FENDA = [0.95, 0, 0], CROMO = [0.12, 0.95, 0], LISO = [0.25, 0.3, 0], TEC = [0.85, 0, 0], BX = { baixo: true };
 
 /** Interpola uma lista [z, v…] com curva suave (Catmull-Rom sem passar do ponto). */
 function perfil(P, z) {
@@ -101,10 +101,19 @@ function interior(m, { y, yb, z, larg = 0.36, tras = true, couro = 0x3b2f42, pai
 /** Farol com refletor, lanterna, para-choques, placa, maçanetas, retrovisores e escapes. */
 function farol(m, x, y, z, l, h, giro = 0) { if (leve) { m.em(x, y, z, giro).caixa(0, -h / 2, 0, l, h, 0.08, 0xfff2d4, [0.3, 0, 2.2], BX); m.solta(); return; } m.em(x, y, z, giro); m.caixa(0, -h / 2 - 0.02, -0.06, l + 0.04, h + 0.04, 0.12, 0x0f0d14, LISO, BX); const n = l > 0.34 ? 2 : 1; for (let k = 0; k < n; k++) { const q = n === 1 ? 0 : (k - 0.5) * l * 0.5; m.em(x + Math.cos(giro) * q, y, z - Math.sin(giro) * q, giro, Math.PI / 2).cilindro(0, 0.045, 0, h * 0.4, h * 0.44, 0.03, 0xd8d4e4, CROMO, 12); m.cilindro(0, 0.066, 0, h * 0.27, h * 0.27, 0.014, 0xfff2d4, [0.2, 0, 2.6], 10); } m.em(x, y, z, giro).caixa(0, h / 2 - 0.012, 0.045, l * 0.96, 0.016, 0.03, 0xfff6e8, [0.3, 0, 1.6], BX); m.solta(); }
 function lanterna(m, x, y, z, l, h, giro = 0) { if (leve) { m.em(x, y, z, giro).caixa(0, -h / 2, -0.04, l, h, 0.08, 0xff2030, [0.3, 0, 1.3], BX); m.solta(); return; } m.em(x, y, z, giro).caixa(0, -h / 2 - 0.015, -0.03, l + 0.03, h + 0.03, 0.08, 0x18060c, LISO, BX); m.caixa(0, -h / 2, -0.05, l, h, 0.1, 0x8a0c18, [0.15, 0, 0.35], BX); m.caixa(0, h * 0.18, -0.075, l * 0.94, h * 0.16, 0.06, 0xff2a38, [0.3, 0, 1.9], BX); m.caixa(0, -h * 0.3, -0.075, l * 0.94, h * 0.12, 0.06, 0xff2a38, [0.3, 0, 1.5], BX); m.solta(); }
-function placa(m, y, z, s) { m.em(0, y, z, s > 0 ? 0 : Math.PI).caixa(0, -0.07, 0, 0.48, 0.15, 0.02, 0xf4f0ea, [0.5, 0, 0.06], BX); m.caixa(0, 0.045, 0.004, 0.48, 0.034, 0.02, 0x2a58c8, [0.5, 0, 0.1], BX); for (let k = 0; k < 7; k++) m.caixa(-0.18 + k * 0.06, -0.05, 0.006, 0.032, 0.07, 0.018, 0x1c1a26, PRETO, BX); m.solta(); }
+function placa(m, y, z, s) { m.em(0, y, z, s > 0 ? 0 : Math.PI).caixa(0, -0.07, 0, 0.48, 0.15, 0.02, 0xf4f0ea, [0.5, 0, 0.06], BX); m.caixa(0, 0.045, 0.004, 0.48, 0.034, 0.02, 0x2a58c8, [0.5, 0, 0.1], BX); const letras=['111100100100111','101111111111101','111001111001111','111101101101111','111101111101111','111001010010010'];
+  for(let i=0;i<letras.length;i++)for(let j=0;j<15;j++)if(letras[i][j]==='1')
+    m.caixa(-.18+i*.065+(j%3)*.013+(i>1?.01:0),.012-Math.floor(j/3)*.016,.012,.013,.016,.004,0x192232,PRETO,BX); m.solta(); }
 function acessorios(m, e, P, cor, { espelho = [0.62, 0.98], macanetas = [], ym = 0.74, zf, zt, escapes = 2, choque = 0.3, grade = null, yp = [0.4, 0.56], faixa = [-0.13, -0.05, 0.08], corChoque = cor }) {
   if (leve) { for (const [z, s] of [[zf, 1], [zt, -1]]) m.caixa(0, choque - 0.09, z, e.W * 0.78, 0.15, 0.12, 0x16131c, PRETO, BX); m.caixa(0, yp[1] - 0.07, zt - 0.05, 0.48, 0.15, 0.02, 0xf4f0ea, [0.5, 0, 0.06], BX); return; }
   const wEm = (z) => perfil(P, z)[0];
+  for(const lado of [-1,1]){
+    const x=lado*(wEm(0)-.024);
+    m.caixa(x,.181,0,.063,.078,e.eixo*1.42,0x23202b,PRETO,BX);
+    m.caixa(x,.254,0,.068,.015,e.eixo*1.39,0xa9a7a9,CROMO,BX);
+    m.caixa(lado*e.W*.321,choque+.045,zt-.067,.22,.034,.044,0xab2029,[.34,.06,.56],BX);
+    m.caixa(lado*e.W*.285,choque+.041,zf+.056,.18,.037,.042,0xffdfae,[.12,.02,1.35],BX);
+  }
   for (const s of [1, -1]) {
     const x = s * (wEm(espelho[0]) + 0.02); m.tubo(V(x - s * 0.1, espelho[1] - 0.05, espelho[0]), V(x + s * 0.06, espelho[1] + 0.0, espelho[0] - 0.03), 0.018, 0.022, 0x14121a, PRETO, 6); m.bola(x + s * 0.13, espelho[1] + 0.035, espelho[0] - 0.02, 0.105, 0.075, 0.07, cor, PINT, 10, 6); m.caixa(x + s * 0.13, espelho[1] - 0.015, espelho[0] - 0.085, 0.16, 0.1, 0.012, 0xb8c4d8, [0.03, 1, 0], BX);
     for (const z of macanetas) { m.caixa(s * (wEm(z) - 0.004), ym, z, 0.03, 0.028, 0.17, 0xc8c6d2, CROMO, BX); m.caixa(s * (wEm(z) - 0.012), ym - 0.02, z, 0.02, 0.06, 0.2, 0x100e15, FENDA, BX); }

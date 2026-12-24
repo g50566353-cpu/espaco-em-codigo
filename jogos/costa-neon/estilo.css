@@ -207,3 +207,17 @@ body:not([data-estado=jogo]) :is(#abrirCel,#acao){display:none}
 @media(max-width:720px){#acao{font-size:13px;bottom:28%;max-width:65vw}#abrirCel{font-size:13px}}
 @media(max-height:480px){.aparelho{width:min(96vw,490px);padding:6px 11px}#celular header{margin:1px;font-size:17px}#apps{gap:7px}#apps .icones{grid-template-columns:repeat(5,1fr);gap:2px}#apps .icones button{font-size:11px;padding:2px}#apps svg{width:33px;height:33px;padding:6px;border-radius:10px}#apps .chamada{padding:8px;gap:1px}#apps .chamada strong{font-size:19px}#apps .chamada span{font-size:12px}}
 
+
+@media(min-height:481px){
+#apps .icones{grid-template-columns:repeat(3,1fr);gap:3px}
+#apps .chamada{padding:12px;gap:3px}
+#apps .icones button{font-size:12px;padding:3px}
+#apps .icones svg{width:42px;height:42px;padding:9px}
+#apps [data-app=mapa]{grid-column:span 3;display:flex;justify-content:center;background:#ffffff0b}
+#apps [data-app=mapa] svg{width:30px;height:30px;padding:5px;border-radius:8px}
+}
+#apps button.principal{color:#102330}
+#apps button.principal:hover{background:#99ffe5}
+.escala{white-space:nowrap}
+#apps .chamada{text-align:left}
+#apps button{flex-shrink:0}

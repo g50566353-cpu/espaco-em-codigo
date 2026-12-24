@@ -1,5 +1,5 @@
 // Robô de teste: joga pelas mesmas intenções do jogador, sem desenhar.
-// Uso: node testes/robo.cjs <parte>   partes: transito, policia, combate, guardas, npc, missoes1 a missoes4, bordas, tela, arquivo
+// Uso: node testes/robo.cjs <parte>   partes: transito, policia, combate, guardas, npc, missoes1 a missoes7, bordas, tela, arquivo
 const { chromium } = require('playwright'), path = require('path'), http = require('http'), fs = require('fs');
 const RAIZ = path.join(__dirname, '..'), parte = process.argv[2] || 'transito', res = [];
 const ok = (n, v, x = '') => { res.push(!!v); console.log(`${v ? 'ok   ' : 'FALHA'} ${n} ${x}`); };
@@ -136,14 +136,18 @@ const AJUDA = () => {
     console.log(JSON.stringify(r)); ok('rotina variada: atravessam, conversam e sentam', r.vida.cruza >= 3 && r.vida.conversa >= 3 && r.vida.senta >= 1, JSON.stringify(r.vida)); ok('esperam na calçada', r.naRua < 0.03, (r.naRua * 100).toFixed(1) + '% na rua'); ok('atravessar não vira acidente', r.atropelos <= 1, r.atropelos); ok('tiro assusta', r.reagiu >= 13 && r.longe >= 11, `${r.reagiu}/16 reagem, ${r.longe}/16 se afastam`); ok('reações diferentes', r.estados.length >= 2, r.estados.join(', ')); ok('mãos para cima', r.rende >= 1 && r.mao > 0.8); ok('valente revida, medroso foge', r.valente[1] < 100 && r.medroso[2] > 15, JSON.stringify([r.valente, r.medroso])); ok('testemunha chama a polícia', r.liga[1] >= 1, r.liga); ok('dá para impedir a ligação', r.impede[0] > 0 && r.impede[1] === 0, r.impede); ok('sem testemunha, sem estrela', r.semTestemunha === 0); ok('pedestre desvia do carro', r.desvia >= 10, r.desvia + '/12'); ok('motoristas se assustam', r.panico[1] > 0 && r.panico[0] === r.panico[1], r.panico.join(' de ')); ok('motorista irado desce e briga', r.irado[0] === 'largado' && r.irado[2], r.irado); ok('sem NaN', !r.nan);
   }
   if (parte.startsWith('missoes')) {
-    const q = { missoes1: ['c1', 'e1'], missoes2: ['c2', 'f2'], missoes3: ['f1', 'e2'], missoes4: [] }[parte], p = await abre(); await pronto(p);
+    const q = { missoes1: ['c1', 'e1'], missoes2: ['c2', 'f2'], missoes3: ['f1', 'e2'], missoes4: [], missoes5: ['c3','c4'], missoes6: ['e3','f3'], missoes7: ['a1','a2'] }[parte], p = await abre(); await pronto(p);
     for (const id of q) {
       // A polícia e o trânsito têm sorte no meio: o robô tem até 3 tentativas, e cada derrota fica escrita.
       let r; const falhas = []; for (let vez = 1; vez <= 3; vez++) { r = await p.evaluate(async (id) => { const { MISSOES } = await import('jogo/missoes.js'); const m = __jogo.m, M = m.missoes, q = MISSOES.find((k) => k.id === id); ruim.length = 0; if (m.jogador.estado === 'fim') __jogo.passo(60 * 5); M.pausa = 0; m.policia.soltaTodos(); m.jogador.vida = 100; const g0 = m.jogador.dinheiro;
         if (q.tipo === 'entrega') { if (m.jogador.carro) m.jogador.sair(true); Object.assign(m.jogador.p, { x: q.x, z: q.z }); M.saiu = true; __jogo.passo(3); const c = M.ativa?.a || M.ativa?.carro; if (!c) return { erro: 'não começou' }; Object.assign(m.jogador.p, { x: c.x + 1.7, z: c.z }); m.jogador.trocou = 0; __jogo.passo(1, { entra: true }); __jogo.passo(40); if (m.jogador.carro !== c) return { erro: 'não entrou no carro' }; }
         else { poe('esportivo', q.x, q.z + (q.id === 'c1' ? 9 : 0), Math.PI); M.saiu = true; __jogo.passo(2); if (!M.ativa) for (let k = 0; k < 300 && !M.ativa; k++) __jogo.passo(1, guia(q, 0.4)); }
         if (!M.ativa) return { erro: 'não começou' }; const lim = M.ativa.limite; let t = 0; m.hud.resultado = (ok, n, txt, v) => { window.R = { ok, txt, v, pol: Math.round(m.policia.perto), em: [m.jogador.x, m.jogador.z].map(Math.round), carro: m.jogador.carro?.vida | 0 }; }; window.R = null;
-        while (M.ativa && t < 60 * 250) { const d = M.destino(); let i = guia(d, { entrega: 0.62, corrida: 1, fuga: 1.35 }[q.tipo]); if (q.tipo === 'entrega' && Math.hypot(d.x - m.jogador.x, d.z - m.jogador.z) < 16) i.y = m.jogador.carro?.vf > 5 ? -1 : 0.4; __jogo.passo(1, i); vigia(); t++; }
+        while (M.ativa && t < 60 * 250) { const d = M.destino(); let i = guia(d, { entrega: 0.62, corrida: 1, fuga: 1.35, apoio:0.65 }[q.tipo]); if(q.tipo==='apoio' && m.jogador.carro){
+          const v=Math.abs(m.jogador.carro.vf),resta=Math.hypot(d.x-m.jogador.x,d.z-m.jogador.z);
+          if(resta<5)i={freioMao:true,y:v>1?-1:0};else if(resta<5+v*v/40)i.y=-1;
+        }
+        if (q.tipo === 'entrega' && Math.hypot(d.x - m.jogador.x, d.z - m.jogador.z) < 16) i.y = m.jogador.carro?.vf > 5 ? -1 : 0.4; __jogo.passo(1, i); vigia(); t++; }
         return { ...window.R, lim, t: +(t / 60).toFixed(1), ganho: m.jogador.dinheiro - g0, ruim: ruim.slice(0, 3), vida: m.jogador.vida | 0 }; }, id); if (r.ok || r.ruim?.length) break; falhas.push(r.erro || r.txt); }
       console.log(id, JSON.stringify(r)); ok(`${id} dá para vencer`, r.ok, (r.erro || r.txt) + (falhas.length ? ` (antes perdeu: ${falhas.join('; ')})` : '')); ok(`${id} sem atravessar nada`, r.ruim?.length === 0, r.ruim);
     }
@@ -175,7 +179,7 @@ const AJUDA = () => {
       let s = 7; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647); o.batidas = 0; for (let k = 0; k < 26; k++) { const v = k % 2 ? [window.mapa.X[(rnd() * 7) | 0] + 3, -300 + rnd() * 600] : [-260 + rnd() * 520, window.mapa.Z[(rnd() * 8) | 0] + 3]; bate(v[0], v[1], rnd() * 6.28, 260); o.batidas++; }
       o.mar = bate(300, 60, Math.PI / 2, 500); o.fimSul = bate(320, 290, 0, 300); m.policia.soltaTodos();
       // Entrar e sair de todo tipo de carro, e sair colado na parede.
-      o.troca = 0; for (const t of ['sedan', 'taxi', 'policia', 'esportivo', 'conversivel', 'picape', 'van', 'moto', 'aviao']) { const c = poe(t, -180 - 6, 20, 0); if (J.carro === c && J.estado === 'carro') o.troca++; __jogo.passo(20); __jogo.passo(1, { entra: true }); if (J.estado === 'pe') o.troca++; __jogo.passo(40); vigia(); }
+      o.falhasTroca=[]; o.troca = 0; for (const t of ['sedan', 'taxi', 'policia', 'esportivo', 'conversivel', 'picape', 'van', 'moto', 'aviao']) { const c = poe(t, -180 - 6, 20, 0); if (J.carro === c && J.estado === 'carro') o.troca++;else o.falhasTroca.push(['entrada',t,J.estado,J.x,J.z,J.p.y,__jogo.estado(),m.policia.estrelas]); __jogo.passo(20); __jogo.passo(1, { entra: true }); if (J.estado === 'pe') o.troca++;else o.falhasTroca.push(['saída',t,J.estado,J.x,J.z,__jogo.estado(),m.policia.estrelas]); __jogo.passo(40); vigia(); }
       const { predios } = window.mapa, pr = predios.find((q) => !q.semColisor && q.tipo === 'medio'); poe('sedan', pr.x + pr.lx / 2 + 1.05, pr.z, 0); J.sair(true); __jogo.passo(5); vigia();
       // Carro colado atrás, de vários lados: a câmera não pode ficar dentro da lataria.
       const naLata = () => { const K = m.camera.cam.position; return m.frota.lista.some((q) => { const S = Math.sin(q.a), Q = Math.cos(q.a), dx = K.x - q.x, dz = K.z - q.z; return Math.abs(dx * S + dz * Q) < q.e.L / 2 && Math.abs(-dx * Q + dz * S) < q.e.W / 2 && K.y < q.y + q.e.H; }); };

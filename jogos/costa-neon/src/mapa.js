@@ -1,6 +1,7 @@
 // Mapa da Baía Coral em dados puros: ruas, prédios, colisores, chão, visão e rotas.
 // Física, câmera, polícia, minimapa e malhas leem daqui, então nunca discordam.
 // Eixos: +x é leste (praia e mar), +z é sul. Frente de quem tem ângulo a = (sen a, cos a).
+import { casas, planta } from 'jogo/imoveis.js';
 import { semente, limitar } from 'jogo/base.js';
 
 export const PASSO = 90;            // distância entre eixos de ruas
@@ -58,7 +59,7 @@ export function perto(x, z, raio, fn) {
   const a = limitar(Math.floor((x - raio - GX0) / CEL), 0, GN - 1), b = limitar(Math.floor((x + raio - GX0) / CEL), 0, GN - 1);
   const d = limitar(Math.floor((z - raio - GZ0) / CEL), 0, GN - 1), e = limitar(Math.floor((z + raio - GZ0) / CEL), 0, GN - 1);
   for (let i = a; i <= b; i++) for (let j = d; j <= e; j++) for (const c of grade[j * GN + i]) {
-    if (c.marca === marca) continue;
+    if (c.aberto || c.marca === marca) continue;
     c.marca = marca;
     fn(c);
   }
@@ -163,10 +164,16 @@ export const naVia = (x, z) => {
 /** Pontos do caminho por ruas entre dois lugares, incluindo o destino real. */
 export function rota(x0, z0, x1, z1) {
   // O pátio acessa a malha urbana por avenidas abertas entre os hangares.
+  if((x0<-640||x1<-640)&&Math.max(x0,x1)<=-621&&ve(x0,z0,x1,z1))
+    return [{x:x0,z:z0},{x:x1,z:z1}];
   if(x0 < -640 && x1>=-640)return rota(x1,z1,x0,z0).reverse();
   if(x1 < -640){
     const z=maisPerto([-315,-135,135,315],z1);
-    if(x0>=-640)return [...rota(x0,z0,-630,z),{x:Math.min(-735,x1),z},{x:Math.min(-735,x1),z:z1},{x:x1,z:z1}];
+    if(x0>=-640){
+      const entrada=rota(x0,z0,-630,z);
+      if(ve(-630,z,x1,z1))return [...entrada,{x:x1,z:z1}];
+      return [...entrada,{x:-735,z},{x:-735,z:z1},{x:x1,z:z1}];
+    }
     if(ve(x0,z0,x1,z1))return [{x:x1,z:z1}];
     const zA=maisPerto([-315,-135,135,315],z0);
     return [{x:x0,z:zA},{x:-735,z:zA},{x:-735,z},{x:x1,z},{x:x1,z:z1}];
@@ -255,8 +262,10 @@ function quadra(tipo,i,j) {
   } else if (tipo === 'M') {
     for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
       const lx = r.entre(22, 27), lz = r.entre(22, 27);
-      const p = predio(cx + a * (M - lx / 2), cz + b * (M - lz / 2), lx, lz, r.entre(13, 36), 'medio');
+      const casa=casas.find(c=>c.cx===cx&&c.cz===cz&&a===1&&b===1);
+      const p = predio(cx + a * (M - lx / 2), cz + b * (M - lz / 2), lx, lz, r.entre(13, 36), 'medio',casa?{semColisor:true}:{});
       if (r() < 0.6) comPlaca(p, a > 0 ? 1 : 3);
+      if(casa){predios.pop();planta(casa,solido);}
     }
   } else if (tipo === 'A') {
     for (const a of [-1, 1]) for (const b of [-1, 0, 1]) {
@@ -343,6 +352,7 @@ for (let i = 0; i < VIAS.length; i++) for (let j = 0; j < 8; j++) for (const d o
   if (VIAS[i - d] !== undefined) semaforos.push({ x: VIAS[i] - d * 11.2, z: Z[j] + d * 11, ang: d > 0 ? Math.PI / 2 : -Math.PI / 2, eixo: 'x' });
 }
 for (const s of semaforos) solido(s.x, s.z, 0.3, 0.3, 6, true);
+for(const x of [-630,-450,-270,90,270])for(let z=-300;z<310;z+=45)solido(x-12.7,z,.31,.31,8.8,true);
 // Obra na pista: cones para atropelar.
 for (const [x, z] of [[X[1] + 45, Z[2] + 6.4], [X[4] + 45, Z[5] - 6.4], [X[3] - 6.4, Z[4] + 45]]) {
   enfeites.push({ tipo: 'obra', x, z });

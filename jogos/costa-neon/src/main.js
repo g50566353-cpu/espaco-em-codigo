@@ -1,7 +1,10 @@
 // Ponto de entrada: monta o mundo, roda a simulação separada do desenho e cuida de menu e pausa.
 import * as THREE from 'three';
+import { cliente, encerrarServico } from 'jogo/empregos.js';
+import { Moradia } from 'jogo/imoveis.js';
 import { VidaUrbana } from 'jogo/vida_urbana.js';
 import { celular } from 'jogo/celular.js';
+import { reflexos, contatos, viasDetalhadas } from 'jogo/realce.js';
 import { construirComercio } from 'jogo/comercio.js';
 import { criarCidade, vento } from 'jogo/cidade.js';
 import { criarCeu, criarMar } from 'jogo/ceu_mar.js';
@@ -39,18 +42,20 @@ const cena = new THREE.Scene(); cena.fog = new THREE.FogExp2(0xffffff, 0.0021);
 const cam3 = new THREE.PerspectiveCamera(62, 1, 0.25, 1500);
 const ceu = criarCeu(renderer, cena), mar = criarMar(cena), cidade = criarCidade(cena), geral = materialGeral();
 construirComercio(cena,geral);
-const sol = new THREE.DirectionalLight(0xffa466, 3.5); sol.castShadow = true;
+const sonda=reflexos(renderer),sombraLocal=contatos(cena),vias=viasDetalhadas(cena);
+const sol = new THREE.DirectionalLight(0xffc38c, 3.28); sol.castShadow = true;
 sol.shadow.mapSize.set(2048, 2048); sol.shadow.bias = -0.0005; sol.shadow.normalBias = 0.05;
 Object.assign(sol.shadow.camera, { left: -75, right: 75, top: 75, bottom: -75, near: 1, far: 420 });
-cena.add(sol, sol.target, new THREE.HemisphereLight(0x9db0ff, 0xd99080, 0.95));
+cena.add(sol, sol.target, new THREE.HemisphereLight(0xb2ccff, 0xe1b199, 1.06));
 const giro = [new THREE.PointLight(0x2f6bff, 0, 26, 1.6), new THREE.PointLight(0xff2a3c, 0, 26, 1.6)]; cena.add(...giro);
+const ambiente=new THREE.PointLight(0xffdaac,0,11,1.6);cena.add(ambiente);
 const pos = new Pos(renderer); pos.sol.copy(SOL_CEU);
 
 // ---------- mundo ----------
 const m = { tempo: 0, foco: { x: 0, z: 0 }, som: new Som() };
 m.camera = new Camera(cam3);
 m.efeitos = new Efeitos(cena, geral); m.pessoas = new Pessoas(cena, geral); m.pessoas.m = m;
-m.frota = new Frota(cena, geral, {
+m.frota = new Frota(cena, sonda.material, {
   batida(c, f, x, z, o) {
     const eu = m.jogador?.carro, J = c === eu || o === eu; if (dist(x - m.foco.x, z - m.foco.z) < 90) { m.efeitos.faiscas(x, c.y + 0.5, z, Math.min(16, 3 + (f | 0)), c.vx, c.vz); m.som.batida(f, x, z); }
     if (!J || !eu) return;
@@ -70,7 +75,7 @@ m.missoes = new Missoes(cena, m); m.hud = new Hud(m);
 m.jogador.guarda(guardado.armas); m.jogador.dinheiro = Math.max(0, Number(guardado.dinheiro) || 0); Object.assign(m.missoes.feitas, guardado.feitas); if (guardado.radio >= 0) m.som.estacao = guardado.radio | 0;
 m.ganha = (v) => { m.jogador.dinheiro += v; m.som.dinheiro(); };
 m.missoes.restauraRecordes(guardado.recordes);
-m.salva = () => { try { localStorage.setItem(CHAVE, JSON.stringify({ dinheiro: m.jogador.dinheiro, feitas: m.missoes.feitas, recordes: m.missoes.recordes, radio: m.som.estacao, armas: m.jogador.armas, cidade:m.vidaUrbana?.dados() })); } catch { /* modo privado */ } };
+m.salva = () => { try { localStorage.setItem(CHAVE, JSON.stringify({ dinheiro: m.jogador.dinheiro, feitas: m.missoes.feitas, recordes: m.missoes.recordes, radio: m.som.estacao, armas: m.jogador.armas, cidade:m.vidaUrbana?.dados(),moradia:m.moradia?.dados() })); } catch { /* modo privado */ } };
 m.armado = () => m.jogador.estado === 'pe' && m.jogador.arma !== 'punhos';
 /** Barulho ou briga: avisa quem está perto, a pé ou dirigindo. */
 m.alerta = (x, z, R, tipo, quem) => { m.pedestres.alerta(x, z, R, tipo, quem); if (tipo !== 'briga') for (const c of m.frota.lista) if (c.papel === 'transito' && dist(c.x - x, c.z - z) < R * 0.6) m.transito.panico(c, x, z); };
@@ -84,6 +89,7 @@ m.frota.criar('esportivo', X[6] + VAGA, -4, Math.PI, 'parado', 0xff2a5f);
 // Saída junto à porta do Brisa, com a Volta da Orla à frente.
 m.frota.criar('conversivel', X[6] + 8.3, 60.3, Math.PI - 0.24, 'parado', 0x35d0c0);
 m.vidaUrbana=new VidaUrbana(m,cena,guardado.cidade);
+m.moradia=new Moradia(m,cena,geral,guardado.moradia);
 m.nav = new Navegacao(m);
 for (const [tipo,x,z,a,cor] of [
   ['moto',284,67,Math.PI,0xff5532], ['moto',-373,72,0,0x00dfbc],
@@ -137,6 +143,9 @@ function efeitosCarro(c, v, dt) {
 
 // ---------- desenho ----------
 function desenha() {
+  const casa=m.moradia.dentro();
+  ambiente.intensity=casa?24:0;
+  if(casa)ambiente.position.set(casa.x,3.93,casa.z);
   const t = m.tempo, L = m.efeitos.luz; ceu(t); mar(t); vento(t); cidade.sinais(sinal(t, 'z'), sinal(t, 'x'));
   let vtr = null, vd = 70;
   for (const c of m.frota.lista) {
@@ -156,11 +165,14 @@ function desenha() {
   m.frota.desenha(cam3.position.x, cam3.position.z); m.pessoas.desenha({ x: cam3.position.x, z: cam3.position.z, a: m.camera.a }, ocupantes()); m.combate.desenha(t); m.efeitos.desenha(m.foco);
   const c = m.jogador.carro; pos.nitro += ((c?.usandoNitro ? 1 : 0) - pos.nitro) * 0.12; pos.dano = Math.max(m.jogador.dor || 0, m.jogador.vida < 28 && estado === 'jogo' ? 0.3 + 0.12 * Math.sin(t * 6) : 0); pos.pb += ((m.jogador.estado === 'fim' ? 0.85 : 0) - pos.pb) * 0.05;
   const N = NIVEIS[nivel]; cidade.perto(cam3.position.x, cam3.position.z, N.fino, N.ao ? 85 : 0);
-  renderer.info.reset(); pos.desenha(cena, cam3);
+  renderer.info.reset(); vias(cam3.position);sombraLocal(m);
+  sonda.atualiza(c||m.jogador.p,t,nivel>2);
+  pos.desenha(cena, cam3);
 }
 /** Quem dirige aparece atrás do vidro nos carros próximos. Só desenho: não entra na simulação. */
 function ocupantes() {
   const l = [], K = cam3.position;
+  const passageiro=cliente(m.vidaUrbana.trabalho);if(passageiro)l.push(passageiro);
   for (const c of m.frota.lista) {
     if (c.motorista !== 'npc' || c.leve || dist(c.x - K.x, c.z - K.z) > 36) continue; const [ax, ay, az, esc] = c.e.assento, S = Math.sin(c.a), Q = Math.cos(c.a), pol = c.tipo === 'policia';
     for (const s of pol && !c.dentro ? [1, -1] : [1]) { const k = s > 0 ? 'moto' : 'carona', o = (c[k] ||= { v: pol ? visualPolicial() : visual(), vel: 0, fase: 0, chao: true, visivel: true, sentado: 1, banco: s < 0, esc, dentro: true }); o.a = c.a; o.x = c.x + Q * ax * s + S * az; o.z = c.z - S * ax * s + Q * az; o.y = c.y + ay; o.olhaX = s > 0 ? -c.dir * 0.5 : 0; l.push(o); }
@@ -212,7 +224,7 @@ function alternaCelular(app){
 m.abrirCelular=alternaCelular;
 $('#abrirCel').onclick=()=>alternaCelular();
 function mudar(e) {m.vidaUrbana.tocar=false; estado = e; m.jogando = e !== 'menu'; document.body.dataset.estado = e; m.entrada.ativo = e === 'jogo'; m.entrada.limpa(); }
-function jogar() { mudar('jogo'); aquece = 3; m.som.acorda(); m.som.pausa(false); m.entrada.prende(); m.camera.corta(Math.PI); tela.focus?.(); }
+function jogar() { m.moradia.nascimento(); mudar('jogo'); aquece = 3; m.som.acorda(); m.som.pausa(false); m.entrada.prende(); m.camera.corta(Math.PI); tela.focus?.(); }
 function pausar() { mudar('pausa'); m.som.pausa(true); m.entrada.solta(); m.salva(); $('#continuar').focus(); }
 function continuar() { mudar('jogo'); aquece = 1; soma = conta = 0; m.som.pausa(false); m.entrada.prende(); }
 let antesDoMapa = 'jogo';
@@ -230,7 +242,7 @@ function alternaMapa() {
 $('#abrirMapa').onclick = $('#fecharMapa').onclick = $('#verMapa').onclick = alternaMapa;
 $('#jogar').onclick = jogar; $('#continuar').onclick = continuar;
 $('#reiniciar').onclick = () => { m.salva(); location.reload(); };
-$('#zerar').onclick = (e) => { const b = e.currentTarget; if (!b.dataset.certeza) { b.dataset.certeza = 1; b.textContent = 'Apagar tudo mesmo?'; setTimeout(() => { delete b.dataset.certeza; b.textContent = 'Apagar progresso'; }, 3000); return; } try { localStorage.removeItem(CHAVE); } catch { /* nada salvo */ } m.jogador.dinheiro = 0; m.missoes.feitas = {}; m.missoes.recordes = {}; Object.assign(m.vidaUrbana,{etapa:0,final:'',banco:0,entregas:0,energia:0,guiando:false,saque:0,trabalho:null});m.vidaUrbana.bloqueios.fill(0);m.nav.pin=null;m.salva(); b.textContent = 'Progresso apagado'; };
+$('#zerar').onclick = (e) => { const b = e.currentTarget; if (!b.dataset.certeza) { b.dataset.certeza = 1; b.textContent = 'Apagar tudo mesmo?'; setTimeout(() => { delete b.dataset.certeza; b.textContent = 'Apagar progresso'; }, 3000); return; } try { localStorage.removeItem(CHAVE); } catch { /* nada salvo */ } m.jogador.dinheiro = 0; m.missoes.feitas = {}; m.missoes.recordes = {}; encerrarServico(m.vidaUrbana);Object.assign(m.vidaUrbana,{consertos:0,corridas:0,etapa:0,final:'',banco:0,entregas:0,energia:0,guiando:false,saque:0,trabalho:null});m.vidaUrbana.bloqueios.fill(0);m.moradia.carregar();m.nav.pin=null;m.salva(); b.textContent = 'Progresso apagado'; };
 if (TOQUE) { m.entrada.ligaToque($('#toque')); $('#centro').append($('#dica'), $('#carronome'), $('#bairro')); }
 addEventListener('beforeunload', () => estado !== 'menu' && m.salva());
 

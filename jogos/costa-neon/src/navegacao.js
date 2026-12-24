@@ -1,18 +1,19 @@
 // A mesma projeção serve para o mapa da cidade e para a rota no minimapa.
+import { casas } from 'jogo/imoveis.js';
 import { MISSOES, ROTULO } from 'jogo/missoes.js';
 import { lojas, bairro, empurrar, LIM, naVia, rota, ve } from 'jogo/mapa.js';
 import { real } from 'jogo/hud.js';
 
-export const CORES = { corrida: '#19f0ff', fuga: '#ff6c84', entrega: '#ffc23a' };
+export const CORES = { apoio:'#63ffab', corrida: '#19f0ff', fuga: '#ff6c84', entrega: '#ffc23a' };
 const GPS = '#ffec64', FUNDO = '#160b2b';
 const $ = id => document.getElementById(id);
 const distancia = (a,b) => Math.hypot(a.x-b.x,a.z-b.z);
 const origem = { x: -920, z: -655 }, lado = 1310;
 const texto = (e,t) => { if (e.textContent !== t) e.textContent = t; };
-const instrucao = q => q.tipo === 'corrida' ? 'Entre de carro no feixe azul e cruze os pontos a tempo.'
+const instrucao = q => q.tipo==='apoio'?'Entre no feixe verde e pare dois segundos em cada ponto, a pé ou de veículo.':q.tipo === 'corrida' ? 'Entre de carro no feixe azul e cruze os pontos a tempo.'
   : q.tipo === 'fuga' ? 'Entre no feixe vermelho e alcance o esconderijo sem a polícia na cola.'
   : 'Entre no feixe amarelo e leve o carro indicado sem bater.';
-const marcadores = { corrida: 'C', fuga: 'F', entrega: 'E' };
+const marcadores = { apoio:'A', corrida: 'C', fuga: 'F', entrega: 'E' };
 const total = m => MISSOES.filter(q => m.missoes.feitas[q.id] > 0).length;
 function caminho(j,d) {
   if (!d) return [];
@@ -55,6 +56,8 @@ export class Navegacao {
       if(m.missoes.ativa)return;
       const r=this.canvas.getBoundingClientRect();
       let p={x:origem.x+lado*(e.clientX-r.left)/r.width,z:origem.z+lado*(e.clientY-r.top)/r.height};
+      const casa=casas.find(c=>distancia(c,p)<22);
+      if(casa){this.seleciona({...casa.porta,nome:casa.nome});return;}
       const loja=lojas.find(l=>distancia(l,p)<19);
       if(loja){this.seleciona({...loja.porta,nome:loja.nome});return;}
       const veiculo=m.frota.lista.find(c=>c.fixo && distancia(c,p)<21 && !c.motorista);
@@ -103,7 +106,7 @@ export class Navegacao {
     ctx.save();ctx.scale(s,s);ctx.translate(-origem.x,-origem.z);
     ctx.fillStyle=FUNDO;ctx.fillRect(origem.x,origem.z,lado,lado);
     ctx.drawImage(hud.base,-930,-370,1380,740);
-    legenda(ctx,'L    Lojas       M    Motos       ✈    Aviões',-265,-480,'#7affd9',39,false);
+    legenda(ctx,'⌂   Casas     L   Lojas     M   Motos     ✈   Aviões',-265,-480,'#7affd9',39,false);
     legenda(ctx,'C   /   Celular para viagens e história',-265,467,'#ffd575',32,false);
     for(const [t,x,z] of [['AEROPORTO',-785,93],['JARDIM DOS IPÊS',-540,-180],['VILA DO TRILHO',-365,89],['PORTO NORTE',-118,-272],['CENTRO',-48,-101],['VILA MARESIA',-107,179],['BAIXADA',125,-184],['ORLA ART DÉCO',213,18],['PRAIA CORAL',323,202]]){
       ctx.save();ctx.translate(x,z);if(x>300)ctx.rotate(-Math.PI/2);
@@ -119,6 +122,7 @@ export class Navegacao {
       caminho(j,d).forEach((p,i)=>i?ctx.lineTo(p.x,p.z):ctx.moveTo(p.x,p.z));
       ctx.strokeStyle=FUNDO;ctx.lineWidth=8;ctx.stroke();ctx.strokeStyle=GPS;ctx.lineWidth=4.5;ctx.stroke();
     }
+    for(const h of casas){circulo(ctx,h.x,h.z,17,this.m.moradia.tem(h)?'#ffc566':'#fff6ed');legenda(ctx,'⌂',h.x,h.z-1,FUNDO,25,false);}
     for(const l of lojas){circulo(ctx,l.x,l.z,13,'#39ffc6');legenda(ctx,'L',l.x,l.z,FUNDO,17,false);}
     for(const c of frota.lista)if(c.fixo&&!c.destruido&&!c.motorista){
       circulo(ctx,c.x,c.z,14,'#f5edff');legenda(ctx,c.tipo==='moto'?'M':'✈',c.x,c.z,FUNDO,18,false);
@@ -163,6 +167,6 @@ export class Navegacao {
     const corrida=alvo.tipo==='corrida'&&!j.carro;
     const nome=ativa?'Objetivo':alvo.nome;
     texto(this.painel.querySelector('b'),nome+' · '+r+' m');
-    texto(this.painel.querySelector('span'),ativa?'':alvo.dica?alvo.dica:corrida?'Pegue um carro para correr':alvo.id?'Entre no feixe '+({corrida:'azul',fuga:'vermelho',entrega:'amarelo'}[alvo.tipo]):'Destino marcado');
+    texto(this.painel.querySelector('span'),ativa?'':alvo.dica?alvo.dica:corrida?'Pegue um carro para correr':alvo.id?'Entre no feixe '+({apoio:'verde',corrida:'azul',fuga:'vermelho',entrega:'amarelo'}[alvo.tipo]):'Destino marcado');
   }
 }

@@ -11,9 +11,15 @@ export const MISSOES = [
   { id: 'f2', tipo: 'fuga', nome: 'Noite no Porto', x: 45, z: -247, premio: 3500, estrelas: 3, fim: [-212, 193] },
   { id: 'e1', tipo: 'entrega', nome: 'Encomenda Falena', x: 57, z: -78, premio: 2200, carro: [62, -98, 0], cor: 0xffd21a, fim: [-225, -22], folga: 24 },
   { id: 'e2', tipo: 'entrega', nome: 'Carro do Colecionador', x: 147, z: 102, premio: 3200, carro: [152, 84, 0], cor: 0x7b2bff, fim: [286.5, -285], folga: 14 },
+  {id:'c3',tipo:'corrida',nome:'Reta do Farol',x:-711,z:135,premio:2400,pontos:[[-752,135],[-752,-135],[-630,-135],[-630,-225],[-450,-225],[-450,135],[-630,135],[-708,135]]},
+  {id:'c4',tipo:'corrida',nome:'Copa dos Ipês',x:-543,z:190,premio:3100,pontos:[[-540,135],[-360,135],[-360,-45],[-180,-45],[-180,-225],[-540,-225],[-540,190]]},
+  {id:'f3',tipo:'fuga',nome:'Último Trem',x:-365,z:-81,premio:2900,estrelas:2,fim:[-705,-135]},
+  {id:'e3',tipo:'entrega',nome:'Relíquia do Cais',x:-631,z:18,premio:3500,carro:[-637,30,0],cor:0x05b597,fim:[-90,-285],folga:32},
+  {id:'a1',tipo:'apoio',nome:'Plantão Coral',x:186,z:-64,premio:2100,tempo:125,pontos:[[185,45,'Busque o kit de primeiros socorros'],[275,135,'Atenda a equipe da praia'],[95,-45,'Retorne ao hospital']]},
+  {id:'a2',tipo:'apoio',nome:'Rádio nos Bairros',x:-455,z:8,premio:2850,tempo:158,pontos:[[-535,135,'Recolha a antena'],[-355,225,'Ajuste o transmissor'],[-85,135,'Teste o sinal'],[5,-135,'Entregue a gravação']]}
 ];
-const CORES = { corrida: 0x19f0ff, fuga: 0xff3b5c, entrega: 0xffc23a, fim: 0x4dff9a };
-export const ROTULO = { corrida: 'Corrida', fuga: 'Fuga', entrega: 'Entrega' };
+const CORES = { apoio:0x55ff9b, corrida: 0x19f0ff, fuga: 0xff3b5c, entrega: 0xffc23a, fim: 0x4dff9a };
+export const ROTULO = { apoio:'Apoio', corrida: 'Corrida', fuga: 'Fuga', entrega: 'Entrega' };
 const R = 3.4;
 
 export class Missoes {
@@ -38,6 +44,7 @@ export class Missoes {
     const a = (this.ativa = { q, k: 0, t: 0, fora: 0 });
     m.hud.titulo(q.nome, ROTULO[q.tipo]); m.som?.missao();
     if (q.tipo === 'corrida') { let L = 0, p = [q.x, q.z]; for (const c of q.pontos) { L += Math.abs(c[0] - p[0]) + Math.abs(c[1] - p[1]); p = c; } a.limite = Math.round(L / 19 + 10); a.espera = 3; a.carro = J.carro; }
+    else if(q.tipo==='apoio'){a.limite=q.tempo;a.atendimento=0;}
     else if (q.tipo === 'fuga') { m.policia.define(q.estrelas); a.limite = 240; }
     else {
       for (const c of [...m.frota.lista]) if (c !== J.carro && dist(c.x - q.carro[0], c.z - q.carro[1]) < 6) m.frota.remover(c);
@@ -48,7 +55,7 @@ export class Missoes {
   /** Destino atual, para o minimapa e a rota. */
   destino() {
     const a = this.ativa; if (!a) return null; const q = a.q;
-    if (q.tipo === 'corrida') return { x: q.pontos[a.k][0], z: q.pontos[a.k][1] };
+    if (q.tipo === 'corrida'||q.tipo==='apoio') return { x: q.pontos[a.k][0], z: q.pontos[a.k][1] };
     if (q.tipo === 'entrega' && this.m.jogador.carro !== a.carro) return { x: a.carro.x, z: a.carro.z };
     return { x: q.fim[0], z: q.fim[1] };
   }
@@ -112,6 +119,15 @@ export class Missoes {
       m.hud.missao(`${q.nome}: ponto ${a.k + 1} de ${q.pontos.length}`, resta, J.carro ? '' : `Volte ao carro: ${Math.ceil(10 - a.fora)}`);
       if (a.fora > 10) return this.falha('Você largou o carro');
       if (falta < 9.5 && J.carro) { a.k++; m.som?.bipe(true); if (a.k >= q.pontos.length) return this.vence(q.premio + Math.round(resta) * 20, `Tempo de ${a.t.toFixed(1).replace('.', ',')} s`); m.hud.pisca(`${a.k}/${q.pontos.length}`); }
+    } else if(q.tipo==='apoio'){
+      this.poe(this.alvo,d.x,d.z);this.alvo.visible=true;this.alvo.scale.set(1.45,1,1.45);
+      const parado=J.carro?Math.hypot(J.carro.vx,J.carro.vz)<1.25 && !J.carro.noAr:J.p.vel<.75;
+      a.atendimento=falta<5.5&&parado&&!m.policia.estrelas?a.atendimento+dt:0;
+      m.hud.missao(q.pontos[a.k][2],resta,m.policia.estrelas?'Despiste a polícia':(a.k+1)+' / '+q.pontos.length+(a.atendimento?' · '+Math.floor(a.atendimento*50)+'%':' · Pare por 2 s'));
+      if(a.atendimento>=2){
+        a.atendimento=0;a.k++;m.som.bipe(true);
+        if(a.k===q.pontos.length)return this.vence(q.premio+Math.round(resta)*5,'Todos os pontos atendidos');
+      }
     } else if (q.tipo === 'fuga') {
       this.poe(this.alvo, d.x, d.z); this.alvo.visible = true; this.alvo.scale.set(1.6, 1, 1.6);
       const colado = m.policia.estrelas && m.policia.perto < 13 && m.policia.visto;

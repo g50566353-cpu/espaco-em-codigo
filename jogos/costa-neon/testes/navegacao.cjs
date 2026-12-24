@@ -28,14 +28,14 @@ async function testar(browser, toque) {
   })));
   await page.reload();
   await page.waitForSelector('#jogar');
-  assert.match(await page.innerText('#total'),/1 de 6.*5.321/);
+  assert.match(await page.innerText('#total'),/1 de 12.*5.321/);
   await tocar('#jogar');await page.waitForTimeout(630);
   assert.equal(await estado(),'jogo');
   assert.equal(await page.evaluate(()=>__jogo.m.jogador.carroPerto()?.tipo),'conversivel');
   await foto(toque?'toque-jogo':'inicio');
   await abre();assert.equal(await estado(),'mapa');
   const tempo=await page.evaluate(()=>__jogo.m.tempo);
-  assert.equal(await page.locator('#roteiro button').count(),6);
+  assert.equal(await page.locator('#roteiro button').count(),12);
   await tocar('[data-missao=e2]');await page.waitForTimeout(350);
   assert.equal(await page.evaluate(()=>__jogo.m.nav.pin.id),'e2');
   assert.equal(await page.evaluate(()=>__jogo.m.tempo),tempo);

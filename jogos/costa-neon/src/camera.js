@@ -22,7 +22,7 @@ export class Camera {
       }
       dist = c.tipo==='aviao'?16:c.e.L * 0.5 + 3.7 + k * 1.5; alt = c.e.H * 0.72 + 0.35; x = c.x; y = c.y; z = c.z;
       fov = 62 + k * 11 + (c.usandoNitro ? 13 : 0);
-    } else { const p = J.p; const mi = J.mirando, ti = J.tMira > 0; dist = mi ? 2 : ti ? 3.1 : 3.9; alt = mi ? 1.58 : 1.5; x = p.x; y = p.y; z = p.z; fov = mi ? 47 : 62 + (p.vel > 4.5 ? 4 : 0); }
+    } else { const p = J.p; const mi = J.mirando, ti = J.tMira > 0; dist = mi ? 2 : ti ? 2.95 : 3.38; alt = mi ? 1.58 : 1.5; x = p.x; y = p.y; z = p.z; fov = mi ? 47 : 62 + (p.vel > 4.5 ? 4 : 0); }
     if (this.novo) { this.alvo.set(x, y, z); this.d = dist; this.alt = alt; this.novo = false; this.livre = 1; }
     // Durante a troca a pé/carro o alvo desliza; depois acompanha sem atraso visível.
     if (this.modo !== !!c) { this.modo = !!c; this.troca = 0.75; } this.troca = Math.max(0, (this.troca || 0) - dt);
@@ -39,6 +39,7 @@ export class Camera {
     let teto = -9; for (const o of carros) { if (o === c || o.y>cy+3) continue; const dx = cx - o.x, dz = cz - o.z; if (dx * dx + dz * dz > 20) continue; const S = Math.sin(o.a), Q = Math.cos(o.a); if (Math.abs(dx * S + dz * Q) < o.e.L / 2 + 0.9 && Math.abs(-dx * Q + dz * S) < o.e.W / 2 + 0.7) teto = Math.max(teto, o.y + o.e.H + 0.55); }
     const falta = Math.max(0, teto - cy); this.sobe = (this.sobe || 0) + (falta - (this.sobe || 0)) * amortece(falta > (this.sobe || 0) ? 16 : 3, dt); cy += this.sobe;
     if(!c && J.m.vidaUrbana?.interior())cy=Math.min(cy,4.63);
+    if(!c && J.m.moradia?.dentro())cy=Math.min(cy,3.16);
     cy = Math.max(cy, alturaChao(cx, cz) + 0.35);
     this.treme = Math.max(0, this.treme - dt * 2.4); const T = this.treme ** 2 * 0.35, t = performance.now() * 0.03;
     this.cam.position.set(cx + Math.sin(t * 1.7) * T, cy + Math.sin(t * 2.3) * T, cz + Math.cos(t * 1.9) * T);
