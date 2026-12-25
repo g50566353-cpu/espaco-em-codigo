@@ -40,7 +40,7 @@ const assert=require('node:assert/strict');
         ok(!c.noAr && c.vf<1 && c.x<-740 && Math.abs(c.z)<265 && c.vida>0,'Pouso assistido');
         e();passo(32);ok(!j.carro,'Desembarque');
       };
-      ok(quarteiroes.length===110 && lojas.length===22,'Cidade expandida');
+      ok(quarteiroes.length===110 && lojas.length===30,'Cidade expandida');
       ok(u.guiando,'História iniciada pelo celular');
       for(const l of lojas)loja(l);
       viajar(1);passo(129,{y:1,corre:true});passo(12);e();

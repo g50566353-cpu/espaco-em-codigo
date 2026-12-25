@@ -25,7 +25,7 @@ const path=require('node:path'),{pathToFileURL}=require('node:url'),assert=requi
       j.trocou=0;m.camera.corta(a);m.camera.i=i;passo(4);desenha();
     };
     window.casas=casas;window.lojas=lojas;
-    if(casas.length!==8||lojas.length!==22)throw Error('Inventário');
+    if(casas.length!==8||lojas.length!==30)throw Error('Inventário');
     for(const c of casas.slice(4)){
       if(!h.comprar(c))throw Error('Compra '+c.nome);
       pos(c.porta.x,c.porta.z);passo(65,{y:1});

@@ -134,7 +134,7 @@ export class Jogador {
     const desce = i.mergulha && fundo > 1.8, v = desce ? 2.1 : i.freioMao ? -2.6 : -1.1; this.vMerg = (this.vMerg || 0) + (v - (this.vMerg || 0)) * amortece(4, dt); this.mergulho = limitar((this.mergulho || 0) + this.vMerg * dt, 0, Math.max(0, fundo - 0.7)); if (this.mergulho <= 0) this.vMerg = Math.max(0, this.vMerg);
     const embaixo = this.mergulho > 0.55; p.nado += ((alvo > 0.3 || embaixo ? 1 : 0.1) - p.nado) * amortece(3.2, dt);
     const ax = p.x, az = p.z, atrito = Math.exp(-3 * dt); p.vx = Math.sin(p.a) * p.vel; p.vz = Math.cos(p.a) * p.vel; p.x += (p.vx + p.kx) * dt; p.z += (p.vz + p.kz) * dt; p.kx *= atrito; p.kz *= atrito;
-    p.y = NIVEL_MAR + onda(p.x, p.z, t, fundo) * Math.max(0, 1 - this.mergulho) - 1.38 + 1.22 * p.nado - this.mergulho;
+    p.y = NIVEL_MAR + onda(p.x, p.z, t, fundo) * Math.max(0, 1 - this.mergulho) - 1.38 + 1.22 * p.nado - this.mergulho; p.y = Math.max(p.y, alturaChao(p.x, p.z) - 0.05);
     if (!embaixo) assenta(p, m.frota.lista, 0.4, true); else empurrar(p, 0.4, p.y, true);
     if (embaixo) { this.folego = Math.max(0, (this.folego ?? 1) - dt / (equipa ? 75 : 26)); if (this.folego <= 0) this.machuca(dt * 14, 'queda'); } else this.folego = Math.min(1, (this.folego ?? 1) + dt / 3.5);
     p.fase += dt * (1.6 + p.vel * 2.1); if (!embaixo && p.vel > 2.6 && Math.random() < dt * 9) m.efeitos.solta('agua', p.x + acaso(-0.4, 0.4), NIVEL_MAR + 0.1, p.z + acaso(-0.4, 0.4), acaso(-0.6, 0.6), acaso(1, 2), acaso(-0.6, 0.6));

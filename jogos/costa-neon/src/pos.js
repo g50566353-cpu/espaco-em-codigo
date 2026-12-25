@@ -64,7 +64,7 @@ export class Pos {
       this.mAoB.uniforms.m.value = this.ao.texture; this.mAoB.uniforms.px.value.set(1 / this.ao.width, 1 / this.ao.height); this.passa(this.mAoB, this.ao2);
     }
     if (this.raios && (this.forcaSol ?? 1) > 0.02 && !this.agua) {
-      camera.getWorldDirection(DV); const frente = DV.dot(this.sol); if (frente > 0.12) { PV.copy(camera.position).addScaledVector(this.sol, 500).project(camera); this.mRaio.uniforms.z.value = Z; this.mRaio.uniforms.sol.value.set(PV.x * 0.5 + 0.5, PV.y * 0.5 + 0.5); this.passa(this.mRaio, this.raio); u.frs.value = 0.42 * Math.min(1, (frente - 0.12) * 2.2) * (this.forcaSol ?? 1); }
+      camera.getWorldDirection(DV); const frente = DV.dot(this.sol); if (frente > 0.12) { PV.copy(camera.position).addScaledVector(this.sol, 500).project(camera); this.mRaio.uniforms.z.value = Z; this.mRaio.uniforms.sol.value.set(PV.x * 0.5 + 0.5, PV.y * 0.5 + 0.5); this.passa(this.mRaio, this.raio); u.frs.value = 0.2 * Math.min(1, (frente - 0.12) * 2.2) * (this.forcaSol ?? 1); }
     }
     u.ao.value = this.ao2.texture; u.rs.value = this.raio.texture;
     if (this.brilho) {

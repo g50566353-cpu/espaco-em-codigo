@@ -203,6 +203,8 @@ export const ruaIlhaPerto = (x, z) => { let m = null; for (const [i, j] of RUAS_
 export const naRuaIlha = (x, z) => x > PRAIA && ruaIlhaPerto(x, z).d < 6.5;
 /** Caminho pelas ruas da ilha: entra na rua mais próxima, passa pelos nós e sai perto do destino. */
 export function rotaIlha(x0, z0, x1, z1) {
+  // Quem já saiu da rua e enxerga o destino vai direto, sem voltar ao asfalto.
+  if (x0 > 600 && Math.hypot(x1 - x0, z1 - z0) < 90 && ruaIlhaPerto(x0, z0).d > 7 && ve(x0, z0, x1, z1)) return [{ x: x1, z: z1 }];
   const a = ruaIlhaPerto(x0, z0), b = ruaIlhaPerto(x1, z1), D = (p, q) => Math.hypot(p.x - q.x, p.z - q.z), fim = [{ x: b.x, z: b.z }, { x: x1, z: z1 }];
   if (a.i === b.i && a.j === b.j) return [{ x: a.x, z: a.z }, ...fim];
   const custo = NOS.map(() => 1e9), de = NOS.map(() => -1), feito = new Set();
@@ -228,6 +230,7 @@ export function rota(x0, z0, x1, z1) {
   // Ponte e ilha: a entrada é uma só, na ponta da avenida z = 315.
   const la = naIlha(x0, z0), lb = naIlha(x1, z1);
   if (la && lb) return rotaIlha(x0, z0, x1, z1);
+  if (lb && x0 > X[6] + 5 && Math.abs(z0 - PONTE.z) < 12) return rotaIlha(NOS[0].x, NOS[0].z, x1, z1);
   if (lb) return [...rota(x0, z0, X[6], PONTE.z), ...rotaIlha(NOS[0].x, NOS[0].z, x1, z1)];
   if (la) return rota(x1, z1, x0, z0).reverse();
   // O pátio acessa a malha urbana por avenidas abertas entre os hangares.
@@ -506,3 +509,20 @@ const anel = (x0, x1, z0, z1) => passeios.push([[x0, z0], [x1, z0], [x1, z1], [x
 anel(697.6, 792.4, 142.6, 307.4); anel(807.6, 902.4, 142.6, 307.4); anel(682.4, 917.6, 127.4, 322.6);
 export const PEIXES = [];           // cardumes e corais: enfeite do fundo
 for (let k = 0; k < 170; k++) { const x = r3.entre(372, 1090), z = r3.entre(-470, 470), h = terreno(x, z); if (h < -2.2 && fundura(x, z) > 1.5) PEIXES.push({ x, z, y: h, g: r3() * 6.28, e: r3.entre(0.6, 1.5), t: Math.floor(r3() * 4) }); }
+
+// ---------- caminhos por água ----------
+/** Pontos de passagem na baía e em volta da ilha; as ligações só valem com água funda e sem obstáculo no meio. */
+const AGUAS = [[430, -300], [470, -190], [430, -100], [455, 60], [480, 200], [455, 262], [470, 370], [440, 440], [520, 110], [560, 110], [620, -40], [600, -150], [700, -200], [800, -115], [900, -250], [975, -65], [1060, 60], [1085, 220], [1055, 380], [945, 478], [790, 503], [650, 456], [575, 356], [530, 420]].map(([x, z]) => ({ x, z })).filter((p) => fundura(p.x, p.z) > 1.3);
+export const aguaLivre = (ax, az, bx, bz) => { const d = Math.hypot(bx - ax, bz - az), n = Math.ceil(d / 5); for (let i = 1; i < n; i++) if (fundura(ax + ((bx - ax) * i) / n, az + ((bz - az) * i) / n) < 1.1) return false; return raio(ax, 0.6, az, bx, 0.6, bz, 1.6) > 0.99; };
+let ligas = null;
+/** Rota de barco: reta quando dá; senão contorna a ilha pelos pontos de passagem. */
+export function rotaMar(x0, z0, x1, z1) {
+  if (aguaLivre(x0, z0, x1, z1)) return [{ x: x1, z: z1 }];
+  const D = (p, q) => Math.hypot(p.x - q.x, p.z - q.z), A = AGUAS;
+  if (!ligas) ligas = A.map((p, i) => A.map((q, j) => (i !== j && D(p, q) < 330 && aguaLivre(p.x, p.z, q.x, q.z) ? D(p, q) : 0)));
+  const ini = { x: x0, z: z0 }, fim = { x: x1, z: z1 }, custo = A.map((p) => (D(p, ini) < 330 && aguaLivre(x0, z0, p.x, p.z) ? D(p, ini) : 1e9)), de = A.map(() => -1), feito = A.map(() => false);
+  if (custo.every((c) => c > 1e8)) { let k = 0; A.forEach((p, i) => { if (D(p, ini) < D(A[k], ini)) k = i; }); custo[k] = D(A[k], ini); }
+  for (;;) { let k = -1; A.forEach((_, i) => { if (!feito[i] && custo[i] < 1e8 && (k < 0 || custo[i] < custo[k])) k = i; }); if (k < 0) break; feito[k] = true; ligas[k].forEach((l, j) => { if (l && custo[k] + l < custo[j]) { custo[j] = custo[k] + l; de[j] = k; } }); }
+  let m = -1, mc = 1e9; A.forEach((p, i) => { if (custo[i] > 1e8) return; const c = custo[i] + D(p, fim) * (D(p, fim) < 330 && aguaLivre(p.x, p.z, x1, z1) ? 1 : 3); if (c < mc) { mc = c; m = i; } });
+  const r = [fim]; while (m >= 0) { r.unshift({ x: A[m].x, z: A[m].z }); m = de[m]; } return r;
+}

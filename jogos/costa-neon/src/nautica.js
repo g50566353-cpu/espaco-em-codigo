@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { V } from 'jogo/malha.js';
 import { limitar, amortece, difAng, dist, acaso, sorteia, mistura } from 'jogo/base.js';
-import { NIVEL_MAR, LIM, onda, fundura, alturaChao, raio } from 'jogo/mapa.js';
+import { NIVEL_MAR, LIM, onda, fundura, alturaChao, raio, rotaMar } from 'jogo/mapa.js';
 
 const GEL = [0.16, 0.12, 0], TINTA = [0.2, 0.35, 0], INOX = [0.16, 0.92, 0], COURO = [0.6, 0.02, 0], TECA = [0.7, 0, 0], LUZ = [0.25, 0, 2.6], BX = { baixo: true };
 const branco = 0xfaf4ee, preto = 0x1a1824, madeira = 0xb98552;
@@ -125,6 +125,11 @@ export class Mar {
     }
     return melhor;
   }
+  /** Direção para um destino, contornando a ilha quando a reta passa por terra. Refaz a conta duas vezes por segundo. */
+  guia(c, x, z, dt = 1 / 60) {
+    c.tGuia = (c.tGuia || 0) - dt; if (c.tGuia <= 0 || !c.via) { c.tGuia = 0.5; const r = rotaMar(c.x, c.z, x, z); c.via = r.find((q, i) => i === r.length - 1 || dist(q.x - c.x, q.z - c.z) > 14); if (r.length === 1) c.via = null; }
+    const q = c.via || { x, z }; return this.rumo(c, Math.atan2(q.x - c.x, q.z - c.z));
+  }
   nasce(tipo, papel, perto, longe) {
     const F = this.m.foco;
     for (let k = 0; k < 14; k++) { const a = acaso(0, 6.283), R = acaso(perto, longe), x = F.x + Math.sin(a) * R, z = F.z + Math.cos(a) * R; if (x > LIM.x1 - 20 || Math.abs(z) > LIM.z1 - 20 || fundura(x, z) < 2.4 || this.m.visivel(x, z, 170) || this.m.frota.lista.some((c) => dist(c.x - x, c.z - z) < 16)) continue; const c = this.m.frota.criar(tipo, x, z, acaso(0, 6.283), papel); c.motorista = 'npc'; c.ritmo = acaso(0.42, 0.72); return c; }
@@ -135,11 +140,11 @@ export class Mar {
     for (const c of L) {
       if (!c.e.nautico || c.motorista !== 'npc') continue; const k = c.ctl; k.nitro = k.freioMao = false;
       if (c.papel === 'perseguicao') {
-        const d = dist(alvo.x - c.x, alvo.z - c.z), ad = Math.min(1.1, d / 34), a = this.rumo(c, Math.atan2(alvo.x + (alvo.vx || 0) * ad - c.x, alvo.z + (alvo.vz || 0) * ad - c.z)), g = difAng(c.a, a);
+        const d = dist(alvo.x - c.x, alvo.z - c.z), ad = Math.min(1.1, d / 34), a = this.guia(c, alvo.x + (alvo.vx || 0) * ad, alvo.z + (alvo.vz || 0) * ad, dt), g = difAng(c.a, a);
         k.dir = limitar(-g * 2, -1, 1); const va = Math.hypot(alvo.vx || 0, alvo.vz || 0), quer = d < 9 ? va : Math.min(c.e.vmax, va + d * 0.7); k.acel = c.vf < quer ? (Math.abs(g) > 1.2 ? 0.45 : 1) : -0.5;
       } else {
         if (!c.meta || dist(c.meta.x - c.x, c.meta.z - c.z) < 26 || (c.tMeta -= dt) < 0) { c.tMeta = 40; for (let t = 0; t < 8; t++) { const x = c.x + acaso(-220, 220), z = c.z + acaso(-220, 220); if (x < LIM.x1 - 40 && Math.abs(z) < LIM.z1 - 40 && fundura(x, z) > 2.4) { c.meta = { x, z }; break; } } c.meta ||= { x: c.x, z: c.z }; }
-        c.tRumo = (c.tRumo || 0) - dt; if (c.tRumo <= 0) { c.tRumo = 0.25; let a = this.rumo(c, Math.atan2(c.meta.x - c.x, c.meta.z - c.z)); for (const o of [...L.filter((o) => o !== c && o.e.nautico), ...(J.nadando ? [J.p] : [])]) { const dx = o.x - c.x, dz = o.z - c.z, d = dist(dx, dz); if (d < 22 && dx * Math.sin(c.a) + dz * Math.cos(c.a) > 0) a += Math.sign(difAng(Math.atan2(dx, dz), c.a) || 1) * 0.9; } c.rumo = a; }
+        c.tRumo = (c.tRumo || 0) - dt; if (c.tRumo <= 0) { c.tRumo = 0.25; let a = this.guia(c, c.meta.x, c.meta.z, 0.25); for (const o of [...L.filter((o) => o !== c && o.e.nautico), ...(J.nadando ? [J.p] : [])]) { const dx = o.x - c.x, dz = o.z - c.z, d = dist(dx, dz); if (d < 22 && dx * Math.sin(c.a) + dz * Math.cos(c.a) > 0) a += Math.sign(difAng(Math.atan2(dx, dz), c.a) || 1) * 0.9; } c.rumo = a; }
         const g = difAng(c.a, c.rumo ?? c.a); k.dir = limitar(-g * 1.8, -1, 1); k.acel = c.vf < c.e.vmax * c.ritmo * (Math.abs(g) > 0.8 ? 0.5 : 1) ? 0.8 : 0;
       }
     }

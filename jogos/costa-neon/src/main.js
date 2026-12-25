@@ -160,14 +160,16 @@ function efeitosCarro(c, v, dt) {
 // ---------- desenho ----------
 function desenha() {
   const casa=m.moradia.dentro();
-  ambiente.intensity=casa?24:0;
+  ambiente.intensity=casa?24:relogio.noite*(m.jogador.carro?0:7);
+  // À noite, um clarão fraco do lado da câmera mantém a silhueta de quem joga legível fora dos postes.
+  if(!casa)ambiente.position.set(m.jogador.x+(cam3.position.x-m.jogador.x)*0.45,m.jogador.p.y+3.1,m.jogador.z+(cam3.position.z-m.jogador.z)*0.45);
   if(casa)ambiente.position.set(casa.x,3.93,casa.z);
   const t = m.tempo, L = m.efeitos.luz; if (Math.abs(relogio.t - (relogio.feito ?? -9)) > 0.5) { relogio.feito = relogio.t; relogio.aplica(); cidade.luzes(relogio.dia, relogio.noite); } giraSombra(); ceu(t); mar(t, cam3.position); m.mar.desenha(m.frota.tempo || 0, cam3.position); cidade.ilha(cam3.position, t); vento(t); cidade.sinais(sinal(t, 'z'), sinal(t, 'x'));
   let vtr = null, vd = 70;
   for (const c of m.frota.lista) {
     const d = dist(c.x - m.foco.x, c.z - m.foco.z); if (d > 170 || c.destruido) continue; const s = Math.sin(c.a), q = Math.cos(c.a), h = c.e.L / 2, w = c.e.W * 0.32, y = c.y + c.e.H * 0.44;
     const vx = cam3.position.x - c.x, vz = cam3.position.z - c.z, vf = (vx * s + vz * q) / dist(vx, vz), ff = Math.max(0, vf) ** 1.4, ft = Math.max(0, -vf) ** 1.2;
-    for (const l of [1, -1]) { if (c.motorista && ff > 0.02) L.poe(c.x + s * (h + 0.08) - q * l * w, y, c.z + q * (h + 0.08) + s * l * w, 1.25, 1.5, 1.25, 0.85, 0.5 * ff); if ((c.motorista || c.luzFreio) && ft > 0.02) L.poe(c.x - s * (h + 0.1) - q * l * w, y + 0.05, c.z - q * (h + 0.1) + s * l * w, c.luzFreio ? 1.5 : 0.8, 2.2, 0.12, 0.14, (c.luzFreio ? 0.9 : 0.45) * ft); }
+    if (!c.e.nautico && c.tipo !== 'aviao') for (const l of [1, -1]) { if (c.motorista && ff > 0.02) L.poe(c.x + s * (h + 0.08) - q * l * w, y, c.z + q * (h + 0.08) + s * l * w, 1.25, 1.5, 1.25, 0.85, 0.5 * ff); if ((c.motorista || c.luzFreio) && ft > 0.02) L.poe(c.x - s * (h + 0.1) - q * l * w, y + 0.05, c.z - q * (h + 0.1) + s * l * w, c.luzFreio ? 1.5 : 0.8, 2.2, 0.12, 0.14, (c.luzFreio ? 0.9 : 0.45) * ft); }
     if (c.motorista && c.y<3 && d < 95 && !c.e.nautico && relogio.dia < 0.6) m.efeitos.leque(c);
     if (emServico(c) || (c === m.jogador.carro && c.tipo === 'policia' && m.policia.estrelas)) {
       const f = (t * 5 + c.e.L + (c.lado || 0)) % 1; for (const l of [1, -1]) { const on = l > 0 ? f < 0.5 : f >= 0.5; L.poe(c.x - s * 0.35 - q * l * 0.38, c.y + 1.52, c.z - q * 0.35 + s * l * 0.38, on ? 3.4 : 0.7, l > 0 ? 3.2 : 0.2, 0.25, l > 0 ? 0.3 : 3.4, on ? 1 : 0.5); }
@@ -181,7 +183,7 @@ function desenha() {
   m.frota.desenha(cam3.position.x, cam3.position.z); m.pessoas.desenha({ x: cam3.position.x, z: cam3.position.z, a: m.camera.a }, ocupantes()); m.combate.desenha(t); m.efeitos.desenha(m.foco);
   const c = m.jogador.carro; pos.nitro += ((c?.usandoNitro ? 1 : 0) - pos.nitro) * 0.12; pos.dano = Math.max(m.jogador.dor || 0, m.jogador.vida < 28 && estado === 'jogo' ? 0.3 + 0.12 * Math.sin(t * 6) : 0); pos.pb += ((m.jogador.estado === 'fim' ? 0.85 : 0) - pos.pb) * 0.05;
   const N = NIVEIS[nivel]; cidade.perto(cam3.position.x, cam3.position.z, N.fino, N.ao ? 85 : 0);
-  { const k = c && m.jogador.estado === 'carro' ? relogio.noite : 0; farol.intensity = k * 190; if (k) { const s = Math.sin(c.a), q = Math.cos(c.a); farol.position.set(c.x + s * c.e.L * 0.46, c.y + c.e.H * 0.5, c.z + q * c.e.L * 0.46); farol.target.position.set(c.x + s * 26, c.y - 1.2, c.z + q * 26); } }
+  { const k = c && m.jogador.estado === 'carro' ? relogio.noite : 0; farol.intensity = k && k * (c.e.nautico ? 240 : 420); if (k) { const s = Math.sin(c.a), q = Math.cos(c.a); farol.position.set(c.x + s * c.e.L * 0.46, c.y + c.e.H * 0.5, c.z + q * c.e.L * 0.46); farol.target.position.set(c.x + s * 26, c.y - 1.2, c.z + q * 26); } }
   pos.agua = cam3.position.y < NIVEL_MAR - 0.05 && fundura(cam3.position.x, cam3.position.z) > 0.4 ? 1 : 0; pos.tempo = t; pos.forcaSol = 1 - relogio.noite; pos.fim.uniforms.mar.value.setRGB(0.03, 0.27, 0.33).multiplyScalar(1 - relogio.noite * 0.78 + relogio.dia * 0.35);
   renderer.info.reset(); vias(cam3.position);sombraLocal(m);
   sonda.atualiza(c||m.jogador.p,t,nivel>2);

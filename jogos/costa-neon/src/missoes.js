@@ -28,7 +28,7 @@ export const MISSOES = [
   {id:'t2',tipo:'tesouro',nome:'Naufrágio das Garças',x:538,z:214,premio:4400,tempo:300,pontos:[[520,236],[506,196],[528,164],[498,268],[472,224]]},
   {id:'r1',tipo:'resgate',nome:'Banhistas à Deriva',x:417,z:-14,premio:2700,tempo:170,pontos:[[486,-70],[560,-30],[520,70],[430,-24]]},
   {id:'r2',tipo:'resgate',nome:'Tempestade ao Largo',x:538,z:246,premio:3900,tempo:240,pontos:[[600,-60],[760,-112],[950,-96],[1062,40],[524,238]]},
-  {id:'e4',tipo:'entrega',nome:'Presente para a Ilha',x:252,z:328,premio:3300,carro:[262,300,0],cor:0xff6a3a,fim:[838,322],folga:22},
+  {id:'e4',tipo:'entrega',nome:'Presente para a Ilha',x:254,z:321,premio:3300,carro:[262,300,0],cor:0xff6a3a,fim:[838,322],folga:22},
   {id:'f4',tipo:'fuga',nome:'Fuga pelo Mar',x:414,z:-28,premio:3800,estrelas:3,fim:[1046,214]},
   {id:'a3',tipo:'apoio',nome:'Correio das Garças',x:772,z:232,premio:2600,tempo:190,pontos:[[797,175,'Recolha as cartas na vila'],[846,322,'Entregue na Praia do Sossego'],[806,52,'Suba ao Morro do Mirante'],[772,220,'Volte à praça']]}
 ];

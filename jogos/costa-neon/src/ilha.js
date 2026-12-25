@@ -6,7 +6,7 @@ import { semente, dist } from 'jogo/base.js';
 import * as M from 'jogo/mapa.js';
 
 const FOSCO = [0.9, 0, 0], METAL = [0.3, 0.85, 0], LUZ = [0.4, 0, 2.4], TECA = [0.75, 0, 0], BX = { baixo: true };
-const C = (h) => new THREE.Color(h), GRAMA = [C(0x5f9a4a), C(0x4d8742), C(0x79a852)], AREIA = C(0xf2d2a4), MOLHADA = C(0xc7a47e), FUNDO = C(0x86a892), ROCHA = C(0x8f8078);
+const C = (h) => new THREE.Color(h), GRAMA = [C(0x6f8f4c), C(0x5d7f45), C(0x8a9c58)], AREIA = C(0xf2d2a4), MOLHADA = C(0xc7a47e), FUNDO = C(0x86a892), ROCHA = C(0x8f8078);
 
 function terra(cena, mat) {
   const N = 166, K = 228, x0 = 403, x1 = 1150, z0 = -512, z1 = 512, p = [], c = [], a = [], ix = [], r = semente(12), k = new THREE.Color();

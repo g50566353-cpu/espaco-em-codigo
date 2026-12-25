@@ -21,8 +21,8 @@ export class Relogio {
     FASE.r = dia; FASE.g = noite; FASE.b = limitar((limitar(e * 1.02, -0.4, 1) + 0.4) / 1.4, 0, 1); dirSol(this.solCeu);
     // Força da luz principal: cai a zero no instante em que o sol passa o bastão para a lua.
     const troca = suave(-0.015, -0.12, e), sol = troca < 0.5 ? 1 - troca * 2 : 0, lua = troca >= 0.5 ? troca * 2 - 1 : 0;
-    this.sol.color.copy(QUENTE).lerp(DIA, dia); this.sol.intensity = sol * mistura(3.28, 3.5, dia); if (lua > 0) { this.sol.color.copy(LUAR); this.sol.intensity = lua * 0.85; }
-    this.hemi.color.copy(CEU[0]).lerp(CEU[1], dia).lerp(CEU[2], noite); this.hemi.groundColor.copy(CHAO[0]).lerp(CHAO[1], dia).lerp(CHAO[2], noite); this.hemi.intensity = mistura(mistura(1.06, 1.3, dia), 0.95, noite);
+    this.sol.color.copy(QUENTE).lerp(DIA, dia); this.sol.intensity = sol * mistura(3.28, 3.5, dia); if (lua > 0) { this.sol.color.copy(LUAR); this.sol.intensity = lua * 1.25; }
+    this.hemi.color.copy(CEU[0]).lerp(CEU[1], dia).lerp(CEU[2], noite); this.hemi.groundColor.copy(CHAO[0]).lerp(CHAO[1], dia).lerp(CHAO[2], noite); this.hemi.intensity = mistura(mistura(1.06, 1.3, dia), 2.0, noite);
     // A direção da sombra anda em saltos pequenos: contínua, as bordas ferveriam.
     const alt = Math.max(0.5, Math.asin(limitar(e, -1, 1)) * 0.82), novo = lua > 0 ? LUA : TMP.set(Math.cos(alt) * SOL_LUZ.x, Math.sin(alt) * Math.hypot(SOL_LUZ.x, SOL_LUZ.z), Math.cos(alt) * SOL_LUZ.z).normalize();
     if (ja || this.dir.dot(novo) < 0.99985) { this.dir.copy(novo); this.versao++; }

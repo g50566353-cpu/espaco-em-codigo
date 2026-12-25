@@ -78,12 +78,14 @@ export function criarMar(cena) {
         float dist = length(cameraPosition - w); vec3 v = (cameraPosition - w) / dist; float dia = fogColor.r, noite = fogColor.g;
         vec2 p = w.xz; float e = 0.35, lod = 1.0 / (1.0 + dist * 0.012);
         float D = texture2D(fundo, (p - vec2(${AREA.x}.0, ${AREA.z}.0))/vec2(${AREA.lx}.0, ${AREA.lz}.0)).r; if (p.x > ${AREA.x + AREA.lx}.0) D = 9.0;
-        #define ON(q) (rn(q*0.22+vec2(t*0.55,t*0.2))*1.2 + rn(q*0.7-vec2(t*0.8,-t*0.5))*0.45*lod + rn(q*2.1+vec2(-t*1.1,t*0.9))*0.16*lod)
+        float fino = 1.0 / (1.0 + dist * 0.05);
+        // Oitavas giradas e alongadas: sem isso o reflexo desenha manchas redondas perto da câmera.
+        #define ON(q) (rn(mat2(0.91,0.42,-0.24,0.52)*q*0.26+vec2(t*0.45,t*0.2))*0.62 + rn(mat2(0.62,-0.78,0.55,0.44)*q*0.8-vec2(t*0.7,-t*0.45))*0.30*lod + rn(mat2(0.35,0.94,-0.66,0.25)*q*2.3+vec2(-t*1.0,t*0.8))*0.13*lod + rn(mat2(0.8,-0.6,0.6,0.8)*q*5.5+vec2(t*1.6,-t*1.2))*0.05*fino)
         float a = ON(p), b = ON(p+vec2(e,0.0)), c = ON(p+vec2(0.0,e));
         vec3 n = normalize(vec3((a-b)/e*0.42 - cos(p.x*0.19+t*1.15)*0.02, 1.0, (a-c)/e*0.42 - cos(p.y*0.16-t*0.95+1.3)*0.013));
         vec3 S = dirSol(), L = vec3(${LUA.toArray().map((v) => v.toFixed(4)).join(',')});
         if (cameraPosition.y < w.y - 0.02) {                       // vista de baixo: espelho escuro com a janela de luz por cima
-          float jan = smoothstep(0.45, 0.8, abs(v.y) + (a - 0.9)*0.22); vec3 luz = mix(mix(vec3(0.75,0.55,0.42), vec3(0.65,0.92,0.95), dia), vec3(0.06,0.10,0.20), noite);
+          float jan = smoothstep(0.45, 0.8, abs(v.y) + (a - 0.55)*0.4); vec3 luz = mix(mix(vec3(0.75,0.55,0.42), vec3(0.65,0.92,0.95), dia), vec3(0.06,0.10,0.20), noite);
           gl_FragColor = vec4(mix(vec3(0.02,0.16,0.20)*(1.0-noite*0.7), luz, jan), 0.94); return;
         }
         float fr = 0.03 + 0.97 * pow(1.0 - max(dot(n, v), 0.0), 5.0);
@@ -92,9 +94,9 @@ export function criarMar(cena) {
         vec3 prof = mix(mix(vec3(0.030,0.105,0.215), vec3(0.018,0.16,0.33), dia), vec3(0.008,0.018,0.045), noite), claro = mix(mix(vec3(0.10,0.50,0.50), vec3(0.09,0.62,0.63), dia), vec3(0.02,0.075,0.105), noite);
         vec3 cor = mix(prof, claro, raso);
         cor += claro * pow(max(0.0, 1.0 - abs(rn(p*0.8 + t*0.35) - rn(p*0.8 - t*0.3 + 3.0))*3.2), 6.0) * raso * 0.55;                 // cáusticas no raso
-        cor += claro * smoothstep(1.05, 1.5, a) * 0.16;                                                                              // crista translúcida
+        cor += claro * smoothstep(0.68, 0.95, a) * 0.22;                                                                              // crista translúcida
         cor = mix(cor, corCeu(r), clamp(fr, 0.0, 0.9));
-        cor += mix(vec3(1.0,0.55,0.25), vec3(1.0,0.96,0.88), dia) * pow(max(dot(r, S), 0.0), 220.0) * 3.2 * (1.0 - noite) + vec3(0.62,0.72,1.0) * pow(max(dot(r, L), 0.0), 150.0) * 0.9 * noite;
+        cor += mix(vec3(1.0,0.55,0.25), vec3(1.0,0.96,0.88), dia) * pow(max(dot(r, S), 0.0), 260.0) * 2.4 * (1.0 - noite) + vec3(0.62,0.72,1.0) * pow(max(dot(r, L), 0.0), 150.0) * 0.9 * noite;
         // Espuma: duas linhas que vão e voltam na beira, mais carneirinhos ao largo.
         float vai = sin(t*0.6 + rn(p*0.05)*7.0)*0.10 + rn(p*0.22)*0.16, esp = 1.0 - smoothstep(0.02, 0.17, abs(D - 0.10 - vai)); esp = max(esp, 0.75*(1.0 - smoothstep(0.0, 0.14, abs(D - 0.62 - vai*1.6)))); esp = max(esp, 1.0 - smoothstep(0.0, 0.10, D));
         esp *= smoothstep(0.26, 0.60, fb(p*0.9 + t*0.12) + 0.14); esp = max(esp, smoothstep(0.665, 0.78, fb(p*vec2(0.10,0.055) + vec2(t*0.05, 0.0)))*smoothstep(0.42, 0.62, fb(p*1.3 - t*0.2))*0.55*lod);

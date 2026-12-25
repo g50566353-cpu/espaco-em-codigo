@@ -1,7 +1,7 @@
 // A mesma projeção serve para o mapa da cidade e para a rota no minimapa.
 import { casas } from 'jogo/imoveis.js';
 import { MISSOES, ROTULO } from 'jogo/missoes.js';
-import { lojas, bairro, empurrar, LIM, naVia, rota, ve, fundura } from 'jogo/mapa.js';
+import { lojas, bairro, empurrar, LIM, naVia, rota, ve, fundura, rotaMar } from 'jogo/mapa.js';
 import { real } from 'jogo/hud.js';
 
 export const CORES = { tesouro: '#ffb04a', resgate: '#ff9ad2', apoio:'#63ffab', corrida: '#19f0ff', fuga: '#ff6c84', entrega: '#ffc23a' };
@@ -18,7 +18,8 @@ const marcadores = { tesouro:'T', resgate:'R', apoio:'A', corrida: 'C', fuga: 'F
 const total = m => MISSOES.filter(q => m.missoes.feitas[q.id] > 0).length;
 function caminho(j,d) {
   if (!d) return [];
-  if(j.carro?.tipo==="aviao"||j.carro?.e.nautico||j.nadando||(fundura(d.x,d.z)>1&&j.x>300))return [{x:j.x,z:j.z},d];
+  if(j.carro?.e.nautico){const c=j.carro;if(!c.gps||c.gps.d!==d||Math.hypot(c.gps.x-c.x,c.gps.z-c.z)>9)c.gps={d,x:c.x,z:c.z,r:rotaMar(c.x,c.z,d.x,d.z)};return [{x:j.x,z:j.z},...c.gps.r];}
+  if(j.carro?.tipo==="aviao"||j.nadando||(fundura(d.x,d.z)>1&&j.x>300))return [{x:j.x,z:j.z},d];
   if (distancia(j,d) < 49 && ve(j.x,j.z,d.x,d.z)) return [{x:j.x,z:j.z},d];
   const pontos = rota(j.x,j.z,d.x,d.z);
   return [{x:j.x,z:j.z},...pontos];
