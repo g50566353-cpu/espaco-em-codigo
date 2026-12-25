@@ -14,7 +14,7 @@ const AJUDA = async () => {
 (async () => {
   await new Promise((r) => serv.listen(0, r)); const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--ignore-gpu-blocklist'] }), erros = [], p = await b.newPage({ viewport: { width: 640, height: 360 } });
   p.on('pageerror', (e) => erros.push(e.stack)); p.on('console', (q) => q.type() === 'error' && erros.push(q.text())); await p.addInitScript(() => { Element.prototype.requestPointerLock = () => Promise.resolve(); });
-  await p.goto(`http://localhost:${serv.address().port}/`); await p.waitForFunction(() => window.__jogo, null, { timeout: 60000 }); await p.evaluate(AJUDA);
+  await p.goto(`http://localhost:${serv.address().port}/?aparelho=computador`); await p.waitForFunction(() => window.__jogo, null, { timeout: 60000 }); await p.evaluate(AJUDA);
 
   if (parte === 'veiculos') {
     const r = await p.evaluate(() => { const J = __jogo, m = J.m, P = m.jogador.p, j = m.jogador, o = { corre: {}, entra: {}, naoEntrou: [], lento: [], npc: 0, pula: 0, sobe: 0 }; limpa(); const terra = Object.keys(MOD).filter((t) => !MOD[t].nautico);

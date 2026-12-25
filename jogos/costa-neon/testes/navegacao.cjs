@@ -20,7 +20,7 @@ async function testar(browser, toque) {
   const abre = () => toque ? tocar('#abrirMapa') : tecla('m');
   const fecha = () => toque ? tocar('#fecharMapa') : tecla('m');
 
-  await page.goto(url);
+  await page.goto(url+'?aparelho='+(toque?'celular':'computador'));
   await page.waitForSelector('#jogar');
   // Progresso sintético em contexto temporário. Não usa o perfil do jogador.
   await page.evaluate(()=>localStorage.setItem('costa-neon', JSON.stringify({
@@ -91,6 +91,7 @@ async function testar(browser, toque) {
 }
 (async()=>{
   const browser=await chromium.launch(process.env.CANAL?{channel:process.env.CANAL}:{});
-  try{await testar(browser,false);await testar(browser,true);}
+  // PARTE=teclado ou PARTE=toque roda só uma metade.
+  try{if(process.env.PARTE!=='toque')await testar(browser,false);if(process.env.PARTE!=='teclado')await testar(browser,true);}
   finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

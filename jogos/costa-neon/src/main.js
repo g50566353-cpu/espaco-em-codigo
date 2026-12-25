@@ -1,4 +1,5 @@
 // Ponto de entrada: monta o mundo, roda a simulação separada do desenho e cuida de menu e pausa.
+import { APARELHO, recarrega } from 'jogo/aparelho.js';
 import * as THREE from 'three';
 import { cliente, encerrarServico } from 'jogo/empregos.js';
 import { Moradia } from 'jogo/imoveis.js';
@@ -24,7 +25,7 @@ import { Missoes } from 'jogo/missoes.js';
 import { Hud, real } from 'jogo/hud.js';
 import { Navegacao } from 'jogo/navegacao.js';
 import { Som } from 'jogo/audio.js';
-import { Entrada, PARADO, UNICAS } from 'jogo/entrada.js';
+import { Entrada, PARADO, UNICAS, giro as viragem, ligaRolagem } from 'jogo/entrada.js';
 import { Combate } from 'jogo/combate.js';
 import { Pedestres } from 'jogo/pedestres.js';
 import { Guardas } from 'jogo/guardas.js';
@@ -32,13 +33,13 @@ import { ve, alturaChao, X, VAGA, NIVEL_MAR, naAreia, fundura } from 'jogo/mapa.
 import { dist, limitar, acaso } from 'jogo/base.js';
 
 const $ = (s) => document.querySelector(s), tela = $('#c'), CHAVE = 'costa-neon';
-const TOQUE = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
+const TOQUE = APARELHO !== 'computador', PISO = { computador: 0, tablet: 1, celular: 2 }[APARELHO];   // PISO: a melhor imagem que o aparelho pode alcançar
 const guardado = (() => { try { return JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch { return {}; } })();
 
 function erroFatal(t) { $('#carrega').hidden = true; $('#erro').hidden = false; $('#erro p').textContent = t; }
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas: tela, antialias: false, powerPreference: 'high-performance' }); } catch (e) { erroFatal('Este navegador não abriu o WebGL, que o jogo usa para desenhar em 3D. Ative a aceleração de hardware ou tente outro navegador.'); throw e; }
-renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.info.autoReset = false;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = TOQUE ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = !TOQUE; renderer.info.autoReset = false;
 
 const cena = new THREE.Scene(); cena.fog = new THREE.FogExp2(0xffffff, 0.0019); cena.fog.color = FASE;
 const cam3 = new THREE.PerspectiveCamera(62, 1, 0.25, 1500);
@@ -73,7 +74,7 @@ m.frota = new Frota(cena, sonda.material, {
   },
   pouso(c, t, q) { if (c === m.jogador.carro) { m.missoes.pouso(c, t); if (t > 0.3) { m.camera.treme = Math.min(0.8, q / 18); m.som.batida(q * 0.5, c.x, c.z); } } if (t > 0.3) for (let k = 0; k < 8; k++) m.efeitos.solta('poeira', c.x + acaso(-1.4, 1.4), c.y + 0.2, c.z + acaso(-1.4, 1.4), acaso(-2, 2), 0.6, acaso(-2, 2)); },
 });
-m.combate = new Combate(cena, m, geral); m.pedestres = new Pedestres(m); m.guardas = new Guardas(m); m.policia = new Policia(m); m.transito = new Transito(m);
+m.combate = new Combate(cena, m, geral); m.pedestres = new Pedestres(m); m.guardas = new Guardas(m); m.policia = new Policia(m); m.transito = new Transito(m); if (TOQUE) { m.transito.alvo = 20; m.transito.estacionados = 11; }
 m.jogador = new Jogador(m, 281.33, 60.5, Math.PI);
 m.entrada = new Entrada(tela, { celular: () => alternaCelular(), pausa: () => (estado === 'celular' ? alternaCelular() : estado === 'jogo' ? pausar() : estado === 'mapa' ? alternaMapa() : estado === 'pausa' && continuar()), mapa: alternaMapa, perdeuFoco: () => estado === 'jogo' && pausar(), soltouMouse: () => estado === 'jogo' && pausar(), semMouse: () => estado === 'jogo' && m.hud.dica('Clique na tela para girar a câmera') });
 m.missoes = new Missoes(cena, m); m.hud = new Hud(m);
@@ -120,7 +121,7 @@ function passo(dt, i) {
     if(estado==='celular')return;
   }
   J.passo(i, dt); m.combate.jogador(i, dt); m.transito.passo(dt); m.mar.passo(dt); m.policia.passo(dt); m.guardas.passo(dt); m.pedestres.passo(dt); m.combate.passo(dt); m.missoes.passo(dt, i); m.frota.passo(dt); m.entrada.ape = !J.carro;
-  if ((m.tPov = (m.tPov || 0) - dt) < 0) { m.tPov = 0.3; m.pedestres.povoar(m.foco, m.visivel); m.pessoas.limpaCaidos(0.3, m.visivel); }
+  if ((m.tPov = (m.tPov || 0) - dt) < 0) { m.tPov = 0.3; m.pedestres.povoar(m.foco, m.visivel, TOQUE ? 24 : undefined); m.pessoas.limpaCaidos(0.3, m.visivel); }
   for (const c of [...m.frota.lista]) {
     const v = Math.hypot(c.vx, c.vz), perto = dist(c.x - m.foco.x, c.z - m.foco.z) < 110;
     if(c.y>alturaChao(c.x,c.z)+3.5 && c.vida>0)continue;
@@ -182,7 +183,7 @@ function desenha() {
   sol.target.position.copy(AL); sol.position.copy(AL).addScaledVector(relogio.dir, 210);
   m.frota.desenha(cam3.position.x, cam3.position.z); m.pessoas.desenha({ x: cam3.position.x, z: cam3.position.z, a: m.camera.a }, ocupantes()); m.combate.desenha(t); m.efeitos.desenha(m.foco);
   const c = m.jogador.carro; pos.nitro += ((c?.usandoNitro ? 1 : 0) - pos.nitro) * 0.12; pos.dano = Math.max(m.jogador.dor || 0, m.jogador.vida < 28 && estado === 'jogo' ? 0.3 + 0.12 * Math.sin(t * 6) : 0); pos.pb += ((m.jogador.estado === 'fim' ? 0.85 : 0) - pos.pb) * 0.05;
-  const N = NIVEIS[nivel]; cidade.perto(cam3.position.x, cam3.position.z, N.fino, N.ao ? 85 : 0);
+  const N = NIVEIS[nivel]; cidade.perto(cam3.position.x, cam3.position.z, N.fino * (TOQUE ? 0.7 : 1), N.ao ? 85 : 0); if (TOQUE) renderer.shadowMap.needsUpdate = !!(quadroSombra ^= 1);   // no celular a sombra é refeita um quadro sim, outro não
   { const k = c && m.jogador.estado === 'carro' ? relogio.noite : 0; farol.intensity = k && k * (c.e.nautico ? 240 : 420); if (k) { const s = Math.sin(c.a), q = Math.cos(c.a); farol.position.set(c.x + s * c.e.L * 0.46, c.y + c.e.H * 0.5, c.z + q * c.e.L * 0.46); farol.target.position.set(c.x + s * 26, c.y - 1.2, c.z + q * 26); } }
   pos.agua = cam3.position.y < NIVEL_MAR - 0.05 && fundura(cam3.position.x, cam3.position.z) > 0.4 ? 1 : 0; pos.tempo = t; pos.forcaSol = 1 - relogio.noite; pos.fim.uniforms.mar.value.setRGB(0.03, 0.27, 0.33).multiplyScalar(1 - relogio.noite * 0.78 + relogio.dia * 0.35);
   renderer.info.reset(); vias(cam3.position);sombraLocal(m);
@@ -205,14 +206,20 @@ function giraSombra() { if (versaoSombra === relogio.versao) return; versaoSombr
 
 // ---------- tamanho e qualidade automática ----------
 const NIVEIS = [{ px: 1.5, sombra: 2048, brilho: true, am: 4, ao: true, raios: true, fino: 150 }, { px: 1.15, sombra: 2048, brilho: true, am: 2, raios: true, fino: 125 }, { px: 1, sombra: 1024, brilho: true, am: 0, raios: true, fino: 105 }, { px: 0.8, sombra: 1024, brilho: false, am: 0, fino: 85 }, { px: 0.62, sombra: 1024, brilho: false, am: 0, fino: 70 }];
-let nivel = TOQUE ? 2 : 0;
+let nivel = TOQUE ? 2 : 0, quadroSombra = 0;
 function ajusta() {
-  const n = NIVEIS[nivel], w = innerWidth, h = innerHeight; renderer.setPixelRatio(n.px < 1 ? n.px : Math.min(devicePixelRatio || 1, n.px));
+  const n = NIVEIS[nivel], W = innerWidth, A = innerHeight, vira = TOQUE && A > W, w = vira ? A : W, h = vira ? W : A; viragem.ligado = vira; document.body.classList.toggle('girado', vira); document.body.style.setProperty('--lw', w + 'px'); document.body.style.setProperty('--lh', h + 'px'); renderer.setPixelRatio(n.px < 1 ? n.px : Math.min(devicePixelRatio || 1, n.px));
   renderer.setSize(w, h, false); const b = renderer.getDrawingBufferSize(new THREE.Vector2()); pos.amostras(n.am); pos.tamanho(b.x, b.y); pos.brilho = n.brilho; pos.sombra = !!n.ao; pos.raios = !!n.raios;
   if (sol.shadow.mapSize.x !== n.sombra) { sol.shadow.mapSize.set(n.sombra, n.sombra); sol.shadow.map?.dispose(); sol.shadow.map = null; }
-  cam3.aspect = w / h; cam3.updateProjectionMatrix(); m.efeitos.escala(b.y, 62); document.body.classList.toggle('empe', TOQUE && h > w);
+  cam3.aspect = w / h; cam3.updateProjectionMatrix(); m.efeitos.escala(b.y, 62);
 }
-addEventListener('resize', () => { ajusta(); if (estado === 'pausa') desenha(); });
+const refaz = () => { ajusta(); if (estado === 'pausa') desenha(); };
+addEventListener('resize', refaz);
+// O iPhone avisa o giro antes de trocar as medidas da janela.
+addEventListener('orientationchange', () => { setTimeout(refaz, 120); setTimeout(refaz, 500); });
+// O sistema pode tomar a placa de vídeo de uma aba parada: guarda o progresso e recomeça.
+tela.addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (estado !== 'menu') m.salva(); quadroAtivo = false; $('#carrega').textContent = 'Recarregando o jogo…'; $('#carrega').hidden = false; setTimeout(recarrega, 4000); });
+tela.addEventListener('webglcontextrestored', recarrega);
 let tentou = 0, soma = 0, conta = 0, aquece = 3, antesQ = 0, folga = 0, subiu = 0, fixo = false;
 /**
  * Qualidade automática, medida em janelas de 2 s. Baixa um nível quando a média passa de 21 ms.
@@ -228,7 +235,7 @@ function mede(dt) {
     antesQ = tentou = 0;
   }
   if (med > 0.021 && nivel < NIVEIS.length - 1) { antesQ = med; nivel++; folga = 0; aquece = 0.6; ajusta(); }
-  else if (med < 0.0176 && nivel > (TOQUE ? 2 : 0) && subiu < 2 && ++folga >= 10) { nivel--; subiu++; folga = 0; aquece = 0.6; ajusta(); }
+  else if (med < 0.0176 && nivel > PISO && subiu < 2 && ++folga >= 10) { nivel--; subiu++; folga = 0; aquece = 0.6; ajusta(); }
 }
 
 // ---------- estados ----------
@@ -246,7 +253,9 @@ function alternaCelular(app){
 m.abrirCelular=alternaCelular;
 $('#abrirCel').onclick=()=>alternaCelular();
 function mudar(e) {m.vidaUrbana.tocar=false; estado = e; m.jogando = e !== 'menu'; document.body.dataset.estado = e; m.entrada.ativo = e === 'jogo'; m.entrada.limpa(); }
-function jogar() { m.moradia.nascimento(); mudar('jogo'); aquece = 3; m.som.acorda(); m.som.pausa(false); m.entrada.prende(); m.camera.corta(Math.PI); tela.focus?.(); }
+/** Tela cheia e deitada onde o navegador deixa (Android). No iPhone não existe e o jogo segue igual. */
+function telaCheia() { if (!TOQUE || document.fullscreenElement) return; try { document.documentElement.requestFullscreen?.({ navigationUI: 'hide' })?.then(() => screen.orientation?.lock?.('landscape')).catch(() => {}); } catch { /* sem permissão */ } }
+function jogar() { telaCheia(); m.moradia.nascimento(); mudar('jogo'); aquece = 3; m.som.acorda(); m.som.pausa(false); m.entrada.prende(); m.camera.corta(Math.PI); tela.focus?.(); }
 function pausar() { mudar('pausa'); m.som.pausa(true); m.entrada.solta(); m.salva(); $('#continuar').focus(); }
 function continuar() { mudar('jogo'); aquece = 1; soma = conta = 0; m.som.pausa(false); m.entrada.prende(); }
 let antesDoMapa = 'jogo';
@@ -263,9 +272,10 @@ function alternaMapa() {
 }
 $('#abrirMapa').onclick = $('#fecharMapa').onclick = $('#verMapa').onclick = alternaMapa;
 $('#jogar').onclick = jogar; $('#continuar').onclick = continuar;
-$('#reiniciar').onclick = () => { m.salva(); location.reload(); };
+for (const b of document.querySelectorAll('.trocaAparelho')) b.onclick = () => { if (estado !== 'menu') m.salva(); const u = new URL(location.href); if (!u.searchParams.has('aparelho')) return location.reload(); u.searchParams.delete('aparelho'); location.replace(u.href); };
+$('#reiniciar').onclick = () => { m.salva(); recarrega(); };
 $('#zerar').onclick = (e) => { const b = e.currentTarget; if (!b.dataset.certeza) { b.dataset.certeza = 1; b.textContent = 'Apagar tudo mesmo?'; setTimeout(() => { delete b.dataset.certeza; b.textContent = 'Apagar progresso'; }, 3000); return; } try { localStorage.removeItem(CHAVE); } catch { /* nada salvo */ } m.jogador.dinheiro = 0; m.missoes.feitas = {}; m.missoes.recordes = {}; encerrarServico(m.vidaUrbana);Object.assign(m.vidaUrbana,{consertos:0,corridas:0,etapa:0,final:'',banco:0,entregas:0,energia:0,guiando:false,saque:0,trabalho:null});m.vidaUrbana.bloqueios.fill(0);m.moradia.carregar();m.nav.pin=null;m.salva(); b.textContent = 'Progresso apagado'; };
-if (TOQUE) { m.entrada.ligaToque($('#toque')); $('#centro').append($('#dica'), $('#carronome'), $('#bairro')); }
+if (TOQUE) { m.entrada.ligaToque($('#toque')); ligaRolagem(); $('#centro').append($('#dica'), $('#carronome'), $('#bairro')); }
 addEventListener('beforeunload', () => estado !== 'menu' && m.salva());
 
 function quadro(agora) {

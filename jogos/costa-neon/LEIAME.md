@@ -90,7 +90,13 @@ Precisa de um navegador atual com WebGL 2. Só o Chromium (base do Chrome e do E
 | M | mapa e missões | mapa e missões |
 | ESC ou P | pausa | pausa |
 
-No celular aparecem botões na tela, com o aparelho deitado.
+Ao abrir, o jogo pergunta **Onde você vai jogar?** e sugere o aparelho que reconheceu. O botão **Trocar aparelho**, no início e na pausa, faz a pergunta de novo. Um endereço com `?aparelho=celular`, `tablet` ou `computador` pula a pergunta.
+
+- **Celular:** botões na tela, sombras mais leves e menos gente e carros na rua. Funciona deitado ou em pé: em pé, a página gira sozinha.
+- **Tablet:** os mesmos botões, maiores, com imagem melhor quando o aparelho aguenta.
+- **Computador:** teclado e mouse.
+
+No toque, **Mirar** liga e desliga, **Descer** e **Subir** servem para nadar, e arrastar a partir de Atacar também gira a câmera. O teste desses comandos é `node testes/celular.cjs`.
 
 ## O que tem
 
@@ -113,6 +119,7 @@ No celular aparecem botões na tela, com o aparelho deitado.
 | `src/veiculos.js`, `carros_modelo.js` | física arcade única para todos os carros, e os modelos |
 | `src/transito.js`, `policia.js`, `pessoas.js` | trânsito, perseguição e pedestres |
 | `src/jogador.js`, `camera.js`, `entrada.js` | jogador, câmera, teclado, mouse e toque |
+| `src/aparelho.js` | pergunta do aparelho, antes de montar a cidade |
 | `src/missoes.js`, `hud.js`, `audio.js`, `efeitos.js` | missões, painel, som e partículas |
 | `src/main.js` | junta tudo, menu, pausa e qualidade automática |
 

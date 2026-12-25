@@ -9,7 +9,7 @@ const path=require('node:path'),{pathToFileURL}=require('node:url'),assert=requi
   p.on('pageerror',e=>erros.push(e.message.slice(0,120)));
   p.on('console',e=>{if(e.type()==='error')erros.push(e.text().slice(0,130));});
   const foto=async n=>{if(process.env.FOTOS){await p.waitForTimeout(300);await p.screenshot({path:path.join(process.env.FOTOS,'x-'+n+'.jpg')});}};
-  await p.goto(pathToFileURL(path.resolve(__dirname,'../COSTA-NEON.html')).href);
+  await p.goto(pathToFileURL(path.resolve(__dirname,'../COSTA-NEON.html')).href+'?aparelho=computador');
   await p.waitForFunction(()=>window.__jogo);
   await p.evaluate(async()=>{
     const {m,passo,desenha}=__jogo;

@@ -1,4 +1,5 @@
 // A mesma projeção serve para o mapa da cidade e para a rota no minimapa.
+import { giro } from 'jogo/entrada.js';
 import { casas } from 'jogo/imoveis.js';
 import { MISSOES, ROTULO } from 'jogo/missoes.js';
 import { lojas, bairro, empurrar, LIM, naVia, rota, ve, fundura, rotaMar } from 'jogo/mapa.js';
@@ -57,8 +58,8 @@ export class Navegacao {
     $('trocaVista').onclick=()=>{this.vista=this.vista==='baia'?'cidade':'baia';this.abrir();};
     this.canvas.onclick=e=>{
       if(m.missoes.ativa)return;
-      const r=this.canvas.getBoundingClientRect();
-      let p={x:origem.x+lado*(e.clientX-r.left)/r.width,z:origem.z+lado*(e.clientY-r.top)/r.height};
+      const r=this.canvas.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fz=(e.clientY-r.top)/r.height,[px,pz]=giro.ligado?[fz,1-fx]:[fx,fz];
+      let p={x:origem.x+lado*px,z:origem.z+lado*pz};
       const casa=casas.find(c=>distancia(c,p)<22);
       if(casa){this.seleciona({...casa.porta,nome:casa.nome});return;}
       const loja=lojas.find(l=>distancia(l,p)<19);

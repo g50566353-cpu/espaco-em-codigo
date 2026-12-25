@@ -10,7 +10,7 @@ const path=require('node:path'),{pathToFileURL}=require('node:url'),assert=requi
     p.on('console',e=>{if(e.type()==='error')erros.push(e.text().slice(-270));else if(e.type()==='log')console.log(e.text().slice(0,150));});
     await p.addInitScript(()=>{if(!localStorage.getItem('costa-neon'))localStorage.setItem('costa-neon',JSON.stringify({dinheiro:1600,cidade:{banco:200},feitas:{c1:1}}))});
     const foto=async n=>{await p.waitForTimeout(320);if(process.env.FOTOS)await p.screenshot({path:path.join(process.env.FOTOS,'x-'+n+'.jpg')});};
-    await p.goto(pathToFileURL(path.resolve(__dirname,'../COSTA-NEON.html')).href);
+    await p.goto(pathToFileURL(path.resolve(__dirname,'../COSTA-NEON.html')).href+'?aparelho=computador');
     const inicia=async()=>{await p.waitForFunction(()=>window.__jogo);await p.evaluate(()=>{__jogo.congela();__jogo.m.entrada.prende=()=>{};__jogo.nivel(1);});await p.click('#jogar');};
     await inicia();
     await p.evaluate(async()=>{

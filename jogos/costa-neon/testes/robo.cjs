@@ -30,7 +30,7 @@ const AJUDA = () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] }), erros = [];
   const abre = async (u = url, op = {}) => { const x = await b.newContext({ viewport: { width: 960, height: 540 }, ...op }), p = await x.newPage();
     // O Chromium sem janela gera eventos de mouse sem parar enquanto o cursor está preso, e a fila chega a gigabytes. Só a parte que usa o mouse de verdade prende o cursor.
-    if (parte !== 'arquivo') await p.addInitScript(() => { Element.prototype.requestPointerLock = () => Promise.resolve(); }); p.on('pageerror', (e) => erros.push(e.stack)); p.on('console', (q) => q.type() === 'error' && erros.push(q.text())); await p.goto(u); await p.waitForFunction(() => window.__jogo, null, { timeout: 60000 }); return p; };
+    if (parte !== 'arquivo') await p.addInitScript(() => { Element.prototype.requestPointerLock = () => Promise.resolve(); }); p.on('pageerror', (e) => erros.push(e.stack)); p.on('console', (q) => q.type() === 'error' && erros.push(q.text())); await p.addInitScript(() => { Element.prototype.requestFullscreen = undefined; }); await p.goto(u + (op.hasTouch ? '?aparelho=celular' : '?aparelho=computador')); await p.waitForFunction(() => window.__jogo, null, { timeout: 60000 }); return p; };
   const pronto = async (p) => { await p.evaluate(async (dt) => { window.DT = dt; window.mapa = await import('jogo/mapa.js'); }, Number(process.env.HZ) ? 1 / Number(process.env.HZ) : 0); await p.evaluate(AJUDA); };
 
   if (parte === 'transito') {

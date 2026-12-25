@@ -115,11 +115,33 @@ export class Malha {
     L.forEach((k, i) => {
       let l = this[k];
       if (this.feitos) { l = new Float32Array(this.feitos.reduce((s, b) => s + b[i].length, 0)); let o = 0; for (const b of this.feitos) { l.set(b[i], o); o += b[i].length; b[i] = null; } } else l = new Float32Array(l);
-      g.setAttribute(['position', 'normal', 'color', 'uv', 'aMat'][i], new THREE.BufferAttribute(l, k === 'u' ? 2 : 3));
+      L[i] = l;
     });
     this.feitos &&= null;
-    g.computeBoundingSphere();
-    return g;
+    return empacota(g, ...L);
   }
+}
+/**
+ * Vértices compactos: repetidos vizinhos viram índice (um quadrado usa 4, não 6), normal em bytes, cor e material em meia precisão.
+ * Depois de subir para a placa a cópia em JavaScript é solta. Sem isso a cidade ocupava memória demais para um celular.
+ */
+function empacota(g, p, n, c, u, a) {
+  const N = p.length / 3, ix = new Uint32Array(N), de = new Uint32Array(N); let q = 0;
+  for (let i = 0; i < N; i++) {
+    let k = -1;
+    for (let j = q - 1; j >= 0 && j >= q - 5; j--) {
+      const s = de[j], A = i * 3, B = s * 3;
+      if (p[A] === p[B] && p[A + 1] === p[B + 1] && p[A + 2] === p[B + 2] && n[A] === n[B] && n[A + 1] === n[B + 1] && n[A + 2] === n[B + 2] && c[A] === c[B] && c[A + 1] === c[B + 1] && c[A + 2] === c[B + 2] && a[A] === a[B] && a[A + 1] === a[B + 1] && a[A + 2] === a[B + 2] && u[i * 2] === u[s * 2] && u[i * 2 + 1] === u[s * 2 + 1]) { k = j; break; }
+    }
+    if (k < 0) { k = q; de[q++] = i; } ix[i] = k;
+  }
+  const P = new Float32Array(q * 3), F = new Int8Array(q * 4), H = new Uint16Array(q * 8), meia = THREE.DataUtils.toHalfFloat, um = (v) => Math.round(Math.max(-1, Math.min(1, v)) * 127); let U = null;
+  for (let i = 0; i < u.length; i++) if (u[i]) { U = new Float32Array(q * 2); break; }
+  for (let i = 0; i < q; i++) { const s = de[i]; for (let k = 0; k < 3; k++) { P[i * 3 + k] = p[s * 3 + k]; F[i * 4 + k] = um(n[s * 3 + k]); H[i * 8 + k] = meia(c[s * 3 + k]); H[i * 8 + 4 + k] = meia(a[s * 3 + k]); } if (U) { U[i * 2] = u[s * 2]; U[i * 2 + 1] = u[s * 2 + 1]; } }
+  const solta = function () { this.array = null; }, H1 = new THREE.InterleavedBuffer(H, 8); H1.isFloat16BufferAttribute = true;
+  g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(F, 4, true)); g.setAttribute('color', new THREE.InterleavedBufferAttribute(H1, 3, 0)); g.setAttribute('aMat', new THREE.InterleavedBufferAttribute(H1, 3, 4)); if (U) g.setAttribute('uv', new THREE.BufferAttribute(U, 2));
+  g.setIndex(new THREE.BufferAttribute(q < 65536 ? new Uint16Array(ix) : ix, 1)); g.computeBoundingSphere(); g.computeBoundingBox();
+  for (const b of [g.attributes.position, g.attributes.normal, H1, g.index, ...(U ? [g.attributes.uv] : [])]) b.onUpload(solta);
+  return g;
 }
 export { V };

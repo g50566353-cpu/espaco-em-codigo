@@ -11,7 +11,7 @@ const assert=require('node:assert/strict');
     p.on('pageerror',e=>{console.log(e.message.slice(0,120));erros.push(e.message.slice(0,120))});
     p.on('console',e=>{if(e.type()==='error')erros.push(e.text().slice(0,140));});
     p.on('console',e=>{if(e.type()==='log')console.log(e.text().slice(0,185));});
-    await p.goto(pathToFileURL(path.join(__dirname,'../COSTA-NEON.html')).href);
+    await p.goto(pathToFileURL(path.join(__dirname,'../COSTA-NEON.html')).href+'?aparelho=computador');
     await p.waitForFunction(()=>window.__jogo);
     await p.evaluate(()=>{__jogo.congela();__jogo.m.entrada.prende=()=>{};});
     await p.click('#jogar');await p.keyboard.press('c');

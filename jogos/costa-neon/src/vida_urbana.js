@@ -176,11 +176,11 @@ export class VidaUrbana {
       if(dentro&&!c)dica=dentro.nome+' · Aproxime-se do caixa';
       if(c?.tipo==='aviao'){
         if((i.pousa || this.usar)&&c.noAr){c.pousar=!c.pousar;c.aproxima=true;}
-        dica=c.pousar?'Pouso automático · O cancela':c.noAr?(c.retorno?'Curva de segurança':'W subir · S descer · '+(m.entrada.toque?'Toque aqui':'O')+' pousar'):'W decolar · A/D virar · Espaço frear';
+        dica=c.pousar?'Pouso automático · '+(m.entrada.toque?'Toque aqui':'O')+' cancela':c.noAr?(c.retorno?'Curva de segurança':m.entrada.toque?'Toque aqui para pousar':'W subir · S descer · O pousar'):m.entrada.toque?'Segure Subir para decolar · Freio para parar':'W decolar · A/D virar · Espaço frear';
         dica=Math.round(c.y)+' m  |  '+dica;
       }
       if(this.saque)dica='Despiste a polícia para ficar com '+real(this.saque);
-      if(!dica && this.guiando && this.etapa===6)dica='C · História · Escolha o final';
+      if(!dica && this.guiando && this.etapa===6)dica=(m.entrada.toque?'Celular':'C')+' · História · Escolha o final';
       if(!dica && this.energia)dica='Café · corrida rápida por '+Math.ceil(this.energia)+' s';
     }
     
