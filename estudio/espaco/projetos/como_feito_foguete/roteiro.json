@@ -1,0 +1,166 @@
+{
+ "titulo": "Como é feito um foguete",
+ "pergunta_mae": "Como se faz um foguete?",
+ "perfil": "@Procureiea",
+ "fontes": [
+  "Como foram conferidas: as páginas abaixo foram lidas pelos trechos que a busca citou delas, em 25 de dezembro de 2026; a rede desta sessão não abre os sites inteiros.",
+  "Latinha: uma lata de refrigerante tem uns 94% de refrigerante e 6% de lata; o tanque externo do ônibus espacial tinha 96% de propelente e 4% de estrutura, então levava, na proporção, menos metal do que uma latinha. É a comparação do astronauta Don Pettit: https://www.smithsonianmag.com/air-space-magazine/the-tyranny-and-power-of-rocket-travel-78586310/ ; https://everything-everywhere.com/the-tyranny-of-the-rocket-equation/",
+  "Chapa em grade: painéis usinados com uma grade de reforço, curvados e soldados em anéis, com domos nas pontas (patentes US 6422514 e US 7866532): https://patents.google.com/patent/US7866532",
+  "Solda por fricção com pino: um pino que gira amolece e mistura o metal, com calor de atrito e pressão, em vez de fundir as peças (NASA, estágio central do SLS): https://www.nasa.gov/image-article/friction-stir-weld-sls/ ; o centro de solda vertical junta os painéis em anéis: https://www.nasa.gov/image-article/space-launch-system-core-stage-vertical-weld-center/ . 'Sem derreter' descreve a solda no estado sólido; os furos do fim da solda são fechados depois com outro processo.",
+  "Oxigênio a bordo: o foguete leva o próprio oxidante e por isso funciona no vácuo (NASA): https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/liquid-rocket-engine/",
+  "Nove de cada dez quilos: 90% do peso de um foguete que vai para a órbita é propelente (NASA): https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation ; na prática varia de uns 85% a 90%. 'Coisa pra queimar' junta o combustível e o oxigênio.",
+  "Três mil graus: a câmara do motor RS-25 chega a uns 6.000 °F, cerca de 3.300 °C (L3Harris): https://www.l3harris.com/sites/default/files/2023-10/AR-LHX_RS25_Car_Infographic_APPROVED_r3.pdf ; o hidrogênio líquido entra a -423 °F, cerca de -253 °C (NASA): https://www.nasa.gov/exploration/systems/sls/engineers-chill-space-launch-system-rocket-engines-before-launch.html ; ele corre por canais na parede do motor e a esfria: https://en.wikipedia.org/wiki/Regenerative_cooling_(rocketry)",
+  "Conchas na ponta: a coifa é feita em duas metades, protege a carga na subida e se abre depois (ESA): https://www.esa.int/Enabling_Support/Space_Transportation/Launch_vehicles/Fairing",
+  "Alcântara: a base fica no Maranhão, a 2 graus e 18 minutos ao sul do equador (Pesquisa FAPESP): https://revistapesquisa.fapesp.br/pronto-para-decolagem/",
+  "Estágios: jogar fora o tanque vazio deixa o resto mais leve; é a ideia dos foguetes de vários estágios (razão de massa): https://en.wikipedia.org/wiki/Mass_ratio",
+  "A maquete é ilustrativa e fora de escala. O foguete 'Arara 1' é inventado."
+ ],
+ "voz_guia": {
+  "mac": "Luciana",
+  "taxa": 190
+ },
+ "voz_final": {
+  "servico": "elevenlabs",
+  "id": "hzcQtaL2e6Qrqg03np6e",
+  "modelo": "eleven_v4"
+ },
+ "falas": [
+  {
+   "id": "A1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Esse *foguete*|foguete",
+    "é quase todo|foguete",
+    "uma *latinha* gigante!|latinha"
+   ]
+  },
+  {
+   "id": "A2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Vem comigo|mascote",
+    "pela *fábrica*.|fabrica"
+   ]
+  },
+  {
+   "id": "B1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Chega uma chapa de *alumínio*,|chapa",
+    "e a máquina raspa o miolo|fresa",
+    "até sobrar uma *grade*.|grade"
+   ]
+  },
+  {
+   "id": "B2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Fica *leve*,|grade",
+    "e continua *forte*.|martelo"
+   ]
+  },
+  {
+   "id": "B3",
+   "pausa": 0.12,
+   "pedacos": [
+    "Aí eles *dobram* a chapa|anel",
+    "e soldam sem *derreter*:|solda",
+    "um pino gira|pino",
+    "e *mistura* o metal.|mistura"
+   ]
+  },
+  {
+   "id": "C1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Lá dentro vão dois *tanques*:|tanques",
+    "um de *combustível*,|combustivel",
+    "outro de *oxigênio*.|oxigenio"
+   ]
+  },
+  {
+   "id": "C2",
+   "pausa": 0.12,
+   "pedacos": [
+    "É que no *espaço*|espaco",
+    "não tem ar,|ar",
+    "e sem ar|ar",
+    "o fogo *apaga*!|vela"
+   ]
+  },
+  {
+   "id": "C3",
+   "pausa": 0.12,
+   "pedacos": [
+    "De cada *dez* quilos do foguete,|dez",
+    "*nove* são isso:|nove",
+    "coisa pra *queimar*!|nove"
+   ]
+  },
+  {
+   "id": "D1",
+   "pausa": 0.12,
+   "pedacos": [
+    "No motor, o fogo passa|motor",
+    "de *três mil graus*!|termometro",
+    "Era pra *derreter* tudo.|derrete"
+   ]
+  },
+  {
+   "id": "D2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Só que o combustível *gelado*|canais",
+    "corre por dentro da parede|canais",
+    "e *esfria* o motor.|motor"
+   ]
+  },
+  {
+   "id": "E1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Na ponta,|coifa",
+    "duas *conchas*|coifa",
+    "protegem o *satélite*.|satelite"
+   ]
+  },
+  {
+   "id": "E2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Aí empilham tudo,|montagem",
+    "e ele vai pra base,|montagem",
+    "tipo *Alcântara*, no Maranhão!|alcantara"
+   ]
+  },
+  {
+   "id": "F1",
+   "pausa": 0.12,
+   "pedacos": [
+    "*Três*,|contagem",
+    "*dois*,|contagem",
+    "*um*...|contagem",
+    "*Fogo*!|fogo"
+   ]
+  },
+  {
+   "id": "F2",
+   "pausa": 0.12,
+   "pedacos": [
+    "O tanque esvaziou?|estagio",
+    "Ele *joga fora*|estagio",
+    "e segue mais *leve*!|foguete"
+   ]
+  },
+  {
+   "id": "Q1",
+   "pausa": 0,
+   "pedacos": [
+    "E você:|mascote",
+    "ia *dentro* dele|dentro",
+    "ou assistia da *praia*?|praia",
+    "*Comenta* aí.|mascote"
+   ]
+  }
+ ]
+}
