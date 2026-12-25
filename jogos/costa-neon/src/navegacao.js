@@ -1,23 +1,24 @@
 // A mesma projeção serve para o mapa da cidade e para a rota no minimapa.
 import { casas } from 'jogo/imoveis.js';
 import { MISSOES, ROTULO } from 'jogo/missoes.js';
-import { lojas, bairro, empurrar, LIM, naVia, rota, ve } from 'jogo/mapa.js';
+import { lojas, bairro, empurrar, LIM, naVia, rota, ve, fundura } from 'jogo/mapa.js';
 import { real } from 'jogo/hud.js';
 
-export const CORES = { apoio:'#63ffab', corrida: '#19f0ff', fuga: '#ff6c84', entrega: '#ffc23a' };
+export const CORES = { tesouro: '#ffb04a', resgate: '#ff9ad2', apoio:'#63ffab', corrida: '#19f0ff', fuga: '#ff6c84', entrega: '#ffc23a' };
 const GPS = '#ffec64', FUNDO = '#160b2b';
 const $ = id => document.getElementById(id);
 const distancia = (a,b) => Math.hypot(a.x-b.x,a.z-b.z);
-const origem = { x: -920, z: -655 }, lado = 1310;
+const VISTAS = { cidade: { x: -920, z: -655 }, baia: { x: 150, z: -655 } }, lado = 1310;
+let origem = VISTAS.cidade;
 const texto = (e,t) => { if (e.textContent !== t) e.textContent = t; };
-const instrucao = q => q.tipo==='apoio'?'Entre no feixe verde e pare dois segundos em cada ponto, a pé ou de veículo.':q.tipo === 'corrida' ? 'Entre de carro no feixe azul e cruze os pontos a tempo.'
+const instrucao = q => q.tipo==='tesouro'?'Entre no feixe laranja, nade até cada ponto e segure X para mergulhar até o baú.':q.tipo==='resgate'?'Chegue de barco ao feixe rosa, recolha quem está na água devagar e volte ao píer.':q.nautica?'Entre de barco ou moto aquática no feixe azul e cruze os pontos a tempo.':q.tipo==='apoio'?'Entre no feixe verde e pare dois segundos em cada ponto, a pé ou de veículo.':q.tipo === 'corrida' ? 'Entre de carro no feixe azul e cruze os pontos a tempo.'
   : q.tipo === 'fuga' ? 'Entre no feixe vermelho e alcance o esconderijo sem a polícia na cola.'
   : 'Entre no feixe amarelo e leve o carro indicado sem bater.';
-const marcadores = { apoio:'A', corrida: 'C', fuga: 'F', entrega: 'E' };
+const marcadores = { tesouro:'T', resgate:'R', apoio:'A', corrida: 'C', fuga: 'F', entrega: 'E' };
 const total = m => MISSOES.filter(q => m.missoes.feitas[q.id] > 0).length;
 function caminho(j,d) {
   if (!d) return [];
-  if(j.carro?.tipo==="aviao")return [{x:j.x,z:j.z},d];
+  if(j.carro?.tipo==="aviao"||j.carro?.e.nautico||j.nadando||(fundura(d.x,d.z)>1&&j.x>300))return [{x:j.x,z:j.z},d];
   if (distancia(j,d) < 49 && ve(j.x,j.z,d.x,d.z)) return [{x:j.x,z:j.z},d];
   const pontos = rota(j.x,j.z,d.x,d.z);
   return [{x:j.x,z:j.z},...pontos];
@@ -52,6 +53,7 @@ export class Navegacao {
       $('roteiro').append(btn);return btn;
     });
     $('limparRota').onclick=()=>this.seleciona(null);
+    $('trocaVista').onclick=()=>{this.vista=this.vista==='baia'?'cidade':'baia';this.abrir();};
     this.canvas.onclick=e=>{
       if(m.missoes.ativa)return;
       const r=this.canvas.getBoundingClientRect();
@@ -68,7 +70,7 @@ export class Navegacao {
       p.x=Math.min(LIM.x1-3,Math.max(LIM.x0+3,p.x));
       p.z=Math.min(LIM.z1-3,Math.max(LIM.z0+3,p.z));
       // Destinos no interior de edifícios são deslocados para a via de acesso.
-      if(empurrar({...p},1.2))p=naVia(p.x,p.z);
+      if(empurrar({...p},1.2,0,true)&&p.x<300)p=naVia(p.x,p.z);
       this.seleciona({...p,nome:bairro(p.x,p.z)});
     };
   }
@@ -80,6 +82,9 @@ export class Navegacao {
   }
   destino(){return this.m.missoes.destino()||this.m.vidaUrbana.destino()||this.pin;}
   abrir(){
+    if(!this.vista||$('atlas').dataset.novo!=='0')this.vista=this.m.jogador.x>330?'baia':'cidade';
+    $('atlas').dataset.novo='0';origem=VISTAS[this.vista];
+    texto($('trocaVista'),this.vista==='baia'?'Ver a cidade':'Ver a baía e a ilha');
     const {missoes:ms,jogador:j}=this.m,ativa=ms.ativa,d=this.destino(),q=ativa?.q||d||this.pin;
     $('concluidas').textContent=total(this.m)+' / '+MISSOES.length;
     this.botoes.forEach((btn,i)=>{
@@ -105,11 +110,12 @@ export class Navegacao {
     const {jogador:j,hud,frota}=this.m,ctx=this.canvas.getContext('2d'),s=this.canvas.width/lado;
     ctx.save();ctx.scale(s,s);ctx.translate(-origem.x,-origem.z);
     ctx.fillStyle=FUNDO;ctx.fillRect(origem.x,origem.z,lado,lado);
-    ctx.drawImage(hud.base,-930,-550,1380,1100);
-    legenda(ctx,'⌂   Casas     L   Lojas     M   Motos     C   Carros     ✈   Aviões',-265,-591,'#7affd9',33,false);
-    legenda(ctx,'C   /   Celular para viagens e história',-265,586,'#ffd575',32,false);
-    for(const [t,x,z] of [['ENSEADA DOS VENTOS',-225,-432],['PARQUE DA SERRA',-207,414],['AEROPORTO',-785,93],['JARDIM DOS IPÊS',-540,-180],['VILA DO TRILHO',-365,89],['PORTO NORTE',-118,-272],['CENTRO',-48,-101],['VILA MARESIA',-107,179],['BAIXADA',125,-184],['ORLA ART DÉCO',213,18],['PRAIA CORAL',323,202]]){
-      ctx.save();ctx.translate(x,z);if(x>300)ctx.rotate(-Math.PI/2);
+    ctx.drawImage(hud.base,-930,-550,2180,1100);
+    const meio=origem.x+lado/2;
+    legenda(ctx,'⌂  Casas    L  Lojas    M  Motos    C  Carros    B  Barcos    ✈  Aviões',meio,-591,'#7affd9',33,false);
+    legenda(ctx,'C   /   Celular para viagens e história',meio,586,'#ffd575',32,false);
+    for(const [t,x,z] of [['ENSEADA DOS VENTOS',-225,-432],['PARQUE DA SERRA',-207,414],['AEROPORTO',-785,93],['JARDIM DOS IPÊS',-540,-180],['VILA DO TRILHO',-365,89],['PORTO NORTE',-118,-272],['CENTRO',-48,-101],['VILA MARESIA',-107,179],['BAIXADA',125,-184],['ORLA ART DÉCO',213,18],['PRAIA CORAL',323,202],['MARINA CORAL',440,-44],['PONTE DO SOL',480,296],['VILA DAS GARÇAS',845,196],['MORRO DO MIRANTE',806,70],['PRAIA DO SOSSEGO',800,392],['BAÍA CORAL',560,-230],['MAR ABERTO',1010,-300]]){
+      ctx.save();ctx.translate(x,z);if(x===323)ctx.rotate(-Math.PI/2);
       legenda(ctx,t,0,0,'#f4def5',16);ctx.restore();
     }
     for(const c of frota.lista){
@@ -125,7 +131,7 @@ export class Navegacao {
     for(const h of casas){circulo(ctx,h.x,h.z,17,this.m.moradia.tem(h)?'#ffc566':'#fff6ed');legenda(ctx,'⌂',h.x,h.z-1,FUNDO,25,false);}
     for(const l of lojas){circulo(ctx,l.x,l.z,13,'#39ffc6');legenda(ctx,'L',l.x,l.z,FUNDO,17,false);}
     for(const c of frota.lista)if(c.fixo&&!c.destruido&&!c.motorista){
-      circulo(ctx,c.x,c.z,14,'#f5edff');legenda(ctx,c.e.duas?'M':c.tipo==='aviao'?'✈':'C',c.x,c.z,FUNDO,18,false);
+      circulo(ctx,c.x,c.z,14,'#f5edff');legenda(ctx,c.e.nautico?'B':c.e.duas?'M':c.tipo==='aviao'?'✈':'C',c.x,c.z,FUNDO,18,false);
     }
     for(const v of MISSOES){
       if(v===q&&!this.m.missoes.ativa)circulo(ctx,v.x,v.z,19.5,GPS);
@@ -164,9 +170,9 @@ export class Navegacao {
     const alvo=d||MISSOES[0],r=Math.round(distancia(j,alvo));
     const ang=orienta(j,alvo,cam.a,d?this.pontos:caminho(j,alvo));
     this.painel.firstElementChild.style.transform='rotate('+ang+'rad)';
-    const corrida=alvo.tipo==='corrida'&&!j.carro;
+    const corrida=alvo.tipo==='corrida'&&!j.carro,barco=alvo.nautica||alvo.tipo==='resgate';
     const nome=ativa?'Objetivo':alvo.nome;
     texto(this.painel.querySelector('b'),nome+' · '+r+' m');
-    texto(this.painel.querySelector('span'),ativa?'':alvo.dica?alvo.dica:corrida?'Pegue um carro para correr':alvo.id?'Entre no feixe '+({apoio:'verde',corrida:'azul',fuga:'vermelho',entrega:'amarelo'}[alvo.tipo]):'Destino marcado');
+    texto(this.painel.querySelector('span'),ativa?'':alvo.dica?alvo.dica:corrida||(barco&&!j.carro?.e.nautico&&alvo.id)?(barco?'Vá de barco: há barcos nos píeres':'Pegue um carro para correr'):alvo.id?'Entre no feixe '+({tesouro:'laranja',resgate:'rosa',apoio:'verde',corrida:'azul',fuga:'vermelho',entrega:'amarelo'}[alvo.tipo]):'Destino marcado');
   }
 }

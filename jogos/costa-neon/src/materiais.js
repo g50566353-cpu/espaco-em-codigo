@@ -8,17 +8,32 @@ export const SOL_LUZ = new THREE.Vector3(0.80, 0.50, 0.34).normalize();
 export const NEVOA = 0xd98ab0;
 
 const vec = (v) => `vec3(${v.x.toFixed(4)},${v.y.toFixed(4)},${v.z.toFixed(4)})`;
+/**
+ * Hora do dia para todos os shaders de uma vez: r = quanto é dia, g = quanto é noite, b = altura do sol.
+ * Viaja dentro da cor da névoa, que o three.js já entrega a cada material; a cor da névoa mesmo vem do céu.
+ */
+export const FASE = new THREE.Color().setRGB(0, 0, 0.379, THREE.LinearSRGBColorSpace);
+export const LUA = new THREE.Vector3(0.80, 0.40, -0.45).normalize();
+/** Direção do sol no céu, com a mesma conta do shader. */
+export const dirSol = (alvo) => { const e = -0.4 + 1.4 * FASE.b; return alvo.set(Math.cos(e) * 0.9393, Math.sin(e), Math.cos(e) * 0.3431); };
 /** Cor do céu em qualquer direção: usada pelo céu, pelo mar e pela névoa. */
 export const GLSL_CEU = /* glsl */`
+vec3 dirSol(){ float e = -0.4 + 1.4*fogColor.b; return vec3(cos(e)*0.9393, sin(e), cos(e)*0.3431); }
 vec3 corCeu(vec3 d){
-  float h = max(d.y, 0.0), s = max(dot(d, ${vec(SOL_CEU)}), 0.0);
+  float h = max(d.y, 0.0), s = max(dot(d, dirSol()), 0.0), dia = fogColor.r, noite = fogColor.g;
   vec3 c = mix(vec3(1.0,0.57,0.32), vec3(0.92,0.57,0.44), smoothstep(0.0,0.12,h));
   c = mix(c, vec3(0.33,0.44,0.66), smoothstep(0.08,0.32,h));
   c = mix(c, vec3(0.033,0.136,0.34), smoothstep(0.24,0.80,h));
-  c += vec3(1.0,0.45,0.10) * pow(s, 6.0) * 0.34 * (1.0 - smoothstep(0.0,0.5,h));
-  c += vec3(1.0,0.62,0.25) * pow(s, 160.0) * 0.8;
+  vec3 cd = mix(vec3(0.66,0.82,0.95), vec3(0.34,0.60,0.92), smoothstep(0.0,0.22,h)); cd = mix(cd, vec3(0.085,0.27,0.66), smoothstep(0.14,0.85,h));
+  vec3 cn = mix(vec3(0.150,0.105,0.215), vec3(0.050,0.055,0.135), smoothstep(0.0,0.20,h)); cn = mix(cn, vec3(0.010,0.016,0.048), smoothstep(0.15,0.75,h));
+  c = mix(mix(c, cd, dia), cn, noite);
+  c += vec3(1.0,0.45,0.10) * pow(s, 6.0) * 0.34 * (1.0 - smoothstep(0.0,0.5,h)) * (1.0-dia*0.8) * (1.0-noite);
+  c += mix(vec3(1.0,0.62,0.25), vec3(1.0,0.95,0.85), dia) * pow(s, 160.0) * 0.8 * (1.0-noite);
+  float l = max(dot(d, ${vec(LUA)}), 0.0); c += vec3(0.45,0.55,0.85) * (pow(l, 9.0)*0.05 + pow(l, 260.0)*0.35) * noite;
   return c;
 }`;
+/** Para shaders sem névoa, que precisam declarar a uniforme por conta própria: junte { fogColor: { value: FASE } }. */
+export const GLSL_CEU_SOLTO = 'uniform vec3 fogColor;\n' + GLSL_CEU;
 
 // Névoa com direção: perto do sol ela é laranja; do outro lado, rosa e roxa.
 const CH = THREE.ShaderChunk;

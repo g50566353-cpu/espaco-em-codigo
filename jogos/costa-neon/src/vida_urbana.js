@@ -1,7 +1,7 @@
 // Comércio, campanha e serviços. O progresso durável é gravado junto com o saldo.
 import { passoServico,encerrarServico,alvoServico } from 'jogo/empregos.js';
 import * as T from 'three';
-import { lojas, alturaChao, empurrar } from 'jogo/mapa.js';
+import { lojas, alturaChao, alturaMar, empurrar } from 'jogo/mapa.js';
 import { distCarro } from 'jogo/veiculos.js';
 import { real } from 'jogo/hud.js';
 
@@ -28,7 +28,7 @@ export class VidaUrbana {
   constructor(m,cena,s={}) {
     this.m=m;this.etapa=Math.min(7,Math.max(0,s?.etapa|0));this.banco=Math.max(0,s?.banco|0);
     this.final=s?.final==='jornal'?'jornal':s?.final==='bairro'?'bairro':'';
-    this.corridas=Math.max(0,s?.corridas|0);this.consertos=Math.max(0,s?.consertos|0);this.entregas=Math.max(0,s?.entregas|0);this.energia=0;this.assalto=0;this.guiando=false;
+    this.corridas=Math.max(0,s?.corridas|0);this.consertos=Math.max(0,s?.consertos|0);this.entregas=Math.max(0,s?.entregas|0);this.mergulhador=!!s?.mergulhador;this.energia=0;this.assalto=0;this.guiando=false;
     this.bloqueios=lojas.map((_,k)=>Math.min(180,Math.max(0,(s?.bloqueios?.[k]||0)-Date.now())/1000));
     this.anel=new T.Mesh(new T.TorusGeometry(27,1.15,8,64),new T.MeshBasicMaterial({color:0xffd125}));
     this.anel.visible=false;cena.add(this.anel);
@@ -40,7 +40,7 @@ export class VidaUrbana {
     this.acao.onpointerup=()=>{if(this.tocar && this.assalto<.38)this.usar=true;this.tocar=false;};
   }
   dados(){
-    return {etapa:this.etapa,banco:this.banco,final:this.final,entregas:this.entregas,corridas:this.corridas,consertos:this.consertos,
+    return {etapa:this.etapa,banco:this.banco,final:this.final,entregas:this.entregas,corridas:this.corridas,consertos:this.consertos,mergulhador:this.mergulhador,
       bloqueios:this.bloqueios.map(t=>t>0?Date.now()+t*1000:0)};
   }
   interior(){
@@ -98,7 +98,7 @@ export class VidaUrbana {
     m.abrirCelular('loja');
   }
   iniciarFrete(){
-    const j=this.m.jogador,l=lojas.filter(l=>d(j,l)>210 && d(j,l)<760);
+    const j=this.m.jogador,l=lojas.filter(l=>d(j,l)>210 && d(j,l)<760 && (l.x>440)===(j.x>440));
     if(!l.length)return false;
     this.trabalho={loja:l[Math.floor(Math.random()*l.length)],tempo:125};
     this.m.nav.pin=null;return true;
@@ -108,7 +108,7 @@ export class VidaUrbana {
     if(j.estado!=='pe'||m.policia.estrelas||m.missoes.ativa||this.trabalho||this.saque||this.guiando && [1,4].includes(this.etapa))return false;
     for(const dx of [0,1,-1,2,-2,3,-3]){
       const q={x:p.x+dx,z:p.z};
-      if(empurrar(q,.48)||m.frota.lista.some(c=>distCarro(c,q.x,q.z)<.65))continue;
+      if(empurrar(q,.48,0,true)||m.frota.lista.some(c=>distCarro(c,q.x,q.z)<.65))continue;
       Object.assign(j.p,q,{y:alturaChao(q.x,q.z),a:p.a||Math.PI,vx:0,vz:0,vy:0,vel:0,kx:0,kz:0,chao:true});
       j.semProt=1.2;m.camera.corta(j.p.a);m.nav.pin=null;return true;
     }
@@ -120,8 +120,8 @@ export class VidaUrbana {
     for(const [k,t] of this.bloqueios.entries())if(t>0)this.bloqueios[k]=Math.max(0,t-dt);
     // Reposição dos veículos especiais perdidos, fora da vista do jogador.
     for(const v of m.frota.lista)if(v.fixo&&!v.motorista){
-      if((v.destruido || v.agua || d(v,v.fixo)>55) && d(j,v)>85 && d(j,v.fixo)>28 && !m.visivel(v.x,v.z,170)){
-        Object.assign(v,v.fixo,{vx:0,vy:0,vz:0,vf:0,w:0,arfa:0,incl:0,noAr:false,agua:false,vida:v.e.vida,destruido:false,fogo:0,papel:'parado',pousar:false,y:alturaChao(v.fixo.x,v.fixo.z)});
+      if((v.destruido || v.agua || d(v,v.fixo)>(v.e.nautico?14:55)) && d(j,v)>85 && d(j,v.fixo)>28 && !m.visivel(v.x,v.z,170)){
+        Object.assign(v,v.fixo,{vx:0,vy:0,vz:0,vf:0,w:0,arfa:0,incl:0,noAr:false,agua:false,vida:v.e.vida,destruido:false,fogo:0,papel:'parado',pousar:false,y:v.e.nautico?-.42:alturaMar(v.fixo.x,v.fixo.z)});
       }
     }
     if(j.estado==='fim'){
@@ -195,5 +195,6 @@ export const paradas=[
   ['Jardim dos Ipês',arquivo.porta.x,arquivo.porta.z+1,Math.PI],
   ['Aeroporto • Pista 01',-798,221,Math.PI],['Aeroporto • Pista 19',-750,-221,0],
   ['Terminal • Moto',-643.5,130,Math.PI],
-  ['Enseada • Farol',285,-442,Math.PI/2],['Parque da Serra • Campo',-204,360,Math.PI/2]
+  ['Enseada • Farol',285,-442,Math.PI/2],['Parque da Serra • Campo',-204,360,Math.PI/2],
+  ['Marina Coral • Píer',290,-6,Math.PI/2],['Ilha das Garças • Praça',742,232,Math.PI],['Ilha das Garças • Píer',612,230,-Math.PI/2],['Ilha • Praia do Sossego',800,352,0]
 ];

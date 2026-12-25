@@ -3,7 +3,7 @@
 import * as T from 'three';
 import { Malha,V } from 'jogo/malha.js';
 import { predios, lojas, alturaChao, VIAS, Z, palmeiras } from 'jogo/mapa.js';
-import { materialGeral, GLSL_CEU } from 'jogo/materiais.js';
+import { materialGeral, GLSL_CEU_SOLTO, FASE } from 'jogo/materiais.js';
 
 export function reflexos(renderer){
   const rt=new T.WebGLCubeRenderTarget(128,{generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
@@ -16,21 +16,21 @@ export function reflexos(renderer){
   }
   g.chapa(-250,-.15,0,1900,1200,0x484450);
   const malha=new T.Mesh(g.geo(),new T.ShaderMaterial({
-    vertexColors:true,
+    vertexColors:true,uniforms:{fogColor:{value:FASE}},
     vertexShader:`varying vec3 w,n,tinta;void main(){
       w=position;n=normal;tinta=color;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);
     }`,
-    fragmentShader:`varying vec3 w,n,tinta;void main(){
+    fragmentShader:`varying vec3 w,n,tinta;uniform vec3 fogColor;void main(){
       vec2 p=fract(vec2((w.x+w.z)*.30,w.y*.31));
       float l=step(.17,p.x)*step(.3,p.y)*step(.5,w.y);
       vec3 c=mix(tinta,vec3(.064,.085,.134),l*.79);
-      gl_FragColor=vec4(c*(.31+.66*max(n.x,0.))+.015,1.);
+      gl_FragColor=vec4((c*(.31+.66*max(n.x,0.)+.25*fogColor.r)+.015)*(1.-.72*fogColor.g)+vec3(.55,.42,.24)*l*step(.62,fract(sin(dot(floor(vec2((w.x+w.z)*.30,w.y*.31)),vec2(12.9,78.2)))*43758.5))*fogColor.g*.6,1.);
     }`
   }));vista.add(malha);
   vista.add(new T.Mesh(new T.BoxGeometry(2,2,2),new T.ShaderMaterial({
     side:T.BackSide,depthWrite:false,
     vertexShader:'varying vec3 d; void main(){d=position; vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);gl_Position=p.xyww;}',
-    fragmentShader:GLSL_CEU+' varying vec3 d;void main(){gl_FragColor=vec4(corCeu(normalize(d)),1.);}'
+    uniforms:{fogColor:{value:FASE}},fragmentShader:GLSL_CEU_SOLTO+' varying vec3 d;void main(){gl_FragColor=vec4(corCeu(normalize(d)),1.);}'
   })));
   const material=materialGeral({envMapIntensity:1.08}),base=material.onBeforeCompile;
   material.onBeforeCompile=s=>{
@@ -73,7 +73,7 @@ export function contatos(cena) {
     function coloca(p,w,l){
       if(sombras.count>=164||Math.abs(m.foco.x-p.x)>74||Math.abs(m.foco.z-p.z)>74)return;
       const h=alturaChao(p.x,p.z);
-      if(p.y-h>.67 || h<-.4)return;
+      if(p.y-h>.67 || h<-.4 || p.e?.nautico)return;
       o.position.set(p.x,h+.038,p.z);o.rotation.y=p.a;o.scale.set(w,1,l);
       o.updateMatrix();sombras.setMatrixAt(sombras.count++,o.matrix);
     }

@@ -1,8 +1,9 @@
 // Frota: física arcade única para jogador, trânsito e polícia, colisões e desenho dos carros.
 import * as THREE from 'three';
-import { voar } from 'jogo/aeronautica.js';
+import { voar, helice } from 'jogo/aeronautica.js';
+import { navegar } from 'jogo/nautica.js';
 import { MODELOS, CORES, geometriaCarro, geometriaRoda, aqueceCarros } from 'jogo/carros_modelo.js';
-import { alturaChao, empurrar, NIVEL_MAR, naRua } from 'jogo/mapa.js';
+import { alturaChao, empurrar, NIVEL_MAR, naRua, naAreia, naRuaIlha, naPonte, naIlha, fundura } from 'jogo/mapa.js';
 import { limitar, mistura, amortece, dist, sorteia } from 'jogo/base.js';
 
 const G = 19, MAX = 88;
@@ -23,7 +24,7 @@ export class Frota {
     malha.geometry = g.lata; if (!malha.children.length) { const v = new THREE.Mesh(g.vidro, this.vidro); v.renderOrder = 4; v.matrixAutoUpdate = false; malha.add(v); } malha.children[0].geometry = g.vidro; malha.children[0].visible = true; malha.castShadow = malha.receiveShadow = true; malha.rotation.order = 'YXZ'; malha.visible = true;
     this.cena.add(malha);
     const c = {
-      tipo, e, cor, papel, malha, x, z, a, y: alturaChao(x, z), vx: 0, vz: 0, vy: 0, w: 0, dir: 0, vf: 0, vl: 0, arfa: 0, rola: 0, incl: 0,
+      tipo, e, cor, papel, malha, x, z, a, y: e.nautico ? NIVEL_MAR : alturaChao(x, z), vx: 0, vz: 0, vy: 0, w: 0, dir: 0, vf: 0, vl: 0, arfa: 0, rola: 0, incl: 0,
       ar: 0, noAr: false, giroRoda: 0, vida: e.vida, nitro: 1, usandoNitro: false, drift: false, motorista: null, fogo: 0, destruido: false, g, leve: false,
       ctl: { ...NEUTRO }, r: e.W * 0.52, off: [e.L * 0.34, 0, -e.L * 0.34], agua: false, solto: 0, luzFreio: false, raiva: 0,
     };
@@ -37,7 +38,9 @@ export class Frota {
 
   passo(dt) {
     for (const c of this.lista) { c.px = c.vx; c.pz = c.vz; }        // velocidade antes da batida: diz quem bateu em quem
-    for (const c of this.lista) this.mover(c, c.ctl, dt);
+    this.tempo = (this.tempo || 0) + dt;
+    // Passo menor para quem corre muito: assim nada pula por cima de uma parede fina entre dois passos.
+    for (const c of this.lista) { const n = Math.min(4, Math.ceil((Math.hypot(c.vx, c.vz) * dt) / 0.7) || 1); for (let k = 0; k < n; k++) this.mover(c, c.ctl, dt / n); }
     this.entreCarros();
   }
 
@@ -45,9 +48,10 @@ export class Frota {
     const e = c.e, parado = c.papel === 'parado' && !c.motorista && Math.abs(c.vx) + Math.abs(c.vz) + Math.abs(c.w) < 0.02 && !c.noAr;
     if (parado) { c.vx = c.vz = c.w = c.vf = c.vl = 0; c.drift = false; c.usandoNitro = false; return; }
     if(c.tipo==='aviao')return voar(this,c,k,dt);
-    const moto=!!e.duas, areia=c.x>293;
+    if(e.nautico)return navegar(this,c,k,dt,this.tempo);
+    const moto=!!e.duas, areia=naAreia(c.x,c.z);
     const praia=e.terra?.95:c.tipo==='picape'?.87:.63;
-    const pista=areia?praia:naRua(c.x,c.z)||c.x<-640?1:.91;
+    const pista=areia?praia:naRua(c.x,c.z)||c.x<-640||c.x>300&&(naPonte(c.x,c.z)||naRuaIlha(c.x,c.z))?1:.91;
     // Filtra a transição entre pisos. Pneu em escorregamento deixa menos aderência para frear.
     c.piso=(c.piso??pista)+(pista-(c.piso??pista))*amortece(13,dt);
     const grip=c.piso;
@@ -105,7 +109,7 @@ export class Frota {
 
     // Degrau alto demais à frente (lado ou costas de uma rampa) funciona como parede.
     const f = Math.sin(c.a) * e.eixo * 1.35, g = Math.cos(c.a) * e.eixo * 1.35, sent = vf >= 0 ? 1 : -1;
-    if (alturaChao(c.x + f * sent, c.z + g * sent) > c.y + 0.95 + Math.max(0, c.arfa * sent) * 2 || alturaChao(c.x, c.z) > c.y + 0.7) {
+    if (alturaChao(c.x + f * sent, c.z + g * sent) > c.y + 0.95 + Math.max(0, c.arfa * sent) * 2 || alturaChao(c.x, c.z) > c.y + 0.7 || (naIlha(c.x, c.z) && fundura(c.x, c.z) > 0.85 && fundura(c.x, c.z) > fundura(ax, az))) {
       c.x = ax; c.z = az; const forca = Math.hypot(c.vx, c.vz); c.vx *= -0.3; c.vz *= -0.3; c.w *= 0.3;
       if (forca > 2) this.dano(c, forca, c.x + f * sent, c.z + g * sent, null);
     }
@@ -135,7 +139,7 @@ export class Frota {
       const s = Math.sin(c.a), q = Math.cos(c.a);
       const ox = c.x + s * o, oz = c.z + q * o;
       p.x = ox; p.z = oz;
-      const b = empurrar(p, c.r, c.y);
+      const b = empurrar(p, c.r, c.y, !!c.e.nautico);
       if (!b) continue;
       c.x += p.x - ox; c.z += p.z - oz;
       const vn = c.vx * b.nx + c.vz * b.nz;
@@ -151,17 +155,13 @@ export class Frota {
   }
 
   entreCarros() {
-    const l = this.lista;
+    const l = this.lista, tocou = new Set();
     for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length; j++) {
       const a = l[i], b = l[j], dx = b.x - a.x, dz = b.z - a.z;
-      if (dx * dx + dz * dz > 34 || Math.abs(a.y - b.y) > 1.3) continue;
+      const alcance = (a.e.L + b.e.L) / 2 + 0.6; if (dx * dx + dz * dz > alcance * alcance || Math.abs(a.y - b.y) > 1.3) continue;
       const sa = Math.sin(a.a), ca = Math.cos(a.a), sb = Math.sin(b.a), cb = Math.cos(b.a);
-      let m = null;
-      for (const o of a.off) for (const p of b.off) {
-        const ax = a.x + sa * o, az = a.z + ca * o, bx = b.x + sb * p, bz = b.z + cb * p, d = dist(bx - ax, bz - az), f = a.r + b.r - d;
-        if (f > 0 && (!m || f > m.f)) m = { f, nx:d>1e-6?(bx-ax)/d:ca, nz:d>1e-6?(bz-az)/d:-sa, o, p, x: (ax + bx) / 2, z: (az + bz) / 2 };
-      }
-      if (!m) continue;
+      const m = sobrepoe(a, b); if (!m) continue;
+      tocou.add(a).add(b);
       const ia = 1 / a.e.massa, ib = 1 / b.e.massa, t = ia + ib;
       a.x -= m.nx * m.f * (ia / t); a.z -= m.nz * m.f * (ia / t); b.x += m.nx * m.f * (ib / t); b.z += m.nz * m.f * (ib / t);
       const vn = (b.vx - a.vx) * m.nx + (b.vz - a.vz) * m.nz;
@@ -182,6 +182,11 @@ export class Frota {
         this.dano(a, Math.min(-vn*1.05,J*ia*1.34), m.x, m.z, b);
         this.dano(b, Math.min(-vn*1.05,J*ib*1.34), m.x, m.z, a); }
     }
+    // Engavetamento: separa de novo quem ainda encosta e devolve para fora das paredes quem foi empurrado.
+    for (let k = 0; k < 3 && tocou.size; k++) {
+      const v = [...tocou]; for (const c of v) this.paredes(c);
+      for (let i = 0; i < v.length; i++) for (let j = i + 1; j < v.length; j++) { const a = v[i], b = v[j]; if (Math.abs(a.y - b.y) > 1.3) continue; const m = sobrepoe(a, b); if (!m) continue; const ia = 1 / a.e.massa, ib = 1 / b.e.massa, t = ia + ib; a.x -= m.nx * m.f * ia / t; a.z -= m.nz * m.f * ia / t; b.x += m.nx * m.f * ib / t; b.z += m.nz * m.f * ib / t; }
+    }
   }
   dano(c, forca, x, z, outro) {
     if (forca > 5 && !c.destruido) c.vida = Math.max(0, c.vida - (forca - 4) * 0.95 * (c.blindagem ?? 1));
@@ -195,15 +200,14 @@ export class Frota {
       const m = c.malha, e = c.e;
       m.position.set(c.x, c.y+(c.afunda||0), c.z); m.rotation.set(-c.arfa-(c.transferencia||0), c.a, c.incl);
       m.updateMatrix(); m.matrixAutoUpdate = false; m.matrixWorldNeedsUpdate = true;
-      const d = dist(c.x - ox, c.z - oz), leve = d > (c.leve ? 40 : 46); if (leve !== c.leve) { c.leve = leve; m.geometry = leve ? c.g.longe : c.g.lata; m.children[0].visible = !leve; }
+      const d = dist(c.x - ox, c.z - oz), leve = d > (c.leve ? 40 : 46); if (leve !== c.leve) { c.leve = leve; m.geometry = leve ? c.g.longe : c.g.lata; m.children[0].visible = !leve && !!c.g.vidro; }
       if(c.tipo==='aviao') {
         if(!m.children[1]){
-          const helice=new THREE.Mesh(new THREE.BoxGeometry(.14,2.22,.065),new THREE.MeshStandardMaterial({color:0x282435}));
-          helice.position.set(0,1.19,3.74);m.add(helice);
+          m.add(helice(this.mat));
         }
-        m.children[1].rotation.z=c.motorista?performance.now()*.034:0.6;continue;
+        m.children[1].rotation.z=c.motorista?performance.now()*.034:0.6;m.children[1].children[0].visible=!!c.motorista;continue;
       }
-      if (n + nl + 4 > MAX * 4 || d > 260) continue; const R = leve ? this.rodasL : this.rodas;
+      if (e.nautico || n + nl + 4 > MAX * 4 || d > 260) continue; const R = leve ? this.rodasL : this.rodas;
       for (let k = 0; k < 4; k++) {
         if(e.duas && k%2)continue;
         const f = k < 2 ? 1 : -1, s = k % 2 ? 1 : -1;
@@ -217,6 +221,23 @@ export class Frota {
 }
 const A = new THREE.Matrix4(), P = new THREE.Vector3(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), E = new THREE.Euler();
 
+/** Duas carrocerias como retângulos girados: menor recuo que as separa, normal de a para b e ponto de contato. */
+export function sobrepoe(a, b) {
+  const dx = b.x - a.x, dz = b.z - a.z, sa = Math.sin(a.a), ca = Math.cos(a.a), sb = Math.sin(b.a), cb = Math.cos(b.a), La = a.e.L / 2 - 0.05, Wa = a.e.W / 2, Lb = b.e.L / 2 - 0.05, Wb = b.e.W / 2; let f = 1e9, nx = 0, nz = 0;
+  for (const [x, z] of [[sa, ca], [-ca, sa], [sb, cb], [-cb, sb]]) {
+    const d = dx * x + dz * z, r = La * Math.abs(sa * x + ca * z) + Wa * Math.abs(-ca * x + sa * z) + Lb * Math.abs(sb * x + cb * z) + Wb * Math.abs(-cb * x + sb * z), p = r - Math.abs(d);
+    if (p <= 0) return null; if (p < f) { f = p; const s = d < 0 ? -1 : 1; nx = x * s; nz = z * s; }
+  }
+  let x = 0, z = 0, n = 0; for (const [p, o, L, W, Lo, Wo] of [[a, b, La, Wa, Lb, Wb], [b, a, Lb, Wb, La, Wa]]) { const s = Math.sin(p.a), q = Math.cos(p.a), so = Math.sin(o.a), qo = Math.cos(o.a); for (const [i, j] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) { const X = p.x + s * L * i - q * W * j, Z = p.z + q * L * i + s * W * j, u = X - o.x, v = Z - o.z; if (Math.abs(u * so + v * qo) <= Lo + 0.02 && Math.abs(-u * qo + v * so) <= Wo + 0.02) { x += X; z += Z; n++; } } }
+  if (n) { x /= n; z /= n; } else { x = (a.x + b.x) / 2; z = (a.z + b.z) / 2; }
+  return { f, nx, nz, x, z, o: limitar((x - a.x) * sa + (z - a.z) * ca, -a.e.L * 0.34, a.e.L * 0.34), p: limitar((x - b.x) * sb + (z - b.z) * cb, -b.e.L * 0.34, b.e.L * 0.34) };
+}
+/** Altura da lataria sob o ponto: capô, teto ou convés. Fora do veículo, -99. */
+export function tetoCarro(c, x, z, folga = 0) {
+  const s = Math.sin(c.a), q = Math.cos(c.a), dx = x - c.x, dz = z - c.z, f = dx * s + dz * q, l = Math.abs(-dx * q + dz * s); if (Math.abs(f) > c.e.L / 2 + folga || l > c.e.W / 2 + folga) return -99;
+  const e = c.e, k = e.duas || e.monta ? 0.8 : e.nautico ? (c.tipo === 'traineira' ? (f > -0.4 && f < 2.1 ? 0.7 : 0.26) : 0.42) : c.tipo === 'aviao' ? 0.72 : c.tipo === 'van' ? 0.98 : c.tipo === 'conversivel' ? 0.72 : Math.abs(f + e.L * 0.04) < e.L * 0.23 ? 0.97 : 0.66;
+  return c.y + e.H * k;
+}
 /** Distância do ponto à lataria (aprox.), para saber se dá para entrar. */
 export function distCarro(c, x, z) {
   const s = Math.sin(c.a), q = Math.cos(c.a), dx = x - c.x, dz = z - c.z;

@@ -83,7 +83,7 @@ export class Efeitos {
   atropelaObjetos(c, aviso) {
     const v = Math.hypot(c.vx, c.vz); if (v < 1.4) return;
     const s = Math.sin(c.a), q = Math.cos(c.a);
-    this.pertoObj(c.x, c.z, (o) => {
+    if (c.e.nautico) return; this.pertoObj(c.x, c.z, (o) => {
       const dx = o.x - c.x, dz = o.z - c.z, f = dx * s + dz * q, l = -dx * q + dz * s, [r, perda] = FISICA[o.tipo];
       if (Math.abs(f) > c.e.L / 2 + r || Math.abs(l) > c.e.W / 2 + r || c.y > o.y + 1.4) return;
       o.solto = true; o.dorme = false; o.t = 0; this.vivos.add(o);

@@ -96,6 +96,8 @@ export class Som {
   buzina(x, z) { if (!this.ok) return; const t = this.c.currentTime, v = this.vol(x, z) * 0.09, f = acaso(330, 460); for (const d of [0, 0.22]) { this.nota('square', f, t + d, 0.17, v); this.nota('square', f * 1.26, t + d, 0.17, v); } }
   buzinaJogador(on) { if (this.ok) this.vai(this.bG.gain, on ? 0.09 : 0, 0.015); }
   toca(l, tipo = 'square', v = 0.1, p = 0.09, dur = 0.16) { if (!this.ok) return; const t = this.c.currentTime; l.forEach((n, i) => this.nota(tipo, HZ(n), t + i * p, dur, v)); }
+  /** Corpo ou casco batendo na água. */
+  respingo(x, z) { if (!this.ok || this.c.currentTime < (this.ur || 0)) return; const t = this.c.currentTime, v = this.vol(x, z); this.ur = t + 0.12; this.chiado(t, 0.5, v * 0.5, 'bandpass', 900); this.chiado(t + 0.05, 0.8, v * 0.22, 'highpass', 2400); }
   porta() { if (this.ok) { const t = this.c.currentTime; this.chiado(t + 0.12, 0.09, 0.3, 'lowpass', 700); this.nota('triangle', 110, t + 0.12, 0.1, 0.3, this.fx, { ate: 60 }); } }
   pulo() { if (this.ok) this.chiado(this.c.currentTime, 0.08, 0.08, 'bandpass', 700); }
   estrela() { this.toca([76, 71], 'sawtooth', 0.09, 0.11); } livre() { this.toca([67, 72, 76], 'triangle', 0.16); } missao() { this.toca([57, 64, 69, 76], 'sawtooth', 0.09, 0.08, 0.3); }

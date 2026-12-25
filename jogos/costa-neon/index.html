@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Costa Neon 5 · Baía Coral</title>
+<title>Costa Neon 6 · Baía Coral</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23170b2b'/%3E%3Cpath d='M6 25L11 7L21 25L26 7' stroke='%23ff3fb4' fill='none' stroke-width='4'/%3E%3C/svg%3E">
 <meta name="claude:search" content="Costa Neon é um jogo 3D de mundo aberto numa cidade de praia ao pôr do sol, com neon, palmeiras, trânsito e polícia. A pessoa anda a pé, luta, usa armas, entra nos carros, faz drift, pilota motos e aviões, entra em lojas e investiga uma fraude no bairro. Jogo de carros e ação em terceira pessoa, com teclado e mouse ou botões na tela.">
 <link rel="stylesheet" href="estilo.css">
@@ -13,9 +13,9 @@
 <canvas id="c" tabindex="-1" aria-label="Costa Neon, jogo em 3D"></canvas>
 
 <div id="hud" aria-hidden="true">
-  <div id="topo"><div id="estrelas"></div><div id="grana">$0</div><div id="soma"></div></div>
+  <div id="topo"><div id="estrelas"></div><div id="grana">$0</div><div id="relogio"></div><div id="soma"></div></div>
   <div id="missao"><span id="mtxt"></span><b id="mtempo"></b><span id="mextra"></span></div>
-  <div id="canto"><canvas id="mapa" width="300" height="300"></canvas><div id="vida" class="barra"><i></i></div><div id="colete" class="barra"><i></i></div></div>
+  <div id="canto"><canvas id="mapa" width="300" height="300"></canvas><div id="vida" class="barra"><i></i></div><div id="colete" class="barra"><i></i></div><div id="folego" class="barra"><i></i></div></div>
   <div id="painel">
     <div id="radio"></div>
     <div class="velo"><b id="vel">0</b><span>km/h</span></div>
@@ -47,7 +47,7 @@
 </div>
 
 <main id="menu" class="camada">
-  <div class="marca"><div class="local"><i></i> BAÍA CORAL · VOL. 05</div>
+  <div class="marca"><div class="local"><i></i> BAÍA CORAL · VOL. 06</div>
     <h1><span>Costa</span><em>Neon</em></h1>
   </div>
   <button id="jogar" class="grande">Jogar</button>
@@ -57,6 +57,7 @@
     <section><h2>A pé</h2><dl><dt>W A S D</dt><dd>andar</dd><dt>Shift</dt><dd>correr</dd><dt>Espaço</dt><dd>pular</dd><dt>Mouse</dt><dd>girar a câmera</dd><dt>E ou F</dt><dd>entrar / interagir</dd></dl></section>
     <section><h2>Luta e armas</h2><dl><dt>Clique ou J</dt><dd>socar ou atirar</dd><dt>Direito ou K</dt><dd>mirar ou defender</dd><dt>1 a 5, Q</dt><dd>trocar de arma</dd><dt>R</dt><dd>recarregar</dd></dl></section>
     <section><h2>Veículos</h2><dl><dt>W S</dt><dd>acelerar e ré</dd><dt>A D</dt><dd>virar</dd><dt>Espaço</dt><dd>freio de mão</dd><dt>Shift</dt><dd>nitro</dd><dt>R</dt><dd>trocar a rádio</dd><dt>H</dt><dd>buzina</dd></dl></section>
+    <section><h2>Água</h2><dl><dt>W A S D</dt><dd>nadar</dd><dt>X</dt><dd>mergulhar (segure)</dd><dt>Espaço</dt><dd>subir</dd><dt>E</dt><dd>entrar no barco ou jet ski</dd></dl></section>
   </div>
   <p class="toque-dica">No celular: alavanca à esquerda, arraste para olhar, botões à direita. A mira ajuda sozinha.</p>
 </main>
@@ -67,13 +68,13 @@
   <button id="verMapa">Mapa e missões</button>
   <button id="reiniciar">Voltar ao início</button>
   <button id="zerar">Apagar progresso</button>
-  <p><b>C</b> celular e história · <b>E</b> usar o caixa · segure <b>G</b> para assaltar<br>Avião · <b>W</b> decolar e subir · <b>S</b> descer · <b>O</b> pouso automático</p>
-  <p>Marcadores de luz no mapa: <b class="c">C</b> corrida, <b class="f">F</b> fuga, <b class="e">E</b> entrega, <b>A</b> apoio.</p>
+  <p><b>C</b> celular e história · <b>E</b> usar o caixa · segure <b>G</b> para assaltar<br>Avião · <b>W</b> decolar e subir · <b>S</b> descer · <b>O</b> pouso automático<br>Água · segure <b>X</b> para mergulhar, <b>Espaço</b> para subir · barcos no píer da orla e no da ilha</p>
+  <p>Marcadores de luz no mapa: <b class="c">C</b> corrida, <b class="f">F</b> fuga, <b class="e">E</b> entrega, <b>A</b> apoio, <b>T</b> mergulho, <b>R</b> resgate.</p>
 </div>
 
 <section id="atlas" hidden aria-labelledby="nomeCidade">
   <div class="atlas-painel">
-    <header><div><small>COSTA NEON &nbsp; / &nbsp; MAPA</small><h2 id="nomeCidade">Baía Coral</h2></div><button id="fecharMapa" aria-label="Fechar mapa">Voltar <kbd>M</kbd></button></header>
+    <header><div><small>COSTA NEON &nbsp; / &nbsp; MAPA</small><h2 id="nomeCidade">Baía Coral</h2></div><button id="trocaVista">Ver a baía e a ilha</button><button id="fecharMapa" aria-label="Fechar mapa">Voltar <kbd>M</kbd></button></header>
     <div class="atlas-corpo">
       <div class="atlas-carta">
         <canvas id="cidade" width="1420" height="1420" aria-label="Mapa de Baía Coral. Clique para marcar destino."></canvas>

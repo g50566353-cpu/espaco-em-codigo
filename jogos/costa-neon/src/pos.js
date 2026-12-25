@@ -29,21 +29,23 @@ export class Pos {
     this.mAoB = M(`uniform sampler2D m; uniform vec2 px; void main(){ vec2 c = texture2D(m,u).rg; float s = c.r, w = 1.0; for (int i=-2;i<2;i++) for (int j=-2;j<2;j++){ vec2 q = texture2D(m, u+(vec2(float(i),float(j))+0.5)*px).rg; float k = max(0.0, 1.0-abs(q.g-c.g)*140.0); s += q.r*k; w += k; } gl_FragColor = vec4(s/w, c.g, 0.0, 1.0); }`, { m: { value: null }, px: { value: new THREE.Vector2() } });
     // Raios de sol: o que é claro no céu escorre para longe do disco; prédios e copas cortam a luz.
     this.mRaio = M(`uniform sampler2D m, z; uniform vec2 sol; void main(){ vec2 q = u, d = (sol-u)/14.0*0.8; float s = 0.0, k = 1.0; for (int i=0;i<14;i++){ q += d; float ceu = step(0.99999, texture2D(z, clamp(q,0.0,1.0)).r); s += ceu*k*(0.25+smoothstep(0.35,0.0,length(q-sol))*2.2); k *= 0.93; } gl_FragColor = vec4(vec3(1.0,0.56,0.28)*s/14.0, 1.0); }`, { m: { value: null }, z: { value: null }, sol: { value: new THREE.Vector2() } });
-    this.fim = M(`uniform sampler2D m,b1,b2,ao,rs; uniform float forca,nitro,dano,pb,fao,frs; uniform vec2 px;
+    this.fim = M(`uniform sampler2D m,b1,b2,ao,rs; uniform float forca,nitro,dano,pb,fao,frs,agua,t; uniform vec2 px,lente; uniform sampler2D zz; uniform vec3 mar;
       vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.0,1.0); }
-      void main(){ vec2 q = u-0.5; float l = dot(q,q); vec3 c;
+      void main(){ vec2 U = u; if (agua > 0.0) U += vec2(sin(u.y*19.0+t*2.1), cos(u.x*17.0+t*1.7))*0.0022*agua; vec2 q = U-0.5; float l = dot(q,q); vec3 c;
         if (nitro > 0.01) { c = vec3(0.0); for (int i=0;i<8;i++){ float k = float(i)/8.0*nitro*0.11*smoothstep(0.02,0.4,l); vec2 p = 0.5+q*(1.0-k); c += vec3(texture2D(m,p+q*nitro*0.006).r, texture2D(m,p).g, texture2D(m,p-q*nitro*0.006).b); } c /= 8.0; }
-        else { c = texture2D(m,u).rgb; vec3 viz = (texture2D(m,u+vec2(px.x,0.0)).rgb+texture2D(m,u-vec2(px.x,0.0)).rgb+texture2D(m,u+vec2(0.0,px.y)).rgb+texture2D(m,u-vec2(0.0,px.y)).rgb)*0.25; c = max(vec3(0.0), c + clamp(c-viz, -0.12, 0.12)*0.55); }
+        else { c = texture2D(m,U).rgb; vec3 viz = (texture2D(m,U+vec2(px.x,0.0)).rgb+texture2D(m,U-vec2(px.x,0.0)).rgb+texture2D(m,U+vec2(0.0,px.y)).rgb+texture2D(m,U-vec2(0.0,px.y)).rgb)*0.25; c = max(vec3(0.0), c + clamp(c-viz, -0.12, 0.12)*0.55); }
         float o = mix(1.0, texture2D(ao,u).r, fao); c *= mix(vec3(o*o, o*sqrt(o), o*1.0), vec3(1.0), smoothstep(0.9, 2.5, max(c.r,c.g)));
         c += texture2D(rs,u).rgb*frs;
         c += (texture2D(b1,u).rgb*0.55+texture2D(b2,u).rgb*0.75)*forca;
+        // Debaixo d'água a luz some com a distância e puxa para o azul-esverdeado.
+        if (agua > 0.0) { float z = texture2D(zz,U).r, d = lente.x*lente.y/(lente.y - z*(lente.y - lente.x)); c = mix(c, mix(c*vec3(0.42,0.86,0.95), mar, 1.0-exp(-d*0.062)), agua); }
         c = aces(c*0.74);
         float y = dot(c, vec3(0.3,0.59,0.11)); c = mix(vec3(y), c, 1.015);
         c = mix(c*vec3(0.94,1.0,1.08)+vec3(0.0,0.004,0.014), c*vec3(1.05,1.0,0.94), smoothstep(0.08,0.65,y));   // sombra fria, luz quente
         c *= 1.0 - l*0.48; c = mix(c, vec3(0.75,0.02,0.08), dano*smoothstep(0.08,0.5,l)*0.75);
         c = mix(vec3(dot(c,vec3(0.33))), c, 1.0-pb);
         c = mix(c*12.92, 1.055*pow(max(c,0.0),vec3(0.41666))-0.055, step(0.0031308,c));
-        gl_FragColor = vec4(c,1.0); }`, { m: { value: null }, b1: { value: null }, b2: { value: null }, forca: { value: 0.9 }, nitro: { value: 0 }, dano: { value: 0 }, pb: { value: 0 }, ao: { value: null }, rs: { value: null }, fao: { value: 0 }, frs: { value: 0 }, px: { value: new THREE.Vector2() } });
+        gl_FragColor = vec4(c,1.0); }`, { m: { value: null }, b1: { value: null }, b2: { value: null }, forca: { value: 0.9 }, nitro: { value: 0 }, dano: { value: 0 }, pb: { value: 0 }, ao: { value: null }, rs: { value: null }, fao: { value: 0 }, frs: { value: 0 }, agua: { value: 0 }, t: { value: 0 }, zz: { value: null }, lente: { value: new THREE.Vector2(0.25, 1500) }, mar: { value: new THREE.Color(0.03, 0.27, 0.33) }, px: { value: new THREE.Vector2() } });
     this.pb = 0;
   }
   tamanho(w, h) {
@@ -56,13 +58,13 @@ export class Pos {
   desenha(cena, camera) {
     const r = this.r;
     r.setRenderTarget(this.alvo); r.render(cena, camera);
-    const u = this.fim.uniforms, Z = this.alvo.depthTexture; u.px.value.set(1 / this.alvo.width, 1 / this.alvo.height); u.fao.value = this.sombra ? 1 : 0; u.frs.value = 0;
+    const u = this.fim.uniforms, Z = this.alvo.depthTexture; u.zz.value = Z; u.agua.value = this.agua || 0; u.t.value = this.tempo || 0; u.px.value.set(1 / this.alvo.width, 1 / this.alvo.height); u.fao.value = this.sombra ? 1 : 0; u.frs.value = 0;
     if (this.sombra) {
       const a = this.mAo.uniforms; a.z.value = Z; a.pi.value.copy(camera.projectionMatrixInverse); a.px.value.set(1 / this.ao.width, 1 / this.ao.height); a.esc.value = 0.5 / Math.tan((camera.fov * Math.PI) / 360); this.passa(this.mAo, this.ao);
       this.mAoB.uniforms.m.value = this.ao.texture; this.mAoB.uniforms.px.value.set(1 / this.ao.width, 1 / this.ao.height); this.passa(this.mAoB, this.ao2);
     }
-    if (this.raios) {
-      camera.getWorldDirection(DV); const frente = DV.dot(this.sol); if (frente > 0.12) { PV.copy(camera.position).addScaledVector(this.sol, 500).project(camera); this.mRaio.uniforms.z.value = Z; this.mRaio.uniforms.sol.value.set(PV.x * 0.5 + 0.5, PV.y * 0.5 + 0.5); this.passa(this.mRaio, this.raio); u.frs.value = 0.42 * Math.min(1, (frente - 0.12) * 2.2); }
+    if (this.raios && (this.forcaSol ?? 1) > 0.02 && !this.agua) {
+      camera.getWorldDirection(DV); const frente = DV.dot(this.sol); if (frente > 0.12) { PV.copy(camera.position).addScaledVector(this.sol, 500).project(camera); this.mRaio.uniforms.z.value = Z; this.mRaio.uniforms.sol.value.set(PV.x * 0.5 + 0.5, PV.y * 0.5 + 0.5); this.passa(this.mRaio, this.raio); u.frs.value = 0.42 * Math.min(1, (frente - 0.12) * 2.2) * (this.forcaSol ?? 1); }
     }
     u.ao.value = this.ao2.texture; u.rs.value = this.raio.texture;
     if (this.brilho) {

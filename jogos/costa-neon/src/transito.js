@@ -1,5 +1,5 @@
 // Trânsito: carros que seguem faixas, param no sinal, freiam para não bater e somem longe da vista.
-import { VIAS as X, Z, FAIXAS, MEIA_RUA, vagas, naRua } from 'jogo/mapa.js';
+import { VIAS as X, Z, FAIXAS, MEIA_RUA, vagas, naRua, naIlha, NOS, VOLTA_ILHA, ruaIlhaPerto } from 'jogo/mapa.js';
 import { acaso, sorteia, limitar, difAng, dist } from 'jogo/base.js';
 
 export const CICLO = 24;
@@ -16,8 +16,22 @@ export function naFaixa(v, u) {
 }
 const angVia = (v) => (v.eixo === 'z' ? (v.s > 0 ? 0 : Math.PI) : v.s > 0 ? Math.PI / 2 : -Math.PI / 2);
 
+/** Trânsito da ilha: uma volta pelas ruas da vila, sempre pela direita. s = 1 ou -1 é o sentido. */
+function entraNaVolta(c) {
+  const n = VOLTA_ILHA.length; let m = null;
+  for (let i = 0; i < n; i++) for (const s of [1, -1]) { const A = NOS[VOLTA_ILHA[i]], B = NOS[VOLTA_ILHA[(i + s + n) % n]], L = Math.hypot(B.x - A.x, B.z - A.z), ux = (B.x - A.x) / L, uz = (B.z - A.z) / L, t = limitar((c.x - A.x) * ux + (c.z - A.z) * uz, 0, L), d = Math.hypot(A.x + ux * t - c.x, A.z + uz * t - c.z) + (Math.sin(c.a) * ux + Math.cos(c.a) * uz < 0 ? 8 : 0); if (!m || d < m.d) m = { d, i: (i + s + n) % n, s }; }
+  c.volta = { i: m.i, s: m.s };
+}
+/** Ponto a perseguir na volta da ilha, já deslocado para a faixa da direita. */
+function alvoIlha(c) {
+  const v = c.volta, n = VOLTA_ILHA.length, P = (k) => NOS[VOLTA_ILHA[(k + n * 9) % n]]; let B = P(v.i), A = P(v.i - v.s), L = Math.hypot(B.x - A.x, B.z - A.z), ux = (B.x - A.x) / L, uz = (B.z - A.z) / L, t = (c.x - A.x) * ux + (c.z - A.z) * uz;
+  if (t > L - 7) { v.i = (v.i + v.s + n) % n; A = B; B = P(v.i); L = Math.hypot(B.x - A.x, B.z - A.z); ux = (B.x - A.x) / L; uz = (B.z - A.z) / L; t = Math.max(0, (c.x - A.x) * ux + (c.z - A.z) * uz); }
+  const q = Math.min(L, t + 7 + Math.max(0, c.vf) * 0.5); return { x: A.x + ux * q - uz * 2.9, z: A.z + uz * q + ux * 2.9, falta: L - t };
+}
 /** Encaixa um carro qualquer na via mais próxima, no sentido em que já aponta. */
 export function encaixa(c) {
+  if (naIlha(c.x, c.z)) { c.via = null; c.curva = null; c.plano = null; c.prox = 0; entraNaVolta(c); return; }
+  c.volta = null;
   const vx = X.reduce((m, q, i) => (Math.abs(q - c.x) < Math.abs(X[m] - c.x) ? i : m), 0), hz = Z.reduce((m, q, i) => (Math.abs(q - c.z) < Math.abs(Z[m] - c.z) ? i : m), 0);
   const fx = Math.sin(c.a), fz = Math.cos(c.a), dv = Math.abs(X[vx] - c.x), dh = Math.abs(Z[hz] - c.z);
   const eixo = dv < MEIA_RUA && dh < MEIA_RUA ? (Math.abs(fz) > Math.abs(fx) ? 'z' : 'x') : dv < dh ? 'z' : 'x';
@@ -48,14 +62,17 @@ export class Transito {
   constructor(mundo) { this.m = mundo; this.t = 0; this.alvo = 30; this.estacionados = 16; this.reciclados = 0; }
 
   dirige(c, dt) {
-    const m = this.m, k = c.ctl, v = c.via, [, L] = eixos(v);
+    const m = this.m, k = c.ctl; if (!c.via && !c.volta) encaixa(c); const v = c.via, L = v ? eixos(v)[1] : null;
     k.nitro = false; k.freioMao = false;
-    if (c.solto > 0) { c.solto -= dt; k.acel = 0; k.dir = 0; if (c.solto <= 0 && Math.abs(difAng(c.a, angVia(v))) > 1.9 && !c.curva) encaixa(c); return; }
+    if (c.solto > 0) { c.solto -= dt; k.acel = 0; k.dir = 0; if (c.solto <= 0 && (!v || Math.abs(difAng(c.a, angVia(v))) > 1.9) && !c.curva) encaixa(c); return; }
     if (c.panico > 0) c.panico -= dt; const medo = c.panico > 0; let alvo, quer = medo ? 23 : c.cruzeiro;
     if (c.curva) {
       while (c.curva.length && dist(c.curva[0].x - c.x, c.curva[0].z - c.z) < 3.2) c.curva.shift();
       if (!c.curva.length) c.curva = null; else { alvo = c.curva[Math.min(1, c.curva.length - 1)]; quer = Math.min(quer, medo ? 10 : 6.4); }
     }
+    if (!alvo && c.volta) { alvo = alvoIlha(c); quer = Math.min(quer, alvo.falta < 16 ? 6 : 10.5); c.noSinal = false; }
+    // Sirene atrás: encosta na faixa da direita e quase para.
+    if (v && !c.curva && c.tipo !== 'policia' && m.policia.estrelas) for (const o of m.frota.lista) if (o.papel === 'perseguicao' && !o.e.nautico) { const dx = c.x - o.x, dz = c.z - o.z, f = dx * Math.sin(c.a) + dz * Math.cos(c.a); if (f > 3 && f < 34 && Math.abs(-dx * Math.cos(c.a) + dz * Math.sin(c.a)) < 6 && o.vf > 8) { v.f = 1; quer = Math.min(quer, 3.5); c.cede = m.tempo; break; } }
     if (!alvo) {
       const u = v.eixo === 'z' ? c.z : c.x, falta = (L[c.prox] - u) * v.s;
       if (!c.plano && falta < 42) planeja(c);
@@ -76,7 +93,7 @@ export class Transito {
     if (bloqueio && livre < 7 && c.vf < 1.5) {
       c.espera += dt;
       if (bloqueio === m.jogador.p || bloqueio === m.jogador.carro) { if (c.espera > 1.2 && c.buzina <= 0) { c.buzina = acaso(2.5, 5); m.som?.buzina(c.x, c.z); } }
-      const imovel = bloqueio.e && !bloqueio.via && Math.abs(bloqueio.vf) < 0.5;
+      const imovel = v && bloqueio.e && !bloqueio.via && Math.abs(bloqueio.vf) < 0.5;
       if (imovel && c.espera > 2.2) { if (c.espera < 4) { k.acel = -0.6; k.dir = 0; return; } c.via.f ^= 1; c.espera = 0; }
     } else c.espera = Math.max(0, c.espera - dt * 2);
     c.buzina -= dt;
@@ -91,6 +108,7 @@ export class Transito {
   }
 
   nascer(tipo, longe = 90, serve = null, tentativas = 12) {
+    if (this.m.foco.x > 500) return this.nascerIlha(tipo, Math.min(longe, 70));
     const { foco } = this.m;
     for (let t = 0; t < tentativas; t++) {
       const eixo = sorteia(['z', 'x']), L = eixo === 'z' ? Z : X, i = Math.floor(acaso(0, eixo === 'z' ? X.length : Z.length)), k = Math.floor(acaso(0, L.length - 1)), s = sorteia([1, -1]), v = { eixo, i, s, f: sorteia([0, 1]) };
@@ -99,6 +117,16 @@ export class Transito {
       const c = this.m.frota.criar(tipo, p.x, p.z, angVia(v), 'transito');
       c.via = v; c.prox = s > 0 ? k + 1 : k; c.motorista = 'npc'; this.zera(c); c.vx = Math.sin(c.a) * 9; c.vz = Math.cos(c.a) * 9; c.vf = 9;
       return c;
+    }
+    return null;
+  }
+  /** Nasce na volta da ilha, longe da vista. */
+  nascerIlha(tipo, longe = 60) {
+    const F = this.m.foco, n = VOLTA_ILHA.length;
+    for (let k = 0; k < 10; k++) {
+      const i = Math.floor(acaso(0, n)), s = sorteia([1, -1]), A = NOS[VOLTA_ILHA[i]], B = NOS[VOLTA_ILHA[(i + s + n) % n]], L = Math.hypot(B.x - A.x, B.z - A.z), t = acaso(12, L - 12), ux = (B.x - A.x) / L, uz = (B.z - A.z) / L, x = A.x + ux * t - uz * 2.9, z = A.z + uz * t + ux * 2.9, d = dist(x - F.x, z - F.z);
+      if (d < longe || d > 330 || (d < 165 && this.m.visivel(x, z, 165)) || this.m.frota.lista.some((c) => dist(c.x - x, c.z - z) < 13)) continue;
+      const c = this.m.frota.criar(tipo, x, z, Math.atan2(ux, uz), 'transito'); c.via = null; c.volta = { i: (i + s + n) % n, s }; c.motorista = 'npc'; this.zera(c); c.vx = ux * 7; c.vz = uz * 7; c.vf = 7; return c;
     }
     return null;
   }
@@ -123,18 +151,18 @@ export class Transito {
     this.t -= dt; if (this.t > 0) return; this.t = 0.25;
     let n = 0, pat = 0, est = 0;
     for (const c of [...frota.lista]) {
-      if (c.fixo || c.missao || c === this.m.jogador.carro || c.papel === 'perseguicao' || c.papel === 'equipe') continue;
+      if (c.e.nautico || c.fixo || c.missao || c === this.m.jogador.carro || c.papel === 'perseguicao' || c.papel === 'equipe') continue;
       const d = dist(c.x - foco.x, c.z - foco.z), visto = d < 170 && this.m.visivel(c.x, c.z, 170);
-      const lixo = c.papel === 'transito' && (c.quieto > 22 || !naRua(c.x, c.z) && c.quieto > 6 || c.vida <= 0);
+      const lixo = c.papel === 'transito' && (c.quieto > 22 || !naRua(c.x, c.z) && !c.volta && c.quieto > 6 || c.vida <= 0);
       if (!visto && (d > 235 || (lixo && d > 45) || (c.papel === 'largado' && d > 130))) { if (lixo) this.reciclados++; if (c.vaga) c.vaga.c = null; frota.remover(c); continue; }
       if (c.papel === 'transito') c.tipo === 'policia' ? pat++ : n++; else if (c.papel === 'parado') est++;
     }
     // Carros largados não se acumulam: passou de 16, sai o mais longe que ninguém está vendo; passou de 22, sai o mais longe.
     const larg = frota.lista.filter((c) => c.papel === 'largado' && !c.fixo && !c.missao && c !== this.m.jogador.carro).map((c) => ({ c, d: dist(c.x - foco.x, c.z - foco.z) })).sort((a, b) => b.d - a.d);
     if (larg.length > 16) { const q = larg.find((o) => o.d > 30 && !this.m.visivel(o.c.x, o.c.z, 170)) || (larg.length > 22 ? larg[0] : null); if (q) { if (q.c.vaga) q.c.vaga.c = null; frota.remover(q.c); } }
-    if (n < this.alvo) this.nascer(sorteia(['sedan', 'sedan', 'sedan', 'taxi', 'conversivel', 'picape', 'van', 'compacto', 'utilitario', 'pista', 'trilha', 'gt', 'esportivo']), n < this.alvo * 0.5 ? 45 : 90);
+    if (n < (foco.x > 500 ? 8 : this.alvo)) this.nascer(sorteia(['sedan', 'sedan', 'sedan', 'taxi', 'conversivel', 'picape', 'van', 'compacto', 'utilitario', 'pista', 'trilha', 'gt', 'esportivo']), n < this.alvo * 0.5 ? 45 : 90);
     // Sempre há patrulha rodando, mesmo sem estrelas.
-    if (pat < 2 && !this.m.policia.estrelas) this.nascer('policia', 70);
+    if (pat < (foco.x > 500 ? 1 : 2) && !this.m.policia.estrelas) this.nascer('policia', 70);
     if (est < this.estacionados) for (let t = 0; t < 14; t++) {
       const v = sorteia(vagas), d = dist(v.x - foco.x, v.z - foco.z);
       if (v.c || d > 135 || d < 14 || this.m.visivel(v.x, v.z, 110) || frota.lista.some((c) => dist(c.x - v.x, c.z - v.z) < 5.4)) continue;

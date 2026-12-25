@@ -1,6 +1,6 @@
 // Câmera de 3ª pessoa: gira livre a pé, segue o carro com atraso nas curvas e não atravessa prédios.
 import * as THREE from 'three';
-import { raio, alturaChao, empurrar } from 'jogo/mapa.js';
+import { raio, alturaChao, alturaMar, empurrar, NIVEL_MAR } from 'jogo/mapa.js';
 import { amortece, difAng, limitar, mistura } from 'jogo/base.js';
 
 export class Camera {
@@ -22,7 +22,8 @@ export class Camera {
       }
       dist = c.tipo==='aviao'?16:c.e.L * 0.5 + 3.7 + k * 1.5; alt = c.e.H * 0.72 + 0.35; x = c.x; y = c.y; z = c.z;
       fov = 62 + k * 11 + (c.usandoNitro ? 13 : 0);
-    } else { const p = J.p; const mi = J.mirando, ti = J.tMira > 0; dist = mi ? 2 : ti ? 2.95 : 3.38; alt = mi ? 1.58 : 1.5; x = p.x; y = p.y; z = p.z; fov = mi ? 47 : 62 + (p.vel > 4.5 ? 4 : 0); }
+    } else { const p = J.p; const mi = J.mirando, ti = J.tMira > 0; dist = mi ? 2 : ti ? 2.95 : 3.38; alt = mi ? 1.58 : 1.5; x = p.x; y = p.y; z = p.z; fov = mi ? 47 : 62 + (p.vel > 4.5 ? 4 : 0); if (J.nadando) { y = NIVEL_MAR - (J.mergulho || 0); alt = 0.75; dist = 4.3; } }
+    const piso = J.nadando && J.mergulho > 0.75 ? alturaChao : alturaMar;
     if (this.novo) { this.alvo.set(x, y, z); this.d = dist; this.alt = alt; this.novo = false; this.livre = 1; }
     // Durante a troca a pé/carro o alvo desliza; depois acompanha sem atraso visível.
     if (this.modo !== !!c) { this.modo = !!c; this.troca = 0.75; } this.troca = Math.max(0, (this.troca || 0) - dt);
@@ -40,14 +41,14 @@ export class Camera {
     const falta = Math.max(0, teto - cy); this.sobe = (this.sobe || 0) + (falta - (this.sobe || 0)) * amortece(falta > (this.sobe || 0) ? 16 : 3, dt); cy += this.sobe;
     if(!c && J.m.vidaUrbana?.interior())cy=Math.min(cy,4.63);
     if(!c && J.m.moradia?.dentro())cy=Math.min(cy,3.16);
-    cy = Math.max(cy, alturaChao(cx, cz) + 0.35);
+    if (piso === alturaChao) cy = Math.min(cy, NIVEL_MAR - 0.3); cy = Math.max(cy, piso(cx, cz) + 0.35);
     this.treme = Math.max(0, this.treme - dt * 2.4); const T = this.treme ** 2 * 0.35, t = performance.now() * 0.03;
     this.cam.position.set(cx + Math.sin(t * 1.7) * T, cy + Math.sin(t * 2.3) * T, cz + Math.cos(t * 1.9) * T);
     // O tremor e a transição entre carro e pedestre são posteriores ao raio principal.
     // Revalidar a lente no ponto final também protege cantos e paredes estreitas.
     const lente=this.cam.position;
-    for(let i=0;i<3;i++)if(!empurrar(lente,.16,lente.y-.12))break;
-    lente.y=Math.max(lente.y,alturaChao(lente.x,lente.z)+.26);
+    for(let i=0;i<3;i++)if(!empurrar(lente,.16,lente.y-.12,true))break;
+    lente.y=Math.max(lente.y,piso(lente.x,lente.z)+.26);
     this.cam.lookAt(tx + s * 2, ty - si * 2 * (c ? 0.6 : 1) + 0.05, tz + q * 2);
     if (Math.abs(this.cam.fov - this.fov) > 0.02) { this.cam.fov = this.fov; this.cam.updateProjectionMatrix(); }
   }

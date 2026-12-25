@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { Malha, V } from 'jogo/malha.js';
 import { materialGeral, materialFachada, FACHADAS, atlasPlacas, texturaRuido, texturaBrilho, materialAsfalto, materialVitrine, somaComNevoa } from 'jogo/materiais.js';
 import { detalhar } from 'jogo/detalhes.js';
+import { criarIlha } from 'jogo/ilha.js';
 import * as M from 'jogo/mapa.js';
 import { semente } from 'jogo/base.js';
 
@@ -46,9 +47,12 @@ export function criarCidade(cena) {
   /** Mostra os blocos de detalhe perto da câmera; só os mais próximos fazem sombra. */
   const perto = (x, z, alcance, sombra) => { for (const b of blocos) { const d = Math.hypot(b.x - x, b.z - z); b.q.visible = d < alcance; b.q.castShadow = d < sombra; } };
   palmeiras(cena, solto, r);
+  const ilha = criarIlha(cena, neon);
+  /** Letreiros, janelas e poças de luz acompanham a hora: discretos ao sol, fortes à noite. */
+  const luzes = (dia, noite) => { neon.color.setScalar(2.6 - dia * 1.3 + noite * 0.5); placas.color.setScalar(1.7 - dia * 0.75 + noite * 0.25); brilho.color.setScalar(1 - dia * 0.86 + noite * 0.35); poca.color.setScalar(1 - dia * 0.93 + noite * 0.85); for (const f of Object.values(fachadas)) f.emissiveIntensity = 1.05 - dia * 0.8 + noite * 0.55; };
   const sinais = semaforos(cena, solto);
   setores.clear(); finos.clear();   // as listas de construção somam mais de 100 MB; o que fica é a malha pronta
-  return { geral, sinais, perto };
+  return { geral, sinais, perto, ilha, luzes };
 }
 
 function gradiente() {
@@ -114,11 +118,11 @@ function chao(cena, S) {
     }
   }
   // Areia com relevo.
-  const g = new THREE.PlaneGeometry(110, 700, 44, 180); g.rotateX(-Math.PI / 2); g.translate(M.PRAIA + 55, 0, 0);
+  const g = new THREE.PlaneGeometry(110, 1040, 44, 260); g.rotateX(-Math.PI / 2); g.translate(M.PRAIA + 55, 0, 0);
   const p = g.attributes.position;
-  for (let i = 0; i < p.count; i++) p.setY(i, M.alturaChao(Math.max(p.getX(i), M.PRAIA + 0.01), p.getZ(i)) - (p.getX(i) < M.PRAIA + 1 ? 0.03 : 0));
+  for (let i = 0; i < p.count; i++) p.setY(i, M.terreno(Math.max(p.getX(i), M.PRAIA + 0.01), p.getZ(i)) - (p.getX(i) < M.PRAIA + 1 ? 0.03 : 0));
   g.computeVertexNormals();
-  const ta = texturaRuido('#c98a72', '#ffffff', 26); ta.repeat.set(8, 75);
+  const ta = texturaRuido('#c98a72', '#ffffff', 26); ta.repeat.set(8, 111);
   const areia = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: ta, color: 0xffd9b0, roughness: 0.95, envMapIntensity: 0.5 }));
   areia.receiveShadow = true; cena.add(areia);
 }
@@ -311,7 +315,8 @@ function horizonte(cena, mat, r) {
     m.caixa(x, 0, z, l, h, l, 0x7a6f9e, FOSCO, { uvm: FACHADAS.torre.uvm });
     if (r() < 0.6) n.caixa(x, h, z, l, 0.9, l, r.um(CORES2), FOSCO);
   }
-  for (const [x, z, a, e] of [[430, -120, 0.4, 1], [470, 60, -0.9, 1.3], [415, 210, 1.3, 0.9], [560, -40, 0.1, 1.7], [520, 260, 2, 1.2], [450, -260, -0.4, 1.1]]) {
+  // Iates ancorados além da baía navegável: só cenário, ninguém chega perto.
+  for (const [x, z, a, e] of [[1215, -120, 0.4, 1.6], [1260, 60, -0.9, 2], [1190, 330, 1.3, 1.5], [1300, -300, 0.1, 2.2]]) {
     const y = M.NIVEL_MAR - 0.3;
     g.em(x, y, z, a, 0, 0, e);
     const an = [[-6, 0.9, 1.6], [-5.6, 2, 1.7], [2, 2.1, 1.8], [6, 1.3, 2.1], [8.6, 0.1, 2.5]].map(([q, w, h]) => [V(w * 0.55, 0, q), V(w, h, q), V(-w, h, q), V(-w * 0.55, 0, q)]);

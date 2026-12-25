@@ -176,17 +176,20 @@ export class Corpos {
     const v = Math.min(1, p.vel / 1.5), c = limitar((p.vel - 2) / 4, 0, 1), am = (0.55 * v + 0.45 * c) * (p.chao ? 1 : 0.5), s = Math.sin(p.fase), k = Math.cos(p.fase), se = p.sentado || 0, ag = p.agacha || 0, mi = p.mira || 0, re = p.rende || 0;
     const da = p.danca ? Math.sin(p.fase * 2) : 0, resp = Math.sin(p.fase * 0.4 + p.esc * 90) * 0.02 * (1 - v), rel = p.rel || 0, cr = Math.cos(rel), sr = Math.sin(rel), dor = p.dor || 0;
     const alt = 0.91 - 0.03 * am * Math.abs(k) + (p.danca ? Math.abs(da) * 0.05 - 0.03 : 0) - ag * 0.44 - mi * 0.015;
-    E.set(-(p.tomba || 0) * 1.5, p.a, p.motoIncl || (p.danca ? da * 0.12 : 0), 'YXZ');
-    B.compose(P.set(p.x, p.y + (se ? (p.banco ? -0.43 : -0.42) : 0) + (p.tomba || 0) * 0.12, p.z), Q.setFromEuler(E), S.setScalar(p.esc));
+    const nd = p.nadando || p.nado ? p.nado || 0 : 0, nada = p.nadando ? 1 : 0;
+    E.set(-(p.tomba || 0) * 1.5 + nd * 1.4, p.a, p.motoIncl || (p.danca ? da * 0.12 : 0), 'YXZ');
+    B.compose(P.set(p.x - Math.sin(p.a) * nd * 0.95, p.y + (se ? (p.banco ? -0.43 : -0.42) : 0) + (p.tomba || 0) * 0.12, p.z - Math.cos(p.a) * nd * 0.95), Q.setFromEuler(E), S.setScalar(p.esc));
     // Golpe: 0 → 1 → 0, com preparo rápido e volta mais lenta.
     const g = p.golpe, gt = g ? g.t / g.dur : 0, gk = g ? (gt < 0.22 ? -0.25 * (gt / 0.22) : gt < 0.42 ? -0.25 + 1.25 * ((gt - 0.22) / 0.2) : Math.max(0, 1 - (gt - 0.42) / 0.58)) : 0, lut = p.luta || 0;
     let giro = 0, incl = 0.05 + 0.2 * c * (1 - mi) - se * (p.piloto ? -.28 : .18) + resp * 0.3 - dor * 0.35 + ag * 0.5;
     if (g) { if (g.tipo === 'jab') giro = -0.45 * gk; else if (g.tipo === 'cruz') giro = 0.6 * gk; else if (g.tipo === 'chute') { giro = 0.25 * gk; incl -= 0.35 * gk; } else if (g.tipo === 'taco') giro = 1.15 - 2.2 * limitar((gt - 0.12) / 0.4, 0, 1) * (1 - 0.5 * limitar((gt - 0.6) / 0.4, 0, 1)); }
     else if (!mi) giro = -s * am * 0.09;
+    if (nada) { giro = Math.sin(p.fase) * 0.22 * nd; incl = 0.02; }
     const q = poe(v3.saia ? 'saia' : 'quadril', B, 0, alt, 0, 0, s * am * 0.08);
     const t = poe(v3.fem ? 'torsoF' : 'torso', q, 0, 0.03, 0, incl, giro);
     if (v3.jaqueta != null) {poe('jaqueta', t, 0, 0, 0, 0);if(d<22)poe('costura',t,0,0,0,0);} if (v3.colete) poe('colete', t, 0, 0, 0, 0); if (v3.blindado) poe('blindado', t, 0, 0, 0, 0); if (v3.mochila != null && !se) poe('mochila', t, 0, 0, 0, 0);
     const h = poe('cabeca', t, 0, 0.53, 0.005, -0.03 - incl * 0.7 + se * 0.02 + (p.pitch || 0) * -mi * 0.6 + ag * 0.2 + (p.olhaY || 0), -giro * 0.8 + (p.olhaX || 0));
+    if (nada) h.multiply(R1.makeRotationX(-0.75 * nd));
     if (d < 34) poe('rosto', h, 0, 0, 0, 0); if (v3.barba) poe('barba', h, 0, 0, 0, 0); if (v3.oculos) poe('oculos', h, 0, 0, 0, 0);
     if (v3.quepe) { if (v3.cab === 2) poe('cab2', h, 0, -0.03, -0.004, 0, 0, 0, 0.99); poe('quepe', h, 0, 0, 0, 0); } else if (v3.bone != null) { poe('bone', h, 0, 0, 0, 0); if (v3.cab === 1) poe('cab1', h, 0, -0.012, 0, 0, 0, 0, 0.985); } else poe('cab' + (v3.cab || 0), h, 0, 0, 0, 0);
     // ---- braços: l = 1 esquerda, -1 direita ----
@@ -215,6 +218,8 @@ export class Corpos {
       if (ag && !mi) { br += (-2.35 - br) * ag; ab += (-1.75 - ab) * ag; rz += (-l * 0.2 - rz) * ag; }
       if (p.celular && l < 0) { if (p.celular === 2) { br = -1.15; ab = -0.75; rz = 0.2; } else { br = -0.75; ab = -2.25; rz = -0.12; ry = 0.4; } fechada = true; }
       if (p.aponta && l < 0) { br = -1.5; ab = -0.06; rz = 0.08; fechada = false; }
+      // Nado: braçada alternada de crawl na horizontal; parado, os braços remam ao lado do corpo.
+      if (nada) { const u = p.fase + (l > 0 ? 0 : Math.PI), cr2 = -(((u % 6.28319) + 6.28319) % 6.28319), fora = Math.max(0, Math.sin(u)); br = cr2 * nd - 0.75 * (1 - nd); ab = (-0.25 - fora * 0.9) * nd - (0.5 + 0.25 * Math.sin(p.fase * 1.3)) * (1 - nd); rz = l * (0.12 * nd + (0.85 + 0.3 * Math.sin(p.fase * 1.3)) * (1 - nd)); fechada = false; }
       const M = poe('manga', t, l * sh, 0.418, 0, br, ry, rz); poe(v3.longa?'mangaExtra':'braco', M, 0, 0, 0, 0);
       const F = poe(v3.longa ? 'mangaL' : 'antebraco', M, 0, -0.27, 0, ab), H = poe((fechada ? 'punho' : 'mao') + (l < 0 ? 'D' : ''), F, 0, -0.255, 0, 0);
       if (l < 0 && arma && !p.celular && !re) poe('a_' + p.arma, H, 0, -0.07, p.arma === 'taco' ? 0.03 : 0.045, p.arma === 'taco' ? (g?.tipo === 'taco' ? 0.9 : 0.5) : 0);
@@ -227,8 +232,9 @@ export class Corpos {
       if ((lut || mi) && !se && v < 0.5) { cx += l * -0.16 * Math.max(lut, mi); jo += 0.12; }
       if (g?.tipo === 'chute' && l < 0) { const u = Math.max(0, gk); cx = -1.55 * u - 0.9 * Math.min(0, gk); jo = 0.15 + 1.3 * (1 - u) * (gt < 0.42 ? 1 : 0.4); }
       if (p.pendura) { cx = 0.1; jo = 0.3; }
+      if (nada) { const b2 = Math.sin(p.fase * 2.6 + (l > 0 ? 0 : Math.PI)); cx = 0.05 + b2 * 0.3 * nd - (0.45 + b2 * 0.35) * (1 - nd); jo = 0.18 + Math.max(0, b2) * 0.35 * nd + 0.75 * (1 - nd); cz = l * 0.12 * (1 - nd); pe = 1.6 * nd; }
       const X1 = poe('coxa', q, l * 0.092, -0.05, 0, cx, 0, cz), Y = poe(v3.curta || v3.saia ? 'perna' : 'canela', X1, 0, -0.42, 0, jo); if(d<15 && !v3.curta && !v3.saia)poe('vinco',X1,0,0,0,0); poe('pe', Y, 0, 0, 0, pe * 0.4);
     }
   }
 }
-const E = new THREE.Euler(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), T = new THREE.Matrix4(), B = new THREE.Matrix4(), C = new THREE.Color();
+const R1 = new THREE.Matrix4(), E = new THREE.Euler(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), T = new THREE.Matrix4(), B = new THREE.Matrix4(), C = new THREE.Color();

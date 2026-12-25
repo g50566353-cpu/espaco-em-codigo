@@ -9,7 +9,9 @@ import { construirComercio } from 'jogo/comercio.js';
 import { criarCidade, vento } from 'jogo/cidade.js';
 import { criarCeu, criarMar } from 'jogo/ceu_mar.js';
 import { Pos } from 'jogo/pos.js';
-import { SOL_LUZ, SOL_CEU, materialGeral } from 'jogo/materiais.js';
+import { FASE, materialGeral } from 'jogo/materiais.js';
+import { Relogio } from 'jogo/relogio.js';
+import { Mar } from 'jogo/nautica.js';
 import { Frota, NEUTRO } from 'jogo/veiculos.js';
 import { Pessoas } from 'jogo/pessoas.js';
 import { visual, visualPolicial } from 'jogo/corpo.js';
@@ -26,7 +28,7 @@ import { Entrada, PARADO, UNICAS } from 'jogo/entrada.js';
 import { Combate } from 'jogo/combate.js';
 import { Pedestres } from 'jogo/pedestres.js';
 import { Guardas } from 'jogo/guardas.js';
-import { ve, alturaChao, X, VAGA } from 'jogo/mapa.js';
+import { ve, alturaChao, X, VAGA, NIVEL_MAR, naAreia, fundura } from 'jogo/mapa.js';
 import { dist, limitar, acaso } from 'jogo/base.js';
 
 const $ = (s) => document.querySelector(s), tela = $('#c'), CHAVE = 'costa-neon';
@@ -38,7 +40,7 @@ let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas: tela, antialias: false, powerPreference: 'high-performance' }); } catch (e) { erroFatal('Este navegador não abriu o WebGL, que o jogo usa para desenhar em 3D. Ative a aceleração de hardware ou tente outro navegador.'); throw e; }
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.info.autoReset = false;
 
-const cena = new THREE.Scene(); cena.fog = new THREE.FogExp2(0xffffff, 0.0021);
+const cena = new THREE.Scene(); cena.fog = new THREE.FogExp2(0xffffff, 0.0019); cena.fog.color = FASE;
 const cam3 = new THREE.PerspectiveCamera(62, 1, 0.25, 1500);
 const ceu = criarCeu(renderer, cena), mar = criarMar(cena), cidade = criarCidade(cena), geral = materialGeral();
 construirComercio(cena,geral);
@@ -46,10 +48,13 @@ const sonda=reflexos(renderer),sombraLocal=contatos(cena),vias=viasDetalhadas(ce
 const sol = new THREE.DirectionalLight(0xffc38c, 3.28); sol.castShadow = true;
 sol.shadow.mapSize.set(2048, 2048); sol.shadow.bias = -0.0005; sol.shadow.normalBias = 0.05;
 Object.assign(sol.shadow.camera, { left: -75, right: 75, top: 75, bottom: -75, near: 1, far: 420 });
-cena.add(sol, sol.target, new THREE.HemisphereLight(0xb2ccff, 0xe1b199, 1.06));
+const hemi = new THREE.HemisphereLight(0xb2ccff, 0xe1b199, 1.06); cena.add(sol, sol.target, hemi);
+const relogio = new Relogio(sol, hemi);
+// Farol de verdade do veículo do jogador: ilumina a rua à noite.
+const farol = new THREE.SpotLight(0xfff0d2, 0, 62, 0.5, 0.75, 1.25); cena.add(farol, farol.target);
 const giro = [new THREE.PointLight(0x2f6bff, 0, 26, 1.6), new THREE.PointLight(0xff2a3c, 0, 26, 1.6)]; cena.add(...giro);
 const ambiente=new THREE.PointLight(0xffdaac,0,11,1.6);cena.add(ambiente);
-const pos = new Pos(renderer); pos.sol.copy(SOL_CEU);
+const pos = new Pos(renderer); pos.sol = relogio.solCeu;
 
 // ---------- mundo ----------
 const m = { tempo: 0, foco: { x: 0, z: 0 }, som: new Som() };
@@ -88,6 +93,7 @@ m.visivel = (x, z, R) => {
 m.frota.criar('esportivo', X[6] + VAGA, -4, Math.PI, 'parado', 0xff2a5f);
 // Saída junto à porta do Brisa, com a Volta da Orla à frente.
 m.frota.criar('conversivel', X[6] + 8.3, 60.3, Math.PI - 0.24, 'parado', 0x35d0c0);
+m.relogio = relogio; m.mar = new Mar(m, cena);
 m.vidaUrbana=new VidaUrbana(m,cena,guardado.cidade);
 m.moradia=new Moradia(m,cena,geral,guardado.moradia);
 m.nav = new Navegacao(m);
@@ -96,7 +102,9 @@ for (const [tipo,x,z,a,cor] of [
   ['gt',214,-396.3,Math.PI/2],['trilha',-188.7,363,0],['pista',284,-437,0],
   ['moto',284,67,Math.PI,0xff5532], ['moto',-373,72,0,0x00dfbc],
   ['moto',-645,130,Math.PI,0xff5532],['moto',82,-68,0,0x00dfbc],
-  ['aviao',-800,221,Math.PI,0xff5c1c],['aviao',-752,-221,0,0x00aacd]
+  ['aviao',-800,221,Math.PI,0xff5c1c],['aviao',-752,-221,0,0x00aacd],
+  ['lancha',398,-17,Math.PI/2,0x1f8fc4],['jetski',380.7,-20,0,0xffc21f],['jetski',380.7,-26,0,0xff3f7a],['traineira',402,-7.2,-Math.PI/2,0x2f7f9a],
+  ['lancha',534.2,236,0,0xff4f6e],['jetski',542.3,218,Math.PI,0x19d3e6],['conversivel',716,322.5,Math.PI/2,0xffe08a],['trilha',771,262,Math.PI/2,0xeb5b16]
 ]) {
   const c=m.frota.criar(tipo,x,z,a,'parado',cor);
   c.fixo={x,z,a};
@@ -105,21 +113,21 @@ m.camera.corta(Math.PI);
 
 // ---------- simulação, sem desenho ----------
 function passo(dt, i) {
-  m.tempo += dt; const J = m.jogador, f = J.carro || J.p; m.foco.x = f.x; m.foco.z = f.z;
+  m.tempo += dt; if (m.jogando) relogio.passo(dt); m.entrada.nadando = m.jogador.nadando; const J = m.jogador, f = J.carro || J.p; m.foco.x = f.x; m.foco.z = f.z;
   if (i.radio && J.carro) { m.som.trocaRadio(); m.hud.dica(m.som.nomeRadio()); m.salva(); }
   if(m.jogando){
     m.vidaUrbana.passo(dt,i);
     if(estado==='celular')return;
   }
-  J.passo(i, dt); m.combate.jogador(i, dt); m.transito.passo(dt); m.policia.passo(dt); m.guardas.passo(dt); m.pedestres.passo(dt); m.combate.passo(dt); m.missoes.passo(dt, i); m.frota.passo(dt); m.entrada.ape = !J.carro;
+  J.passo(i, dt); m.combate.jogador(i, dt); m.transito.passo(dt); m.mar.passo(dt); m.policia.passo(dt); m.guardas.passo(dt); m.pedestres.passo(dt); m.combate.passo(dt); m.missoes.passo(dt, i); m.frota.passo(dt); m.entrada.ape = !J.carro;
   if ((m.tPov = (m.tPov || 0) - dt) < 0) { m.tPov = 0.3; m.pedestres.povoar(m.foco, m.visivel); m.pessoas.limpaCaidos(0.3, m.visivel); }
   for (const c of [...m.frota.lista]) {
     const v = Math.hypot(c.vx, c.vz), perto = dist(c.x - m.foco.x, c.z - m.foco.z) < 110;
-    if(c.y>3.5 && c.vida>0)continue;
+    if(c.y>alturaChao(c.x,c.z)+3.5 && c.vida>0)continue;
     if (v > 1.4) m.efeitos.atropelaObjetos(c, (c, o, v) => { if (perto) { m.som.objeto(o.x0, o.z0); m.efeitos.faiscas(o.x0, 0.5, o.z0, 3); } if (c === J.carro) m.policia.crime(m.policia.testemunha(c.x, c.z) ? 0.4 : 0.2, 'Destruição na via pública'); });
     if (c.irado > 0 && (c.irado -= dt) <= 0 && c.papel === 'transito' && J.carro && Math.hypot(J.carro.vx, J.carro.vz) < 6 && dist(c.x - J.x, c.z - J.z) < 14) m.transito.desce(c, J.p);
     if (v > 3.4 && perto) for (const p of [...m.pessoas.lista]) {
-      if (p.papel === 'jogador' || p.nocaute || (p.papel === 'guarda' && c !== J.carro)) continue; const dx = p.x - c.x, dz = p.z - c.z; if (dx * dx + dz * dz > 14) continue; const s = Math.sin(c.a), q = Math.cos(c.a);
+      if (p.papel === 'jogador' || p.nocaute || (p.papel === 'guarda' && c !== J.carro)) continue; const dx = p.x - c.x, dz = p.z - c.z; if (dx * dx + dz * dz > (c.e.L / 2 + 1.5) ** 2) continue; const s = Math.sin(c.a), q = Math.cos(c.a);
       if (Math.abs(dx * s + dz * q) < c.e.L / 2 + 0.3 && Math.abs(-dx * q + dz * s) < c.e.W / 2 + 0.25 && m.pessoas.derrubar(p, c.vx, c.vz, v)) { m.som.batida(v * 0.35, p.x, p.z); m.combate.fere(p, v * 3.6, { x: c.x, z: c.z, quem: c === J.carro ? J.p : null, tipo: 'carro', forca: v * 0.3 }); if (c === J.carro && p.papel === 'pedestre') m.policia.crime(1, 'Atropelamento'); }
     }
     if (perto) efeitosCarro(c, v, dt);
@@ -135,9 +143,15 @@ function explodiu(c) {
 }
 function efeitosCarro(c, v, dt) {
   const E = m.efeitos, s = Math.sin(c.a), q = Math.cos(c.a), tras = c.e.L / 2, chance = (n) => Math.random() < n * dt;
-  const desliza = !c.noAr && !c.agua && ((c.drift && Math.abs(c.vl) > 3) || (c.ctl.freioMao && v > 6)); E.rastro(c, desliza && c.x < 293);
-  if (desliza) for (const l of [1, -1]) if (chance(42)) E.solta(c.x > 293 ? 'poeira' : 'fumo', c.x - s * c.e.eixo - q * l * 0.8, c.y + 0.2, c.z - q * c.e.eixo + s * l * 0.8, c.vx * 0.2 + acaso(-0.6, 0.6), 0.5, c.vz * 0.2 + acaso(-0.6, 0.6));
-  if (c.x > 293 && v > 7 && !c.noAr && chance(18)) E.solta(c.agua ? 'agua' : 'poeira', c.x - s * 1.4, c.y + 0.2, c.z - q * 1.4, acaso(-1, 1), c.agua ? 4 : 0.7, acaso(-1, 1));
+  if (c.e.nautico) {
+    const v2 = Math.abs(c.vf), M = NIVEL_MAR + 0.1; if (c.respingo > 0.15) { for (let k = 0; k < 16; k++) E.solta('agua', c.x + s * c.e.L * 0.3 + acaso(-1, 1), M, c.z + q * c.e.L * 0.3 + acaso(-1, 1), acaso(-3, 3), acaso(2, 6), acaso(-3, 3)); m.som.respingo?.(c.x, c.z); c.respingo = 0; }
+    if (!c.noAr && v2 > 5) { for (const l of [1, -1]) if (chance(v2 * 1.1)) E.solta('agua', c.x + s * c.e.L * 0.18 - q * l * c.e.W * 0.5, M, c.z + q * c.e.L * 0.18 + s * l * c.e.W * 0.5, c.vx * 0.35 - q * l * acaso(1.5, 3.5), acaso(1.2, 2.8), c.vz * 0.35 + s * l * acaso(1.5, 3.5)); if (c.e.monta && c.ctl.acel > 0.2 && chance(46)) E.solta('agua', c.x - s * 1.7, M + 0.1, c.z - q * 1.7, -s * 2 + acaso(-0.7, 0.7), acaso(4, 7.5), -q * 2 + acaso(-0.7, 0.7)); }
+    if (c.usandoNitro) for (const l of [0.3, -0.3]) E.solta('nitro', c.x - s * (tras + 0.2) - q * l, c.y + 0.4, c.z - q * (tras + 0.2) + s * l, c.vx * 0.86, 0, c.vz * 0.86);
+    if (c.vida < c.e.vida * 0.35 && !c.destruido && chance(12)) E.solta(c.vida <= 0 ? 'fogo' : 'fumo', c.x - s * 1.4, c.y + 1, c.z - q * 1.4, c.vx * 0.4, 1, c.vz * 0.4); if (c.destruido && chance(9)) E.solta('escuro', c.x, M + 0.4, c.z, 0, 1, 0); return;
+  }
+  const areia = naAreia(c.x, c.z), desliza = !c.noAr && !c.agua && ((c.drift && Math.abs(c.vl) > 3) || (c.ctl.freioMao && v > 6)); E.rastro(c, desliza && !areia);
+  if (desliza) for (const l of [1, -1]) if (chance(42)) E.solta(areia ? 'poeira' : 'fumo', c.x - s * c.e.eixo - q * l * 0.8, c.y + 0.2, c.z - q * c.e.eixo + s * l * 0.8, c.vx * 0.2 + acaso(-0.6, 0.6), 0.5, c.vz * 0.2 + acaso(-0.6, 0.6));
+  if (areia && v > 7 && !c.noAr && chance(18)) E.solta(c.agua ? 'agua' : 'poeira', c.x - s * 1.4, c.y + 0.2, c.z - q * 1.4, acaso(-1, 1), c.agua ? 4 : 0.7, acaso(-1, 1));
   if (c.usandoNitro) for (const l of [0.5, -0.5]) for (let k = 0; k < 2; k++) E.solta('nitro', c.x - s * (tras + 0.1 + k * 0.2) - q * l, c.y + 0.32, c.z - q * (tras + 0.1 + k * 0.2) + s * l, c.vx * 0.86, 0, c.vz * 0.86);
   if (c.vida < c.e.vida * 0.35 && !c.destruido && chance(12)) E.solta(c.vida <= 0 ? 'fogo' : c.vida < c.e.vida * 0.18 ? 'escuro' : 'fumo', c.x + s * 1.5 + acaso(-0.3, 0.3), c.y + 0.9, c.z + q * 1.5 + acaso(-0.3, 0.3), c.vx * 0.4, 1, c.vz * 0.4);
   if (c.destruido && chance(9)) E.solta(Math.random() < 0.5 ? 'fogo' : 'escuro', c.x + acaso(-1, 1), c.y + 0.8, c.z + acaso(-1, 1), 0, 1, 0);
@@ -148,13 +162,13 @@ function desenha() {
   const casa=m.moradia.dentro();
   ambiente.intensity=casa?24:0;
   if(casa)ambiente.position.set(casa.x,3.93,casa.z);
-  const t = m.tempo, L = m.efeitos.luz; ceu(t); mar(t); vento(t); cidade.sinais(sinal(t, 'z'), sinal(t, 'x'));
+  const t = m.tempo, L = m.efeitos.luz; if (Math.abs(relogio.t - (relogio.feito ?? -9)) > 0.5) { relogio.feito = relogio.t; relogio.aplica(); cidade.luzes(relogio.dia, relogio.noite); } giraSombra(); ceu(t); mar(t, cam3.position); m.mar.desenha(m.frota.tempo || 0, cam3.position); cidade.ilha(cam3.position, t); vento(t); cidade.sinais(sinal(t, 'z'), sinal(t, 'x'));
   let vtr = null, vd = 70;
   for (const c of m.frota.lista) {
     const d = dist(c.x - m.foco.x, c.z - m.foco.z); if (d > 170 || c.destruido) continue; const s = Math.sin(c.a), q = Math.cos(c.a), h = c.e.L / 2, w = c.e.W * 0.32, y = c.y + c.e.H * 0.44;
     const vx = cam3.position.x - c.x, vz = cam3.position.z - c.z, vf = (vx * s + vz * q) / dist(vx, vz), ff = Math.max(0, vf) ** 1.4, ft = Math.max(0, -vf) ** 1.2;
     for (const l of [1, -1]) { if (c.motorista && ff > 0.02) L.poe(c.x + s * (h + 0.08) - q * l * w, y, c.z + q * (h + 0.08) + s * l * w, 1.25, 1.5, 1.25, 0.85, 0.5 * ff); if ((c.motorista || c.luzFreio) && ft > 0.02) L.poe(c.x - s * (h + 0.1) - q * l * w, y + 0.05, c.z - q * (h + 0.1) + s * l * w, c.luzFreio ? 1.5 : 0.8, 2.2, 0.12, 0.14, (c.luzFreio ? 0.9 : 0.45) * ft); }
-    if (c.motorista && c.y<3 && d < 95) m.efeitos.leque(c);
+    if (c.motorista && c.y<3 && d < 95 && !c.e.nautico && relogio.dia < 0.6) m.efeitos.leque(c);
     if (emServico(c) || (c === m.jogador.carro && c.tipo === 'policia' && m.policia.estrelas)) {
       const f = (t * 5 + c.e.L + (c.lado || 0)) % 1; for (const l of [1, -1]) { const on = l > 0 ? f < 0.5 : f >= 0.5; L.poe(c.x - s * 0.35 - q * l * 0.38, c.y + 1.52, c.z - q * 0.35 + s * l * 0.38, on ? 3.4 : 0.7, l > 0 ? 3.2 : 0.2, 0.25, l > 0 ? 0.3 : 3.4, on ? 1 : 0.5); }
       if (d < vd) { vd = d; vtr = c; }
@@ -163,10 +177,12 @@ function desenha() {
   giro.forEach((g, k) => { g.intensity = 0; if (vtr) { const on = (t * 5) % 1 < 0.5 === (k === 0); g.position.set(vtr.x, vtr.y + 2.3, vtr.z); g.intensity = on ? 90 : 0; } });
   // Sombra acompanha o jogador em passos de um texel, para não tremer.
   const px = 150 / 2048, F = m.foco, ca = m.camera.a, bx = F.x + Math.sin(ca) * 34, bz = F.z + Math.cos(ca) * 34; AL.set(bx, 0, bz).applyQuaternion(QI); AL.x = Math.round(AL.x / px) * px; AL.y = Math.round(AL.y / px) * px; AL.applyQuaternion(QS);
-  sol.target.position.copy(AL); sol.position.copy(AL).addScaledVector(SOL_LUZ, 210);
+  sol.target.position.copy(AL); sol.position.copy(AL).addScaledVector(relogio.dir, 210);
   m.frota.desenha(cam3.position.x, cam3.position.z); m.pessoas.desenha({ x: cam3.position.x, z: cam3.position.z, a: m.camera.a }, ocupantes()); m.combate.desenha(t); m.efeitos.desenha(m.foco);
   const c = m.jogador.carro; pos.nitro += ((c?.usandoNitro ? 1 : 0) - pos.nitro) * 0.12; pos.dano = Math.max(m.jogador.dor || 0, m.jogador.vida < 28 && estado === 'jogo' ? 0.3 + 0.12 * Math.sin(t * 6) : 0); pos.pb += ((m.jogador.estado === 'fim' ? 0.85 : 0) - pos.pb) * 0.05;
   const N = NIVEIS[nivel]; cidade.perto(cam3.position.x, cam3.position.z, N.fino, N.ao ? 85 : 0);
+  { const k = c && m.jogador.estado === 'carro' ? relogio.noite : 0; farol.intensity = k * 190; if (k) { const s = Math.sin(c.a), q = Math.cos(c.a); farol.position.set(c.x + s * c.e.L * 0.46, c.y + c.e.H * 0.5, c.z + q * c.e.L * 0.46); farol.target.position.set(c.x + s * 26, c.y - 1.2, c.z + q * 26); } }
+  pos.agua = cam3.position.y < NIVEL_MAR - 0.05 && fundura(cam3.position.x, cam3.position.z) > 0.4 ? 1 : 0; pos.tempo = t; pos.forcaSol = 1 - relogio.noite; pos.fim.uniforms.mar.value.setRGB(0.03, 0.27, 0.33).multiplyScalar(1 - relogio.noite * 0.78 + relogio.dia * 0.35);
   renderer.info.reset(); vias(cam3.position);sombraLocal(m);
   sonda.atualiza(c||m.jogador.p,t,nivel>2);
   pos.desenha(cena, cam3);
@@ -181,7 +197,9 @@ function ocupantes() {
   }
   return l;
 }
-const QS = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(SOL_LUZ, new THREE.Vector3(), new THREE.Vector3(0, 1, 0))), QI = QS.clone().invert(), AL = new THREE.Vector3();
+const QS = new THREE.Quaternion(), QI = new THREE.Quaternion(), AL = new THREE.Vector3(), MS = new THREE.Matrix4(), ZERO = new THREE.Vector3(), CIMA = new THREE.Vector3(0, 1, 0); let versaoSombra = -1;
+/** Eixos do mapa de sombra seguem a direção atual do sol ou da lua. */
+function giraSombra() { if (versaoSombra === relogio.versao) return; versaoSombra = relogio.versao; QS.setFromRotationMatrix(MS.lookAt(relogio.dir, ZERO, CIMA)); QI.copy(QS).invert(); }
 
 // ---------- tamanho e qualidade automática ----------
 const NIVEIS = [{ px: 1.5, sombra: 2048, brilho: true, am: 4, ao: true, raios: true, fino: 150 }, { px: 1.15, sombra: 2048, brilho: true, am: 2, raios: true, fino: 125 }, { px: 1, sombra: 1024, brilho: true, am: 0, raios: true, fino: 105 }, { px: 0.8, sombra: 1024, brilho: false, am: 0, fino: 85 }, { px: 0.62, sombra: 1024, brilho: false, am: 0, fino: 70 }];
@@ -262,7 +280,7 @@ function quadro(agora) {
 // Porta para os testes: simula sem desenhar e lê o estado.
 // Cada unidade vale 1/60 s; window.DT muda o tamanho do passo sem mudar o tempo simulado.
 let sobra = 0, pend = {};
-window.__jogo = { m, passo: (n, i = {}) => { const dt = window.DT || 1 / 60; for (let k = 0; k < n; k++) { const q = { ...PARADO, ...(typeof i === 'function' ? i(k) : i) }; for (const u in UNICAS) { if (q[u] !== UNICAS[u]) pend[u] = q[u]; q[u] = pend[u] ?? UNICAS[u]; } sobra += 1 / 60; while (sobra >= dt - 1e-9) { sobra -= dt; passo(dt, q); m.camera.passo(m.jogador, q, dt); Object.assign(q, UNICAS); pend = {}; } } }, mede, ajuste: () => ({ nivel, fixo }), desenha: () => { m.hud.passo(0.016); desenha(); }, info: () => ({ ...renderer.info.render }), estado: () => estado, jogar, pausar, nivel: (n) => { if (n >= 0) { nivel = n; ajusta(); } return nivel; }, congela: () => { quadroAtivo = false; }, NEUTRO, alturaChao };
+window.__jogo = { m, relogio, passo: (n, i = {}) => { const dt = window.DT || 1 / 60; for (let k = 0; k < n; k++) { const q = { ...PARADO, ...(typeof i === 'function' ? i(k) : i) }; for (const u in UNICAS) { if (q[u] !== UNICAS[u]) pend[u] = q[u]; q[u] = pend[u] ?? UNICAS[u]; } sobra += 1 / 60; while (sobra >= dt - 1e-9) { sobra -= dt; passo(dt, q); m.camera.passo(m.jogador, q, dt); Object.assign(q, UNICAS); pend = {}; } } }, mede, ajuste: () => ({ nivel, fixo }), desenha: () => { m.hud.passo(0.016); desenha(); }, info: () => ({ ...renderer.info.render }), estado: () => estado, jogar, pausar, nivel: (n) => { if (n >= 0) { nivel = n; ajusta(); } return nivel; }, congela: () => { quadroAtivo = false; }, NEUTRO, alturaChao };
 desenha(); $('#carrega').hidden = true; mudar('menu');
 $('#total').textContent = m.nav.resumo() + '  •  ' + real(m.jogador.dinheiro);
 $('#jogar').focus(); requestAnimationFrame((t) => { antes = t; quadro(t); });

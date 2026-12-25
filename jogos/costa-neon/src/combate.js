@@ -134,7 +134,7 @@ export class Combate {
   jogador(i, dt) {
     const m = this.m, J = m.jogador, p = J.p, pe = J.estado === 'pe', carro = J.estado === 'carro' ? J.carro : null;
     J.espera = Math.max(-dt, (J.espera || 0) - dt); J.tMira = Math.max(0, (J.tMira || 0) - dt); J.tBriga = Math.max(0, (J.tBriga || 0) - dt); J.tCombo = Math.max(0, (J.tCombo || 0) - dt); if (J.apanhou && (J.apanhou.t -= dt) <= 0) J.apanhou = null;
-    if (!pe && !carro) { J.mirando = false; p.mira = 0; p.golpe = null; return; }
+    if (J.nadando || (!pe && !carro)) { J.mirando = false; p.mira = 0; p.golpe = null; return; }
     if (i.arma >= 0 && ORDEM[i.arma]) this.troca(ORDEM[i.arma]);
     if (i.troca) { const l = ORDEM.filter((k) => J.armas[k] && (!carro || k === 'pistola' || k === 'metralha' || k === 'punhos')), k = l.indexOf(J.arma); this.troca(l[(k + i.troca + l.length) % l.length]); }
     const A = ARMAS[J.arma], a = J.armas[J.arma];
