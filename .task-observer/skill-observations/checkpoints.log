@@ -319,3 +319,4 @@
 2026-12-25 14:37 [espaco-em-codigo] checkpoint private page updated to Costa Neon 6: none logged. No user correction, no incident.
 2026-12-25 14:59 loaded task-observer — 5 open observations
 2026-12-25 14:59 [costa-neon] session-start scan: files=37 parsed=37 principles=0
+2026-12-25 15:33 [espaco-em-codigo] Costa Neon on phones and device chooser: none logged as new; extended 0026 (late protocol). Incidents: rotated list did not scroll in Chromium on tablet sizes, fixed in the game and covered by its test, project-specific

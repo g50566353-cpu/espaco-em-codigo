@@ -153,3 +153,4 @@
 2026-12-25 14:04 [espaco-em-codigo] session start 4-5: activation=ok (CLAUDE.md block v3.13.0) concurrency=ok; ran late after compaction, not in the first batch
 2026-12-25 14:36 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 37 parsed 37 3 review=last never, marker absent 6 staged=none 7 log=37 entries; 4-5 appended by the session
 2026-12-25 14:59 [costa-neon] session start: 1 storage=ok 2 scan=files 37 parsed 37 3 review=last never, marker absent 6 staged=none 7 log=37 entries; 4-5 appended by the session
+2026-12-25 15:33 [espaco-em-codigo] session start 4-5: activation=ok (CLAUDE.md block v3.13.0) concurrency=ok; ran late after compaction, not in the first batch
