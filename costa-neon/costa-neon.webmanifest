@@ -1,0 +1,36 @@
+{
+  "id": "./",
+  "name": "Costa Neon",
+  "short_name": "Costa Neon",
+  "lang": "pt-BR",
+  "description": "Mundo aberto 3D numa cidade de praia: carros, motos, aviões e missões.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "background_color": "#170b2b",
+  "theme_color": "#170b2b",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
