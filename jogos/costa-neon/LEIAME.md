@@ -148,3 +148,7 @@ O teste `node testes/expansao.cjs` percorre a campanha e as 14 lojas. Usa atalho
 ## Licença de terceiros
 
 Three.js r160, licença MIT (`lib/THREE_LICENSE`).
+
+## Link público
+
+https://g50566353-cpu.github.io/espaco-em-codigo/costa-neon/ (GitHub Pages, ramo `gh-pages`, pasta `costa-neon/`). Para atualizar: `node jogos/costa-neon/ferramentas/montar-site.cjs <cópia do gh-pages>/costa-neon`, depois commit e push nesse ramo.

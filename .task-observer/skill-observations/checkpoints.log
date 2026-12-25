@@ -325,3 +325,4 @@
 2026-12-25 21:35 [espaco-em-codigo] session-start scan: files=37 parsed=37 principles=0
 2026-12-25 21:43:52 [espaco-em-codigo] none logged: vídeo 'Como é feito um foguete' (voz, cena, rascunho com 0 alertas). Nenhuma correção da pessoa e nenhuma negação; a câmera da vista da fábrica e a placa sob a legenda foram ajustes normais da folha de quadros, já cobertos pelas observações 22 e 34.
 2026-12-25 21:45 loaded video-espaco — 14 open observations Incidente: a consulta da skill video-espaco foi recusada (BATCH REFUSED) no primeiro lote por ir junto com a da task-observer; refeita sozinha depois, 14 observações lidas. Não é observação nova: a recusa já diz a regra (uma chamada por skill).
+2026-12-25 22:11:21 [espaco-em-codigo] none logged: Costa Neon publicado no GitHub Pages em pasta própria, com ícone e manifesto. Nenhuma correção da pessoa. O sw.js da raiz foi lido antes e só atende os arquivos do Mico Dourado (observação 17).
