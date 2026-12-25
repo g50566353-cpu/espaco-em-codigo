@@ -90,7 +90,7 @@ export class Jogador {
       if (k >= 1) { this.estado = 'carro'; p.vel = 0; m.hud.carro(c); }
       return;
     }
-    if (this.estado === 'carro') { this.dirige(i, dt); return; }
+    if (this.estado === 'carro') { this.folego = Math.min(1, (this.folego ?? 1) + dt / 4); this.dirige(i, dt); return; }
     // ---------- a pé ----------
     if (!this.nadando && fundura(p.x, p.z) > 1.22 && p.y < NIVEL_MAR - 0.75) this.caiNaAgua();
     if (this.nadando) { this.nada(i, dt); return; }

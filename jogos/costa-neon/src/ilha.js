@@ -87,10 +87,28 @@ function boias(m, n) {
   for (const [x, z, c] of [[446, -60, 0xff4a3a], [446, 40, 0x2fbf6a], [520, 120, 0xff4a3a], [520, 190, 0x2fbf6a], [470, 280, 0xffc23a], [470, 350, 0xffc23a]]) { m.cilindro(x, M.NIVEL_MAR - 0.5, z, 0.75, 0.75, 0.8, c, [0.5, 0.1, 0], 14); m.cilindro(x, M.NIVEL_MAR + 0.3, z, 0.4, 0.12, 1.5, c, [0.5, 0.1, 0], 10); n.bola(x, M.NIVEL_MAR + 1.95, z, 0.16, 0.16, 0.16, c, LUZ, 8, 5); }
 }
 
-export function criarIlha(cena, neon) {
+/** Jardins das casas, cercas baixas e touceiras no gramado, num quarto da ilha por malha para a câmera descartar o que não vê. */
+function jardins(m, arbusto, sx, sz) {
+  const r = semente(77 + sx * 3 + sz), meu = (x, z) => (x > 800 ? 1 : 0) === sx && (z > 225 ? 1 : 0) === sz, livre = (x, z, R) => M.ruaIlhaPerto(x, z).d > 9.2 && !M.empurrar({ x, z }, R, 0.3, true) && M.dentroIlha(x, z) > 30;
+  for (const p of M.predios) {
+    if (!p.ilha || p.tipo === 'torre') continue; const L = p.lx / 2, Z = p.lz / 2;
+    for (const [a, b] of [[1, 1], [1, -1], [-1, 1], [-1, -1], [1, 0], [-1, 0], [0, 1], [0, -1]]) { const x = p.x + a * (L + 1.3), z = p.z + b * (Z + 1.3); if (meu(x, z) && livre(x, z, 0.4) && (a * b || r() < 0.4)) arbusto(m, x, M.alturaChao(x, z), z, r.entre(0.5, 0.85), r.um([0xff6fa8, 0xffa95c, 0xf4e04d, 0x4fa566])); }
+    // Cerca branca nos fundos do lote, só enfeite.
+    for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const x = p.x + a * (L + 5), z = p.z + b * (Z + 5); if (!meu(x, z) || M.ruaIlhaPerto(x, z).d < 19 || !livre(x, z, 0.6)) continue; const n = a ? p.lz + 6 : p.lx + 6, y = M.alturaChao(x, z); for (const h of [0.35, 0.72]) m.caixa(x, y + h, z, a ? 0.05 : n, 0.09, a ? n : 0.05, 0xf6efe6, FOSCO, BX); for (let k = -n / 2; k <= n / 2; k += 1.1) m.caixa(x + (a ? 0 : k), y, z + (a ? k : 0), 0.09, 0.95, 0.09, 0xf6efe6, FOSCO, BX); }
+  }
+  // Canteiros junto às paredes cegas das lojas.
+  for (const l of M.lojas) { if (l.x < 600) continue; for (let k = 0; k < 26; k++) { const a = (k / 26) * 6.283; for (const R of [10.6, 9.4, 8.2, 7.2]) { const X = l.x + Math.sin(a) * R, Z = l.z + Math.cos(a) * R; if (Math.hypot(X - l.porta.x, Z - l.porta.z) < 3.4 || !meu(X, Z) || !livre(X, Z, 0.45) || livre(l.x + Math.sin(a) * (R - 1.3), l.z + Math.cos(a) * (R - 1.3), 0.45)) continue; arbusto(m, X, M.alturaChao(X, Z), Z, r.entre(0.42, 0.7), r.um([0xff6fa8, 0xffa95c, 0x4fa566])); break; } } }
+  for (let k = 0; k < 1500; k++) {
+    const vila = k % 4 > 0, x = vila ? r.entre(660, 945) : r.entre(560, 1050), z = vila ? r.entre(105, 345) : r.entre(-60, 460); if (!meu(x, z) || !livre(x, z, 0.5)) continue; const y = M.alturaChao(x, z) - 0.03, cor = r.um([0x5f8a44, 0x77994f, 0x4f7a3e]), e = r.entre(0.7, 1.5);
+    for (let i = 0; i < 6; i++) { const a = r() * 6.283, s = Math.sin(a), q = Math.cos(a), A = V(x + q * 0.07 * e, y, z - s * 0.07 * e), B = V(x - q * 0.07 * e, y, z + s * 0.07 * e), C = V(x + s * 0.34 * e, y + r.entre(0.3, 0.62) * e, z + q * 0.34 * e); m.tri(A, B, C, cor, FOSCO); m.tri(B, A, C, cor, FOSCO); }
+    if (k % 3 === 0) for (let i = 0; i < 3; i++) m.bola(x + r.entre(-0.3, 0.3) * e, y + r.entre(0.25, 0.45) * e, z + r.entre(-0.3, 0.3) * e, 0.055, 0.055, 0.055, r.um([0xffd35a, 0xff7ab0, 0xffffff]), FOSCO, 5, 3);
+  }
+}
+
+export function criarIlha(cena, neon, arbusto) {
   const mat = materialGeral({ cidade: true }); terra(cena, mat);
   const grupo = (fn, sombra = true, s = 0) => { const m = new Malha(), n = new Malha(); fn(m, n); if (!m.vazia) { const q = new THREE.Mesh((s ? m.suaviza(s) : m).geo(), mat); q.castShadow = q.receiveShadow = sombra; q.receiveShadow = true; cena.add(q); } if (!n.vazia) cena.add(new THREE.Mesh(n.geo(), neon)); };
-  grupo(ruas); grupo(ponte); grupo(pieres); grupo(pedras, true, 50); grupo(recife, false, 45); grupo(boias, false, 40);
+  grupo(ruas); grupo(ponte); grupo(pieres); grupo(pedras, true, 50); grupo(recife, false, 45); grupo(boias, false, 40); for (const sx of [0, 1]) for (const sz of [0, 1]) grupo((m) => jardins(m, arbusto, sx, sz));
   // Cardumes: um peixe simples repetido, com nado calculado na hora e só perto da câmera.
   const f = new Malha(); f.casco([[-0.3, 0.012, 0.03], [-0.2, 0.03, 0.05], [0, 0.06, 0.11], [0.18, 0.05, 0.09], [0.3, 0.01, 0.02]].map(([z, w, h]) => [V(0, -h, z), V(w, 0, z), V(0, h, z), V(-w, 0, z)]), 0xffffff, [0.3, 0.3, 0.15]); f.quad(V(0, 0, -0.28), V(0, -0.13, -0.46), V(0, 0, -0.4), V(0, 0.13, -0.46), 0xffffff, [0.4, 0, 0.15]); f.quad(V(0, 0.13, -0.46), V(0, 0, -0.4), V(0, -0.13, -0.46), V(0, 0, -0.28), 0xffffff, [0.4, 0, 0.15]);
   const P = 14, peixes = new THREE.InstancedMesh(f.suaviza(60).geo(), materialGeral(), 22 * P), o = new THREE.Object3D(), cor = new THREE.Color(); peixes.frustumCulled = false; peixes.count = 0; peixes.setColorAt(0, cor.set(0xffffff)); cena.add(peixes);

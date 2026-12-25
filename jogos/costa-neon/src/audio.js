@@ -1,4 +1,5 @@
 // Som feito na hora com Web Audio: motor, pneus, sirene, batidas, mar e três rádios.
+import { dentroIlha } from 'jogo/mapa.js';
 import { limitar, acaso, dist, sorteia } from 'jogo/base.js';
 
 const HZ = (n) => 440 * 2 ** ((n - 69) / 12);
@@ -48,12 +49,12 @@ export class Som {
     if (!this.ok) return; const J = m.jogador, c = J.carro && J.estado !== 'fim' ? J.carro : null; this.ouvinte = { x: J.x, z: J.z };
     if (c) {
       // Marchas: o giro sobe e cai em degraus, então o tom acompanha a velocidade como num carro de verdade.
-      const v = Math.abs(c.vf), n = [0, 9, 18, 29, 42, 90], g = v>=90 ? 4 : n.findIndex((q, i) => v < n[i + 1]), r = limitar((v - n[g]) / (n[g + 1] - n[g]), 0, 1), rpm = c.tipo==="aviao" ? .28 + Math.min(.72,v/95) : 0.24 + r * 0.62 + Math.max(0, c.ctl.acel) * 0.12 + (c.noAr ? 0.2 : 0), f = (c.tipo==='moto'?76:c.tipo==='aviao'?32:c.tipo === 'esportivo' ? 52 : c.tipo === 'picape' ? 34 : 42) * (0.75 + rpm * 1.75);
+      const v = Math.abs(c.vf), n = [0, 9, 18, 29, 42, 90], g = v>=90 ? 4 : n.findIndex((q, i) => v < n[i + 1]), r = limitar((v - n[g]) / (n[g + 1] - n[g]), 0, 1), mar = c.e.nautico, rpm = mar ? .26 + Math.min(.6, v / 42) + Math.max(0, c.ctl.acel) * .14 + (c.noAr ? .22 : 0) : c.tipo==="aviao" ? .28 + Math.min(.72,v/95) : 0.24 + r * 0.62 + Math.max(0, c.ctl.acel) * 0.12 + (c.noAr ? 0.2 : 0), f = (c.tipo==='jetski'?88:c.tipo==='traineira'?21:mar?46:c.tipo==='moto'?76:c.tipo==='aviao'?32:c.tipo === 'esportivo' ? 52 : c.tipo === 'picape' ? 34 : 42) * (0.75 + rpm * 1.75);
       this.vai(this.m1.frequency, f, 0.05); this.vai(this.m2.frequency, f / 2, 0.05); this.vai(this.m3.frequency, f * 1.503, 0.05); this.vai(this.mF.frequency, 260 + rpm * 1500 + (c.ctl.acel > 0 ? 700 : 0), 0.06); this.vai(this.mG.gain, c.vida <= 0 ? 0 : 0.13 + rpm * 0.12 + (c.ctl.acel > 0 ? 0.06 : 0));
-      const desl = c.noAr ? 0 : limitar((Math.abs(c.vl) - 2.4) / 9, 0, 1) + (c.luzFreio && v > 9 && c.ctl.freioMao ? 0.25 : 0); this.vai(this.pneu.g.gain, desl * 0.34, 0.04); this.vai(this.pneu2.g.gain, desl * 0.2, 0.04); this.vai(this.pneu.f.frequency, 1050 + v * 16 + acaso(-60, 60), 0.05);
-      this.vai(this.vento.g.gain, limitar(v / 60, 0, 1) ** 2 * 0.1); this.vai(this.jato.g.gain, c.usandoNitro ? 0.4 : 0, 0.05); this.vai(this.jato.f.frequency, 700 + v * 22);
+      const desl = c.noAr || mar ? 0 : limitar((Math.abs(c.vl) - 2.4) / 9, 0, 1) + (c.luzFreio && v > 9 && c.ctl.freioMao ? 0.25 : 0); this.vai(this.pneu.g.gain, desl * 0.34, 0.04); this.vai(this.pneu2.g.gain, desl * 0.2, 0.04); this.vai(this.pneu.f.frequency, 1050 + v * 16 + acaso(-60, 60), 0.05);
+      this.vai(this.vento.g.gain, mar ? limitar(v / 26, 0, 1) * (c.noAr ? 0.05 : 0.17) : limitar(v / 60, 0, 1) ** 2 * 0.1); this.vai(this.jato.g.gain, c.usandoNitro ? 0.4 : 0, 0.05); this.vai(this.jato.f.frequency, 700 + v * 22);
     } else { for (const g of [this.mG, this.pneu.g, this.pneu2.g, this.vento.g, this.jato.g, this.bG]) this.vai(g.gain, 0, 0.09); }
-    this.vai(this.mar.g.gain, limitar((J.x - 190) / 150, 0, 1) * (0.1 + 0.05 * Math.sin(m.tempo * 0.7)), 0.2);
+    this.vai(this.mar.g.gain, (J.x > 520 && J.x < 1100 ? limitar(1 - (dentroIlha(J.x, J.z) - 6) / 60, 0.08, 1) : limitar((J.x - 190) / 150, 0, 1)) * (J.mergulho > 0.6 ? 0.25 : 1) * (0.1 + 0.05 * Math.sin(m.tempo * 0.7)), 0.2);
     let d = 1e9; for (const p of m.frota.lista) if (p.papel === 'perseguicao' || p.papel === 'equipe') d = Math.min(d, dist(p.x - J.x, p.z - J.z));
     this.vai(this.sG.gain, d < 220 ? 0.15 / (1 + d / 24) + 0.012 : 0, 0.1); const u = d < 34 ? Math.abs(((m.tempo * 3.4) % 1) * 2 - 1) : 0.5 - 0.5 * Math.cos(m.tempo * 1.9); this.vai(this.s1.frequency, 640 + u * 720, 0.02); this.vai(this.s2.frequency, 645 + u * 722, 0.02);
     const toca = !!c && this.estacao < RADIOS.length && J.estado !== 'fim'; this.vai(this.musica.gain, toca ? 0.72 : 0, 0.12); if (toca) this.sequencia();

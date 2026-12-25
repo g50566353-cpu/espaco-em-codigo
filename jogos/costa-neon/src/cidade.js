@@ -47,7 +47,7 @@ export function criarCidade(cena) {
   /** Mostra os blocos de detalhe perto da câmera; só os mais próximos fazem sombra. */
   const perto = (x, z, alcance, sombra) => { for (const b of blocos) { const d = Math.hypot(b.x - x, b.z - z); b.q.visible = d < alcance; b.q.castShadow = d < sombra; } };
   palmeiras(cena, solto, r);
-  const ilha = criarIlha(cena, neon);
+  const ilha = criarIlha(cena, neon, arbusto);
   /** Letreiros, janelas e poças de luz acompanham a hora: discretos ao sol, fortes à noite. */
   const luzes = (dia, noite) => { neon.color.setScalar(2.6 - dia * 1.3 + noite * 0.5); placas.color.setScalar(1.7 - dia * 0.75 + noite * 0.25); brilho.color.setScalar(1 - dia * 0.86 + noite * 0.35); poca.color.setScalar(1 - dia * 0.93 + noite * 0.85); for (const f of Object.values(fachadas)) f.emissiveIntensity = 1.05 - dia * 0.8 + noite * 0.55; };
   const sinais = semaforos(cena, solto);

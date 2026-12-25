@@ -1,6 +1,19 @@
 # Costa Neon
 
-Protótipo jogável de mundo aberto em 3D, no navegador. Cidade litorânea fictícia (Baía Coral) ao pôr do sol, com neon, praia, trânsito, polícia e missões. Nome, mapa, carros, letreiros e músicas são originais.
+Protótipo jogável de mundo aberto em 3D, no navegador. Cidade litorânea fictícia (Baía Coral) ao pôr do sol, com neon, praia, mar, ilha, trânsito, polícia e missões. Nome, mapa, carros, letreiros e músicas são originais.
+
+## Versão 6.0 · Mar aberto
+
+- **Veículos sólidos.** Quem está a pé não atravessa mais a lataria: anda em volta, sobe no capô e no teto pulando e, ao embarcar, dá a volta por fora até a porta. Veículos também não entram uns nos outros nas batidas.
+- **Água.** Dá para entrar no mar andando e nadar. **X** (ou V) mergulha, **Espaço** sobe. A barra azul é o fôlego. Píeres e pedras baixas dão para subir a nado. A loja Mergulho Azul vende o cilindro, que triplica o fôlego e fica salvo.
+- **Barcos.** Lancha, moto aquática e traineira ficam no píer da orla (Marina Coral) e no da ilha. Embarque com **E**. Com estrelas no mar, sai a patrulha marítima.
+- **Ilha das Garças.** Fica a leste, ligada pela Ponte do Sol (avenida z = 315) ou por barco. Tem vila, morro com mirante, praia, trânsito próprio e oito lojas, com 30 na cidade toda. O ônibus do celular tem quatro paradas novas.
+- **Missões.** São 23. As onze novas são regatas, volta de carro na vila, mergulho atrás de baús, resgate de banhistas, entrega pela ponte, fuga pelo mar e correio da ilha. O mapa (**M**) alterna entre a cidade e a baía, e o GPS contorna a ilha pela água quando você está de barco.
+- **Dia e noite.** O ciclo dura 24 minutos. O relógio fica embaixo do dinheiro. À noite acendem postes, janelas, faróis e a lua.
+- **Gente.** Pedestres olham para você, abrem caminho para quem corre, reclamam de esbarrão, entram em lojas, tomam banho de mar e socorrem quem caiu.
+- **Avião.** Modelo novo de asa alta, com montantes, cabine com piloto, trem de pouso e hélice. Pousar na água afunda o avião.
+
+Para testar esta versão: `node testes/mar.cjs veiculos`, `agua`, `ilha`, `gente` e `painel`. Os testes rodam sem placa de vídeo, então não medem quadros por segundo.
 
 ## Versão 5.0 · Enseada dos Ventos e Parque da Serra
 
@@ -21,7 +34,7 @@ Abra o celular com **C**. A campanha Frequência 87 continua disponível. No mod
 
 - **Casas** mostra preços, rotas e um pedido de confirmação. A compra usa primeiro a carteira e depois o banco. Uma casa comprada pode ser escolhida como ponto de partida. Use **E** em casa para descansar ou trocar de roupa. A viagem rápida segue as regras do ônibus.
 - **Trabalho** oferece entregas, transporte de passageiros em veículo civil e socorro mecânico. No transporte, pare para o embarque e o desembarque. Para consertar, fique a pé junto ao veículo por quatro segundos. A polícia pode cancelar o serviço. Os contadores de trabalhos concluídos ficam no navegador.
-- **M** abre o mapa com doze missões. As seis novas são Reta do Farol, Copa dos Ipês, Último Trem, Relíquia do Cais, Plantão Coral e Rádio nos Bairros. Nas de apoio, pare por dois segundos em cada ponto verde.
+- **M** abre o mapa das missões. As seis novas são Reta do Farol, Copa dos Ipês, Último Trem, Relíquia do Cais, Plantão Coral e Rádio nos Bairros. Nas de apoio, pare por dois segundos em cada ponto verde.
 - A iluminação e os materiais continuam estilizados. A pintura dos veículos reflete uma versão simplificada dos prédios próximos. As sombras de contato e o nível de detalhe são ajustados para reduzir o custo gráfico.
 
 Para testar a compra e o salvamento, os trabalhos e as etapas das missões, rode `node testes/bairro.cjs`. Esse teste abrevia viagens. As rotas completas das missões novas são testadas pelo robô com `missoes5`, `missoes6` e `missoes7`. Use o mesmo navegador e origem para retomar um salvamento.

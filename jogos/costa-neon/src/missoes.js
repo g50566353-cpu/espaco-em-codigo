@@ -65,7 +65,7 @@ export class Missoes {
     m.hud.titulo(q.nome, ROTULO[q.tipo]); m.som?.missao();
     if (q.tipo === 'corrida') { let L = 0, p = [q.x, q.z]; for (const c of q.pontos) { L += Math.abs(c[0] - p[0]) + Math.abs(c[1] - p[1]); p = c; } if (q.nautica) { L = 0; p = [q.x, q.z]; for (const c of q.pontos) { L += Math.hypot(c[0] - p[0], c[1] - p[1]); p = c; } } a.limite = Math.round(q.nautica ? L / 15 + 22 : L / 19 + 10); a.espera = 3; a.carro = J.carro; }
     else if(q.tipo==='apoio'){a.limite=q.tempo;a.atendimento=0;}
-    else if (q.tipo === 'tesouro') { a.limite = q.tempo; m.hud.dica(m.entrada.toque ? 'Segure Mergulhar perto do feixe' : 'Segure X para mergulhar, Espaço para subir'); }
+    else if (q.tipo === 'tesouro') { a.limite = q.tempo; m.hud.dica(m.entrada.toque ? 'Segure Descer perto do feixe' : 'Segure X para mergulhar, Espaço para subir'); }
     else if (q.tipo === 'resgate') { a.limite = q.tempo; this.nadadores = q.pontos.slice(0, -1).map(([x, z]) => { const p = m.pessoas.criar(x, z, 0, undefined, 'resgate'); Object.assign(p, { estado: 'nada', nadando: true, nado: 0.1, y: NIVEL_MAR - 1.3 }); return p; }); }
     else if (q.tipo === 'fuga') { m.policia.define(q.estrelas); a.limite = 240; }
     else {

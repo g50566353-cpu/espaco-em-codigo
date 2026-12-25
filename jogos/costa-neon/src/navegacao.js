@@ -8,7 +8,7 @@ export const CORES = { tesouro: '#ffb04a', resgate: '#ff9ad2', apoio:'#63ffab', 
 const GPS = '#ffec64', FUNDO = '#160b2b';
 const $ = id => document.getElementById(id);
 const distancia = (a,b) => Math.hypot(a.x-b.x,a.z-b.z);
-const VISTAS = { cidade: { x: -920, z: -655 }, baia: { x: 150, z: -655 } }, lado = 1310;
+const VISTAS = { cidade: { x: -920, z: -655 }, baia: { x: -60, z: -655 } }, lado = 1310;
 let origem = VISTAS.cidade;
 const texto = (e,t) => { if (e.textContent !== t) e.textContent = t; };
 const instrucao = q => q.tipo==='tesouro'?'Entre no feixe laranja, nade até cada ponto e segure X para mergulhar até o baú.':q.tipo==='resgate'?'Chegue de barco ao feixe rosa, recolha quem está na água devagar e volte ao píer.':q.nautica?'Entre de barco ou moto aquática no feixe azul e cruze os pontos a tempo.':q.tipo==='apoio'?'Entre no feixe verde e pare dois segundos em cada ponto, a pé ou de veículo.':q.tipo === 'corrida' ? 'Entre de carro no feixe azul e cruze os pontos a tempo.'
