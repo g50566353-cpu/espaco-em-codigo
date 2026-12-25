@@ -69,7 +69,7 @@ export function celular(m,fechar,mapa,fotografar){
         perfil==='peixaria'?['Moqueca da casa · vida completa e meio colete',48,()=>{j.vida=100;j.colete=Math.max(j.colete,50);}]:
         perfil==='sorvete'?['Picolé de cajá · +40 de vida e corrida rápida',12,()=>{j.vida=Math.min(100,j.vida+40);u.energia=60;}]:
         perfil==='mergulho'?(u.mergulhador?['Revisão do cilindro · fôlego cheio',15,()=>j.folego=1]:['Cilindro e pé de pato · fôlego triplo e nado mais rápido',650,()=>u.mergulhador=true]):
-        perfil==='nautica'?['Moto aquática nova · entregue no píer da ilha',900,()=>{const c=m.frota.criar('jetski',534.7,221,0,'largado',0xff3f7a);c.seu=true;m.nav.pin={x:535,z:222,nome:'Sua moto aquática'};}]:
+        perfil==='nautica'?['Moto aquática nova · entregue no píer da ilha',900,()=>{for(const v of [...m.frota.lista])if(v.seu&&v!==j.carro)m.frota.remover(v);const c=m.frota.criar('jetski',534.7,221,0,'largado',0xff3f7a);c.seu=true;m.nav.pin={x:535,z:222,nome:'Sua moto aquática'};}]:
         perfil==='roupas'?['Roupa nova · troca o visual',80,()=>{m.moradia.roupa=(m.moradia.roupa+1)%4;m.moradia.vestir();}]:
         perfil==='ferragens'?['Taco e munição para as armas que você tem',220,()=>{j.armas.taco||={};j.guarda(Object.fromEntries(Object.entries(j.armas).filter(([,a])=>a.pente!==undefined).map(([k,a])=>[k,{pente:a.pente,reserva:9999}])));}]:null;
       for(let [item,preco,fn] of [

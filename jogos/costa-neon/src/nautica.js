@@ -149,7 +149,7 @@ export class Mar {
       }
     }
     this.t -= dt; if (this.t > 0) return; this.t = 0.5; let n = 0, p = 0;
-    for (const c of [...L]) { if (!c.e.nautico || c.fixo || c.missao || c === J.carro) continue; const d = dist(c.x - m.foco.x, c.z - m.foco.z); if ((d > 330 || (c.papel === 'largado' && d > 130)) && !m.visivel(c.x, c.z, 170)) { m.frota.remover(c); continue; } if (c.papel === 'perseguicao') p++; else if (c.motorista) n++; }
+    for (const c of [...L]) { if (!c.e.nautico || c.fixo || c.missao || c.seu || c === J.carro) continue; const d = dist(c.x - m.foco.x, c.z - m.foco.z); if ((d > 330 || (c.papel === 'largado' && d > 130)) && !m.visivel(c.x, c.z, 170)) { m.frota.remover(c); continue; } if (c.papel === 'perseguicao') p++; else if (c.motorista) n++; }
     if (m.foco.x > 120 && n < 5) this.nasce(sorteia(['lancha', 'lancha', 'jetski', 'jetski', 'traineira']), 'mar', 90, 280);
     // Estrelas com o jogador na água: sai a patrulha.
     const P = m.policia; if (noMar && P.estrelas && P.oculto < 3 && p < Math.min(3, P.estrelas) && fundura(alvo.x, alvo.z) > 1.5) { const c = this.nasce('patrulha', 'perseguicao', 80, 150); if (c) { P.recruta(c); m.hud.aviso('Patrulha marítima a caminho', 'ruim'); } }

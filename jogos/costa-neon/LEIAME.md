@@ -9,7 +9,7 @@ Protótipo jogável de mundo aberto em 3D, no navegador. Cidade litorânea fict�
 - **Barcos.** Lancha, moto aquática e traineira ficam no píer da orla (Marina Coral) e no da ilha. Embarque com **E**. Com estrelas no mar, sai a patrulha marítima.
 - **Ilha das Garças.** Fica a leste, ligada pela Ponte do Sol (avenida z = 315) ou por barco. Tem vila, morro com mirante, praia, trânsito próprio e oito lojas, com 30 na cidade toda. O ônibus do celular tem quatro paradas novas.
 - **Missões.** São 23. As onze novas são regatas, volta de carro na vila, mergulho atrás de baús, resgate de banhistas, entrega pela ponte, fuga pelo mar e correio da ilha. O mapa (**M**) alterna entre a cidade e a baía, e o GPS contorna a ilha pela água quando você está de barco.
-- **Dia e noite.** O ciclo dura 24 minutos. O relógio fica embaixo do dinheiro. À noite acendem postes, janelas, faróis e a lua.
+- **Dia e noite.** O ciclo dura 24 minutos. O relógio fica no canto direito da tela. À noite acendem postes, janelas, faróis e a lua.
 - **Gente.** Pedestres olham para você, abrem caminho para quem corre, reclamam de esbarrão, entram em lojas, tomam banho de mar e socorrem quem caiu.
 - **Avião.** Modelo novo de asa alta, com montantes, cabine com piloto, trem de pouso e hélice. Pousar na água afunda o avião.
 

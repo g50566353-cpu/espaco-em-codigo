@@ -11,7 +11,7 @@ const distancia = (a,b) => Math.hypot(a.x-b.x,a.z-b.z);
 const VISTAS = { cidade: { x: -920, z: -655 }, baia: { x: -60, z: -655 } }, lado = 1310;
 let origem = VISTAS.cidade;
 const texto = (e,t) => { if (e.textContent !== t) e.textContent = t; };
-const instrucao = q => q.tipo==='tesouro'?'Entre no feixe laranja, nade até cada ponto e segure X para mergulhar até o baú.':q.tipo==='resgate'?'Chegue de barco ao feixe rosa, recolha quem está na água devagar e volte ao píer.':q.nautica?'Entre de barco ou moto aquática no feixe azul e cruze os pontos a tempo.':q.tipo==='apoio'?'Entre no feixe verde e pare dois segundos em cada ponto, a pé ou de veículo.':q.tipo === 'corrida' ? 'Entre de carro no feixe azul e cruze os pontos a tempo.'
+const instrucao = q => q.tipo==='tesouro'?'Entre no feixe laranja, nade até cada ponto e segure X para mergulhar até o baú.':q.tipo==='resgate'?'Chegue de barco ao feixe rosa, recolha quem está na água devagar e volte ao píer.':q.mar?'Entre de barco no feixe vermelho e alcance o esconderijo do outro lado da ilha.':q.nautica?'Entre de barco ou moto aquática no feixe azul e cruze os pontos a tempo.':q.tipo==='apoio'?'Entre no feixe verde e pare dois segundos em cada ponto, a pé ou de veículo.':q.tipo === 'corrida' ? 'Entre de carro no feixe azul e cruze os pontos a tempo.'
   : q.tipo === 'fuga' ? 'Entre no feixe vermelho e alcance o esconderijo sem a polícia na cola.'
   : 'Entre no feixe amarelo e leve o carro indicado sem bater.';
 const marcadores = { tesouro:'T', resgate:'R', apoio:'A', corrida: 'C', fuga: 'F', entrega: 'E' };
@@ -171,7 +171,7 @@ export class Navegacao {
     const alvo=d||MISSOES[0],r=Math.round(distancia(j,alvo));
     const ang=orienta(j,alvo,cam.a,d?this.pontos:caminho(j,alvo));
     this.painel.firstElementChild.style.transform='rotate('+ang+'rad)';
-    const corrida=alvo.tipo==='corrida'&&!j.carro,barco=alvo.nautica||alvo.tipo==='resgate';
+    const corrida=alvo.tipo==='corrida'&&!j.carro,barco=alvo.nautica||alvo.mar||alvo.tipo==='resgate';
     const nome=ativa?'Objetivo':alvo.nome;
     texto(this.painel.querySelector('b'),nome+' · '+r+' m');
     texto(this.painel.querySelector('span'),ativa?'':alvo.dica?alvo.dica:corrida||(barco&&!j.carro?.e.nautico&&alvo.id)?(barco?'Vá de barco: há barcos nos píeres':'Pegue um carro para correr'):alvo.id?'Entre no feixe '+({tesouro:'laranja',resgate:'rosa',apoio:'verde',corrida:'azul',fuga:'vermelho',entrega:'amarelo'}[alvo.tipo]):'Destino marcado');

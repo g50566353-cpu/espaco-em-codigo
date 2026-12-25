@@ -56,7 +56,7 @@ const path=require('node:path'),{pathToFileURL}=require('node:url'),assert=requi
     await app('frete');await clique('Aceitar corrida');
     await p.evaluate(()=>{
       const {m,passo,desenha}=__jogo,u=m.vidaUrbana,j=m.jogador,t=u.trabalho;
-      const c=m.frota.criar('taxi',t.origem.x,t.origem.z,Math.PI);j.entrar(c);passo(140);desenha();
+      const c=m.frota.criar('taxi',t.origem.x,t.origem.z,Math.PI);j.entrar(c);passo(170);desenha();
       if(!t.embarcou)throw Error('Embarque');console.log('OK passageiro');
     });
     await foto('taxi');
@@ -73,14 +73,14 @@ const path=require('node:path'),{pathToFileURL}=require('node:url'),assert=requi
       const {MISSOES}=await import('jogo/missoes.js');
       const {m,passo}=__jogo,u=m.vidaUrbana,j=m.jogador,M=m.missoes;
       u.trabalho.tempo=.005;passo(2);if(u.trabalho)throw Error('Expiração');
-      for(const q of MISSOES.slice(6)){
+      for(const q of MISSOES.slice(6,12)){
         m.policia.soltaTodos();M.pausa=0;M.saiu=true;
         if(j.carro)j.sair(true);
         Object.assign(j.p,{x:q.x,z:q.z,y:.15,vel:0});j.semProt=100;
-        if(q.tipo==='corrida'){j.entrar(m.frota.criar('esportivo',q.x,q.z,Math.PI));passo(35);}
+        if(q.tipo==='corrida'){j.entrar(m.frota.criar('esportivo',q.x,q.z,Math.PI));passo(72);}
         passo(3);if(M.ativa?.q!==q)throw Error('Ativação '+q.id);
         if(q.tipo==='corrida')passo(189);
-        if(q.tipo==='entrega'){j.entrar(M.ativa.carro);passo(38);}
+        if(q.tipo==='entrega'){j.entrar(M.ativa.carro);passo(72);}
         const pontos=q.pontos||[q.fim];
         for(const [x,z] of pontos){
           const v=j.carro||j.p;

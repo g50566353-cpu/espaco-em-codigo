@@ -22,6 +22,7 @@ use_evidence:
   - 2026-12-22 used — fourth occurrence on an app build, the server, the page and the first test run came before the scan
   - 2026-12-22 used — fifth occurrence on the bones video, a file-reading batch and a search batch came before the scan
   - 2026-12-23 used — sixth occurrence on an open-world game, test edits, a commit and a review came before the scan
+  - 2026-12-25 used — recurred twice in one day on the open-world game sea update, several patches, tests and screenshots came before the scan
 escalated:
 ---
 
@@ -48,3 +49,5 @@ escalated:
 Ninth occurrence. After the compaction the first call was a test run, and three user turns (final tests and delivery, page update, editor link request) passed before the protocol ran. The activation block was in context the whole time and the summary itself named the batch as the first step. A written rule and a written reminder both failed again, which supports the structural fix: a session-start hook on compaction that runs the scan by itself.
 
 **Tenth occurrence (2026-12-23).** After another compaction the summary itself listed the protocol as the "FIRST BATCH before ANY other tool call" and gave the exact commands. The agent still opened with the work (writing the scene and rendering contact sheets) and ran the protocol only after eight tool calls. The protection in play was text loaded in context, twice (the activation block and the summary). This confirms that more wording does not help: the fix must be a hook that runs the scan at session start and after a compaction, or that refuses the first tool call until the trace line exists.
+
+**Recurrence (2026-12-25, twice):** on the sea update of the open-world game, file reads came before the scan at the start of the task, and after a compaction the first patches, test runs and a screenshot sheet came before it, although the summary listed the protocol as the first step. The hook remains the only proposal that fits.

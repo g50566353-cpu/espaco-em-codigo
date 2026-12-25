@@ -106,13 +106,19 @@ function jardins(m, arbusto, sx, sz) {
 }
 
 export function criarIlha(cena, neon, arbusto) {
+  const antes = cena.children.length;
   const mat = materialGeral({ cidade: true }); terra(cena, mat);
   const grupo = (fn, sombra = true, s = 0) => { const m = new Malha(), n = new Malha(); fn(m, n); if (!m.vazia) { const q = new THREE.Mesh((s ? m.suaviza(s) : m).geo(), mat); q.castShadow = q.receiveShadow = sombra; q.receiveShadow = true; cena.add(q); } if (!n.vazia) cena.add(new THREE.Mesh(n.geo(), neon)); };
-  grupo(ruas); grupo(ponte); grupo(pieres); grupo(pedras, true, 50); grupo(recife, false, 45); grupo(boias, false, 40); for (const sx of [0, 1]) for (const sz of [0, 1]) grupo((m) => jardins(m, arbusto, sx, sz));
+  const verdes = []; grupo(ruas); grupo(ponte); grupo(pieres); grupo(pedras, true, 50); grupo(recife, false, 45); grupo(boias, false, 40); for (const sx of [0, 1]) for (const sz of [0, 1]) { grupo((m) => jardins(m, arbusto, sx, sz), false); const u = cena.children[cena.children.length - 1]; u.geometry.computeBoundingSphere(); verdes.push(u); }
   // Cardumes: um peixe simples repetido, com nado calculado na hora e só perto da câmera.
   const f = new Malha(); f.casco([[-0.3, 0.012, 0.03], [-0.2, 0.03, 0.05], [0, 0.06, 0.11], [0.18, 0.05, 0.09], [0.3, 0.01, 0.02]].map(([z, w, h]) => [V(0, -h, z), V(w, 0, z), V(0, h, z), V(-w, 0, z)]), 0xffffff, [0.3, 0.3, 0.15]); f.quad(V(0, 0, -0.28), V(0, -0.13, -0.46), V(0, 0, -0.4), V(0, 0.13, -0.46), 0xffffff, [0.4, 0, 0.15]); f.quad(V(0, 0.13, -0.46), V(0, 0, -0.4), V(0, -0.13, -0.46), V(0, 0, -0.28), 0xffffff, [0.4, 0, 0.15]);
   const P = 14, peixes = new THREE.InstancedMesh(f.suaviza(60).geo(), materialGeral(), 22 * P), o = new THREE.Object3D(), cor = new THREE.Color(); peixes.frustumCulled = false; peixes.count = 0; peixes.setColorAt(0, cor.set(0xffffff)); cena.add(peixes);
+  const tudo = cena.children.slice(antes).filter((o) => !verdes.includes(o)); let vista = true;
   return (cam, t) => {
+    // Do centro para dentro os prédios tapam a baía: a ilha sai do desenho, a menos que a câmera esteja no alto.
+    const v = cam.x > 120 || cam.y > 26; if (v !== vista) { vista = v; for (const o of tudo) o.visible = v; }
+    // Jardim só perto: de longe não se vê e custa triângulos.
+    for (const q of verdes) { const b = q.geometry.boundingSphere; q.visible = !!b && dist(b.center.x - cam.x, b.center.z - cam.z) < b.radius + 70; }
     peixes.count = 0; if (cam.x < 330) return; let n = 0;
     for (let q = 0; q < M.PEIXES.length && n < 22; q++) { const c = M.PEIXES[q]; if (dist(c.x - cam.x, c.z - cam.z) > 46) continue; n++; const alto = Math.min(M.NIVEL_MAR - 0.7, c.y + 1.6 + (q % 3)); for (let k = 0; k < P; k++) { const a = c.g + t * (0.35 + (q % 4) * 0.08) + k * 0.21, R = 2.2 + (q % 5) * 0.5 + Math.sin(k * 5.1) * 0.5; o.position.set(c.x + Math.sin(a) * R, alto + Math.sin(k * 3.7 + t * 1.3) * 0.35, c.z + Math.cos(a) * R); o.rotation.set(0, a + Math.PI / 2 + Math.sin(t * 9 + k) * 0.16, 0); o.scale.setScalar(0.7 + (k % 3) * 0.2); o.updateMatrix(); peixes.setMatrixAt(peixes.count, o.matrix); peixes.setColorAt(peixes.count++, cor.set([0xffc23a, 0x4ac8ff, 0xff6a4a, 0xf4f4ff][q % 4])); } }
     peixes.instanceMatrix.needsUpdate = peixes.instanceColor.needsUpdate = true;

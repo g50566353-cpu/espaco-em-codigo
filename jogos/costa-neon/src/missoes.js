@@ -29,14 +29,14 @@ export const MISSOES = [
   {id:'r1',tipo:'resgate',nome:'Banhistas à Deriva',x:417,z:-14,premio:2700,tempo:170,pontos:[[486,-70],[560,-30],[520,70],[430,-24]]},
   {id:'r2',tipo:'resgate',nome:'Tempestade ao Largo',x:538,z:246,premio:3900,tempo:240,pontos:[[600,-60],[760,-112],[950,-96],[1062,40],[524,238]]},
   {id:'e4',tipo:'entrega',nome:'Presente para a Ilha',x:254,z:321,premio:3300,carro:[262,300,0],cor:0xff6a3a,fim:[838,322],folga:22},
-  {id:'f4',tipo:'fuga',nome:'Fuga pelo Mar',x:414,z:-28,premio:3800,estrelas:3,fim:[1046,214]},
+  {id:'f4',tipo:'fuga',nome:'Fuga pelo Mar',x:414,z:-28,premio:3800,estrelas:3,mar:true,fim:[1078,214]},
   {id:'a3',tipo:'apoio',nome:'Correio das Garças',x:772,z:232,premio:2600,tempo:190,pontos:[[797,175,'Recolha as cartas na vila'],[846,322,'Entregue na Praia do Sossego'],[806,52,'Suba ao Morro do Mirante'],[772,220,'Volte à praça']]}
 ];
 const CORES = { tesouro: 0xffa028, resgate: 0xff7ac0, apoio:0x55ff9b, corrida: 0x19f0ff, fuga: 0xff3b5c, entrega: 0xffc23a, fim: 0x4dff9a };
 export const ROTULO = { tesouro: 'Mergulho', resgate: 'Resgate', apoio:'Apoio', corrida: 'Corrida', fuga: 'Fuga', entrega: 'Entrega' };
 const R = 3.4;
 /** O que falta para largar numa corrida: o veículo certo para terra ou para água. */
-const falta0 = (q, J) => (q.tipo === 'corrida' ? (!J.carro || J.carro.tipo === 'aviao' || !!J.carro.e.nautico !== !!q.nautica ? (q.nautica ? 'barco' : 'carro') : '') : q.tipo === 'resgate' && !J.carro?.e.nautico ? 'barco' : '');
+const falta0 = (q, J) => (q.tipo === 'corrida' ? (!J.carro || J.carro.tipo === 'aviao' || !!J.carro.e.nautico !== !!q.nautica ? (q.nautica ? 'barco' : 'carro') : '') : (q.tipo === 'resgate' || q.mar) && !J.carro?.e.nautico ? 'barco' : '');
 const AVISO = { barco: 'Volte de barco ou moto aquática', carro: 'Volte com um carro para correr' };
 
 export class Missoes {
@@ -56,7 +56,7 @@ export class Missoes {
   }
   poe(g, x, z, fundo = false) { g.position.set(x, fundo ? alturaChao(x, z) : alturaMar(x, z) + (fundura(x, z) > 0.5 ? 0.12 : 0), z); }
 
-  perto() { const J = this.m.jogador; return MISSOES.find((q) => dist(q.x - J.x, q.z - J.z) < (J.carro?.e.nautico ? 8.5 : R + 0.4)) || null; }
+  perto() { const J = this.m.jogador; return MISSOES.find((q) => dist(q.x - J.x, q.z - J.z) < (J.carro?.e.nautico && q.tipo !== 'tesouro' ? 8.5 : R + 0.4)) || null; }
   comeca(q) {
     const m = this.m, J = m.jogador;
     const f0 = falta0(q, J); if (f0) { m.hud.dica(AVISO[f0]); return; }

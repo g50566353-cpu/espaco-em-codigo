@@ -222,8 +222,9 @@ body:not([data-estado=jogo]) :is(#abrirCel,#acao){display:none}
 #apps .chamada{text-align:left}
 #apps button{flex-shrink:0}
 /* Versão 6: relógio, fôlego e lista de missões mais longa */
-#relogio { font-size: 15px; font-weight: 700; color: #ffe6c2; font-variant-numeric: tabular-nums; line-height: 1.2; }
+#relogio { position: absolute; right: 100%; margin-right: 16px; top: 3px; white-space: nowrap; font-size: 15px; font-weight: 700; color: #ffe6c2; font-variant-numeric: tabular-nums; line-height: 1.2; }
 #folego { margin: 5px 14px 0; height: 7px; visibility: hidden; } #folego.tem { visibility: visible; } #folego i { background: #5fe0ff; } #folego.baixo i { background: #ff9a4a; }
-.toque #relogio { font-size: 12px; position: absolute; right: 0; top: 98px; white-space: nowrap; }
+.toque #relogio { font-size: 12px; right: 0; margin-right: 0; top: 98px; }
+.toque #vida { margin-top: 7px; } .toque #folego { margin-top: 3px; height: 5px; }
 #roteiro { max-height: 52vh; overflow-y: auto; scrollbar-width: thin; padding-right: 4px; }
 #trocaVista { margin-left: auto; margin-right: 12px; }

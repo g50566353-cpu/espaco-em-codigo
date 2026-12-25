@@ -314,3 +314,4 @@
 2026-12-25 13:42 [espaco-em-codigo] session-start scan: files=37 parsed=37 principles=0
 2026-12-25 14:04 loaded task-observer — 5 open observations
 2026-12-25 14:04 [espaco-em-codigo] session-start scan: files=37 parsed=37 principles=0
+2026-12-25 14:36 [espaco-em-codigo] checkpoint Costa Neon 6: extended observation 0026 (protocol late after compaction, two more occurrences); no new observation logged. No user correction. Incident: testes/bairro.cjs restore step fails intermittently on v5 and v6 alike because headless Chromium drops file:// storage on reload, a test-harness matter, not a skill gap.

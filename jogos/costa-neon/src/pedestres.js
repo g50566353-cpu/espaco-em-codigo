@@ -72,7 +72,7 @@ export class Pedestres {
     this.foge(p, s.x, s.z, acaso(9, 15));
   }
   foge(p, x, z, dura) { this.solta(p); p.estado = 'foge'; p.t = 0; p.dura = dura; p.medo = { x, z }; p.alvoB = null; p.tRumo = 0; this.marca('foge'); if (Math.random() < 0.5) this.m.som?.grito(p.x, p.z, p.v.fem); }
-  solta(p) { if (this.ligando === p) this.ligando = null; p.celular = p.fala = p.agacha = 0; p.sentado = 0; if (p.loja) { p.loja.gente = Math.max(0, (p.loja.gente || 1) - 1); p.loja = null; } p.ajuda = null; p.danca = false; if (p.banco) { p.banco.dono = null; p.banco = null; } if (p.par) { p.par.par = null; p.par.fala = 0; if (p.par.estado === 'conversa') p.par.estado = 'anda'; p.par = null; } }
+  solta(p) { if (this.ligando === p) this.ligando = null; p.celular = p.fala = p.agacha = 0; p.sentado = 0; p.loja = null; p.ajuda = null; p.danca = false; if (p.banco) { p.banco.dono = null; p.banco = null; } if (p.par) { p.par.par = null; p.par.fala = 0; if (p.par.estado === 'conversa') p.par.estado = 'anda'; p.par = null; } }
   agredido(p, quem, tipo, x, z) {
     this.solta(p); const J = this.m.jogador, armado = quem === J.p && this.m.armado();
     if (tipo !== 'tiro' && p.vida > 24 && !armado && (p.jeito === 'valente' || (p.jeito !== 'medroso' && Math.random() < 0.35))) { this.briga(p, quem); return; }
@@ -140,6 +140,8 @@ export class Pedestres {
     p.volta = false; p.novo = p.t < 9; this.m.pessoas.nadar(p, p.metaMar ?? terra, p.pressa ? 2.6 : cansou ? 1.3 : Math.sin(p.t * 0.35 + p.esc * 50) > -0.2 ? 0.9 : 0, dt);
     if (p.volta) { if (cansou) { p.nadando = false; p.nado = 0; p.estado = 'praia'; p.danca = false; p.t = 0; p.rumo = p.a = terra; if (ilha) p.casa = { x: p.x + Math.sin(terra) * 24, z: p.z + Math.cos(terra) * 24 }; } else { p.metaMar = terra + Math.PI + acaso(-0.8, 0.8); p.tMar = 3; } }
   }
+  /** Contagem na hora: quem some da lista não deixa vaga presa. */
+  naLoja(l) { let n = 0; for (const p of this.m.pessoas.lista) if (p.loja === l) n++; return n; }
   /** Ida à loja: porta, balcão, conversa com o atendente e saída. */
   compras(p) {
     const l = p.loja; if (!l || p.t > 60) { this.solta(p); p.estado = 'anda'; p.rota = null; p.tCompra = acaso(60, 120); return [null, 0, null]; }
@@ -183,7 +185,7 @@ export class Pedestres {
   rotina(p, dt) {
     let vel = p.passada || 1.35;
     p.tCompra = (p.tCompra ?? 20) - dt;
-    if (p.tCompra <= 0 && !p.cruza) { p.tCompra = acaso(6, 14); const l = lojas.find((l) => (l.gente || 0) < 3 && dist(l.porta.x - p.x, l.porta.z - p.z) < 42 && !this.m.vidaUrbana?.saque && ve(p.x, p.z, l.porta.x, l.porta.z)); if (l) { this.solta(p); l.gente = (l.gente || 0) + 1; p.loja = l; p.vagaL = l.gente - 0.4; p.fase0 = 0; p.t = 0; p.estado = 'compras'; this.marca('compras'); return [null, 0]; } }
+    if (p.tCompra <= 0 && !p.cruza) { p.tCompra = acaso(6, 14); const l = lojas.find((l) => this.naLoja(l) < 3 && dist(l.porta.x - p.x, l.porta.z - p.z) < 42 && !this.m.vidaUrbana?.saque && ve(p.x, p.z, l.porta.x, l.porta.z)); if (l) { this.solta(p); p.vagaL = this.naLoja(l) + 0.6; p.loja = l; p.fase0 = 0; p.t = 0; p.estado = 'compras'; this.marca('compras'); return [null, 0]; } }
     if (p.x > 440 && !p.rota?.volta) p.rota = this.voltaPerto(p);
     if (p.rota?.volta) { const g = p.rota.volta, q = g[p.rota.i], dx = q.x + p.mao * 0.7 - p.x, dz = q.z + p.mao * 0.7 - p.z; if (dist(dx, dz) < 1.6) p.rota.i = (p.rota.i + p.rota.s + g.length) % g.length; return [Math.atan2(dx, dz), vel]; }
     if (p.rota?.calcadao) { if (p.z * p.rota.s > 318) p.rota.s *= -1; return [Math.atan2(limitar(287.6 + p.mao - p.x, -1, 1) * 0.6, p.rota.s), vel]; }
