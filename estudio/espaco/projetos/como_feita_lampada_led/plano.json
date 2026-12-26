@@ -1,0 +1,1677 @@
+{
+ "titulo": "Como é feita uma lâmpada de LED",
+ "estilo": "vivo",
+ "poeira": false,
+ "cauda": 1.7,
+ "extra": "extra.js",
+ "objetos": {},
+ "planos": [
+  {
+   "de": "inicio",
+   "novo": "a lâmpada acesa",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.05,
+      2.9,
+      0.3
+     ],
+     "az": 4,
+     "el": 3,
+     "dist": 13.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.05,
+      2.9,
+      0.3
+     ],
+     "az": 1,
+     "el": 3,
+     "dist": 13.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "lampada"
+  },
+  {
+   "de": "A1.3",
+   "novo": "por dentro é azul",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.05,
+      2.9,
+      0.3
+     ],
+     "az": 1,
+     "el": 3,
+     "dist": 13.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.1,
+      3.1,
+      0.3
+     ],
+     "az": -4,
+     "el": 9,
+     "dist": 12.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "azul"
+  },
+  {
+   "de": "A2",
+   "novo": "o mascote chama",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.1,
+      3.1,
+      0.3
+     ],
+     "az": -4,
+     "el": 9,
+     "dist": 12.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.9,
+      1.9,
+      1.6
+     ],
+     "az": -7,
+     "el": 6,
+     "dist": 10.4,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "A2.2",
+   "novo": "a fábrica em fila",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      36.0,
+      3.0,
+      0
+     ],
+     "az": -76,
+     "el": 5,
+     "dist": 39,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      38.0,
+      3.0,
+      0
+     ],
+     "az": -74,
+     "el": 6,
+     "dist": 38,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "fabrica"
+  },
+  {
+   "de": "B1",
+   "novo": "o pó no fogo",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      12.7,
+      2.4,
+      0.2
+     ],
+     "az": -11,
+     "el": 13,
+     "dist": 12.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      13,
+      2.6,
+      0.2
+     ],
+     "az": -3,
+     "el": 11,
+     "dist": 13.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "cadinho"
+  },
+  {
+   "de": "B1.3",
+   "novo": "o cristal cresce",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      13,
+      2.6,
+      0.2
+     ],
+     "az": -3,
+     "el": 11,
+     "dist": 13.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      13,
+      2.9,
+      0.2
+     ],
+     "az": 4,
+     "el": 7,
+     "dist": 13.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "cristal"
+  },
+  {
+   "de": "B2",
+   "novo": "fatias, que nem pão",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      24.8,
+      2.8,
+      0.2
+     ],
+     "az": -11,
+     "el": 6,
+     "dist": 13.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      25,
+      2.9,
+      0.2
+     ],
+     "az": -3,
+     "el": 4,
+     "dist": 13.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "fatias"
+  },
+  {
+   "de": "B2.2",
+   "novo": "um disco fininho",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      25,
+      2.9,
+      0.2
+     ],
+     "az": -3,
+     "el": 4,
+     "dist": 13.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      25.05,
+      3.0,
+      0.6
+     ],
+     "az": 3,
+     "el": 3,
+     "dist": 13.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "disco"
+  },
+  {
+   "de": "B3",
+   "novo": "o forno",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      36.8,
+      2.8,
+      0
+     ],
+     "az": -11,
+     "el": 9,
+     "dist": 14.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      37,
+      2.9,
+      0
+     ],
+     "az": -3,
+     "el": 7,
+     "dist": 14.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "forno"
+  },
+  {
+   "de": "B3.2",
+   "novo": "o gás desce",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      37,
+      2.9,
+      0
+     ],
+     "az": -3,
+     "el": 7,
+     "dist": 14.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      37,
+      2.8,
+      0
+     ],
+     "az": 2,
+     "el": 9,
+     "dist": 12.8,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "gas"
+  },
+  {
+   "de": "B3.4",
+   "novo": "o fio de cabelo",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      37,
+      2.8,
+      0
+     ],
+     "az": 2,
+     "el": 9,
+     "dist": 12.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      37.1,
+      3.6,
+      0.6
+     ],
+     "az": 0,
+     "el": 3,
+     "dist": 13.4,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "cabelo"
+  },
+  {
+   "de": "C1",
+   "novo": "o disco se parte",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      48.8,
+      3.0,
+      0.2
+     ],
+     "az": -10,
+     "el": 5,
+     "dist": 14.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      49,
+      3.0,
+      0.2
+     ],
+     "az": -2,
+     "el": 3,
+     "dist": 14.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "disco"
+  },
+  {
+   "de": "C1.3",
+   "novo": "o grão de arroz",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      49,
+      3.0,
+      0.2
+     ],
+     "az": -2,
+     "el": 3,
+     "dist": 14.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      49,
+      2.6,
+      0.8
+     ],
+     "az": 4,
+     "el": 7,
+     "dist": 12.8,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "arroz"
+  },
+  {
+   "de": "C2",
+   "novo": "os elétrons em fila",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      60.8,
+      2.8,
+      0.2
+     ],
+     "az": -11,
+     "el": 6,
+     "dist": 14.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      61,
+      2.9,
+      0.2
+     ],
+     "az": -3,
+     "el": 4,
+     "dist": 14.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "chip"
+  },
+  {
+   "de": "C2.2",
+   "novo": "eles caem",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      61,
+      2.9,
+      0.2
+     ],
+     "az": -3,
+     "el": 4,
+     "dist": 14.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      61,
+      2.7,
+      0.3
+     ],
+     "az": 2,
+     "el": 4,
+     "dist": 13.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "eletrons"
+  },
+  {
+   "de": "C2.4",
+   "novo": "cada tombo solta luz",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      61,
+      2.7,
+      0.3
+     ],
+     "az": 2,
+     "el": 4,
+     "dist": 13.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      61.05,
+      2.9,
+      0.3
+     ],
+     "az": 5,
+     "el": 3,
+     "dist": 13.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "luz"
+  },
+  {
+   "de": "C3",
+   "novo": "a luz é azul",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      61.05,
+      2.9,
+      0.3
+     ],
+     "az": 5,
+     "el": 3,
+     "dist": 13.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      61,
+      3.0,
+      0.2
+     ],
+     "az": 1,
+     "el": 3,
+     "dist": 14.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "azul"
+  },
+  {
+   "de": "C3.3",
+   "novo": "a medalha",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      61,
+      3.0,
+      0.2
+     ],
+     "az": 1,
+     "el": 3,
+     "dist": 14.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      61,
+      3.1,
+      0.6
+     ],
+     "az": -3,
+     "el": 3,
+     "dist": 13.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "nobel"
+  },
+  {
+   "de": "D1",
+   "novo": "o pontinho azul",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      72.8,
+      3.0,
+      0
+     ],
+     "az": -11,
+     "el": 9,
+     "dist": 14.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      73,
+      3.1,
+      0
+     ],
+     "az": -3,
+     "el": 7,
+     "dist": 14.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "azul"
+  },
+  {
+   "de": "D1.2",
+   "novo": "a pasta amarela",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      73,
+      3.1,
+      0
+     ],
+     "az": -3,
+     "el": 7,
+     "dist": 14.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      73,
+      2.6,
+      0.2
+     ],
+     "az": 2,
+     "el": 9,
+     "dist": 12.8,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "amarelo"
+  },
+  {
+   "de": "D1.3",
+   "novo": "as duas cores se juntam",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      73,
+      2.6,
+      0.2
+     ],
+     "az": 2,
+     "el": 9,
+     "dist": 12.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      73,
+      3.3,
+      0
+     ],
+     "az": 0,
+     "el": 5,
+     "dist": 14.6,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "mistura"
+  },
+  {
+   "de": "E1",
+   "novo": "os pontinhos pousam",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      84.8,
+      2.6,
+      0.2
+     ],
+     "az": -11,
+     "el": 11,
+     "dist": 12.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      85,
+      2.6,
+      0.2
+     ],
+     "az": -3,
+     "el": 9,
+     "dist": 12.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "placa"
+  },
+  {
+   "de": "E1.3",
+   "novo": "o calor desce",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      85,
+      2.6,
+      0.2
+     ],
+     "az": -3,
+     "el": 9,
+     "dist": 12.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      85,
+      2.2,
+      0.2
+     ],
+     "az": 4,
+     "el": 6,
+     "dist": 12.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "calor"
+  },
+  {
+   "de": "E2",
+   "novo": "a tomada e o circuito",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      95.9,
+      3.0,
+      0
+     ],
+     "az": -8,
+     "el": 5,
+     "dist": 14.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      96,
+      3.0,
+      0
+     ],
+     "az": -2,
+     "el": 3,
+     "dist": 14.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "circuito"
+  },
+  {
+   "de": "E2.3",
+   "novo": "a onda calma",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      96,
+      3.0,
+      0
+     ],
+     "az": -2,
+     "el": 3,
+     "dist": 14.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      96,
+      3.0,
+      0
+     ],
+     "az": 3,
+     "el": 3,
+     "dist": 14.2,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "tomada"
+  },
+  {
+   "de": "F1",
+   "novo": "a rosca entra",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      106.8,
+      3.0,
+      0
+     ],
+     "az": -11,
+     "el": 5,
+     "dist": 14.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      107,
+      3.1,
+      0
+     ],
+     "az": -3,
+     "el": 3,
+     "dist": 14.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "rosca"
+  },
+  {
+   "de": "F1.2",
+   "novo": "a capinha",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      107,
+      3.1,
+      0
+     ],
+     "az": -3,
+     "el": 3,
+     "dist": 14.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      107,
+      3.3,
+      0
+     ],
+     "az": 2,
+     "el": 3,
+     "dist": 14.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "capa"
+  },
+  {
+   "de": "F1.3",
+   "novo": "o teste",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      107,
+      3.3,
+      0
+     ],
+     "az": 2,
+     "el": 3,
+     "dist": 14.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      107,
+      3.0,
+      0
+     ],
+     "az": 0,
+     "el": 2,
+     "dist": 13.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "teste"
+  },
+  {
+   "de": "F1.4",
+   "novo": "acende",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      107,
+      3.0,
+      0
+     ],
+     "az": 0,
+     "el": 2,
+     "dist": 13.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      107,
+      3.1,
+      0
+     ],
+     "az": -2,
+     "el": 2,
+     "dist": 14.8,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "teste"
+  },
+  {
+   "de": "F2",
+   "novo": "quatro raios contra um",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      117.8,
+      3.4,
+      0
+     ],
+     "az": -9,
+     "el": 5,
+     "dist": 15.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      118,
+      3.5,
+      0
+     ],
+     "az": -2,
+     "el": 3,
+     "dist": 15.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "conta"
+  },
+  {
+   "de": "F2.3",
+   "novo": "a lâmpada antiga",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      118,
+      3.5,
+      0
+     ],
+     "az": -2,
+     "el": 3,
+     "dist": 15.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      117.9,
+      3.3,
+      0
+     ],
+     "az": 3,
+     "el": 3,
+     "dist": 14.8,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "antiga"
+  },
+  {
+   "de": "Q1",
+   "novo": "as duas salas",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      134,
+      2.6,
+      0
+     ],
+     "az": -6,
+     "el": 5,
+     "dist": 15.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      134,
+      2.6,
+      0
+     ],
+     "az": 0,
+     "el": 4,
+     "dist": 14.8,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "Q1.2",
+   "novo": "a luz branca",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      134,
+      2.6,
+      0
+     ],
+     "az": 0,
+     "el": 4,
+     "dist": 14.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      133.9,
+      2.6,
+      0
+     ],
+     "az": -3,
+     "el": 4,
+     "dist": 14.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "branca"
+  },
+  {
+   "de": "Q1.3",
+   "novo": "a luz amarelada",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      133.9,
+      2.6,
+      0
+     ],
+     "az": -3,
+     "el": 4,
+     "dist": 14.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      134.1,
+      2.6,
+      0
+     ],
+     "az": 3,
+     "el": 4,
+     "dist": 14.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "amarelada"
+  },
+  {
+   "de": "Q1.4",
+   "novo": "ele acena",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      134.1,
+      2.6,
+      0
+     ],
+     "az": 3,
+     "el": 4,
+     "dist": 14.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      134,
+      2.6,
+      0
+     ],
+     "az": 0,
+     "el": 4,
+     "dist": 14.8,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  }
+ ],
+ "eventos": [
+  {
+   "tipo": "som",
+   "em": "A1.3",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "A2.2",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "B1:derretem",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "B1:cresce",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "B1:safira",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "B2:fatiam",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "B2:discos",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "B3:forno",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "B3:gas",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "B3:cabelo",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "C1:milhares",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "C1:arroz",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "C2:energia",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "C2:caem",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "C2:luz",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "C3:azul",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "C3:nobel",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "D1:pingam",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "D1:amarela",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "D1:branco",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "E1:pontinhos",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "E1:calor",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "E2:amansa",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "E2:tomada",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "F1:rosca",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "F1:capinha",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "F1.4",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "F2:quatro",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "F2:antiga",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:branca",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:amarelada",
+   "nota": "tique"
+  },
+  {
+   "tipo": "tremor",
+   "em": "C1:milhares",
+   "forca": 0.002,
+   "dur": 0.25
+  },
+  {
+   "tipo": "tremor",
+   "em": "F1.4",
+   "forca": 0.002,
+   "dur": 0.3
+  },
+  {
+   "tipo": "tremor",
+   "nome": "lampada",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "azul",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "mascote",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "fabrica",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "cadinho",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "po",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "cristal",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "fatias",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "disco",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "forno",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "gas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "camadas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "cabelo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "chips",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "arroz",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "chip",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "eletrons",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "buracos",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "luz",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "nobel",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "amarelo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "mistura",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "branco",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "placa",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "calor",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "circuito",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "tomada",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "rosca",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "capa",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "teste",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "conta",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "antiga",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "branca",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "amarelada",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  }
+ ]
+}

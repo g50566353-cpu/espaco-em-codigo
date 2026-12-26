@@ -327,3 +327,5 @@
 2026-12-25 21:45 loaded video-espaco — 14 open observations Incidente: a consulta da skill video-espaco foi recusada (BATCH REFUSED) no primeiro lote por ir junto com a da task-observer; refeita sozinha depois, 14 observações lidas. Não é observação nova: a recusa já diz a regra (uma chamada por skill).
 2026-12-25 22:11:21 [espaco-em-codigo] none logged: Costa Neon publicado no GitHub Pages em pasta própria, com ícone e manifesto. Nenhuma correção da pessoa. O sw.js da raiz foi lido antes e só atende os arquivos do Mico Dourado (observação 17).
 2026-12-25 22:17:36 [espaco-em-codigo] none logged: final do foguete conferido (0 alertas, 57,1 s, 1080x1920, -14,9 LUFS, cortes sem quadro errado). Nenhuma correção da pessoa.
+2026-12-26 18:38 loaded video-espaco — 14 open observations
+2026-12-26 18:47:43 [espaco-em-codigo] none logged: cena e plano do vídeo da lâmpada de LED com a voz-guia muda. Incidente: a ElevenLabs recusou a tomada (fila grátis cheia, nada cobrado); é falha passageira do serviço, com nova tentativa marcada, e não um método a mudar. Nenhuma correção da pessoa.

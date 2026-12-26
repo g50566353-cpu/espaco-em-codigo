@@ -1,0 +1,161 @@
+{
+ "titulo": "Como é feita uma lâmpada de LED",
+ "pergunta_mae": "Como se faz uma lâmpada de LED?",
+ "perfil": "@Procureiea",
+ "fontes": [
+  "Como foram conferidas: as páginas abaixo foram lidas pelos trechos que a busca citou delas, em 26 de dezembro de 2026; a rede desta sessão não abre os sites inteiros.",
+  "Branca que nasce azul: o LED branco comum é um chip azul (uns 460 nm) com fósforo amarelo YAG:Ce por cima; parte do azul passa, parte vira amarelo, e o olho vê branco: https://www.digikey.com/en/articles/techzone/2011/aug/whiter-brighter-leds ; https://patents.google.com/patent/US6538371B1/en",
+  "Safira: o cristal cresce de óxido de alumínio derretido, a partir de uma semente (método Kyropoulos): https://en.wikipedia.org/wiki/Kyropoulos_method ; a maioria dos discos para LED sai de cristais de safira cortados, lixados e polidos: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10488677/",
+  "Forno com gás (MOCVD): o nitreto de gálio cresce sobre a safira entre 1.000 e 1.200 °C (a camada que brilha, entre 700 e 900 °C), patentes US 7622743 e US 6967346. 'Mil graus' é o arredondamento.",
+  "Mais finas que um cabelo: camadas citadas nas patentes têm de uns 10 nanômetros a poucos micrômetros; um fio de cabelo tem uns 50 a 100 micrômetros (conta nossa).",
+  "Milhares por disco: uns 5.000 chips de 1 mm² num disco de 100 mm (Departamento de Energia dos EUA): https://www1.eere.energy.gov/buildings/publications/pdfs/ssl/ssl_manuf-roadmap_sept2013.pdf . Um chip de 1 mm, ou de 0,35 mm, é menor que um grão de arroz, que tem uns 6 mm de comprimento.",
+  "Elétrons e buracos: a luz sai quando o elétron se recombina com um buraco: https://calce.umd.edu/node/1305",
+  "Nobel: Akasaki, Amano e Nakamura ganharam o de Física de 2014 pelo LED azul, um desafio de três décadas: https://www.nobelprize.org/prizes/physics/2014/press-release/",
+  "Calor: 11 °C a mais cortaram a vida útil de um LED em 57%; por isso a placa de metal e o dissipador (Departamento de Energia dos EUA): https://www1.eere.energy.gov/buildings/publications/pdfs/ssl/thermal_led_feb07_2.pdf",
+  "Circuito: transforma a corrente alternada da rede em corrente contínua de tensão mais baixa: https://uk.rs-online.com/web/content/discovery/ideas-and-advice/led-drivers-guide",
+  "Quatro vezes menos: o LED de casa gasta pelo menos 75% menos energia que a incandescente (Departamento de Energia dos EUA): https://www.energy.gov/energysaver/led-lighting",
+  "A maquete é ilustrativa e fora de escala."
+ ],
+ "voz_guia": {
+  "mac": "Luciana",
+  "taxa": 190
+ },
+ "voz_final": {
+  "servico": "elevenlabs",
+  "id": "hzcQtaL2e6Qrqg03np6e",
+  "modelo": "eleven_v4"
+ },
+ "falas": [
+  {
+   "id": "A1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Essa luz *branca*|lampada",
+    "de *LED*|lampada",
+    "nasceu *azul*!|azul"
+   ]
+  },
+  {
+   "id": "A2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Vem comigo|mascote",
+    "pela *fábrica*.|fabrica"
+   ]
+  },
+  {
+   "id": "B1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Eles derretem|cadinho",
+    "um *pó* branco,|po",
+    "e dali cresce|cristal",
+    "um cristal: *safira*!|cristal"
+   ]
+  },
+  {
+   "id": "B2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Fatiam que nem *pão*,|fatias",
+    "em discos fininhos.|disco"
+   ]
+  },
+  {
+   "id": "B3",
+   "pausa": 0.12,
+   "pedacos": [
+    "No forno, a *mil* graus,|forno",
+    "um gás vai pintando|gas",
+    "camadas mais finas|camadas",
+    "que um *cabelo*.|cabelo"
+   ]
+  },
+  {
+   "id": "C1",
+   "pausa": 0.12,
+   "pedacos": [
+    "De cada disco|disco",
+    "saem *milhares* de pedacinhos,|chips",
+    "menores que um grão de *arroz*.|arroz"
+   ]
+  },
+  {
+   "id": "C2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Aí liga a *energia*:|chip",
+    "os elétrons *caem*|eletrons",
+    "em buraquinhos,|buracos",
+    "e cada tombo|eletrons",
+    "solta *luz*!|luz"
+   ]
+  },
+  {
+   "id": "C3",
+   "pausa": 0.12,
+   "pedacos": [
+    "Só que ela sai *azul*.|azul",
+    "E foi tão difícil|azul",
+    "que deu até *Nobel*!|nobel"
+   ]
+  },
+  {
+   "id": "D1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Pra ficar branca,|azul",
+    "pingam uma pasta *amarela*.|amarelo",
+    "Azul com amarelo...|mistura",
+    "dá *branco*!|branco"
+   ]
+  },
+  {
+   "id": "E1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Os pontinhos vão|placa",
+    "numa placa de *metal*,|placa",
+    "que puxa o *calor*.|calor"
+   ]
+  },
+  {
+   "id": "E2",
+   "pausa": 0.12,
+   "pedacos": [
+    "E embaixo,|circuito",
+    "um circuito *amansa*|circuito",
+    "a força da *tomada*.|tomada"
+   ]
+  },
+  {
+   "id": "F1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Encaixa a *rosca*,|rosca",
+    "põe a *capinha*,|capa",
+    "e no teste ela...|teste",
+    "*acende*!|teste"
+   ]
+  },
+  {
+   "id": "F2",
+   "pausa": 0.12,
+   "pedacos": [
+    "E gasta *quatro vezes*|conta",
+    "menos energia|conta",
+    "que a lâmpada *antiga*!|antiga"
+   ]
+  },
+  {
+   "id": "Q1",
+   "pausa": 0,
+   "pedacos": [
+    "E você:|mascote",
+    "prefere luz *branca*|branca",
+    "ou *amarelada*?|amarelada",
+    "*Comenta* aí.|mascote"
+   ]
+  }
+ ]
+}
