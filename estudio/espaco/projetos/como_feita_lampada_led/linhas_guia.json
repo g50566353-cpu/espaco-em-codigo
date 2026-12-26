@@ -1,0 +1,1515 @@
+{
+ "titulo": "Como é feita uma lâmpada de LED",
+ "total": 46.567,
+ "linhas": [
+  {
+   "id": "A1",
+   "texto": "Essa luz branca de LED nasceu azul!",
+   "t0": 0.25,
+   "t1": 2.25,
+   "dur": 2,
+   "pausa": 0.12,
+   "arquivo": "voz/A1.wav",
+   "pedacos": [
+    {
+     "texto": "Essa luz branca",
+     "bruto": "Essa luz *branca*",
+     "ouro": [
+      "branca"
+     ],
+     "ver": [
+      "lampada"
+     ],
+     "t0": 0.27,
+     "t1": 1.083,
+     "palavras": [
+      {
+       "t": "Essa",
+       "t0": 0.27,
+       "t1": 0.512
+      },
+      {
+       "t": "luz",
+       "t0": 0.512,
+       "t1": 0.726
+      },
+      {
+       "t": "branca",
+       "t0": 0.726,
+       "t1": 1.083
+      }
+     ]
+    },
+    {
+     "texto": "de LED",
+     "bruto": "de *LED*",
+     "ouro": [
+      "LED"
+     ],
+     "ver": [
+      "lampada"
+     ],
+     "t0": 1.083,
+     "t1": 1.464,
+     "palavras": [
+      {
+       "t": "de",
+       "t0": 1.083,
+       "t1": 1.25
+      },
+      {
+       "t": "LED",
+       "t0": 1.25,
+       "t1": 1.464
+      }
+     ]
+    },
+    {
+     "texto": "nasceu azul!",
+     "bruto": "nasceu *azul*!",
+     "ouro": [
+      "azul"
+     ],
+     "ver": [
+      "azul"
+     ],
+     "t0": 1.464,
+     "t1": 2.25,
+     "palavras": [
+      {
+       "t": "nasceu",
+       "t0": 1.464,
+       "t1": 1.821
+      },
+      {
+       "t": "azul!",
+       "t0": 1.821,
+       "t1": 2.25
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "texto": "Vem comigo pela fábrica.",
+   "t0": 2.37,
+   "t1": 3.818,
+   "dur": 1.448,
+   "pausa": 0.12,
+   "arquivo": "voz/A2.wav",
+   "pedacos": [
+    {
+     "texto": "Vem comigo",
+     "bruto": "Vem comigo",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 2.39,
+     "t1": 2.959,
+     "palavras": [
+      {
+       "t": "Vem",
+       "t0": 2.39,
+       "t1": 2.591
+      },
+      {
+       "t": "comigo",
+       "t0": 2.591,
+       "t1": 2.959
+      }
+     ]
+    },
+    {
+     "texto": "pela fábrica.",
+     "bruto": "pela *fábrica*.",
+     "ouro": [
+      "fábrica"
+     ],
+     "ver": [
+      "fabrica"
+     ],
+     "t0": 2.959,
+     "t1": 3.818,
+     "palavras": [
+      {
+       "t": "pela",
+       "t0": 2.959,
+       "t1": 3.229
+      },
+      {
+       "t": "fábrica.",
+       "t0": 3.229,
+       "t1": 3.818
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "texto": "Eles derretem um pó branco, e dali cresce um cristal: safira!",
+   "t0": 3.938,
+   "t1": 7.455,
+   "dur": 3.517,
+   "pausa": 0.12,
+   "arquivo": "voz/B1.wav",
+   "pedacos": [
+    {
+     "texto": "Eles derretem",
+     "bruto": "Eles derretem",
+     "ouro": [],
+     "ver": [
+      "cadinho"
+     ],
+     "t0": 3.958,
+     "t1": 4.641,
+     "palavras": [
+      {
+       "t": "Eles",
+       "t0": 3.958,
+       "t1": 4.196
+      },
+      {
+       "t": "derretem",
+       "t0": 4.196,
+       "t1": 4.641
+      }
+     ]
+    },
+    {
+     "texto": "um pó branco,",
+     "bruto": "um *pó* branco,",
+     "ouro": [
+      "pó"
+     ],
+     "ver": [
+      "po"
+     ],
+     "t0": 4.641,
+     "t1": 5.485,
+     "palavras": [
+      {
+       "t": "um",
+       "t0": 4.641,
+       "t1": 4.806
+      },
+      {
+       "t": "pó",
+       "t0": 4.806,
+       "t1": 4.97
+      },
+      {
+       "t": "branco,",
+       "t0": 4.97,
+       "t1": 5.485
+      }
+     ]
+    },
+    {
+     "texto": "e dali cresce",
+     "bruto": "e dali cresce",
+     "ouro": [],
+     "ver": [
+      "cristal"
+     ],
+     "t0": 5.485,
+     "t1": 6.212,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 5.485,
+       "t1": 5.603
+      },
+      {
+       "t": "dali",
+       "t0": 5.603,
+       "t1": 5.861
+      },
+      {
+       "t": "cresce",
+       "t0": 5.861,
+       "t1": 6.212
+      }
+     ]
+    },
+    {
+     "texto": "um cristal: safira!",
+     "bruto": "um cristal: *safira*!",
+     "ouro": [
+      "safira"
+     ],
+     "ver": [
+      "cristal"
+     ],
+     "t0": 6.212,
+     "t1": 7.455,
+     "palavras": [
+      {
+       "t": "um",
+       "t0": 6.212,
+       "t1": 6.376
+      },
+      {
+       "t": "cristal:",
+       "t0": 6.376,
+       "t1": 6.939
+      },
+      {
+       "t": "safira!",
+       "t0": 6.939,
+       "t1": 7.455
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "texto": "Fatiam que nem pão, em discos fininhos.",
+   "t0": 7.575,
+   "t1": 9.851,
+   "dur": 2.276,
+   "pausa": 0.12,
+   "arquivo": "voz/B2.wav",
+   "pedacos": [
+    {
+     "texto": "Fatiam que nem pão,",
+     "bruto": "Fatiam que nem *pão*,",
+     "ouro": [
+      "pão"
+     ],
+     "ver": [
+      "fatias"
+     ],
+     "t0": 7.595,
+     "t1": 8.725,
+     "palavras": [
+      {
+       "t": "Fatiam",
+       "t0": 7.595,
+       "t1": 7.927
+      },
+      {
+       "t": "que",
+       "t0": 7.927,
+       "t1": 8.138
+      },
+      {
+       "t": "nem",
+       "t0": 8.138,
+       "t1": 8.349
+      },
+      {
+       "t": "pão,",
+       "t0": 8.349,
+       "t1": 8.725
+      }
+     ]
+    },
+    {
+     "texto": "em discos fininhos.",
+     "bruto": "em discos fininhos.",
+     "ouro": [],
+     "ver": [
+      "disco"
+     ],
+     "t0": 8.725,
+     "t1": 9.851,
+     "palavras": [
+      {
+       "t": "em",
+       "t0": 8.725,
+       "t1": 8.889
+      },
+      {
+       "t": "discos",
+       "t0": 8.889,
+       "t1": 9.241
+      },
+      {
+       "t": "fininhos.",
+       "t0": 9.241,
+       "t1": 9.851
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B3",
+   "texto": "No forno, a mil graus, um gás vai pintando camadas mais finas que um cabelo.",
+   "t0": 9.971,
+   "t1": 14.247,
+   "dur": 4.276,
+   "pausa": 0.12,
+   "arquivo": "voz/B3.wav",
+   "pedacos": [
+    {
+     "texto": "No forno, a mil graus,",
+     "bruto": "No forno, a *mil* graus,",
+     "ouro": [
+      "mil"
+     ],
+     "ver": [
+      "forno"
+     ],
+     "t0": 9.991,
+     "t1": 11.389,
+     "palavras": [
+      {
+       "t": "No",
+       "t0": 9.991,
+       "t1": 10.134
+      },
+      {
+       "t": "forno,",
+       "t0": 10.134,
+       "t1": 10.598
+      },
+      {
+       "t": "a",
+       "t0": 10.598,
+       "t1": 10.715
+      },
+      {
+       "t": "mil",
+       "t0": 10.715,
+       "t1": 10.924
+      },
+      {
+       "t": "graus,",
+       "t0": 10.924,
+       "t1": 11.389
+      }
+     ]
+    },
+    {
+     "texto": "um gás vai pintando",
+     "bruto": "um gás vai pintando",
+     "ouro": [],
+     "ver": [
+      "gas"
+     ],
+     "t0": 11.389,
+     "t1": 12.411,
+     "palavras": [
+      {
+       "t": "um",
+       "t0": 11.389,
+       "t1": 11.551
+      },
+      {
+       "t": "gás",
+       "t0": 11.551,
+       "t1": 11.76
+      },
+      {
+       "t": "vai",
+       "t0": 11.76,
+       "t1": 11.97
+      },
+      {
+       "t": "pintando",
+       "t0": 11.97,
+       "t1": 12.411
+      }
+     ]
+    },
+    {
+     "texto": "camadas mais finas",
+     "bruto": "camadas mais finas",
+     "ouro": [],
+     "ver": [
+      "camadas"
+     ],
+     "t0": 12.411,
+     "t1": 13.364,
+     "palavras": [
+      {
+       "t": "camadas",
+       "t0": 12.411,
+       "t1": 12.806
+      },
+      {
+       "t": "mais",
+       "t0": 12.806,
+       "t1": 13.062
+      },
+      {
+       "t": "finas",
+       "t0": 13.062,
+       "t1": 13.364
+      }
+     ]
+    },
+    {
+     "texto": "que um cabelo.",
+     "bruto": "que um *cabelo*.",
+     "ouro": [
+      "cabelo"
+     ],
+     "ver": [
+      "cabelo"
+     ],
+     "t0": 13.364,
+     "t1": 14.247,
+     "palavras": [
+      {
+       "t": "que",
+       "t0": 13.364,
+       "t1": 13.573
+      },
+      {
+       "t": "um",
+       "t0": 13.573,
+       "t1": 13.736
+      },
+      {
+       "t": "cabelo.",
+       "t0": 13.736,
+       "t1": 14.247
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "texto": "De cada disco saem milhares de pedacinhos, menores que um grão de arroz.",
+   "t0": 14.367,
+   "t1": 18.505,
+   "dur": 4.138,
+   "pausa": 0.12,
+   "arquivo": "voz/C1.wav",
+   "pedacos": [
+    {
+     "texto": "De cada disco",
+     "bruto": "De cada disco",
+     "ouro": [],
+     "ver": [
+      "disco"
+     ],
+     "t0": 14.387,
+     "t1": 15.126,
+     "palavras": [
+      {
+       "t": "De",
+       "t0": 14.387,
+       "t1": 14.538
+      },
+      {
+       "t": "cada",
+       "t0": 14.538,
+       "t1": 14.808
+      },
+      {
+       "t": "disco",
+       "t0": 14.808,
+       "t1": 15.126
+      }
+     ]
+    },
+    {
+     "texto": "saem milhares de pedacinhos,",
+     "bruto": "saem *milhares* de pedacinhos,",
+     "ouro": [
+      "milhares"
+     ],
+     "ver": [
+      "chips"
+     ],
+     "t0": 15.126,
+     "t1": 16.767,
+     "palavras": [
+      {
+       "t": "saem",
+       "t0": 15.126,
+       "t1": 15.395
+      },
+      {
+       "t": "milhares",
+       "t0": 15.395,
+       "t1": 15.861
+      },
+      {
+       "t": "de",
+       "t0": 15.861,
+       "t1": 16.032
+      },
+      {
+       "t": "pedacinhos,",
+       "t0": 16.032,
+       "t1": 16.767
+      }
+     ]
+    },
+    {
+     "texto": "menores que um grão de arroz.",
+     "bruto": "menores que um grão de *arroz*.",
+     "ouro": [
+      "arroz"
+     ],
+     "ver": [
+      "arroz"
+     ],
+     "t0": 16.767,
+     "t1": 18.505,
+     "palavras": [
+      {
+       "t": "menores",
+       "t0": 16.767,
+       "t1": 17.183
+      },
+      {
+       "t": "que",
+       "t0": 17.183,
+       "t1": 17.403
+      },
+      {
+       "t": "um",
+       "t0": 17.403,
+       "t1": 17.575
+      },
+      {
+       "t": "grão",
+       "t0": 17.575,
+       "t1": 17.844
+      },
+      {
+       "t": "de",
+       "t0": 17.844,
+       "t1": 18.015
+      },
+      {
+       "t": "arroz.",
+       "t0": 18.015,
+       "t1": 18.505
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "texto": "Aí liga a energia: os elétrons caem em buraquinhos, e cada tombo solta luz!",
+   "t0": 18.625,
+   "t1": 22.901,
+   "dur": 4.276,
+   "pausa": 0.12,
+   "arquivo": "voz/C2.wav",
+   "pedacos": [
+    {
+     "texto": "Aí liga a energia:",
+     "bruto": "Aí liga a *energia*:",
+     "ouro": [
+      "energia"
+     ],
+     "ver": [
+      "chip"
+     ],
+     "t0": 18.645,
+     "t1": 19.735,
+     "palavras": [
+      {
+       "t": "Aí",
+       "t0": 18.645,
+       "t1": 18.79
+      },
+      {
+       "t": "liga",
+       "t0": 18.79,
+       "t1": 19.05
+      },
+      {
+       "t": "a",
+       "t0": 19.05,
+       "t1": 19.168
+      },
+      {
+       "t": "energia:",
+       "t0": 19.168,
+       "t1": 19.735
+      }
+     ]
+    },
+    {
+     "texto": "os elétrons caem",
+     "bruto": "os elétrons *caem*",
+     "ouro": [
+      "caem"
+     ],
+     "ver": [
+      "eletrons"
+     ],
+     "t0": 19.735,
+     "t1": 20.609,
+     "palavras": [
+      {
+       "t": "os",
+       "t0": 19.735,
+       "t1": 19.901
+      },
+      {
+       "t": "elétrons",
+       "t0": 19.901,
+       "t1": 20.35
+      },
+      {
+       "t": "caem",
+       "t0": 20.35,
+       "t1": 20.609
+      }
+     ]
+    },
+    {
+     "texto": "em buraquinhos,",
+     "bruto": "em buraquinhos,",
+     "ouro": [],
+     "ver": [
+      "buracos"
+     ],
+     "t0": 20.609,
+     "t1": 21.531,
+     "palavras": [
+      {
+       "t": "em",
+       "t0": 20.609,
+       "t1": 20.775
+      },
+      {
+       "t": "buraquinhos,",
+       "t0": 20.775,
+       "t1": 21.531
+      }
+     ]
+    },
+    {
+     "texto": "e cada tombo",
+     "bruto": "e cada tombo",
+     "ouro": [],
+     "ver": [
+      "eletrons"
+     ],
+     "t0": 21.531,
+     "t1": 22.216,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 21.531,
+       "t1": 21.649
+      },
+      {
+       "t": "cada",
+       "t0": 21.649,
+       "t1": 21.909
+      },
+      {
+       "t": "tombo",
+       "t0": 21.909,
+       "t1": 22.216
+      }
+     ]
+    },
+    {
+     "texto": "solta luz!",
+     "bruto": "solta *luz*!",
+     "ouro": [
+      "luz"
+     ],
+     "ver": [
+      "luz"
+     ],
+     "t0": 22.216,
+     "t1": 22.901,
+     "palavras": [
+      {
+       "t": "solta",
+       "t0": 22.216,
+       "t1": 22.523
+      },
+      {
+       "t": "luz!",
+       "t0": 22.523,
+       "t1": 22.901
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "texto": "Só que ela sai azul. E foi tão difícil que deu até Nobel!",
+   "t0": 23.021,
+   "t1": 26.124,
+   "dur": 3.103,
+   "pausa": 0.12,
+   "arquivo": "voz/C3.wav",
+   "pedacos": [
+    {
+     "texto": "Só que ela sai azul.",
+     "bruto": "Só que ela sai *azul*.",
+     "ouro": [
+      "azul"
+     ],
+     "ver": [
+      "azul"
+     ],
+     "t0": 23.041,
+     "t1": 24.182,
+     "palavras": [
+      {
+       "t": "Só",
+       "t0": 23.041,
+       "t1": 23.177
+      },
+      {
+       "t": "que",
+       "t0": 23.177,
+       "t1": 23.378
+      },
+      {
+       "t": "ela",
+       "t0": 23.378,
+       "t1": 23.579
+      },
+      {
+       "t": "sai",
+       "t0": 23.579,
+       "t1": 23.78
+      },
+      {
+       "t": "azul.",
+       "t0": 23.78,
+       "t1": 24.182
+      }
+     ]
+    },
+    {
+     "texto": "E foi tão difícil",
+     "bruto": "E foi tão difícil",
+     "ouro": [],
+     "ver": [
+      "azul"
+     ],
+     "t0": 24.182,
+     "t1": 25.075,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 24.182,
+       "t1": 24.293
+      },
+      {
+       "t": "foi",
+       "t0": 24.293,
+       "t1": 24.494
+      },
+      {
+       "t": "tão",
+       "t0": 24.494,
+       "t1": 24.695
+      },
+      {
+       "t": "difícil",
+       "t0": 24.695,
+       "t1": 25.075
+      }
+     ]
+    },
+    {
+     "texto": "que deu até Nobel!",
+     "bruto": "que deu até *Nobel*!",
+     "ouro": [
+      "Nobel"
+     ],
+     "ver": [
+      "nobel"
+     ],
+     "t0": 25.075,
+     "t1": 26.124,
+     "palavras": [
+      {
+       "t": "que",
+       "t0": 25.075,
+       "t1": 25.276
+      },
+      {
+       "t": "deu",
+       "t0": 25.276,
+       "t1": 25.477
+      },
+      {
+       "t": "até",
+       "t0": 25.477,
+       "t1": 25.678
+      },
+      {
+       "t": "Nobel!",
+       "t0": 25.678,
+       "t1": 26.124
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "texto": "Pra ficar branca, pingam uma pasta amarela. Azul com amarelo... dá branco!",
+   "t0": 26.244,
+   "t1": 30.589,
+   "dur": 4.345,
+   "pausa": 0.12,
+   "arquivo": "voz/D1.wav",
+   "pedacos": [
+    {
+     "texto": "Pra ficar branca,",
+     "bruto": "Pra ficar branca,",
+     "ouro": [],
+     "ver": [
+      "azul"
+     ],
+     "t0": 26.264,
+     "t1": 27.294,
+     "palavras": [
+      {
+       "t": "Pra",
+       "t0": 26.264,
+       "t1": 26.459
+      },
+      {
+       "t": "ficar",
+       "t0": 26.459,
+       "t1": 26.769
+      },
+      {
+       "t": "branca,",
+       "t0": 26.769,
+       "t1": 27.294
+      }
+     ]
+    },
+    {
+     "texto": "pingam uma pasta amarela.",
+     "bruto": "pingam uma pasta *amarela*.",
+     "ouro": [
+      "amarela"
+     ],
+     "ver": [
+      "amarelo"
+     ],
+     "t0": 27.294,
+     "t1": 28.751,
+     "palavras": [
+      {
+       "t": "pingam",
+       "t0": 27.294,
+       "t1": 27.653
+      },
+      {
+       "t": "uma",
+       "t0": 27.653,
+       "t1": 27.867
+      },
+      {
+       "t": "pasta",
+       "t0": 27.867,
+       "t1": 28.178
+      },
+      {
+       "t": "amarela.",
+       "t0": 28.178,
+       "t1": 28.751
+      }
+     ]
+    },
+    {
+     "texto": "Azul com amarelo...",
+     "bruto": "Azul com amarelo...",
+     "ouro": [],
+     "ver": [
+      "mistura"
+     ],
+     "t0": 28.751,
+     "t1": 29.897,
+     "palavras": [
+      {
+       "t": "Azul",
+       "t0": 28.751,
+       "t1": 29.013
+      },
+      {
+       "t": "com",
+       "t0": 29.013,
+       "t1": 29.228
+      },
+      {
+       "t": "amarelo...",
+       "t0": 29.228,
+       "t1": 29.897
+      }
+     ]
+    },
+    {
+     "texto": "dá branco!",
+     "bruto": "dá *branco*!",
+     "ouro": [
+      "branco"
+     ],
+     "ver": [
+      "branco"
+     ],
+     "t0": 29.897,
+     "t1": 30.589,
+     "palavras": [
+      {
+       "t": "dá",
+       "t0": 29.897,
+       "t1": 30.064
+      },
+      {
+       "t": "branco!",
+       "t0": 30.064,
+       "t1": 30.589
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E1",
+   "texto": "Os pontinhos vão numa placa de metal, que puxa o calor.",
+   "t0": 30.709,
+   "t1": 33.812,
+   "dur": 3.103,
+   "pausa": 0.12,
+   "arquivo": "voz/E1.wav",
+   "pedacos": [
+    {
+     "texto": "Os pontinhos vão",
+     "bruto": "Os pontinhos vão",
+     "ouro": [],
+     "ver": [
+      "placa"
+     ],
+     "t0": 30.729,
+     "t1": 31.572,
+     "palavras": [
+      {
+       "t": "Os",
+       "t0": 30.729,
+       "t1": 30.872
+      },
+      {
+       "t": "pontinhos",
+       "t0": 30.872,
+       "t1": 31.362
+      },
+      {
+       "t": "vão",
+       "t0": 31.362,
+       "t1": 31.572
+      }
+     ]
+    },
+    {
+     "texto": "numa placa de metal,",
+     "bruto": "numa placa de *metal*,",
+     "ouro": [
+      "metal"
+     ],
+     "ver": [
+      "placa"
+     ],
+     "t0": 31.572,
+     "t1": 32.762,
+     "palavras": [
+      {
+       "t": "numa",
+       "t0": 31.572,
+       "t1": 31.829
+      },
+      {
+       "t": "placa",
+       "t0": 31.829,
+       "t1": 32.132
+      },
+      {
+       "t": "de",
+       "t0": 32.132,
+       "t1": 32.296
+      },
+      {
+       "t": "metal,",
+       "t0": 32.296,
+       "t1": 32.762
+      }
+     ]
+    },
+    {
+     "texto": "que puxa o calor.",
+     "bruto": "que puxa o *calor*.",
+     "ouro": [
+      "calor"
+     ],
+     "ver": [
+      "calor"
+     ],
+     "t0": 32.762,
+     "t1": 33.812,
+     "palavras": [
+      {
+       "t": "que",
+       "t0": 32.762,
+       "t1": 32.972
+      },
+      {
+       "t": "puxa",
+       "t0": 32.972,
+       "t1": 33.229
+      },
+      {
+       "t": "o",
+       "t0": 33.229,
+       "t1": 33.345
+      },
+      {
+       "t": "calor.",
+       "t0": 33.345,
+       "t1": 33.812
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "texto": "E embaixo, um circuito amansa a força da tomada.",
+   "t0": 33.932,
+   "t1": 36.691,
+   "dur": 2.759,
+   "pausa": 0.12,
+   "arquivo": "voz/E2.wav",
+   "pedacos": [
+    {
+     "texto": "E embaixo,",
+     "bruto": "E embaixo,",
+     "ouro": [],
+     "ver": [
+      "circuito"
+     ],
+     "t0": 33.952,
+     "t1": 34.616,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 33.952,
+       "t1": 34.05
+      },
+      {
+       "t": "embaixo,",
+       "t0": 34.05,
+       "t1": 34.616
+      }
+     ]
+    },
+    {
+     "texto": "um circuito amansa",
+     "bruto": "um circuito *amansa*",
+     "ouro": [
+      "amansa"
+     ],
+     "ver": [
+      "circuito"
+     ],
+     "t0": 34.616,
+     "t1": 35.583,
+     "palavras": [
+      {
+       "t": "um",
+       "t0": 34.616,
+       "t1": 34.781
+      },
+      {
+       "t": "circuito",
+       "t0": 34.781,
+       "t1": 35.229
+      },
+      {
+       "t": "amansa",
+       "t0": 35.229,
+       "t1": 35.583
+      }
+     ]
+    },
+    {
+     "texto": "a força da tomada.",
+     "bruto": "a força da *tomada*.",
+     "ouro": [
+      "tomada"
+     ],
+     "ver": [
+      "tomada"
+     ],
+     "t0": 35.583,
+     "t1": 36.691,
+     "palavras": [
+      {
+       "t": "a",
+       "t0": 35.583,
+       "t1": 35.701
+      },
+      {
+       "t": "força",
+       "t0": 35.701,
+       "t1": 36.007
+      },
+      {
+       "t": "da",
+       "t0": 36.007,
+       "t1": 36.172
+      },
+      {
+       "t": "tomada.",
+       "t0": 36.172,
+       "t1": 36.691
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F1",
+   "texto": "Encaixa a rosca, põe a capinha, e no teste ela... acende!",
+   "t0": 36.811,
+   "t1": 40.052,
+   "dur": 3.241,
+   "pausa": 0.12,
+   "arquivo": "voz/F1.wav",
+   "pedacos": [
+    {
+     "texto": "Encaixa a rosca,",
+     "bruto": "Encaixa a *rosca*,",
+     "ouro": [
+      "rosca"
+     ],
+     "ver": [
+      "rosca"
+     ],
+     "t0": 36.831,
+     "t1": 37.737,
+     "palavras": [
+      {
+       "t": "Encaixa",
+       "t0": 36.831,
+       "t1": 37.186
+      },
+      {
+       "t": "a",
+       "t0": 37.186,
+       "t1": 37.296
+      },
+      {
+       "t": "rosca,",
+       "t0": 37.296,
+       "t1": 37.737
+      }
+     ]
+    },
+    {
+     "texto": "põe a capinha,",
+     "bruto": "põe a *capinha*,",
+     "ouro": [
+      "capinha"
+     ],
+     "ver": [
+      "capa"
+     ],
+     "t0": 37.737,
+     "t1": 38.575,
+     "palavras": [
+      {
+       "t": "põe",
+       "t0": 37.737,
+       "t1": 37.935
+      },
+      {
+       "t": "a",
+       "t0": 37.935,
+       "t1": 38.046
+      },
+      {
+       "t": "capinha,",
+       "t0": 38.046,
+       "t1": 38.575
+      }
+     ]
+    },
+    {
+     "texto": "e no teste ela...",
+     "bruto": "e no teste ela...",
+     "ouro": [],
+     "ver": [
+      "teste"
+     ],
+     "t0": 38.575,
+     "t1": 39.567,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 38.575,
+       "t1": 38.685
+      },
+      {
+       "t": "no",
+       "t0": 38.685,
+       "t1": 38.839
+      },
+      {
+       "t": "teste",
+       "t0": 38.839,
+       "t1": 39.126
+      },
+      {
+       "t": "ela...",
+       "t0": 39.126,
+       "t1": 39.567
+      }
+     ]
+    },
+    {
+     "texto": "acende!",
+     "bruto": "*acende*!",
+     "ouro": [
+      "acende"
+     ],
+     "ver": [
+      "teste"
+     ],
+     "t0": 39.567,
+     "t1": 40.052,
+     "palavras": [
+      {
+       "t": "acende!",
+       "t0": 39.567,
+       "t1": 40.052
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F2",
+   "texto": "E gasta quatro vezes menos energia que a lâmpada antiga!",
+   "t0": 40.172,
+   "t1": 43.413,
+   "dur": 3.241,
+   "pausa": 0.12,
+   "arquivo": "voz/F2.wav",
+   "pedacos": [
+    {
+     "texto": "E gasta quatro vezes",
+     "bruto": "E gasta *quatro vezes*",
+     "ouro": [
+      "quatro vezes"
+     ],
+     "ver": [
+      "conta"
+     ],
+     "t0": 40.192,
+     "t1": 41.328,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 40.192,
+       "t1": 40.298
+      },
+      {
+       "t": "gasta",
+       "t0": 40.298,
+       "t1": 40.624
+      },
+      {
+       "t": "quatro",
+       "t0": 40.624,
+       "t1": 41.001
+      },
+      {
+       "t": "vezes",
+       "t0": 41.001,
+       "t1": 41.328
+      }
+     ]
+    },
+    {
+     "texto": "menos energia",
+     "bruto": "menos energia",
+     "ouro": [],
+     "ver": [
+      "conta"
+     ],
+     "t0": 41.328,
+     "t1": 42.081,
+     "palavras": [
+      {
+       "t": "menos",
+       "t0": 41.328,
+       "t1": 41.654
+      },
+      {
+       "t": "energia",
+       "t0": 41.654,
+       "t1": 42.081
+      }
+     ]
+    },
+    {
+     "texto": "que a lâmpada antiga!",
+     "bruto": "que a lâmpada *antiga*!",
+     "ouro": [
+      "antiga"
+     ],
+     "ver": [
+      "antiga"
+     ],
+     "t0": 42.081,
+     "t1": 43.413,
+     "palavras": [
+      {
+       "t": "que",
+       "t0": 42.081,
+       "t1": 42.308
+      },
+      {
+       "t": "a",
+       "t0": 42.308,
+       "t1": 42.433
+      },
+      {
+       "t": "lâmpada",
+       "t0": 42.433,
+       "t1": 42.86
+      },
+      {
+       "t": "antiga!",
+       "t0": 42.86,
+       "t1": 43.413
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q1",
+   "texto": "E você: prefere luz branca ou amarelada? Comenta aí.",
+   "t0": 43.533,
+   "t1": 46.567,
+   "dur": 3.034,
+   "pausa": 0,
+   "arquivo": "voz/Q1.wav",
+   "pedacos": [
+    {
+     "texto": "E você:",
+     "bruto": "E você:",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 43.553,
+     "t1": 44.07,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 43.553,
+       "t1": 43.65
+      },
+      {
+       "t": "você:",
+       "t0": 43.65,
+       "t1": 44.07
+      }
+     ]
+    },
+    {
+     "texto": "prefere luz branca",
+     "bruto": "prefere luz *branca*",
+     "ouro": [
+      "branca"
+     ],
+     "ver": [
+      "branca"
+     ],
+     "t0": 44.07,
+     "t1": 45.027,
+     "palavras": [
+      {
+       "t": "prefere",
+       "t0": 44.07,
+       "t1": 44.467
+      },
+      {
+       "t": "luz",
+       "t0": 44.467,
+       "t1": 44.677
+      },
+      {
+       "t": "branca",
+       "t0": 44.677,
+       "t1": 45.027
+      }
+     ]
+    },
+    {
+     "texto": "ou amarelada?",
+     "bruto": "ou *amarelada*?",
+     "ouro": [
+      "amarelada"
+     ],
+     "ver": [
+      "amarelada"
+     ],
+     "t0": 45.027,
+     "t1": 45.844,
+     "palavras": [
+      {
+       "t": "ou",
+       "t0": 45.027,
+       "t1": 45.19
+      },
+      {
+       "t": "amarelada?",
+       "t0": 45.19,
+       "t1": 45.844
+      }
+     ]
+    },
+    {
+     "texto": "Comenta aí.",
+     "bruto": "*Comenta* aí.",
+     "ouro": [
+      "Comenta"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 45.844,
+     "t1": 46.567,
+     "palavras": [
+      {
+       "t": "Comenta",
+       "t0": 45.844,
+       "t1": 46.24
+      },
+      {
+       "t": "aí.",
+       "t0": 46.24,
+       "t1": 46.567
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "voz": "muda"
+}
