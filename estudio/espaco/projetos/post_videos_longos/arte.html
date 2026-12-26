@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Aviso do canal: vídeo longo todo domingo</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:'Outfit';src:url(/fontes/Outfit.ttf);font-weight:100 900}
+html,body{margin:0;background:#4A37C9;overflow:hidden}
+#quadro{position:relative;width:1080px;height:1080px;overflow:hidden;font-family:Outfit,sans-serif}
+canvas{display:block;width:1080px;height:1080px}
+#balao{position:absolute;left:56px;top:44px;width:968px;height:268px}
+#balao svg{position:absolute;left:0;top:0;overflow:visible;filter:drop-shadow(0 14px 0 rgba(20,12,80,.35))}
+#fala{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#1B1464;line-height:1}
+#fala .a{font-weight:700;font-size:62px;letter-spacing:-.5px}
+#fala .b{font-weight:900;font-size:142px;letter-spacing:-3px;color:#E8371F;margin-top:0}
+</style>
+<script type="importmap">{"imports":{"three":"/motor3d/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<div id="quadro"><canvas id="c"></canvas>
+<div id="balao">
+<svg width="968" height="268" viewBox="0 0 968 268"><path d="M56 0H912a56 56 0 0 1 56 56V212a56 56 0 0 1-56 56H262L196 356 160 268H56a56 56 0 0 1-56-56V56A56 56 0 0 1 56 0Z" fill="#fff"/></svg>
+<div id="fala"><div class="a">O canal vai começar a ter</div><div class="b">vídeo longo!</div></div>
+</div></div>
+<script type="module" src="./arte.js"></script>
+</body>
+</html>
