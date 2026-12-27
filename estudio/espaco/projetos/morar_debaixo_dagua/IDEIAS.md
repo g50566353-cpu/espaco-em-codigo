@@ -21,4 +21,4 @@ Refeito do zero, com outro ângulo: o vídeo `e_se_respirassemos` explica guelra
 
 Cuidados: os Bajau prendem o ar, não respiram na água (a fala diz "chega perto"). As escalas são ilustrativas.
 
-**Voz:** falta gerar. A Lotus não saiu porque a conta da ElevenLabs está sem créditos. Os tempos de `linhas.json` são estimados; com a voz pronta, rode `voz_lotus/cortar.py`, `voz_lotus/montar_linhas.mjs`, `gerar_palavras.py` e `gerar_plano.py`, e renderize de novo.
+**Voz:** John, voz masculina, modelo `elevenlabs_v4` da Higgsfield, uma tomada de 55,8 s. A primeira tomada, com a voz feminina Elodie, foi trocada porque o dono do canal pediu voz de homem. A lista de vozes da Higgsfield não diz o gênero: a escolha foi conferida pelas ressonâncias da voz (F4 de 3507 Hz, contra 3515 da Lotus e 4270 da Elodie). Os tempos das palavras vêm da transcrição do OpusClip AI Producer (`voz_lotus/ouvidas.json`). Para trocar a voz, rode `voz_lotus/cortar.py`, `voz_lotus/montar_linhas.mjs`, `gerar_palavras.py` e `gerar_plano.py`, e renderize de novo.

@@ -1,21 +1,30 @@
-# Corta a tomada única da voz Lotus por fala, com os tempos de palavra do Scribe.
-import json, subprocess, os
-aqui = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-r = json.load(open(os.path.join(aqui, 'roteiro.json')))
-w = json.load(open(os.path.join(aqui, 'voz_final/bruto/palavras.json')))['words']
-w = [x for x in w if x['type'] == 'word']
-n = [sum(len(p.split('|')[0].replace('*', '').split()) for p in f['pedacos']) for f in r['falas']]
-assert sum(n) == len(w), (sum(n), len(w))
+#!/usr/bin/env python3
+"""Casa as palavras ouvidas (voz_final/bruto/ouvidas.json: [início_ms, fim_ms, texto], da transcrição do OpusClip AI Producer) com o roteiro
+e corta a tomada única voz_final/bruto/tudo.mp3 por fala. Saída: voz_final/<fala>.wav e voz_lotus/falas_voz.json."""
+import difflib, json, os, re, subprocess, unicodedata
+AQUI = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); B = os.path.join(AQUI, 'voz_final/bruto'); TUDO = os.path.join(B, 'tudo.mp3')
+limpa = lambda s: ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if c.isalnum())
+ouv = json.load(open(os.path.join(B, 'ouvidas.json'))); r = json.load(open(os.path.join(AQUI, 'roteiro.json')))
+esc = [(f['id'], p) for f in r['falas'] for x in f['pedacos'] for p in x.split('|')[0].replace('*', '').split()]
+tempos = []
+for op, a, b, c, d in difflib.SequenceMatcher(None, [limpa(o[2]) for o in ouv], [limpa(p) for _, p in esc], autojunk=False).get_opcodes():
+    if op == 'equal': tempos += [(ouv[a + k][0], ouv[a + k][1]) for k in range(b - a)]
+    elif op == 'replace':
+        print('ouvido diferente:', [o[2] for o in ouv[a:b]], '->', [p for _, p in esc[c:d]])
+        ps = [len(limpa(p)) + 1 for _, p in esc[c:d]]; t = ouv[a][0]; f = (ouv[b - 1][1] - t) / sum(ps)
+        for k in ps: tempos.append((t, t + k * f)); t += k * f
+    else: raise SystemExit(f'{op}: ouvidas {ouv[a:b]} escritas {esc[c:d]}')
+assert len(tempos) == len(esc) and all(x[0] < x[1] for x in tempos) and all(x[1] <= y[0] + 1 for x, y in zip(tempos, tempos[1:]))
+m = subprocess.run(['ffmpeg', '-nostdin', '-hide_banner', '-i', TUDO, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+g = -17.5 - float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m)[-1]); print(f'ganho {g:+.1f} dB')   # a voz sai baixa; a dos outros vídeos fica perto de -17,5
 saida, i = [], 0
-for f, k in zip(r['falas'], n):
-    ws = w[i:i + k]; i += k
-    t0 = max(0, ws[0]['start'] - 0.04)
-    t1 = ws[-1]['end'] + 0.06
-    if i < len(w): t1 = min(t1, w[i]['start'] - 0.01)
+for f in r['falas']:
+    n = sum(1 for x, _ in esc if x == f['id']); ws = [(a / 1000, b / 1000) for a, b in tempos[i:i + n]]
+    t0, t1 = max(0, ws[0][0] - 0.1), ws[-1][1] + 0.2
+    if i: t0 = max(t0, tempos[i - 1][1] / 1000 + 0.05)
+    i += n
+    if i < len(tempos): t1 = min(t1, tempos[i][0] / 1000 - 0.1)
     arq = f"voz_final/{f['id']}.wav"
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(aqui, 'voz_final/bruto/tudo.mp3'),
-                    '-ss', f'{t0:.3f}', '-to', f'{t1:.3f}', '-ac', '1', '-ar', '44100', os.path.join(aqui, arq)], check=True)
-    saida.append({'id': f['id'], 'arquivo': arq,
-                  'palavras': [{'t0': round(x['start'] - t0, 3), 't1': round(x['end'] - t0, 3)} for x in ws]})
-    print(f['id'], k, round(t1 - t0, 2), ' '.join(x['text'] for x in ws)[:60])
-json.dump(saida, open(os.path.join(aqui, 'voz_lotus/falas_voz.json'), 'w'), indent=1)
+    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', TUDO, '-ss', f'{t0:.3f}', '-to', f'{t1:.3f}', '-af', f'volume={g:.2f}dB,alimiter=limit=0.89:level=disabled,afade=t=in:d=0.01:st={t0:.3f},afade=t=out:d=0.04:st={t1 - 0.04:.3f}', '-ac', '1', '-ar', '44100', os.path.join(AQUI, arq)], check=True)
+    saida.append({'id': f['id'], 'arquivo': arq, 'palavras': [{'t0': round(a - t0, 3), 't1': round(b - t0, 3)} for a, b in ws]}); print(f['id'], round(t1 - t0, 2))
+json.dump(saida, open(os.path.join(AQUI, 'voz_lotus/falas_voz.json'), 'w'), indent=1)

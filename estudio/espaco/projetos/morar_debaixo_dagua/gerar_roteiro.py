@@ -29,7 +29,7 @@ FONTES = [
  'A maquete é ilustrativa e não está em escala: as bolinhas de calor, as faixas de luz, os cubos de sal e os dois baços são figuras.',
 ]
 r = {'titulo': "E se você respirasse debaixo d'água?", 'pergunta_mae': "E se você respirasse debaixo d'água?", 'perfil': '@Procureiea', 'fontes': FONTES,
-     'voz_guia': {'mac': 'Luciana', 'taxa': 190}, 'voz_final': {'servico': 'elevenlabs', 'id': 'hzcQtaL2e6Qrqg03np6e', 'modelo': 'eleven_v4'},
+     'voz_guia': {'mac': 'Luciana', 'taxa': 190}, 'voz_final': {'servico': 'elevenlabs', 'id': '6b528d43-c056-4a2f-9d82-1591a7ba13b0', 'modelo': 'eleven_v4', 'nome': 'John (Higgsfield)'},
      'falas': [{'id': i, 'pausa': 0.12, 'pedacos': p} for i, p in F]}
 json.dump(r, open(os.path.join(AQUI, 'roteiro.json'), 'w'), ensure_ascii=False, indent=1)
 txt = ' '.join(x.split('|')[0].replace('*', '') for _, p in F for x in p)

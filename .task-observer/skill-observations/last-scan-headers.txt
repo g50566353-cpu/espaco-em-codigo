@@ -854,3 +854,24 @@ next_actor: review
 use_evidence:
 escalated:
 ---
+# 0040-flicker-and-overlap-unchecked.md
+id: 40
+title: "The user reported flickering surfaces and objects passing through each other as recurring defects, and no check in the workflow looks for either"
+status: open
+type: open-source
+skill: [video-espaco]
+proposes_skill: []
+target_file: []
+siblings_checked: "none — no family registry (skill-observations/skill-families.md absent); threejs-scene-setup (SKILL.md, Patterns 2 and Gotchas) sets a near plane but has no depth-precision or overlap check, assumed out of scope because it covers bootstrapping"
+area: "draft gate and check (CONFERENCIA.md), extra.js scenes"
+date: 2026-12-27
+session_context: "User watched a draft of a seven-minute explainer and sent a screen recording with the complaint"
+parked_until:
+resolved:
+resolution:
+reference: "estudio/espaco/projetos/LEIA_O_PLANO.md, section Nada pisca e nada atravessa"
+commands_verified: "`node estudio/espaco/ferramentas/piscar.mjs energia_solar_casa --passo 1` went from 15 of 15 sampled instants flagged (up to 55135 pixels) to 1 of 419 (64 pixels); `node estudio/espaco/ferramentas/atravessar.mjs energia_solar_casa --passo 1` went from 260 moving and 90 still pairs to intended joints only"
+next_actor: review
+use_evidence:
+escalated:
+---

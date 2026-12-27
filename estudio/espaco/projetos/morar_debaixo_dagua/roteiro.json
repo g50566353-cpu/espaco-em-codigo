@@ -17,8 +17,9 @@
  },
  "voz_final": {
   "servico": "elevenlabs",
-  "id": "hzcQtaL2e6Qrqg03np6e",
-  "modelo": "eleven_v4"
+  "id": "6b528d43-c056-4a2f-9d82-1591a7ba13b0",
+  "modelo": "eleven_v4",
+  "nome": "John (Higgsfield)"
  },
  "falas": [
   {
