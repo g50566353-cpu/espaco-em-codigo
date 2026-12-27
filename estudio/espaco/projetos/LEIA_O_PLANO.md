@@ -59,6 +59,7 @@ npm run video -- final meu_video            # 1080x1920, 24 qps, -14 LUFS, pasta
 ```
 
 - **`estilo`**: `classico`, `limpo` ou `vivo` (design de `estilos.js`; `npm run video -- estilos <nome> --t 3` mostra o mesmo quadro nos três).
+- **`formato`**: sem este campo o vídeo é vertical (9:16). `"deitado"` faz 16:9: rascunho 960×540 e final 1920×1080, com a legenda contornada de escuro. Vídeo de vários minutos: renderize com `node estudio/espaco/ferramentas/render_pedacos.mjs <nome> --base rascunho` (ou `--base final`), que divide em pedaços, roda alguns ao mesmo tempo, junta, confere e mixa. Exemplo: `projetos/energia_solar_casa`.
 - **`cauda`**: quanto tempo o vídeo segue depois da última palavra. O padrão é 1,7 s, e a câmera continua andando: o vídeo nunca pode parecer que acabou.
 - **`luz`**: de onde vem a luz dos planetas. `{ "de": "sol" }` vem de um objeto. `"camera"` vem do lado da câmera (bom para close). `[x, y, z]` é uma direção fixa. Sem `luz`, ela vem da primeira estrela do plano ou, se não houver estrela, da câmera. Cada plano de câmera pode trocar a luz com o mesmo campo.
 - **`musica`**: `{ "arquivo": "musica.mp3", "volume": -20 }`, um arquivo da pessoa, com licença dela, na pasta do projeto. Sem música entra um fundo tonal baixo; `"fundo": false` desliga o fundo.
