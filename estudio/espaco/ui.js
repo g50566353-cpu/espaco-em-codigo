@@ -169,7 +169,7 @@ export function criarUI(raiz, W, H) {
     const fs = Math.round(W > H ? 0.062 * H : Math.min(0.036 * H, 0.058 * W)); // deitado (16:9): a altura é o lado menor
     const t = document.createElement('div');
     t.setAttribute('data-texto', 'legenda');
-    t.style.cssText = `position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;font:${peso} ${fs}px ${FONTE.titulo};letter-spacing:${espaco};color:${cor || (ouro ? COR.texto.ouro : COR.texto.branco)};text-shadow:0 2px 10px rgba(0,0,0,${0.9 * sombra}),0 0 3px rgba(0,0,0,${0.75 * sombra});transform-origin:50% 55%`;
+    t.style.cssText = `position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;font:${peso} ${fs}px ${FONTE.titulo};letter-spacing:${espaco};color:${cor || (ouro ? COR.texto.ouro : COR.texto.branco)};text-shadow:0 2px 10px rgba(0,0,0,${0.9 * sombra}),0 0 3px rgba(0,0,0,${0.75 * sombra});transform-origin:50% 55%${W > H ? `;-webkit-text-stroke:${(fs * 0.16).toFixed(1)}px rgba(10,10,38,.92);paint-order:stroke fill` : ''}`; // deitado: contorno escuro, porque a legenda passa sobre piso e calçada claros
     t.textContent = texto;
     raiz.appendChild(t);
     const r0 = t.getBoundingClientRect();

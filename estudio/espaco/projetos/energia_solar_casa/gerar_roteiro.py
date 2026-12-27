@@ -23,7 +23,7 @@ C3 .2 O silício é derretido>cadinho / a mais de mil e quatrocentos graus,>cadi
 C4 .2 Depois, um fio com pó de diamante>fio / fatia o cristal em folhas.>fatias
 C5 .25 E são tão finas, que precisa de umas *cinco*>pilha / pra dar a grossura de um cartão de banco!>cartao
 C6 .2 Cada folha ganha uma capa azul,>capa / que ajuda a segurar a luz,>capa / e uns risquinhos de *prata*,>prata / que vão recolher a eletricidade.>prata
-C7 .9 Isso é uma célula solar.>celula / Junta setenta e duas,>celulas / cobre com vidro, põe a moldura,>moldura / e tá pronto o painel!>painel
+C7 .9 Isso é uma célula solar.>celula / Junta setenta e duas,>celulas / cobre com vidro, põe a moldura,>vidro / e tá pronto o painel!>painel
 D1 .3 Tá, mas como é que luz vira eletricidade?>painel / Encolhe comigo,>mascote / e vamos entrar numa célula!>mascote
 D2 .2 Aqui dentro tem duas camadas de silício.>camadas
 D3 .2 Na de cima, *sobram* elétrons.>cima / Na de baixo, *faltam*.>baixo

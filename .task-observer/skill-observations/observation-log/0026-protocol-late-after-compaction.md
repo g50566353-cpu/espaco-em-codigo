@@ -23,6 +23,7 @@ use_evidence:
   - 2026-12-22 used — fifth occurrence on the bones video, a file-reading batch and a search batch came before the scan
   - 2026-12-23 used — sixth occurrence on an open-world game, test edits, a commit and a review came before the scan
   - 2026-12-25 used — recurred twice in one day on the open-world game sea update, several patches, tests and screenshots came before the scan
+  - 2026-12-27 used — recurred on the long solar video after two compactions, script, renders and a commit came before the scan
 escalated:
 ---
 

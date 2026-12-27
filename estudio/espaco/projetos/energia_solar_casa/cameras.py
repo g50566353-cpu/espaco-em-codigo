@@ -20,7 +20,7 @@ P('B4', 'os fótons', 'fotons', cam(1.4, 5.0, -0.3, 6, 12, 11.5), cam(1.0, 5.3, 
 P('B5', 'um metro quadrado', 'metro', cam(-1.0, 4.7, -0.5, -3, 20, 9.5))
 P('B6', 'a telha esquenta', 'telha', cam(0, 4.2, -0.5, 3, 12, 15.0), cam(0, 4.2, -0.5, 9, 14, 16.0))
 P('B7', 'chega o painel', 'painel', cam(0, 4.1, -0.5, 0, 17, 14.5))
-SONS = [('A1:apagou', 'grave'), ('A3.2', 'plim'), ('A4:manha', 'plim'), ('A5.2', 'tique'), ('A6:passo', 'tique'), ('A6:interruptor', 'plim'), ('B1:sol', 'grave'), ('B2.2', 'tique'), ('B4:fotons', 'plim'), ('B5:mil', 'plim'), ('B6:esquentar', 'grave'), ('B7.2', 'impacto')]
+SONS = [('A1:apagou', 'grave'), ('A3.2', 'plim'), ('A4:sol', 'plim'), ('A5.2', 'tique'), ('A6:passo', 'tique'), ('A6:interruptor', 'plim'), ('B1:sol', 'grave'), ('B2.2', 'tique'), ('B4:fotons', 'plim'), ('B5:mil', 'plim'), ('B6:esquentar', 'grave'), ('B7.2', 'impacto')]
 TREMORES = [('B7.2', 0.002, 0.3)]
 # ---------- C ----------
 P('C1', 'do que o painel é feito', 'painel', cam(QUA, 3.2, 0.5, 0, 5, 13.5), cam(QUA, 3.4, 0.8, -5, 4, 12))
