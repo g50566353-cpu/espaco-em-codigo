@@ -1,18 +1,18 @@
 # Conferência: Do Sol até a lâmpada: a energia solar com bateria de lítio, passo a passo
 
-Análise de 3862 quadros a 12 qps (321.8 s).
+Análise de 5025 quadros a 12 qps (418.8 s).
 
 ## Frase → imagem
 
 | fala | pedaço | pede | visto | |
 |---|---|---|---|---|
 | A1.1 | É noite, e o bairro inteiro | bairro | bairro 100% | ok |
-| A1.2 | apagou. | apagao | apagao 80% | ok |
-| A2.1 | Nem poste, nem tevê, nem geladeira. | bairro | bairro 83% | ok |
+| A1.2 | apagou. | apagao | apagao 83% | ok |
+| A2.1 | Nem poste, nem tevê, nem geladeira. | bairro | bairro 84% | ok |
 | A3.1 | Só uma casa | casa | casa 100% | ok |
 | A3.2 | continua acesa. | lampada | lampada 100% | ok |
 | A4.1 | E olha que doido: | lampada | lampada 100% | ok |
-| A4.2 | a luz dessa lâmpada saiu do Sol... | sol | sol 91% | ok |
+| A4.2 | a luz dessa lâmpada saiu do Sol... | sol | sol 86% | ok |
 | A4.3 | hoje de manhã! | sol | sol 100% | ok |
 | A5.1 | Como é que o sol da manhã | sol | sol 100% | ok |
 | A5.2 | fica guardado | bateria | bateria 100% | ok |
@@ -21,7 +21,7 @@ Análise de 3862 quadros a 12 qps (321.8 s).
 | A6.2 | passo a passo, lá do telhado | paineis | paineis 100% | ok |
 | A6.3 | até o clique do interruptor. | interruptor | interruptor 100% | ok |
 | B1.1 | Tudo começa no Sol, | sol | sol 100% | ok |
-| B1.2 | a cento e cinquenta milhões de quilômetros daqui. | terra | terra 91% | ok |
+| B1.2 | a cento e cinquenta milhões de quilômetros daqui. | terra | terra 100% | ok |
 | B2.1 | A luz sai de lá | sol | sol 100% | ok |
 | B2.2 | e leva uns oito minutos pra chegar na Terra. | viagem | viagem 100% | ok |
 | B3.1 | Ou seja: a luz que está batendo no telhado agora | telhado | telhado 100% | ok |
@@ -32,17 +32,17 @@ Análise de 3862 quadros a 12 qps (321.8 s).
 | B5.2 | cada metro quadrado de telhado | metro | metro 100% | ok |
 | B5.3 | recebe uns mil watts. | metro | metro 100% | ok |
 | B6.1 | Só que, na maioria das casas, | telhado | telhado 100% | ok |
-| B6.2 | isso tudo só serve pra esquentar a telha. | telha | telha 85% | ok |
+| B6.2 | isso tudo só serve pra esquentar a telha. | telha | telha 87% | ok |
 | B7.1 | Quem muda essa história é ele: | painel | painel 100% | ok |
 | B7.2 | o painel solar. | painel | painel 100% | ok |
-| C1.1 | E sabe do que ele é feito? | painel | painel 94% | ok |
+| C1.1 | E sabe do que ele é feito? | painel | painel 100% | ok |
 | C1.2 | De uma prima da areia da praia: | areia | areia 100% | ok |
 | C1.3 | o quartzo. | quartzo | quartzo 100% | ok |
 | C2.1 | Num forno fortíssimo, | forno | forno 100% | ok |
 | C2.2 | o quartzo vira silício. | silicio | silicio 100% | ok |
 | C3.1 | O silício é derretido | cadinho | cadinho 100% | ok |
 | C3.2 | a mais de mil e quatrocentos graus, | cadinho | cadinho 100% | ok |
-| C3.3 | e dali puxam, bem devagar, | cristal | cristal 90% | ok |
+| C3.3 | e dali puxam, bem devagar, | cristal | cristal 88% | ok |
 | C3.4 | um cristal gigante. | cristal | cristal 100% | ok |
 | C4.1 | Depois, um fio com pó de diamante | fio | fio 100% | ok |
 | C4.2 | fatia o cristal em folhas. | fatias | fatias 100% | ok |
@@ -50,7 +50,7 @@ Análise de 3862 quadros a 12 qps (321.8 s).
 | C5.2 | pra dar a grossura de um cartão de banco! | cartao | cartao 100% | ok |
 | C6.1 | Cada folha ganha uma capa azul, | capa | capa 100% | ok |
 | C6.2 | que ajuda a segurar a luz, | capa | capa 100% | ok |
-| C6.3 | e uns risquinhos de prata, | prata | prata 68% | ok |
+| C6.3 | e uns risquinhos de prata, | prata | prata 57% | ALERTA |
 | C6.4 | que vão recolher a eletricidade. | prata | prata 100% | ok |
 | C7.1 | Isso é uma célula solar. | celula | celula 100% | ok |
 | C7.2 | Junta setenta e duas, | celulas | celulas 93% | ok |
@@ -65,7 +65,7 @@ Análise de 3862 quadros a 12 qps (321.8 s).
 | D4.1 | E onde as duas se encontram | juncao | juncao 100% | ok |
 | D4.2 | aparece uma ladeira invisível, | ladeira | ladeira 100% | ok |
 | D4.3 | que só empurra pra um lado. | ladeira | ladeira 100% | ok |
-| D5.1 | Aí chega um fóton e... pá! | foton | foton 84% | ok |
+| D5.1 | Aí chega um fóton e... pá! | foton | foton 86% | ok |
 | D5.2 | Arranca um elétron do lugar. | eletron | eletron 100% | ok |
 | D6.1 | A ladeira empurra esse elétron pra cima, | eletron | eletron 100% | ok |
 | D6.2 | até o risquinho de prata. | prata2 | prata2 100% | ok |
@@ -83,12 +83,12 @@ Análise de 3862 quadros a 12 qps (321.8 s).
 | D11.3 | mais ou menos uma. | quinto | quinto 100% | ok |
 | D12.1 | O resto vira calor, ou escapa. | resto | resto 100% | ok |
 | E1.1 | Agora, bora pro telhado! | telhado | telhado 100% | ok |
-| E1.2 | Primeiro entram os trilhos, | trilhos | trilhos 89% | ok |
+| E1.2 | Primeiro entram os trilhos, | trilhos | trilhos 85% | ok |
 | E1.3 | presos na madeira, embaixo da telha. | madeira | madeira 100% | ok |
-| E2.1 | Depois, os painéis, de preferência | paineis | paineis 88% | ok |
+| E2.1 | Depois, os painéis, de preferência | paineis | paineis 97% | ok |
 | E2.2 | virados pro norte, | norte | norte 100% | ok |
 | E2.3 | porque, na maior parte do Brasil, | norte | norte 100% | ok |
-| E2.4 | o Sol passa mais desse lado. | sol | sol 95% | ok |
+| E2.4 | o Sol passa mais desse lado. | sol | sol 92% | ok |
 | E3.1 | Eles ficam inclinados, | paineis | paineis 100% | ok |
 | E3.2 | e a própria chuva ajuda a lavar. | chuva | chuva 100% | ok |
 | E4.1 | E se o dia ficar nublado? | nuvem | nuvem 100% | ok |
@@ -115,7 +115,7 @@ Análise de 3862 quadros a 12 qps (321.8 s).
 | F5.3 | até desenhar uma onda certinha. | onda | onda 100% | ok |
 | F6.1 | E o nosso é um inversor híbrido: | inversor | inversor 100% | ok |
 | F6.2 | ele também é o chefe da energia. | inversor | inversor 100% | ok |
-| F7.1 | Primeiro, ele alimenta o que está ligado na casa. | tv | tv 88% | ok |
+| F7.1 | Primeiro, ele alimenta o que está ligado na casa. | tv | tv 91% | ok |
 | F8.1 | O que sobra, vai pra bateria. | bateria | bateria 100% | ok |
 | F8.2 | E se a bateria encher, o resto vai pra rua, | rua | rua 100% | ok |
 | F8.3 | e vira crédito na conta de luz! | credito | credito 100% | ok |
@@ -162,7 +162,7 @@ Análise de 3862 quadros a 12 qps (321.8 s).
 | I5.2 | e um circuitinho faz ela andar | driver | driver 100% | ok |
 | I5.3 | pra um lado só, de novo. | driver | driver 100% | ok |
 | I6.1 | Porque LED só gosta de corrente contínua. | leds | leds 100% | ok |
-| I7.1 | E agora vem a parte mais bonita: | mascote | mascote 95% | ok |
+| I7.1 | E agora vem a parte mais bonita: | mascote | mascote 100% | ok |
 | I7.2 | o LED é o painel solar ao contrário! | contrario | contrario 100% | ok |
 | I8.1 | No painel, a luz arranca o elétron. | contrario | contrario 100% | ok |
 | I8.2 | No LED, o elétron cai... | contrario | contrario 100% | ok |
@@ -190,279 +190,280 @@ Análise de 3862 quadros a 12 qps (321.8 s).
 
 | plano | de | dura | novo | herói | |
 |---|---|---|---|---|---|
-| p01 | 0.00 | 2.42 | o bairro aceso apaga | bairro 71% da altura | ok |
-| p02 | 2.42 | 2.25 | a rua no escuro | bairro 135% da altura | herói cortado pela borda; herói fora da janela (entre 12% e 60% da altura) |
-| p03 | 4.67 | 1.75 | uma casa acesa | casa 79% da altura | herói cortado pela borda |
-| p04 | 6.42 | 1.08 | a lâmpada, e o céu volta no tempo | lampada 24% da altura | ok |
-| p05 | 7.50 | 3.00 | a noite rebobina até a manhã | casa 79% da altura | ok |
-| p06 | 10.50 | 1.33 | o sol da manhã no telhado | casa 106% da altura | ok |
-| p07 | 11.83 | 0.75 | a bateria enche | bateria 44% da altura | ok |
-| p08 | 12.58 | 1.83 | e acende a casa de noite | casa 99% da altura | herói cortado pela borda |
-| p09 | 14.42 | 2.42 | o convite | mascote 41% da altura | ok |
-| p10 | 16.83 | 1.67 | o caminho se acende | casa 153% da altura | herói cortado pela borda |
-| p11 | 18.50 | 2.50 | até o interruptor | interruptor 9% da altura | ok |
-| p12 | 21.00 | 4.25 | o Sol e a Terra | sol 81% da altura | herói cortado pela borda |
-| p13 | 25.25 | 3.42 | a luz viaja | viagem 19% da altura | ok |
-| p14 | 28.67 | 5.83 | ela chega no telhado | telhado 57% da altura | ok |
-| p15 | 34.50 | 3.17 | os fótons | fotons 72% da altura | herói cortado pela borda |
-| p16 | 37.67 | 5.00 | um metro quadrado | metro 34% da altura | ok |
-| p17 | 42.67 | 4.17 | a telha esquenta | telha 65% da altura | ok |
-| p18 | 46.83 | 3.50 | chega o painel | painel 67% da altura | ok |
-| p19 | 50.33 | 1.50 | do que o painel é feito | painel 94% da altura | herói cortado pela borda |
-| p20 | 51.83 | 2.50 | a areia e o quartzo | areia 42% da altura | ok |
-| p21 | 54.33 | 1.25 | o forno | forno 83% da altura | herói cortado pela borda; herói fora da janela (entre 12% e 60% da altura) |
-| p22 | 55.58 | 1.58 | sai o silício | silicio 32% da altura | ok |
-| p23 | 57.17 | 3.17 | o silício derrete | cadinho 54% da altura | ok |
-| p24 | 60.33 | 3.00 | o cristal sobe | cristal 17% da altura | ok |
-| p25 | 63.33 | 1.83 | o fio corta | fio 55% da altura | herói cortado pela borda |
-| p26 | 65.17 | 1.75 | as folhas | fatias 69% da altura | ok |
-| p27 | 66.92 | 2.33 | cinco folhas empilhadas | pilha 73% da altura | ok |
-| p28 | 69.25 | 2.50 | a grossura de um cartão | cartao 69% da altura | herói cortado pela borda |
-| p29 | 71.75 | 3.33 | a capa azul | capa 72% da altura | herói cortado pela borda |
-| p30 | 75.08 | 3.58 | os risquinhos de prata | prata 73% da altura | herói cortado pela borda |
-| p31 | 78.67 | 1.33 | uma célula | celula 93% da altura | herói cortado pela borda |
-| p32 | 80.00 | 5.17 | setenta e duas viram um painel | celulas 110% da altura | herói cortado pela borda |
-| p33 | 85.17 | 3.33 | o painel e a pergunta | painel 92% da altura | herói cortado pela borda |
-| p34 | 88.50 | 1.83 | entrar numa célula | painel 100% da altura | ok |
-| p35 | 90.33 | 2.58 | as duas camadas | camadas 86% da altura | herói cortado pela borda |
-| p36 | 92.92 | 1.58 | em cima sobram | cima 54% da altura | ok |
-| p37 | 94.50 | 1.42 | embaixo faltam | baixo 55% da altura | ok |
-| p38 | 95.92 | 5.08 | a ladeira | juncao 41% da altura | ok |
-| p39 | 101.00 | 3.33 | o fóton acerta | eletron 13% da altura | ok |
-| p40 | 104.33 | 4.00 | o elétron sobe | eletron 13% da altura | ok |
-| p41 | 108.33 | 3.75 | a volta pelo fio | eletron 15% da altura | herói cortado pela borda |
-| p42 | 112.08 | 4.00 | a corrente | fila 79% da altura | herói cortado pela borda |
-| p43 | 116.08 | 3.00 | uma célula sozinha | umacelula 64% da altura | ok |
-| p44 | 119.08 | 4.92 | setenta e duas em fila | soma 78% da altura | ok |
-| p45 | 124.00 | 5.42 | cinco partes de luz | quinto 59% da altura | ok |
-| p46 | 129.42 | 2.67 | o resto escapa | resto 35% da altura | ok |
-| p47 | 132.08 | 3.08 | os trilhos | trilhos 65% da altura | ok |
-| p48 | 135.17 | 2.33 | presos na madeira | madeira 37% da altura | ok |
-| p49 | 137.50 | 5.08 | os painéis entram | paineis 56% da altura | herói cortado pela borda |
-| p50 | 142.58 | 1.83 | o Sol passa deste lado | sol 33% da altura | herói cortado pela borda |
-| p51 | 144.42 | 3.42 | inclinados, e a chuva lava | paineis 74% da altura | ok |
-| p52 | 147.83 | 2.92 | o dia nublado | nuvem 45% da altura | herói cortado pela borda; herói fora da janela (entre 12% e 60% da altura) |
-| p53 | 150.75 | 5.42 | o calorão | calor 48% da altura | ok |
-| p54 | 156.17 | 1.67 | os cabos descem | cabos 40% da altura | herói cortado pela borda |
-| p55 | 157.83 | 4.17 | a caixa de proteção | caixa 19% da altura | ok |
-| p56 | 162.00 | 4.83 | quem pode subir | leo 46% da altura | ok |
-| p57 | 166.83 | 6.25 | um problema | mascote 80% da altura | ok |
-| p58 | 173.08 | 4.67 | vai e volta | ca 70% da altura | ok |
-| p59 | 177.75 | 2.42 | cada uma fala uma língua | cc 66% da altura | herói cortado pela borda |
-| p60 | 180.17 | 2.75 | o inversor | inversor 29% da altura | ok |
-| p61 | 182.92 | 4.58 | as chaves por dentro | chaves 60% da altura | ok |
-| p62 | 187.50 | 2.08 | a onda aparece | onda 62% da altura | ok |
-| p63 | 189.58 | 3.75 | o chefe da energia | inversor 33% da altura | ok |
-| p64 | 193.33 | 3.00 | primeiro, a casa | tv 37% da altura | herói cortado pela borda |
-| p65 | 196.33 | 1.67 | depois, a bateria | bateria 38% da altura | ok |
-| p66 | 198.00 | 5.00 | o resto vai pra rua | rua 46% da altura | ok |
-| p67 | 203.00 | 4.17 | a bateria de lítio | bateria 39% da altura | ok |
-| p68 | 207.17 | 3.83 | dezesseis células | pilhas 91% da altura | herói cortado pela borda |
-| p69 | 211.00 | 5.08 | os dois lados | catodo 43% da altura | ok |
-| p70 | 216.08 | 6.00 | os íons atravessam | ions 67% da altura | ok |
-| p71 | 222.08 | 3.58 | ladeira acima | morro 31% da altura | ok |
-| p72 | 225.67 | 2.58 | pronta pra descer | morro 28% da altura | ok |
-| p73 | 228.25 | 4.83 | o vigia | vigia 43% da altura | herói cortado pela borda |
-| p74 | 233.08 | 4.17 | dia e noite | ciclo 78% da altura | herói cortado pela borda |
-| p75 | 237.25 | 2.75 | o Sol se põe | sol 26% da altura | herói cortado pela borda |
-| p76 | 240.00 | 2.33 | a rua apaga | bairro 74% da altura | ok |
-| p77 | 242.33 | 1.50 | o inversor percebe | inversor 39% da altura | ok |
-| p78 | 243.83 | 1.33 | e se desliga da rua | desliga 51% da altura | ok |
-| p79 | 245.17 | 3.83 | quem conserta os fios | eletricista 41% da altura | ok |
-| p80 | 249.00 | 1.83 | ele chama a bateria | bateria 39% da altura | ok |
-| p81 | 250.83 | 1.33 | a bola desce | morro 29% da altura | ok |
-| p82 | 252.17 | 3.25 | os íons voltam | ions 67% da altura | ok |
-| p83 | 255.42 | 1.92 | a onda de novo | onda 59% da altura | ok |
-| p84 | 257.33 | 3.00 | a energia entra na casa | caminho 86% da altura | herói cortado pela borda |
-| p85 | 260.33 | 4.58 | o quadro de luz | quadro 37% da altura | ok |
-| p86 | 264.92 | 1.92 | sobe pela parede | caminho 77% da altura | herói cortado pela borda |
-| p87 | 266.83 | 2.42 | desce até o interruptor | caminho 43% da altura | ok |
-| p88 | 269.25 | 2.67 | esperando você | interruptor 25% da altura | ok |
-| p89 | 271.92 | 1.33 | clique | clique 39% da altura | ok |
-| p90 | 273.25 | 1.50 | a energia entra na lâmpada | lampada 35% da altura | ok |
-| p91 | 274.75 | 3.33 | o circuitinho | driver 74% da altura | ok |
-| p92 | 278.08 | 2.67 | os LEDs | leds 36% da altura | ok |
-| p93 | 280.75 | 1.75 | a parte mais bonita | mascote 60% da altura | ok |
-| p94 | 282.50 | 6.83 | o painel ao contrário | contrario 86% da altura | ok |
-| p95 | 289.33 | 3.83 | nasce azul, fica branca | azul 26% da altura | ok |
-| p96 | 293.17 | 3.33 | a noite acesa | casa 91% da altura | herói cortado pela borda |
-| p97 | 296.50 | 3.00 | quanto dura | bateria 43% da altura | ok |
-| p98 | 299.50 | 1.83 | uma lâmpada de nove watts | lampada 34% da altura | ok |
-| p99 | 301.33 | 1.42 | mais de um mês | mes 79% da altura | herói cortado pela borda |
-| p100 | 302.75 | 3.75 | o inversor também gasta | inversor 32% da altura | ok |
-| p101 | 306.50 | 3.67 | o chuveiro | chuveiro 52% da altura | ok |
-| p102 | 310.17 | 3.42 | o que fica ligado | casa 109% da altura | herói cortado pela borda |
-| p103 | 313.58 | 2.50 | e você? | mascote 47% da altura | ok |
-| p104 | 316.08 | 1.92 | o que não podia faltar | casa 176% da altura | herói cortado pela borda; herói maior que a largura (afaste a câmera ou use "macro": true) |
-| p105 | 318.00 | 3.83 | conta nos comentários | mascote 33% da altura | ok |
+| p01 | 0.00 | 3.58 | o bairro aceso apaga | bairro 71% da altura | ok |
+| p02 | 3.58 | 3.67 | a rua no escuro | bairro 135% da altura | herói cortado pela borda; herói fora da janela (entre 12% e 60% da altura) |
+| p03 | 7.25 | 2.50 | uma casa acesa | casa 79% da altura | herói cortado pela borda |
+| p04 | 9.75 | 1.67 | a lâmpada, e o céu volta no tempo | lampada 24% da altura | ok |
+| p05 | 11.42 | 4.42 | a noite rebobina até a manhã | casa 79% da altura | ok |
+| p06 | 15.83 | 1.50 | o sol da manhã no telhado | casa 106% da altura | ok |
+| p07 | 17.33 | 1.00 | a bateria enche | bateria 44% da altura | ok |
+| p08 | 18.33 | 1.92 | e acende a casa de noite | casa 99% da altura | herói cortado pela borda |
+| p09 | 20.25 | 3.17 | o convite | mascote 41% da altura | ok |
+| p10 | 23.42 | 2.50 | o caminho se acende | casa 153% da altura | herói cortado pela borda |
+| p11 | 25.92 | 2.92 | até o interruptor | interruptor 9% da altura | ok |
+| p12 | 28.83 | 5.42 | o Sol e a Terra | sol 81% da altura | herói cortado pela borda |
+| p13 | 34.25 | 4.58 | a luz viaja | viagem 19% da altura | ok |
+| p14 | 38.83 | 7.92 | ela chega no telhado | telhado 57% da altura | ok |
+| p15 | 46.75 | 4.33 | os fótons | fotons 72% da altura | herói cortado pela borda |
+| p16 | 51.08 | 7.25 | um metro quadrado | metro 34% da altura | ok |
+| p17 | 58.33 | 5.42 | a telha esquenta | telha 65% da altura | ok |
+| p18 | 63.75 | 4.83 | chega o painel | painel 67% da altura | ok |
+| p19 | 68.58 | 1.75 | do que o painel é feito | painel 95% da altura | herói cortado pela borda |
+| p20 | 70.33 | 3.25 | a areia e o quartzo | areia 41% da altura | ok |
+| p21 | 73.58 | 1.83 | o forno | forno 84% da altura | herói cortado pela borda; herói fora da janela (entre 12% e 60% da altura) |
+| p22 | 75.42 | 1.92 | sai o silício | silicio 32% da altura | ok |
+| p23 | 77.33 | 3.50 | o silício derrete | cadinho 54% da altura | ok |
+| p24 | 80.83 | 4.08 | o cristal sobe | cristal 17% da altura | ok |
+| p25 | 84.92 | 2.58 | o fio corta | fio 55% da altura | herói cortado pela borda |
+| p26 | 87.50 | 1.92 | as folhas | fatias 68% da altura | ok |
+| p27 | 89.42 | 2.83 | cinco folhas empilhadas | pilha 73% da altura | ok |
+| p28 | 92.25 | 2.42 | a grossura de um cartão | cartao 69% da altura | herói cortado pela borda |
+| p29 | 94.67 | 3.75 | a capa azul | capa 72% da altura | herói cortado pela borda |
+| p30 | 98.42 | 3.17 | os risquinhos de prata | prata 73% da altura | herói cortado pela borda |
+| p31 | 101.58 | 2.33 | uma célula | celula 93% da altura | herói cortado pela borda |
+| p32 | 103.92 | 5.58 | setenta e duas viram um painel | celulas 110% da altura | herói cortado pela borda |
+| p33 | 109.50 | 4.58 | o painel e a pergunta | painel 92% da altura | herói cortado pela borda |
+| p34 | 114.08 | 1.83 | entrar numa célula | painel 100% da altura | ok |
+| p35 | 115.92 | 2.92 | as duas camadas | camadas 86% da altura | herói cortado pela borda |
+| p36 | 118.83 | 2.33 | em cima sobram | cima 54% da altura | ok |
+| p37 | 121.17 | 1.75 | embaixo faltam | baixo 55% da altura | ok |
+| p38 | 122.92 | 5.17 | a ladeira | juncao 41% da altura | ok |
+| p39 | 128.08 | 4.33 | o fóton acerta | eletron 13% da altura | ok |
+| p40 | 132.42 | 4.08 | o elétron sobe | eletron 13% da altura | ok |
+| p41 | 136.50 | 4.50 | a volta pelo fio | eletron 15% da altura | herói cortado pela borda |
+| p42 | 141.00 | 4.92 | a corrente | fila 79% da altura | herói cortado pela borda |
+| p43 | 145.92 | 3.75 | uma célula sozinha | umacelula 64% da altura | ok |
+| p44 | 149.67 | 5.92 | setenta e duas em fila | soma 77% da altura | ok |
+| p45 | 155.58 | 6.25 | cinco partes de luz | quinto 59% da altura | ok |
+| p46 | 161.83 | 3.17 | o resto escapa | resto 35% da altura | ok |
+| p47 | 165.00 | 4.33 | os trilhos | trilhos 66% da altura | ok |
+| p48 | 169.33 | 2.83 | presos na madeira | madeira 37% da altura | ok |
+| p49 | 172.17 | 6.83 | os painéis entram | paineis 56% da altura | herói cortado pela borda |
+| p50 | 179.00 | 2.42 | o Sol passa deste lado | sol 33% da altura | herói cortado pela borda |
+| p51 | 181.42 | 4.42 | inclinados, e a chuva lava | paineis 74% da altura | ok |
+| p52 | 185.83 | 4.58 | o dia nublado | nuvem 45% da altura | herói cortado pela borda; herói fora da janela (entre 12% e 60% da altura) |
+| p53 | 190.42 | 8.83 | o calorão | calor 48% da altura | ok |
+| p54 | 199.25 | 2.50 | os cabos descem | cabos 40% da altura | herói cortado pela borda |
+| p55 | 201.75 | 5.50 | a caixa de proteção | caixa 19% da altura | ok |
+| p56 | 207.25 | 6.42 | quem pode subir | leo 46% da altura | ok |
+| p57 | 213.67 | 7.83 | um problema | mascote 80% da altura | ok |
+| p58 | 221.50 | 6.83 | vai e volta | ca 70% da altura | ok |
+| p59 | 228.33 | 2.92 | cada uma fala uma língua | cc 66% da altura | herói cortado pela borda |
+| p60 | 231.25 | 4.33 | o inversor | inversor 29% da altura | ok |
+| p61 | 235.58 | 5.92 | as chaves por dentro | chaves 60% da altura | ok |
+| p62 | 241.50 | 2.67 | a onda aparece | onda 62% da altura | ok |
+| p63 | 244.17 | 5.00 | o chefe da energia | inversor 33% da altura | ok |
+| p64 | 249.17 | 3.42 | primeiro, a casa | tv 37% da altura | herói cortado pela borda |
+| p65 | 252.58 | 2.42 | depois, a bateria | bateria 38% da altura | ok |
+| p66 | 255.00 | 6.33 | o resto vai pra rua | rua 46% da altura | ok |
+| p67 | 261.33 | 5.83 | a bateria de lítio | bateria 39% da altura | ok |
+| p68 | 267.17 | 5.00 | dezesseis células | pilhas 91% da altura | herói cortado pela borda |
+| p69 | 272.17 | 7.50 | os dois lados | catodo 43% da altura | ok |
+| p70 | 279.67 | 7.33 | os íons atravessam | ions 67% da altura | ok |
+| p71 | 287.00 | 4.67 | ladeira acima | morro 31% da altura | ok |
+| p72 | 291.67 | 2.92 | pronta pra descer | morro 28% da altura | ok |
+| p73 | 294.58 | 6.00 | o vigia | vigia 43% da altura | herói cortado pela borda |
+| p74 | 300.58 | 6.00 | dia e noite | ciclo 78% da altura | herói cortado pela borda |
+| p75 | 306.58 | 4.17 | o Sol se põe | sol 26% da altura | herói cortado pela borda |
+| p76 | 310.75 | 3.50 | a rua apaga | bairro 74% da altura | ok |
+| p77 | 314.25 | 1.92 | o inversor percebe | inversor 39% da altura | ok |
+| p78 | 316.17 | 1.67 | e se desliga da rua | desliga 51% da altura | ok |
+| p79 | 317.83 | 4.50 | quem conserta os fios | eletricista 41% da altura | ok |
+| p80 | 322.33 | 2.50 | ele chama a bateria | bateria 39% da altura | ok |
+| p81 | 324.83 | 2.08 | a bola desce | morro 29% da altura | ok |
+| p82 | 326.92 | 4.08 | os íons voltam | ions 67% da altura | ok |
+| p83 | 331.00 | 2.50 | a onda de novo | onda 59% da altura | ok |
+| p84 | 333.50 | 3.50 | a energia entra na casa | caminho 86% da altura | herói cortado pela borda |
+| p85 | 337.00 | 6.08 | o quadro de luz | quadro 37% da altura | ok |
+| p86 | 343.08 | 3.33 | sobe pela parede | caminho 83% da altura | herói cortado pela borda |
+| p87 | 346.42 | 3.50 | desce até o interruptor | caminho 43% da altura | ok |
+| p88 | 349.92 | 3.25 | esperando você | interruptor 25% da altura | ok |
+| p89 | 353.17 | 1.42 | clique | clique 39% da altura | ok |
+| p90 | 354.58 | 2.25 | a energia entra na lâmpada | lampada 35% da altura | ok |
+| p91 | 356.83 | 3.92 | o circuitinho | driver 74% da altura | ok |
+| p92 | 360.75 | 3.58 | os LEDs | leds 36% da altura | ok |
+| p93 | 364.33 | 2.92 | a parte mais bonita | mascote 60% da altura | ok |
+| p94 | 367.25 | 10.25 | o painel ao contrário | contrario 86% da altura | ok |
+| p95 | 377.50 | 5.08 | nasce azul, fica branca | azul 26% da altura | ok |
+| p96 | 382.58 | 4.67 | a noite acesa | casa 91% da altura | herói cortado pela borda |
+| p97 | 387.25 | 4.42 | quanto dura | bateria 43% da altura | ok |
+| p98 | 391.67 | 2.17 | uma lâmpada de nove watts | lampada 34% da altura | ok |
+| p99 | 393.83 | 1.75 | mais de um mês | mes 79% da altura | herói cortado pela borda |
+| p100 | 395.58 | 4.50 | o inversor também gasta | inversor 32% da altura | ok |
+| p101 | 400.08 | 4.42 | o chuveiro | chuveiro 52% da altura | ok |
+| p102 | 404.50 | 4.25 | o que fica ligado | casa 109% da altura | herói cortado pela borda |
+| p103 | 408.75 | 3.50 | e você? | mascote 47% da altura | ok |
+| p104 | 412.25 | 2.33 | o que não podia faltar | casa 176% da altura | herói cortado pela borda; herói maior que a largura (afaste a câmera ou use "macro": true) |
+| p105 | 414.58 | 4.17 | conta nos comentários | mascote 33% da altura | ok |
 
 ## Resultado
 
-**Nenhum alerta.**
+**1 alerta(s)** (corrija antes de mostrar):
 
+- C6.3 "e uns risquinhos de prata,": pede "prata" e a tela mostra só 57% do tempo
 
 161 aviso(s) (confira no quadro):
 
-- p02 (2.4 s): herói cortado pela borda
-- p02 (2.4 s): herói fora da janela (entre 12% e 60% da altura)
-- p03 (4.7 s): herói cortado pela borda
-- p08 (12.6 s): herói cortado pela borda
-- p10 (16.8 s): herói cortado pela borda
-- p12 (21.0 s): herói cortado pela borda
-- p15 (34.5 s): herói cortado pela borda
-- p19 (50.3 s): herói cortado pela borda
-- p21 (54.3 s): herói cortado pela borda
-- p21 (54.3 s): herói fora da janela (entre 12% e 60% da altura)
-- p25 (63.3 s): herói cortado pela borda
-- p28 (69.3 s): herói cortado pela borda
-- p29 (71.8 s): herói cortado pela borda
-- p30 (75.1 s): herói cortado pela borda
-- p31 (78.7 s): herói cortado pela borda
-- p32 (80.0 s): herói cortado pela borda
-- p33 (85.2 s): herói cortado pela borda
-- p35 (90.3 s): herói cortado pela borda
-- p41 (108.3 s): herói cortado pela borda
-- p42 (112.1 s): herói cortado pela borda
-- p49 (137.5 s): herói cortado pela borda
-- p50 (142.6 s): herói cortado pela borda
-- p52 (147.8 s): herói cortado pela borda
-- p52 (147.8 s): herói fora da janela (entre 12% e 60% da altura)
-- p54 (156.2 s): herói cortado pela borda
-- p59 (177.8 s): herói cortado pela borda
-- p64 (193.3 s): herói cortado pela borda
-- p68 (207.2 s): herói cortado pela borda
-- p73 (228.3 s): herói cortado pela borda
-- p74 (233.1 s): herói cortado pela borda
-- p75 (237.3 s): herói cortado pela borda
-- p84 (257.3 s): herói cortado pela borda
-- p86 (264.9 s): herói cortado pela borda
-- p96 (293.2 s): herói cortado pela borda
-- p99 (301.3 s): herói cortado pela borda
-- p102 (310.2 s): herói cortado pela borda
-- p104 (316.1 s): herói cortado pela borda
-- p104 (316.1 s): herói maior que a largura (afaste a câmera ou use "macro": true)
+- p02 (3.6 s): herói cortado pela borda
+- p02 (3.6 s): herói fora da janela (entre 12% e 60% da altura)
+- p03 (7.3 s): herói cortado pela borda
+- p08 (18.3 s): herói cortado pela borda
+- p10 (23.4 s): herói cortado pela borda
+- p12 (28.8 s): herói cortado pela borda
+- p15 (46.8 s): herói cortado pela borda
+- p19 (68.6 s): herói cortado pela borda
+- p21 (73.6 s): herói cortado pela borda
+- p21 (73.6 s): herói fora da janela (entre 12% e 60% da altura)
+- p25 (84.9 s): herói cortado pela borda
+- p28 (92.3 s): herói cortado pela borda
+- p29 (94.7 s): herói cortado pela borda
+- p30 (98.4 s): herói cortado pela borda
+- p31 (101.6 s): herói cortado pela borda
+- p32 (103.9 s): herói cortado pela borda
+- p33 (109.5 s): herói cortado pela borda
+- p35 (115.9 s): herói cortado pela borda
+- p41 (136.5 s): herói cortado pela borda
+- p42 (141.0 s): herói cortado pela borda
+- p49 (172.2 s): herói cortado pela borda
+- p50 (179.0 s): herói cortado pela borda
+- p52 (185.8 s): herói cortado pela borda
+- p52 (185.8 s): herói fora da janela (entre 12% e 60% da altura)
+- p54 (199.3 s): herói cortado pela borda
+- p59 (228.3 s): herói cortado pela borda
+- p64 (249.2 s): herói cortado pela borda
+- p68 (267.2 s): herói cortado pela borda
+- p73 (294.6 s): herói cortado pela borda
+- p74 (300.6 s): herói cortado pela borda
+- p75 (306.6 s): herói cortado pela borda
+- p84 (333.5 s): herói cortado pela borda
+- p86 (343.1 s): herói cortado pela borda
+- p96 (382.6 s): herói cortado pela borda
+- p99 (393.8 s): herói cortado pela borda
+- p102 (404.5 s): herói cortado pela borda
+- p104 (412.3 s): herói cortado pela borda
+- p104 (412.3 s): herói maior que a largura (afaste a câmera ou use "macro": true)
 - p06: a tela quase não muda em relação ao p05 (diferença 11.9%, 20% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p07: a tela quase não muda em relação ao p06 (diferença 17.9%, 30% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p15: a tela quase não muda em relação ao p14 (diferença 13.3%, 23% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p17: a tela quase não muda em relação ao p16 (diferença 13.3%, 24% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p25: a tela quase não muda em relação ao p24 (diferença 12.6%, 28% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p27: a tela quase não muda em relação ao p26 (diferença 16.3%, 29% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p29: a tela quase não muda em relação ao p28 (diferença 17.6%, 28% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p33: a tela quase não muda em relação ao p32 (diferença 12.3%, 21% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p44: a tela quase não muda em relação ao p43 (diferença 10.3%, 21% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p45: a tela quase não muda em relação ao p44 (diferença 9.7%, 19% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p49: a tela quase não muda em relação ao p48 (diferença 14.6%, 26% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p54: a tela quase não muda em relação ao p53 (diferença 17.0%, 30% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p65: a tela quase não muda em relação ao p64 (diferença 15.4%, 26% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p07: a tela quase não muda em relação ao p06 (diferença 18.0%, 30% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p15: a tela quase não muda em relação ao p14 (diferença 13.0%, 23% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p17: a tela quase não muda em relação ao p16 (diferença 13.6%, 25% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p25: a tela quase não muda em relação ao p24 (diferença 12.4%, 28% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p27: a tela quase não muda em relação ao p26 (diferença 16.1%, 29% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p29: a tela quase não muda em relação ao p28 (diferença 17.7%, 29% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p33: a tela quase não muda em relação ao p32 (diferença 12.0%, 20% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p44: a tela quase não muda em relação ao p43 (diferença 10.2%, 20% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p45: a tela quase não muda em relação ao p44 (diferença 9.9%, 20% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p49: a tela quase não muda em relação ao p48 (diferença 14.7%, 27% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p54: a tela quase não muda em relação ao p53 (diferença 16.9%, 30% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p65: a tela quase não muda em relação ao p64 (diferença 15.5%, 26% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
 - p66: a tela quase não muda em relação ao p65 (diferença 16.1%, 27% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p67: a tela quase não muda em relação ao p66 (diferença 17.9%, 30% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p69: a tela quase não muda em relação ao p68 (diferença 11.5%, 28% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p74: a tela quase não muda em relação ao p73 (diferença 12.9%, 27% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p99: a tela quase não muda em relação ao p98 (diferença 14.9%, 24% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p01: a faixa da legenda fica clara por 2.2 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p03: a faixa da legenda fica clara por 1.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p04: a faixa da legenda fica clara por 1.1 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p05: a faixa da legenda fica clara por 2.9 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p06: a faixa da legenda fica clara por 1.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p07: a faixa da legenda fica clara por 0.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p67: a tela quase não muda em relação ao p66 (diferença 17.0%, 28% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p69: a tela quase não muda em relação ao p68 (diferença 11.6%, 28% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p74: a tela quase não muda em relação ao p73 (diferença 12.8%, 27% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p99: a tela quase não muda em relação ao p98 (diferença 15.4%, 25% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p01: a faixa da legenda fica clara por 3.1 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p03: a faixa da legenda fica clara por 2.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p04: a faixa da legenda fica clara por 1.2 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p05: a faixa da legenda fica clara por 3.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p06: a faixa da legenda fica clara por 1.4 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p07: a faixa da legenda fica clara por 1.0 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
 - p08: a faixa da legenda fica clara por 1.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p09: a faixa da legenda fica clara por 2.4 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p10: a faixa da legenda fica clara por 1.7 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p11: a faixa da legenda fica clara por 1.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p12: a faixa da legenda fica clara por 4.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p13: a faixa da legenda fica clara por 3.4 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p14: a faixa da legenda fica clara por 5.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p15: a faixa da legenda fica clara por 3.2 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p16: a faixa da legenda fica clara por 5.0 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p17: a faixa da legenda fica clara por 4.2 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p18: a faixa da legenda fica clara por 2.9 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p19: a faixa da legenda fica clara por 1.5 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p20: a faixa da legenda fica clara por 2.5 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p21: a faixa da legenda fica clara por 1.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p22: a faixa da legenda fica clara por 1.6 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p23: a faixa da legenda fica clara por 3.2 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p24: a faixa da legenda fica clara por 3.0 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p25: a faixa da legenda fica clara por 1.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p09: a faixa da legenda fica clara por 2.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p10: a faixa da legenda fica clara por 2.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p11: a faixa da legenda fica clara por 2.1 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p12: a faixa da legenda fica clara por 5.0 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p13: a faixa da legenda fica clara por 4.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p14: a faixa da legenda fica clara por 7.2 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p15: a faixa da legenda fica clara por 4.0 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p16: a faixa da legenda fica clara por 6.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p17: a faixa da legenda fica clara por 4.9 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p18: a faixa da legenda fica clara por 3.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p19: a faixa da legenda fica clara por 1.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p20: a faixa da legenda fica clara por 2.9 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p21: a faixa da legenda fica clara por 1.7 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p22: a faixa da legenda fica clara por 1.7 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p23: a faixa da legenda fica clara por 3.4 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p24: a faixa da legenda fica clara por 3.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p25: a faixa da legenda fica clara por 2.4 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
 - p26: a faixa da legenda fica clara por 1.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p27: a faixa da legenda fica clara por 2.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p28: a faixa da legenda fica clara por 2.5 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p29: a faixa da legenda fica clara por 3.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p30: a faixa da legenda fica clara por 3.6 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p31: a faixa da legenda fica clara por 1.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p32: a faixa da legenda fica clara por 4.5 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p33: a faixa da legenda fica clara por 3.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p34: a faixa da legenda fica clara por 1.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p35: a faixa da legenda fica clara por 2.6 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p36: a faixa da legenda fica clara por 1.6 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p37: a faixa da legenda fica clara por 1.4 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p38: a faixa da legenda fica clara por 5.1 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p39: a faixa da legenda fica clara por 3.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p40: a faixa da legenda fica clara por 4.0 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p41: a faixa da legenda fica clara por 3.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p42: a faixa da legenda fica clara por 3.9 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p43: a faixa da legenda fica clara por 3.0 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p44: a faixa da legenda fica clara por 4.9 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p45: a faixa da legenda fica clara por 5.4 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p46: a faixa da legenda fica clara por 2.0 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p47: a faixa da legenda fica clara por 3.1 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p48: a faixa da legenda fica clara por 2.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p49: a faixa da legenda fica clara por 5.1 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p50: a faixa da legenda fica clara por 1.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p51: a faixa da legenda fica clara por 3.4 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p52: a faixa da legenda fica clara por 2.9 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p53: a faixa da legenda fica clara por 5.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p54: a faixa da legenda fica clara por 1.7 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p55: a faixa da legenda fica clara por 4.2 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p56: a faixa da legenda fica clara por 4.2 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p57: a faixa da legenda fica clara por 6.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p58: a faixa da legenda fica clara por 4.7 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p59: a faixa da legenda fica clara por 2.4 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p60: a faixa da legenda fica clara por 2.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p61: a faixa da legenda fica clara por 4.6 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p62: a faixa da legenda fica clara por 2.1 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p63: a faixa da legenda fica clara por 3.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p64: a faixa da legenda fica clara por 3.0 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p65: a faixa da legenda fica clara por 1.7 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p66: a faixa da legenda fica clara por 4.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p67: a faixa da legenda fica clara por 4.2 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p68: a faixa da legenda fica clara por 3.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p69: a faixa da legenda fica clara por 5.1 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p70: a faixa da legenda fica clara por 6.0 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p71: a faixa da legenda fica clara por 3.6 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p72: a faixa da legenda fica clara por 2.6 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p73: a faixa da legenda fica clara por 4.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p74: a faixa da legenda fica clara por 3.5 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p75: a faixa da legenda fica clara por 2.7 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p76: a faixa da legenda fica clara por 2.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p77: a faixa da legenda fica clara por 1.5 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p78: a faixa da legenda fica clara por 1.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p27: a faixa da legenda fica clara por 2.7 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p28: a faixa da legenda fica clara por 2.2 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p29: a faixa da legenda fica clara por 3.4 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p30: a faixa da legenda fica clara por 2.9 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p31: a faixa da legenda fica clara por 2.0 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p32: a faixa da legenda fica clara por 4.7 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p33: a faixa da legenda fica clara por 4.1 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p34: a faixa da legenda fica clara por 1.5 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p35: a faixa da legenda fica clara por 2.7 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p36: a faixa da legenda fica clara por 2.1 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p37: a faixa da legenda fica clara por 1.5 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p38: a faixa da legenda fica clara por 4.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p39: a faixa da legenda fica clara por 3.6 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p40: a faixa da legenda fica clara por 3.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p41: a faixa da legenda fica clara por 4.2 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p42: a faixa da legenda fica clara por 4.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p43: a faixa da legenda fica clara por 3.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p44: a faixa da legenda fica clara por 5.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p45: a faixa da legenda fica clara por 5.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p46: a faixa da legenda fica clara por 2.2 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p47: a faixa da legenda fica clara por 3.9 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p48: a faixa da legenda fica clara por 2.7 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p49: a faixa da legenda fica clara por 6.4 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p50: a faixa da legenda fica clara por 2.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p51: a faixa da legenda fica clara por 4.1 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p52: a faixa da legenda fica clara por 3.7 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p53: a faixa da legenda fica clara por 7.7 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p54: a faixa da legenda fica clara por 2.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p55: a faixa da legenda fica clara por 5.0 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p56: a faixa da legenda fica clara por 4.9 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p57: a faixa da legenda fica clara por 7.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p58: a faixa da legenda fica clara por 6.5 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p59: a faixa da legenda fica clara por 2.5 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p60: a faixa da legenda fica clara por 3.7 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p61: a faixa da legenda fica clara por 5.6 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p62: a faixa da legenda fica clara por 2.5 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p63: a faixa da legenda fica clara por 4.6 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p64: a faixa da legenda fica clara por 3.1 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p65: a faixa da legenda fica clara por 2.2 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p66: a faixa da legenda fica clara por 5.4 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p67: a faixa da legenda fica clara por 5.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p68: a faixa da legenda fica clara por 4.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p69: a faixa da legenda fica clara por 6.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p70: a faixa da legenda fica clara por 7.0 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p71: a faixa da legenda fica clara por 4.1 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p72: a faixa da legenda fica clara por 2.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p73: a faixa da legenda fica clara por 5.7 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p74: a faixa da legenda fica clara por 4.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p75: a faixa da legenda fica clara por 3.4 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p76: a faixa da legenda fica clara por 3.1 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p77: a faixa da legenda fica clara por 1.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p78: a faixa da legenda fica clara por 1.5 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
 - p79: a faixa da legenda fica clara por 3.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p80: a faixa da legenda fica clara por 1.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p81: a faixa da legenda fica clara por 1.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p82: a faixa da legenda fica clara por 3.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p83: a faixa da legenda fica clara por 1.9 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p84: a faixa da legenda fica clara por 2.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p85: a faixa da legenda fica clara por 4.6 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p86: a faixa da legenda fica clara por 1.9 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p87: a faixa da legenda fica clara por 2.4 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p88: a faixa da legenda fica clara por 2.6 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p89: a faixa da legenda fica clara por 0.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p90: a faixa da legenda fica clara por 1.5 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p91: a faixa da legenda fica clara por 3.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p92: a faixa da legenda fica clara por 2.6 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p93: a faixa da legenda fica clara por 1.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p94: a faixa da legenda fica clara por 6.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p95: a faixa da legenda fica clara por 3.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p96: a faixa da legenda fica clara por 2.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p97: a faixa da legenda fica clara por 3.0 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p98: a faixa da legenda fica clara por 1.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p99: a faixa da legenda fica clara por 1.4 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p100: a faixa da legenda fica clara por 3.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p101: a faixa da legenda fica clara por 3.7 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p102: a faixa da legenda fica clara por 3.4 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p103: a faixa da legenda fica clara por 2.5 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p104: a faixa da legenda fica clara por 1.9 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- p105: a faixa da legenda fica clara por 1.7 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- composição: B:texto sobre o heroi em 60.4 s
+- p80: a faixa da legenda fica clara por 2.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p81: a faixa da legenda fica clara por 1.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p82: a faixa da legenda fica clara por 3.9 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p83: a faixa da legenda fica clara por 2.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p84: a faixa da legenda fica clara por 2.7 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p85: a faixa da legenda fica clara por 5.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p86: a faixa da legenda fica clara por 2.9 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p87: a faixa da legenda fica clara por 2.9 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p88: a faixa da legenda fica clara por 2.9 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p89: a faixa da legenda fica clara por 0.6 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p90: a faixa da legenda fica clara por 2.1 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p91: a faixa da legenda fica clara por 3.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p92: a faixa da legenda fica clara por 3.2 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p93: a faixa da legenda fica clara por 2.6 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p94: a faixa da legenda fica clara por 9.4 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p95: a faixa da legenda fica clara por 4.5 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p96: a faixa da legenda fica clara por 3.5 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p97: a faixa da legenda fica clara por 3.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p98: a faixa da legenda fica clara por 2.2 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p99: a faixa da legenda fica clara por 1.5 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p100: a faixa da legenda fica clara por 4.2 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p101: a faixa da legenda fica clara por 4.1 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p102: a faixa da legenda fica clara por 3.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p103: a faixa da legenda fica clara por 3.1 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p104: a faixa da legenda fica clara por 2.2 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- p105: a faixa da legenda fica clara por 1.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
+- composição: B:texto sobre o heroi em 74.6 s
 
 Folha de contato (1 quadro por segundo): `saida/folha.jpg`
