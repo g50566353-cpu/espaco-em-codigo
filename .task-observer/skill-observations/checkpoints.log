@@ -345,3 +345,5 @@
 2026-12-27 14:46 [espaco-em-codigo] checkpoint (voz do vídeo de energia solar, pedido do vídeo com voz): none logged; no audio had arrived and the flow is empty, so the choice of another voice was put to the user; no user corrections
 2026-12-27 14:55 loaded task-observer — 5 open observations
 2026-12-27 14:55 [bruto] session-start scan: files=38 parsed=38 principles=0
+2026-12-27 15:30 loaded task-observer — 5 open observations
+2026-12-27 15:30 [capitulos] session-start scan: files=39 parsed=39 principles=0

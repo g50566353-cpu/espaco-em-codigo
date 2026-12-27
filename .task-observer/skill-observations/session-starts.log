@@ -163,3 +163,5 @@
 2026-12-27 13:23:06 [espaco-em-codigo] session start 4-5: activation=ok (CLAUDE.md block v3.13.0) concurrency=ok; ran late after compaction, not in the first batch (renders and a commit came before)
 2026-12-27 14:55 [bruto] session start: 1 storage=ok 2 scan=files 38 parsed 38 3 review=last never, marker absent 6 staged=none 7 log=38 entries; 4-5 appended by the session
 2026-12-27 14:55:57 [espaco-em-codigo] session start 4-5: activation=ok (CLAUDE.md block v3.13.0) concurrency=ok
+2026-12-27 15:30 [capitulos] session start: 1 storage=ok 2 scan=files 39 parsed 39 3 review=last never, marker absent 6 staged=none 7 log=39 entries; 4-5 appended by the session
+2026-12-27 15:30 [espaco-em-codigo] session start 4-5: activation=ok (CLAUDE.md block v3.13.0) concurrency=ok

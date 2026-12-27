@@ -221,6 +221,20 @@ Corrija pelo relatório, não pelo olho: mude o plano.json e rode o rascunho de 
 
 O `CONFERENCIA.md` cobra só A e B. C e D ele mede pelo herói, como aviso. Num plano largo sem herói, o D do log não vale.
 
+## Nada pisca e nada atravessa (duas conferências antes do render inteiro)
+
+A conferência acima não vê superfície piscando nem objeto dentro de objeto. Rode as duas ferramentas abaixo e corrija antes de renderizar:
+
+```
+node estudio/espaco/ferramentas/piscar.mjs <nome> --passo 1 --juntos 4
+node estudio/espaco/ferramentas/atravessar.mjs <nome> --passo 1 --juntos 4
+```
+
+- **`piscar.mjs`** desenha cada instante duas vezes, mudando só o plano de perto da câmera, e conta os pixels que mudam: são duas faces no mesmo lugar brigando pela frente. O que passar do limite sai pintado de vermelho em `saida/piscar/`. Afaste uma face da outra. O motor já ajusta o plano de perto à distância da câmera.
+- **`atravessar.mjs`** mede quanto cada peça entra em outra. A lista `MEXENDO` é a que mais importa: uma peça entra na outra durante o vídeo. Na lista `PARADO` também aparece encaixe de propósito (fio na tomada). Confira no quadro.
+- No `extra.js`, ponha `grupo.userData.corpo = 'nome'` em cada personagem, `malha.userData.encaixe = true` no que entra de propósito e `scene.userData.palcos = [grupos]` com os grupos que juntam montagens separadas.
+- A ferramenta não vê gotas e grades instanciadas, vidro, nem sobreposição só na tela (uma moeda na frente do poste). Isso continua sendo visto a olho.
+
 ## extra.js (para quem precisa de um efeito novo)
 
 No plano, `"extra": "extra.js"`. O arquivo exporta `montar(ctx)`, que recebe `{ THREE, scene, camera, W, H, OBJ, tempo, posDe, registrar, PLANO, ST }` e devolve `{ desenhar(t, { plano, camera }) }`.

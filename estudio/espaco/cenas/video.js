@@ -327,7 +327,9 @@ export function montar({ scene, camera, ui, comp, W, H }) {
     camera.position.copy(C);
     const rl = THREE.MathUtils.degToRad(lerp(a.roll, b.roll, e)) + ST.camera.roll * Math.sin(t * 0.4 + 1.3);
     camera.up.set(Math.sin(rl), Math.cos(rl), 0);
-    camera.fov = fovDeMm(mm, vertical); camera.near = 0.01; camera.far = 3000;
+    camera.fov = fovDeMm(mm, vertical); camera.far = 3000;
+    // o plano de perto acompanha a distância da câmera: preso em 1 cm, faltava precisão de profundidade ao longe e as superfícies vizinhas (vidro e janela, célula e painel) piscavam
+    camera.near = Math.max(0.01, C.distanceTo(alvo) * 0.05) * (window.__perto || 1);
     const cx = (s.compo || {}).x ?? 0.46, cy = (s.compo || {}).y ?? 0.37; // herói acima da faixa da legenda (58% a 68%) e longe dos botões da direita
     camera.clearViewOffset(); camera.setViewOffset(W, H, (0.5 - cx) * W, (0.5 - cy) * H, W, H); camera.updateProjectionMatrix();
     camera.lookAt(alvoV.copy(alvo)); camera.updateMatrixWorld();
@@ -462,6 +464,7 @@ export function montar({ scene, camera, ui, comp, W, H }) {
     return { flash, flashAlvo, flashCor };
   }
 
+  window.__mundo = { THREE, scene, camera };   // para as ferramentas que conferem a cena (atravessar.mjs)
   return {
     duracao: DUR, aposRender,
     desenhar(t) {

@@ -577,6 +577,7 @@ use_evidence:
   - 2026-12-23 used — sixth occurrence on an open-world game, test edits, a commit and a review came before the scan
   - 2026-12-25 used — recurred twice in one day on the open-world game sea update, several patches, tests and screenshots came before the scan
   - 2026-12-27 used — recurred on the long solar video after two compactions, script, renders and a commit came before the scan
+  - 2026-12-27 used — again on the long solar video, four transcript page reads came before the scan
 escalated:
 ---
 # 0027-steering-zero-distance-nan.md
@@ -828,6 +829,27 @@ resolved:
 resolution:
 reference: "estudio/espaco/ferramentas/render_pedacos.mjs"
 commands_verified: "`grep -n '1080×1920' .claude/skills/video-espaco/SKILL.md` gives lines 58 and 142, `grep -n 'Passou de 60' .claude/skills/video-espaco/SKILL.md` gives line 93"
+next_actor: review
+use_evidence:
+escalated:
+---
+# 0039-mixer-ignores-voice-level.md
+id: 39
+title: "The mixer keeps the music bed at a fixed level and never measures the voice, so a quieter narrator left the background only 5 dB under the speech in every pause"
+status: open
+type: open-source
+skill: [video-espaco]
+proposes_skill: []
+target_file: []
+siblings_checked: "none — no family registry (skill-observations/skill-families.md absent) and no other installed skill mixes audio with this engine"
+area: "final voice and mixing (estudio/espaco/ferramentas/mixar.mjs)"
+date: 2026-12-27
+session_context: "Swapping the usual narrator for another voice in a seven-minute horizontal explainer"
+parked_until:
+resolved:
+resolution:
+reference: "estudio/espaco/projetos/energia_solar_casa/voz_lotus/cortar.py"
+commands_verified: "`ffmpeg -i <voice> -af ebur128 -f null -` gives -24 LUFS for the new voice and -17.6 to -19.4 for three lines of the usual one; pause level in the mix went from about -18 dB to a median of -25.8 dB after raising the voice"
 next_actor: review
 use_evidence:
 escalated:

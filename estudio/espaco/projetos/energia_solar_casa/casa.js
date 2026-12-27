@@ -5,8 +5,8 @@ const PI = Math.PI;
 // medidas que os capítulos usam (câmera, fios e registros)
 export const CASA = {
   X0: -6.5, X1: 6.5, FUNDO: -3.6, PISO: 0.15, TETO: 3.3, DIV: 2.2,
-  LAMP: [-2.9, 2.45, -1.7], INT: [0.95, 1.4, -3.5], QUADRO: [3.0, 2.05, -3.45], INV: [4.35, 2.15, -3.4], BAT: [4.35, 0.8, -3.35], CAIXA: [5.75, 2.2, -3.45],
-  TEL: [0, 4.275, -0.55], TETA: 0.849, POSTE: [10.2, 5.4, 0.6],
+  LAMP: [-2.9, 2.45, -1.7], INT: [0.86, 1.4, -3.5], QUADRO: [3.0, 2.05, -3.45], INV: [4.35, 2.15, -3.4], BAT: [4.35, 0.8, -3.35], CAIXA: [5.75, 2.2, -3.4],
+  TEL: [0, 4.275, -0.55], TETA: 0.849, POSTE: [9.36, 6.86, -3.6],
 };
 export const COR = { cc: '#FFC22E', ca: '#29D3FF', ion: '#3CF08A' };
 
@@ -19,7 +19,7 @@ export function criarFio(k, pai, pontos, cor, raio = 0.045, passo = 0.42) {
   const L = curva.getLength(), seg = Math.max(24, Math.round(L * 14)), RAD = 8;
   malha(new THREE.TubeGeometry(curva, seg, raio, RAD), mat('#2B3566', { roughness: 0.5 }), pai);
   const luz = malha(new THREE.TubeGeometry(curva, seg, raio * 1.28, RAD), basico(cor), pai), total = luz.geometry.index.count, n = Math.max(2, Math.floor(L / passo)), bol = [], mb = basico('#FFFFFF');
-  for (let i = 0; i < n; i++) bol.push(malha(new THREE.SphereGeometry(raio * 2.1, 12, 9), mb, pai));
+  for (let i = 0; i < n; i++) { const b = malha(new THREE.SphereGeometry(raio * 2.1, 12, 9), mb, pai); b.userData.encaixe = true; bol.push(b); }
   return { L, ponto: (u) => curva.getPointAt(Math.min(1, Math.max(0, u))), luz, cor,
     set(u, t = 0, sentido = 1, vel = 1.6) { luz.visible = u > 0.002; luz.geometry.setDrawRange(0, Math.floor(total * Math.min(1, u) / 3 / (RAD * 2)) * 3 * RAD * 2); const fase = sentido === 0 ? 0.5 + 0.32 * Math.sin(t * 7) : (((t * vel * sentido) / (L / n)) % 1 + 1) % 1; bol.forEach((b, i) => { const v = (i + fase) / n; b.visible = u > 0.002 && v <= u; if (b.visible) b.position.copy(curva.getPointAt(Math.min(1, v))); }); } };
 }
@@ -91,17 +91,18 @@ export function criarCasa(k, pai) {
 }
 
 // ---------- os caminhos da energia dentro da casa ----------
+// O cabo do telhado dá a volta por fora do beiral e desce na frente do cano da rua: nenhum fio fura telha, parede ou outro fio.
 export function criarFios(k, pai) {
   const { INV: I, BAT: B, QUADRO: Q, CAIXA: C, INT: N, LAMP: L, POSTE: P } = CASA, z = -3.53, T = 3.18;
   return {
-    desce: criarFio(k, pai, [[5.3, 4.36, -0.5], [5.8, 4.36, -0.5], [5.8, 3.62, 0.36], [5.8, 3.4, 0.52], [5.75, 3.2, 0.42], [5.75, 3.2, z + 0.1], [5.75, C[1] + 0.3, z]], COR.cc, 0.05),
+    desce: criarFio(k, pai, [[5.3, 4.42, -0.5], [5.8, 4.42, -0.5], [5.8, 3.53, 0.5], [5.8, 3.3, 0.74], [5.8, 3.08, 0.68], [5.75, 3.08, 0.42], [5.75, 3.08, z + 0.16], [5.75, C[1] + 0.3, z + 0.16]], COR.cc, 0.05),
     entra: criarFio(k, pai, [[C[0], C[1] - 0.3, z], [C[0], 1.62, z], [I[0] + 0.3, 1.62, z], [I[0] + 0.3, I[1] - 0.3, z]], COR.cc, 0.05),
     bat: criarFio(k, pai, [[I[0], I[1] - 0.4, z + 0.12], [I[0], B[1] + 0.55, z + 0.12]], COR.cc, 0.05, 0.16),
     quadro: criarFio(k, pai, [[I[0] - 0.45, I[1], z], [Q[0] + 0.3, Q[1], z]], COR.ca, 0.05, 0.3),
-    sobe: criarFio(k, pai, [[Q[0], Q[1] + 0.42, z], [Q[0], T, z], [N[0], T, z], [N[0], N[1] + 0.22, z]], COR.ca, 0.05),
-    lamp: criarFio(k, pai, [[N[0] - 0.09, N[1] + 0.22, z + 0.02], [N[0] - 0.09 - 0.2, 2.0, z], [N[0] - 0.29, T, z], [L[0], T, z], [L[0], T, L[2]], [L[0], L[1] + 0.3, L[2]]], COR.ca, 0.05),
+    sobe: criarFio(k, pai, [[Q[0], Q[1] + 0.42, z], [Q[0], T, z], [N[0] + 0.11, T, z], [N[0] + 0.11, N[1] + 0.22, z]], COR.ca, 0.05),
+    lamp: criarFio(k, pai, [[N[0] - 0.11, N[1] + 0.22, z], [N[0] - 0.11, T, z], [L[0], T, z], [L[0], T, L[2]], [L[0], L[1] + 0.3, L[2]]], COR.ca, 0.05),
     tv: criarFio(k, pai, [[Q[0] - 0.33, Q[1] - 0.25, z], [2.32, Q[1] - 0.25, z], [2.32, 0.42, z], [-0.55, 0.42, z], [-0.55, 0.9, z]], COR.ca, 0.05),
-    rua: criarFio(k, pai, [[I[0], I[1] + 0.45, z], [I[0], 3.1, z], [6.45, 3.1, z], [6.75, 3.1, z], [6.75, 4.2, -2.2], P], COR.ca, 0.05),
+    rua: criarFio(k, pai, [[I[0], I[1] + 0.45, z], [I[0], 3.1, z], [7.05, 3.1, z], P], COR.ca, 0.05),
   };
 }
 
