@@ -1,0 +1,1116 @@
+{
+ "titulo": "E se você respirasse debaixo d'água?",
+ "estilo": "vivo",
+ "poeira": false,
+ "cauda": 1.7,
+ "extra": "extra.js",
+ "objetos": {},
+ "planos": [
+  {
+   "de": "inicio",
+   "novo": "ele nadando e respirando",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.95,
+      0.7
+     ],
+     "az": -8,
+     "el": 2,
+     "dist": 4.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.95,
+      0.7
+     ],
+     "az": 2,
+     "el": 2,
+     "dist": 5.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "A2",
+   "novo": "a casa no fundo do mar",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.95,
+      0.7
+     ],
+     "az": 2,
+     "el": 2,
+     "dist": 5.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.2,
+      -0.6
+     ],
+     "az": 4,
+     "el": 4,
+     "dist": 9.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "A2.3",
+   "novo": "a baleia na janela",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.2,
+      -0.6
+     ],
+     "az": 4,
+     "el": 4,
+     "dist": 9.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.3,
+      -1.4
+     ],
+     "az": -3,
+     "el": 3,
+     "dist": 8.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "baleia"
+  },
+  {
+   "de": "A3",
+   "novo": "o rosto preocupado",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.3,
+      -1.4
+     ],
+     "az": -3,
+     "el": 3,
+     "dist": 8.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.35,
+      0.7
+     ],
+     "az": 3,
+     "el": 3,
+     "dist": 4.8,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "B1",
+   "novo": "o calor escapa",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      9,
+      1.4,
+      0
+     ],
+     "az": -8,
+     "el": 4,
+     "dist": 7.9,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      9,
+      1.45,
+      0
+     ],
+     "az": -2,
+     "el": 4,
+     "dist": 7.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "B1.4",
+   "novo": "na bolha de ar, quase nada",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      9,
+      1.45,
+      0
+     ],
+     "az": -2,
+     "el": 4,
+     "dist": 7.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      9.08,
+      1.4,
+      0
+     ],
+     "az": 5,
+     "el": 4,
+     "dist": 7.3,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "bolha"
+  },
+  {
+   "de": "B2",
+   "novo": "ele treme, azul de frio",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      9.08,
+      1.4,
+      0
+     ],
+     "az": 5,
+     "el": 4,
+     "dist": 7.3,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      8.05,
+      1.35,
+      0
+     ],
+     "az": 0,
+     "el": 3,
+     "dist": 4.6,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "C1",
+   "novo": "o dedo ralado",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      18.2,
+      1.6,
+      0
+     ],
+     "az": 8,
+     "el": 2,
+     "dist": 4.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      18.25,
+      1.75,
+      0
+     ],
+     "az": 2,
+     "el": 2,
+     "dist": 3.9,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "dedo"
+  },
+  {
+   "de": "C1:verde",
+   "novo": "sangue verde",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      18.25,
+      1.75,
+      0
+     ],
+     "az": 2,
+     "el": 2,
+     "dist": 3.9,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      18.35,
+      1.9,
+      0
+     ],
+     "az": -2,
+     "el": 1,
+     "dist": 3.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "dedo"
+  },
+  {
+   "de": "C2",
+   "novo": "as cores descem",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      18.35,
+      5.2,
+      -0.6
+     ],
+     "az": 2,
+     "el": 1,
+     "dist": 12.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      18.35,
+      4.3,
+      -0.6
+     ],
+     "az": -3,
+     "el": 2,
+     "dist": 12.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "cores"
+  },
+  {
+   "de": "C2.3",
+   "novo": "só o azul chega embaixo",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      18.35,
+      4.3,
+      -0.6
+     ],
+     "az": -3,
+     "el": 2,
+     "dist": 12.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      18.4,
+      3.4,
+      -0.6
+     ],
+     "az": -6,
+     "el": 3,
+     "dist": 10.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "cores"
+  },
+  {
+   "de": "D1",
+   "novo": "alguém chama",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      27.15,
+      1.4,
+      0
+     ],
+     "az": 9,
+     "el": 3,
+     "dist": 7.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      27.1,
+      1.45,
+      0
+     ],
+     "az": 3,
+     "el": 3,
+     "dist": 6.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "D2",
+   "novo": "o som corre",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      27.1,
+      1.45,
+      0
+     ],
+     "az": 3,
+     "el": 3,
+     "dist": 6.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      27.1,
+      1.5,
+      0
+     ],
+     "az": -4,
+     "el": 3,
+     "dist": 6.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "som"
+  },
+  {
+   "de": "D2.4",
+   "novo": "os dois ouvidos ao mesmo tempo",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      27.1,
+      1.5,
+      0
+     ],
+     "az": -4,
+     "el": 3,
+     "dist": 6.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      26.25,
+      1.4,
+      0
+     ],
+     "az": -2,
+     "el": 2,
+     "dist": 3.7,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "E1",
+   "novo": "água por todo lado",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      35.6,
+      1.4,
+      0
+     ],
+     "az": -8,
+     "el": 4,
+     "dist": 6.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      35.7,
+      1.4,
+      0
+     ],
+     "az": 0,
+     "el": 3,
+     "dist": 5.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "E1.2",
+   "novo": "o copo salgado",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      35.7,
+      1.4,
+      0
+     ],
+     "az": 0,
+     "el": 3,
+     "dist": 5.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      36.0,
+      1.3,
+      0
+     ],
+     "az": 3,
+     "el": 5,
+     "dist": 6.9,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "copo"
+  },
+  {
+   "de": "E2.2",
+   "novo": "ele murcha",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      36.0,
+      1.3,
+      0
+     ],
+     "az": 3,
+     "el": 5,
+     "dist": 6.9,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      35.65,
+      1.3,
+      0
+     ],
+     "az": -2,
+     "el": 3,
+     "dist": 5.7,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "E3",
+   "novo": "o peixe chega",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      45.3,
+      1.8,
+      0
+     ],
+     "az": 6,
+     "el": 3,
+     "dist": 6.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      45.05,
+      1.8,
+      0
+     ],
+     "az": 0,
+     "el": 3,
+     "dist": 5.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "peixe"
+  },
+  {
+   "de": "E3.2",
+   "novo": "o sal sai pela guelra",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      45.05,
+      1.8,
+      0
+     ],
+     "az": 0,
+     "el": 3,
+     "dist": 5.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      45.0,
+      1.85,
+      0.2
+     ],
+     "az": -6,
+     "el": 3,
+     "dist": 4.8,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "sal"
+  },
+  {
+   "de": "F1",
+   "novo": "o mergulhador Bajau",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      54.4,
+      8.6,
+      -0.4
+     ],
+     "az": 4,
+     "el": -10,
+     "dist": 8.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      54.1,
+      7.4,
+      -0.4
+     ],
+     "az": -4,
+     "el": -6,
+     "dist": 8.2,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "bajau"
+  },
+  {
+   "de": "F1.4",
+   "novo": "o barco lá em cima",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      54.1,
+      7.4,
+      -0.4
+     ],
+     "az": -4,
+     "el": -6,
+     "dist": 8.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      54.2,
+      8.0,
+      -0.8
+     ],
+     "az": 2,
+     "el": -12,
+     "dist": 10.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "bajau"
+  },
+  {
+   "de": "F2",
+   "novo": "dois baços",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      63,
+      1.9,
+      0
+     ],
+     "az": -5,
+     "el": 4,
+     "dist": 7.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      63,
+      1.85,
+      0
+     ],
+     "az": 3,
+     "el": 4,
+     "dist": 7.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "baco"
+  },
+  {
+   "de": "F2.3",
+   "novo": "o tanque extra enche",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      63,
+      1.85,
+      0
+     ],
+     "az": 3,
+     "el": 4,
+     "dist": 7.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      63.2,
+      1.7,
+      0
+     ],
+     "az": -4,
+     "el": 5,
+     "dist": 6.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "baco"
+  },
+  {
+   "de": "Q1",
+   "novo": "de volta à sala",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.9,
+      0
+     ],
+     "az": 5,
+     "el": 3,
+     "dist": 7.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.7,
+      0.2
+     ],
+     "az": -3,
+     "el": 3,
+     "dist": 6.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "Q1.3",
+   "novo": "ele acena",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.7,
+      0.2
+     ],
+     "az": -3,
+     "el": 3,
+     "dist": 6.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.6,
+      0.4
+     ],
+     "az": 5,
+     "el": 3,
+     "dist": 5.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  }
+ ],
+ "eventos": [
+  {
+   "tipo": "som",
+   "em": "A1:respirasse",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "A2.3",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "A3:problema",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "B1.3",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "B2:tremer",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "C1:verde",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "C2.3",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "D1",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "D2.2",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "D2.4",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "E1:sede",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "E2.2",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "E3.2",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "F1:bajau",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "F2.2",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "F2.4",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "Q1.2",
+   "nota": "plim"
+  },
+  {
+   "tipo": "tremor",
+   "nome": "mascote",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "casa",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "sofa",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "baleia",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "calor",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "bolha",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "dedo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "cores",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "amiga",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "som",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "copo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "gotas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "peixe",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "sal",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "bajau",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "barco",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "baco",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  }
+ ]
+}

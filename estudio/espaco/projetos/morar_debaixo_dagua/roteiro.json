@@ -1,0 +1,159 @@
+{
+ "titulo": "E se você respirasse debaixo d'água?",
+ "pergunta_mae": "E se você respirasse debaixo d'água?",
+ "perfil": "@Procureiea",
+ "fontes": [
+  "A água conduz o calor do corpo cerca de 25 vezes mais rápido que o ar. OSHA: https://obis.osha.gov/dte/grant_materials/fy12/sh-23584-12/ColdWaterImmersion.pdf ; Divers Alert Network: https://dan.org/?p=25007 (o fator vem da condutividade térmica; a perda real depende também da circulação do sangue).",
+  "O vermelho é a primeira cor que a água absorve e o azul é a que vai mais fundo. NOAA: https://oceanexplorer.noaa.gov/facts/red-color.html . Sem o vermelho, o sangue parece verde (por volta de 10 a 15 m, conforme a água). West Texas A&M: https://wtamu.edu/~cbaird/sq/2015/07/16/is-human-blood-ever-any-color-other-than-red/",
+  "O som anda de 4,3 a 4,5 vezes mais rápido na água e a diferença entre os dois ouvidos quase some, por isso é difícil saber de onde ele vem. https://www.ipm.org/show/amomentofscience/2019-09-12/listening-underwater ; Scientific American: https://www.scientificamerican.com/article/what-do-you-hear-underwater/",
+  "Beber água do mar desidrata: o rim gasta mais água para jogar o sal fora do que a pessoa bebeu. NOAA: https://oceanservice.noaa.gov/facts/drinksw.html",
+  "O peixe ósseo do mar bebe água salgada e joga o excesso de sal fora por células das guelras (osmorregulação).",
+  "O baço dos Bajau é cerca de 50% maior que o dos vizinhos Saluan, que não mergulham (Ilardo e outros, Cell, 2018); o baço solta glóbulos vermelhos com oxigênio no mergulho. Berkeley: https://news.berkeley.edu/2018/04/19/enlarged-spleen-key-to-diving-endurance-of-sea-nomads/ . Eles prendem o ar; não respiram na água.",
+  "A maquete é ilustrativa e não está em escala: as bolinhas de calor, as faixas de luz, os cubos de sal e os dois baços são figuras."
+ ],
+ "voz_guia": {
+  "mac": "Luciana",
+  "taxa": 190
+ },
+ "voz_final": {
+  "servico": "elevenlabs",
+  "id": "hzcQtaL2e6Qrqg03np6e",
+  "modelo": "eleven_v4"
+ },
+ "falas": [
+  {
+   "id": "A1",
+   "pausa": 0.12,
+   "pedacos": [
+    "E se você *respirasse*|mascote",
+    "debaixo d'água?|mascote"
+   ]
+  },
+  {
+   "id": "A2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Ia morar no *mar*:|casa",
+    "sofá na areia|sofa",
+    "e *baleia* na janela!|baleia"
+   ]
+  },
+  {
+   "id": "A3",
+   "pausa": 0.12,
+   "pedacos": [
+    "Só que, no primeiro dia,|mascote",
+    "já começa o *problema*.|mascote"
+   ]
+  },
+  {
+   "id": "B1",
+   "pausa": 0.12,
+   "pedacos": [
+    "A água rouba|calor",
+    "o seu *calor*|calor",
+    "umas *vinte e cinco vezes*|calor,bolha",
+    "mais rápido que o ar.|bolha"
+   ]
+  },
+  {
+   "id": "B2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Até em mar morninho,|mascote",
+    "você ia *tremer* de frio.|mascote"
+   ]
+  },
+  {
+   "id": "C1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Aí você rala o dedo,|dedo",
+    "e o sangue sai...|dedo",
+    "*verde*!|dedo"
+   ]
+  },
+  {
+   "id": "C2",
+   "pausa": 0.12,
+   "pedacos": [
+    "É que a água engole|cores",
+    "a luz *vermelha* primeiro.|cores",
+    "Lá no fundo,|cores",
+    "só sobra o *azul*.|cores"
+   ]
+  },
+  {
+   "id": "D1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Alguém te chama,|amiga",
+    "e você não sabe de *onde*!|mascote"
+   ]
+  },
+  {
+   "id": "D2",
+   "pausa": 0.12,
+   "pedacos": [
+    "O som corre|som",
+    "*quatro vezes* mais rápido,|som",
+    "e chega quase junto|som",
+    "nos dois *ouvidos*.|mascote"
+   ]
+  },
+  {
+   "id": "E1",
+   "pausa": 0.12,
+   "pedacos": [
+    "E no meio de tanta água,|mascote",
+    "você ia morrer de *sede*!|copo"
+   ]
+  },
+  {
+   "id": "E2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Beber água *salgada*|copo",
+    "seca você por dentro.|gotas"
+   ]
+  },
+  {
+   "id": "E3",
+   "pausa": 0.12,
+   "pedacos": [
+    "O peixe se vira:|peixe",
+    "joga o *sal* fora|sal",
+    "pelas *guelras*.|sal"
+   ]
+  },
+  {
+   "id": "F1",
+   "pausa": 0.12,
+   "pedacos": [
+    "E tem gente de verdade|bajau",
+    "que chega perto:|bajau",
+    "os *Bajau*,|bajau",
+    "os nômades do mar.|barco"
+   ]
+  },
+  {
+   "id": "F2",
+   "pausa": 0.12,
+   "pedacos": [
+    "O *baço* deles|baco",
+    "é *cinquenta por cento* maior,|baco",
+    "tipo um tanque extra|baco",
+    "de *oxigênio*!|baco"
+   ]
+  },
+  {
+   "id": "Q1",
+   "pausa": 0.12,
+   "pedacos": [
+    "E você:|mascote",
+    "ia *morar* no fundo do mar?|mascote",
+    "*Comenta* aí.|mascote"
+   ]
+  }
+ ]
+}
