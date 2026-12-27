@@ -28,7 +28,10 @@ Apague ou acrescente linhas à vontade.
 ## 4. Voz e música
 
 - Enquanto o vídeo está em construção: voz-guia grátis do sistema (no macOS a Luciana; no Windows a Microsoft Maria; no Linux o espeak-ng).
-- Voz final: ElevenLabs, na **sua** conta, com a chave e a voz no `.env` (`ELEVENLABS_API_KEY` e `ELEVENLABS_VOZ_ID`). Voz escolhida: ________ (em branco: a voz-guia vai até o fim, e o agente pergunta antes da voz final).
+- Voz final de todos os vídeos: **John**, voz masculina da Higgsfield. O dono do canal pediu em 27/12/2026: "Sempre use essa voz nos videos". Ela substitui a Lotus e a Elodie.
+  - Chamada: `generate_audio` da Higgsfield, `model: elevenlabs_v4`, `dialogue: [{voice_type: "preset", voice_id: "6b528d43-c056-4a2f-9d82-1591a7ba13b0", text}]`. Uma tomada só, com o roteiro inteiro. Um minuto de fala gasta cerca de 4 créditos.
+  - O tempo de cada palavra vem da transcrição do OpusClip AI Producer. O caminho completo está em `estudio/espaco/projetos/morar_debaixo_dagua/voz_lotus/` (`cortar.py` e depois `montar_linhas.mjs`).
+  - Se a voz John não puder ser gerada, não troque por outra: avise.
 - A voz paga entra só no fim, depois do rascunho aprovado.
 - Música: nenhuma (fundo tonal do kit). Para usar a sua, ponha o arquivo na pasta do projeto e `"musica": { "arquivo": "..." }` no plano.
 
