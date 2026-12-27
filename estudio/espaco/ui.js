@@ -166,7 +166,7 @@ export function criarUI(raiz, W, H) {
   function legendaPalavra({ texto, cor = null, ouro = false, escala = 1, alpha = 1, dy = 0, y = 0.64, x = 0.465, estilo = {} }) {
     const peso = estilo.peso ?? 800, sombra = estilo.sombra ?? 1, espaco = estilo.espaco ?? '-.005em', usaVeu = estilo.veu ?? true;
     n++;
-    const fs = Math.round(Math.min(0.036 * H, 0.058 * W));
+    const fs = Math.round(W > H ? 0.062 * H : Math.min(0.036 * H, 0.058 * W)); // deitado (16:9): a altura é o lado menor
     const t = document.createElement('div');
     t.setAttribute('data-texto', 'legenda');
     t.style.cssText = `position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;font:${peso} ${fs}px ${FONTE.titulo};letter-spacing:${espaco};color:${cor || (ouro ? COR.texto.ouro : COR.texto.branco)};text-shadow:0 2px 10px rgba(0,0,0,${0.9 * sombra}),0 0 3px rgba(0,0,0,${0.75 * sombra});transform-origin:50% 55%`;

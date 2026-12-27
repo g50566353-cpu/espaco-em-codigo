@@ -356,9 +356,9 @@ export function montar({ scene, camera, ui, comp, W, H }) {
     const tela = {}; // onde cada objeto visível cai no quadro (fração da largura, da altura e raio/altura): a conferência compara planos seguidos
     for (const [nome, o] of Object.entries(reg)) { if (o.c === null) { objs[nome] = 1; continue; } const m = medir(o.c, o.r); objs[nome] = m.dentro && !m.tapado && (m.rpx >= 5 || o.marcado) ? 1 : 0; if (objs[nome] && m.rpx >= 5 && OBJ[nome] && !OBJ[nome].sp.fundo && ['corpo', 'corte', 'buraco', 'casca'].includes(OBJ[nome].tipo)) tela[nome] = [+(m.x / W).toFixed(3), +(m.y / H).toFixed(3), +(m.rpx / H).toFixed(3)]; }
     let hero = null;
-    if (s.heroi && reg[s.heroi]) { const o = reg[s.heroi]; const m = medir(o.c, o.r); hero = { x: Math.round(m.x), y: Math.round(m.y), r: Math.round(m.rpx), visivel: m.tapado || !m.dentro ? 0 : 1, naJanela: m.x >= 0.04 * W && m.x <= 0.86 * W && m.y >= 0.12 * H && m.y <= 0.6 * H, grande: !s.macro && 2 * m.rpx > 0.85 * W, pequeno: 2 * m.rpx < 0.06 * H, macro: !!s.macro, cortado: !s.macro && (m.x - m.rpx < 0.03 * W || m.x + m.rpx > 0.88 * W || m.y - m.rpx < 0.06 * H) }; }
+    if (s.heroi && reg[s.heroi]) { const o = reg[s.heroi]; const m = medir(o.c, o.r); hero = { x: Math.round(m.x), y: Math.round(m.y), r: Math.round(m.rpx), visivel: m.tapado || !m.dentro ? 0 : 1, naJanela: W > H ? m.x >= 0.04 * W && m.x <= 0.96 * W && m.y >= 0.06 * H && m.y <= 0.82 * H : m.x >= 0.04 * W && m.x <= 0.86 * W && m.y >= 0.12 * H && m.y <= 0.6 * H, grande: !s.macro && 2 * m.rpx > 0.85 * W, pequeno: 2 * m.rpx < 0.06 * H, macro: !!s.macro, cortado: !s.macro && (m.x - m.rpx < 0.03 * W || m.x + m.rpx > (W > H ? 0.97 : 0.88) * W || m.y - m.rpx < 0.06 * H) }; }
     const faixa = [];
-    for (const [nome, o] of Object.entries(reg)) { if (o.c === null || !OBJ[nome] || OBJ[nome].sp.fundo || !['corpo', 'brilho', 'corte', 'buraco', 'oceano'].includes(OBJ[nome].tipo)) continue; const m = medir(o.c, o.r); if (m.dentro && m.rpx >= 18 && m.y + m.rpx > 0.575 * H && m.y - m.rpx < 0.685 * H && m.x + m.rpx > 0.06 * W && m.x - m.rpx < 0.86 * W) faixa.push(nome); }
+    for (const [nome, o] of Object.entries(reg)) { if (o.c === null || !OBJ[nome] || OBJ[nome].sp.fundo || !['corpo', 'brilho', 'corte', 'buraco', 'oceano'].includes(OBJ[nome].tipo)) continue; const m = medir(o.c, o.r); if (m.dentro && m.rpx >= 18 && m.y + m.rpx > (W > H ? 0.83 : 0.575) * H && m.y - m.rpx < (W > H ? 0.93 : 0.685) * H && m.x + m.rpx > 0.06 * W && m.x - m.rpx < 0.86 * W) faixa.push(nome); }
     const cortados = [];
     if (!s.macro) for (const [nome, o] of Object.entries(reg)) { if (!o.inteiro || o.c === null) continue; const m = medir(o.c, o.r); if (m.dentro && !m.atras && (m.x - m.rpx < 0.03 * W || m.x + m.rpx > 0.88 * W || m.y - m.rpx < 0.06 * H || m.y + m.rpx > 0.62 * H)) cortados.push(nome); }
     const camColide = [];
@@ -369,7 +369,7 @@ export function montar({ scene, camera, ui, comp, W, H }) {
   function aposRender(canvas) {
     if (!window.__ana) return;
     mctx.drawImage(canvas, 0, 0, W, H, 0, 0, 108, 192);
-    const x0 = Math.round(0.06 * 108), x1 = Math.round(0.86 * 108), y0 = Math.round(0.575 * 192), y1 = Math.round(0.685 * 192);
+    const x0 = Math.round(0.06 * 108), x1 = Math.round(0.86 * 108), y0 = Math.round((W > H ? 0.83 : 0.575) * 192), y1 = Math.round((W > H ? 0.93 : 0.685) * 192);
     const d = mctx.getImageData(x0, y0, x1 - x0, y1 - y0).data; let ocup = 0, lum = 0; const n = d.length / 4;
     for (let i = 0; i < d.length; i += 4) { const m = Math.max(d[i], d[i + 1], d[i + 2]); lum += m; if (m > 88) ocup++; }
     window.__ana.banda = { ocup: +(ocup / n).toFixed(3), lum: +(lum / n / 255).toFixed(3) };
@@ -506,7 +506,7 @@ export function montar({ scene, camera, ui, comp, W, H }) {
       const pw = s.legenda === false ? null : palavraEm(tt);
       if (pw) {
         const pop = costas(pw.u / 0.2, ST.legenda.pop);
-        ui.legendaPalavra({ texto: pw.w.t, ouro: pw.w.ouro, escala: (0.8 + 0.2 * pop) * (1 - 0.03 * pw.sai), alpha: clamp(pw.u / 0.07) * (1 - pw.sai), dy: 0.008 * H * (1 - suave(clamp(pw.u / 0.2))) - 0.004 * H * ST.legenda.deriva * suave(clamp((pw.u - 0.2) / 0.6)), y: s.leg ?? 0.64, estilo: ST.legenda });
+        ui.legendaPalavra({ texto: pw.w.t, ouro: pw.w.ouro, escala: (0.8 + 0.2 * pop) * (1 - 0.03 * pw.sai), alpha: clamp(pw.u / 0.07) * (1 - pw.sai), dy: 0.008 * H * (1 - suave(clamp(pw.u / 0.2))) - 0.004 * H * ST.legenda.deriva * suave(clamp((pw.u - 0.2) / 0.6)), y: s.leg ?? (W > H ? 0.88 : 0.64), ...(W > H ? { x: 0.5 } : {}), estilo: ST.legenda });
       }
       if (s.heroi && reg[s.heroi] && reg[s.heroi].c) comp.registrar(V3(reg[s.heroi].c), reg[s.heroi].r, { heroi: true, macro: !!s.macro });
       analisar(s);

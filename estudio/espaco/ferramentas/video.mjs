@@ -45,6 +45,10 @@ function vozEmDia(pasta) {
   ferramenta('voz_guia.mjs', [nome]);
 }
 
+// formato do projeto: "formato": "deitado" no plano.json faz o vídeo em 16:9; sem o campo, em pé (9:16)
+const deitado = (pasta) => lerJson(path.join(pasta, 'plano.json')).formato === 'deitado';
+const tamanho = (pasta, menor, maior) => (deitado(pasta) ? { w: maior, h: menor } : { w: menor, h: maior });
+
 function renderVideo(pasta, { w, h, fps, base }) {
   const est = estiloDe(pasta);
   const mudo = path.join(pasta, 'saida', `${base}_mudo.mp4`);
@@ -84,7 +88,7 @@ else if (cmd === 'quadros') {
   vozEmDia(pasta);
   const est = estiloDe(pasta);
   const anaQ = path.join(pasta, 'saida', 'analise_quadros.json');
-  render(['--cena', 'video', '--projeto', nome, '--estilo', est, '--w', String(A.w || 540), '--h', String(A.h || 960), '--t', String(A.t || '1'), '--saida', relEsp(path.join(pasta, 'saida', 'quadro_{t}.png')), '--ana', relEsp(anaQ)]);
+  render(['--cena', 'video', '--projeto', nome, '--estilo', est, '--w', String(A.w || tamanho(pasta, 540, 960).w), '--h', String(A.h || tamanho(pasta, 540, 960).h), '--t', String(A.t || '1'), '--saida', relEsp(path.join(pasta, 'saida', 'quadro_{t}.png')), '--ana', relEsp(anaQ)]);
   // o que cada quadro mostra contra o que a fala pede naquele instante (a mesma régua da conferência, quadro a quadro)
   const lin = lerJson(path.join(pasta, 'linhas.json'));
   console.log(`\nquadros em projetos/${nome}/saida/quadro_<t>.png (estilo ${est}). Frase → imagem em cada um:`);
@@ -109,7 +113,7 @@ else if (cmd === 'quadros') {
   console.log(`estilos lado a lado (${Object.keys(ESTILOS).join(', ')}): projetos/${nome}/saida/estilos.jpg`);
 } else if (cmd === 'rascunho') {
   vozEmDia(pasta);
-  const est = renderVideo(pasta, { w: 540, h: 960, fps: 12, base: 'rascunho' });
+  const est = renderVideo(pasta, { ...tamanho(pasta, 540, 960), fps: 12, base: 'rascunho' });
   console.log(`\nrascunho pronto (estilo ${est}): projetos/${nome}/saida/rascunho.mp4, folha em saida/folha.jpg, conferência em CONFERENCIA.md`);
 } else if (cmd === 'conferir') {
   // confere o último render (rascunho ou final, o mais novo), com a comparação de planos seguidos
@@ -119,7 +123,7 @@ else if (cmd === 'quadros') {
   ferramenta('voz_final.mjs', [nome, ...(A.confirmo ? ['--confirmo'] : []), ...(A.simular ? ['--simular'] : [])]);
 } else if (cmd === 'final') {
   vozEmDia(pasta);
-  const est = renderVideo(pasta, { w: 1080, h: 1920, fps: 24, base: 'final' });
+  const est = renderVideo(pasta, { ...tamanho(pasta, 1080, 1920), fps: 24, base: 'final' });
   const ent = path.join(pasta, 'entrega');
   fs.rmSync(ent, { recursive: true, force: true }); fs.mkdirSync(ent, { recursive: true });
   for (const [de, para] of [['saida/final.mp4', `${nome}.mp4`], ['roteiro.json', 'roteiro.json'], ['CONFERENCIA.md', 'CONFERENCIA.md'], ['saida/folha.jpg', 'folha.jpg']]) if (fs.existsSync(path.join(pasta, de))) fs.copyFileSync(path.join(pasta, de), path.join(ent, para));

@@ -1,0 +1,664 @@
+{
+ "titulo": "Do Sol até a lâmpada: a energia solar com bateria de lítio, passo a passo",
+ "pergunta_mae": "Como é que o sol da manhã acende uma lâmpada de LED de noite?",
+ "fontes": [
+  "Célula de silício: camada fina com fósforo sobre camada com boro, campo na junção, 0,5 a 0,6 V por célula: Florida Solar Energy Center (https://energyresearch.ucf.edu/?p=2780). 72 células em série x 0,5 V = 36 V (conta própria).",
+  "Cristal puxado do silício derretido (Czochralski), fatias cortadas com fio de diamante, película antirreflexo, contatos de prata e fitas de cobre: Departamento de Energia dos EUA (https://www.energy.gov/eere/solar/solar-manufacturing-basics).",
+  "Fatia de silício com cerca de 160 micrômetros: MIT Climate (https://climate.mit.edu/posts/cheaper-solar-cells-thinner-really-better). Cartão de banco: 0,76 mm (ISO/IEC 7810); 0,76 / 0,16 = 4,75, dito como \"umas cinco\" (conta própria).",
+  "Ponto de fusão do silício: 1.414 °C. Distância Terra-Sol: 149,6 milhões de km; a luz leva 499 s (8 min 19 s). Sol forte: 1.000 W/m², a condição padrão de teste dos módulos. Valores de tabela.",
+  "Eficiência típica dos módulos: cerca de 20% (Universidade de Michigan, https://css.umich.edu/factsheets/photovoltaic-energy-factsheet) e acima de 22% nos melhores comerciais (Fraunhofer ISE, Photovoltaics Report). Dito como \"de cada cinco partes, mais ou menos uma\".",
+  "Orientação: no Hemisfério Sul a regra geral é voltar para o norte, mas há uma faixa larga com pouca perda (Canal Solar, https://canalsolar.com.br/os-modulos-fv-devem-ser-orientados-sempre-para-o-norte/). Por isso \"de preferência\" e \"na maior parte do Brasil\".",
+  "O módulo perde potência com o calor acima de 25 °C (Canal Solar, https://canalsolar.com.br/frente-fria-temperaturas-baixas-prejudicam-paineis-solares/) e continua gerando, menos, com nuvens (Intelbras, https://www.intelbras.com/pt-br/blog/energia-solar-na-chuva).",
+  "Inversor híbrido: primeiro o consumo da casa, depois a bateria e por fim a rede (Canal Solar, https://canalsolar.com.br/inversores-hibridos-solucoes-inteligentes-mercado-solar/). Créditos: Lei 14.300/2022.",
+  "Bateria de fosfato de ferro-lítio: íons vão do catodo para o grafite na carga e voltam na descarga; BMS vigia as células; milhares de ciclos (https://www.solar-electric.com/learning-center/batteries-and-charging/lithium-battery-technology.html). 16 células de 3,2 V = 51,2 V (conta própria).",
+  "Proteção contra ilhamento, para não energizar a rede com gente trabalhando nela: NREL (https://www.nrel.gov/docs/fy22osti/77782.pdf).",
+  "Duração (conta própria): 10 kWh x 0,8 útil / 9 W = 889 h = 37 dias, só com a lâmpada e sem contar o consumo do próprio inversor, que o vídeo avisa que existe; 10 kWh / 5,5 kW = 1,8 h. Chuveiro de 5.500 W: https://idec.org.br/node/31157",
+  "Frequência da rede brasileira: 60 Hz (ANEEL, PRODIST Módulo 8; valor de tabela, página não aberta nesta pesquisa).",
+  "LED: o elétron cai de nível e solta luz; o branco é um chip azul com fósforo amarelo (as mesmas fontes do vídeo da lâmpada de LED)."
+ ],
+ "voz_guia": {
+  "mac": "Luciana",
+  "taxa": 190
+ },
+ "voz_final": {
+  "id": "hzcQtaL2e6Qrqg03np6e",
+  "modelo": "eleven_v4"
+ },
+ "falas": [
+  {
+   "id": "A1",
+   "pausa": 0.15,
+   "pedacos": [
+    "É noite, e o bairro inteiro|bairro",
+    "*apagou*.|apagao"
+   ]
+  },
+  {
+   "id": "A2",
+   "pausa": 0.15,
+   "pedacos": [
+    "Nem poste, nem tevê, nem geladeira.|bairro"
+   ]
+  },
+  {
+   "id": "A3",
+   "pausa": 0.2,
+   "pedacos": [
+    "Só uma casa|casa",
+    "continua *acesa*.|lampada"
+   ]
+  },
+  {
+   "id": "A4",
+   "pausa": 0.3,
+   "pedacos": [
+    "E olha que doido:|lampada",
+    "a luz dessa lâmpada saiu do *Sol*...|sol",
+    "hoje de manhã!|sol"
+   ]
+  },
+  {
+   "id": "A5",
+   "pausa": 0.2,
+   "pedacos": [
+    "Como é que o sol da manhã|sol",
+    "fica guardado|bateria",
+    "pra acender a casa de noite?|lampada"
+   ]
+  },
+  {
+   "id": "A6",
+   "pausa": 0.9,
+   "pedacos": [
+    "Vem comigo! A gente vai seguir essa energia|mascote",
+    "passo a passo, lá do telhado|paineis",
+    "até o *clique* do interruptor.|interruptor"
+   ]
+  },
+  {
+   "id": "B1",
+   "pausa": 0.2,
+   "pedacos": [
+    "Tudo começa no Sol,|sol",
+    "a cento e cinquenta milhões de quilômetros daqui.|terra"
+   ]
+  },
+  {
+   "id": "B2",
+   "pausa": 0.2,
+   "pedacos": [
+    "A luz sai de lá|sol",
+    "e leva uns *oito minutos* pra chegar na Terra.|viagem"
+   ]
+  },
+  {
+   "id": "B3",
+   "pausa": 0.3,
+   "pedacos": [
+    "Ou seja: a luz que está batendo no telhado agora|telhado",
+    "saiu do Sol antes de você começar a ver este vídeo!|telhado"
+   ]
+  },
+  {
+   "id": "B4",
+   "pausa": 0.2,
+   "pedacos": [
+    "Ela vem em pacotinhos de energia,|fotons",
+    "chamados *fótons*.|fotons"
+   ]
+  },
+  {
+   "id": "B5",
+   "pausa": 0.25,
+   "pedacos": [
+    "E é muita coisa: com sol forte,|fotons",
+    "cada metro quadrado de telhado|metro",
+    "recebe uns *mil watts*.|metro"
+   ]
+  },
+  {
+   "id": "B6",
+   "pausa": 0.2,
+   "pedacos": [
+    "Só que, na maioria das casas,|telhado",
+    "isso tudo só serve pra esquentar a telha.|telha"
+   ]
+  },
+  {
+   "id": "B7",
+   "pausa": 0.9,
+   "pedacos": [
+    "Quem muda essa história é ele:|painel",
+    "o *painel solar*.|painel"
+   ]
+  },
+  {
+   "id": "C1",
+   "pausa": 0.2,
+   "pedacos": [
+    "E sabe do que ele é feito?|painel",
+    "De uma prima da areia da praia:|areia",
+    "o *quartzo*.|quartzo"
+   ]
+  },
+  {
+   "id": "C2",
+   "pausa": 0.2,
+   "pedacos": [
+    "Num forno fortíssimo,|forno",
+    "o quartzo vira *silício*.|silicio"
+   ]
+  },
+  {
+   "id": "C3",
+   "pausa": 0.2,
+   "pedacos": [
+    "O silício é derretido|cadinho",
+    "a mais de mil e quatrocentos graus,|cadinho",
+    "e dali puxam, bem devagar,|cristal",
+    "um cristal *gigante*.|cristal"
+   ]
+  },
+  {
+   "id": "C4",
+   "pausa": 0.2,
+   "pedacos": [
+    "Depois, um fio com pó de diamante|fio",
+    "fatia o cristal em folhas.|fatias"
+   ]
+  },
+  {
+   "id": "C5",
+   "pausa": 0.25,
+   "pedacos": [
+    "E são tão finas, que precisa de umas *cinco*|pilha",
+    "pra dar a grossura de um cartão de banco!|cartao"
+   ]
+  },
+  {
+   "id": "C6",
+   "pausa": 0.2,
+   "pedacos": [
+    "Cada folha ganha uma capa azul,|capa",
+    "que ajuda a segurar a luz,|capa",
+    "e uns risquinhos de *prata*,|prata",
+    "que vão recolher a eletricidade.|prata"
+   ]
+  },
+  {
+   "id": "C7",
+   "pausa": 0.9,
+   "pedacos": [
+    "Isso é uma célula solar.|celula",
+    "Junta setenta e duas,|celulas",
+    "cobre com vidro, põe a moldura,|moldura",
+    "e tá pronto o painel!|painel"
+   ]
+  },
+  {
+   "id": "D1",
+   "pausa": 0.3,
+   "pedacos": [
+    "Tá, mas como é que luz vira eletricidade?|painel",
+    "Encolhe comigo,|mascote",
+    "e vamos entrar numa célula!|mascote"
+   ]
+  },
+  {
+   "id": "D2",
+   "pausa": 0.2,
+   "pedacos": [
+    "Aqui dentro tem duas camadas de silício.|camadas"
+   ]
+  },
+  {
+   "id": "D3",
+   "pausa": 0.2,
+   "pedacos": [
+    "Na de cima, *sobram* elétrons.|cima",
+    "Na de baixo, *faltam*.|baixo"
+   ]
+  },
+  {
+   "id": "D4",
+   "pausa": 0.2,
+   "pedacos": [
+    "E onde as duas se encontram|juncao",
+    "aparece uma ladeira invisível,|ladeira",
+    "que só empurra pra um lado.|ladeira"
+   ]
+  },
+  {
+   "id": "D5",
+   "pausa": 0.25,
+   "pedacos": [
+    "Aí chega um fóton e... *pá*!|foton",
+    "Arranca um elétron do lugar.|eletron"
+   ]
+  },
+  {
+   "id": "D6",
+   "pausa": 0.2,
+   "pedacos": [
+    "A ladeira empurra esse elétron pra cima,|eletron",
+    "até o risquinho de prata.|prata2"
+   ]
+  },
+  {
+   "id": "D7",
+   "pausa": 0.2,
+   "pedacos": [
+    "De lá, ele sai pelo fio,|fio",
+    "faz o trabalho dele,|trabalho",
+    "e volta por baixo.|volta"
+   ]
+  },
+  {
+   "id": "D8",
+   "pausa": 0.3,
+   "pedacos": [
+    "Um elétron atrás do outro, sem parar:|fila",
+    "isso é a *corrente elétrica*.|fila"
+   ]
+  },
+  {
+   "id": "D9",
+   "pausa": 0.2,
+   "pedacos": [
+    "Uma célula sozinha é fraquinha:|umacelula",
+    "dá só *meio volt*.|umacelula"
+   ]
+  },
+  {
+   "id": "D10",
+   "pausa": 0.25,
+   "pedacos": [
+    "Mas com setenta e duas em fila, a força vai somando,|soma",
+    "e passa de *trinta e cinco* volts!|soma"
+   ]
+  },
+  {
+   "id": "D11",
+   "pausa": 0.2,
+   "pedacos": [
+    "E nem toda luz vira energia, viu?|quinto",
+    "De cada cinco partes, o painel aproveita|quinto",
+    "mais ou menos *uma*.|quinto"
+   ]
+  },
+  {
+   "id": "D12",
+   "pausa": 0.9,
+   "pedacos": [
+    "O resto vira calor, ou escapa.|resto"
+   ]
+  },
+  {
+   "id": "E1",
+   "pausa": 0.2,
+   "pedacos": [
+    "Agora, bora pro telhado!|telhado",
+    "Primeiro entram os *trilhos*,|trilhos",
+    "presos na madeira, embaixo da telha.|madeira"
+   ]
+  },
+  {
+   "id": "E2",
+   "pausa": 0.25,
+   "pedacos": [
+    "Depois, os painéis, de preferência|paineis",
+    "virados pro *norte*,|norte",
+    "porque, na maior parte do Brasil,|norte",
+    "o Sol passa mais desse lado.|sol"
+   ]
+  },
+  {
+   "id": "E3",
+   "pausa": 0.2,
+   "pedacos": [
+    "Eles ficam inclinados,|paineis",
+    "e a própria chuva ajuda a lavar.|chuva"
+   ]
+  },
+  {
+   "id": "E4",
+   "pausa": 0.2,
+   "pedacos": [
+    "E se o dia ficar nublado?|nuvem",
+    "Gera menos... mas *gera*.|nuvem"
+   ]
+  },
+  {
+   "id": "E5",
+   "pausa": 0.25,
+   "pedacos": [
+    "E calorão, é bom?|calor",
+    "*Não*! O painel gosta de luz, não de calor.|calor",
+    "Quente demais, ele rende menos.|calor"
+   ]
+  },
+  {
+   "id": "E6",
+   "pausa": 0.2,
+   "pedacos": [
+    "Dos painéis descem dois cabos,|cabos",
+    "que passam por uma caixa de proteção.|caixa",
+    "Deu problema? Ela *corta* tudo.|caixa"
+   ]
+  },
+  {
+   "id": "E7",
+   "pausa": 0.9,
+   "pedacos": [
+    "E atenção: isso é serviço de eletricista, tá?|leo",
+    "Nada de subir sozinho!|leo"
+   ]
+  },
+  {
+   "id": "F1",
+   "pausa": 0.2,
+   "pedacos": [
+    "Só que agora apareceu um problema.|mascote",
+    "A corrente do painel anda sempre pro mesmo lado.|cc",
+    "É a corrente *contínua*.|cc"
+   ]
+  },
+  {
+   "id": "F2",
+   "pausa": 0.2,
+   "pedacos": [
+    "Já a da tomada vai e volta,|ca",
+    "*sessenta* vezes por segundo!|ca",
+    "É a corrente *alternada*.|ca"
+   ]
+  },
+  {
+   "id": "F3",
+   "pausa": 0.25,
+   "pedacos": [
+    "É como se cada uma falasse uma língua.|cc,ca"
+   ]
+  },
+  {
+   "id": "F4",
+   "pausa": 0.3,
+   "pedacos": [
+    "E quem traduz é esta caixa aqui:|inversor",
+    "o *inversor*.|inversor"
+   ]
+  },
+  {
+   "id": "F5",
+   "pausa": 0.2,
+   "pedacos": [
+    "Lá dentro, chaves eletrônicas|chaves",
+    "ligam e desligam milhares de vezes por segundo,|chaves",
+    "até desenhar uma *onda* certinha.|onda"
+   ]
+  },
+  {
+   "id": "F6",
+   "pausa": 0.2,
+   "pedacos": [
+    "E o nosso é um inversor híbrido:|inversor",
+    "ele também é o *chefe* da energia.|inversor"
+   ]
+  },
+  {
+   "id": "F7",
+   "pausa": 0.2,
+   "pedacos": [
+    "Primeiro, ele alimenta o que está ligado na casa.|tv"
+   ]
+  },
+  {
+   "id": "F8",
+   "pausa": 0.9,
+   "pedacos": [
+    "O que sobra, vai pra *bateria*.|bateria",
+    "E se a bateria encher, o resto vai pra rua,|rua",
+    "e vira crédito na conta de luz!|credito"
+   ]
+  },
+  {
+   "id": "G1",
+   "pausa": 0.2,
+   "pedacos": [
+    "E chegamos nela: a bateria de *lítio*.|bateria",
+    "É prima da bateria do seu celular.|celular"
+   ]
+  },
+  {
+   "id": "G2",
+   "pausa": 0.2,
+   "pedacos": [
+    "Dentro dela tem dezesseis células,|pilhas",
+    "e cada uma funciona assim:|pilhas"
+   ]
+  },
+  {
+   "id": "G3",
+   "pausa": 0.2,
+   "pedacos": [
+    "de um lado, lítio com ferro e fosfato.|catodo",
+    "Do outro, *grafite*,|anodo",
+    "parente do grafite do lápis.|lapis"
+   ]
+  },
+  {
+   "id": "G4",
+   "pausa": 0.2,
+   "pedacos": [
+    "Quando o Sol carrega a bateria,|ions",
+    "os íons de lítio atravessam pro lado do grafite,|ions",
+    "e ficam *guardados* lá.|anodo"
+   ]
+  },
+  {
+   "id": "G5",
+   "pausa": 0.2,
+   "pedacos": [
+    "É igual empurrar uma bola ladeira acima:|morro",
+    "dá trabalho pra subir,|morro",
+    "mas lá em cima ela fica *pronta* pra descer.|morro"
+   ]
+  },
+  {
+   "id": "G6",
+   "pausa": 0.2,
+   "pedacos": [
+    "E tem até um vigia eletrônico,|vigia",
+    "que cuida da temperatura|vigia",
+    "e da carga de cada célula.|vigia"
+   ]
+  },
+  {
+   "id": "G7",
+   "pausa": 0.9,
+   "pedacos": [
+    "Enche de dia, esvazia de noite,|ciclo",
+    "e isso *milhares* de vezes.|ciclo"
+   ]
+  },
+  {
+   "id": "H1",
+   "pausa": 0.3,
+   "pedacos": [
+    "Aí... o Sol vai embora,|sol",
+    "e os painéis *dormem*.|paineis"
+   ]
+  },
+  {
+   "id": "H2",
+   "pausa": 0.3,
+   "pedacos": [
+    "E, de repente, a rua inteira|bairro",
+    "*apaga*!|apagao"
+   ]
+  },
+  {
+   "id": "H3",
+   "pausa": 0.2,
+   "pedacos": [
+    "O inversor percebe na hora,|inversor",
+    "e se *desliga* da rua.|desliga"
+   ]
+  },
+  {
+   "id": "H4",
+   "pausa": 0.25,
+   "pedacos": [
+    "Sabe por quê? Pra não dar *choque*|eletricista",
+    "em quem vai consertar os fios!|eletricista"
+   ]
+  },
+  {
+   "id": "H5",
+   "pausa": 0.2,
+   "pedacos": [
+    "E então, ele chama a bateria.|bateria"
+   ]
+  },
+  {
+   "id": "H6",
+   "pausa": 0.2,
+   "pedacos": [
+    "A bola desce a ladeira:|morro",
+    "os íons de lítio voltam,|ions",
+    "e os elétrons correm pelo fio.|ions"
+   ]
+  },
+  {
+   "id": "H7",
+   "pausa": 0.9,
+   "pedacos": [
+    "O inversor desenha a onda de novo,|onda",
+    "e a energia segue pra dentro da casa.|caminho"
+   ]
+  },
+  {
+   "id": "I1",
+   "pausa": 0.2,
+   "pedacos": [
+    "Ela passa pelo quadro de luz,|quadro",
+    "onde cada *disjuntor* protege um pedaço da casa.|disjuntor"
+   ]
+  },
+  {
+   "id": "I2",
+   "pausa": 0.2,
+   "pedacos": [
+    "Sobe pela parede, corre por cima do teto,|caminho",
+    "desce... e para aqui: no *interruptor*.|interruptor"
+   ]
+  },
+  {
+   "id": "I3",
+   "pausa": 0.3,
+   "pedacos": [
+    "O caminho está cortado,|interruptor",
+    "esperando você.|interruptor"
+   ]
+  },
+  {
+   "id": "I4",
+   "pausa": 0.7,
+   "pedacos": [
+    "*Clique*!|clique"
+   ]
+  },
+  {
+   "id": "I5",
+   "pausa": 0.2,
+   "pedacos": [
+    "A energia entra na lâmpada,|lampada",
+    "e um circuitinho faz ela andar|driver",
+    "pra um lado só, de novo.|driver"
+   ]
+  },
+  {
+   "id": "I6",
+   "pausa": 0.25,
+   "pedacos": [
+    "Porque *LED* só gosta de corrente contínua.|leds"
+   ]
+  },
+  {
+   "id": "I7",
+   "pausa": 0.25,
+   "pedacos": [
+    "E agora vem a parte mais bonita:|mascote",
+    "o LED é o painel solar ao *contrário*!|contrario"
+   ]
+  },
+  {
+   "id": "I8",
+   "pausa": 0.3,
+   "pedacos": [
+    "No painel, a luz arranca o elétron.|contrario",
+    "No LED, o elétron cai...|contrario",
+    "e *devolve* a luz!|contrario"
+   ]
+  },
+  {
+   "id": "I9",
+   "pausa": 0.3,
+   "pedacos": [
+    "Ela nasce azul,|azul",
+    "passa por uma capa *amarela*,|amarela",
+    "e sai branquinha.|branca"
+   ]
+  },
+  {
+   "id": "I10",
+   "pausa": 0.9,
+   "pedacos": [
+    "E pronto: o sol da manhã|casa",
+    "acendeu a sua *noite*!|lampada"
+   ]
+  },
+  {
+   "id": "J1",
+   "pausa": 0.25,
+   "pedacos": [
+    "Mas quanto tempo dura?|bateria",
+    "Na conta, dez quilowatts-hora|bateria",
+    "dão pra uma lâmpada de nove watts|lampada",
+    "por mais de um *mês*!|mes"
+   ]
+  },
+  {
+   "id": "J2",
+   "pausa": 0.2,
+   "pedacos": [
+    "Na vida real é menos,|inversor",
+    "porque o próprio inversor também *gasta*.|inversor"
+   ]
+  },
+  {
+   "id": "J3",
+   "pausa": 0.25,
+   "pedacos": [
+    "Já um *chuveiro* elétrico|chuveiro",
+    "acaba com ela em menos de duas horas.|esvazia"
+   ]
+  },
+  {
+   "id": "J4",
+   "pausa": 0.3,
+   "pedacos": [
+    "Por isso, no apagão,|casa",
+    "a gente escolhe o que fica ligado.|casa"
+   ]
+  },
+  {
+   "id": "Q1",
+   "pausa": 0.3,
+   "pedacos": [
+    "E você: se a sua rua apagasse hoje à noite,|mascote",
+    "o que não podia faltar na sua casa?|casa",
+    "*Conta* aí nos comentários!|mascote"
+   ]
+  }
+ ]
+}
