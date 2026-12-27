@@ -1,4 +1,5 @@
-// Vídeo longo: renderiza em pedaços independentes, vários ao mesmo tempo, junta, confere e mixa. Um pedaço pronto não é refeito.
+// Vídeo longo: renderiza em pedaços independentes, vários ao mesmo tempo, junta, confere e mixa. Um pedaço pronto não é refeito:
+// depois de mudar a voz, os tempos ou a cena, use --limpar (ou apague o .ok só dos pedaços que mudaram).
 //   node estudio/espaco/ferramentas/render_pedacos.mjs <projeto> --base rascunho [--partes 6] [--juntos 3] [--fps 12] [--so-render] [--limpar]
 // O tamanho sai do "formato" do plano.json (deitado = 16:9). rascunho = lado menor 540 a 12 qps; final = 1080 a 24 qps.
 import fs from 'node:fs';

@@ -59,7 +59,7 @@ TREMORES += [('C7.4', 0.002, 0.3), ('D5.2', 0.003, 0.3)]
 P('E1', 'os trilhos', 'trilhos', cam(0, 4.1, -0.5, -3, 14, 14.5), cam(0, 3.9, -0.5, -10, 12, 17.0))
 P('E1.3', 'presos na madeira', 'madeira', cam(3.6, 4.4, -0.5, 6, 16, 9.0), curva='chega')
 P('E2', 'os painéis entram', 'paineis', cam(0, 2.5, 0.4, 0, 20, 19.0), cam(0, 3.0, 0.2, 7, 19, 18.5))
-P('E2.4', 'o Sol passa deste lado', 'sol', cam(0, 4.5, 0.4, 0, 9, 22.0), curva='chega')
+P('E2.4', 'o Sol passa deste lado', 'sol', cam(0.6, 4.7, 3.2, -58, 9, 24.0), curva='chega')
 P('E3', 'inclinados, e a chuva lava', 'paineis', cam(0, 4.9, -0.5, -4, 8, 15.0), cam(0, 4.6, -0.5, -18, 8, 14.0))
 P('E4', 'o dia nublado', 'nuvem', cam(0.8, 4.6, -0.8, 3, 7, 17.0))
 P('E5', 'o calorão', 'calor', cam(1.2, 4.1, -0.4, 0, 8, 18.5), cam(1.2, 4.2, -0.4, 6, 9, 19.5))

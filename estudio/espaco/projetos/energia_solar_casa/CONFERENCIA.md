@@ -88,7 +88,7 @@ Análise de 3862 quadros a 12 qps (321.8 s).
 | E2.1 | Depois, os painéis, de preferência | paineis | paineis 88% | ok |
 | E2.2 | virados pro norte, | norte | norte 100% | ok |
 | E2.3 | porque, na maior parte do Brasil, | norte | norte 100% | ok |
-| E2.4 | o Sol passa mais desse lado. | sol | sol 84% | ok |
+| E2.4 | o Sol passa mais desse lado. | sol | sol 95% | ok |
 | E3.1 | Eles ficam inclinados, | paineis | paineis 100% | ok |
 | E3.2 | e a própria chuva ajuda a lavar. | chuva | chuva 100% | ok |
 | E4.1 | E se o dia ficar nublado? | nuvem | nuvem 100% | ok |
@@ -239,7 +239,7 @@ Análise de 3862 quadros a 12 qps (321.8 s).
 | p47 | 132.08 | 3.08 | os trilhos | trilhos 65% da altura | ok |
 | p48 | 135.17 | 2.33 | presos na madeira | madeira 37% da altura | ok |
 | p49 | 137.50 | 5.08 | os painéis entram | paineis 56% da altura | herói cortado pela borda |
-| p50 | 142.58 | 1.83 | o Sol passa deste lado | sol 30% da altura | herói cortado pela borda; herói fora da janela (entre 12% e 60% da altura) |
+| p50 | 142.58 | 1.83 | o Sol passa deste lado | sol 33% da altura | herói cortado pela borda |
 | p51 | 144.42 | 3.42 | inclinados, e a chuva lava | paineis 74% da altura | ok |
 | p52 | 147.83 | 2.92 | o dia nublado | nuvem 45% da altura | herói cortado pela borda; herói fora da janela (entre 12% e 60% da altura) |
 | p53 | 150.75 | 5.42 | o calorão | calor 48% da altura | ok |
@@ -301,7 +301,7 @@ Análise de 3862 quadros a 12 qps (321.8 s).
 **Nenhum alerta.**
 
 
-162 aviso(s) (confira no quadro):
+161 aviso(s) (confira no quadro):
 
 - p02 (2.4 s): herói cortado pela borda
 - p02 (2.4 s): herói fora da janela (entre 12% e 60% da altura)
@@ -325,7 +325,6 @@ Análise de 3862 quadros a 12 qps (321.8 s).
 - p42 (112.1 s): herói cortado pela borda
 - p49 (137.5 s): herói cortado pela borda
 - p50 (142.6 s): herói cortado pela borda
-- p50 (142.6 s): herói fora da janela (entre 12% e 60% da altura)
 - p52 (147.8 s): herói cortado pela borda
 - p52 (147.8 s): herói fora da janela (entre 12% e 60% da altura)
 - p54 (156.2 s): herói cortado pela borda
