@@ -17,11 +17,11 @@ export function criarFio(k, pai, pontos, cor, raio = 0.045, passo = 0.42) {
   const fim = []; for (let i = 0; i < ps.length; i++) { if (i === 0 || i === ps.length - 1) { fim.push(ps[i]); continue; } const a = ps[i - 1], b = ps[i], c = ps[i + 1], r = Math.min(0.14, a.distanceTo(b) / 2.2, b.distanceTo(c) / 2.2); const e = b.clone().add(a.clone().sub(b).setLength(r)), s = b.clone().add(c.clone().sub(b).setLength(r)); const q = new THREE.QuadraticBezierCurve3(e, b, s); for (let j = 0; j <= 6; j++) fim.push(q.getPoint(j / 6)); }
   for (let i = 1; i < fim.length; i++) if (fim[i].distanceTo(fim[i - 1]) > 1e-4) curva.add(new THREE.LineCurve3(fim[i - 1], fim[i]));
   const L = curva.getLength(), seg = Math.max(24, Math.round(L * 14)), RAD = 8;
-  malha(new THREE.TubeGeometry(curva, seg, raio, RAD), mat('#2B3566', { roughness: 0.5 }), pai);
+  const tubo = malha(new THREE.TubeGeometry(curva, seg, raio, RAD), mat('#2B3566', { roughness: 0.5 }), pai);
   const luz = malha(new THREE.TubeGeometry(curva, seg, raio * 1.28, RAD), basico(cor), pai), total = luz.geometry.index.count, n = Math.max(2, Math.floor(L / passo)), bol = [], mb = basico('#FFFFFF');
   for (let i = 0; i < n; i++) { const b = malha(new THREE.SphereGeometry(raio * 2.1, 12, 9), mb, pai); b.userData.encaixe = true; bol.push(b); }
-  return { L, ponto: (u) => curva.getPointAt(Math.min(1, Math.max(0, u))), luz, cor,
-    set(u, t = 0, sentido = 1, vel = 1.6) { luz.visible = u > 0.002; luz.geometry.setDrawRange(0, Math.floor(total * Math.min(1, u) / 3 / (RAD * 2)) * 3 * RAD * 2); const fase = sentido === 0 ? 0.5 + 0.32 * Math.sin(t * 7) : (((t * vel * sentido) / (L / n)) % 1 + 1) % 1; bol.forEach((b, i) => { const v = (i + fase) / n; b.visible = u > 0.002 && v <= u; if (b.visible) b.position.copy(curva.getPointAt(Math.min(1, v))); }); } };
+  return { L, tubo, ponto: (u) => curva.getPointAt(Math.min(1, Math.max(0, u))), luz, cor,
+    set(u, t = 0, sentido = 1, vel = 1.0) { luz.visible = u > 0.002; luz.geometry.setDrawRange(0, Math.floor(total * Math.min(1, u) / 3 / (RAD * 2)) * 3 * RAD * 2); const fase = sentido === 0 ? 0.5 + 0.32 * Math.sin(t * 7) : (((t * vel * sentido) / (L / n)) % 1 + 1) % 1; bol.forEach((b, i) => { const v = (i + fase) / n; b.visible = u > 0.002 && v <= u; if (b.visible) b.position.copy(curva.getPointAt(Math.min(1, v))); }); } };
 }
 
 // ---------- o painel solar: 12 x 6 células, vidro e moldura (o centro na origem, a face para +z) ----------

@@ -50,7 +50,7 @@ Análise de 5025 quadros a 12 qps (418.8 s).
 | C5.2 | pra dar a grossura de um cartão de banco! | cartao | cartao 100% | ok |
 | C6.1 | Cada folha ganha uma capa azul, | capa | capa 100% | ok |
 | C6.2 | que ajuda a segurar a luz, | capa | capa 100% | ok |
-| C6.3 | e uns risquinhos de prata, | prata | prata 57% | ALERTA |
+| C6.3 | e uns risquinhos de prata, | prata | prata 86% | ok |
 | C6.4 | que vão recolher a eletricidade. | prata | prata 100% | ok |
 | C7.1 | Isso é uma célula solar. | celula | celula 100% | ok |
 | C7.2 | Junta setenta e duas, | celulas | celulas 93% | ok |
@@ -208,7 +208,7 @@ Análise de 5025 quadros a 12 qps (418.8 s).
 | p16 | 51.08 | 7.25 | um metro quadrado | metro 34% da altura | ok |
 | p17 | 58.33 | 5.42 | a telha esquenta | telha 65% da altura | ok |
 | p18 | 63.75 | 4.83 | chega o painel | painel 67% da altura | ok |
-| p19 | 68.58 | 1.75 | do que o painel é feito | painel 95% da altura | herói cortado pela borda |
+| p19 | 68.58 | 1.75 | do que o painel é feito | painel 94% da altura | herói cortado pela borda |
 | p20 | 70.33 | 3.25 | a areia e o quartzo | areia 41% da altura | ok |
 | p21 | 73.58 | 1.83 | o forno | forno 84% da altura | herói cortado pela borda; herói fora da janela (entre 12% e 60% da altura) |
 | p22 | 75.42 | 1.92 | sai o silício | silicio 32% da altura | ok |
@@ -219,7 +219,7 @@ Análise de 5025 quadros a 12 qps (418.8 s).
 | p27 | 89.42 | 2.83 | cinco folhas empilhadas | pilha 73% da altura | ok |
 | p28 | 92.25 | 2.42 | a grossura de um cartão | cartao 69% da altura | herói cortado pela borda |
 | p29 | 94.67 | 3.75 | a capa azul | capa 72% da altura | herói cortado pela borda |
-| p30 | 98.42 | 3.17 | os risquinhos de prata | prata 73% da altura | herói cortado pela borda |
+| p30 | 98.42 | 3.17 | os risquinhos de prata | prata 72% da altura | herói cortado pela borda |
 | p31 | 101.58 | 2.33 | uma célula | celula 93% da altura | herói cortado pela borda |
 | p32 | 103.92 | 5.58 | setenta e duas viram um painel | celulas 110% da altura | herói cortado pela borda |
 | p33 | 109.50 | 4.58 | o painel e a pergunta | painel 92% da altura | herói cortado pela borda |
@@ -255,7 +255,7 @@ Análise de 5025 quadros a 12 qps (418.8 s).
 | p63 | 244.17 | 5.00 | o chefe da energia | inversor 33% da altura | ok |
 | p64 | 249.17 | 3.42 | primeiro, a casa | tv 37% da altura | herói cortado pela borda |
 | p65 | 252.58 | 2.42 | depois, a bateria | bateria 38% da altura | ok |
-| p66 | 255.00 | 6.33 | o resto vai pra rua | rua 46% da altura | ok |
+| p66 | 255.00 | 6.33 | o resto vai pra rua | rua 34% da altura | ok |
 | p67 | 261.33 | 5.83 | a bateria de lítio | bateria 39% da altura | ok |
 | p68 | 267.17 | 5.00 | dezesseis células | pilhas 91% da altura | herói cortado pela borda |
 | p69 | 272.17 | 7.50 | os dois lados | catodo 43% da altura | ok |
@@ -298,9 +298,8 @@ Análise de 5025 quadros a 12 qps (418.8 s).
 
 ## Resultado
 
-**1 alerta(s)** (corrija antes de mostrar):
+**Nenhum alerta.**
 
-- C6.3 "e uns risquinhos de prata,": pede "prata" e a tela mostra só 57% do tempo
 
 161 aviso(s) (confira no quadro):
 
@@ -343,22 +342,22 @@ Análise de 5025 quadros a 12 qps (418.8 s).
 - p104 (412.3 s): herói cortado pela borda
 - p104 (412.3 s): herói maior que a largura (afaste a câmera ou use "macro": true)
 - p06: a tela quase não muda em relação ao p05 (diferença 11.9%, 20% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p07: a tela quase não muda em relação ao p06 (diferença 18.0%, 30% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p15: a tela quase não muda em relação ao p14 (diferença 13.0%, 23% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p17: a tela quase não muda em relação ao p16 (diferença 13.6%, 25% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p07: a tela quase não muda em relação ao p06 (diferença 18.2%, 30% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p15: a tela quase não muda em relação ao p14 (diferença 12.8%, 23% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p17: a tela quase não muda em relação ao p16 (diferença 12.8%, 24% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
 - p25: a tela quase não muda em relação ao p24 (diferença 12.4%, 28% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p27: a tela quase não muda em relação ao p26 (diferença 16.1%, 29% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p29: a tela quase não muda em relação ao p28 (diferença 17.7%, 29% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p33: a tela quase não muda em relação ao p32 (diferença 12.0%, 20% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p44: a tela quase não muda em relação ao p43 (diferença 10.2%, 20% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p45: a tela quase não muda em relação ao p44 (diferença 9.9%, 20% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p49: a tela quase não muda em relação ao p48 (diferença 14.7%, 27% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p54: a tela quase não muda em relação ao p53 (diferença 16.9%, 30% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p65: a tela quase não muda em relação ao p64 (diferença 15.5%, 26% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p66: a tela quase não muda em relação ao p65 (diferença 16.1%, 27% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p27: a tela quase não muda em relação ao p26 (diferença 15.7%, 28% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p29: a tela quase não muda em relação ao p28 (diferença 17.7%, 28% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p33: a tela quase não muda em relação ao p32 (diferença 12.1%, 20% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p44: a tela quase não muda em relação ao p43 (diferença 10.3%, 20% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p45: a tela quase não muda em relação ao p44 (diferença 10.0%, 20% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p49: a tela quase não muda em relação ao p48 (diferença 14.6%, 26% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p54: a tela quase não muda em relação ao p53 (diferença 16.8%, 29% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p65: a tela quase não muda em relação ao p64 (diferença 15.7%, 26% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p66: a tela quase não muda em relação ao p65 (diferença 16.2%, 27% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
 - p67: a tela quase não muda em relação ao p66 (diferença 17.0%, 28% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p69: a tela quase não muda em relação ao p68 (diferença 11.6%, 28% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p74: a tela quase não muda em relação ao p73 (diferença 12.8%, 27% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p69: a tela quase não muda em relação ao p68 (diferença 11.5%, 28% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p74: a tela quase não muda em relação ao p73 (diferença 12.5%, 26% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
 - p99: a tela quase não muda em relação ao p98 (diferença 15.4%, 25% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
 - p01: a faixa da legenda fica clara por 3.1 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
 - p03: a faixa da legenda fica clara por 2.3 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
@@ -464,6 +463,6 @@ Análise de 5025 quadros a 12 qps (418.8 s).
 - p103: a faixa da legenda fica clara por 3.1 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
 - p104: a faixa da legenda fica clara por 2.2 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
 - p105: a faixa da legenda fica clara por 1.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- composição: B:texto sobre o heroi em 74.6 s
+- composição: B:texto sobre o heroi em 75.1 s
 
 Folha de contato (1 quadro por segundo): `saida/folha.jpg`
