@@ -12,8 +12,8 @@ Análise de 3862 quadros a 12 qps (321.8 s).
 | A3.1 | Só uma casa | casa | casa 100% | ok |
 | A3.2 | continua acesa. | lampada | lampada 100% | ok |
 | A4.1 | E olha que doido: | lampada | lampada 100% | ok |
-| A4.2 | a luz dessa lâmpada saiu do Sol... | sol | sol 0% | ALERTA |
-| A4.3 | hoje de manhã! | sol | sol 70% | ok |
+| A4.2 | a luz dessa lâmpada saiu do Sol... | sol | sol 91% | ok |
+| A4.3 | hoje de manhã! | sol | sol 100% | ok |
 | A5.1 | Como é que o sol da manhã | sol | sol 100% | ok |
 | A5.2 | fica guardado | bateria | bateria 100% | ok |
 | A5.3 | pra acender a casa de noite? | lampada | lampada 100% | ok |
@@ -54,7 +54,7 @@ Análise de 3862 quadros a 12 qps (321.8 s).
 | C6.4 | que vão recolher a eletricidade. | prata | prata 100% | ok |
 | C7.1 | Isso é uma célula solar. | celula | celula 100% | ok |
 | C7.2 | Junta setenta e duas, | celulas | celulas 93% | ok |
-| C7.3 | cobre com vidro, põe a moldura, | moldura | moldura 33% | ALERTA |
+| C7.3 | cobre com vidro, põe a moldura, | vidro | vidro 100% | ok |
 | C7.4 | e tá pronto o painel! | painel | painel 100% | ok |
 | D1.1 | Tá, mas como é que luz vira eletricidade? | painel | painel 100% | ok |
 | D1.2 | Encolhe comigo, | mascote | mascote 100% | ok |
@@ -168,7 +168,7 @@ Análise de 3862 quadros a 12 qps (321.8 s).
 | I8.2 | No LED, o elétron cai... | contrario | contrario 100% | ok |
 | I8.3 | e devolve a luz! | contrario | contrario 100% | ok |
 | I9.1 | Ela nasce azul, | azul | azul 100% | ok |
-| I9.2 | passa por uma capa amarela, | amarela | amarela 53% | ALERTA |
+| I9.2 | passa por uma capa amarela, | amarela | amarela 100% | ok |
 | I9.3 | e sai branquinha. | branca | branca 100% | ok |
 | I10.1 | E pronto: o sol da manhã | casa | casa 100% | ok |
 | I10.2 | acendeu a sua noite! | lampada | lampada 100% | ok |
@@ -298,13 +298,10 @@ Análise de 3862 quadros a 12 qps (321.8 s).
 
 ## Resultado
 
-**3 alerta(s)** (corrija antes de mostrar):
+**Nenhum alerta.**
 
-- A4.2 "a luz dessa lâmpada saiu do Sol...": pede "sol" e a tela mostra só 0% do tempo
-- C7.3 "cobre com vidro, põe a moldura,": pede "moldura" e a tela mostra só 33% do tempo
-- I9.2 "passa por uma capa amarela,": pede "amarela" e a tela mostra só 53% do tempo
 
-161 aviso(s) (confira no quadro):
+162 aviso(s) (confira no quadro):
 
 - p02 (2.4 s): herói cortado pela borda
 - p02 (2.4 s): herói fora da janela (entre 12% e 60% da altura)
@@ -345,23 +342,24 @@ Análise de 3862 quadros a 12 qps (321.8 s).
 - p102 (310.2 s): herói cortado pela borda
 - p104 (316.1 s): herói cortado pela borda
 - p104 (316.1 s): herói maior que a largura (afaste a câmera ou use "macro": true)
-- p07: a tela quase não muda em relação ao p06 (diferença 18.0%, 30% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p06: a tela quase não muda em relação ao p05 (diferença 11.9%, 20% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p07: a tela quase não muda em relação ao p06 (diferença 17.9%, 30% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
 - p15: a tela quase não muda em relação ao p14 (diferença 13.3%, 23% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
 - p17: a tela quase não muda em relação ao p16 (diferença 13.3%, 24% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
 - p25: a tela quase não muda em relação ao p24 (diferença 12.6%, 28% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
 - p27: a tela quase não muda em relação ao p26 (diferença 16.3%, 29% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
 - p29: a tela quase não muda em relação ao p28 (diferença 17.6%, 28% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p33: a tela quase não muda em relação ao p32 (diferença 12.3%, 20% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p33: a tela quase não muda em relação ao p32 (diferença 12.3%, 21% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
 - p44: a tela quase não muda em relação ao p43 (diferença 10.3%, 21% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
 - p45: a tela quase não muda em relação ao p44 (diferença 9.7%, 19% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p49: a tela quase não muda em relação ao p48 (diferença 14.2%, 26% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p49: a tela quase não muda em relação ao p48 (diferença 14.6%, 26% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
 - p54: a tela quase não muda em relação ao p53 (diferença 17.0%, 30% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
 - p65: a tela quase não muda em relação ao p64 (diferença 15.4%, 26% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
 - p66: a tela quase não muda em relação ao p65 (diferença 16.1%, 27% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
 - p67: a tela quase não muda em relação ao p66 (diferença 17.9%, 30% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p69: a tela quase não muda em relação ao p68 (diferença 11.6%, 28% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p69: a tela quase não muda em relação ao p68 (diferença 11.5%, 28% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
 - p74: a tela quase não muda em relação ao p73 (diferença 12.9%, 27% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p99: a tela quase não muda em relação ao p98 (diferença 15.0%, 24% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p99: a tela quase não muda em relação ao p98 (diferença 14.9%, 24% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
 - p01: a faixa da legenda fica clara por 2.2 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
 - p03: a faixa da legenda fica clara por 1.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
 - p04: a faixa da legenda fica clara por 1.1 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
