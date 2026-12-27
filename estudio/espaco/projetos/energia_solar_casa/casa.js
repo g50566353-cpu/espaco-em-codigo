@@ -92,7 +92,7 @@ export function criarCasa(k, pai) {
 
 // ---------- os caminhos da energia dentro da casa ----------
 export function criarFios(k, pai) {
-  const { INV: I, BAT: B, QUADRO: Q, CAIXA: C, INT: N, LAMP: L, POSTE: P } = CASA, z = -3.53, T = 3.46;
+  const { INV: I, BAT: B, QUADRO: Q, CAIXA: C, INT: N, LAMP: L, POSTE: P } = CASA, z = -3.53, T = 3.18;
   return {
     desce: criarFio(k, pai, [[5.3, 4.36, -0.5], [5.8, 4.36, -0.5], [5.8, 3.62, 0.36], [5.8, 3.4, 0.52], [5.75, 3.2, 0.42], [5.75, 3.2, z + 0.1], [5.75, C[1] + 0.3, z]], COR.cc, 0.05),
     entra: criarFio(k, pai, [[C[0], C[1] - 0.3, z], [C[0], 1.62, z], [I[0] + 0.3, 1.62, z], [I[0] + 0.3, I[1] - 0.3, z]], COR.cc, 0.05),

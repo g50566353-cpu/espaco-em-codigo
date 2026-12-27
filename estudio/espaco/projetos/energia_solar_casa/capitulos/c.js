@@ -1,7 +1,7 @@
 // C: a fábrica. Quartzo, forno, cristal, fatias, a pilha e o cartão, a célula e o painel montado.
 export default (c) => {
   const { THREE, V, T, REG, PI, ease, entre, pop, clamp, lerp, estudio, ESTACAO, kt, brilha, placa, hash, estoura, criarPainel, AUX } = c, { malha, basico, mat, tela, grupo, caixa } = kt, M4 = new THREE.Matrix4(), Q0 = new THREE.Quaternion(), ZERO = V(0, 0, 0);
-  const mSi = () => mat('#8892BC', { roughness: 0.18, metalness: 0.45, emissive: new THREE.Color('#4A5AA0'), emissiveIntensity: 0.18 }), mE = mat('#46508C', { roughness: 0.5 }), mL = mat('#FF7A3C', { roughness: 0.45 }), mT = mat('#19C6B8', { roughness: 0.45 });
+  const mSi = () => mat('#A9B6DE', { roughness: 0.2, metalness: 0.15, emissive: new THREE.Color('#6A7CC0'), emissiveIntensity: 0.22 }), mE = mat('#46508C', { roughness: 0.5 }), mL = mat('#FF7A3C', { roughness: 0.45 }), mT = mat('#19C6B8', { roughness: 0.45 });
   const mesa = (g, x0, x1, y = 1.0, z0 = -1.4, z1 = 1.4) => { caixa(x0, x1, y - 0.25, y, z0, z1, mE, g); caixa(x0, x1, y - 0.19, y - 0.07, z1, z1 + 0.05, mT, g); for (const x of [x0 + 0.4, x1 - 0.4]) caixa(x - 0.15, x + 0.15, 0, y - 0.25, -1.0, 1.0, mE, g); };
   // ---------- quartzo e forno ----------
   const XQ = ESTACAO.QUARTZO, q = estudio(XQ, '#FFB08A', '#E8567A', '#C94A72'); mesa(q, -5.8, -0.9); const pIni = criarPainel(kt, q, 6.4, 3.2);

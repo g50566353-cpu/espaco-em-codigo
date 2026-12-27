@@ -66,7 +66,7 @@ H5 .2 E então, ele chama a bateria.>bateria
 H6 .2 A bola desce a ladeira:>morro / os íons de lítio voltam,>ions / e os elétrons correm pelo fio.>ions
 H7 .9 O inversor desenha a onda de novo,>onda / e a energia segue pra dentro da casa.>caminho
 I1 .2 Ela passa pelo quadro de luz,>quadro / onde cada *disjuntor* protege um pedaço da casa.>disjuntor
-I2 .2 Sobe pela parede, corre por cima do teto,>caminho / desce... e para aqui: no *interruptor*.>interruptor
+I2 .2 Sobe pela parede, corre pelo teto,>caminho / desce... e para aqui: no *interruptor*.>interruptor
 I3 .3 O caminho está cortado,>interruptor / esperando você.>interruptor
 I4 .7 *Clique*!>clique
 I5 .2 A energia entra na lâmpada,>lampada / e um circuitinho faz ela andar>driver / pra um lado só, de novo.>driver
