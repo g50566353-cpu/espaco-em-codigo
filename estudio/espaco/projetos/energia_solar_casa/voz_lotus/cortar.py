@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Corta os cinco blocos da voz Lotus (ElevenLabs) por fala, com os tempos de palavra da transcrição (Scribe).
+"""Corta os cinco blocos da voz final por fala, com os tempos de palavra escritos pelo alinhar.py.
 Entrada: voz_final/bruto/bloco<n>.mp3 e voz_final/bruto/palavras<n>.json (n = 1 a 5). Saída: voz_final/<fala>.wav e voz_lotus/falas_voz.json."""
 import json, os, re, subprocess, unicodedata
 AQUI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -18,10 +18,11 @@ for n, letras in enumerate(['AB', 'CD', 'EF', 'GH', 'IJQ'], 1):
     i = 0
     for f, ps in zip(falas, pal):
         ws = w[i:i + len(ps)]; i += len(ps)
-        t0, t1 = max(0, ws[0]['start'] - 0.04), ws[-1]['end'] + 0.06
-        if i < len(w): t1 = min(t1, w[i]['start'] - 0.01)
+        t0, t1 = max(0, ws[0]['start'] - 0.16), ws[-1]['end'] + 0.22   # a cauda da última palavra não é cortada
+        if i < len(w): t1 = min(t1, w[i]['start'] - 0.17)
+        if i > len(ps): t0 = max(t0, w[i - len(ps) - 1]['end'] + 0.06)
         arq = f"voz_final/{f['id']}.wav"
-        subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', os.path.join(AQUI, f'voz_final/bruto/bloco{n}.mp3'), '-ss', f'{t0:.3f}', '-to', f'{t1:.3f}', '-ac', '1', '-ar', '44100', os.path.join(AQUI, arq)], check=True)
+        subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', os.path.join(AQUI, f'voz_final/bruto/bloco{n}.mp3'), '-ss', f'{t0:.3f}', '-to', f'{t1:.3f}', '-af', f'afade=t=in:d=0.01:st={t0:.3f},afade=t=out:d=0.04:st={t1 - 0.04:.3f}', '-ac', '1', '-ar', '44100', os.path.join(AQUI, arq)], check=True)
         saida.append({'id': f['id'], 'arquivo': arq, 'palavras': [{'t0': round(x['start'] - t0, 3), 't1': round(x['end'] - t0, 3)} for x in ws]})
 json.dump(saida, open(os.path.join(AQUI, 'voz_lotus/falas_voz.json'), 'w'), indent=1)
 print(len(saida), 'falas cortadas')

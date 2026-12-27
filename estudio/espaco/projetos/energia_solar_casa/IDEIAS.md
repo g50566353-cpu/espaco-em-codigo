@@ -1,6 +1,6 @@
 # Do Sol até a lâmpada: energia solar em casa com bateria de lítio
 
-**Perfil:** @Procureiea. Primeiro vídeo longo (domingo), deitado, 1920×1080, 5 a 8 minutos. Mesma série: o mascote de camisa azul conduz, voz Lotus da ElevenLabs, elenco da Vila Coral.
+**Perfil:** @Procureiea. Primeiro vídeo longo (domingo), deitado, 1920×1080, 5 a 8 minutos. Mesma série: o mascote de camisa azul conduz, voz da Elodie (Eleven v4 pela Higgsfield, escolhida para este vídeo; o motivo está em `voz_lotus/LEIA-ME.md`), elenco da Vila Coral.
 **Pergunta-mãe:** como é que o sol da manhã acende uma lâmpada de LED de noite?
 **Resposta que qualquer pessoa repete:** a luz empurra elétrons no painel, o inversor traduz a corrente, a bateria guarda, e o LED transforma tudo de volta em luz.
 **Pergunta final:** "Se a sua rua apagasse hoje à noite, o que não podia faltar na sua casa?"

@@ -1,5 +1,5 @@
-// Monta o linhas.json da voz final (Lotus, ElevenLabs) a partir de voz_lotus/falas_voz.json,
-// feito cortando os cinco blocos por fala com os tempos de palavra da transcrição (Scribe).
+// Monta o linhas.json da voz final (Elodie, Eleven v4) a partir de voz_lotus/falas_voz.json,
+// feito cortando os cinco blocos por fala com os tempos de palavra escritos pelo alinhar.py.
 // Guarda a voz-guia em linhas_guia.json. Uso (da raiz do repositório):
 //   node estudio/espaco/projetos/energia_solar_casa/voz_lotus/montar_linhas.mjs
 import fs from 'node:fs';

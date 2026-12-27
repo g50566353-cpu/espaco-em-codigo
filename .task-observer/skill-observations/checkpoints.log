@@ -343,3 +343,5 @@
 2026-12-27 14:14 [espaco-em-codigo] checkpoint (voz do vídeo de energia solar, segunda tentativa): none logged; incident: ElevenLabs refused again as out of credits and both connectors lack permission to read the balance, an account connection matter and not a skill rule; no user corrections
 2026-12-27 14:15 [espaco-em-codigo] checkpoint (voz do vídeo de energia solar, após reconexão): none logged; incident: the reconnected ElevenLabs connector still opens the same flow, so it is the same workspace, and refuses as out of credits; an account matter and not a skill rule; no user corrections
 2026-12-27 14:46 [espaco-em-codigo] checkpoint (voz do vídeo de energia solar, pedido do vídeo com voz): none logged; no audio had arrived and the flow is empty, so the choice of another voice was put to the user; no user corrections
+2026-12-27 14:55 loaded task-observer — 5 open observations
+2026-12-27 14:55 [bruto] session-start scan: files=38 parsed=38 principles=0

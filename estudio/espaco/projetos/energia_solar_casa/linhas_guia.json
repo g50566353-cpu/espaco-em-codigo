@@ -1,0 +1,8113 @@
+{
+ "titulo": "Do Sol até a lâmpada: a energia solar com bateria de lítio, passo a passo",
+ "total": 319.655,
+ "linhas": [
+  {
+   "id": "A1",
+   "texto": "É noite, e o bairro inteiro apagou.",
+   "t0": 0.25,
+   "t1": 2.25,
+   "dur": 2,
+   "pausa": 0.15,
+   "arquivo": "voz/A1.wav",
+   "pedacos": [
+    {
+     "texto": "É noite, e o bairro inteiro",
+     "bruto": "É noite, e o bairro inteiro",
+     "ouro": [],
+     "ver": [
+      "bairro"
+     ],
+     "t0": 0.27,
+     "t1": 1.756,
+     "palavras": [
+      {
+       "t": "É",
+       "t0": 0.27,
+       "t1": 0.362
+      },
+      {
+       "t": "noite,",
+       "t0": 0.362,
+       "t1": 0.812
+      },
+      {
+       "t": "e",
+       "t0": 0.812,
+       "t1": 0.924
+      },
+      {
+       "t": "o",
+       "t0": 0.924,
+       "t1": 1.037
+      },
+      {
+       "t": "bairro",
+       "t0": 1.037,
+       "t1": 1.374
+      },
+      {
+       "t": "inteiro",
+       "t0": 1.374,
+       "t1": 1.756
+      }
+     ]
+    },
+    {
+     "texto": "apagou.",
+     "bruto": "*apagou*.",
+     "ouro": [
+      "apagou"
+     ],
+     "ver": [
+      "apagao"
+     ],
+     "t0": 1.756,
+     "t1": 2.25,
+     "palavras": [
+      {
+       "t": "apagou.",
+       "t0": 1.756,
+       "t1": 2.25
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "texto": "Nem poste, nem tevê, nem geladeira.",
+   "t0": 2.4,
+   "t1": 4.469,
+   "dur": 2.069,
+   "pausa": 0.15,
+   "arquivo": "voz/A2.wav",
+   "pedacos": [
+    {
+     "texto": "Nem poste, nem tevê, nem geladeira.",
+     "bruto": "Nem poste, nem tevê, nem geladeira.",
+     "ouro": [],
+     "ver": [
+      "bairro"
+     ],
+     "t0": 2.42,
+     "t1": 4.469,
+     "palavras": [
+      {
+       "t": "Nem",
+       "t0": 2.42,
+       "t1": 2.6
+      },
+      {
+       "t": "poste,",
+       "t0": 2.6,
+       "t1": 3.045
+      },
+      {
+       "t": "nem",
+       "t0": 3.045,
+       "t1": 3.245
+      },
+      {
+       "t": "tevê,",
+       "t0": 3.245,
+       "t1": 3.646
+      },
+      {
+       "t": "nem",
+       "t0": 3.646,
+       "t1": 3.846
+      },
+      {
+       "t": "geladeira.",
+       "t0": 3.846,
+       "t1": 4.469
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "texto": "Só uma casa continua acesa.",
+   "t0": 4.619,
+   "t1": 6.205,
+   "dur": 1.586,
+   "pausa": 0.2,
+   "arquivo": "voz/A3.wav",
+   "pedacos": [
+    {
+     "texto": "Só uma casa",
+     "bruto": "Só uma casa",
+     "ouro": [],
+     "ver": [
+      "casa"
+     ],
+     "t0": 4.639,
+     "t1": 5.268,
+     "palavras": [
+      {
+       "t": "Só",
+       "t0": 4.639,
+       "t1": 4.787
+      },
+      {
+       "t": "uma",
+       "t0": 4.787,
+       "t1": 5.003
+      },
+      {
+       "t": "casa",
+       "t0": 5.003,
+       "t1": 5.268
+      }
+     ]
+    },
+    {
+     "texto": "continua acesa.",
+     "bruto": "continua *acesa*.",
+     "ouro": [
+      "acesa"
+     ],
+     "ver": [
+      "lampada"
+     ],
+     "t0": 5.268,
+     "t1": 6.205,
+     "palavras": [
+      {
+       "t": "continua",
+       "t0": 5.268,
+       "t1": 5.724
+      },
+      {
+       "t": "acesa.",
+       "t0": 5.724,
+       "t1": 6.205
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A4",
+   "texto": "E olha que doido: a luz dessa lâmpada saiu do Sol... hoje de manhã!",
+   "t0": 6.405,
+   "t1": 10.129,
+   "dur": 3.724,
+   "pausa": 0.3,
+   "arquivo": "voz/A4.wav",
+   "pedacos": [
+    {
+     "texto": "E olha que doido:",
+     "bruto": "E olha que doido:",
+     "ouro": [],
+     "ver": [
+      "lampada"
+     ],
+     "t0": 6.425,
+     "t1": 7.421,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 6.425,
+       "t1": 6.518
+      },
+      {
+       "t": "olha",
+       "t0": 6.518,
+       "t1": 6.766
+      },
+      {
+       "t": "que",
+       "t0": 6.766,
+       "t1": 6.969
+      },
+      {
+       "t": "doido:",
+       "t0": 6.969,
+       "t1": 7.421
+      }
+     ]
+    },
+    {
+     "texto": "a luz dessa lâmpada saiu do Sol...",
+     "bruto": "a luz dessa lâmpada saiu do *Sol*...",
+     "ouro": [
+      "Sol"
+     ],
+     "ver": [
+      "sol"
+     ],
+     "t0": 7.421,
+     "t1": 9.271,
+     "palavras": [
+      {
+       "t": "a",
+       "t0": 7.421,
+       "t1": 7.533
+      },
+      {
+       "t": "luz",
+       "t0": 7.533,
+       "t1": 7.737
+      },
+      {
+       "t": "dessa",
+       "t0": 7.737,
+       "t1": 8.03
+      },
+      {
+       "t": "lâmpada",
+       "t0": 8.03,
+       "t1": 8.414
+      },
+      {
+       "t": "saiu",
+       "t0": 8.414,
+       "t1": 8.662
+      },
+      {
+       "t": "do",
+       "t0": 8.662,
+       "t1": 8.82
+      },
+      {
+       "t": "Sol...",
+       "t0": 8.82,
+       "t1": 9.271
+      }
+     ]
+    },
+    {
+     "texto": "hoje de manhã!",
+     "bruto": "hoje de manhã!",
+     "ouro": [],
+     "ver": [
+      "sol"
+     ],
+     "t0": 9.271,
+     "t1": 10.129,
+     "palavras": [
+      {
+       "t": "hoje",
+       "t0": 9.271,
+       "t1": 9.52
+      },
+      {
+       "t": "de",
+       "t0": 9.52,
+       "t1": 9.678
+      },
+      {
+       "t": "manhã!",
+       "t0": 9.678,
+       "t1": 10.129
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A5",
+   "texto": "Como é que o sol da manhã fica guardado pra acender a casa de noite?",
+   "t0": 10.429,
+   "t1": 14.153,
+   "dur": 3.724,
+   "pausa": 0.2,
+   "arquivo": "voz/A5.wav",
+   "pedacos": [
+    {
+     "texto": "Como é que o sol da manhã",
+     "bruto": "Como é que o sol da manhã",
+     "ouro": [],
+     "ver": [
+      "sol"
+     ],
+     "t0": 10.449,
+     "t1": 11.82,
+     "palavras": [
+      {
+       "t": "Como",
+       "t0": 10.449,
+       "t1": 10.688
+      },
+      {
+       "t": "é",
+       "t0": 10.688,
+       "t1": 10.806
+      },
+      {
+       "t": "que",
+       "t0": 10.806,
+       "t1": 11.018
+      },
+      {
+       "t": "o",
+       "t0": 11.018,
+       "t1": 11.136
+      },
+      {
+       "t": "sol",
+       "t0": 11.136,
+       "t1": 11.348
+      },
+      {
+       "t": "da",
+       "t0": 11.348,
+       "t1": 11.513
+      },
+      {
+       "t": "manhã",
+       "t0": 11.513,
+       "t1": 11.82
+      }
+     ]
+    },
+    {
+     "texto": "fica guardado",
+     "bruto": "fica guardado",
+     "ouro": [],
+     "ver": [
+      "bateria"
+     ],
+     "t0": 11.82,
+     "t1": 12.527,
+     "palavras": [
+      {
+       "t": "fica",
+       "t0": 11.82,
+       "t1": 12.079
+      },
+      {
+       "t": "guardado",
+       "t0": 12.079,
+       "t1": 12.527
+      }
+     ]
+    },
+    {
+     "texto": "pra acender a casa de noite?",
+     "bruto": "pra acender a casa de noite?",
+     "ouro": [],
+     "ver": [
+      "lampada"
+     ],
+     "t0": 12.527,
+     "t1": 14.153,
+     "palavras": [
+      {
+       "t": "pra",
+       "t0": 12.527,
+       "t1": 12.739
+      },
+      {
+       "t": "acender",
+       "t0": 12.739,
+       "t1": 13.14
+      },
+      {
+       "t": "a",
+       "t0": 13.14,
+       "t1": 13.257
+      },
+      {
+       "t": "casa",
+       "t0": 13.257,
+       "t1": 13.517
+      },
+      {
+       "t": "de",
+       "t0": 13.517,
+       "t1": 13.682
+      },
+      {
+       "t": "noite?",
+       "t0": 13.682,
+       "t1": 14.153
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A6",
+   "texto": "Vem comigo! A gente vai seguir essa energia passo a passo, lá do telhado até o clique do interruptor.",
+   "t0": 14.353,
+   "t1": 20.077,
+   "dur": 5.724,
+   "pausa": 0.9,
+   "arquivo": "voz/A6.wav",
+   "pedacos": [
+    {
+     "texto": "Vem comigo! A gente vai seguir essa energia",
+     "bruto": "Vem comigo! A gente vai seguir essa energia",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 14.373,
+     "t1": 16.782,
+     "palavras": [
+      {
+       "t": "Vem",
+       "t0": 14.373,
+       "t1": 14.569
+      },
+      {
+       "t": "comigo!",
+       "t0": 14.569,
+       "t1": 15.099
+      },
+      {
+       "t": "A",
+       "t0": 15.099,
+       "t1": 15.219
+      },
+      {
+       "t": "gente",
+       "t0": 15.219,
+       "t1": 15.531
+      },
+      {
+       "t": "vai",
+       "t0": 15.531,
+       "t1": 15.748
+      },
+      {
+       "t": "seguir",
+       "t0": 15.748,
+       "t1": 16.109
+      },
+      {
+       "t": "essa",
+       "t0": 16.109,
+       "t1": 16.373
+      },
+      {
+       "t": "energia",
+       "t0": 16.373,
+       "t1": 16.782
+      }
+     ]
+    },
+    {
+     "texto": "passo a passo, lá do telhado",
+     "bruto": "passo a passo, lá do telhado",
+     "ouro": [],
+     "ver": [
+      "paineis"
+     ],
+     "t0": 16.782,
+     "t1": 18.442,
+     "palavras": [
+      {
+       "t": "passo",
+       "t0": 16.782,
+       "t1": 17.095
+      },
+      {
+       "t": "a",
+       "t0": 17.095,
+       "t1": 17.215
+      },
+      {
+       "t": "passo,",
+       "t0": 17.215,
+       "t1": 17.696
+      },
+      {
+       "t": "lá",
+       "t0": 17.696,
+       "t1": 17.864
+      },
+      {
+       "t": "do",
+       "t0": 17.864,
+       "t1": 18.033
+      },
+      {
+       "t": "telhado",
+       "t0": 18.033,
+       "t1": 18.442
+      }
+     ]
+    },
+    {
+     "texto": "até o clique do interruptor.",
+     "bruto": "até o *clique* do interruptor.",
+     "ouro": [
+      "clique"
+     ],
+     "ver": [
+      "interruptor"
+     ],
+     "t0": 18.442,
+     "t1": 20.077,
+     "palavras": [
+      {
+       "t": "até",
+       "t0": 18.442,
+       "t1": 18.658
+      },
+      {
+       "t": "o",
+       "t0": 18.658,
+       "t1": 18.778
+      },
+      {
+       "t": "clique",
+       "t0": 18.778,
+       "t1": 19.139
+      },
+      {
+       "t": "do",
+       "t0": 19.139,
+       "t1": 19.307
+      },
+      {
+       "t": "interruptor.",
+       "t0": 19.307,
+       "t1": 20.077
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "texto": "Tudo começa no Sol, a cento e cinquenta milhões de quilômetros daqui.",
+   "t0": 20.977,
+   "t1": 24.977,
+   "dur": 4,
+   "pausa": 0.2,
+   "arquivo": "voz/B1.wav",
+   "pedacos": [
+    {
+     "texto": "Tudo começa no Sol,",
+     "bruto": "Tudo começa no Sol,",
+     "ouro": [],
+     "ver": [
+      "sol"
+     ],
+     "t0": 20.997,
+     "t1": 22.187,
+     "palavras": [
+      {
+       "t": "Tudo",
+       "t0": 20.997,
+       "t1": 21.249
+      },
+      {
+       "t": "começa",
+       "t0": 21.249,
+       "t1": 21.619
+      },
+      {
+       "t": "no",
+       "t0": 21.619,
+       "t1": 21.792
+      },
+      {
+       "t": "Sol,",
+       "t0": 21.792,
+       "t1": 22.187
+      }
+     ]
+    },
+    {
+     "texto": "a cento e cinquenta milhões de quilômetros daqui.",
+     "bruto": "a cento e cinquenta milhões de quilômetros daqui.",
+     "ouro": [],
+     "ver": [
+      "terra"
+     ],
+     "t0": 22.187,
+     "t1": 24.977,
+     "palavras": [
+      {
+       "t": "a",
+       "t0": 22.187,
+       "t1": 22.31
+      },
+      {
+       "t": "cento",
+       "t0": 22.31,
+       "t1": 22.631
+      },
+      {
+       "t": "e",
+       "t0": 22.631,
+       "t1": 22.755
+      },
+      {
+       "t": "cinquenta",
+       "t0": 22.755,
+       "t1": 23.273
+      },
+      {
+       "t": "milhões",
+       "t0": 23.273,
+       "t1": 23.693
+      },
+      {
+       "t": "de",
+       "t0": 23.693,
+       "t1": 23.866
+      },
+      {
+       "t": "quilômetros",
+       "t0": 23.866,
+       "t1": 24.483
+      },
+      {
+       "t": "daqui.",
+       "t0": 24.483,
+       "t1": 24.977
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "texto": "A luz sai de lá e leva uns oito minutos pra chegar na Terra.",
+   "t0": 25.177,
+   "t1": 28.418,
+   "dur": 3.241,
+   "pausa": 0.2,
+   "arquivo": "voz/B2.wav",
+   "pedacos": [
+    {
+     "texto": "A luz sai de lá",
+     "bruto": "A luz sai de lá",
+     "ouro": [],
+     "ver": [
+      "sol"
+     ],
+     "t0": 25.197,
+     "t1": 26.027,
+     "palavras": [
+      {
+       "t": "A",
+       "t0": 25.197,
+       "t1": 25.292
+      },
+      {
+       "t": "luz",
+       "t0": 25.292,
+       "t1": 25.499
+      },
+      {
+       "t": "sai",
+       "t0": 25.499,
+       "t1": 25.706
+      },
+      {
+       "t": "de",
+       "t0": 25.706,
+       "t1": 25.867
+      },
+      {
+       "t": "lá",
+       "t0": 25.867,
+       "t1": 26.027
+      }
+     ]
+    },
+    {
+     "texto": "e leva uns oito minutos pra chegar na Terra.",
+     "bruto": "e leva uns *oito minutos* pra chegar na Terra.",
+     "ouro": [
+      "oito minutos"
+     ],
+     "ver": [
+      "viagem"
+     ],
+     "t0": 26.027,
+     "t1": 28.418,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 26.027,
+       "t1": 26.142
+      },
+      {
+       "t": "leva",
+       "t0": 26.142,
+       "t1": 26.395
+      },
+      {
+       "t": "uns",
+       "t0": 26.395,
+       "t1": 26.602
+      },
+      {
+       "t": "oito",
+       "t0": 26.602,
+       "t1": 26.855
+      },
+      {
+       "t": "minutos",
+       "t0": 26.855,
+       "t1": 27.246
+      },
+      {
+       "t": "pra",
+       "t0": 27.246,
+       "t1": 27.453
+      },
+      {
+       "t": "chegar",
+       "t0": 27.453,
+       "t1": 27.797
+      },
+      {
+       "t": "na",
+       "t0": 27.797,
+       "t1": 27.958
+      },
+      {
+       "t": "Terra.",
+       "t0": 27.958,
+       "t1": 28.418
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B3",
+   "texto": "Ou seja: a luz que está batendo no telhado agora saiu do Sol antes de você começar a ver este vídeo!",
+   "t0": 28.618,
+   "t1": 34.135,
+   "dur": 5.517,
+   "pausa": 0.3,
+   "arquivo": "voz/B3.wav",
+   "pedacos": [
+    {
+     "texto": "Ou seja: a luz que está batendo no telhado agora",
+     "bruto": "Ou seja: a luz que está batendo no telhado agora",
+     "ouro": [],
+     "ver": [
+      "telhado"
+     ],
+     "t0": 28.638,
+     "t1": 31.294,
+     "palavras": [
+      {
+       "t": "Ou",
+       "t0": 28.638,
+       "t1": 28.784
+      },
+      {
+       "t": "seja:",
+       "t0": 28.784,
+       "t1": 29.21
+      },
+      {
+       "t": "a",
+       "t0": 29.21,
+       "t1": 29.328
+      },
+      {
+       "t": "luz",
+       "t0": 29.328,
+       "t1": 29.541
+      },
+      {
+       "t": "que",
+       "t0": 29.541,
+       "t1": 29.755
+      },
+      {
+       "t": "está",
+       "t0": 29.755,
+       "t1": 30.015
+      },
+      {
+       "t": "batendo",
+       "t0": 30.015,
+       "t1": 30.418
+      },
+      {
+       "t": "no",
+       "t0": 30.418,
+       "t1": 30.583
+      },
+      {
+       "t": "telhado",
+       "t0": 30.583,
+       "t1": 30.986
+      },
+      {
+       "t": "agora",
+       "t0": 30.986,
+       "t1": 31.294
+      }
+     ]
+    },
+    {
+     "texto": "saiu do Sol antes de você começar a ver este vídeo!",
+     "bruto": "saiu do Sol antes de você começar a ver este vídeo!",
+     "ouro": [],
+     "ver": [
+      "telhado"
+     ],
+     "t0": 31.294,
+     "t1": 34.135,
+     "palavras": [
+      {
+       "t": "saiu",
+       "t0": 31.294,
+       "t1": 31.554
+      },
+      {
+       "t": "do",
+       "t0": 31.554,
+       "t1": 31.72
+      },
+      {
+       "t": "Sol",
+       "t0": 31.72,
+       "t1": 31.933
+      },
+      {
+       "t": "antes",
+       "t0": 31.933,
+       "t1": 32.241
+      },
+      {
+       "t": "de",
+       "t0": 32.241,
+       "t1": 32.406
+      },
+      {
+       "t": "você",
+       "t0": 32.406,
+       "t1": 32.667
+      },
+      {
+       "t": "começar",
+       "t0": 32.667,
+       "t1": 33.069
+      },
+      {
+       "t": "a",
+       "t0": 33.069,
+       "t1": 33.188
+      },
+      {
+       "t": "ver",
+       "t0": 33.188,
+       "t1": 33.401
+      },
+      {
+       "t": "este",
+       "t0": 33.401,
+       "t1": 33.661
+      },
+      {
+       "t": "vídeo!",
+       "t0": 33.661,
+       "t1": 34.135
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B4",
+   "texto": "Ela vem em pacotinhos de energia, chamados fótons.",
+   "t0": 34.435,
+   "t1": 37.401,
+   "dur": 2.966,
+   "pausa": 0.2,
+   "arquivo": "voz/B4.wav",
+   "pedacos": [
+    {
+     "texto": "Ela vem em pacotinhos de energia,",
+     "bruto": "Ela vem em pacotinhos de energia,",
+     "ouro": [],
+     "ver": [
+      "fotons"
+     ],
+     "t0": 34.455,
+     "t1": 36.388,
+     "palavras": [
+      {
+       "t": "Ela",
+       "t0": 34.455,
+       "t1": 34.657
+      },
+      {
+       "t": "vem",
+       "t0": 34.657,
+       "t1": 34.88
+      },
+      {
+       "t": "em",
+       "t0": 34.88,
+       "t1": 35.053
+      },
+      {
+       "t": "pacotinhos",
+       "t0": 35.053,
+       "t1": 35.621
+      },
+      {
+       "t": "de",
+       "t0": 35.621,
+       "t1": 35.794
+      },
+      {
+       "t": "energia,",
+       "t0": 35.794,
+       "t1": 36.388
+      }
+     ]
+    },
+    {
+     "texto": "chamados fótons.",
+     "bruto": "chamados *fótons*.",
+     "ouro": [
+      "fótons"
+     ],
+     "ver": [
+      "fotons"
+     ],
+     "t0": 36.388,
+     "t1": 37.401,
+     "palavras": [
+      {
+       "t": "chamados",
+       "t0": 36.388,
+       "t1": 36.857
+      },
+      {
+       "t": "fótons.",
+       "t0": 36.857,
+       "t1": 37.401
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B5",
+   "texto": "E é muita coisa: com sol forte, cada metro quadrado de telhado recebe uns mil watts.",
+   "t0": 37.601,
+   "t1": 42.36,
+   "dur": 4.759,
+   "pausa": 0.25,
+   "arquivo": "voz/B5.wav",
+   "pedacos": [
+    {
+     "texto": "E é muita coisa: com sol forte,",
+     "bruto": "E é muita coisa: com sol forte,",
+     "ouro": [],
+     "ver": [
+      "fotons"
+     ],
+     "t0": 37.621,
+     "t1": 39.519,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 37.621,
+       "t1": 37.719
+      },
+      {
+       "t": "é",
+       "t0": 37.719,
+       "t1": 37.838
+      },
+      {
+       "t": "muita",
+       "t0": 37.838,
+       "t1": 38.146
+      },
+      {
+       "t": "coisa:",
+       "t0": 38.146,
+       "t1": 38.619
+      },
+      {
+       "t": "com",
+       "t0": 38.619,
+       "t1": 38.832
+      },
+      {
+       "t": "sol",
+       "t0": 38.832,
+       "t1": 39.045
+      },
+      {
+       "t": "forte,",
+       "t0": 39.045,
+       "t1": 39.519
+      }
+     ]
+    },
+    {
+     "texto": "cada metro quadrado de telhado",
+     "bruto": "cada metro quadrado de telhado",
+     "ouro": [],
+     "ver": [
+      "metro"
+     ],
+     "t0": 39.519,
+     "t1": 41.105,
+     "palavras": [
+      {
+       "t": "cada",
+       "t0": 39.519,
+       "t1": 39.779
+      },
+      {
+       "t": "metro",
+       "t0": 39.779,
+       "t1": 40.087
+      },
+      {
+       "t": "quadrado",
+       "t0": 40.087,
+       "t1": 40.537
+      },
+      {
+       "t": "de",
+       "t0": 40.537,
+       "t1": 40.703
+      },
+      {
+       "t": "telhado",
+       "t0": 40.703,
+       "t1": 41.105
+      }
+     ]
+    },
+    {
+     "texto": "recebe uns mil watts.",
+     "bruto": "recebe uns *mil watts*.",
+     "ouro": [
+      "mil watts"
+     ],
+     "ver": [
+      "metro"
+     ],
+     "t0": 41.105,
+     "t1": 42.36,
+     "palavras": [
+      {
+       "t": "recebe",
+       "t0": 41.105,
+       "t1": 41.46
+      },
+      {
+       "t": "uns",
+       "t0": 41.46,
+       "t1": 41.673
+      },
+      {
+       "t": "mil",
+       "t0": 41.673,
+       "t1": 41.886
+      },
+      {
+       "t": "watts.",
+       "t0": 41.886,
+       "t1": 42.36
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B6",
+   "texto": "Só que, na maioria das casas, isso tudo só serve pra esquentar a telha.",
+   "t0": 42.61,
+   "t1": 46.61,
+   "dur": 4,
+   "pausa": 0.2,
+   "arquivo": "voz/B6.wav",
+   "pedacos": [
+    {
+     "texto": "Só que, na maioria das casas,",
+     "bruto": "Só que, na maioria das casas,",
+     "ouro": [],
+     "ver": [
+      "telhado"
+     ],
+     "t0": 42.63,
+     "t1": 44.367,
+     "palavras": [
+      {
+       "t": "Só",
+       "t0": 42.63,
+       "t1": 42.772
+      },
+      {
+       "t": "que,",
+       "t0": 42.772,
+       "t1": 43.142
+      },
+      {
+       "t": "na",
+       "t0": 43.142,
+       "t1": 43.304
+      },
+      {
+       "t": "maioria",
+       "t0": 43.304,
+       "t1": 43.697
+      },
+      {
+       "t": "das",
+       "t0": 43.697,
+       "t1": 43.905
+      },
+      {
+       "t": "casas,",
+       "t0": 43.905,
+       "t1": 44.367
+      }
+     ]
+    },
+    {
+     "texto": "isso tudo só serve pra esquentar a telha.",
+     "bruto": "isso tudo só serve pra esquentar a telha.",
+     "ouro": [],
+     "ver": [
+      "telha"
+     ],
+     "t0": 44.367,
+     "t1": 46.61,
+     "palavras": [
+      {
+       "t": "isso",
+       "t0": 44.367,
+       "t1": 44.622
+      },
+      {
+       "t": "tudo",
+       "t0": 44.622,
+       "t1": 44.876
+      },
+      {
+       "t": "só",
+       "t0": 44.876,
+       "t1": 45.038
+      },
+      {
+       "t": "serve",
+       "t0": 45.038,
+       "t1": 45.338
+      },
+      {
+       "t": "pra",
+       "t0": 45.338,
+       "t1": 45.546
+      },
+      {
+       "t": "esquentar",
+       "t0": 45.546,
+       "t1": 46.032
+      },
+      {
+       "t": "a",
+       "t0": 46.032,
+       "t1": 46.148
+      },
+      {
+       "t": "telha.",
+       "t0": 46.148,
+       "t1": 46.61
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B7",
+   "texto": "Quem muda essa história é ele: o painel solar.",
+   "t0": 46.81,
+   "t1": 49.431,
+   "dur": 2.621,
+   "pausa": 0.9,
+   "arquivo": "voz/B7.wav",
+   "pedacos": [
+    {
+     "texto": "Quem muda essa história é ele:",
+     "bruto": "Quem muda essa história é ele:",
+     "ouro": [],
+     "ver": [
+      "painel"
+     ],
+     "t0": 46.83,
+     "t1": 48.503,
+     "palavras": [
+      {
+       "t": "Quem",
+       "t0": 46.83,
+       "t1": 47.065
+      },
+      {
+       "t": "muda",
+       "t0": 47.065,
+       "t1": 47.32
+      },
+      {
+       "t": "essa",
+       "t0": 47.32,
+       "t1": 47.575
+      },
+      {
+       "t": "história",
+       "t0": 47.575,
+       "t1": 48.016
+      },
+      {
+       "t": "é",
+       "t0": 48.016,
+       "t1": 48.132
+      },
+      {
+       "t": "ele:",
+       "t0": 48.132,
+       "t1": 48.503
+      }
+     ]
+    },
+    {
+     "texto": "o painel solar.",
+     "bruto": "o *painel solar*.",
+     "ouro": [
+      "painel solar"
+     ],
+     "ver": [
+      "painel"
+     ],
+     "t0": 48.503,
+     "t1": 49.431,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 48.503,
+       "t1": 48.619
+      },
+      {
+       "t": "painel",
+       "t0": 48.619,
+       "t1": 48.967
+      },
+      {
+       "t": "solar.",
+       "t0": 48.967,
+       "t1": 49.431
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "texto": "E sabe do que ele é feito? De uma prima da areia da praia: o quartzo.",
+   "t0": 50.331,
+   "t1": 54.055,
+   "dur": 3.724,
+   "pausa": 0.2,
+   "arquivo": "voz/C1.wav",
+   "pedacos": [
+    {
+     "texto": "E sabe do que ele é feito?",
+     "bruto": "E sabe do que ele é feito?",
+     "ouro": [],
+     "ver": [
+      "painel"
+     ],
+     "t0": 50.351,
+     "t1": 51.768,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 50.351,
+       "t1": 50.44
+      },
+      {
+       "t": "sabe",
+       "t0": 50.44,
+       "t1": 50.679
+      },
+      {
+       "t": "do",
+       "t0": 50.679,
+       "t1": 50.832
+      },
+      {
+       "t": "que",
+       "t0": 50.832,
+       "t1": 51.028
+      },
+      {
+       "t": "ele",
+       "t0": 51.028,
+       "t1": 51.224
+      },
+      {
+       "t": "é",
+       "t0": 51.224,
+       "t1": 51.333
+      },
+      {
+       "t": "feito?",
+       "t0": 51.333,
+       "t1": 51.768
+      }
+     ]
+    },
+    {
+     "texto": "De uma prima da areia da praia:",
+     "bruto": "De uma prima da areia da praia:",
+     "ouro": [],
+     "ver": [
+      "areia"
+     ],
+     "t0": 51.768,
+     "t1": 53.423,
+     "palavras": [
+      {
+       "t": "De",
+       "t0": 51.768,
+       "t1": 51.921
+      },
+      {
+       "t": "uma",
+       "t0": 51.921,
+       "t1": 52.117
+      },
+      {
+       "t": "prima",
+       "t0": 52.117,
+       "t1": 52.4
+      },
+      {
+       "t": "da",
+       "t0": 52.4,
+       "t1": 52.552
+      },
+      {
+       "t": "areia",
+       "t0": 52.552,
+       "t1": 52.835
+      },
+      {
+       "t": "da",
+       "t0": 52.835,
+       "t1": 52.988
+      },
+      {
+       "t": "praia:",
+       "t0": 52.988,
+       "t1": 53.423
+      }
+     ]
+    },
+    {
+     "texto": "o quartzo.",
+     "bruto": "o *quartzo*.",
+     "ouro": [
+      "quartzo"
+     ],
+     "ver": [
+      "quartzo"
+     ],
+     "t0": 53.423,
+     "t1": 54.055,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 53.423,
+       "t1": 53.532
+      },
+      {
+       "t": "quartzo.",
+       "t0": 53.532,
+       "t1": 54.055
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "texto": "Num forno fortíssimo, o quartzo vira silício.",
+   "t0": 54.255,
+   "t1": 56.945,
+   "dur": 2.69,
+   "pausa": 0.2,
+   "arquivo": "voz/C2.wav",
+   "pedacos": [
+    {
+     "texto": "Num forno fortíssimo,",
+     "bruto": "Num forno fortíssimo,",
+     "ouro": [],
+     "ver": [
+      "forno"
+     ],
+     "t0": 54.275,
+     "t1": 55.538,
+     "palavras": [
+      {
+       "t": "Num",
+       "t0": 54.275,
+       "t1": 54.477
+      },
+      {
+       "t": "forno",
+       "t0": 54.477,
+       "t1": 54.798
+      },
+      {
+       "t": "fortíssimo,",
+       "t0": 54.798,
+       "t1": 55.538
+      }
+     ]
+    },
+    {
+     "texto": "o quartzo vira silício.",
+     "bruto": "o quartzo vira *silício*.",
+     "ouro": [
+      "silício"
+     ],
+     "ver": [
+      "silicio"
+     ],
+     "t0": 55.538,
+     "t1": 56.945,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 55.538,
+       "t1": 55.662
+      },
+      {
+       "t": "quartzo",
+       "t0": 55.662,
+       "t1": 56.081
+      },
+      {
+       "t": "vira",
+       "t0": 56.081,
+       "t1": 56.353
+      },
+      {
+       "t": "silício.",
+       "t0": 56.353,
+       "t1": 56.945
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "texto": "O silício é derretido a mais de mil e quatrocentos graus, e dali puxam, bem devagar, um cristal gigante.",
+   "t0": 57.145,
+   "t1": 63.076,
+   "dur": 5.931,
+   "pausa": 0.2,
+   "arquivo": "voz/C3.wav",
+   "pedacos": [
+    {
+     "texto": "O silício é derretido",
+     "bruto": "O silício é derretido",
+     "ouro": [],
+     "ver": [
+      "cadinho"
+     ],
+     "t0": 57.165,
+     "t1": 58.288,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 57.165,
+       "t1": 57.264
+      },
+      {
+       "t": "silício",
+       "t0": 57.264,
+       "t1": 57.669
+      },
+      {
+       "t": "é",
+       "t0": 57.669,
+       "t1": 57.788
+      },
+      {
+       "t": "derretido",
+       "t0": 57.788,
+       "t1": 58.288
+      }
+     ]
+    },
+    {
+     "texto": "a mais de mil e quatrocentos graus,",
+     "bruto": "a mais de mil e quatrocentos graus,",
+     "ouro": [],
+     "ver": [
+      "cadinho"
+     ],
+     "t0": 58.288,
+     "t1": 60.289,
+     "palavras": [
+      {
+       "t": "a",
+       "t0": 58.288,
+       "t1": 58.407
+      },
+      {
+       "t": "mais",
+       "t0": 58.407,
+       "t1": 58.669
+      },
+      {
+       "t": "de",
+       "t0": 58.669,
+       "t1": 58.836
+      },
+      {
+       "t": "mil",
+       "t0": 58.836,
+       "t1": 59.051
+      },
+      {
+       "t": "e",
+       "t0": 59.051,
+       "t1": 59.17
+      },
+      {
+       "t": "quatrocentos",
+       "t0": 59.17,
+       "t1": 59.813
+      },
+      {
+       "t": "graus,",
+       "t0": 59.813,
+       "t1": 60.289
+      }
+     ]
+    },
+    {
+     "texto": "e dali puxam, bem devagar,",
+     "bruto": "e dali puxam, bem devagar,",
+     "ouro": [],
+     "ver": [
+      "cristal"
+     ],
+     "t0": 60.289,
+     "t1": 61.933,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 60.289,
+       "t1": 60.408
+      },
+      {
+       "t": "dali",
+       "t0": 60.408,
+       "t1": 60.67
+      },
+      {
+       "t": "puxam,",
+       "t0": 60.67,
+       "t1": 61.147
+      },
+      {
+       "t": "bem",
+       "t0": 61.147,
+       "t1": 61.361
+      },
+      {
+       "t": "devagar,",
+       "t0": 61.361,
+       "t1": 61.933
+      }
+     ]
+    },
+    {
+     "texto": "um cristal gigante.",
+     "bruto": "um cristal *gigante*.",
+     "ouro": [
+      "gigante"
+     ],
+     "ver": [
+      "cristal"
+     ],
+     "t0": 61.933,
+     "t1": 63.076,
+     "palavras": [
+      {
+       "t": "um",
+       "t0": 61.933,
+       "t1": 62.099
+      },
+      {
+       "t": "cristal",
+       "t0": 62.099,
+       "t1": 62.504
+      },
+      {
+       "t": "gigante.",
+       "t0": 62.504,
+       "t1": 63.076
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "texto": "Depois, um fio com pó de diamante fatia o cristal em folhas.",
+   "t0": 63.276,
+   "t1": 66.655,
+   "dur": 3.379,
+   "pausa": 0.2,
+   "arquivo": "voz/C4.wav",
+   "pedacos": [
+    {
+     "texto": "Depois, um fio com pó de diamante",
+     "bruto": "Depois, um fio com pó de diamante",
+     "ouro": [],
+     "ver": [
+      "fio"
+     ],
+     "t0": 63.296,
+     "t1": 65.153,
+     "palavras": [
+      {
+       "t": "Depois,",
+       "t0": 63.296,
+       "t1": 63.792
+      },
+      {
+       "t": "um",
+       "t0": 63.792,
+       "t1": 63.956
+      },
+      {
+       "t": "fio",
+       "t0": 63.956,
+       "t1": 64.168
+      },
+      {
+       "t": "com",
+       "t0": 64.168,
+       "t1": 64.379
+      },
+      {
+       "t": "pó",
+       "t0": 64.379,
+       "t1": 64.543
+      },
+      {
+       "t": "de",
+       "t0": 64.543,
+       "t1": 64.707
+      },
+      {
+       "t": "diamante",
+       "t0": 64.707,
+       "t1": 65.153
+      }
+     ]
+    },
+    {
+     "texto": "fatia o cristal em folhas.",
+     "bruto": "fatia o cristal em folhas.",
+     "ouro": [],
+     "ver": [
+      "fatias"
+     ],
+     "t0": 65.153,
+     "t1": 66.655,
+     "palavras": [
+      {
+       "t": "fatia",
+       "t0": 65.153,
+       "t1": 65.458
+      },
+      {
+       "t": "o",
+       "t0": 65.458,
+       "t1": 65.576
+      },
+      {
+       "t": "cristal",
+       "t0": 65.576,
+       "t1": 65.974
+      },
+      {
+       "t": "em",
+       "t0": 65.974,
+       "t1": 66.139
+      },
+      {
+       "t": "folhas.",
+       "t0": 66.139,
+       "t1": 66.655
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C5",
+   "texto": "E são tão finas, que precisa de umas cinco pra dar a grossura de um cartão de banco!",
+   "t0": 66.855,
+   "t1": 71.476,
+   "dur": 4.621,
+   "pausa": 0.25,
+   "arquivo": "voz/C5.wav",
+   "pedacos": [
+    {
+     "texto": "E são tão finas, que precisa de umas cinco",
+     "bruto": "E são tão finas, que precisa de umas *cinco*",
+     "ouro": [
+      "cinco"
+     ],
+     "ver": [
+      "pilha"
+     ],
+     "t0": 66.875,
+     "t1": 69.189,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 66.875,
+       "t1": 66.972
+      },
+      {
+       "t": "são",
+       "t0": 66.972,
+       "t1": 67.182
+      },
+      {
+       "t": "tão",
+       "t0": 67.182,
+       "t1": 67.392
+      },
+      {
+       "t": "finas,",
+       "t0": 67.392,
+       "t1": 67.859
+      },
+      {
+       "t": "que",
+       "t0": 67.859,
+       "t1": 68.069
+      },
+      {
+       "t": "precisa",
+       "t0": 68.069,
+       "t1": 68.465
+      },
+      {
+       "t": "de",
+       "t0": 68.465,
+       "t1": 68.629
+      },
+      {
+       "t": "umas",
+       "t0": 68.629,
+       "t1": 68.885
+      },
+      {
+       "t": "cinco",
+       "t0": 68.885,
+       "t1": 69.189
+      }
+     ]
+    },
+    {
+     "texto": "pra dar a grossura de um cartão de banco!",
+     "bruto": "pra dar a grossura de um cartão de banco!",
+     "ouro": [],
+     "ver": [
+      "cartao"
+     ],
+     "t0": 69.189,
+     "t1": 71.476,
+     "palavras": [
+      {
+       "t": "pra",
+       "t0": 69.189,
+       "t1": 69.399
+      },
+      {
+       "t": "dar",
+       "t0": 69.399,
+       "t1": 69.609
+      },
+      {
+       "t": "a",
+       "t0": 69.609,
+       "t1": 69.726
+      },
+      {
+       "t": "grossura",
+       "t0": 69.726,
+       "t1": 70.169
+      },
+      {
+       "t": "de",
+       "t0": 70.169,
+       "t1": 70.332
+      },
+      {
+       "t": "um",
+       "t0": 70.332,
+       "t1": 70.496
+      },
+      {
+       "t": "cartão",
+       "t0": 70.496,
+       "t1": 70.846
+      },
+      {
+       "t": "de",
+       "t0": 70.846,
+       "t1": 71.009
+      },
+      {
+       "t": "banco!",
+       "t0": 71.009,
+       "t1": 71.476
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C6",
+   "texto": "Cada folha ganha uma capa azul, que ajuda a segurar a luz, e uns risquinhos de prata, que vão recolher a eletricidade.",
+   "t0": 71.726,
+   "t1": 78.416,
+   "dur": 6.69,
+   "pausa": 0.2,
+   "arquivo": "voz/C6.wav",
+   "pedacos": [
+    {
+     "texto": "Cada folha ganha uma capa azul,",
+     "bruto": "Cada folha ganha uma capa azul,",
+     "ouro": [],
+     "ver": [
+      "capa"
+     ],
+     "t0": 71.746,
+     "t1": 73.518,
+     "palavras": [
+      {
+       "t": "Cada",
+       "t0": 71.746,
+       "t1": 71.989
+      },
+      {
+       "t": "folha",
+       "t0": 71.989,
+       "t1": 72.299
+      },
+      {
+       "t": "ganha",
+       "t0": 72.299,
+       "t1": 72.61
+      },
+      {
+       "t": "uma",
+       "t0": 72.61,
+       "t1": 72.825
+      },
+      {
+       "t": "capa",
+       "t0": 72.825,
+       "t1": 73.088
+      },
+      {
+       "t": "azul,",
+       "t0": 73.088,
+       "t1": 73.518
+      }
+     ]
+    },
+    {
+     "texto": "que ajuda a segurar a luz,",
+     "bruto": "que ajuda a segurar a luz,",
+     "ouro": [],
+     "ver": [
+      "capa"
+     ],
+     "t0": 73.518,
+     "t1": 75.071,
+     "palavras": [
+      {
+       "t": "que",
+       "t0": 73.518,
+       "t1": 73.733
+      },
+      {
+       "t": "ajuda",
+       "t0": 73.733,
+       "t1": 74.044
+      },
+      {
+       "t": "a",
+       "t0": 74.044,
+       "t1": 74.163
+      },
+      {
+       "t": "segurar",
+       "t0": 74.163,
+       "t1": 74.569
+      },
+      {
+       "t": "a",
+       "t0": 74.569,
+       "t1": 74.689
+      },
+      {
+       "t": "luz,",
+       "t0": 74.689,
+       "t1": 75.071
+      }
+     ]
+    },
+    {
+     "texto": "e uns risquinhos de prata,",
+     "bruto": "e uns risquinhos de *prata*,",
+     "ouro": [
+      "prata"
+     ],
+     "ver": [
+      "prata"
+     ],
+     "t0": 75.071,
+     "t1": 76.6,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 75.071,
+       "t1": 75.19
+      },
+      {
+       "t": "uns",
+       "t0": 75.19,
+       "t1": 75.405
+      },
+      {
+       "t": "risquinhos",
+       "t0": 75.405,
+       "t1": 75.955
+      },
+      {
+       "t": "de",
+       "t0": 75.955,
+       "t1": 76.122
+      },
+      {
+       "t": "prata,",
+       "t0": 76.122,
+       "t1": 76.6
+      }
+     ]
+    },
+    {
+     "texto": "que vão recolher a eletricidade.",
+     "bruto": "que vão recolher a eletricidade.",
+     "ouro": [],
+     "ver": [
+      "prata"
+     ],
+     "t0": 76.6,
+     "t1": 78.416,
+     "palavras": [
+      {
+       "t": "que",
+       "t0": 76.6,
+       "t1": 76.815
+      },
+      {
+       "t": "vão",
+       "t0": 76.815,
+       "t1": 77.03
+      },
+      {
+       "t": "recolher",
+       "t0": 77.03,
+       "t1": 77.484
+      },
+      {
+       "t": "a",
+       "t0": 77.484,
+       "t1": 77.604
+      },
+      {
+       "t": "eletricidade.",
+       "t0": 77.604,
+       "t1": 78.416
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C7",
+   "texto": "Isso é uma célula solar. Junta setenta e duas, cobre com vidro, põe a moldura, e tá pronto o painel!",
+   "t0": 78.616,
+   "t1": 84.202,
+   "dur": 5.586,
+   "pausa": 0.9,
+   "arquivo": "voz/C7.wav",
+   "pedacos": [
+    {
+     "texto": "Isso é uma célula solar.",
+     "bruto": "Isso é uma célula solar.",
+     "ouro": [],
+     "ver": [
+      "celula"
+     ],
+     "t0": 78.636,
+     "t1": 79.973,
+     "palavras": [
+      {
+       "t": "Isso",
+       "t0": 78.636,
+       "t1": 78.865
+      },
+      {
+       "t": "é",
+       "t0": 78.865,
+       "t1": 78.978
+      },
+      {
+       "t": "uma",
+       "t0": 78.978,
+       "t1": 79.181
+      },
+      {
+       "t": "célula",
+       "t0": 79.181,
+       "t1": 79.521
+      },
+      {
+       "t": "solar.",
+       "t0": 79.521,
+       "t1": 79.973
+      }
+     ]
+    },
+    {
+     "texto": "Junta setenta e duas,",
+     "bruto": "Junta setenta e duas,",
+     "ouro": [],
+     "ver": [
+      "celulas"
+     ],
+     "t0": 79.973,
+     "t1": 81.172,
+     "palavras": [
+      {
+       "t": "Junta",
+       "t0": 79.973,
+       "t1": 80.267
+      },
+      {
+       "t": "setenta",
+       "t0": 80.267,
+       "t1": 80.651
+      },
+      {
+       "t": "e",
+       "t0": 80.651,
+       "t1": 80.764
+      },
+      {
+       "t": "duas,",
+       "t0": 80.764,
+       "t1": 81.172
+      }
+     ]
+    },
+    {
+     "texto": "cobre com vidro, põe a moldura,",
+     "bruto": "cobre com vidro, põe a moldura,",
+     "ouro": [],
+     "ver": [
+      "vidro"
+     ],
+     "t0": 81.172,
+     "t1": 82.981,
+     "palavras": [
+      {
+       "t": "cobre",
+       "t0": 81.172,
+       "t1": 81.466
+      },
+      {
+       "t": "com",
+       "t0": 81.466,
+       "t1": 81.669
+      },
+      {
+       "t": "vidro,",
+       "t0": 81.669,
+       "t1": 82.121
+      },
+      {
+       "t": "põe",
+       "t0": 82.121,
+       "t1": 82.325
+      },
+      {
+       "t": "a",
+       "t0": 82.325,
+       "t1": 82.438
+      },
+      {
+       "t": "moldura,",
+       "t0": 82.438,
+       "t1": 82.981
+      }
+     ]
+    },
+    {
+     "texto": "e tá pronto o painel!",
+     "bruto": "e tá pronto o painel!",
+     "ouro": [],
+     "ver": [
+      "painel"
+     ],
+     "t0": 82.981,
+     "t1": 84.202,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 82.981,
+       "t1": 83.094
+      },
+      {
+       "t": "tá",
+       "t0": 83.094,
+       "t1": 83.252
+      },
+      {
+       "t": "pronto",
+       "t0": 83.252,
+       "t1": 83.591
+      },
+      {
+       "t": "o",
+       "t0": 83.591,
+       "t1": 83.704
+      },
+      {
+       "t": "painel!",
+       "t0": 83.704,
+       "t1": 84.202
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "texto": "Tá, mas como é que luz vira eletricidade? Encolhe comigo, e vamos entrar numa célula!",
+   "t0": 85.102,
+   "t1": 89.999,
+   "dur": 4.897,
+   "pausa": 0.3,
+   "arquivo": "voz/D1.wav",
+   "pedacos": [
+    {
+     "texto": "Tá, mas como é que luz vira eletricidade?",
+     "bruto": "Tá, mas como é que luz vira eletricidade?",
+     "ouro": [],
+     "ver": [
+      "painel"
+     ],
+     "t0": 85.122,
+     "t1": 87.515,
+     "palavras": [
+      {
+       "t": "Tá,",
+       "t0": 85.122,
+       "t1": 85.433
+      },
+      {
+       "t": "mas",
+       "t0": 85.433,
+       "t1": 85.646
+      },
+      {
+       "t": "como",
+       "t0": 85.646,
+       "t1": 85.906
+      },
+      {
+       "t": "é",
+       "t0": 85.906,
+       "t1": 86.025
+      },
+      {
+       "t": "que",
+       "t0": 86.025,
+       "t1": 86.238
+      },
+      {
+       "t": "luz",
+       "t0": 86.238,
+       "t1": 86.45
+      },
+      {
+       "t": "vira",
+       "t0": 86.45,
+       "t1": 86.711
+      },
+      {
+       "t": "eletricidade?",
+       "t0": 86.711,
+       "t1": 87.515
+      }
+     ]
+    },
+    {
+     "texto": "Encolhe comigo,",
+     "bruto": "Encolhe comigo,",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 87.515,
+     "t1": 88.438,
+     "palavras": [
+      {
+       "t": "Encolhe",
+       "t0": 87.515,
+       "t1": 87.917
+      },
+      {
+       "t": "comigo,",
+       "t0": 87.917,
+       "t1": 88.438
+      }
+     ]
+    },
+    {
+     "texto": "e vamos entrar numa célula!",
+     "bruto": "e vamos entrar numa célula!",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 88.438,
+     "t1": 89.999,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 88.438,
+       "t1": 88.556
+      },
+      {
+       "t": "vamos",
+       "t0": 88.556,
+       "t1": 88.863
+      },
+      {
+       "t": "entrar",
+       "t0": 88.863,
+       "t1": 89.218
+      },
+      {
+       "t": "numa",
+       "t0": 89.218,
+       "t1": 89.479
+      },
+      {
+       "t": "célula!",
+       "t0": 89.479,
+       "t1": 89.999
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D2",
+   "texto": "Aqui dentro tem duas camadas de silício.",
+   "t0": 90.299,
+   "t1": 92.644,
+   "dur": 2.345,
+   "pausa": 0.2,
+   "arquivo": "voz/D2.wav",
+   "pedacos": [
+    {
+     "texto": "Aqui dentro tem duas camadas de silício.",
+     "bruto": "Aqui dentro tem duas camadas de silício.",
+     "ouro": [],
+     "ver": [
+      "camadas"
+     ],
+     "t0": 90.319,
+     "t1": 92.644,
+     "palavras": [
+      {
+       "t": "Aqui",
+       "t0": 90.319,
+       "t1": 90.573
+      },
+      {
+       "t": "dentro",
+       "t0": 90.573,
+       "t1": 90.948
+      },
+      {
+       "t": "tem",
+       "t0": 90.948,
+       "t1": 91.172
+      },
+      {
+       "t": "duas",
+       "t0": 91.172,
+       "t1": 91.447
+      },
+      {
+       "t": "camadas",
+       "t0": 91.447,
+       "t1": 91.871
+      },
+      {
+       "t": "de",
+       "t0": 91.871,
+       "t1": 92.045
+      },
+      {
+       "t": "silício.",
+       "t0": 92.045,
+       "t1": 92.644
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D3",
+   "texto": "Na de cima, sobram elétrons. Na de baixo, faltam.",
+   "t0": 92.844,
+   "t1": 95.672,
+   "dur": 2.828,
+   "pausa": 0.2,
+   "arquivo": "voz/D3.wav",
+   "pedacos": [
+    {
+     "texto": "Na de cima, sobram elétrons.",
+     "bruto": "Na de cima, *sobram* elétrons.",
+     "ouro": [
+      "sobram"
+     ],
+     "ver": [
+      "cima"
+     ],
+     "t0": 92.864,
+     "t1": 94.444,
+     "palavras": [
+      {
+       "t": "Na",
+       "t0": 92.864,
+       "t1": 92.997
+      },
+      {
+       "t": "de",
+       "t0": 92.997,
+       "t1": 93.151
+      },
+      {
+       "t": "cima,",
+       "t0": 93.151,
+       "t1": 93.546
+      },
+      {
+       "t": "sobram",
+       "t0": 93.546,
+       "t1": 93.874
+      },
+      {
+       "t": "elétrons.",
+       "t0": 93.874,
+       "t1": 94.444
+      }
+     ]
+    },
+    {
+     "texto": "Na de baixo, faltam.",
+     "bruto": "Na de baixo, *faltam*.",
+     "ouro": [
+      "faltam"
+     ],
+     "ver": [
+      "baixo"
+     ],
+     "t0": 94.444,
+     "t1": 95.672,
+     "palavras": [
+      {
+       "t": "Na",
+       "t0": 94.444,
+       "t1": 94.598
+      },
+      {
+       "t": "de",
+       "t0": 94.598,
+       "t1": 94.751
+      },
+      {
+       "t": "baixo,",
+       "t0": 94.751,
+       "t1": 95.19
+      },
+      {
+       "t": "faltam.",
+       "t0": 95.19,
+       "t1": 95.672
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D4",
+   "texto": "E onde as duas se encontram aparece uma ladeira invisível, que só empurra pra um lado.",
+   "t0": 95.872,
+   "t1": 100.769,
+   "dur": 4.897,
+   "pausa": 0.2,
+   "arquivo": "voz/D4.wav",
+   "pedacos": [
+    {
+     "texto": "E onde as duas se encontram",
+     "bruto": "E onde as duas se encontram",
+     "ouro": [],
+     "ver": [
+      "juncao"
+     ],
+     "t0": 95.892,
+     "t1": 97.39,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 95.892,
+       "t1": 95.994
+      },
+      {
+       "t": "onde",
+       "t0": 95.994,
+       "t1": 96.264
+      },
+      {
+       "t": "as",
+       "t0": 96.264,
+       "t1": 96.435
+      },
+      {
+       "t": "duas",
+       "t0": 96.435,
+       "t1": 96.705
+      },
+      {
+       "t": "se",
+       "t0": 96.705,
+       "t1": 96.876
+      },
+      {
+       "t": "encontram",
+       "t0": 96.876,
+       "t1": 97.39
+      }
+     ]
+    },
+    {
+     "texto": "aparece uma ladeira invisível,",
+     "bruto": "aparece uma ladeira invisível,",
+     "ouro": [],
+     "ver": [
+      "ladeira"
+     ],
+     "t0": 97.39,
+     "t1": 99.129,
+     "palavras": [
+      {
+       "t": "aparece",
+       "t0": 97.39,
+       "t1": 97.806
+      },
+      {
+       "t": "uma",
+       "t0": 97.806,
+       "t1": 98.027
+      },
+      {
+       "t": "ladeira",
+       "t0": 98.027,
+       "t1": 98.443
+      },
+      {
+       "t": "invisível,",
+       "t0": 98.443,
+       "t1": 99.129
+      }
+     ]
+    },
+    {
+     "texto": "que só empurra pra um lado.",
+     "bruto": "que só empurra pra um lado.",
+     "ouro": [],
+     "ver": [
+      "ladeira"
+     ],
+     "t0": 99.129,
+     "t1": 100.769,
+     "palavras": [
+      {
+       "t": "que",
+       "t0": 99.129,
+       "t1": 99.349
+      },
+      {
+       "t": "só",
+       "t0": 99.349,
+       "t1": 99.52
+      },
+      {
+       "t": "empurra",
+       "t0": 99.52,
+       "t1": 99.937
+      },
+      {
+       "t": "pra",
+       "t0": 99.937,
+       "t1": 100.157
+      },
+      {
+       "t": "um",
+       "t0": 100.157,
+       "t1": 100.328
+      },
+      {
+       "t": "lado.",
+       "t0": 100.328,
+       "t1": 100.769
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D5",
+   "texto": "Aí chega um fóton e... pá! Arranca um elétron do lugar.",
+   "t0": 100.969,
+   "t1": 104.072,
+   "dur": 3.103,
+   "pausa": 0.25,
+   "arquivo": "voz/D5.wav",
+   "pedacos": [
+    {
+     "texto": "Aí chega um fóton e... pá!",
+     "bruto": "Aí chega um fóton e... *pá*!",
+     "ouro": [
+      "pá"
+     ],
+     "ver": [
+      "foton"
+     ],
+     "t0": 100.989,
+     "t1": 102.543,
+     "palavras": [
+      {
+       "t": "Aí",
+       "t0": 100.989,
+       "t1": 101.126
+      },
+      {
+       "t": "chega",
+       "t0": 101.126,
+       "t1": 101.419
+      },
+      {
+       "t": "um",
+       "t0": 101.419,
+       "t1": 101.576
+      },
+      {
+       "t": "fóton",
+       "t0": 101.576,
+       "t1": 101.868
+      },
+      {
+       "t": "e...",
+       "t0": 101.868,
+       "t1": 102.228
+      },
+      {
+       "t": "pá!",
+       "t0": 102.228,
+       "t1": 102.543
+      }
+     ]
+    },
+    {
+     "texto": "Arranca um elétron do lugar.",
+     "bruto": "Arranca um elétron do lugar.",
+     "ouro": [],
+     "ver": [
+      "eletron"
+     ],
+     "t0": 102.543,
+     "t1": 104.072,
+     "palavras": [
+      {
+       "t": "Arranca",
+       "t0": 102.543,
+       "t1": 102.925
+      },
+      {
+       "t": "um",
+       "t0": 102.925,
+       "t1": 103.083
+      },
+      {
+       "t": "elétron",
+       "t0": 103.083,
+       "t1": 103.465
+      },
+      {
+       "t": "do",
+       "t0": 103.465,
+       "t1": 103.622
+      },
+      {
+       "t": "lugar.",
+       "t0": 103.622,
+       "t1": 104.072
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D6",
+   "texto": "A ladeira empurra esse elétron pra cima, até o risquinho de prata.",
+   "t0": 104.322,
+   "t1": 108.115,
+   "dur": 3.793,
+   "pausa": 0.2,
+   "arquivo": "voz/D6.wav",
+   "pedacos": [
+    {
+     "texto": "A ladeira empurra esse elétron pra cima,",
+     "bruto": "A ladeira empurra esse elétron pra cima,",
+     "ouro": [],
+     "ver": [
+      "eletron"
+     ],
+     "t0": 104.342,
+     "t1": 106.608,
+     "palavras": [
+      {
+       "t": "A",
+       "t0": 104.342,
+       "t1": 104.444
+      },
+      {
+       "t": "ladeira",
+       "t0": 104.444,
+       "t1": 104.857
+      },
+      {
+       "t": "empurra",
+       "t0": 104.857,
+       "t1": 105.27
+      },
+      {
+       "t": "esse",
+       "t0": 105.27,
+       "t1": 105.538
+      },
+      {
+       "t": "elétron",
+       "t0": 105.538,
+       "t1": 105.951
+      },
+      {
+       "t": "pra",
+       "t0": 105.951,
+       "t1": 106.17
+      },
+      {
+       "t": "cima,",
+       "t0": 106.17,
+       "t1": 106.608
+      }
+     ]
+    },
+    {
+     "texto": "até o risquinho de prata.",
+     "bruto": "até o risquinho de prata.",
+     "ouro": [],
+     "ver": [
+      "prata2"
+     ],
+     "t0": 106.608,
+     "t1": 108.115,
+     "palavras": [
+      {
+       "t": "até",
+       "t0": 106.608,
+       "t1": 106.826
+      },
+      {
+       "t": "o",
+       "t0": 106.826,
+       "t1": 106.948
+      },
+      {
+       "t": "risquinho",
+       "t0": 106.948,
+       "t1": 107.459
+      },
+      {
+       "t": "de",
+       "t0": 107.459,
+       "t1": 107.629
+      },
+      {
+       "t": "prata.",
+       "t0": 107.629,
+       "t1": 108.115
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D7",
+   "texto": "De lá, ele sai pelo fio, faz o trabalho dele, e volta por baixo.",
+   "t0": 108.315,
+   "t1": 111.832,
+   "dur": 3.517,
+   "pausa": 0.2,
+   "arquivo": "voz/D7.wav",
+   "pedacos": [
+    {
+     "texto": "De lá, ele sai pelo fio,",
+     "bruto": "De lá, ele sai pelo fio,",
+     "ouro": [],
+     "ver": [
+      "fio"
+     ],
+     "t0": 108.335,
+     "t1": 109.73,
+     "palavras": [
+      {
+       "t": "De",
+       "t0": 108.335,
+       "t1": 108.465
+      },
+      {
+       "t": "lá,",
+       "t0": 108.465,
+       "t1": 108.765
+      },
+      {
+       "t": "ele",
+       "t0": 108.765,
+       "t1": 108.958
+      },
+      {
+       "t": "sai",
+       "t0": 108.958,
+       "t1": 109.151
+      },
+      {
+       "t": "pelo",
+       "t0": 109.151,
+       "t1": 109.387
+      },
+      {
+       "t": "fio,",
+       "t0": 109.387,
+       "t1": 109.73
+      }
+     ]
+    },
+    {
+     "texto": "faz o trabalho dele,",
+     "bruto": "faz o trabalho dele,",
+     "ouro": [],
+     "ver": [
+      "trabalho"
+     ],
+     "t0": 109.73,
+     "t1": 110.824,
+     "palavras": [
+      {
+       "t": "faz",
+       "t0": 109.73,
+       "t1": 109.923
+      },
+      {
+       "t": "o",
+       "t0": 109.923,
+       "t1": 110.031
+      },
+      {
+       "t": "trabalho",
+       "t0": 110.031,
+       "t1": 110.438
+      },
+      {
+       "t": "dele,",
+       "t0": 110.438,
+       "t1": 110.824
+      }
+     ]
+    },
+    {
+     "texto": "e volta por baixo.",
+     "bruto": "e volta por baixo.",
+     "ouro": [],
+     "ver": [
+      "volta"
+     ],
+     "t0": 110.824,
+     "t1": 111.832,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 110.824,
+       "t1": 110.931
+      },
+      {
+       "t": "volta",
+       "t0": 110.931,
+       "t1": 111.21
+      },
+      {
+       "t": "por",
+       "t0": 111.21,
+       "t1": 111.403
+      },
+      {
+       "t": "baixo.",
+       "t0": 111.403,
+       "t1": 111.832
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D8",
+   "texto": "Um elétron atrás do outro, sem parar: isso é a corrente elétrica.",
+   "t0": 112.032,
+   "t1": 115.756,
+   "dur": 3.724,
+   "pausa": 0.3,
+   "arquivo": "voz/D8.wav",
+   "pedacos": [
+    {
+     "texto": "Um elétron atrás do outro, sem parar:",
+     "bruto": "Um elétron atrás do outro, sem parar:",
+     "ouro": [],
+     "ver": [
+      "fila"
+     ],
+     "t0": 112.052,
+     "t1": 114.21,
+     "palavras": [
+      {
+       "t": "Um",
+       "t0": 112.052,
+       "t1": 112.196
+      },
+      {
+       "t": "elétron",
+       "t0": 112.196,
+       "t1": 112.594
+      },
+      {
+       "t": "atrás",
+       "t0": 112.594,
+       "t1": 112.899
+      },
+      {
+       "t": "do",
+       "t0": 112.899,
+       "t1": 113.063
+      },
+      {
+       "t": "outro,",
+       "t0": 113.063,
+       "t1": 113.531
+      },
+      {
+       "t": "sem",
+       "t0": 113.531,
+       "t1": 113.742
+      },
+      {
+       "t": "parar:",
+       "t0": 113.742,
+       "t1": 114.21
+      }
+     ]
+    },
+    {
+     "texto": "isso é a corrente elétrica.",
+     "bruto": "isso é a *corrente elétrica*.",
+     "ouro": [
+      "corrente elétrica"
+     ],
+     "ver": [
+      "fila"
+     ],
+     "t0": 114.21,
+     "t1": 115.756,
+     "palavras": [
+      {
+       "t": "isso",
+       "t0": 114.21,
+       "t1": 114.468
+      },
+      {
+       "t": "é",
+       "t0": 114.468,
+       "t1": 114.585
+      },
+      {
+       "t": "a",
+       "t0": 114.585,
+       "t1": 114.702
+      },
+      {
+       "t": "corrente",
+       "t0": 114.702,
+       "t1": 115.147
+      },
+      {
+       "t": "elétrica.",
+       "t0": 115.147,
+       "t1": 115.756
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D9",
+   "texto": "Uma célula sozinha é fraquinha: dá só meio volt.",
+   "t0": 116.056,
+   "t1": 118.815,
+   "dur": 2.759,
+   "pausa": 0.2,
+   "arquivo": "voz/D9.wav",
+   "pedacos": [
+    {
+     "texto": "Uma célula sozinha é fraquinha:",
+     "bruto": "Uma célula sozinha é fraquinha:",
+     "ouro": [],
+     "ver": [
+      "umacelula"
+     ],
+     "t0": 116.076,
+     "t1": 117.801,
+     "palavras": [
+      {
+       "t": "Uma",
+       "t0": 116.076,
+       "t1": 116.268
+      },
+      {
+       "t": "célula",
+       "t0": 116.268,
+       "t1": 116.622
+      },
+      {
+       "t": "sozinha",
+       "t0": 116.622,
+       "t1": 117.023
+      },
+      {
+       "t": "é",
+       "t0": 117.023,
+       "t1": 117.141
+      },
+      {
+       "t": "fraquinha:",
+       "t0": 117.141,
+       "t1": 117.801
+      }
+     ]
+    },
+    {
+     "texto": "dá só meio volt.",
+     "bruto": "dá só *meio volt*.",
+     "ouro": [
+      "meio volt"
+     ],
+     "ver": [
+      "umacelula"
+     ],
+     "t0": 117.801,
+     "t1": 118.815,
+     "palavras": [
+      {
+       "t": "dá",
+       "t0": 117.801,
+       "t1": 117.966
+      },
+      {
+       "t": "só",
+       "t0": 117.966,
+       "t1": 118.131
+      },
+      {
+       "t": "meio",
+       "t0": 118.131,
+       "t1": 118.391
+      },
+      {
+       "t": "volt.",
+       "t0": 118.391,
+       "t1": 118.815
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D10",
+   "texto": "Mas com setenta e duas em fila, a força vai somando, e passa de trinta e cinco volts!",
+   "t0": 119.015,
+   "t1": 123.705,
+   "dur": 4.69,
+   "pausa": 0.25,
+   "arquivo": "voz/D10.wav",
+   "pedacos": [
+    {
+     "texto": "Mas com setenta e duas em fila, a força vai somando,",
+     "bruto": "Mas com setenta e duas em fila, a força vai somando,",
+     "ouro": [],
+     "ver": [
+      "soma"
+     ],
+     "t0": 119.035,
+     "t1": 121.921,
+     "palavras": [
+      {
+       "t": "Mas",
+       "t0": 119.035,
+       "t1": 119.221
+      },
+      {
+       "t": "com",
+       "t0": 119.221,
+       "t1": 119.427
+      },
+      {
+       "t": "setenta",
+       "t0": 119.427,
+       "t1": 119.816
+      },
+      {
+       "t": "e",
+       "t0": 119.816,
+       "t1": 119.93
+      },
+      {
+       "t": "duas",
+       "t0": 119.93,
+       "t1": 120.182
+      },
+      {
+       "t": "em",
+       "t0": 120.182,
+       "t1": 120.342
+      },
+      {
+       "t": "fila,",
+       "t0": 120.342,
+       "t1": 120.754
+      },
+      {
+       "t": "a",
+       "t0": 120.754,
+       "t1": 120.868
+      },
+      {
+       "t": "força",
+       "t0": 120.868,
+       "t1": 121.166
+      },
+      {
+       "t": "vai",
+       "t0": 121.166,
+       "t1": 121.371
+      },
+      {
+       "t": "somando,",
+       "t0": 121.371,
+       "t1": 121.921
+      }
+     ]
+    },
+    {
+     "texto": "e passa de trinta e cinco volts!",
+     "bruto": "e passa de *trinta e cinco* volts!",
+     "ouro": [
+      "trinta e cinco"
+     ],
+     "ver": [
+      "soma"
+     ],
+     "t0": 121.921,
+     "t1": 123.705,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 121.921,
+       "t1": 122.035
+      },
+      {
+       "t": "passa",
+       "t0": 122.035,
+       "t1": 122.332
+      },
+      {
+       "t": "de",
+       "t0": 122.332,
+       "t1": 122.492
+      },
+      {
+       "t": "trinta",
+       "t0": 122.492,
+       "t1": 122.836
+      },
+      {
+       "t": "e",
+       "t0": 122.836,
+       "t1": 122.95
+      },
+      {
+       "t": "cinco",
+       "t0": 122.95,
+       "t1": 123.247
+      },
+      {
+       "t": "volts!",
+       "t0": 123.247,
+       "t1": 123.705
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D11",
+   "texto": "E nem toda luz vira energia, viu? De cada cinco partes, o painel aproveita mais ou menos uma.",
+   "t0": 123.955,
+   "t1": 129.196,
+   "dur": 5.241,
+   "pausa": 0.2,
+   "arquivo": "voz/D11.wav",
+   "pedacos": [
+    {
+     "texto": "E nem toda luz vira energia, viu?",
+     "bruto": "E nem toda luz vira energia, viu?",
+     "ouro": [],
+     "ver": [
+      "quinto"
+     ],
+     "t0": 123.975,
+     "t1": 125.926,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 123.975,
+       "t1": 124.071
+      },
+      {
+       "t": "nem",
+       "t0": 124.071,
+       "t1": 124.28
+      },
+      {
+       "t": "toda",
+       "t0": 124.28,
+       "t1": 124.535
+      },
+      {
+       "t": "luz",
+       "t0": 124.535,
+       "t1": 124.743
+      },
+      {
+       "t": "vira",
+       "t0": 124.743,
+       "t1": 124.999
+      },
+      {
+       "t": "energia,",
+       "t0": 124.999,
+       "t1": 125.555
+      },
+      {
+       "t": "viu?",
+       "t0": 125.555,
+       "t1": 125.926
+      }
+     ]
+    },
+    {
+     "texto": "De cada cinco partes, o painel aproveita",
+     "bruto": "De cada cinco partes, o painel aproveita",
+     "ouro": [],
+     "ver": [
+      "quinto"
+     ],
+     "t0": 125.926,
+     "t1": 128.106,
+     "palavras": [
+      {
+       "t": "De",
+       "t0": 125.926,
+       "t1": 126.089
+      },
+      {
+       "t": "cada",
+       "t0": 126.089,
+       "t1": 126.344
+      },
+      {
+       "t": "cinco",
+       "t0": 126.344,
+       "t1": 126.645
+      },
+      {
+       "t": "partes,",
+       "t0": 126.645,
+       "t1": 127.155
+      },
+      {
+       "t": "o",
+       "t0": 127.155,
+       "t1": 127.271
+      },
+      {
+       "t": "painel",
+       "t0": 127.271,
+       "t1": 127.619
+      },
+      {
+       "t": "aproveita",
+       "t0": 127.619,
+       "t1": 128.106
+      }
+     ]
+    },
+    {
+     "texto": "mais ou menos uma.",
+     "bruto": "mais ou menos *uma*.",
+     "ouro": [
+      "uma"
+     ],
+     "ver": [
+      "quinto"
+     ],
+     "t0": 128.106,
+     "t1": 129.196,
+     "palavras": [
+      {
+       "t": "mais",
+       "t0": 128.106,
+       "t1": 128.361
+      },
+      {
+       "t": "ou",
+       "t0": 128.361,
+       "t1": 128.523
+      },
+      {
+       "t": "menos",
+       "t0": 128.523,
+       "t1": 128.825
+      },
+      {
+       "t": "uma.",
+       "t0": 128.825,
+       "t1": 129.196
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D12",
+   "texto": "O resto vira calor, ou escapa.",
+   "t0": 129.396,
+   "t1": 131.12,
+   "dur": 1.724,
+   "pausa": 0.9,
+   "arquivo": "voz/D12.wav",
+   "pedacos": [
+    {
+     "texto": "O resto vira calor, ou escapa.",
+     "bruto": "O resto vira calor, ou escapa.",
+     "ouro": [],
+     "ver": [
+      "resto"
+     ],
+     "t0": 129.416,
+     "t1": 131.12,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 129.416,
+       "t1": 129.507
+      },
+      {
+       "t": "resto",
+       "t0": 129.507,
+       "t1": 129.794
+      },
+      {
+       "t": "vira",
+       "t0": 129.794,
+       "t1": 130.037
+      },
+      {
+       "t": "calor,",
+       "t0": 130.037,
+       "t1": 130.479
+      },
+      {
+       "t": "ou",
+       "t0": 130.479,
+       "t1": 130.634
+      },
+      {
+       "t": "escapa.",
+       "t0": 130.634,
+       "t1": 131.12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E1",
+   "texto": "Agora, bora pro telhado! Primeiro entram os trilhos, presos na madeira, embaixo da telha.",
+   "t0": 132.02,
+   "t1": 137.261,
+   "dur": 5.241,
+   "pausa": 0.2,
+   "arquivo": "voz/E1.wav",
+   "pedacos": [
+    {
+     "texto": "Agora, bora pro telhado!",
+     "bruto": "Agora, bora pro telhado!",
+     "ouro": [],
+     "ver": [
+      "telhado"
+     ],
+     "t0": 132.04,
+     "t1": 133.552,
+     "palavras": [
+      {
+       "t": "Agora,",
+       "t0": 132.04,
+       "t1": 132.499
+      },
+      {
+       "t": "bora",
+       "t0": 132.499,
+       "t1": 132.762
+      },
+      {
+       "t": "pro",
+       "t0": 132.762,
+       "t1": 132.977
+      },
+      {
+       "t": "telhado!",
+       "t0": 132.977,
+       "t1": 133.552
+      }
+     ]
+    },
+    {
+     "texto": "Primeiro entram os trilhos,",
+     "bruto": "Primeiro entram os *trilhos*,",
+     "ouro": [
+      "trilhos"
+     ],
+     "ver": [
+      "trilhos"
+     ],
+     "t0": 133.552,
+     "t1": 135.107,
+     "palavras": [
+      {
+       "t": "Primeiro",
+       "t0": 133.552,
+       "t1": 134.006
+      },
+      {
+       "t": "entram",
+       "t0": 134.006,
+       "t1": 134.365
+      },
+      {
+       "t": "os",
+       "t0": 134.365,
+       "t1": 134.533
+      },
+      {
+       "t": "trilhos,",
+       "t0": 134.533,
+       "t1": 135.107
+      }
+     ]
+    },
+    {
+     "texto": "presos na madeira, embaixo da telha.",
+     "bruto": "presos na madeira, embaixo da telha.",
+     "ouro": [],
+     "ver": [
+      "madeira"
+     ],
+     "t0": 135.107,
+     "t1": 137.261,
+     "palavras": [
+      {
+       "t": "presos",
+       "t0": 135.107,
+       "t1": 135.466
+      },
+      {
+       "t": "na",
+       "t0": 135.466,
+       "t1": 135.634
+      },
+      {
+       "t": "madeira,",
+       "t0": 135.634,
+       "t1": 136.208
+      },
+      {
+       "t": "embaixo",
+       "t0": 136.208,
+       "t1": 136.615
+      },
+      {
+       "t": "da",
+       "t0": 136.615,
+       "t1": 136.782
+      },
+      {
+       "t": "telha.",
+       "t0": 136.782,
+       "t1": 137.261
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "texto": "Depois, os painéis, de preferência virados pro norte, porque, na maior parte do Brasil, o Sol passa mais desse lado.",
+   "t0": 137.461,
+   "t1": 144.151,
+   "dur": 6.69,
+   "pausa": 0.25,
+   "arquivo": "voz/E2.wav",
+   "pedacos": [
+    {
+     "texto": "Depois, os painéis, de preferência",
+     "bruto": "Depois, os painéis, de preferência",
+     "ouro": [],
+     "ver": [
+      "paineis"
+     ],
+     "t0": 137.481,
+     "t1": 139.463,
+     "palavras": [
+      {
+       "t": "Depois,",
+       "t0": 137.481,
+       "t1": 137.979
+      },
+      {
+       "t": "os",
+       "t0": 137.979,
+       "t1": 138.144
+      },
+      {
+       "t": "painéis,",
+       "t0": 138.144,
+       "t1": 138.709
+      },
+      {
+       "t": "de",
+       "t0": 138.709,
+       "t1": 138.874
+      },
+      {
+       "t": "preferência",
+       "t0": 138.874,
+       "t1": 139.463
+      }
+     ]
+    },
+    {
+     "texto": "virados pro norte,",
+     "bruto": "virados pro *norte*,",
+     "ouro": [
+      "norte"
+     ],
+     "ver": [
+      "norte"
+     ],
+     "t0": 139.463,
+     "t1": 140.547,
+     "palavras": [
+      {
+       "t": "virados",
+       "t0": 139.463,
+       "t1": 139.864
+      },
+      {
+       "t": "pro",
+       "t0": 139.864,
+       "t1": 140.076
+      },
+      {
+       "t": "norte,",
+       "t0": 140.076,
+       "t1": 140.547
+      }
+     ]
+    },
+    {
+     "texto": "porque, na maior parte do Brasil,",
+     "bruto": "porque, na maior parte do Brasil,",
+     "ouro": [],
+     "ver": [
+      "norte"
+     ],
+     "t0": 140.547,
+     "t1": 142.526,
+     "palavras": [
+      {
+       "t": "porque,",
+       "t0": 140.547,
+       "t1": 141.065
+      },
+      {
+       "t": "na",
+       "t0": 141.065,
+       "t1": 141.23
+      },
+      {
+       "t": "maior",
+       "t0": 141.23,
+       "t1": 141.536
+      },
+      {
+       "t": "parte",
+       "t0": 141.536,
+       "t1": 141.842
+      },
+      {
+       "t": "do",
+       "t0": 141.842,
+       "t1": 142.007
+      },
+      {
+       "t": "Brasil,",
+       "t0": 142.007,
+       "t1": 142.526
+      }
+     ]
+    },
+    {
+     "texto": "o Sol passa mais desse lado.",
+     "bruto": "o Sol passa mais desse lado.",
+     "ouro": [],
+     "ver": [
+      "sol"
+     ],
+     "t0": 142.526,
+     "t1": 144.151,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 142.526,
+       "t1": 142.643
+      },
+      {
+       "t": "Sol",
+       "t0": 142.643,
+       "t1": 142.855
+      },
+      {
+       "t": "passa",
+       "t0": 142.855,
+       "t1": 143.162
+      },
+      {
+       "t": "mais",
+       "t0": 143.162,
+       "t1": 143.421
+      },
+      {
+       "t": "desse",
+       "t0": 143.421,
+       "t1": 143.727
+      },
+      {
+       "t": "lado.",
+       "t0": 143.727,
+       "t1": 144.151
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "texto": "Eles ficam inclinados, e a própria chuva ajuda a lavar.",
+   "t0": 144.401,
+   "t1": 147.573,
+   "dur": 3.172,
+   "pausa": 0.2,
+   "arquivo": "voz/E3.wav",
+   "pedacos": [
+    {
+     "texto": "Eles ficam inclinados,",
+     "bruto": "Eles ficam inclinados,",
+     "ouro": [],
+     "ver": [
+      "paineis"
+     ],
+     "t0": 144.421,
+     "t1": 145.699,
+     "palavras": [
+      {
+       "t": "Eles",
+       "t0": 144.421,
+       "t1": 144.665
+      },
+      {
+       "t": "ficam",
+       "t0": 144.665,
+       "t1": 144.978
+      },
+      {
+       "t": "inclinados,",
+       "t0": 144.978,
+       "t1": 145.699
+      }
+     ]
+    },
+    {
+     "texto": "e a própria chuva ajuda a lavar.",
+     "bruto": "e a própria chuva ajuda a lavar.",
+     "ouro": [],
+     "ver": [
+      "chuva"
+     ],
+     "t0": 145.699,
+     "t1": 147.573,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 145.699,
+       "t1": 145.819
+      },
+      {
+       "t": "a",
+       "t0": 145.819,
+       "t1": 145.939
+      },
+      {
+       "t": "própria",
+       "t0": 145.939,
+       "t1": 146.347
+      },
+      {
+       "t": "chuva",
+       "t0": 146.347,
+       "t1": 146.66
+      },
+      {
+       "t": "ajuda",
+       "t0": 146.66,
+       "t1": 146.972
+      },
+      {
+       "t": "a",
+       "t0": 146.972,
+       "t1": 147.092
+      },
+      {
+       "t": "lavar.",
+       "t0": 147.092,
+       "t1": 147.573
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "texto": "E se o dia ficar nublado? Gera menos... mas gera.",
+   "t0": 147.773,
+   "t1": 150.532,
+   "dur": 2.759,
+   "pausa": 0.2,
+   "arquivo": "voz/E4.wav",
+   "pedacos": [
+    {
+     "texto": "E se o dia ficar nublado?",
+     "bruto": "E se o dia ficar nublado?",
+     "ouro": [],
+     "ver": [
+      "nuvem"
+     ],
+     "t0": 147.793,
+     "t1": 149.164,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 147.793,
+       "t1": 147.883
+      },
+      {
+       "t": "se",
+       "t0": 147.883,
+       "t1": 148.038
+      },
+      {
+       "t": "o",
+       "t0": 148.038,
+       "t1": 148.148
+      },
+      {
+       "t": "dia",
+       "t0": 148.148,
+       "t1": 148.347
+      },
+      {
+       "t": "ficar",
+       "t0": 148.347,
+       "t1": 148.634
+      },
+      {
+       "t": "nublado?",
+       "t0": 148.634,
+       "t1": 149.164
+      }
+     ]
+    },
+    {
+     "texto": "Gera menos... mas gera.",
+     "bruto": "Gera menos... mas *gera*.",
+     "ouro": [
+      "gera"
+     ],
+     "ver": [
+      "nuvem"
+     ],
+     "t0": 149.164,
+     "t1": 150.532,
+     "palavras": [
+      {
+       "t": "Gera",
+       "t0": 149.164,
+       "t1": 149.406
+      },
+      {
+       "t": "menos...",
+       "t0": 149.406,
+       "t1": 149.936
+      },
+      {
+       "t": "mas",
+       "t0": 149.936,
+       "t1": 150.135
+      },
+      {
+       "t": "gera.",
+       "t0": 150.135,
+       "t1": 150.532
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E5",
+   "texto": "E calorão, é bom? Não! O painel gosta de luz, não de calor. Quente demais, ele rende menos.",
+   "t0": 150.732,
+   "t1": 155.835,
+   "dur": 5.103,
+   "pausa": 0.25,
+   "arquivo": "voz/E5.wav",
+   "pedacos": [
+    {
+     "texto": "E calorão, é bom?",
+     "bruto": "E calorão, é bom?",
+     "ouro": [],
+     "ver": [
+      "calor"
+     ],
+     "t0": 150.752,
+     "t1": 151.809,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 150.752,
+       "t1": 150.84
+      },
+      {
+       "t": "calorão,",
+       "t0": 150.84,
+       "t1": 151.356
+      },
+      {
+       "t": "é",
+       "t0": 151.356,
+       "t1": 151.464
+      },
+      {
+       "t": "bom?",
+       "t0": 151.464,
+       "t1": 151.809
+      }
+     ]
+    },
+    {
+     "texto": "Não! O painel gosta de luz, não de calor.",
+     "bruto": "*Não*! O painel gosta de luz, não de calor.",
+     "ouro": [
+      "Não"
+     ],
+     "ver": [
+      "calor"
+     ],
+     "t0": 151.809,
+     "t1": 154.134,
+     "palavras": [
+      {
+       "t": "Não!",
+       "t0": 151.809,
+       "t1": 152.153
+      },
+      {
+       "t": "O",
+       "t0": 152.153,
+       "t1": 152.261
+      },
+      {
+       "t": "painel",
+       "t0": 152.261,
+       "t1": 152.584
+      },
+      {
+       "t": "gosta",
+       "t0": 152.584,
+       "t1": 152.864
+      },
+      {
+       "t": "de",
+       "t0": 152.864,
+       "t1": 153.014
+      },
+      {
+       "t": "luz,",
+       "t0": 153.014,
+       "t1": 153.359
+      },
+      {
+       "t": "não",
+       "t0": 153.359,
+       "t1": 153.553
+      },
+      {
+       "t": "de",
+       "t0": 153.553,
+       "t1": 153.703
+      },
+      {
+       "t": "calor.",
+       "t0": 153.703,
+       "t1": 154.134
+      }
+     ]
+    },
+    {
+     "texto": "Quente demais, ele rende menos.",
+     "bruto": "Quente demais, ele rende menos.",
+     "ouro": [],
+     "ver": [
+      "calor"
+     ],
+     "t0": 154.134,
+     "t1": 155.835,
+     "palavras": [
+      {
+       "t": "Quente",
+       "t0": 154.134,
+       "t1": 154.457
+      },
+      {
+       "t": "demais,",
+       "t0": 154.457,
+       "t1": 154.931
+      },
+      {
+       "t": "ele",
+       "t0": 154.931,
+       "t1": 155.124
+      },
+      {
+       "t": "rende",
+       "t0": 155.124,
+       "t1": 155.404
+      },
+      {
+       "t": "menos.",
+       "t0": 155.404,
+       "t1": 155.835
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E6",
+   "texto": "Dos painéis descem dois cabos, que passam por uma caixa de proteção. Deu problema? Ela corta tudo.",
+   "t0": 156.085,
+   "t1": 161.74,
+   "dur": 5.655,
+   "pausa": 0.2,
+   "arquivo": "voz/E6.wav",
+   "pedacos": [
+    {
+     "texto": "Dos painéis descem dois cabos,",
+     "bruto": "Dos painéis descem dois cabos,",
+     "ouro": [],
+     "ver": [
+      "cabos"
+     ],
+     "t0": 156.105,
+     "t1": 157.818,
+     "palavras": [
+      {
+       "t": "Dos",
+       "t0": 156.105,
+       "t1": 156.302
+      },
+      {
+       "t": "painéis",
+       "t0": 156.302,
+       "t1": 156.711
+      },
+      {
+       "t": "descem",
+       "t0": 156.711,
+       "t1": 157.072
+      },
+      {
+       "t": "dois",
+       "t0": 157.072,
+       "t1": 157.336
+      },
+      {
+       "t": "cabos,",
+       "t0": 157.336,
+       "t1": 157.818
+      }
+     ]
+    },
+    {
+     "texto": "que passam por uma caixa de proteção.",
+     "bruto": "que passam por uma caixa de proteção.",
+     "ouro": [],
+     "ver": [
+      "caixa"
+     ],
+     "t0": 157.818,
+     "t1": 159.935,
+     "palavras": [
+      {
+       "t": "que",
+       "t0": 157.818,
+       "t1": 158.034
+      },
+      {
+       "t": "passam",
+       "t0": 158.034,
+       "t1": 158.395
+      },
+      {
+       "t": "por",
+       "t0": 158.395,
+       "t1": 158.612
+      },
+      {
+       "t": "uma",
+       "t0": 158.612,
+       "t1": 158.828
+      },
+      {
+       "t": "caixa",
+       "t0": 158.828,
+       "t1": 159.141
+      },
+      {
+       "t": "de",
+       "t0": 159.141,
+       "t1": 159.31
+      },
+      {
+       "t": "proteção.",
+       "t0": 159.31,
+       "t1": 159.935
+      }
+     ]
+    },
+    {
+     "texto": "Deu problema? Ela corta tudo.",
+     "bruto": "Deu problema? Ela *corta* tudo.",
+     "ouro": [
+      "corta"
+     ],
+     "ver": [
+      "caixa"
+     ],
+     "t0": 159.935,
+     "t1": 161.74,
+     "palavras": [
+      {
+       "t": "Deu",
+       "t0": 159.935,
+       "t1": 160.152
+      },
+      {
+       "t": "problema?",
+       "t0": 160.152,
+       "t1": 160.777
+      },
+      {
+       "t": "Ela",
+       "t0": 160.777,
+       "t1": 160.994
+      },
+      {
+       "t": "corta",
+       "t0": 160.994,
+       "t1": 161.307
+      },
+      {
+       "t": "tudo.",
+       "t0": 161.307,
+       "t1": 161.74
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E7",
+   "texto": "E atenção: isso é serviço de eletricista, tá? Nada de subir sozinho!",
+   "t0": 161.94,
+   "t1": 165.871,
+   "dur": 3.931,
+   "pausa": 0.9,
+   "arquivo": "voz/E7.wav",
+   "pedacos": [
+    {
+     "texto": "E atenção: isso é serviço de eletricista, tá?",
+     "bruto": "E atenção: isso é serviço de eletricista, tá?",
+     "ouro": [],
+     "ver": [
+      "leo"
+     ],
+     "t0": 161.96,
+     "t1": 164.599,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 161.96,
+       "t1": 162.056
+      },
+      {
+       "t": "atenção:",
+       "t0": 162.056,
+       "t1": 162.611
+      },
+      {
+       "t": "isso",
+       "t0": 162.611,
+       "t1": 162.865
+      },
+      {
+       "t": "é",
+       "t0": 162.865,
+       "t1": 162.981
+      },
+      {
+       "t": "serviço",
+       "t0": 162.981,
+       "t1": 163.374
+      },
+      {
+       "t": "de",
+       "t0": 163.374,
+       "t1": 163.536
+      },
+      {
+       "t": "eletricista,",
+       "t0": 163.536,
+       "t1": 164.275
+      },
+      {
+       "t": "tá?",
+       "t0": 164.275,
+       "t1": 164.599
+      }
+     ]
+    },
+    {
+     "texto": "Nada de subir sozinho!",
+     "bruto": "Nada de subir sozinho!",
+     "ouro": [],
+     "ver": [
+      "leo"
+     ],
+     "t0": 164.599,
+     "t1": 165.871,
+     "palavras": [
+      {
+       "t": "Nada",
+       "t0": 164.599,
+       "t1": 164.854
+      },
+      {
+       "t": "de",
+       "t0": 164.854,
+       "t1": 165.015
+      },
+      {
+       "t": "subir",
+       "t0": 165.015,
+       "t1": 165.316
+      },
+      {
+       "t": "sozinho!",
+       "t0": 165.316,
+       "t1": 165.871
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F1",
+   "texto": "Só que agora apareceu um problema. A corrente do painel anda sempre pro mesmo lado. É a corrente contínua.",
+   "t0": 166.771,
+   "t1": 172.84,
+   "dur": 6.069,
+   "pausa": 0.2,
+   "arquivo": "voz/F1.wav",
+   "pedacos": [
+    {
+     "texto": "Só que agora apareceu um problema.",
+     "bruto": "Só que agora apareceu um problema.",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 166.791,
+     "t1": 168.753,
+     "palavras": [
+      {
+       "t": "Só",
+       "t0": 166.791,
+       "t1": 166.942
+      },
+      {
+       "t": "que",
+       "t0": 166.942,
+       "t1": 167.163
+      },
+      {
+       "t": "agora",
+       "t0": 167.163,
+       "t1": 167.481
+      },
+      {
+       "t": "apareceu",
+       "t0": 167.481,
+       "t1": 167.946
+      },
+      {
+       "t": "um",
+       "t0": 167.946,
+       "t1": 168.117
+      },
+      {
+       "t": "problema.",
+       "t0": 168.117,
+       "t1": 168.753
+      }
+     ]
+    },
+    {
+     "texto": "A corrente do painel anda sempre pro mesmo lado.",
+     "bruto": "A corrente do painel anda sempre pro mesmo lado.",
+     "ouro": [],
+     "ver": [
+      "cc"
+     ],
+     "t0": 168.753,
+     "t1": 171.494,
+     "palavras": [
+      {
+       "t": "A",
+       "t0": 168.753,
+       "t1": 168.876
+      },
+      {
+       "t": "corrente",
+       "t0": 168.876,
+       "t1": 169.341
+      },
+      {
+       "t": "do",
+       "t0": 169.341,
+       "t1": 169.512
+      },
+      {
+       "t": "painel",
+       "t0": 169.512,
+       "t1": 169.879
+      },
+      {
+       "t": "anda",
+       "t0": 169.879,
+       "t1": 170.148
+      },
+      {
+       "t": "sempre",
+       "t0": 170.148,
+       "t1": 170.515
+      },
+      {
+       "t": "pro",
+       "t0": 170.515,
+       "t1": 170.735
+      },
+      {
+       "t": "mesmo",
+       "t0": 170.735,
+       "t1": 171.054
+      },
+      {
+       "t": "lado.",
+       "t0": 171.054,
+       "t1": 171.494
+      }
+     ]
+    },
+    {
+     "texto": "É a corrente contínua.",
+     "bruto": "É a corrente *contínua*.",
+     "ouro": [
+      "contínua"
+     ],
+     "ver": [
+      "cc"
+     ],
+     "t0": 171.494,
+     "t1": 172.84,
+     "palavras": [
+      {
+       "t": "É",
+       "t0": 171.494,
+       "t1": 171.616
+      },
+      {
+       "t": "a",
+       "t0": 171.616,
+       "t1": 171.739
+      },
+      {
+       "t": "corrente",
+       "t0": 171.739,
+       "t1": 172.204
+      },
+      {
+       "t": "contínua.",
+       "t0": 172.204,
+       "t1": 172.84
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F2",
+   "texto": "Já a da tomada vai e volta, sessenta vezes por segundo! É a corrente alternada.",
+   "t0": 173.04,
+   "t1": 177.523,
+   "dur": 4.483,
+   "pausa": 0.2,
+   "arquivo": "voz/F2.wav",
+   "pedacos": [
+    {
+     "texto": "Já a da tomada vai e volta,",
+     "bruto": "Já a da tomada vai e volta,",
+     "ouro": [],
+     "ver": [
+      "ca"
+     ],
+     "t0": 173.06,
+     "t1": 174.644,
+     "palavras": [
+      {
+       "t": "Já",
+       "t0": 173.06,
+       "t1": 173.205
+      },
+      {
+       "t": "a",
+       "t0": 173.205,
+       "t1": 173.323
+      },
+      {
+       "t": "da",
+       "t0": 173.323,
+       "t1": 173.488
+      },
+      {
+       "t": "tomada",
+       "t0": 173.488,
+       "t1": 173.842
+      },
+      {
+       "t": "vai",
+       "t0": 173.842,
+       "t1": 174.055
+      },
+      {
+       "t": "e",
+       "t0": 174.055,
+       "t1": 174.173
+      },
+      {
+       "t": "volta,",
+       "t0": 174.173,
+       "t1": 174.644
+      }
+     ]
+    },
+    {
+     "texto": "sessenta vezes por segundo!",
+     "bruto": "*sessenta* vezes por segundo!",
+     "ouro": [
+      "sessenta"
+     ],
+     "ver": [
+      "ca"
+     ],
+     "t0": 174.644,
+     "t1": 176.178,
+     "palavras": [
+      {
+       "t": "sessenta",
+       "t0": 174.644,
+       "t1": 175.093
+      },
+      {
+       "t": "vezes",
+       "t0": 175.093,
+       "t1": 175.399
+      },
+      {
+       "t": "por",
+       "t0": 175.399,
+       "t1": 175.612
+      },
+      {
+       "t": "segundo!",
+       "t0": 175.612,
+       "t1": 176.178
+      }
+     ]
+    },
+    {
+     "texto": "É a corrente alternada.",
+     "bruto": "É a corrente *alternada*.",
+     "ouro": [
+      "alternada"
+     ],
+     "ver": [
+      "ca"
+     ],
+     "t0": 176.178,
+     "t1": 177.523,
+     "palavras": [
+      {
+       "t": "É",
+       "t0": 176.178,
+       "t1": 176.296
+      },
+      {
+       "t": "a",
+       "t0": 176.296,
+       "t1": 176.414
+      },
+      {
+       "t": "corrente",
+       "t0": 176.414,
+       "t1": 176.862
+      },
+      {
+       "t": "alternada.",
+       "t0": 176.862,
+       "t1": 177.523
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F3",
+   "texto": "É como se cada uma falasse uma língua.",
+   "t0": 177.723,
+   "t1": 179.861,
+   "dur": 2.138,
+   "pausa": 0.25,
+   "arquivo": "voz/F3.wav",
+   "pedacos": [
+    {
+     "texto": "É como se cada uma falasse uma língua.",
+     "bruto": "É como se cada uma falasse uma língua.",
+     "ouro": [],
+     "ver": [
+      "cc",
+      "ca"
+     ],
+     "t0": 177.743,
+     "t1": 179.861,
+     "palavras": [
+      {
+       "t": "É",
+       "t0": 177.743,
+       "t1": 177.84
+      },
+      {
+       "t": "como",
+       "t0": 177.84,
+       "t1": 178.099
+      },
+      {
+       "t": "se",
+       "t0": 178.099,
+       "t1": 178.263
+      },
+      {
+       "t": "cada",
+       "t0": 178.263,
+       "t1": 178.522
+      },
+      {
+       "t": "uma",
+       "t0": 178.522,
+       "t1": 178.733
+      },
+      {
+       "t": "falasse",
+       "t0": 178.733,
+       "t1": 179.133
+      },
+      {
+       "t": "uma",
+       "t0": 179.133,
+       "t1": 179.344
+      },
+      {
+       "t": "língua.",
+       "t0": 179.344,
+       "t1": 179.861
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F4",
+   "texto": "E quem traduz é esta caixa aqui: o inversor.",
+   "t0": 180.111,
+   "t1": 182.594,
+   "dur": 2.483,
+   "pausa": 0.3,
+   "arquivo": "voz/F4.wav",
+   "pedacos": [
+    {
+     "texto": "E quem traduz é esta caixa aqui:",
+     "bruto": "E quem traduz é esta caixa aqui:",
+     "ouro": [],
+     "ver": [
+      "inversor"
+     ],
+     "t0": 180.131,
+     "t1": 181.888,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 180.131,
+       "t1": 180.225
+      },
+      {
+       "t": "quem",
+       "t0": 180.225,
+       "t1": 180.475
+      },
+      {
+       "t": "traduz",
+       "t0": 180.475,
+       "t1": 180.817
+      },
+      {
+       "t": "é",
+       "t0": 180.817,
+       "t1": 180.931
+      },
+      {
+       "t": "esta",
+       "t0": 180.931,
+       "t1": 181.182
+      },
+      {
+       "t": "caixa",
+       "t0": 181.182,
+       "t1": 181.478
+      },
+      {
+       "t": "aqui:",
+       "t0": 181.478,
+       "t1": 181.888
+      }
+     ]
+    },
+    {
+     "texto": "o inversor.",
+     "bruto": "o *inversor*.",
+     "ouro": [
+      "inversor"
+     ],
+     "ver": [
+      "inversor"
+     ],
+     "t0": 181.888,
+     "t1": 182.594,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 181.888,
+       "t1": 182.002
+      },
+      {
+       "t": "inversor.",
+       "t0": 182.002,
+       "t1": 182.594
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F5",
+   "texto": "Lá dentro, chaves eletrônicas ligam e desligam milhares de vezes por segundo, até desenhar uma onda certinha.",
+   "t0": 182.894,
+   "t1": 189.308,
+   "dur": 6.414,
+   "pausa": 0.2,
+   "arquivo": "voz/F5.wav",
+   "pedacos": [
+    {
+     "texto": "Lá dentro, chaves eletrônicas",
+     "bruto": "Lá dentro, chaves eletrônicas",
+     "ouro": [],
+     "ver": [
+      "chaves"
+     ],
+     "t0": 182.914,
+     "t1": 184.65,
+     "palavras": [
+      {
+       "t": "Lá",
+       "t0": 182.914,
+       "t1": 183.072
+      },
+      {
+       "t": "dentro,",
+       "t0": 183.072,
+       "t1": 183.632
+      },
+      {
+       "t": "chaves",
+       "t0": 183.632,
+       "t1": 184.014
+      },
+      {
+       "t": "eletrônicas",
+       "t0": 184.014,
+       "t1": 184.65
+      }
+     ]
+    },
+    {
+     "texto": "ligam e desligam milhares de vezes por segundo,",
+     "bruto": "ligam e desligam milhares de vezes por segundo,",
+     "ouro": [],
+     "ver": [
+      "chaves"
+     ],
+     "t0": 184.65,
+     "t1": 187.425,
+     "palavras": [
+      {
+       "t": "ligam",
+       "t0": 184.65,
+       "t1": 184.981
+      },
+      {
+       "t": "e",
+       "t0": 184.981,
+       "t1": 185.108
+      },
+      {
+       "t": "desligam",
+       "t0": 185.108,
+       "t1": 185.592
+      },
+      {
+       "t": "milhares",
+       "t0": 185.592,
+       "t1": 186.076
+      },
+      {
+       "t": "de",
+       "t0": 186.076,
+       "t1": 186.254
+      },
+      {
+       "t": "vezes",
+       "t0": 186.254,
+       "t1": 186.585
+      },
+      {
+       "t": "por",
+       "t0": 186.585,
+       "t1": 186.814
+      },
+      {
+       "t": "segundo,",
+       "t0": 186.814,
+       "t1": 187.425
+      }
+     ]
+    },
+    {
+     "texto": "até desenhar uma onda certinha.",
+     "bruto": "até desenhar uma *onda* certinha.",
+     "ouro": [
+      "onda"
+     ],
+     "ver": [
+      "onda"
+     ],
+     "t0": 187.425,
+     "t1": 189.308,
+     "palavras": [
+      {
+       "t": "até",
+       "t0": 187.425,
+       "t1": 187.654
+      },
+      {
+       "t": "desenhar",
+       "t0": 187.654,
+       "t1": 188.137
+      },
+      {
+       "t": "uma",
+       "t0": 188.137,
+       "t1": 188.366
+      },
+      {
+       "t": "onda",
+       "t0": 188.366,
+       "t1": 188.646
+      },
+      {
+       "t": "certinha.",
+       "t0": 188.646,
+       "t1": 189.308
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F6",
+   "texto": "E o nosso é um inversor híbrido: ele também é o chefe da energia.",
+   "t0": 189.508,
+   "t1": 193.094,
+   "dur": 3.586,
+   "pausa": 0.2,
+   "arquivo": "voz/F6.wav",
+   "pedacos": [
+    {
+     "texto": "E o nosso é um inversor híbrido:",
+     "bruto": "E o nosso é um inversor híbrido:",
+     "ouro": [],
+     "ver": [
+      "inversor"
+     ],
+     "t0": 189.528,
+     "t1": 191.301,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 189.528,
+       "t1": 189.623
+      },
+      {
+       "t": "o",
+       "t0": 189.623,
+       "t1": 189.738
+      },
+      {
+       "t": "nosso",
+       "t0": 189.738,
+       "t1": 190.037
+      },
+      {
+       "t": "é",
+       "t0": 190.037,
+       "t1": 190.152
+      },
+      {
+       "t": "um",
+       "t0": 190.152,
+       "t1": 190.313
+      },
+      {
+       "t": "inversor",
+       "t0": 190.313,
+       "t1": 190.749
+      },
+      {
+       "t": "híbrido:",
+       "t0": 190.749,
+       "t1": 191.301
+      }
+     ]
+    },
+    {
+     "texto": "ele também é o chefe da energia.",
+     "bruto": "ele também é o *chefe* da energia.",
+     "ouro": [
+      "chefe"
+     ],
+     "ver": [
+      "inversor"
+     ],
+     "t0": 191.301,
+     "t1": 193.094,
+     "palavras": [
+      {
+       "t": "ele",
+       "t0": 191.301,
+       "t1": 191.508
+      },
+      {
+       "t": "também",
+       "t0": 191.508,
+       "t1": 191.853
+      },
+      {
+       "t": "é",
+       "t0": 191.853,
+       "t1": 191.968
+      },
+      {
+       "t": "o",
+       "t0": 191.968,
+       "t1": 192.083
+      },
+      {
+       "t": "chefe",
+       "t0": 192.083,
+       "t1": 192.381
+      },
+      {
+       "t": "da",
+       "t0": 192.381,
+       "t1": 192.542
+      },
+      {
+       "t": "energia.",
+       "t0": 192.542,
+       "t1": 193.094
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F7",
+   "texto": "Primeiro, ele alimenta o que está ligado na casa.",
+   "t0": 193.294,
+   "t1": 196.122,
+   "dur": 2.828,
+   "pausa": 0.2,
+   "arquivo": "voz/F7.wav",
+   "pedacos": [
+    {
+     "texto": "Primeiro, ele alimenta o que está ligado na casa.",
+     "bruto": "Primeiro, ele alimenta o que está ligado na casa.",
+     "ouro": [],
+     "ver": [
+      "tv"
+     ],
+     "t0": 193.314,
+     "t1": 196.122,
+     "palavras": [
+      {
+       "t": "Primeiro,",
+       "t0": 193.314,
+       "t1": 193.912
+      },
+      {
+       "t": "ele",
+       "t0": 193.912,
+       "t1": 194.126
+      },
+      {
+       "t": "alimenta",
+       "t0": 194.126,
+       "t1": 194.577
+      },
+      {
+       "t": "o",
+       "t0": 194.577,
+       "t1": 194.696
+      },
+      {
+       "t": "que",
+       "t0": 194.696,
+       "t1": 194.91
+      },
+      {
+       "t": "está",
+       "t0": 194.91,
+       "t1": 195.171
+      },
+      {
+       "t": "ligado",
+       "t0": 195.171,
+       "t1": 195.528
+      },
+      {
+       "t": "na",
+       "t0": 195.528,
+       "t1": 195.694
+      },
+      {
+       "t": "casa.",
+       "t0": 195.694,
+       "t1": 196.122
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F8",
+   "texto": "O que sobra, vai pra bateria. E se a bateria encher, o resto vai pra rua, e vira crédito na conta de luz!",
+   "t0": 196.322,
+   "t1": 202.046,
+   "dur": 5.724,
+   "pausa": 0.9,
+   "arquivo": "voz/F8.wav",
+   "pedacos": [
+    {
+     "texto": "O que sobra, vai pra bateria.",
+     "bruto": "O que sobra, vai pra *bateria*.",
+     "ouro": [
+      "bateria"
+     ],
+     "ver": [
+      "bateria"
+     ],
+     "t0": 196.342,
+     "t1": 197.995,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 196.342,
+       "t1": 196.432
+      },
+      {
+       "t": "que",
+       "t0": 196.432,
+       "t1": 196.63
+      },
+      {
+       "t": "sobra,",
+       "t0": 196.63,
+       "t1": 197.071
+      },
+      {
+       "t": "vai",
+       "t0": 197.071,
+       "t1": 197.269
+      },
+      {
+       "t": "pra",
+       "t0": 197.269,
+       "t1": 197.467
+      },
+      {
+       "t": "bateria.",
+       "t0": 197.467,
+       "t1": 197.995
+      }
+     ]
+    },
+    {
+     "texto": "E se a bateria encher, o resto vai pra rua,",
+     "bruto": "E se a bateria encher, o resto vai pra rua,",
+     "ouro": [],
+     "ver": [
+      "rua"
+     ],
+     "t0": 197.995,
+     "t1": 200.373,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 197.995,
+       "t1": 198.105
+      },
+      {
+       "t": "se",
+       "t0": 198.105,
+       "t1": 198.259
+      },
+      {
+       "t": "a",
+       "t0": 198.259,
+       "t1": 198.369
+      },
+      {
+       "t": "bateria",
+       "t0": 198.369,
+       "t1": 198.744
+      },
+      {
+       "t": "encher,",
+       "t0": 198.744,
+       "t1": 199.228
+      },
+      {
+       "t": "o",
+       "t0": 199.228,
+       "t1": 199.338
+      },
+      {
+       "t": "resto",
+       "t0": 199.338,
+       "t1": 199.624
+      },
+      {
+       "t": "vai",
+       "t0": 199.624,
+       "t1": 199.822
+      },
+      {
+       "t": "pra",
+       "t0": 199.822,
+       "t1": 200.021
+      },
+      {
+       "t": "rua,",
+       "t0": 200.021,
+       "t1": 200.373
+      }
+     ]
+    },
+    {
+     "texto": "e vira crédito na conta de luz!",
+     "bruto": "e vira crédito na conta de luz!",
+     "ouro": [],
+     "ver": [
+      "credito"
+     ],
+     "t0": 200.373,
+     "t1": 202.046,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 200.373,
+       "t1": 200.483
+      },
+      {
+       "t": "vira",
+       "t0": 200.483,
+       "t1": 200.725
+      },
+      {
+       "t": "crédito",
+       "t0": 200.725,
+       "t1": 201.099
+      },
+      {
+       "t": "na",
+       "t0": 201.099,
+       "t1": 201.253
+      },
+      {
+       "t": "conta",
+       "t0": 201.253,
+       "t1": 201.54
+      },
+      {
+       "t": "de",
+       "t0": 201.54,
+       "t1": 201.694
+      },
+      {
+       "t": "luz!",
+       "t0": 201.694,
+       "t1": 202.046
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G1",
+   "texto": "E chegamos nela: a bateria de lítio. É prima da bateria do seu celular.",
+   "t0": 202.946,
+   "t1": 206.946,
+   "dur": 4,
+   "pausa": 0.2,
+   "arquivo": "voz/G1.wav",
+   "pedacos": [
+    {
+     "texto": "E chegamos nela: a bateria de lítio.",
+     "bruto": "E chegamos nela: a bateria de *lítio*.",
+     "ouro": [
+      "lítio"
+     ],
+     "ver": [
+      "bateria"
+     ],
+     "t0": 202.966,
+     "t1": 205.05,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 202.966,
+       "t1": 203.062
+      },
+      {
+       "t": "chegamos",
+       "t0": 203.062,
+       "t1": 203.501
+      },
+      {
+       "t": "nela:",
+       "t0": 203.501,
+       "t1": 203.917
+      },
+      {
+       "t": "a",
+       "t0": 203.917,
+       "t1": 204.033
+      },
+      {
+       "t": "bateria",
+       "t0": 204.033,
+       "t1": 204.426
+      },
+      {
+       "t": "de",
+       "t0": 204.426,
+       "t1": 204.588
+      },
+      {
+       "t": "lítio.",
+       "t0": 204.588,
+       "t1": 205.05
+      }
+     ]
+    },
+    {
+     "texto": "É prima da bateria do seu celular.",
+     "bruto": "É prima da bateria do seu celular.",
+     "ouro": [],
+     "ver": [
+      "celular"
+     ],
+     "t0": 205.05,
+     "t1": 206.946,
+     "palavras": [
+      {
+       "t": "É",
+       "t0": 205.05,
+       "t1": 205.166
+      },
+      {
+       "t": "prima",
+       "t0": 205.166,
+       "t1": 205.466
+      },
+      {
+       "t": "da",
+       "t0": 205.466,
+       "t1": 205.628
+      },
+      {
+       "t": "bateria",
+       "t0": 205.628,
+       "t1": 206.021
+      },
+      {
+       "t": "do",
+       "t0": 206.021,
+       "t1": 206.183
+      },
+      {
+       "t": "seu",
+       "t0": 206.183,
+       "t1": 206.391
+      },
+      {
+       "t": "celular.",
+       "t0": 206.391,
+       "t1": 206.946
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G2",
+   "texto": "Dentro dela tem dezesseis células, e cada uma funciona assim:",
+   "t0": 207.146,
+   "t1": 210.732,
+   "dur": 3.586,
+   "pausa": 0.2,
+   "arquivo": "voz/G2.wav",
+   "pedacos": [
+    {
+     "texto": "Dentro dela tem dezesseis células,",
+     "bruto": "Dentro dela tem dezesseis células,",
+     "ouro": [],
+     "ver": [
+      "pilhas"
+     ],
+     "t0": 207.166,
+     "t1": 209.138,
+     "palavras": [
+      {
+       "t": "Dentro",
+       "t0": 207.166,
+       "t1": 207.52
+      },
+      {
+       "t": "dela",
+       "t0": 207.52,
+       "t1": 207.793
+      },
+      {
+       "t": "tem",
+       "t0": 207.793,
+       "t1": 208.018
+      },
+      {
+       "t": "dezesseis",
+       "t0": 208.018,
+       "t1": 208.541
+      },
+      {
+       "t": "células,",
+       "t0": 208.541,
+       "t1": 209.138
+      }
+     ]
+    },
+    {
+     "texto": "e cada uma funciona assim:",
+     "bruto": "e cada uma funciona assim:",
+     "ouro": [],
+     "ver": [
+      "pilhas"
+     ],
+     "t0": 209.138,
+     "t1": 210.732,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 209.138,
+       "t1": 209.263
+      },
+      {
+       "t": "cada",
+       "t0": 209.263,
+       "t1": 209.537
+      },
+      {
+       "t": "uma",
+       "t0": 209.537,
+       "t1": 209.761
+      },
+      {
+       "t": "funciona",
+       "t0": 209.761,
+       "t1": 210.234
+      },
+      {
+       "t": "assim:",
+       "t0": 210.234,
+       "t1": 210.732
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G3",
+   "texto": "de um lado, lítio com ferro e fosfato. Do outro, grafite, parente do grafite do lápis.",
+   "t0": 210.932,
+   "t1": 215.829,
+   "dur": 4.897,
+   "pausa": 0.2,
+   "arquivo": "voz/G3.wav",
+   "pedacos": [
+    {
+     "texto": "de um lado, lítio com ferro e fosfato.",
+     "bruto": "de um lado, lítio com ferro e fosfato.",
+     "ouro": [],
+     "ver": [
+      "catodo"
+     ],
+     "t0": 210.952,
+     "t1": 213.119,
+     "palavras": [
+      {
+       "t": "de",
+       "t0": 210.952,
+       "t1": 211.091
+      },
+      {
+       "t": "um",
+       "t0": 211.091,
+       "t1": 211.251
+      },
+      {
+       "t": "lado,",
+       "t0": 211.251,
+       "t1": 211.661
+      },
+      {
+       "t": "lítio",
+       "t0": 211.661,
+       "t1": 211.957
+      },
+      {
+       "t": "com",
+       "t0": 211.957,
+       "t1": 212.162
+      },
+      {
+       "t": "ferro",
+       "t0": 212.162,
+       "t1": 212.458
+      },
+      {
+       "t": "e",
+       "t0": 212.458,
+       "t1": 212.572
+      },
+      {
+       "t": "fosfato.",
+       "t0": 212.572,
+       "t1": 213.119
+      }
+     ]
+    },
+    {
+     "texto": "Do outro, grafite,",
+     "bruto": "Do outro, *grafite*,",
+     "ouro": [
+      "grafite"
+     ],
+     "ver": [
+      "anodo"
+     ],
+     "t0": 213.119,
+     "t1": 214.28,
+     "palavras": [
+      {
+       "t": "Do",
+       "t0": 213.119,
+       "t1": 213.278
+      },
+      {
+       "t": "outro,",
+       "t0": 213.278,
+       "t1": 213.734
+      },
+      {
+       "t": "grafite,",
+       "t0": 213.734,
+       "t1": 214.28
+      }
+     ]
+    },
+    {
+     "texto": "parente do grafite do lápis.",
+     "bruto": "parente do grafite do lápis.",
+     "ouro": [],
+     "ver": [
+      "lapis"
+     ],
+     "t0": 214.28,
+     "t1": 215.829,
+     "palavras": [
+      {
+       "t": "parente",
+       "t0": 214.28,
+       "t1": 214.667
+      },
+      {
+       "t": "do",
+       "t0": 214.667,
+       "t1": 214.827
+      },
+      {
+       "t": "grafite",
+       "t0": 214.827,
+       "t1": 215.214
+      },
+      {
+       "t": "do",
+       "t0": 215.214,
+       "t1": 215.373
+      },
+      {
+       "t": "lápis.",
+       "t0": 215.373,
+       "t1": 215.829
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G4",
+   "texto": "Quando o Sol carrega a bateria, os íons de lítio atravessam pro lado do grafite, e ficam guardados lá.",
+   "t0": 216.029,
+   "t1": 221.822,
+   "dur": 5.793,
+   "pausa": 0.2,
+   "arquivo": "voz/G4.wav",
+   "pedacos": [
+    {
+     "texto": "Quando o Sol carrega a bateria,",
+     "bruto": "Quando o Sol carrega a bateria,",
+     "ouro": [],
+     "ver": [
+      "ions"
+     ],
+     "t0": 216.049,
+     "t1": 217.839,
+     "palavras": [
+      {
+       "t": "Quando",
+       "t0": 216.049,
+       "t1": 216.391
+      },
+      {
+       "t": "o",
+       "t0": 216.391,
+       "t1": 216.512
+      },
+      {
+       "t": "Sol",
+       "t0": 216.512,
+       "t1": 216.729
+      },
+      {
+       "t": "carrega",
+       "t0": 216.729,
+       "t1": 217.139
+      },
+      {
+       "t": "a",
+       "t0": 217.139,
+       "t1": 217.26
+      },
+      {
+       "t": "bateria,",
+       "t0": 217.26,
+       "t1": 217.839
+      }
+     ]
+    },
+    {
+     "texto": "os íons de lítio atravessam pro lado do grafite,",
+     "bruto": "os íons de lítio atravessam pro lado do grafite,",
+     "ouro": [],
+     "ver": [
+      "ions"
+     ],
+     "t0": 217.839,
+     "t1": 220.543,
+     "palavras": [
+      {
+       "t": "os",
+       "t0": 217.839,
+       "t1": 218.008
+      },
+      {
+       "t": "íons",
+       "t0": 218.008,
+       "t1": 218.274
+      },
+      {
+       "t": "de",
+       "t0": 218.274,
+       "t1": 218.443
+      },
+      {
+       "t": "lítio",
+       "t0": 218.443,
+       "t1": 218.757
+      },
+      {
+       "t": "atravessam",
+       "t0": 218.757,
+       "t1": 219.312
+      },
+      {
+       "t": "pro",
+       "t0": 219.312,
+       "t1": 219.529
+      },
+      {
+       "t": "lado",
+       "t0": 219.529,
+       "t1": 219.794
+      },
+      {
+       "t": "do",
+       "t0": 219.794,
+       "t1": 219.963
+      },
+      {
+       "t": "grafite,",
+       "t0": 219.963,
+       "t1": 220.543
+      }
+     ]
+    },
+    {
+     "texto": "e ficam guardados lá.",
+     "bruto": "e ficam *guardados* lá.",
+     "ouro": [
+      "guardados"
+     ],
+     "ver": [
+      "anodo"
+     ],
+     "t0": 220.543,
+     "t1": 221.822,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 220.543,
+       "t1": 220.663
+      },
+      {
+       "t": "ficam",
+       "t0": 220.663,
+       "t1": 220.977
+      },
+      {
+       "t": "guardados",
+       "t0": 220.977,
+       "t1": 221.484
+      },
+      {
+       "t": "lá.",
+       "t0": 221.484,
+       "t1": 221.822
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G5",
+   "texto": "É igual empurrar uma bola ladeira acima: dá trabalho pra subir, mas lá em cima ela fica pronta pra descer.",
+   "t0": 222.022,
+   "t1": 228.022,
+   "dur": 6,
+   "pausa": 0.2,
+   "arquivo": "voz/G5.wav",
+   "pedacos": [
+    {
+     "texto": "É igual empurrar uma bola ladeira acima:",
+     "bruto": "É igual empurrar uma bola ladeira acima:",
+     "ouro": [],
+     "ver": [
+      "morro"
+     ],
+     "t0": 222.042,
+     "t1": 224.287,
+     "palavras": [
+      {
+       "t": "É",
+       "t0": 222.042,
+       "t1": 222.142
+      },
+      {
+       "t": "igual",
+       "t0": 222.142,
+       "t1": 222.456
+      },
+      {
+       "t": "empurrar",
+       "t0": 222.456,
+       "t1": 222.914
+      },
+      {
+       "t": "uma",
+       "t0": 222.914,
+       "t1": 223.13
+      },
+      {
+       "t": "bola",
+       "t0": 223.13,
+       "t1": 223.395
+      },
+      {
+       "t": "ladeira",
+       "t0": 223.395,
+       "t1": 223.805
+      },
+      {
+       "t": "acima:",
+       "t0": 223.805,
+       "t1": 224.287
+      }
+     ]
+    },
+    {
+     "texto": "dá trabalho pra subir,",
+     "bruto": "dá trabalho pra subir,",
+     "ouro": [],
+     "ver": [
+      "morro"
+     ],
+     "t0": 224.287,
+     "t1": 225.612,
+     "palavras": [
+      {
+       "t": "dá",
+       "t0": 224.287,
+       "t1": 224.456
+      },
+      {
+       "t": "trabalho",
+       "t0": 224.456,
+       "t1": 224.914
+      },
+      {
+       "t": "pra",
+       "t0": 224.914,
+       "t1": 225.13
+      },
+      {
+       "t": "subir,",
+       "t0": 225.13,
+       "t1": 225.612
+      }
+     ]
+    },
+    {
+     "texto": "mas lá em cima ela fica pronta pra descer.",
+     "bruto": "mas lá em cima ela fica *pronta* pra descer.",
+     "ouro": [
+      "pronta"
+     ],
+     "ver": [
+      "morro"
+     ],
+     "t0": 225.612,
+     "t1": 228.022,
+     "palavras": [
+      {
+       "t": "mas",
+       "t0": 225.612,
+       "t1": 225.829
+      },
+      {
+       "t": "lá",
+       "t0": 225.829,
+       "t1": 225.998
+      },
+      {
+       "t": "em",
+       "t0": 225.998,
+       "t1": 226.167
+      },
+      {
+       "t": "cima",
+       "t0": 226.167,
+       "t1": 226.432
+      },
+      {
+       "t": "ela",
+       "t0": 226.432,
+       "t1": 226.649
+      },
+      {
+       "t": "fica",
+       "t0": 226.649,
+       "t1": 226.914
+      },
+      {
+       "t": "pronta",
+       "t0": 226.914,
+       "t1": 227.275
+      },
+      {
+       "t": "pra",
+       "t0": 227.275,
+       "t1": 227.492
+      },
+      {
+       "t": "descer.",
+       "t0": 227.492,
+       "t1": 228.022
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G6",
+   "texto": "E tem até um vigia eletrônico, que cuida da temperatura e da carga de cada célula.",
+   "t0": 228.222,
+   "t1": 232.843,
+   "dur": 4.621,
+   "pausa": 0.2,
+   "arquivo": "voz/G6.wav",
+   "pedacos": [
+    {
+     "texto": "E tem até um vigia eletrônico,",
+     "bruto": "E tem até um vigia eletrônico,",
+     "ouro": [],
+     "ver": [
+      "vigia"
+     ],
+     "t0": 228.242,
+     "t1": 229.979,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 228.242,
+       "t1": 228.342
+      },
+      {
+       "t": "tem",
+       "t0": 228.342,
+       "t1": 228.559
+      },
+      {
+       "t": "até",
+       "t0": 228.559,
+       "t1": 228.776
+      },
+      {
+       "t": "um",
+       "t0": 228.776,
+       "t1": 228.944
+      },
+      {
+       "t": "vigia",
+       "t0": 228.944,
+       "t1": 229.257
+      },
+      {
+       "t": "eletrônico,",
+       "t0": 229.257,
+       "t1": 229.979
+      }
+     ]
+    },
+    {
+     "texto": "que cuida da temperatura",
+     "bruto": "que cuida da temperatura",
+     "ouro": [],
+     "ver": [
+      "vigia"
+     ],
+     "t0": 229.979,
+     "t1": 231.279,
+     "palavras": [
+      {
+       "t": "que",
+       "t0": 229.979,
+       "t1": 230.196
+      },
+      {
+       "t": "cuida",
+       "t0": 230.196,
+       "t1": 230.508
+      },
+      {
+       "t": "da",
+       "t0": 230.508,
+       "t1": 230.677
+      },
+      {
+       "t": "temperatura",
+       "t0": 230.677,
+       "t1": 231.279
+      }
+     ]
+    },
+    {
+     "texto": "e da carga de cada célula.",
+     "bruto": "e da carga de cada célula.",
+     "ouro": [],
+     "ver": [
+      "vigia"
+     ],
+     "t0": 231.279,
+     "t1": 232.843,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 231.279,
+       "t1": 231.399
+      },
+      {
+       "t": "da",
+       "t0": 231.399,
+       "t1": 231.567
+      },
+      {
+       "t": "carga",
+       "t0": 231.567,
+       "t1": 231.88
+      },
+      {
+       "t": "de",
+       "t0": 231.88,
+       "t1": 232.049
+      },
+      {
+       "t": "cada",
+       "t0": 232.049,
+       "t1": 232.314
+      },
+      {
+       "t": "célula.",
+       "t0": 232.314,
+       "t1": 232.843
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G7",
+   "texto": "Enche de dia, esvazia de noite, e isso milhares de vezes.",
+   "t0": 233.043,
+   "t1": 236.284,
+   "dur": 3.241,
+   "pausa": 0.9,
+   "arquivo": "voz/G7.wav",
+   "pedacos": [
+    {
+     "texto": "Enche de dia, esvazia de noite,",
+     "bruto": "Enche de dia, esvazia de noite,",
+     "ouro": [],
+     "ver": [
+      "ciclo"
+     ],
+     "t0": 233.063,
+     "t1": 234.869,
+     "palavras": [
+      {
+       "t": "Enche",
+       "t0": 233.063,
+       "t1": 233.34
+      },
+      {
+       "t": "de",
+       "t0": 233.34,
+       "t1": 233.499
+      },
+      {
+       "t": "dia,",
+       "t0": 233.499,
+       "t1": 233.865
+      },
+      {
+       "t": "esvazia",
+       "t0": 233.865,
+       "t1": 234.253
+      },
+      {
+       "t": "de",
+       "t0": 234.253,
+       "t1": 234.412
+      },
+      {
+       "t": "noite,",
+       "t0": 234.412,
+       "t1": 234.869
+      }
+     ]
+    },
+    {
+     "texto": "e isso milhares de vezes.",
+     "bruto": "e isso *milhares* de vezes.",
+     "ouro": [
+      "milhares"
+     ],
+     "ver": [
+      "ciclo"
+     ],
+     "t0": 234.869,
+     "t1": 236.284,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 234.869,
+       "t1": 234.983
+      },
+      {
+       "t": "isso",
+       "t0": 234.983,
+       "t1": 235.234
+      },
+      {
+       "t": "milhares",
+       "t0": 235.234,
+       "t1": 235.668
+      },
+      {
+       "t": "de",
+       "t0": 235.668,
+       "t1": 235.828
+      },
+      {
+       "t": "vezes.",
+       "t0": 235.828,
+       "t1": 236.284
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "H1",
+   "texto": "Aí... o Sol vai embora, e os painéis dormem.",
+   "t0": 237.184,
+   "t1": 239.667,
+   "dur": 2.483,
+   "pausa": 0.3,
+   "arquivo": "voz/H1.wav",
+   "pedacos": [
+    {
+     "texto": "Aí... o Sol vai embora,",
+     "bruto": "Aí... o Sol vai embora,",
+     "ouro": [],
+     "ver": [
+      "sol"
+     ],
+     "t0": 237.204,
+     "t1": 238.556,
+     "palavras": [
+      {
+       "t": "Aí...",
+       "t0": 237.204,
+       "t1": 237.576
+      },
+      {
+       "t": "o",
+       "t0": 237.576,
+       "t1": 237.685
+      },
+      {
+       "t": "Sol",
+       "t0": 237.685,
+       "t1": 237.881
+      },
+      {
+       "t": "vai",
+       "t0": 237.881,
+       "t1": 238.077
+      },
+      {
+       "t": "embora,",
+       "t0": 238.077,
+       "t1": 238.556
+      }
+     ]
+    },
+    {
+     "texto": "e os painéis dormem.",
+     "bruto": "e os painéis *dormem*.",
+     "ouro": [
+      "dormem"
+     ],
+     "ver": [
+      "paineis"
+     ],
+     "t0": 238.556,
+     "t1": 239.667,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 238.556,
+       "t1": 238.665
+      },
+      {
+       "t": "os",
+       "t0": 238.665,
+       "t1": 238.818
+      },
+      {
+       "t": "painéis",
+       "t0": 238.818,
+       "t1": 239.188
+      },
+      {
+       "t": "dormem.",
+       "t0": 239.188,
+       "t1": 239.667
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "texto": "E, de repente, a rua inteira apaga!",
+   "t0": 239.967,
+   "t1": 241.967,
+   "dur": 2,
+   "pausa": 0.3,
+   "arquivo": "voz/H2.wav",
+   "pedacos": [
+    {
+     "texto": "E, de repente, a rua inteira",
+     "bruto": "E, de repente, a rua inteira",
+     "ouro": [],
+     "ver": [
+      "bairro"
+     ],
+     "t0": 239.987,
+     "t1": 241.541,
+     "palavras": [
+      {
+       "t": "E,",
+       "t0": 239.987,
+       "t1": 240.222
+      },
+      {
+       "t": "de",
+       "t0": 240.222,
+       "t1": 240.371
+      },
+      {
+       "t": "repente,",
+       "t0": 240.371,
+       "t1": 240.882
+      },
+      {
+       "t": "a",
+       "t0": 240.882,
+       "t1": 240.988
+      },
+      {
+       "t": "rua",
+       "t0": 240.988,
+       "t1": 241.18
+      },
+      {
+       "t": "inteira",
+       "t0": 241.18,
+       "t1": 241.541
+      }
+     ]
+    },
+    {
+     "texto": "apaga!",
+     "bruto": "*apaga*!",
+     "ouro": [
+      "apaga"
+     ],
+     "ver": [
+      "apagao"
+     ],
+     "t0": 241.541,
+     "t1": 241.967,
+     "palavras": [
+      {
+       "t": "apaga!",
+       "t0": 241.541,
+       "t1": 241.967
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "texto": "O inversor percebe na hora, e se desliga da rua.",
+   "t0": 242.267,
+   "t1": 244.957,
+   "dur": 2.69,
+   "pausa": 0.2,
+   "arquivo": "voz/H3.wav",
+   "pedacos": [
+    {
+     "texto": "O inversor percebe na hora,",
+     "bruto": "O inversor percebe na hora,",
+     "ouro": [],
+     "ver": [
+      "inversor"
+     ],
+     "t0": 242.287,
+     "t1": 243.772,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 242.287,
+       "t1": 242.381
+      },
+      {
+       "t": "inversor",
+       "t0": 242.381,
+       "t1": 242.814
+      },
+      {
+       "t": "percebe",
+       "t0": 242.814,
+       "t1": 243.202
+      },
+      {
+       "t": "na",
+       "t0": 243.202,
+       "t1": 243.361
+      },
+      {
+       "t": "hora,",
+       "t0": 243.361,
+       "t1": 243.772
+      }
+     ]
+    },
+    {
+     "texto": "e se desliga da rua.",
+     "bruto": "e se *desliga* da rua.",
+     "ouro": [
+      "desliga"
+     ],
+     "ver": [
+      "desliga"
+     ],
+     "t0": 243.772,
+     "t1": 244.957,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 243.772,
+       "t1": 243.886
+      },
+      {
+       "t": "se",
+       "t0": 243.886,
+       "t1": 244.045
+      },
+      {
+       "t": "desliga",
+       "t0": 244.045,
+       "t1": 244.433
+      },
+      {
+       "t": "da",
+       "t0": 244.433,
+       "t1": 244.592
+      },
+      {
+       "t": "rua.",
+       "t0": 244.592,
+       "t1": 244.957
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "texto": "Sabe por quê? Pra não dar choque em quem vai consertar os fios!",
+   "t0": 245.157,
+   "t1": 248.674,
+   "dur": 3.517,
+   "pausa": 0.25,
+   "arquivo": "voz/H4.wav",
+   "pedacos": [
+    {
+     "texto": "Sabe por quê? Pra não dar choque",
+     "bruto": "Sabe por quê? Pra não dar *choque*",
+     "ouro": [
+      "choque"
+     ],
+     "ver": [
+      "eletricista"
+     ],
+     "t0": 245.177,
+     "t1": 246.974,
+     "palavras": [
+      {
+       "t": "Sabe",
+       "t0": 245.177,
+       "t1": 245.413
+      },
+      {
+       "t": "por",
+       "t0": 245.413,
+       "t1": 245.623
+      },
+      {
+       "t": "quê?",
+       "t0": 245.623,
+       "t1": 245.995
+      },
+      {
+       "t": "Pra",
+       "t0": 245.995,
+       "t1": 246.205
+      },
+      {
+       "t": "não",
+       "t0": 246.205,
+       "t1": 246.415
+      },
+      {
+       "t": "dar",
+       "t0": 246.415,
+       "t1": 246.624
+      },
+      {
+       "t": "choque",
+       "t0": 246.624,
+       "t1": 246.974
+      }
+     ]
+    },
+    {
+     "texto": "em quem vai consertar os fios!",
+     "bruto": "em quem vai consertar os fios!",
+     "ouro": [],
+     "ver": [
+      "eletricista"
+     ],
+     "t0": 246.974,
+     "t1": 248.674,
+     "palavras": [
+      {
+       "t": "em",
+       "t0": 246.974,
+       "t1": 247.137
+      },
+      {
+       "t": "quem",
+       "t0": 247.137,
+       "t1": 247.393
+      },
+      {
+       "t": "vai",
+       "t0": 247.393,
+       "t1": 247.603
+      },
+      {
+       "t": "consertar",
+       "t0": 247.603,
+       "t1": 248.092
+      },
+      {
+       "t": "os",
+       "t0": 248.092,
+       "t1": 248.255
+      },
+      {
+       "t": "fios!",
+       "t0": 248.255,
+       "t1": 248.674
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "texto": "E então, ele chama a bateria.",
+   "t0": 248.924,
+   "t1": 250.579,
+   "dur": 1.655,
+   "pausa": 0.2,
+   "arquivo": "voz/H5.wav",
+   "pedacos": [
+    {
+     "texto": "E então, ele chama a bateria.",
+     "bruto": "E então, ele chama a bateria.",
+     "ouro": [],
+     "ver": [
+      "bateria"
+     ],
+     "t0": 248.944,
+     "t1": 250.579,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 248.944,
+       "t1": 249.033
+      },
+      {
+       "t": "então,",
+       "t0": 249.033,
+       "t1": 249.468
+      },
+      {
+       "t": "ele",
+       "t0": 249.468,
+       "t1": 249.664
+      },
+      {
+       "t": "chama",
+       "t0": 249.664,
+       "t1": 249.947
+      },
+      {
+       "t": "a",
+       "t0": 249.947,
+       "t1": 250.056
+      },
+      {
+       "t": "bateria.",
+       "t0": 250.056,
+       "t1": 250.579
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "texto": "A bola desce a ladeira: os íons de lítio voltam, e os elétrons correm pelo fio.",
+   "t0": 250.779,
+   "t1": 255.193,
+   "dur": 4.414,
+   "pausa": 0.2,
+   "arquivo": "voz/H6.wav",
+   "pedacos": [
+    {
+     "texto": "A bola desce a ladeira:",
+     "bruto": "A bola desce a ladeira:",
+     "ouro": [],
+     "ver": [
+      "morro"
+     ],
+     "t0": 250.799,
+     "t1": 252.119,
+     "palavras": [
+      {
+       "t": "A",
+       "t0": 250.799,
+       "t1": 250.895
+      },
+      {
+       "t": "bola",
+       "t0": 250.895,
+       "t1": 251.149
+      },
+      {
+       "t": "desce",
+       "t0": 251.149,
+       "t1": 251.449
+      },
+      {
+       "t": "a",
+       "t0": 251.449,
+       "t1": 251.565
+      },
+      {
+       "t": "ladeira:",
+       "t0": 251.565,
+       "t1": 252.119
+      }
+     ]
+    },
+    {
+     "texto": "os íons de lítio voltam,",
+     "bruto": "os íons de lítio voltam,",
+     "ouro": [],
+     "ver": [
+      "ions"
+     ],
+     "t0": 252.119,
+     "t1": 253.506,
+     "palavras": [
+      {
+       "t": "os",
+       "t0": 252.119,
+       "t1": 252.281
+      },
+      {
+       "t": "íons",
+       "t0": 252.281,
+       "t1": 252.535
+      },
+      {
+       "t": "de",
+       "t0": 252.535,
+       "t1": 252.697
+      },
+      {
+       "t": "lítio",
+       "t0": 252.697,
+       "t1": 252.998
+      },
+      {
+       "t": "voltam,",
+       "t0": 252.998,
+       "t1": 253.506
+      }
+     ]
+    },
+    {
+     "texto": "e os elétrons correm pelo fio.",
+     "bruto": "e os elétrons correm pelo fio.",
+     "ouro": [],
+     "ver": [
+      "ions"
+     ],
+     "t0": 253.506,
+     "t1": 255.193,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 253.506,
+       "t1": 253.622
+      },
+      {
+       "t": "os",
+       "t0": 253.622,
+       "t1": 253.783
+      },
+      {
+       "t": "elétrons",
+       "t0": 253.783,
+       "t1": 254.222
+      },
+      {
+       "t": "correm",
+       "t0": 254.222,
+       "t1": 254.569
+      },
+      {
+       "t": "pelo",
+       "t0": 254.569,
+       "t1": 254.823
+      },
+      {
+       "t": "fio.",
+       "t0": 254.823,
+       "t1": 255.193
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "H7",
+   "texto": "O inversor desenha a onda de novo, e a energia segue pra dentro da casa.",
+   "t0": 255.393,
+   "t1": 259.393,
+   "dur": 4,
+   "pausa": 0.9,
+   "arquivo": "voz/H7.wav",
+   "pedacos": [
+    {
+     "texto": "O inversor desenha a onda de novo,",
+     "bruto": "O inversor desenha a onda de novo,",
+     "ouro": [],
+     "ver": [
+      "onda"
+     ],
+     "t0": 255.413,
+     "t1": 257.311,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 255.413,
+       "t1": 255.51
+      },
+      {
+       "t": "inversor",
+       "t0": 255.51,
+       "t1": 255.954
+      },
+      {
+       "t": "desenha",
+       "t0": 255.954,
+       "t1": 256.352
+      },
+      {
+       "t": "a",
+       "t0": 256.352,
+       "t1": 256.469
+      },
+      {
+       "t": "onda",
+       "t0": 256.469,
+       "t1": 256.726
+      },
+      {
+       "t": "de",
+       "t0": 256.726,
+       "t1": 256.89
+      },
+      {
+       "t": "novo,",
+       "t0": 256.89,
+       "t1": 257.311
+      }
+     ]
+    },
+    {
+     "texto": "e a energia segue pra dentro da casa.",
+     "bruto": "e a energia segue pra dentro da casa.",
+     "ouro": [],
+     "ver": [
+      "caminho"
+     ],
+     "t0": 257.311,
+     "t1": 259.393,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 257.311,
+       "t1": 257.428
+      },
+      {
+       "t": "a",
+       "t0": 257.428,
+       "t1": 257.545
+      },
+      {
+       "t": "energia",
+       "t0": 257.545,
+       "t1": 257.943
+      },
+      {
+       "t": "segue",
+       "t0": 257.943,
+       "t1": 258.247
+      },
+      {
+       "t": "pra",
+       "t0": 258.247,
+       "t1": 258.457
+      },
+      {
+       "t": "dentro",
+       "t0": 258.457,
+       "t1": 258.808
+      },
+      {
+       "t": "da",
+       "t0": 258.808,
+       "t1": 258.972
+      },
+      {
+       "t": "casa.",
+       "t0": 258.972,
+       "t1": 259.393
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "I1",
+   "texto": "Ela passa pelo quadro de luz, onde cada disjuntor protege um pedaço da casa.",
+   "t0": 260.293,
+   "t1": 264.638,
+   "dur": 4.345,
+   "pausa": 0.2,
+   "arquivo": "voz/I1.wav",
+   "pedacos": [
+    {
+     "texto": "Ela passa pelo quadro de luz,",
+     "bruto": "Ela passa pelo quadro de luz,",
+     "ouro": [],
+     "ver": [
+      "quadro"
+     ],
+     "t0": 260.313,
+     "t1": 262.026,
+     "palavras": [
+      {
+       "t": "Ela",
+       "t0": 260.313,
+       "t1": 260.513
+      },
+      {
+       "t": "passa",
+       "t0": 260.513,
+       "t1": 260.83
+      },
+      {
+       "t": "pelo",
+       "t0": 260.83,
+       "t1": 261.099
+      },
+      {
+       "t": "quadro",
+       "t0": 261.099,
+       "t1": 261.465
+      },
+      {
+       "t": "de",
+       "t0": 261.465,
+       "t1": 261.636
+      },
+      {
+       "t": "luz,",
+       "t0": 261.636,
+       "t1": 262.026
+      }
+     ]
+    },
+    {
+     "texto": "onde cada disjuntor protege um pedaço da casa.",
+     "bruto": "onde cada *disjuntor* protege um pedaço da casa.",
+     "ouro": [
+      "disjuntor"
+     ],
+     "ver": [
+      "disjuntor"
+     ],
+     "t0": 262.026,
+     "t1": 264.638,
+     "palavras": [
+      {
+       "t": "onde",
+       "t0": 262.026,
+       "t1": 262.295
+      },
+      {
+       "t": "cada",
+       "t0": 262.295,
+       "t1": 262.563
+      },
+      {
+       "t": "disjuntor",
+       "t0": 262.563,
+       "t1": 263.076
+      },
+      {
+       "t": "protege",
+       "t0": 263.076,
+       "t1": 263.491
+      },
+      {
+       "t": "um",
+       "t0": 263.491,
+       "t1": 263.662
+      },
+      {
+       "t": "pedaço",
+       "t0": 263.662,
+       "t1": 264.028
+      },
+      {
+       "t": "da",
+       "t0": 264.028,
+       "t1": 264.199
+      },
+      {
+       "t": "casa.",
+       "t0": 264.199,
+       "t1": 264.638
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "I2",
+   "texto": "Sobe pela parede, corre pelo teto, desce... e para aqui: no interruptor.",
+   "t0": 264.838,
+   "t1": 269.045,
+   "dur": 4.207,
+   "pausa": 0.2,
+   "arquivo": "voz/I2.wav",
+   "pedacos": [
+    {
+     "texto": "Sobe pela parede, corre pelo teto,",
+     "bruto": "Sobe pela parede, corre pelo teto,",
+     "ouro": [],
+     "ver": [
+      "caminho"
+     ],
+     "t0": 264.858,
+     "t1": 266.815,
+     "palavras": [
+      {
+       "t": "Sobe",
+       "t0": 264.858,
+       "t1": 265.091
+      },
+      {
+       "t": "pela",
+       "t0": 265.091,
+       "t1": 265.344
+      },
+      {
+       "t": "parede,",
+       "t0": 265.344,
+       "t1": 265.85
+      },
+      {
+       "t": "corre",
+       "t0": 265.85,
+       "t1": 266.148
+      },
+      {
+       "t": "pelo",
+       "t0": 266.148,
+       "t1": 266.401
+      },
+      {
+       "t": "teto,",
+       "t0": 266.401,
+       "t1": 266.815
+      }
+     ]
+    },
+    {
+     "texto": "desce... e para aqui: no interruptor.",
+     "bruto": "desce... e para aqui: no *interruptor*.",
+     "ouro": [
+      "interruptor"
+     ],
+     "ver": [
+      "interruptor"
+     ],
+     "t0": 266.815,
+     "t1": 269.045,
+     "palavras": [
+      {
+       "t": "desce...",
+       "t0": 266.815,
+       "t1": 267.367
+      },
+      {
+       "t": "e",
+       "t0": 267.367,
+       "t1": 267.482
+      },
+      {
+       "t": "para",
+       "t0": 267.482,
+       "t1": 267.735
+      },
+      {
+       "t": "aqui:",
+       "t0": 267.735,
+       "t1": 268.148
+      },
+      {
+       "t": "no",
+       "t0": 268.148,
+       "t1": 268.309
+      },
+      {
+       "t": "interruptor.",
+       "t0": 268.309,
+       "t1": 269.045
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "I3",
+   "texto": "O caminho está cortado, esperando você.",
+   "t0": 269.245,
+   "t1": 271.59,
+   "dur": 2.345,
+   "pausa": 0.3,
+   "arquivo": "voz/I3.wav",
+   "pedacos": [
+    {
+     "texto": "O caminho está cortado,",
+     "bruto": "O caminho está cortado,",
+     "ouro": [],
+     "ver": [
+      "interruptor"
+     ],
+     "t0": 269.265,
+     "t1": 270.637,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 269.265,
+       "t1": 269.367
+      },
+      {
+       "t": "caminho",
+       "t0": 269.367,
+       "t1": 269.782
+      },
+      {
+       "t": "está",
+       "t0": 269.782,
+       "t1": 270.051
+      },
+      {
+       "t": "cortado,",
+       "t0": 270.051,
+       "t1": 270.637
+      }
+     ]
+    },
+    {
+     "texto": "esperando você.",
+     "bruto": "esperando você.",
+     "ouro": [],
+     "ver": [
+      "interruptor"
+     ],
+     "t0": 270.637,
+     "t1": 271.59,
+     "palavras": [
+      {
+       "t": "esperando",
+       "t0": 270.637,
+       "t1": 271.15
+      },
+      {
+       "t": "você.",
+       "t0": 271.15,
+       "t1": 271.59
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "I4",
+   "texto": "Clique!",
+   "t0": 271.89,
+   "t1": 272.49,
+   "dur": 0.6,
+   "pausa": 0.7,
+   "arquivo": "voz/I4.wav",
+   "pedacos": [
+    {
+     "texto": "Clique!",
+     "bruto": "*Clique*!",
+     "ouro": [
+      "Clique"
+     ],
+     "ver": [
+      "clique"
+     ],
+     "t0": 271.91,
+     "t1": 272.49,
+     "palavras": [
+      {
+       "t": "Clique!",
+       "t0": 271.91,
+       "t1": 272.49
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "I5",
+   "texto": "A energia entra na lâmpada, e um circuitinho faz ela andar pra um lado só, de novo.",
+   "t0": 273.19,
+   "t1": 277.811,
+   "dur": 4.621,
+   "pausa": 0.2,
+   "arquivo": "voz/I5.wav",
+   "pedacos": [
+    {
+     "texto": "A energia entra na lâmpada,",
+     "bruto": "A energia entra na lâmpada,",
+     "ouro": [],
+     "ver": [
+      "lampada"
+     ],
+     "t0": 273.21,
+     "t1": 274.715,
+     "palavras": [
+      {
+       "t": "A",
+       "t0": 273.21,
+       "t1": 273.306
+      },
+      {
+       "t": "energia",
+       "t0": 273.306,
+       "t1": 273.698
+      },
+      {
+       "t": "entra",
+       "t0": 273.698,
+       "t1": 273.999
+      },
+      {
+       "t": "na",
+       "t0": 273.999,
+       "t1": 274.16
+      },
+      {
+       "t": "lâmpada,",
+       "t0": 274.16,
+       "t1": 274.715
+      }
+     ]
+    },
+    {
+     "texto": "e um circuitinho faz ela andar",
+     "bruto": "e um circuitinho faz ela andar",
+     "ouro": [],
+     "ver": [
+      "driver"
+     ],
+     "t0": 274.715,
+     "t1": 276.286,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 274.715,
+       "t1": 274.83
+      },
+      {
+       "t": "um",
+       "t0": 274.83,
+       "t1": 274.992
+      },
+      {
+       "t": "circuitinho",
+       "t0": 274.992,
+       "t1": 275.57
+      },
+      {
+       "t": "faz",
+       "t0": 275.57,
+       "t1": 275.778
+      },
+      {
+       "t": "ela",
+       "t0": 275.778,
+       "t1": 275.986
+      },
+      {
+       "t": "andar",
+       "t0": 275.986,
+       "t1": 276.286
+      }
+     ]
+    },
+    {
+     "texto": "pra um lado só, de novo.",
+     "bruto": "pra um lado só, de novo.",
+     "ouro": [],
+     "ver": [
+      "driver"
+     ],
+     "t0": 276.286,
+     "t1": 277.811,
+     "palavras": [
+      {
+       "t": "pra",
+       "t0": 276.286,
+       "t1": 276.494
+      },
+      {
+       "t": "um",
+       "t0": 276.494,
+       "t1": 276.656
+      },
+      {
+       "t": "lado",
+       "t0": 276.656,
+       "t1": 276.91
+      },
+      {
+       "t": "só,",
+       "t0": 276.91,
+       "t1": 277.233
+      },
+      {
+       "t": "de",
+       "t0": 277.233,
+       "t1": 277.395
+      },
+      {
+       "t": "novo.",
+       "t0": 277.395,
+       "t1": 277.811
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "I6",
+   "texto": "Porque LED só gosta de corrente contínua.",
+   "t0": 278.011,
+   "t1": 280.425,
+   "dur": 2.414,
+   "pausa": 0.25,
+   "arquivo": "voz/I6.wav",
+   "pedacos": [
+    {
+     "texto": "Porque LED só gosta de corrente contínua.",
+     "bruto": "Porque *LED* só gosta de corrente contínua.",
+     "ouro": [
+      "LED"
+     ],
+     "ver": [
+      "leds"
+     ],
+     "t0": 278.031,
+     "t1": 280.425,
+     "palavras": [
+      {
+       "t": "Porque",
+       "t0": 278.031,
+       "t1": 278.388
+      },
+      {
+       "t": "LED",
+       "t0": 278.388,
+       "t1": 278.615
+      },
+      {
+       "t": "só",
+       "t0": 278.615,
+       "t1": 278.791
+      },
+      {
+       "t": "gosta",
+       "t0": 278.791,
+       "t1": 279.117
+      },
+      {
+       "t": "de",
+       "t0": 279.117,
+       "t1": 279.293
+      },
+      {
+       "t": "corrente",
+       "t0": 279.293,
+       "t1": 279.771
+      },
+      {
+       "t": "contínua.",
+       "t0": 279.771,
+       "t1": 280.425
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "I7",
+   "texto": "E agora vem a parte mais bonita: o LED é o painel solar ao contrário!",
+   "t0": 280.675,
+   "t1": 284.468,
+   "dur": 3.793,
+   "pausa": 0.25,
+   "arquivo": "voz/I7.wav",
+   "pedacos": [
+    {
+     "texto": "E agora vem a parte mais bonita:",
+     "bruto": "E agora vem a parte mais bonita:",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 280.695,
+     "t1": 282.468,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 280.695,
+       "t1": 280.79
+      },
+      {
+       "t": "agora",
+       "t0": 280.79,
+       "t1": 281.089
+      },
+      {
+       "t": "vem",
+       "t0": 281.089,
+       "t1": 281.296
+      },
+      {
+       "t": "a",
+       "t0": 281.296,
+       "t1": 281.411
+      },
+      {
+       "t": "parte",
+       "t0": 281.411,
+       "t1": 281.709
+      },
+      {
+       "t": "mais",
+       "t0": 281.709,
+       "t1": 281.962
+      },
+      {
+       "t": "bonita:",
+       "t0": 281.962,
+       "t1": 282.468
+      }
+     ]
+    },
+    {
+     "texto": "o LED é o painel solar ao contrário!",
+     "bruto": "o LED é o painel solar ao *contrário*!",
+     "ouro": [
+      "contrário"
+     ],
+     "ver": [
+      "contrario"
+     ],
+     "t0": 282.468,
+     "t1": 284.468,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 282.468,
+       "t1": 282.583
+      },
+      {
+       "t": "LED",
+       "t0": 282.583,
+       "t1": 282.79
+      },
+      {
+       "t": "é",
+       "t0": 282.79,
+       "t1": 282.905
+      },
+      {
+       "t": "o",
+       "t0": 282.905,
+       "t1": 283.02
+      },
+      {
+       "t": "painel",
+       "t0": 283.02,
+       "t1": 283.365
+      },
+      {
+       "t": "solar",
+       "t0": 283.365,
+       "t1": 283.663
+      },
+      {
+       "t": "ao",
+       "t0": 283.663,
+       "t1": 283.824
+      },
+      {
+       "t": "contrário!",
+       "t0": 283.824,
+       "t1": 284.468
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "I8",
+   "texto": "No painel, a luz arranca o elétron. No LED, o elétron cai... e devolve a luz!",
+   "t0": 284.718,
+   "t1": 288.994,
+   "dur": 4.276,
+   "pausa": 0.3,
+   "arquivo": "voz/I8.wav",
+   "pedacos": [
+    {
+     "texto": "No painel, a luz arranca o elétron.",
+     "bruto": "No painel, a luz arranca o elétron.",
+     "ouro": [],
+     "ver": [
+      "contrario"
+     ],
+     "t0": 284.738,
+     "t1": 286.65,
+     "palavras": [
+      {
+       "t": "No",
+       "t0": 284.738,
+       "t1": 284.87
+      },
+      {
+       "t": "painel,",
+       "t0": 284.87,
+       "t1": 285.347
+      },
+      {
+       "t": "a",
+       "t0": 285.347,
+       "t1": 285.456
+      },
+      {
+       "t": "luz",
+       "t0": 285.456,
+       "t1": 285.651
+      },
+      {
+       "t": "arranca",
+       "t0": 285.651,
+       "t1": 286.02
+      },
+      {
+       "t": "o",
+       "t0": 286.02,
+       "t1": 286.129
+      },
+      {
+       "t": "elétron.",
+       "t0": 286.129,
+       "t1": 286.65
+      }
+     ]
+    },
+    {
+     "texto": "No LED, o elétron cai...",
+     "bruto": "No LED, o elétron cai...",
+     "ouro": [],
+     "ver": [
+      "contrario"
+     ],
+     "t0": 286.65,
+     "t1": 288.061,
+     "palavras": [
+      {
+       "t": "No",
+       "t0": 286.65,
+       "t1": 286.802
+      },
+      {
+       "t": "LED,",
+       "t0": 286.802,
+       "t1": 287.149
+      },
+      {
+       "t": "o",
+       "t0": 287.149,
+       "t1": 287.258
+      },
+      {
+       "t": "elétron",
+       "t0": 287.258,
+       "t1": 287.627
+      },
+      {
+       "t": "cai...",
+       "t0": 287.627,
+       "t1": 288.061
+      }
+     ]
+    },
+    {
+     "texto": "e devolve a luz!",
+     "bruto": "e *devolve* a luz!",
+     "ouro": [
+      "devolve"
+     ],
+     "ver": [
+      "contrario"
+     ],
+     "t0": 288.061,
+     "t1": 288.994,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 288.061,
+       "t1": 288.169
+      },
+      {
+       "t": "devolve",
+       "t0": 288.169,
+       "t1": 288.538
+      },
+      {
+       "t": "a",
+       "t0": 288.538,
+       "t1": 288.647
+      },
+      {
+       "t": "luz!",
+       "t0": 288.647,
+       "t1": 288.994
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "I9",
+   "texto": "Ela nasce azul, passa por uma capa amarela, e sai branquinha.",
+   "t0": 289.294,
+   "t1": 292.811,
+   "dur": 3.517,
+   "pausa": 0.3,
+   "arquivo": "voz/I9.wav",
+   "pedacos": [
+    {
+     "texto": "Ela nasce azul,",
+     "bruto": "Ela nasce azul,",
+     "ouro": [],
+     "ver": [
+      "azul"
+     ],
+     "t0": 289.314,
+     "t1": 290.232,
+     "palavras": [
+      {
+       "t": "Ela",
+       "t0": 289.314,
+       "t1": 289.505
+      },
+      {
+       "t": "nasce",
+       "t0": 289.505,
+       "t1": 289.81
+      },
+      {
+       "t": "azul,",
+       "t0": 289.81,
+       "t1": 290.232
+      }
+     ]
+    },
+    {
+     "texto": "passa por uma capa amarela,",
+     "bruto": "passa por uma capa *amarela*,",
+     "ouro": [
+      "amarela"
+     ],
+     "ver": [
+      "amarela"
+     ],
+     "t0": 290.232,
+     "t1": 291.779,
+     "palavras": [
+      {
+       "t": "passa",
+       "t0": 290.232,
+       "t1": 290.537
+      },
+      {
+       "t": "por",
+       "t0": 290.537,
+       "t1": 290.748
+      },
+      {
+       "t": "uma",
+       "t0": 290.748,
+       "t1": 290.959
+      },
+      {
+       "t": "capa",
+       "t0": 290.959,
+       "t1": 291.217
+      },
+      {
+       "t": "amarela,",
+       "t0": 291.217,
+       "t1": 291.779
+      }
+     ]
+    },
+    {
+     "texto": "e sai branquinha.",
+     "bruto": "e sai branquinha.",
+     "ouro": [],
+     "ver": [
+      "branca"
+     ],
+     "t0": 291.779,
+     "t1": 292.811,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 291.779,
+       "t1": 291.897
+      },
+      {
+       "t": "sai",
+       "t0": 291.897,
+       "t1": 292.108
+      },
+      {
+       "t": "branquinha.",
+       "t0": 292.108,
+       "t1": 292.811
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "I10",
+   "texto": "E pronto: o sol da manhã acendeu a sua noite!",
+   "t0": 293.111,
+   "t1": 295.594,
+   "dur": 2.483,
+   "pausa": 0.9,
+   "arquivo": "voz/I10.wav",
+   "pedacos": [
+    {
+     "texto": "E pronto: o sol da manhã",
+     "bruto": "E pronto: o sol da manhã",
+     "ouro": [],
+     "ver": [
+      "casa"
+     ],
+     "t0": 293.131,
+     "t1": 294.463,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 293.131,
+       "t1": 293.222
+      },
+      {
+       "t": "pronto:",
+       "t0": 293.222,
+       "t1": 293.71
+      },
+      {
+       "t": "o",
+       "t0": 293.71,
+       "t1": 293.82
+      },
+      {
+       "t": "sol",
+       "t0": 293.82,
+       "t1": 294.02
+      },
+      {
+       "t": "da",
+       "t0": 294.02,
+       "t1": 294.175
+      },
+      {
+       "t": "manhã",
+       "t0": 294.175,
+       "t1": 294.463
+      }
+     ]
+    },
+    {
+     "texto": "acendeu a sua noite!",
+     "bruto": "acendeu a sua *noite*!",
+     "ouro": [
+      "noite"
+     ],
+     "ver": [
+      "lampada"
+     ],
+     "t0": 294.463,
+     "t1": 295.594,
+     "palavras": [
+      {
+       "t": "acendeu",
+       "t0": 294.463,
+       "t1": 294.84
+      },
+      {
+       "t": "a",
+       "t0": 294.84,
+       "t1": 294.951
+      },
+      {
+       "t": "sua",
+       "t0": 294.951,
+       "t1": 295.151
+      },
+      {
+       "t": "noite!",
+       "t0": 295.151,
+       "t1": 295.594
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J1",
+   "texto": "Mas quanto tempo dura? Na conta, dez quilowatts-hora dão pra uma lâmpada de nove watts por mais de um mês!",
+   "t0": 296.494,
+   "t1": 302.494,
+   "dur": 6,
+   "pausa": 0.25,
+   "arquivo": "voz/J1.wav",
+   "pedacos": [
+    {
+     "texto": "Mas quanto tempo dura?",
+     "bruto": "Mas quanto tempo dura?",
+     "ouro": [],
+     "ver": [
+      "bateria"
+     ],
+     "t0": 296.514,
+     "t1": 297.819,
+     "palavras": [
+      {
+       "t": "Mas",
+       "t0": 296.514,
+       "t1": 296.711
+      },
+      {
+       "t": "quanto",
+       "t0": 296.711,
+       "t1": 297.072
+      },
+      {
+       "t": "tempo",
+       "t0": 297.072,
+       "t1": 297.386
+      },
+      {
+       "t": "dura?",
+       "t0": 297.386,
+       "t1": 297.819
+      }
+     ]
+    },
+    {
+     "texto": "Na conta, dez quilowatts-hora",
+     "bruto": "Na conta, dez quilowatts-hora",
+     "ouro": [],
+     "ver": [
+      "bateria"
+     ],
+     "t0": 297.819,
+     "t1": 299.482,
+     "palavras": [
+      {
+       "t": "Na",
+       "t0": 297.819,
+       "t1": 297.988
+      },
+      {
+       "t": "conta,",
+       "t0": 297.988,
+       "t1": 298.47
+      },
+      {
+       "t": "dez",
+       "t0": 298.47,
+       "t1": 298.687
+      },
+      {
+       "t": "quilowatts-hora",
+       "t0": 298.687,
+       "t1": 299.482
+      }
+     ]
+    },
+    {
+     "texto": "dão pra uma lâmpada de nove watts",
+     "bruto": "dão pra uma lâmpada de nove watts",
+     "ouro": [],
+     "ver": [
+      "lampada"
+     ],
+     "t0": 299.482,
+     "t1": 301.289,
+     "palavras": [
+      {
+       "t": "dão",
+       "t0": 299.482,
+       "t1": 299.699
+      },
+      {
+       "t": "pra",
+       "t0": 299.699,
+       "t1": 299.916
+      },
+      {
+       "t": "uma",
+       "t0": 299.916,
+       "t1": 300.133
+      },
+      {
+       "t": "lâmpada",
+       "t0": 300.133,
+       "t1": 300.542
+      },
+      {
+       "t": "de",
+       "t0": 300.542,
+       "t1": 300.711
+      },
+      {
+       "t": "nove",
+       "t0": 300.711,
+       "t1": 300.976
+      },
+      {
+       "t": "watts",
+       "t0": 300.976,
+       "t1": 301.289
+      }
+     ]
+    },
+    {
+     "texto": "por mais de um mês!",
+     "bruto": "por mais de um *mês*!",
+     "ouro": [
+      "mês"
+     ],
+     "ver": [
+      "mes"
+     ],
+     "t0": 301.289,
+     "t1": 302.494,
+     "palavras": [
+      {
+       "t": "por",
+       "t0": 301.289,
+       "t1": 301.506
+      },
+      {
+       "t": "mais",
+       "t0": 301.506,
+       "t1": 301.771
+      },
+      {
+       "t": "de",
+       "t0": 301.771,
+       "t1": 301.94
+      },
+      {
+       "t": "um",
+       "t0": 301.94,
+       "t1": 302.108
+      },
+      {
+       "t": "mês!",
+       "t0": 302.108,
+       "t1": 302.494
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J2",
+   "texto": "Na vida real é menos, porque o próprio inversor também gasta.",
+   "t0": 302.744,
+   "t1": 306.261,
+   "dur": 3.517,
+   "pausa": 0.2,
+   "arquivo": "voz/J2.wav",
+   "pedacos": [
+    {
+     "texto": "Na vida real é menos,",
+     "bruto": "Na vida real é menos,",
+     "ouro": [],
+     "ver": [
+      "inversor"
+     ],
+     "t0": 302.764,
+     "t1": 304.054,
+     "palavras": [
+      {
+       "t": "Na",
+       "t0": 302.764,
+       "t1": 302.914
+      },
+      {
+       "t": "vida",
+       "t0": 302.914,
+       "t1": 303.181
+      },
+      {
+       "t": "real",
+       "t0": 303.181,
+       "t1": 303.447
+      },
+      {
+       "t": "é",
+       "t0": 303.447,
+       "t1": 303.569
+      },
+      {
+       "t": "menos,",
+       "t0": 303.569,
+       "t1": 304.054
+      }
+     ]
+    },
+    {
+     "texto": "porque o próprio inversor também gasta.",
+     "bruto": "porque o próprio inversor também *gasta*.",
+     "ouro": [
+      "gasta"
+     ],
+     "ver": [
+      "inversor"
+     ],
+     "t0": 304.054,
+     "t1": 306.261,
+     "palavras": [
+      {
+       "t": "porque",
+       "t0": 304.054,
+       "t1": 304.418
+      },
+      {
+       "t": "o",
+       "t0": 304.418,
+       "t1": 304.539
+      },
+      {
+       "t": "próprio",
+       "t0": 304.539,
+       "t1": 304.951
+      },
+      {
+       "t": "inversor",
+       "t0": 304.951,
+       "t1": 305.412
+      },
+      {
+       "t": "também",
+       "t0": 305.412,
+       "t1": 305.776
+      },
+      {
+       "t": "gasta.",
+       "t0": 305.776,
+       "t1": 306.261
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J3",
+   "texto": "Já um chuveiro elétrico acaba com ela em menos de duas horas.",
+   "t0": 306.461,
+   "t1": 309.909,
+   "dur": 3.448,
+   "pausa": 0.25,
+   "arquivo": "voz/J3.wav",
+   "pedacos": [
+    {
+     "texto": "Já um chuveiro elétrico",
+     "bruto": "Já um *chuveiro* elétrico",
+     "ouro": [
+      "chuveiro"
+     ],
+     "ver": [
+      "chuveiro"
+     ],
+     "t0": 306.481,
+     "t1": 307.733,
+     "palavras": [
+      {
+       "t": "Já",
+       "t0": 306.481,
+       "t1": 306.632
+      },
+      {
+       "t": "um",
+       "t0": 306.632,
+       "t1": 306.803
+      },
+      {
+       "t": "chuveiro",
+       "t0": 306.803,
+       "t1": 307.268
+      },
+      {
+       "t": "elétrico",
+       "t0": 307.268,
+       "t1": 307.733
+      }
+     ]
+    },
+    {
+     "texto": "acaba com ela em menos de duas horas.",
+     "bruto": "acaba com ela em menos de duas horas.",
+     "ouro": [],
+     "ver": [
+      "esvazia"
+     ],
+     "t0": 307.733,
+     "t1": 309.909,
+     "palavras": [
+      {
+       "t": "acaba",
+       "t0": 307.733,
+       "t1": 308.051
+      },
+      {
+       "t": "com",
+       "t0": 308.051,
+       "t1": 308.271
+      },
+      {
+       "t": "ela",
+       "t0": 308.271,
+       "t1": 308.491
+      },
+      {
+       "t": "em",
+       "t0": 308.491,
+       "t1": 308.662
+      },
+      {
+       "t": "menos",
+       "t0": 308.662,
+       "t1": 308.98
+      },
+      {
+       "t": "de",
+       "t0": 308.98,
+       "t1": 309.151
+      },
+      {
+       "t": "duas",
+       "t0": 309.151,
+       "t1": 309.42
+      },
+      {
+       "t": "horas.",
+       "t0": 309.42,
+       "t1": 309.909
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J4",
+   "texto": "Por isso, no apagão, a gente escolhe o que fica ligado.",
+   "t0": 310.159,
+   "t1": 313.262,
+   "dur": 3.103,
+   "pausa": 0.3,
+   "arquivo": "voz/J4.wav",
+   "pedacos": [
+    {
+     "texto": "Por isso, no apagão,",
+     "bruto": "Por isso, no apagão,",
+     "ouro": [],
+     "ver": [
+      "casa"
+     ],
+     "t0": 310.179,
+     "t1": 311.418,
+     "palavras": [
+      {
+       "t": "Por",
+       "t0": 310.179,
+       "t1": 310.361
+      },
+      {
+       "t": "isso,",
+       "t0": 310.361,
+       "t1": 310.766
+      },
+      {
+       "t": "no",
+       "t0": 310.766,
+       "t1": 310.924
+      },
+      {
+       "t": "apagão,",
+       "t0": 310.924,
+       "t1": 311.418
+      }
+     ]
+    },
+    {
+     "texto": "a gente escolhe o que fica ligado.",
+     "bruto": "a gente escolhe o que fica ligado.",
+     "ouro": [],
+     "ver": [
+      "casa"
+     ],
+     "t0": 311.418,
+     "t1": 313.262,
+     "palavras": [
+      {
+       "t": "a",
+       "t0": 311.418,
+       "t1": 311.531
+      },
+      {
+       "t": "gente",
+       "t0": 311.531,
+       "t1": 311.823
+      },
+      {
+       "t": "escolhe",
+       "t0": 311.823,
+       "t1": 312.205
+      },
+      {
+       "t": "o",
+       "t0": 312.205,
+       "t1": 312.318
+      },
+      {
+       "t": "que",
+       "t0": 312.318,
+       "t1": 312.52
+      },
+      {
+       "t": "fica",
+       "t0": 312.52,
+       "t1": 312.767
+      },
+      {
+       "t": "ligado.",
+       "t0": 312.767,
+       "t1": 313.262
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q1",
+   "texto": "E você: se a sua rua apagasse hoje à noite, o que não podia faltar na sua casa? Conta aí nos comentários!",
+   "t0": 313.562,
+   "t1": 319.355,
+   "dur": 5.793,
+   "pausa": 0.3,
+   "arquivo": "voz/Q1.wav",
+   "pedacos": [
+    {
+     "texto": "E você: se a sua rua apagasse hoje à noite,",
+     "bruto": "E você: se a sua rua apagasse hoje à noite,",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 313.582,
+     "t1": 316.025,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 313.582,
+       "t1": 313.676
+      },
+      {
+       "t": "você:",
+       "t0": 313.676,
+       "t1": 314.087
+      },
+      {
+       "t": "se",
+       "t0": 314.087,
+       "t1": 314.246
+      },
+      {
+       "t": "a",
+       "t0": 314.246,
+       "t1": 314.36
+      },
+      {
+       "t": "sua",
+       "t0": 314.36,
+       "t1": 314.566
+      },
+      {
+       "t": "rua",
+       "t0": 314.566,
+       "t1": 314.771
+      },
+      {
+       "t": "apagasse",
+       "t0": 314.771,
+       "t1": 315.204
+      },
+      {
+       "t": "hoje",
+       "t0": 315.204,
+       "t1": 315.455
+      },
+      {
+       "t": "à",
+       "t0": 315.455,
+       "t1": 315.569
+      },
+      {
+       "t": "noite,",
+       "t0": 315.569,
+       "t1": 316.025
+      }
+     ]
+    },
+    {
+     "texto": "o que não podia faltar na sua casa?",
+     "bruto": "o que não podia faltar na sua casa?",
+     "ouro": [],
+     "ver": [
+      "casa"
+     ],
+     "t0": 316.025,
+     "t1": 317.964,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 316.025,
+       "t1": 316.139
+      },
+      {
+       "t": "que",
+       "t0": 316.139,
+       "t1": 316.344
+      },
+      {
+       "t": "não",
+       "t0": 316.344,
+       "t1": 316.55
+      },
+      {
+       "t": "podia",
+       "t0": 316.55,
+       "t1": 316.846
+      },
+      {
+       "t": "faltar",
+       "t0": 316.846,
+       "t1": 317.188
+      },
+      {
+       "t": "na",
+       "t0": 317.188,
+       "t1": 317.348
+      },
+      {
+       "t": "sua",
+       "t0": 317.348,
+       "t1": 317.553
+      },
+      {
+       "t": "casa?",
+       "t0": 317.553,
+       "t1": 317.964
+      }
+     ]
+    },
+    {
+     "texto": "Conta aí nos comentários!",
+     "bruto": "*Conta* aí nos comentários!",
+     "ouro": [
+      "Conta"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 317.964,
+     "t1": 319.355,
+     "palavras": [
+      {
+       "t": "Conta",
+       "t0": 317.964,
+       "t1": 318.26
+      },
+      {
+       "t": "aí",
+       "t0": 318.26,
+       "t1": 318.42
+      },
+      {
+       "t": "nos",
+       "t0": 318.42,
+       "t1": 318.625
+      },
+      {
+       "t": "comentários!",
+       "t0": 318.625,
+       "t1": 319.355
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "voz": "muda"
+}
