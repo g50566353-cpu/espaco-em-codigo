@@ -1,0 +1,1593 @@
+{
+ "titulo": "E se você fosse imortal?",
+ "total": 63.97,
+ "linhas": [
+  {
+   "id": "A1",
+   "texto": "E se você fosse imortal?",
+   "t0": 0.25,
+   "t1": 2.51,
+   "dur": 2.26,
+   "pausa": 0.12,
+   "arquivo": "voz_final/A1.wav",
+   "pedacos": [
+    {
+     "texto": "E se você fosse imortal?",
+     "bruto": "E se você fosse *imortal*?",
+     "ouro": [
+      "imortal"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 0.35,
+     "t1": 2.31,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 0.35,
+       "t1": 0.47
+      },
+      {
+       "t": "se",
+       "t0": 0.83,
+       "t1": 0.91
+      },
+      {
+       "t": "você",
+       "t0": 0.95,
+       "t1": 1.19
+      },
+      {
+       "t": "fosse",
+       "t0": 1.23,
+       "t1": 1.65
+      },
+      {
+       "t": "imortal?",
+       "t0": 1.81,
+       "t1": 2.31
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "texto": "Festa de mil anos, e haja vela nesse bolo!",
+   "t0": 2.63,
+   "t1": 5.87,
+   "dur": 3.24,
+   "pausa": 0.12,
+   "arquivo": "voz_final/A2.wav",
+   "pedacos": [
+    {
+     "texto": "Festa de mil anos,",
+     "bruto": "Festa de *mil anos*,",
+     "ouro": [
+      "mil anos"
+     ],
+     "ver": [
+      "bolo"
+     ],
+     "t0": 2.73,
+     "t1": 4.03,
+     "palavras": [
+      {
+       "t": "Festa",
+       "t0": 2.73,
+       "t1": 3.01
+      },
+      {
+       "t": "de",
+       "t0": 3.07,
+       "t1": 3.19
+      },
+      {
+       "t": "mil",
+       "t0": 3.33,
+       "t1": 3.57
+      },
+      {
+       "t": "anos,",
+       "t0": 3.67,
+       "t1": 4.03
+      }
+     ]
+    },
+    {
+     "texto": "e haja vela nesse bolo!",
+     "bruto": "e haja *vela* nesse bolo!",
+     "ouro": [
+      "vela"
+     ],
+     "ver": [
+      "bolo"
+     ],
+     "t0": 4.27,
+     "t1": 5.67,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 4.27,
+       "t1": 4.35
+      },
+      {
+       "t": "haja",
+       "t0": 4.39,
+       "t1": 4.63
+      },
+      {
+       "t": "vela",
+       "t0": 4.81,
+       "t1": 5.05
+      },
+      {
+       "t": "nesse",
+       "t0": 5.11,
+       "t1": 5.33
+      },
+      {
+       "t": "bolo!",
+       "t0": 5.39,
+       "t1": 5.67
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J1",
+   "texto": "Tem um bicho que quase consegue: uma água-viva menor que a sua unha.",
+   "t0": 5.99,
+   "t1": 10.67,
+   "dur": 4.68,
+   "pausa": 0.12,
+   "arquivo": "voz_final/J1.wav",
+   "pedacos": [
+    {
+     "texto": "Tem um bicho que quase consegue:",
+     "bruto": "Tem um bicho que quase consegue:",
+     "ouro": [],
+     "ver": [
+      "medusa"
+     ],
+     "t0": 6.09,
+     "t1": 7.97,
+     "palavras": [
+      {
+       "t": "Tem",
+       "t0": 6.09,
+       "t1": 6.21
+      },
+      {
+       "t": "um",
+       "t0": 6.25,
+       "t1": 6.35
+      },
+      {
+       "t": "bicho",
+       "t0": 6.41,
+       "t1": 6.75
+      },
+      {
+       "t": "que",
+       "t0": 6.79,
+       "t1": 7.01
+      },
+      {
+       "t": "quase",
+       "t0": 7.07,
+       "t1": 7.39
+      },
+      {
+       "t": "consegue:",
+       "t0": 7.43,
+       "t1": 7.97
+      }
+     ]
+    },
+    {
+     "texto": "uma água-viva",
+     "bruto": "uma *água-viva*",
+     "ouro": [
+      "água-viva"
+     ],
+     "ver": [
+      "medusa"
+     ],
+     "t0": 8.41,
+     "t1": 9.17,
+     "palavras": [
+      {
+       "t": "uma",
+       "t0": 8.41,
+       "t1": 8.55
+      },
+      {
+       "t": "água-viva",
+       "t0": 8.61,
+       "t1": 9.17
+      }
+     ]
+    },
+    {
+     "texto": "menor que a sua unha.",
+     "bruto": "menor que a sua *unha*.",
+     "ouro": [
+      "unha"
+     ],
+     "ver": [
+      "medusa"
+     ],
+     "t0": 9.29,
+     "t1": 10.47,
+     "palavras": [
+      {
+       "t": "menor",
+       "t0": 9.29,
+       "t1": 9.71
+      },
+      {
+       "t": "que",
+       "t0": 9.77,
+       "t1": 9.83
+      },
+      {
+       "t": "a",
+       "t0": 9.85,
+       "t1": 9.87
+      },
+      {
+       "t": "sua",
+       "t0": 9.97,
+       "t1": 10.15
+      },
+      {
+       "t": "unha.",
+       "t0": 10.23,
+       "t1": 10.47
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J2",
+   "texto": "Quando se machuca, ela volta a ser bebê e começa tudo de novo!",
+   "t0": 10.79,
+   "t1": 14.87,
+   "dur": 4.08,
+   "pausa": 0.12,
+   "arquivo": "voz_final/J2.wav",
+   "pedacos": [
+    {
+     "texto": "Quando se machuca,",
+     "bruto": "Quando se machuca,",
+     "ouro": [],
+     "ver": [
+      "medusa"
+     ],
+     "t0": 10.89,
+     "t1": 11.71,
+     "palavras": [
+      {
+       "t": "Quando",
+       "t0": 10.89,
+       "t1": 11.07
+      },
+      {
+       "t": "se",
+       "t0": 11.11,
+       "t1": 11.17
+      },
+      {
+       "t": "machuca,",
+       "t0": 11.23,
+       "t1": 11.71
+      }
+     ]
+    },
+    {
+     "texto": "ela volta a ser bebê",
+     "bruto": "ela volta a ser *bebê*",
+     "ouro": [
+      "bebê"
+     ],
+     "ver": [
+      "polipo"
+     ],
+     "t0": 11.99,
+     "t1": 13.23,
+     "palavras": [
+      {
+       "t": "ela",
+       "t0": 11.99,
+       "t1": 12.17
+      },
+      {
+       "t": "volta",
+       "t0": 12.29,
+       "t1": 12.55
+      },
+      {
+       "t": "a",
+       "t0": 12.57,
+       "t1": 12.59
+      },
+      {
+       "t": "ser",
+       "t0": 12.67,
+       "t1": 12.77
+      },
+      {
+       "t": "bebê",
+       "t0": 12.81,
+       "t1": 13.23
+      }
+     ]
+    },
+    {
+     "texto": "e começa tudo de novo!",
+     "bruto": "e começa tudo de novo!",
+     "ouro": [],
+     "ver": [
+      "polipo"
+     ],
+     "t0": 13.27,
+     "t1": 14.67,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 13.27,
+       "t1": 13.33
+      },
+      {
+       "t": "começa",
+       "t0": 13.37,
+       "t1": 13.73
+      },
+      {
+       "t": "tudo",
+       "t0": 13.97,
+       "t1": 14.21
+      },
+      {
+       "t": "de",
+       "t0": 14.25,
+       "t1": 14.31
+      },
+      {
+       "t": "novo!",
+       "t0": 14.37,
+       "t1": 14.67
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K1",
+   "texto": "Só que não envelhecer não basta: em alguns milhares de anos, um acidente te pega.",
+   "t0": 14.99,
+   "t1": 20.27,
+   "dur": 5.28,
+   "pausa": 0.12,
+   "arquivo": "voz_final/K1.wav",
+   "pedacos": [
+    {
+     "texto": "Só que não envelhecer",
+     "bruto": "Só que não envelhecer",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 15.09,
+     "t1": 16.11,
+     "palavras": [
+      {
+       "t": "Só",
+       "t0": 15.09,
+       "t1": 15.19
+      },
+      {
+       "t": "que",
+       "t0": 15.25,
+       "t1": 15.35
+      },
+      {
+       "t": "não",
+       "t0": 15.43,
+       "t1": 15.55
+      },
+      {
+       "t": "envelhecer",
+       "t0": 15.59,
+       "t1": 16.11
+      }
+     ]
+    },
+    {
+     "texto": "não basta:",
+     "bruto": "não basta:",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 16.15,
+     "t1": 16.71,
+     "palavras": [
+      {
+       "t": "não",
+       "t0": 16.15,
+       "t1": 16.29
+      },
+      {
+       "t": "basta:",
+       "t0": 16.33,
+       "t1": 16.71
+      }
+     ]
+    },
+    {
+     "texto": "em alguns milhares de anos,",
+     "bruto": "em alguns milhares de anos,",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 17.15,
+     "t1": 18.67,
+     "palavras": [
+      {
+       "t": "em",
+       "t0": 17.15,
+       "t1": 17.23
+      },
+      {
+       "t": "alguns",
+       "t0": 17.25,
+       "t1": 17.59
+      },
+      {
+       "t": "milhares",
+       "t0": 17.65,
+       "t1": 18.19
+      },
+      {
+       "t": "de",
+       "t0": 18.25,
+       "t1": 18.31
+      },
+      {
+       "t": "anos,",
+       "t0": 18.37,
+       "t1": 18.67
+      }
+     ]
+    },
+    {
+     "texto": "um acidente te pega.",
+     "bruto": "um *acidente* te pega.",
+     "ouro": [
+      "acidente"
+     ],
+     "ver": [
+      "vaso"
+     ],
+     "t0": 18.81,
+     "t1": 20.07,
+     "palavras": [
+      {
+       "t": "um",
+       "t0": 18.81,
+       "t1": 18.89
+      },
+      {
+       "t": "acidente",
+       "t0": 18.93,
+       "t1": 19.55
+      },
+      {
+       "t": "te",
+       "t0": 19.59,
+       "t1": 19.67
+      },
+      {
+       "t": "pega.",
+       "t0": 19.79,
+       "t1": 20.07
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2",
+   "texto": "Então vamos além: nada te mata. Nunca.",
+   "t0": 20.39,
+   "t1": 23.99,
+   "dur": 3.6,
+   "pausa": 0.12,
+   "arquivo": "voz_final/K2.wav",
+   "pedacos": [
+    {
+     "texto": "Então vamos além:",
+     "bruto": "Então vamos além:",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 20.49,
+     "t1": 21.33,
+     "palavras": [
+      {
+       "t": "Então",
+       "t0": 20.49,
+       "t1": 20.73
+      },
+      {
+       "t": "vamos",
+       "t0": 20.75,
+       "t1": 20.99
+      },
+      {
+       "t": "além:",
+       "t0": 21.05,
+       "t1": 21.33
+      }
+     ]
+    },
+    {
+     "texto": "nada te mata. Nunca.",
+     "bruto": "*nada* te mata. Nunca.",
+     "ouro": [
+      "nada"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 21.97,
+     "t1": 23.79,
+     "palavras": [
+      {
+       "t": "nada",
+       "t0": 21.97,
+       "t1": 22.25
+      },
+      {
+       "t": "te",
+       "t0": 22.33,
+       "t1": 22.43
+      },
+      {
+       "t": "mata.",
+       "t0": 22.49,
+       "t1": 22.83
+      },
+      {
+       "t": "Nunca.",
+       "t0": 23.43,
+       "t1": 23.79
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "texto": "Sua melhor amiga cresce, fica velhinha, e você, igual.",
+   "t0": 24.11,
+   "t1": 28.01,
+   "dur": 3.9,
+   "pausa": 0.12,
+   "arquivo": "voz_final/B1.wav",
+   "pedacos": [
+    {
+     "texto": "Sua melhor amiga cresce,",
+     "bruto": "Sua melhor amiga cresce,",
+     "ouro": [],
+     "ver": [
+      "amiga"
+     ],
+     "t0": 24.21,
+     "t1": 25.51,
+     "palavras": [
+      {
+       "t": "Sua",
+       "t0": 24.21,
+       "t1": 24.33
+      },
+      {
+       "t": "melhor",
+       "t0": 24.37,
+       "t1": 24.63
+      },
+      {
+       "t": "amiga",
+       "t0": 24.67,
+       "t1": 24.91
+      },
+      {
+       "t": "cresce,",
+       "t0": 25.05,
+       "t1": 25.51
+      }
+     ]
+    },
+    {
+     "texto": "fica velhinha,",
+     "bruto": "fica velhinha,",
+     "ouro": [],
+     "ver": [
+      "amiga"
+     ],
+     "t0": 25.73,
+     "t1": 26.45,
+     "palavras": [
+      {
+       "t": "fica",
+       "t0": 25.73,
+       "t1": 25.95
+      },
+      {
+       "t": "velhinha,",
+       "t0": 25.99,
+       "t1": 26.45
+      }
+     ]
+    },
+    {
+     "texto": "e você, igual.",
+     "bruto": "e você, *igual*.",
+     "ouro": [
+      "igual"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 26.69,
+     "t1": 27.81,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 26.69,
+       "t1": 26.73
+      },
+      {
+       "t": "você,",
+       "t0": 26.79,
+       "t1": 27.15
+      },
+      {
+       "t": "igual.",
+       "t0": 27.49,
+       "t1": 27.81
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "texto": "Aí vem outra. E outra. Até o banco ficar vazio.",
+   "t0": 28.13,
+   "t1": 31.97,
+   "dur": 3.84,
+   "pausa": 0.12,
+   "arquivo": "voz_final/B2.wav",
+   "pedacos": [
+    {
+     "texto": "Aí vem outra. E outra.",
+     "bruto": "Aí vem outra. E outra.",
+     "ouro": [],
+     "ver": [
+      "amiga"
+     ],
+     "t0": 28.23,
+     "t1": 29.83,
+     "palavras": [
+      {
+       "t": "Aí",
+       "t0": 28.23,
+       "t1": 28.35
+      },
+      {
+       "t": "vem",
+       "t0": 28.39,
+       "t1": 28.55
+      },
+      {
+       "t": "outra.",
+       "t0": 28.61,
+       "t1": 28.87
+      },
+      {
+       "t": "E",
+       "t0": 29.37,
+       "t1": 29.43
+      },
+      {
+       "t": "outra.",
+       "t0": 29.55,
+       "t1": 29.83
+      }
+     ]
+    },
+    {
+     "texto": "Até o banco ficar vazio.",
+     "bruto": "Até o banco ficar *vazio*.",
+     "ouro": [
+      "vazio"
+     ],
+     "ver": [
+      "banco"
+     ],
+     "t0": 30.33,
+     "t1": 31.77,
+     "palavras": [
+      {
+       "t": "Até",
+       "t0": 30.33,
+       "t1": 30.51
+      },
+      {
+       "t": "o",
+       "t0": 30.53,
+       "t1": 30.59
+      },
+      {
+       "t": "banco",
+       "t0": 30.769,
+       "t1": 31.049
+      },
+      {
+       "t": "ficar",
+       "t0": 31.13,
+       "t1": 31.369
+      },
+      {
+       "t": "vazio.",
+       "t0": 31.41,
+       "t1": 31.77
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "texto": "Pra quem tem dez anos, um ano é uma fatia da vida.",
+   "t0": 32.09,
+   "t1": 35.63,
+   "dur": 3.54,
+   "pausa": 0.12,
+   "arquivo": "voz_final/C1.wav",
+   "pedacos": [
+    {
+     "texto": "Pra quem tem dez anos,",
+     "bruto": "Pra quem tem dez anos,",
+     "ouro": [],
+     "ver": [
+      "bolo10"
+     ],
+     "t0": 32.19,
+     "t1": 33.37,
+     "palavras": [
+      {
+       "t": "Pra",
+       "t0": 32.19,
+       "t1": 32.31
+      },
+      {
+       "t": "quem",
+       "t0": 32.33,
+       "t1": 32.47
+      },
+      {
+       "t": "tem",
+       "t0": 32.51,
+       "t1": 32.65
+      },
+      {
+       "t": "dez",
+       "t0": 32.71,
+       "t1": 32.99
+      },
+      {
+       "t": "anos,",
+       "t0": 33.07,
+       "t1": 33.37
+      }
+     ]
+    },
+    {
+     "texto": "um ano é uma fatia da vida.",
+     "bruto": "um ano é uma *fatia* da vida.",
+     "ouro": [
+      "fatia"
+     ],
+     "ver": [
+      "bolo10"
+     ],
+     "t0": 33.61,
+     "t1": 35.43,
+     "palavras": [
+      {
+       "t": "um",
+       "t0": 33.61,
+       "t1": 33.73
+      },
+      {
+       "t": "ano",
+       "t0": 33.83,
+       "t1": 34.01
+      },
+      {
+       "t": "é",
+       "t0": 34.11,
+       "t1": 34.15
+      },
+      {
+       "t": "uma",
+       "t0": 34.17,
+       "t1": 34.29
+      },
+      {
+       "t": "fatia",
+       "t0": 34.43,
+       "t1": 34.93
+      },
+      {
+       "t": "da",
+       "t0": 34.97,
+       "t1": 35.05
+      },
+      {
+       "t": "vida.",
+       "t0": 35.15,
+       "t1": 35.43
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "texto": "Pra quem tem mil, é um farelo!",
+   "t0": 35.75,
+   "t1": 37.93,
+   "dur": 2.18,
+   "pausa": 0.12,
+   "arquivo": "voz_final/C2.wav",
+   "pedacos": [
+    {
+     "texto": "Pra quem tem mil,",
+     "bruto": "Pra quem tem mil,",
+     "ouro": [],
+     "ver": [
+      "farelo"
+     ],
+     "t0": 35.85,
+     "t1": 36.61,
+     "palavras": [
+      {
+       "t": "Pra",
+       "t0": 35.85,
+       "t1": 35.95
+      },
+      {
+       "t": "quem",
+       "t0": 35.99,
+       "t1": 36.11
+      },
+      {
+       "t": "tem",
+       "t0": 36.17,
+       "t1": 36.31
+      },
+      {
+       "t": "mil,",
+       "t0": 36.37,
+       "t1": 36.61
+      }
+     ]
+    },
+    {
+     "texto": "é um farelo!",
+     "bruto": "é um *farelo*!",
+     "ouro": [
+      "farelo"
+     ],
+     "ver": [
+      "farelo"
+     ],
+     "t0": 36.97,
+     "t1": 37.73,
+     "palavras": [
+      {
+       "t": "é",
+       "t0": 36.97,
+       "t1": 37.01
+      },
+      {
+       "t": "um",
+       "t0": 37.05,
+       "t1": 37.17
+      },
+      {
+       "t": "farelo!",
+       "t0": 37.25,
+       "t1": 37.73
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E1",
+   "texto": "Em uns duzentos e cinquenta milhões de anos, os continentes podem se juntar,",
+   "t0": 38.05,
+   "t1": 42.59,
+   "dur": 4.54,
+   "pausa": 0.12,
+   "arquivo": "voz_final/E1.wav",
+   "pedacos": [
+    {
+     "texto": "Em uns duzentos e cinquenta milhões de anos,",
+     "bruto": "Em uns duzentos e cinquenta milhões de anos,",
+     "ouro": [],
+     "ver": [
+      "mapa"
+     ],
+     "t0": 38.15,
+     "t1": 40.49,
+     "palavras": [
+      {
+       "t": "Em",
+       "t0": 38.15,
+       "t1": 38.23
+      },
+      {
+       "t": "uns",
+       "t0": 38.27,
+       "t1": 38.41
+      },
+      {
+       "t": "duzentos",
+       "t0": 38.73,
+       "t1": 39.047
+      },
+      {
+       "t": "e",
+       "t0": 39.047,
+       "t1": 39.118
+      },
+      {
+       "t": "cinquenta",
+       "t0": 39.118,
+       "t1": 39.47
+      },
+      {
+       "t": "milhões",
+       "t0": 39.53,
+       "t1": 40.01
+      },
+      {
+       "t": "de",
+       "t0": 40.07,
+       "t1": 40.15
+      },
+      {
+       "t": "anos,",
+       "t0": 40.21,
+       "t1": 40.49
+      }
+     ]
+    },
+    {
+     "texto": "os continentes podem se juntar,",
+     "bruto": "os *continentes* podem se juntar,",
+     "ouro": [
+      "continentes"
+     ],
+     "ver": [
+      "mapa"
+     ],
+     "t0": 40.79,
+     "t1": 42.39,
+     "palavras": [
+      {
+       "t": "os",
+       "t0": 40.79,
+       "t1": 40.89
+      },
+      {
+       "t": "continentes",
+       "t0": 40.93,
+       "t1": 41.53
+      },
+      {
+       "t": "podem",
+       "t0": 41.55,
+       "t1": 41.79
+      },
+      {
+       "t": "se",
+       "t0": 41.83,
+       "t1": 41.93
+      },
+      {
+       "t": "juntar,",
+       "t0": 41.97,
+       "t1": 42.39
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "texto": "e dá pra ir do Brasil até a África a pé!",
+   "t0": 42.71,
+   "t1": 45.69,
+   "dur": 2.98,
+   "pausa": 0.12,
+   "arquivo": "voz_final/E2.wav",
+   "pedacos": [
+    {
+     "texto": "e dá pra ir do Brasil",
+     "bruto": "e dá pra ir do Brasil",
+     "ouro": [],
+     "ver": [
+      "mapa"
+     ],
+     "t0": 42.81,
+     "t1": 43.93,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 42.81,
+       "t1": 42.83
+      },
+      {
+       "t": "dá",
+       "t0": 42.89,
+       "t1": 43.01
+      },
+      {
+       "t": "pra",
+       "t0": 43.03,
+       "t1": 43.15
+      },
+      {
+       "t": "ir",
+       "t0": 43.19,
+       "t1": 43.27
+      },
+      {
+       "t": "do",
+       "t0": 43.31,
+       "t1": 43.39
+      },
+      {
+       "t": "Brasil",
+       "t0": 43.43,
+       "t1": 43.93
+      }
+     ]
+    },
+    {
+     "texto": "até a África a pé!",
+     "bruto": "até a *África* a pé!",
+     "ouro": [
+      "África"
+     ],
+     "ver": [
+      "mapa"
+     ],
+     "t0": 44.11,
+     "t1": 45.49,
+     "palavras": [
+      {
+       "t": "até",
+       "t0": 44.11,
+       "t1": 44.35
+      },
+      {
+       "t": "a",
+       "t0": 44.37,
+       "t1": 44.43
+      },
+      {
+       "t": "África",
+       "t0": 44.57,
+       "t1": 45.01
+      },
+      {
+       "t": "a",
+       "t0": 45.09,
+       "t1": 45.11
+      },
+      {
+       "t": "pé!",
+       "t0": 45.33,
+       "t1": 45.49
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F1",
+   "texto": "Em um bilhão, o Sol esquenta tanto que o mar começa a secar.",
+   "t0": 45.81,
+   "t1": 49.87,
+   "dur": 4.06,
+   "pausa": 0.12,
+   "arquivo": "voz_final/F1.wav",
+   "pedacos": [
+    {
+     "texto": "Em um bilhão,",
+     "bruto": "Em um bilhão,",
+     "ouro": [],
+     "ver": [
+      "sol"
+     ],
+     "t0": 45.91,
+     "t1": 46.79,
+     "palavras": [
+      {
+       "t": "Em",
+       "t0": 45.91,
+       "t1": 46.03
+      },
+      {
+       "t": "um",
+       "t0": 46.07,
+       "t1": 46.19
+      },
+      {
+       "t": "bilhão,",
+       "t0": 46.33,
+       "t1": 46.79
+      }
+     ]
+    },
+    {
+     "texto": "o Sol esquenta tanto",
+     "bruto": "o Sol esquenta tanto",
+     "ouro": [],
+     "ver": [
+      "sol"
+     ],
+     "t0": 47.13,
+     "t1": 48.35,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 47.13,
+       "t1": 47.15
+      },
+      {
+       "t": "Sol",
+       "t0": 47.27,
+       "t1": 47.41
+      },
+      {
+       "t": "esquenta",
+       "t0": 47.45,
+       "t1": 47.83
+      },
+      {
+       "t": "tanto",
+       "t0": 48.03,
+       "t1": 48.35
+      }
+     ]
+    },
+    {
+     "texto": "que o mar começa a secar.",
+     "bruto": "que o *mar* começa a secar.",
+     "ouro": [
+      "mar"
+     ],
+     "ver": [
+      "mar"
+     ],
+     "t0": 48.41,
+     "t1": 49.67,
+     "palavras": [
+      {
+       "t": "que",
+       "t0": 48.41,
+       "t1": 48.47
+      },
+      {
+       "t": "o",
+       "t0": 48.49,
+       "t1": 48.55
+      },
+      {
+       "t": "mar",
+       "t0": 48.59,
+       "t1": 48.75
+      },
+      {
+       "t": "começa",
+       "t0": 48.81,
+       "t1": 49.15
+      },
+      {
+       "t": "a",
+       "t0": 49.17,
+       "t1": 49.19
+      },
+      {
+       "t": "secar.",
+       "t0": 49.27,
+       "t1": 49.67
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G1",
+   "texto": "Em uns cinco bilhões, ele incha e pode engolir a Terra.",
+   "t0": 49.99,
+   "t1": 53.99,
+   "dur": 4,
+   "pausa": 0.12,
+   "arquivo": "voz_final/G1.wav",
+   "pedacos": [
+    {
+     "texto": "Em uns cinco bilhões,",
+     "bruto": "Em uns cinco bilhões,",
+     "ouro": [],
+     "ver": [
+      "gigante"
+     ],
+     "t0": 50.09,
+     "t1": 51.25,
+     "palavras": [
+      {
+       "t": "Em",
+       "t0": 50.09,
+       "t1": 50.17
+      },
+      {
+       "t": "uns",
+       "t0": 50.21,
+       "t1": 50.39
+      },
+      {
+       "t": "cinco",
+       "t0": 50.49,
+       "t1": 50.73
+      },
+      {
+       "t": "bilhões,",
+       "t0": 50.79,
+       "t1": 51.25
+      }
+     ]
+    },
+    {
+     "texto": "ele incha",
+     "bruto": "ele *incha*",
+     "ouro": [
+      "incha"
+     ],
+     "ver": [
+      "gigante"
+     ],
+     "t0": 51.55,
+     "t1": 52.35,
+     "palavras": [
+      {
+       "t": "ele",
+       "t0": 51.55,
+       "t1": 51.83
+      },
+      {
+       "t": "incha",
+       "t0": 51.91,
+       "t1": 52.35
+      }
+     ]
+    },
+    {
+     "texto": "e pode engolir a Terra.",
+     "bruto": "e pode engolir a *Terra*.",
+     "ouro": [
+      "Terra"
+     ],
+     "ver": [
+      "terra"
+     ],
+     "t0": 52.37,
+     "t1": 53.79,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 52.37,
+       "t1": 52.41
+      },
+      {
+       "t": "pode",
+       "t0": 52.51,
+       "t1": 52.69
+      },
+      {
+       "t": "engolir",
+       "t0": 52.73,
+       "t1": 53.27
+      },
+      {
+       "t": "a",
+       "t0": 53.31,
+       "t1": 53.37
+      },
+      {
+       "t": "Terra.",
+       "t0": 53.47,
+       "t1": 53.79
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G2",
+   "texto": "E você lá, vivo, boiando no escuro.",
+   "t0": 54.11,
+   "t1": 57.13,
+   "dur": 3.02,
+   "pausa": 0.12,
+   "arquivo": "voz_final/G2.wav",
+   "pedacos": [
+    {
+     "texto": "E você lá, vivo,",
+     "bruto": "E você lá, vivo,",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 54.21,
+     "t1": 55.63,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 54.21,
+       "t1": 54.25
+      },
+      {
+       "t": "você",
+       "t0": 54.31,
+       "t1": 54.55
+      },
+      {
+       "t": "lá,",
+       "t0": 54.59,
+       "t1": 54.75
+      },
+      {
+       "t": "vivo,",
+       "t0": 55.29,
+       "t1": 55.63
+      }
+     ]
+    },
+    {
+     "texto": "boiando no escuro.",
+     "bruto": "boiando no *escuro*.",
+     "ouro": [
+      "escuro"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 55.93,
+     "t1": 56.93,
+     "palavras": [
+      {
+       "t": "boiando",
+       "t0": 55.93,
+       "t1": 56.39
+      },
+      {
+       "t": "no",
+       "t0": 56.43,
+       "t1": 56.47
+      },
+      {
+       "t": "escuro.",
+       "t0": 56.51,
+       "t1": 56.93
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G3",
+   "texto": "O difícil não é viver pra sempre: é sobrar.",
+   "t0": 57.25,
+   "t1": 60.41,
+   "dur": 3.16,
+   "pausa": 0.12,
+   "arquivo": "voz_final/G3.wav",
+   "pedacos": [
+    {
+     "texto": "O difícil não é viver pra sempre:",
+     "bruto": "O difícil não é viver pra sempre:",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 57.35,
+     "t1": 59.11,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 57.35,
+       "t1": 57.39
+      },
+      {
+       "t": "difícil",
+       "t0": 57.45,
+       "t1": 57.95
+      },
+      {
+       "t": "não",
+       "t0": 58.01,
+       "t1": 58.17
+      },
+      {
+       "t": "é",
+       "t0": 58.21,
+       "t1": 58.29
+      },
+      {
+       "t": "viver",
+       "t0": 58.33,
+       "t1": 58.57
+      },
+      {
+       "t": "pra",
+       "t0": 58.59,
+       "t1": 58.75
+      },
+      {
+       "t": "sempre:",
+       "t0": 58.81,
+       "t1": 59.11
+      }
+     ]
+    },
+    {
+     "texto": "é sobrar.",
+     "bruto": "é *sobrar*.",
+     "ouro": [
+      "sobrar"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 59.57,
+     "t1": 60.21,
+     "palavras": [
+      {
+       "t": "é",
+       "t0": 59.57,
+       "t1": 59.61
+      },
+      {
+       "t": "sobrar.",
+       "t0": 59.73,
+       "t1": 60.21
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q1",
+   "texto": "E você: ia querer viver pra sempre? Comenta aí.",
+   "t0": 60.53,
+   "t1": 63.85,
+   "dur": 3.32,
+   "pausa": 0.12,
+   "arquivo": "voz_final/Q1.wav",
+   "pedacos": [
+    {
+     "texto": "E você:",
+     "bruto": "E você:",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 60.63,
+     "t1": 61.05,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 60.63,
+       "t1": 60.69
+      },
+      {
+       "t": "você:",
+       "t0": 60.73,
+       "t1": 61.05
+      }
+     ]
+    },
+    {
+     "texto": "ia querer viver pra sempre?",
+     "bruto": "ia *querer* viver pra sempre?",
+     "ouro": [
+      "querer"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 61.569,
+     "t1": 62.69,
+     "palavras": [
+      {
+       "t": "ia",
+       "t0": 61.569,
+       "t1": 61.69
+      },
+      {
+       "t": "querer",
+       "t0": 61.71,
+       "t1": 61.929
+      },
+      {
+       "t": "viver",
+       "t0": 61.97,
+       "t1": 62.17
+      },
+      {
+       "t": "pra",
+       "t0": 62.21,
+       "t1": 62.35
+      },
+      {
+       "t": "sempre?",
+       "t0": 62.39,
+       "t1": 62.69
+      }
+     ]
+    },
+    {
+     "texto": "Comenta aí.",
+     "bruto": "*Comenta* aí.",
+     "ouro": [
+      "Comenta"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 63.19,
+     "t1": 63.65,
+     "palavras": [
+      {
+       "t": "Comenta",
+       "t0": 63.19,
+       "t1": 63.47
+      },
+      {
+       "t": "aí.",
+       "t0": 63.51,
+       "t1": 63.65
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "voz": "final"
+}

@@ -875,3 +875,21 @@ next_actor: review
 use_evidence:
 escalated:
 ---
+# 0041-stale-build-passes-regression.md
+id: 41
+title: "Regression tests that open a built single file passed on the previous build, because nothing compares the build with the sources"
+status: open
+type: open-source
+skill: [threejs-scene-setup]
+proposes_skill: []
+target_file: []
+siblings_checked: "none - no family registry entry covers browser game build checks; game-universe-studio excluded, assumed, it validates manifests and not builds"
+area: "Verify"
+date: 2026-12-28
+session_context: "Adding weather and save resume to a browser game that ships both as modules and as one inlined HTML file"
+parked_until:
+resolved:
+resolution:
+reference: "jogos/costa-neon/testes/atual.cjs"
+commands_verified: "node testes/atual.cjs run: exit 0 after building, exit 1 naming the file after a source edit"
+---
