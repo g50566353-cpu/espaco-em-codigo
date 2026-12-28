@@ -61,6 +61,16 @@ bash testes/tudo.sh
 
 Precisa do Playwright com o Chromium. Um robô joga as 13 missões do começo ao fim (ele é levado direto até quem dá cada missão); os outros testes procuram coisa dentro de coisa, superfície que pisca, botão em cima de botão, e conferem teclado, toque, salvar e continuar.
 
+## Publicado no GitHub Pages
+
+Endereço: https://g50566353-cpu.github.io/espaco-em-codigo/vila-coral/ (ramo `gh-pages`, pasta `vila-coral/`).
+
+Para atualizar, monte a pasta em uma cópia do ramo `gh-pages` e depois faça commit e push nesse ramo:
+
+```bash
+node jogos/vila-coral/ferramentas/montar-site.cjs <cópia do gh-pages>/vila-coral
+```
+
 ## Limites
 
 - Os testes usam um navegador sem placa de vídeo. A fluidez em celulares reais ainda não foi medida; o jogo diminui a qualidade sozinho quando os quadros atrasam.
