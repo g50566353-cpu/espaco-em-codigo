@@ -1,0 +1,105 @@
+// Quem mora na ilha: carros que seguem as ruas, gente nas calçadas e bichos no pasto, na mata, na reserva e no mar.
+import * as THREE from 'three';
+import { animado, clipesDe, modelo, U } from 'jogo/modelos.js';
+import { Pessoa, nomeDe } from 'jogo/gente.js';
+import { CORES } from 'jogo/frota.js';
+import { NOS, ARESTAS, XS, ZS, MEIA, SOLO, GUIA, LAGO, alturaChao, empurrar, fundura, nivelAgua, raio, dentro } from 'jogo/mapa.js';
+import { acaso, amortece, difAng, dist, limitar, sorteia } from 'jogo/base.js';
+
+const entre = new Map(); ARESTAS.forEach((e) => { entre.set(e.a + ',' + e.b, e); entre.set(e.b + ',' + e.a, e); });
+const FAIXA = 2.15, LIVRES = new Set(ARESTAS.filter((e) => !(NOS[e.a].viz.length === 1 || NOS[e.b].viz.length === 1)));
+/** Beco sem saída: estradas que levam a um ponto final ficam só para quem joga. */
+for (let mudou = true; mudou; ) { mudou = false; const g = new Map(); for (const e of LIVRES) for (const n of [e.a, e.b]) g.set(n, (g.get(n) || 0) + 1); for (const e of LIVRES) if (g.get(e.a) === 1 || g.get(e.b) === 1) { LIVRES.delete(e); mudou = true; } }
+
+export class Transito {
+  constructor(m, total = 13) { this.m = m; this.total = total; this.t = 0; this.trava = new Map(); }
+  proximo(de, em) { const op = NOS[em].viz.filter((k) => k !== de && LIVRES.has(entre.get(em + ',' + k))); return op.length ? sorteia(op) : de; }
+  nasce() {
+    const J = this.m.jogador, F = this.m.frota; for (let k = 0; k < 14; k++) {
+      const e = sorteia(ARESTAS); if (!LIVRES.has(e)) continue; const s = Math.random() < 0.5, a = NOS[s ? e.a : e.b], b = NOS[s ? e.b : e.a], t = acaso(0.2, 0.8), ux = (b.x - a.x) / e.L, uz = (b.z - a.z) / e.L, x = a.x + (b.x - a.x) * t - uz * FAIXA, z = a.z + (b.z - a.z) * t + ux * FAIXA, d = dist(x - J.x, z - J.z); if (d < 60 || d > 175 || (d < 120 && this.m.visivel(x, 1.5, z)) || F.lista.some((c) => dist(c.x - x, c.z - z) < 14)) continue;
+      const tipo = sorteia(['popular', 'popular', 'popular', 'popular', 'esportivo', 'caminhonete', 'van', 'van', 'caminhao', 'onibus', 'viatura', 'moto']), c = F.cria(tipo, x, z, Math.atan2(ux, uz), CORES[tipo] ? sorteia(CORES[tipo][1]) : null);
+      c.trilho = { de: s ? e.a : e.b, em: s ? e.b : e.a }; c.trilho.vai = this.proximo(c.trilho.de, c.trilho.em); c.dono = 'npc'; c.cruza = acaso(7, 10); c.v = 6; c.espera = 0; if (!c.e.fechado) { c.piloto = new Pessoa(this.m.cena, sorteia([24, 28, 25]), x, 0, z); c.piloto.modo = 'senta'; } return c;
+    } return null;
+  }
+  solta(c) { for (const [k, v] of this.trava) if (v.c === c) this.trava.delete(k); c.trilho = null; c.dono = null; c.vx = Math.sin(c.a) * c.v; c.vz = Math.cos(c.a) * c.v; c.emprestado = true; if (c.piloto) { c.piloto.some(); c.piloto = null; } }
+  tira(c) { this.solta(c); this.m.frota.tira(c); }
+  conduz(c, dt) {
+    const m = this.m, r = c.trilho; if (c.susto > 0) { c.susto -= dt; c.v *= Math.exp(-4 * dt); c.x += c.vx * dt; c.z += c.vz * dt; c.vx *= Math.exp(-3 * dt); c.vz *= Math.exp(-3 * dt); this.chao(c, dt); return; }
+    const A = NOS[r.de], B = NOS[r.em], L = dist(B.x - A.x, B.z - A.z), ux = (B.x - A.x) / L, uz = (B.z - A.z) / L, t = (c.x - A.x) * ux + (c.z - A.z) * uz, falta = L - t, olha = 4.5 + c.v * 0.55; let ax, az; const N = NOS[r.vai], L2 = dist(N.x - B.x, N.z - B.z), vx = (N.x - B.x) / L2, vz = (N.z - B.z) / L2, curva = Math.abs(difAng(Math.atan2(ux, uz), Math.atan2(vx, vz)));
+    if (olha < falta) { ax = A.x + ux * (t + olha) - uz * FAIXA; az = A.z + uz * (t + olha) + ux * FAIXA; } else { const o = Math.min(olha - falta, L2); ax = B.x + vx * o - vz * FAIXA; az = B.z + vz * o + vx * FAIXA; }
+    let quer = c.cruza * (B.cidade || A.cidade ? 1 : 1.35); if (falta < 16) quer = Math.min(quer, curva > 0.5 ? 4.6 : curva > 0.2 ? 7 : quer);
+    // Cruzamento: um carro por vez. Quem chega pega a vez; quem não pegou espera antes da faixa.
+    if (B.viz.length > 2) { const v = this.trava.get(r.em), linha = falta - 8.5 - c.L * 0.5; if (falta < 17 + c.L * 0.5) { if (!v || v.c === c || m.tempo - v.t > 7 || !m.frota.lista.includes(v.c)) { if (!v || v.c !== c) this.trava.set(r.em, { c, t: m.tempo }); } else if (linha > -1.5) quer = Math.min(quer, Math.max(0, linha) * 0.8); } }
+    if (falta < Math.min(2.5, L * 0.4)) { r.de = r.em; r.em = r.vai; r.vai = this.proximo(r.de, r.em); r.passou = r.de; } if (r.passou !== undefined) { const p = NOS[r.passou]; if (dist(p.x - c.x, p.z - c.z) > 8 + c.L * 0.5) { const v = this.trava.get(r.passou); if (v?.c === c) this.trava.delete(r.passou); r.passou = undefined; } }
+    const S = Math.sin(c.a), C = Math.cos(c.a); let livre = 99, quem = null; const ve = (x, z, larg, meio, q) => { const dx = x - c.x, dz = z - c.z, f = dx * S + dz * C; if (f < 0.5 || f > 24) return; if (Math.abs(-dx * C + dz * S) > larg) return; const g = f - c.L / 2 - meio; if (g < livre) { livre = g; quem = q; } };
+    for (const o of m.frota.lista) if (o !== c && Math.abs(o.y - c.y) < 3) { const cruz = Math.abs(Math.sin(o.a - c.a)); if (Math.cos(o.a - c.a) < -0.6 && o.trilho) continue; ve(o.x, o.z, c.W / 2 + mistura2(o.W, o.L, cruz) / 2 + 0.15, mistura2(o.L, o.W, cruz) / 2, o); } if (!m.jogador.carro) ve(m.jogador.p.x, m.jogador.p.z, c.W / 2 + 0.7, 0.5, m.jogador); for (const p of m.gente?.lista || []) ve(p.p.x, p.p.z, c.W / 2 + 0.45, 0.5, p); for (const b of m.bichos?.lista || []) if (b.perto) ve(b.x, b.z, c.W / 2 + b.raio, b.raio, b);
+    if (livre < 24) quer = Math.min(quer, Math.max(0, livre - 1.6) * 0.8); if (livre < 5 && c.v < 0.6) { c.espera += dt; if (quem === m.jogador && c.espera > 1.6) { m.som?.buzina(c.x, c.z); c.espera = -3; } } else c.espera = Math.max(0, c.espera - dt); c.travado = c.v < 0.3 ? (c.travado || 0) + dt : 0;
+    c.v += limitar(quer - c.v, -11 * dt, 3.6 * dt); const d = difAng(c.a, Math.atan2(ax - c.x, az - c.z)), g = limitar(d * 2.8, -1.9, 1.9) * limitar(c.v / 3, 0, 1); c.a += g * dt; c.dir = limitar(-d * 1.6, -1, 1); c.vx = Math.sin(c.a) * c.v; c.vz = Math.cos(c.a) * c.v; c.x += c.vx * dt; c.z += c.vz * dt; c.roda += (c.v * dt) / (c.eixos[0]?.r || 0.4); this.chao(c, dt);
+  }
+  chao(c, dt) { const h = alturaChao(c.x, c.z); c.y += (h - c.y) * amortece(18, dt); if (c.piloto) { c.banco(V); Object.assign(c.piloto, { x: V.x, y: V.y - c.piloto.quadril, z: V.z, a: c.a }); } }
+  passo(dt) {
+    const F = this.m.frota, J = this.m.jogador, l = F.lista.filter((c) => c.trilho); for (const c of l) { this.conduz(c, dt); const d = dist(c.x - J.x, c.z - J.z); if (c.piloto) { c.piloto.visivel = d < 130; c.piloto.passo(dt, d < 25 ? 0 : d < 60 ? 1 : 2); } if (d > 200 || (c.travado > 22 && d > 40 && !this.m.visivel(c.x, 1.5, c.z))) this.tira(c); } for (const c of [...F.lista]) if (c.emprestado && !c.dono && !c.reservado && dist(c.x - J.x, c.z - J.z) > 170) F.tira(c);
+    this.t -= dt; if (this.t <= 0) { this.t = 0.5; const n = J.y > 60 ? 4 : this.total; if (l.length < n) this.nasce(); }
+  }
+}
+const V = new THREE.Vector3(), mistura2 = (a, b, t) => a + (b - a) * t;
+
+/* ---------- gente ---------- */
+const BEIRA = MEIA + 2.05, canto = (i, j, k) => ({ x: k === 0 || k === 3 ? XS[i] + BEIRA : XS[i + 1] - BEIRA, z: k < 2 ? ZS[j] + BEIRA : ZS[j + 1] - BEIRA });
+const FALAS = ['Bom dia! Já subiu até o mirante? A vista é linda.', 'Aperte M para abrir o mapa. Tem missão espalhada pela ilha toda.', 'Dizem que uma baleia mora do lado do mar aberto.', 'Se cair na água, é só nadar até a praia.', 'O avião fica na outra ilha, depois da ponte vermelha.', 'Já achou alguma estrela dourada? São quarenta!', 'As capivaras adoram o lago perto da cachoeira.', 'Pode pegar um carro emprestado. Aqui todo mundo se conhece.', 'À noite a praça fica toda iluminada.', 'Na reserva tem girafa, leão e elefante. Entre pelo portão do sul.', 'Quer trocar de personagem? Abra a mochila com a tecla C.', 'Faz carinho nos bichos! Eles gostam.', 'Os pinguins ficam na praia do norte, atrás do morro.', 'O píer é o melhor lugar para ver o pôr do sol.'];
+export class Gente {
+  constructor(m, total) { this.m = m; this.lista = []; this.total = total; this.sorte = [3, 4, 5, 8, 9, 10, 11, 12, 13, 18, 19, 21, 22, 23, 24, 25, 30, 31, 7]; this.t = 0; }
+  livre(n) { return !this.lista.some((o) => o.p.n === n) && this.m.jogador.p.n !== n && !this.m.fixos?.lista.some((o) => o.p.n === n); }
+  nasce() { const J = this.m.jogador, l = this.sorte.filter((n) => this.livre(n)); if (!l.length) return; for (let k = 0; k < 12; k++) { const i = Math.floor(acaso(0, 5)), j = Math.floor(acaso(0, 4)), q = Math.floor(acaso(0, 4)), A = canto(i, j, q), B = canto(i, j, (q + 1) % 4), t = Math.random(), x = A.x + (B.x - A.x) * t, z = A.z + (B.z - A.z) * t, d = dist(x - J.x, z - J.z); if (d < 28 || d > 105 || (d < 80 && this.m.visivel(x, 3.4, z))) continue; const p = new Pessoa(this.m.cena, sorteia(l), x, SOLO + GUIA, z); this.lista.push({ p, i, j, q: (q + 1) % 4, s: 1, v: acaso(1.1, 1.7), para: 0, foge: 0, preso: 0, raio: 0.32, get x() { return p.x; }, get z() { return p.z; }, get y() { return p.y; } }); return; } }
+  alvo(o) { return canto(o.i, o.j, o.q); }
+  segue(o) { const op = [[o.i, o.j, (o.q + 1) % 4], [o.i, o.j, (o.q + 3) % 4]], [dx, dz] = [[-1, -1], [1, -1], [1, 1], [-1, 1]][o.q], sx = [1, 0, 3, 2], sz = [3, 2, 1, 0]; if (o.i + dx >= 0 && o.i + dx < 5) op.push([o.i + dx, o.j, sx[o.q]]); if (o.j + dz >= 0 && o.j + dz < 4) op.push([o.i, o.j + dz, sz[o.q]]); const bons = op.filter((q) => q.join() !== o.veio); o.veio = [o.i, o.j, o.q].join(); [o.i, o.j, o.q] = sorteia(bons.length ? bons : op); }
+  passo(dt) {
+    const J = this.m.jogador, cam = this.m.cam.position; for (const o of [...this.lista]) {
+      const p = o.p, d = dist(p.x - J.x, p.z - J.z); if (d > 125 || p.n === J.p.n) { p.some(); this.lista.splice(this.lista.indexOf(o), 1); continue; } let v = 0;
+      // Carro vindo: corre para o lado. Ninguém é atropelado nesta ilha.
+      for (const c of this.m.frota.lista) { const vel = Math.hypot(c.vx, c.vz); if (vel < 2.5 || c.trilho || Math.abs(c.y - p.y) > 2.5) continue; const dx = p.x - c.x, dz = p.z - c.z, f = (dx * c.vx + dz * c.vz) / vel, l = (-dx * c.vz + dz * c.vx) / vel; if (f > -2 && f < 5 + vel * 0.75 && Math.abs(l) < c.W / 2 + 1.5) { if (o.foge <= 0) { this.m.fx.solta('susto', p.x, p.y + p.alt + 0.4, p.z, { tam: 0.7, vy: 0.6, esp: 0.05, vida: 0.8 }); this.m.som?.susto(p.x, p.z); } o.foge = 0.9; const s = l >= 0 ? 1 : -1; o.fa = Math.atan2(-c.vz * s, c.vx * s); } }
+      if (o.foge > 0) { o.foge -= dt; p.vira(o.fa, dt, 16); v = 6.2; } else if (o.fala > 0) { o.fala -= dt; p.vira(Math.atan2(J.x - p.x, J.z - p.z), dt, 8); } else if (o.para > 0) o.para -= dt;
+      else { const q = this.alvo(o), dx = q.x - p.x, dz = q.z - p.z, l = dist(dx, dz); if (l < 0.7) { this.segue(o); if (Math.random() < 0.18) o.para = acaso(1.5, 5); } else { const naRua = Math.abs(p.y - SOLO) < 0.07; let espera = false; if (!naRua && l > 7) { const f = 1 / l, x = p.x + dx * f * 3, z = p.z + dz * f * 3; if (Math.abs(alturaChao(x, z) - SOLO) < 0.01) espera = this.m.frota.lista.some((c) => Math.hypot(c.vx, c.vz) > 1.5 && dist(c.x - x, c.z - z) < 15); } if (!espera) { p.vira(Math.atan2(dx, dz), dt, 6); v = naRua ? 2.6 : o.v; } } }
+      p.vel += (v - p.vel) * amortece(8, dt); const x0 = p.x, z0 = p.z; p.x += Math.sin(p.a) * p.vel * dt; p.z += Math.cos(p.a) * p.vel * dt; if (d < 70) { const b = empurrar(p, 0.3, p.y, p.y + 1.6); if (b && v > 0) { const lx = Math.cos(p.a), lz = -Math.sin(p.a); p.x += lx * dt * 0.8; p.z += lz * dt * 0.8; } for (const c of this.m.frota.lista) for (const k of c.pontos) { const cx = c.x + Math.sin(c.a) * k, cz = c.z + Math.cos(c.a) * k, e = dist(p.x - cx, p.z - cz), r = c.rc + 0.28; if (e < r && Math.abs(c.y - p.y) < 1.5) { p.x = cx + ((p.x - cx) / e) * r; p.z = cz + ((p.z - cz) / e) * r; } } }
+      if (v > 0 && dist(p.x - x0, p.z - z0) < v * dt * 0.25) o.preso += dt; else o.preso = Math.max(0, o.preso - dt); if (o.preso > 1.2) { o.preso = 0; this.segue(o); }
+      p.y += (alturaChao(p.x, p.z) - p.y) * amortece(16, dt); const dc = Math.hypot(p.x - cam.x, p.z - cam.z); p.visivel = dc < 120; o.pula = (o.pula || 0) + dt; if (dc < 45 || o.pula > 0.05) { p.passo(o.pula, dc < 16 ? 0 : dc < 42 ? 1 : 2); o.pula = 0; }
+    }
+    this.t -= dt; if (this.t <= 0) { this.t = 0.35; if (this.lista.length < this.total && dist(J.x, J.z - 140) < 260) this.nasce(); }
+  }
+  fala(o) { o.fala = 4; o.p.acena(1.6); return { n: o.p.n, nome: nomeDe(o.p.n), txt: sorteia(FALAS) }; }
+}
+
+/* ---------- bichos ---------- */
+const casa = (n, qtd, x, z, r, op = {}) => ({ n, qtd, x, z, r, ...op });
+const LARES = [
+  casa(193, 3, -262, -38, 20), casa(195, 4, -232, -40, 20), casa(192, 1, -276, -28, 12), casa(194, 3, -246, 73, 11), casa(200, 4, -238, 73, 10), casa(200, 2, -226, 30, 8),
+  casa(186, 2, 206, -98, 18), casa(187, 1, 246, -108, 14), casa(188, 1, 250, -84, 14), casa(191, 2, 228, -54, 22), casa(196, 3, 208, -30, 18), casa(190, 2, 248, -26, 14),
+  casa(184, 2, -200, -150, 26), casa(189, 1, -230, -150, 24), casa(185, 2, -170, -196, 20), casa(182, 4, -160, -90, 24), casa(197, 2, -150, -230, 16), casa(198, 3, 120, -120, 22), casa(199, 1, 150, -150, 12), casa(205, 2, 140, -80, 18), casa(188, 1, 180, -200, 22),
+  casa(183, 4, LAGO.x + 26, LAGO.z + 34, 13), casa(201, 4, LAGO.x, LAGO.z, 17, { agua: 1 }), casa(206, 3, LAGO.x - 34, LAGO.z + 30, 9), casa(207, 1, LAGO.x + 44, LAGO.z + 14, 8),
+  casa(202, 5, 0, -334, 13), casa(207, 3, -110, 296, 14), casa(203, 2, 150, 268, 12), casa(204, 2, -170, 262, 12), casa(180, 2, 14, 130, 14), casa(181, 2, -16, 104, 13), casa(181, 1, 106, 146, 9), casa(208, 6, 244, 330, 12, { agua: 1, fundo: -0.75 }), casa(209, 1, 430, 260, 50, { agua: 1, fundo: -1.15, e: 1.5 }), casa(203, 2, 500, 60, 12), casa(192, 1, 300, 110, 12),
+];
+const ESPECIE = { 180: 'Cachorro', 181: 'Gato', 182: 'Coelho', 183: 'Capivara', 184: 'Raposa', 185: 'Panda', 186: 'Leão', 187: 'Tigre', 188: 'Onça-pintada', 189: 'Urso', 190: 'Elefante', 191: 'Girafa', 192: 'Cavalo', 193: 'Vaca', 194: 'Porco', 195: 'Ovelha', 196: 'Zebra', 197: 'Coala', 198: 'Macaco', 199: 'Bicho-preguiça', 200: 'Galinha', 201: 'Pato', 202: 'Pinguim', 203: 'Arara', 204: 'Tucano', 205: 'Coruja', 206: 'Sapo', 207: 'Tartaruga', 208: 'Peixe-palhaço', 209: 'Baleia' };
+export const especies = Object.entries(ESPECIE).map(([n, nome]) => ({ n: +n, nome }));
+const VEL = { 190: 1.4, 191: 1.8, 197: 0.35, 199: 0.25, 207: 0.4, 206: 0.8, 200: 0.9, 202: 0.7, 209: 3.2, 208: 1.1, 201: 0.8 };
+export class Bicho {
+  constructor(m, n, x, z, lar) { this.m = m; this.n = n; this.lar = lar; this.nome = ESPECIE[n]; this.x = x; this.z = z; this.a = acaso(0, 6.28); this.v = 0; this.t = acaso(0, 4); this.e = lar.e || 1; this.raio = Math.min(1.6, Math.min(modelo(n).tam[0], modelo(n).tam[2]) * U * 0.42 * this.e); this.alt = modelo(n).tam[1] * U * this.e; this.vm = VEL[n] || 1.5; this.y = 0; this.perto = false; this.acum = 0; this.chao(1); }
+  mostra(sim) { if (sim === this.perto) return; this.perto = sim; if (sim) { const c = (this.corpo = animado(this.n)); c.grupo.scale.setScalar(this.e); this.m.cena.add(c.grupo); this.mx = new THREE.AnimationMixer(c.grupo); const k = clipesDe(this.n); this.ac = {}; this.p = {}; for (const q in k) { this.ac[q] = this.mx.clipAction(k[q]); this.ac[q].play(); this.ac[q].setEffectiveWeight(0); this.p[q] = 0; } } else { this.m.cena.remove(this.corpo.grupo); this.corpo = null; } }
+  chao(k) { const f = fundura(this.x, this.z); this.nada = f > 0.3; const h = this.nada ? nivelAgua(this.x, this.z) + (this.lar.fundo ?? -this.alt * 0.34) : alturaChao(this.x, this.z); this.y += (h - this.y) * k; }
+  /** Escolhe para onde ir: dentro do lar, em chão firme para quem é da terra e na água para quem é da água. */
+  escolhe() { const L = this.lar; for (let k = 0; k < 8; k++) { const a = acaso(0, 6.283), r = L.r * Math.sqrt(Math.random()), x = L.x + Math.sin(a) * r, z = L.z + Math.cos(a) * r, f = fundura(x, z); if (L.agua ? f < 0.8 : f > 0) continue; if (raio(this.x, this.y + 0.5, this.z, x, alturaChao(x, z) + 0.5, z) < 0.98 && !L.agua) continue; this.alvo = { x, z }; return; } this.alvo = null; }
+  passo(dt, J, cam) {
+    const d = dist(this.x - J.x, this.z - J.z), dc = Math.hypot(this.x - cam.x, this.y - cam.y, this.z - cam.z); this.mostra(dc < (this.perto ? 165 : 150) * (this.n === 209 ? 2 : 1)); if (!this.perto && !this.segue) return; let quer = 0; this.t -= dt;
+    if (this.segue) { const s = this.segue, l = dist(s.x - this.x, s.z - this.z); if (l > 2.2) { this.vai(Math.atan2(s.x - this.x, s.z - this.z), dt, 7); quer = limitar(l * 1.5, 1.5, 11); } if (l > 45 && !s.carro) { this.x = s.x - Math.sin(J.p.a) * 3; this.z = s.z - Math.cos(J.p.a) * 3; } }
+    else if (this.carinho > 0) { this.carinho -= dt; this.vai(Math.atan2(J.x - this.x, J.z - this.z), dt, 4); }
+    else if (this.alvo) { const dx = this.alvo.x - this.x, dz = this.alvo.z - this.z, l = dist(dx, dz); this.vai(Math.atan2(dx, dz), dt, this.lar.agua ? 1.2 : 3); quer = this.vm * (this.corre ? 2.6 : 1); if (l < 0.8 + this.raio || this.t < -14) { this.alvo = null; this.t = this.lar.agua ? 0.1 : acaso(2, 9); this.corre = false; } } else if (this.t < 0) { this.escolhe(); this.t = 0; this.corre = Math.random() < 0.15; }
+    this.v += (quer - this.v) * amortece(4, dt); if (this.v > 0.02) { this.x += Math.sin(this.a) * this.v * dt; this.z += Math.cos(this.a) * this.v * dt; if (!this.lar.agua && empurrar(this, this.raio + 0.1, this.y, this.y + Math.min(1.5, this.alt), 0.3) && !this.segue) { this.batidas = (this.batidas || 0) + dt; if (this.batidas > 0.5) { this.alvo = null; this.t = acaso(0.5, 2); this.batidas = 0; } } } this.chao(amortece(10, dt));
+    if (!this.perto) return; this.acum += dt; if (dc > 50 && this.acum < 0.07) return; const w = this.acum; this.acum = 0; this.corpo.poeNivel(dc < 15 * (1 + this.alt * 0.25) ? 0 : dc < 48 ? 1 : 2); const tem = (n) => this.ac[n], al = this.nada && tem('Nadar') ? 'Nadar' : this.v < 0.12 ? 'Repouso' : this.v > this.vm * 1.7 && tem('Correr') ? 'Correr' : tem('Andar') ? 'Andar' : tem('Pular') ? 'Pular' : 'Nadar'; for (const q in this.p) { this.p[q] += ((q === al ? 1 : 0) - this.p[q]) * amortece(7, w); this.ac[q].setEffectiveWeight(this.p[q] < 0.004 ? 0 : this.p[q]); } if (tem('Andar')) this.ac.Andar.setEffectiveTimeScale(limitar(this.v / (0.9 * Math.max(0.5, this.alt)), 0.6, 2.4)); this.mx.update(w); const g = this.corpo.grupo; g.position.set(this.x, this.y + (this.n === 209 ? Math.sin(this.m.tempo * 0.5) * 0.35 : 0), this.z); g.rotation.y = this.a;
+  }
+  vai(a, dt, k) { this.a += difAng(this.a, a) * amortece(k, dt); }
+}
+export class Bichos {
+  constructor(m) { this.m = m; this.lista = []; for (const L of LARES) for (let k = 0; k < L.qtd; k++) { let x = L.x, z = L.z; for (let t = 0; t < 40; t++) { const a = acaso(0, 6.283), r = L.r * Math.sqrt(Math.random()), X = L.x + Math.sin(a) * r, Z = L.z + Math.cos(a) * r, f = fundura(X, Z), q = { x: X, z: Z }; if (L.agua ? f < 0.8 : f > 0) continue; if (!L.agua && empurrar(q, 1, alturaChao(X, Z), alturaChao(X, Z) + 1.5, 0.2)) continue; x = X; z = Z; break; } this.lista.push(new Bicho(m, L.n, x, z, L)); } }
+  maisPerto(x, z, r) { let m = null; for (const b of this.lista) { if (!b.perto) continue; const d = dist(b.x - x, b.z - z) - b.raio; if (d < r && (!m || d < m.d)) m = { b, d }; } return m?.b; }
+  passo(dt) { const J = this.m.jogador, c = this.m.cam.position; for (const b of this.lista) b.passo(dt, J, c); }
+}
+void dentro;

@@ -1,0 +1,110 @@
+// Veículos de terra, água e ar, e as montarias. Uma física só, de brinquedo: firme, sem tombar e sem explodir.
+import * as THREE from 'three';
+import { animado, clipesDe, modelo, U } from 'jogo/modelos.js';
+import { amortece, difAng, limitar, mistura, dist } from 'jogo/base.js';
+import { alturaChao, empurrar, fundura, nivelAgua, ondaMar, piso, naPonte, rua, LIM } from 'jogo/mapa.js';
+
+const T = (n, nome, vmax, acel, giro, op = {}) => ({ n, nome, vmax, acel, giro, meio: 'terra', fechado: true, som: 1, ...op });
+export const TIPOS = {
+  popular: T(80, 'Carro popular', 25, 9, 1.55), esportivo: T(81, 'Carro esportivo', 40, 16, 1.6, { som: 1.35 }), caminhonete: T(82, 'Caminhonete', 27, 9, 1.4, { som: 0.85 }), caminhao: T(83, 'Caminhão', 20, 5.5, 1.05, { som: 0.6 }), bombeiro: T(83, 'Caminhão dos bombeiros', 25, 8, 1.15, { som: 0.65, sirene: true, pinta: { orange: [0.82, 0.05, 0.06], white: [0.9, 0.12, 0.1] } }),
+  onibus: T(84, 'Ônibus', 20, 5.5, 1.0, { som: 0.55 }), van: T(85, 'Van', 23, 7.5, 1.3, { som: 0.8 }), moto: T(86, 'Moto', 33, 14, 1.9, { fechado: false, duas: true, som: 1.6, banco: [0, 3.05, -0.55] }), bicicleta: T(87, 'Bicicleta', 11, 5, 2.1, { fechado: false, duas: true, som: 0, banco: [0, 3.45, -0.75] }),
+  ambulancia: T(88, 'Ambulância', 30, 10.5, 1.4, { sirene: true, som: 0.9 }), viatura: T(89, 'Viatura', 34, 12, 1.5, { sirene: true }), trator: T(90, 'Trator', 11, 5, 1.5, { som: 0.5 }),
+  aviao: T(91, 'Avião', 46, 9, 0.85, { meio: 'ar', asa: true, som: 0.7 }), helicoptero: T(92, 'Helicóptero', 25, 9, 1.5, { meio: 'ar', som: 0.75 }),
+  pesca: T(93, 'Barco de pesca', 11, 4, 0.9, { meio: 'agua', fechado: false, som: 0.5, banco: [0, 2.35, -4.4], pe: true }), lancha: T(94, 'Lancha', 23, 9, 1.35, { meio: 'agua', fechado: false, som: 1.1, banco: [0, 2.2, -1.2] }), veleiro: T(95, 'Veleiro', 9, 2.6, 0.8, { meio: 'agua', fechado: false, som: 0, banco: [0, 2.2, -4.6] }),
+  cavalo: T(192, 'Cavalo', 12, 9, 2.4, { bicho: true, fechado: false, som: 0, banco: [0, 4.75, -0.7] }), elefante: T(190, 'Elefante', 6, 4, 1.5, { bicho: true, fechado: false, som: 0, banco: [0, 6.5, -1.6] }),
+};
+export const CORES = { popular: ['red', [[0.82, 0.05, 0.06], [0.03, 0.2, 0.62], [0.9, 0.55, 0.02], [0.75, 0.78, 0.82], [0.03, 0.42, 0.2], [0.42, 0.09, 0.5]]], caminhonete: ['teal', [[0.01, 0.33, 0.35], [0.7, 0.18, 0.03], [0.1, 0.13, 0.2]]], van: ['white', [[0.94, 0.93, 0.85], [0.5, 0.72, 0.85], [0.93, 0.75, 0.4]]] };
+const Q = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1); let serie = 0;
+
+export class Veiculo {
+  constructor(cena, tipo, x, z, a = 0, cor = null) {
+    const e = (this.e = TIPOS[tipo]); if (!e) throw new Error('veículo ' + tipo); this.id = ++serie; this.tipo = tipo; this.cena = cena; const m = modelo(e.n), pinta = e.pinta || (cor && CORES[tipo] ? { [CORES[tipo][0]]: cor } : null); this.cor = cor;
+    this.L = m.tam[2] * U; this.W = Math.min(m.tam[0] * U, e.asa ? 3.2 : 99); this.H = m.tam[1] * U; if (tipo === 'helicoptero') { this.L = 6; this.W = 2.4; } this.corpo = animado(e.n, pinta); cena.add(this.corpo.grupo);
+    this.x = x; this.z = z; this.a = a; this.y = this.solo(x, z, 99); this.vx = this.vz = this.vy = 0; this.v = 0; this.dir = 0; this.roda = 0; this.inc = this.rol = 0; this.ctl = { acel: 0, dir: 0, freio: false, sobe: 0, turbo: false }; this.dono = null; this.noAr = false; this.t = Math.random() * 9; this.parado = 0; this.batida = 0;
+    // Rodas: ossos dos eixos. As da frente também viram.
+    this.eixos = m.ossos.map((o, i) => ({ o, i })).filter(({ o }) => /^Eixo/.test(o.n)).map(({ i }) => { const b = this.corpo.ossos[i], p = new THREE.Vector3(); this.corpo.grupo.updateMatrixWorld(true); b.getWorldPosition(p); this.corpo.grupo.worldToLocal(p); return { b, q: b.quaternion.clone(), frente: p.z > this.L * 0.12, r: Math.max(0.2, p.y) }; });
+    this.helice = this.corpo.osso('Hélice'); this.rotor = this.corpo.osso('Rotor de cauda'); this.qh = this.helice?.quaternion.clone(); this.qr = this.rotor?.quaternion.clone(); this.giroH = 0;
+    if (e.bicho) { this.mx = new THREE.AnimationMixer(this.corpo.grupo); const k = clipesDe(e.n); this.ac = { Andar: this.mx.clipAction(k.Andar), Correr: this.mx.clipAction(k.Correr), Repouso: this.mx.clipAction(k.Repouso) }; for (const q of Object.values(this.ac)) q.play(); this.pesoB = { Andar: 0, Correr: 0, Repouso: 1 }; }
+    // Círculos que cobrem o comprimento, para bater nas coisas.
+    const r = Math.min(this.W * 0.5, 1.5), n = Math.max(1, Math.round(this.L / (r * 1.7))); this.rc = r * 0.95; this.pontos = Array.from({ length: n }, (_, i) => (n === 1 ? 0 : mistura(-this.L / 2 + r, this.L / 2 - r, i / (n - 1)))); this.pinta(0, 0);
+  }
+  solo(x, z, y = this.y) { return this.e.meio === 'agua' ? nivelAgua(x, z) : piso(x, z, y === 99 ? alturaChao(x, z) : y, 0.3); }
+  get vf() { return this.vx * Math.sin(this.a) + this.vz * Math.cos(this.a); }
+  some() { this.cena.remove(this.corpo.grupo); }
+  /** Lugar do banco no mundo. */
+  banco(o) { const b = this.e.banco; this.corpo.grupo.updateMatrixWorld(true); return this.corpo.grupo.localToWorld(o.set(b[0] * U, b[1] * U, b[2] * U)); }
+
+  fisica(dt) {
+    const e = this.e, c = this.ctl; this.t += dt; this.batida = Math.max(0, this.batida - dt * 2); this.dir += (c.dir - this.dir) * amortece(e.duas ? 9 : 7, dt);
+    const n = Math.max(1, Math.ceil((Math.hypot(this.vx, this.vz) * dt) / 0.35)); for (let k = 0; k < n; k++) (e.meio === 'ar' ? this.voa : this.anda).call(this, dt / n);
+  }
+  anda(dt) {
+    const e = this.e, c = this.ctl, s = Math.sin(this.a), q = Math.cos(this.a); let f = this.vx * s + this.vz * q, l = -this.vx * q + this.vz * s; const agua = e.meio === 'agua', vmax = e.vmax * (c.turbo ? 1.28 : 1);
+    if (!this.noAr) {
+      const r = c.acel * f < 0 ? 2.1 : 1; if (c.acel > 0) f += e.acel * c.acel * r * Math.max(0, 1 - Math.max(0, f) / vmax) * dt * (c.turbo ? 1.35 : 1); else if (c.acel < 0) f += e.acel * c.acel * r * (f > 0 ? 1 : Math.max(0, 1 + f / (vmax * 0.32))) * dt;
+      const solta = c.acel ? 0.05 : agua ? 0.5 : 0.75; f *= Math.exp(-solta * dt); if (!c.acel && Math.abs(f) < 0.25) f *= Math.exp(-6 * dt); if (c.freio && !agua) f -= Math.sign(f) * Math.min(Math.abs(f), 15 * dt); if (f > vmax) f += (vmax - f) * amortece(1.4, dt);
+      const ader = agua ? 1.5 : c.freio && Math.abs(f) > 6 ? 2.2 : 9; l *= Math.exp(-ader * dt);
+      // De devagar vira fechado; em velocidade o volante endurece.
+      const av = Math.abs(f), g = e.giro * limitar(av / (agua ? 5 : 3.4), 0, 1) * mistura(1, 0.42, limitar(av / 32, 0, 1)) * (c.freio ? 1.35 : 1); this.a -= this.dir * g * Math.sign(f || 1) * dt;
+      // Ladeira puxa um pouco.
+      if (!agua) f -= Math.sin(this.inc) * -6 * dt * (Math.abs(f) > 0.4 || c.acel ? 1 : 0);
+    }
+    const S = Math.sin(this.a), C = Math.cos(this.a); this.vx = f * S - l * C; this.vz = f * C + l * S; this.move(dt); this.v = f; if (!this.noAr) this.roda += (f * dt) / (this.eixos[0]?.r || 0.4);
+    const h = agua ? nivelAgua(this.x, this.z) + ondaMar(this.x, this.z, this.t) * 0.8 : this.solo(this.x, this.z);
+    if (agua) { this.y += (h - this.y) * amortece(5, dt); if (fundura(this.x, this.z) < 0.7) { this.volta(); } }
+    else if (this.y > h + 0.12 || this.vy > 0.5) { this.vy -= 18 * dt; this.y += this.vy * dt; this.noAr = true; if (this.y <= h) { this.y = h; if (this.vy < -6) this.batida = Math.min(1, -this.vy / 16); this.vy = 0; this.noAr = false; } }
+    else { const sobe = (h - this.y) / Math.max(dt, 1e-3); this.y = h > this.y ? this.y + (h - this.y) * amortece(22, dt) : h; this.vy = Math.abs(f) > 9 && sobe > 0 ? Math.min(sobe * 0.6, 5) : 0; if (this.vy < 0.8) this.vy = 0; this.noAr = false; }
+    // Na água funda o carro não anda: quem cuida do resgate é o jogo.
+    this.fundo = !agua && fundura(this.x, this.z) > 1 && this.y < nivelAgua(this.x, this.z) - 0.7;
+  }
+  voa(dt) {
+    const e = this.e, c = this.ctl, chao = Math.max(this.solo(this.x, this.z), nivelAgua(this.x, this.z)), alto = this.y - chao; this.noAr = alto > 0.15; let f = this.vf;
+    if (e.asa) {
+      const alvo = c.acel > 0 ? e.vmax * (c.turbo ? 1.25 : 1) : c.acel < 0 ? (this.noAr ? 17 : -3) : this.noAr ? Math.max(24, f * 0.985) : f * 0.6; f += limitar(alvo - f, -9 * dt, e.acel * dt); const sust = limitar((f - 13) / 9, 0, 1);
+      const quer = c.sobe > 0 ? 9.5 * sust : c.sobe < 0 ? -8 : 0; this.vy += ((this.noAr || (quer > 0 && sust > 0.6) ? quer - (1 - sust) * 7 : 0) - this.vy) * amortece(2.2, dt); this.a -= this.dir * e.giro * (this.noAr ? 1 : limitar(Math.abs(f) / 6, 0, 1)) * dt; this.dono && (this.giroH = 1);
+    } else {
+      this.giroH += ((this.dono || this.noAr ? 1 : 0) - this.giroH) * amortece(1.1, dt); const p = this.giroH > 0.75 ? 1 : 0, alvo = this.noAr ? c.acel * e.vmax * (c.turbo ? 1.3 : 1) : 0; f += (alvo - f) * amortece(1.1, dt); this.vy += ((c.sobe > 0 ? 7.5 * p : c.sobe < 0 ? -6.5 : this.dono ? 0 : -5) - this.vy) * amortece(2.6, dt); if (this.noAr) this.a -= this.dir * e.giro * dt;
+    }
+    this.vx = f * Math.sin(this.a); this.vz = f * Math.cos(this.a); const h0 = alturaChao(this.x, this.z); this.move(dt); this.v = f; this.y = Math.min(this.y + this.vy * dt, 190); const h = Math.max(this.solo(this.x, this.z), nivelAgua(this.x, this.z)); void h0;
+    if (this.y <= h) { if (this.vy < -7) this.batida = 0.6; this.y = h; this.vy = Math.max(0, this.vy); if (!e.asa) { this.vx *= 0.9; this.vz *= 0.9; } } if (!this.noAr) this.roda += (f * dt) / 0.4; this.fundo = this.y < nivelAgua(this.x, this.z) + 0.1 && fundura(this.x, this.z) > 0.6;
+  }
+  volta() { this.x = this.ax ?? this.x; this.z = this.az ?? this.z; this.vx *= -0.25; this.vz *= -0.25; }
+  move(dt) {
+    this.ax = this.x; this.az = this.z; this.x += this.vx * dt; this.z += this.vz * dt; const S = Math.sin(this.a), C = Math.cos(this.a), M = 14; this.x = limitar(this.x, -760, 960); this.z = limitar(this.z, -720, 740); void M; void LIM;
+    let px = 0, pz = 0, tx = 0, tz = 0; const p = { x: 0, z: 0 }; for (const o of this.pontos) { const x = this.x + S * o, z = this.z + C * o; p.x = x; p.z = z; if (empurrar(p, this.rc, this.y + 0.1, this.y + Math.min(this.H, 2.6), this.e.meio === 'agua' ? 0 : 0.42)) { const dx = p.x - x, dz = p.z - z; if (Math.hypot(dx, dz) > Math.hypot(px, pz)) { px = dx; pz = dz; } tx += (dx * C - dz * S) * Math.sign(o || 0); tz++; } }
+    if (!tz) return; const d = Math.hypot(px, pz); if (d < 1e-5) return; this.x += px; this.z += pz; const nx = px / d, nz = pz / d, vn = this.vx * nx + this.vz * nz; if (vn < 0) { if (vn < -5) this.batida = Math.min(1, -vn / 18); this.vx -= nx * vn * 1.18; this.vz -= nz * vn * 1.18; } if (this.pontos.length > 1) this.a += limitar(tx * 0.35, -0.05, 0.05);
+  }
+  /** Desenho: inclinação do terreno, rodas, hélices e balanço. */
+  pinta(dt, nivel) {
+    const g = this.corpo.grupo, e = this.e; this.corpo.poeNivel(nivel); const S = Math.sin(this.a), C = Math.cos(this.a), l = this.L * 0.36, w = this.W * 0.4; let inc = 0, rol = 0;
+    if (e.meio === 'agua') { const o = (x, z) => ondaMar(x, z, this.t); inc = -(o(this.x + S * l, this.z + C * l) - o(this.x - S * l, this.z - C * l)) / (2 * l) - limitar(this.v / 40, 0, 0.16); rol = this.dir * limitar(this.v / 30, 0, 0.3) + Math.sin(this.t * 0.9) * 0.02; }
+    else if (e.meio === 'ar' && this.noAr) { inc = e.asa ? -limitar(this.vy * 0.028, -0.26, 0.3) : limitar(this.v * 0.011, -0.2, 0.28); rol = this.dir * (e.asa ? 0.6 : 0.24); }
+    else if (!this.noAr) { const h = (x, z) => this.solo(x, z, this.y + 0.2); inc = Math.atan2(h(this.x - S * l, this.z - C * l) - h(this.x + S * l, this.z + C * l), 2 * l); rol = Math.atan2(h(this.x - C * w, this.z + S * w) - h(this.x + C * w, this.z - S * w), 2 * w) * -1; inc = limitar(inc, -0.4, 0.4); rol = limitar(rol, -0.3, 0.3); if (e.duas) rol = this.dir * limitar(this.v / 16, 0, 0.45); else rol += -this.dir * limitar(this.v / 60, 0, 0.05); } else inc = limitar(-this.vy * 0.03, -0.3, 0.3);
+    this.inc += (inc - this.inc) * amortece(9, dt || 1); this.rol += (rol - this.rol) * amortece(8, dt || 1); g.position.set(this.x, this.y + Math.abs(Math.sin(this.inc)) * l * 0.18, this.z); g.rotation.set(this.inc, this.a, this.rol, 'YXZ');
+    for (const r of this.eixos) { r.b.quaternion.copy(r.q); r.b.quaternion.premultiply(Q.setFromAxisAngle(X, this.roda % 6.28318)); if (r.frente && !e.duas) r.b.quaternion.premultiply(Q2.setFromAxisAngle(Y, -this.dir * 0.42)); }
+    if (this.helice) { this.ph = (this.ph || 0) + this.giroH * 26 * (dt || 0); this.helice.quaternion.copy(this.qh).premultiply(Q.setFromAxisAngle(Y, this.ph % 6.28318)); if (this.rotor) this.rotor.quaternion.copy(this.qr).premultiply(Q.setFromAxisAngle(X, (this.ph * 1.3) % 6.28318)); }
+    if (this.mx) { const v = Math.abs(this.v), k = limitar((v - 4) / 3, 0, 1), al = v < 0.2 ? { Repouso: 1, Andar: 0, Correr: 0 } : { Repouso: 0, Andar: 1 - k, Correr: k }; for (const n in al) { this.pesoB[n] += (al[n] - this.pesoB[n]) * amortece(8, dt); this.ac[n].setEffectiveWeight(this.pesoB[n]); } this.ac.Andar.setEffectiveTimeScale(limitar(v / 2, 0.5, 2)); this.ac.Correr.setEffectiveTimeScale(limitar(v / 8, 0.7, 1.4)); this.mx.update(dt); }
+  }
+}
+/** Distância de um ponto até a lataria. */
+export const distVeiculo = (c, x, z) => { const dx = x - c.x, dz = z - c.z, S = Math.sin(c.a), C = Math.cos(c.a), f = Math.abs(dx * S + dz * C) - c.L / 2, l = Math.abs(-dx * C + dz * S) - c.W / 2; return Math.hypot(Math.max(0, f), Math.max(0, l)) + Math.min(0, Math.max(f, l)); };
+
+export class Frota {
+  constructor(cena) { this.cena = cena; this.lista = []; }
+  cria(tipo, x, z, a = 0, cor = null) { const c = new Veiculo(this.cena, tipo, x, z, a, cor); c.casa = { x, z, a }; this.lista.push(c); return c; }
+  tira(c) { const i = this.lista.indexOf(c); if (i >= 0) this.lista.splice(i, 1); c.some(); }
+  /** Bate um veículo no outro: os dois se afastam e trocam parte da velocidade. */
+  choques(foco) {
+    const l = this.lista.filter((c) => dist(c.x - foco.x, c.z - foco.z) < 130); for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length; j++) {
+      const a = l[i], b = l[j], R = (a.L + b.L) / 2; if (Math.abs(a.x - b.x) > R || Math.abs(a.z - b.z) > R || Math.abs(a.y - b.y) > 2.2) continue; let m = null;
+      for (const p of a.pontos) for (const q of b.pontos) { const ax = a.x + Math.sin(a.a) * p, az = a.z + Math.cos(a.a) * p, bx = b.x + Math.sin(b.a) * q, bz = b.z + Math.cos(b.a) * q, d = dist(ax - bx, az - bz), f = a.rc + b.rc - d; if (f > 0 && (!m || f > m.f)) m = { f, nx: (ax - bx) / d, nz: (az - bz) / d }; }
+      if (!m) continue; const ma = a.L * a.W * (a.fixo ? 40 : 1), mb = b.L * b.W * (b.fixo ? 40 : 1), ka = mb / (ma + mb), kb = 1 - ka; a.x += m.nx * m.f * ka; a.z += m.nz * m.f * ka; b.x -= m.nx * m.f * kb; b.z -= m.nz * m.f * kb;
+      const rv = (a.vx - b.vx) * m.nx + (a.vz - b.vz) * m.nz; if (rv < 0) { const im = -rv * 1.25; a.vx += m.nx * im * ka; a.vz += m.nz * im * ka; b.vx -= m.nx * im * kb; b.vz -= m.nz * im * kb; if (rv < -2.5) { a.batida = b.batida = Math.min(1, -rv / 16); a.susto = b.susto = 1.6; } else if (rv < -0.6) { a.susto = Math.max(a.susto || 0, 0.4); b.susto = Math.max(b.susto || 0, 0.4); } }
+    }
+  }
+  passo(dt, foco, cam, q = 1) {
+    for (const c of this.lista) { const d = dist(c.x - foco.x, c.z - foco.z), perto = d < 170 * q; c.corpo.grupo.visible = perto || (c.e.meio !== 'terra' && d < 420 * q); if (!c.trilho && (c.dono || Math.abs(c.vx) + Math.abs(c.vz) + Math.abs(c.vy) > 0.02 || c.noAr || (c.e.meio === 'agua' && perto))) c.fisica(dt); if (c.corpo.grupo.visible) { const dc = Math.hypot(c.x - cam.x, c.y - cam.y, c.z - cam.z), k = c.corpo.nivel; c.pinta(dt, k === 0 ? (dc > 27 * q ? 1 : 0) : k === 1 ? (dc < 23 * q ? 0 : dc > 75 * q ? 2 : 1) : dc < 66 * q ? 1 : 2); } }
+    this.choques(foco);
+  }
+}
+void difAng; void naPonte; void rua; void Z;

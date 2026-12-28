@@ -893,3 +893,24 @@ resolution:
 reference: "jogos/costa-neon/testes/atual.cjs"
 commands_verified: "node testes/atual.cjs run: exit 0 after building, exit 1 naming the file after a source edit"
 ---
+# 0042-mixer-misses-loudness-target.md
+id: 42
+title: "The mixer aims at -14 LUFS but delivered -16, printed the miss, and nothing flagged it"
+status: open
+type: internal
+skill: [video-espaco]
+proposes_skill: []
+target_file: ["estudio/espaco/ferramentas/mixar.mjs"]
+siblings_checked: "none"
+area: "final mix and delivery gate"
+date: 2026-12-28
+session_context: "One minute vertical video with a new narrator voice, rendered in parallel pieces"
+parked_until:
+resolved:
+resolution:
+reference: "estudio/espaco/projetos/e_se_imortal"
+commands_verified: "ffmpeg ebur128 on the mixed file read -16.0 LUFS; after volume 2.3 dB and alimiter 0.82 at 176.4 kHz it read -14.7 LUFS with peak -1.6 dBFS"
+next_actor: review
+use_evidence:
+escalated:
+---

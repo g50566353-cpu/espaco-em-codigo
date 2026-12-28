@@ -1,0 +1,13 @@
+{
+  "name": "vila-coral",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Vila Coral: jogo 3D de mundo aberto no navegador, com os modelos da Vila Coral, sem dependências para instalar.",
+  "scripts": {
+    "dev": "node ferramentas/servir.mjs",
+    "montar": "node ferramentas/montar.mjs",
+    "modelos": "node ferramentas/converter.mjs",
+    "mundo": "node testes/mundo.mjs"
+  }
+}

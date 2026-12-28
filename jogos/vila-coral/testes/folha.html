@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>Folha</title><style>body{margin:0;background:#9cc}canvas{display:block}</style><canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"../lib/three.module.min.js","fflate":"../lib/fflate.module.js","jogo/":"../src/"}}</script>
+<script type="module">
+import * as THREE from 'three'; import { carrega, geometria, animado, modelo, clipesDe, MAT, U, lista } from 'jogo/modelos.js';
+const F = window.fetch; window.fetch = (u, ...a) => F(u === 'dados/modelos.bin' ? '../dados/modelos.bin' : u, ...a);
+await carrega(); const r = new THREE.WebGLRenderer({ canvas: document.querySelector('#c'), antialias: true, preserveDrawingBuffer: true }); r.setSize(innerWidth, innerHeight); r.shadowMap.enabled = true; r.toneMapping = THREE.ACESFilmicToneMapping;
+window.mostra = (itens, { cam, alvo, fov = 40, fundo = 0xa9d6e5 }) => { const c = new THREE.Scene(); c.background = new THREE.Color(fundo); c.add(new THREE.HemisphereLight(0xdff3ff, 0x9c8f70, 1.6)); const s = new THREE.DirectionalLight(0xfff1d6, 3); s.position.set(20, 40, 30); s.castShadow = true; s.shadow.mapSize.set(2048, 2048); Object.assign(s.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, far: 200 }); s.shadow.bias = -0.0006; s.shadow.normalBias = 0.05; c.add(s);
+  const ch = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: 0x8cc06a })); ch.rotation.x = -Math.PI / 2; ch.position.y = -0.03; ch.receiveShadow = true; c.add(ch);
+  for (const i of itens) { const m = modelo(i.n); let o; if (m.ossos) { const a = animado(i.n); a.poeNivel(i.l || 0); if (i.clipe) { const x = new THREE.AnimationMixer(a.grupo); x.clipAction(clipesDe(i.n)[i.clipe]).play(); x.setTime(i.t || 0); } o = a.grupo; } else { o = new THREE.Mesh(geometria(i.n, i.l || 0), MAT); o.castShadow = o.receiveShadow = true; } o.position.set(i.x || 0, i.y || 0, i.z || 0); o.rotation.y = i.a || 0; o.scale.setScalar(i.e || 1); c.add(o); }
+  const k = new THREE.PerspectiveCamera(fov, innerWidth / innerHeight, 0.1, 900); k.position.set(...cam); k.lookAt(...alvo); r.render(c, k); return r.info.render; };
+window.modelos = lista().map((m) => ({ n: m.n, nome: m.nome, cls: m.cls, tam: m.tam, mn: m.mn })); window.U = U; window.pronto = 1;
+</script>
