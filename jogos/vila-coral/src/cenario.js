@@ -41,6 +41,7 @@ function chao(cena) {
 /** Textura desenhada na hora: a pista já nasce com as faixas, sem uma segunda superfície por cima do asfalto. */
 function textura(w, h, desenha, repete = true) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); desenha(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; if (repete) t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; }
 const ASF = '#4b5568';
+const dist2 = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 function ruas(cena) {
   const pista = textura(256, 256, (g, w, h) => { g.fillStyle = ASF; g.fillRect(0, 0, w, h); g.fillStyle = '#f2f4f7'; g.fillRect(8, 0, 6, h); g.fillRect(w - 14, 0, 6, h); g.fillStyle = '#ffd75e'; g.fillRect(w / 2 - 4, 0, 8, h * 0.55); });
   const faixa = textura(256, 64, (g, w, h) => { g.fillStyle = ASF; g.fillRect(0, 0, w, h); g.fillStyle = '#f2f4f7'; for (let k = 0; k < 7; k++) g.fillRect(14 + k * 34, 8, 22, h - 16); }, false);
@@ -50,11 +51,20 @@ function ruas(cena) {
   // Estradas: seção transversal emendada nos nós, com acostamento de terra que mergulha no terreno.
   const T = new Malha(), dir = (i) => { const v = NOS[i].viz.filter((k) => !NOS[k].cidade || !NOS[i].cidade); return v; };
   const lado = (i, e) => { const n = NOS[i], v = dir(i).filter((k) => !n.cidade); if (v.length !== 2) return [-e.uz, e.ux]; const o = v[0] === (e.a === i ? e.b : e.a) ? v[1] : v[0], q = NOS[o], s = e.a === i ? 1 : -1; let dx = e.ux * s, dz = e.uz * s, ox = n.x - q.x, oz = n.z - q.z; const l = Math.hypot(ox, oz); ox /= l; oz /= l; let tx = (dx + ox) * s, tz = (dz + oz) * s; const m = Math.hypot(tx, tz) || 1; tx /= m; tz /= m; const k = 1 / Math.max(0.6, Math.abs(tx * e.ux + tz * e.uz)); return [-tz * k, tx * k]; };
-  let v = 0; for (const e of ARESTAS) { if (e.tipo === 'rua') continue; const a = NOS[e.a], b = NOS[e.b], mx = (a.x + b.x) / 2; if (mx > PONTE.x0 && mx < PONTE.x1 && Math.abs(a.z - PONTE.z) < 2) continue; const na = lado(e.a, e), nb = lado(e.b, e), p = (n, l, s, y) => [n.x + l[0] * s, n.h + y, n.z + l[1] * s], v1 = v + e.L / 7;
-    P.quad(p(a, na, -4, 0), p(a, na, 4, 0), p(b, nb, 4, 0), p(b, nb, -4, 0), br, [0, v, 1, v, 1, v1, 0, v1]); for (const s of [1, -1]) { const A = [p(a, na, 4 * s, 0), p(a, na, ACOST * s, -0.5), p(b, nb, ACOST * s, -0.5), p(b, nb, 4 * s, 0)]; if (s > 0) T.quad(A[1], A[0], A[3], A[2], COR.terra); else T.quad(...A, COR.terra); } v = v1 % 50; }
+  // Cada pista termina antes do entroncamento e um leque de asfalto liga as pontas: nenhuma superfície cobre a outra, então nada pisca.
+  // Quanto mais fechado o ângulo entre duas pistas, mais longe do centro elas param.
+  const corte = (i, ox, oz, o) => { const n = NOS[i]; let c = 5; for (const k of n.viz) { const q = NOS[k]; if (q === o) continue; const l = Math.hypot(q.x - n.x, q.z - n.z), cs = ((q.x - n.x) * ox + (q.z - n.z) * oz) / l; c = Math.max(c, 4 / Math.tan(Math.acos(limitar(cs, -1, 1)) / 2) + 0.5); } return c; };
+  const NOH = new Map(), ponta = (i, e) => {
+    const n = NOS[i], s = e.a === i ? 1 : -1, ox = e.ux * s, oz = e.uz * s; if (n.cidade) { const em = Math.abs(ox) > Math.abs(oz) ? [Math.sign(ox), 0] : [0, Math.sign(oz)]; return { x: n.x + em[0] * MEIA, z: n.z + em[1] * MEIA, h: n.h, l: [-em[1] * s, em[0] * s] }; }
+    if (n.viz.length < 3) return { x: n.x, z: n.z, h: n.h, l: lado(i, e) }; const o = NOS[e.a === i ? e.b : e.a], c = Math.min(corte(i, ox, oz, o), e.L * 0.46), r = { x: n.x + ox * c, z: n.z + oz * c, h: n.h + ((o.h - n.h) * c) / e.L, l: [-e.uz, e.ux] }; const l = NOH.get(i) || NOH.set(i, []).get(i); r.h -= l.length * 0.018; l.push({ ...r, id: e }); return r;   // um degrau de 2 cm entre as pontas, para o caso de duas se tocarem
+  };
+  let v = 0; for (const e of ARESTAS) { if (e.tipo === 'rua') continue; const na = NOS[e.a], nb = NOS[e.b], mx = (na.x + nb.x) / 2; if (mx > PONTE.x0 && mx < PONTE.x1 && Math.abs(na.z - PONTE.z) < 2) continue; const a = ponta(e.a, e), b = ponta(e.b, e), p = (n, s, y) => [n.x + n.l[0] * s, n.h + y, n.z + n.l[1] * s], v1 = v + dist2(a, b) / 7;
+    P.quad(p(a, -4, 0), p(a, 4, 0), p(b, 4, 0), p(b, -4, 0), br, [0, v, 1, v, 1, v1, 0, v1]); for (const s of [1, -1]) { const A = [p(a, 3.6 * s, -0.04), p(a, ACOST * s, -0.5), p(b, ACOST * s, -0.5), p(b, 3.6 * s, -0.04)]; if (s > 0) T.quad(A[1], A[0], A[3], A[2], COR.terra); else T.quad(...A, COR.terra); } v = v1 % 50; }
+  const G = new Malha(); for (const [i, l] of NOH) { const n = NOS[i], c = l.flatMap((q) => [1, -1].map((s) => ({ id: q.id, p: [q.x + q.l[0] * 4 * s, q.h, q.z + q.l[1] * 4 * s], f: [q.x + q.l[0] * ACOST * s, q.h - 0.5, q.z + q.l[1] * ACOST * s] }))); c.forEach((q) => { q.a = Math.atan2(q.p[0] - n.x, q.p[2] - n.z); }); c.sort((a, b) => a.a - b.a); c.forEach((q, k) => { const w = c[(k + 1) % c.length]; G.quad([n.x, n.h, n.z], q.p, w.p, w.p, liso); if (q.id !== w.id) { const b = (o) => [o[0], o[1] - 0.04, o[2]], cruz = (w.f[0] - q.f[0]) * (w.p[0] - q.p[0]) + (w.f[2] - q.f[2]) * (w.p[2] - q.p[2]) < 0; if (cruz) T.quad(b(q.p), q.f, b(w.p), b(w.p), COR.terra); else T.quad(q.f, w.f, b(w.p), b(q.p), COR.terra); } }); }
   const poe = (M, op) => { const m = new THREE.Mesh(M.geo(), new THREE.MeshLambertMaterial(op)); m.receiveShadow = true; cena.add(m); return m; }; poe(P, { map: pista }); poe(F, { map: faixa }); poe(L, { vertexColors: true }); poe(T, { vertexColors: true, side: THREE.DoubleSide });
-  // Entroncamentos no campo: um disco no mesmo tom fecha os cantos, 1 cm abaixo da pista.
-  const D = new Malha(); NOS.forEach((n) => { if (n.cidade || n.viz.length === 2) return; const y = n.h - 0.02, R = n.viz.length > 2 ? 6 : 4; for (let k = 0; k < 16; k += 2) { const q = (s) => [n.x + Math.sin((s / 16) * 6.2832) * R, y, n.z + Math.cos((s / 16) * 6.2832) * R]; D.quad([n.x, y, n.z], q(k), q(k + 1), q(k + 2), liso); } }); poe(D, { vertexColors: true });
+  poe(G, { vertexColors: true });
+  // Fim de linha: meia-lua no mesmo tom, encostada na ponta da pista.
+  const D = new Malha(); NOS.forEach((n) => { if (n.cidade || n.viz.length !== 1) return; const o = NOS[n.viz[0]], a = Math.atan2(n.x - o.x, n.z - o.z), q = (k) => { const w = a - Math.PI / 2 + (k / 10) * Math.PI; return [n.x + Math.sin(w) * 4, n.h, n.z + Math.cos(w) * 4]; }; for (let k = 0; k < 10; k += 2) D.quad([n.x, n.h, n.z], q(k), q(k + 1), q(k + 2), liso); }); poe(D, { vertexColors: true });
 
   // Quadras: calçada em volta e gramado no meio, em peças vizinhas que não se cobrem.
   const Q = new Malha(), y = S + GUIA, f = S - 0.2; for (let j = 0; j + 1 < ZS.length; j++) for (let i = 0; i + 1 < XS.length; i++) { const x0 = XS[i] + MEIA, x1 = XS[i + 1] - MEIA, z0 = ZS[j] + MEIA, z1 = ZS[j + 1] - MEIA, c = CALCADA, pr = i === 2 && j === 1, g = pr ? C(0xf0d9ad) : (i + j) % 2 ? C(0x9ad46a) : C(0x8ecb60);
@@ -118,8 +128,8 @@ export class Ceu {
     noite.value = 1 - dia; const dir = u.sol.value.set(Math.cos(a) * 0.86, alt, 0.42).normalize();
     const mix = (n, d, t) => C(n).lerp(C(d), dia).lerp(C(t), tarde * 0.75); u.cima.value.copy(mix(0x0a1636, 0x2f8fe6, 0x5a78c8)); u.baixo.value.copy(mix(0x22355f, 0xbce7f8, 0xffbf8a)); this.cena.fog.color.copy(u.baixo.value);
     // De noite quem ilumina é a lua, do lado oposto; a troca acontece quando as duas estão apagadas.
-    const lua = alt < -0.02, L = this.dir || (this.dir = new THREE.Vector3()); L.copy(dir); if (lua) L.negate(); L.y = Math.max(L.y, 0.26); L.normalize(); this.sol.color.copy(lua ? C(0x9db8ff) : C(0xfff3dc).lerp(C(0xffa860), tarde)); this.sol.intensity = lua ? 0.75 * suave(0.02, 0.25, -alt) : 3.1 * suave(-0.02, 0.24, alt);
-    this.hemi.intensity = mistura(0.75, 1.55, dia); this.hemi.color.copy(mix(0x6f86c9, 0xe3f4ff, 0xffd9bd)); this.hemi.groundColor.copy(mix(0x2b3355, 0xb0a27d, 0xa98768));
+    const lua = alt < -0.02, L = this.dir || (this.dir = new THREE.Vector3()); L.copy(dir); if (lua) L.negate(); L.y = Math.max(L.y, 0.26); L.normalize(); this.sol.color.copy(lua ? C(0x9db8ff) : C(0xfff3dc).lerp(C(0xffa860), tarde)); this.sol.intensity = lua ? 1.15 * suave(0.02, 0.25, -alt) : 3.1 * suave(-0.02, 0.24, alt);
+    this.hemi.intensity = mistura(1.75, 1.55, dia); this.hemi.color.copy(mix(0x8fa3e6, 0xe3f4ff, 0xffd9bd)); this.hemi.groundColor.copy(mix(0x5a6394, 0xb0a27d, 0xa98768));
     // A sombra anda em passos do tamanho de um ponto dela: a borda não treme quando a pessoa caminha.
     const s = this.sol.shadow, px = (this.raio * 2) / s.mapSize.x, z = L, x = new THREE.Vector3(0, 1, 0).cross(z).normalize(), y = new THREE.Vector3().crossVectors(z, x), p = foco, cx = Math.round(p.dot(x) / px) * px, cy = Math.round(p.dot(y) / px) * px, cz = p.dot(z), T = this.sol.target.position; T.set(0, 0, 0).addScaledVector(x, cx).addScaledVector(y, cy).addScaledVector(z, cz); this.sol.position.copy(T).addScaledVector(L, 200);
     const M = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Vector3(), o = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0); this.ln.forEach((n, i) => { n.x += n.v * dt; if (n.x > 1200) n.x = -1000; M.compose(o.set(n.x, n.y, n.z), q.setFromAxisAngle(up, n.a), e.setScalar(n.e * suave(-1000, -800, n.x) * suave(1200, 1000, n.x) + 0.01)); this.nuvens.setMatrixAt(i, M); }); this.nuvens.instanceMatrix.needsUpdate = true;
@@ -130,19 +140,21 @@ export class Ceu {
 const PERTO = { predio: [42, 120, 900], natureza: [20, 55, 330], rua: [22, 55, 210], objeto: [16, 40, 120], veiculo: [30, 80, 300] }, CURTO = { 69: 70, 70: 60, 71: 95, 72: 150, 73: 170, 172: 240, 164: 260, 165: 300, 63: 1200, 74: 1100, 67: 700, 50: 700, 51: 900, 79: 260 };
 export class Parados {
   constructor(cena, lista, qualidade = 1) {
-    this.q = qualidade; this.tipos = []; const por = new Map(); for (const s of lista) (por.get(s.n) || por.set(s.n, []).get(s.n)).push(s); const M = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
-    for (const [n, l] of por) { const m = modelo(n), d = PERTO[m.cls], t = { n, max: CURTO[n] || d[2], d, itens: l.map((s) => ({ x: s.x, y: s.y, z: s.z, a: s.a, e: s.e, q: new THREE.Quaternion().setFromAxisAngle(up, s.a), r: Math.max(...m.tam) * U * s.e * 0.6, k: 2 })), malhas: [0, 1, 2].map((k) => { const i = new THREE.InstancedMesh(geometria(n, k), MAT, l.length); i.count = 0; i.frustumCulled = false; i.castShadow = k < 2 || m.cls === 'predio'; i.receiveShadow = true; i.instanceMatrix.setUsage(THREE.DynamicDrawUsage); cena.add(i); return i; }) }; this.tipos.push(t); }
-    this.uP = new THREE.Vector3(1e9, 0, 0); this.uD = new THREE.Vector3(); this.D = new THREE.Vector3(); this.M = M; this.qq = q; this.t = 9;
+    this.q = qualidade; this.sombra = 80; this.fino = 1; this.tipos = []; const por = new Map(); for (const s of lista) (por.get(s.n) || por.set(s.n, []).get(s.n)).push(s); const M = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
+    for (const [n, l] of por) { const m = modelo(n), d = PERTO[m.cls], t = { n, max: CURTO[n] || d[2], d, itens: l.map((s) => ({ x: s.x, y: s.y, z: s.z, a: s.a, e: s.e, q: new THREE.Quaternion().setFromAxisAngle(up, s.a), r: Math.max(...m.tam) * U * s.e * 0.6, k: 2 })), malhas: [0, 1, 2].map((k) => { const i = new THREE.InstancedMesh(geometria(n, k), MAT, l.length); i.count = 0; i.frustumCulled = false; i.castShadow = k < 2 || m.cls === 'predio'; i.receiveShadow = true; i.instanceMatrix.setUsage(THREE.DynamicDrawUsage); i.somb = 0; i.onBeforeShadow = () => { i.todos = i.count; i.count = i.somb; }; i.onAfterShadow = () => { i.count = i.todos; }; cena.add(i); return i; }) }; this.tipos.push(t); }
+    this.uP = new THREE.Vector3(1e9, 0, 0); this.uD = new THREE.Vector3(); this.uF = new THREE.Vector3(); this.D = new THREE.Vector3(); this.M = M; this.qq = q; this.t = 9;
   }
   passo(cam, dt, ja = false) {
-    this.t += dt; cam.getWorldDirection(this.D); const P = cam.position; if (!ja && this.t < 0.1) return; if (!ja && P.distanceToSquared(this.uP) < 4 && this.D.dot(this.uD) > 0.9985) return; this.t = 0; this.uP.copy(P); this.uD.copy(this.D);
+    this.t += dt; cam.getWorldDirection(this.D); const P = cam.position; if (!ja && this.t < 0.1) return; if (!ja && P.distanceToSquared(this.uP) < 4 && this.D.dot(this.uD) > 0.9985 && (!this.foco || this.foco.distanceToSquared(this.uF) < 16)) return; this.t = 0; this.uP.copy(P); this.uD.copy(this.D); if (this.foco) this.uF.copy(this.foco);
     const meio = Math.atan(Math.tan((cam.fov * Math.PI) / 360) * Math.max(1, cam.aspect)) + 0.2, cs = Math.cos(meio), sn = Math.sin(meio), D = this.D, v = new THREE.Vector3(), e = new THREE.Vector3(), M = this.M;
-    for (const t of this.tipos) { const c = [0, 0, 0], mx = t.max * this.q; for (const i of t.itens) {
+    // Na passada da sombra só entram as cópias perto da área sombreada; por isso elas vão primeiro na lista.
+    const R = this.sombra, F = this.foco || P; for (const t of this.tipos) { const c = [0, 0, 0], mx = t.max * this.q, longe = [[], [], []]; for (const i of t.itens) {
       const dx = i.x - P.x, dy = i.y - P.y, dz = i.z - P.z, d = Math.hypot(dx, dy, dz) - i.r * 0.5; if (d > mx) continue;
       if (d > 45) { const f = dx * D.x + dy * D.y + dz * D.z, l = Math.sqrt(Math.max(0, dx * dx + dy * dy + dz * dz - f * f)); if (l * cs - f * sn > i.r) continue; }
       // Só troca de nível depois de passar um pouco do limite: parado na divisa, o modelo não fica alternando.
-      const a = t.d[0] * this.q, b = t.d[1] * this.q; let k = i.k; if (k === 0 ? d > a * 1.12 : k === 1 ? d > b * 1.1 || d < a : d < b) k = d < a ? 0 : d < b ? 1 : 2; i.k = k;
-      const s = i.e * suave(mx, mx * 0.88, d); if (s < 0.02) continue; M.compose(v.set(i.x, i.y, i.z), i.q, e.setScalar(s)); t.malhas[k].setMatrixAt(c[k]++, M); }
+      const a = t.d[0] * this.q * this.fino, b = t.d[1] * this.q; let k = i.k; if (k === 0 ? d > a * 1.12 : k === 1 ? d > b * 1.1 || d < a : d < b) k = d < a ? 0 : d < b ? 1 : 2; i.k = k;
+      const s = i.e * suave(mx, mx * 0.88, d); if (s < 0.02) continue; M.compose(v.set(i.x, i.y, i.z), i.q, e.setScalar(s)); if (Math.hypot(i.x - F.x, i.z - F.z) < R + i.r * 3) t.malhas[k].setMatrixAt(c[k]++, M); else longe[k].push(...M.elements); }
+      t.malhas.forEach((m, k) => { m.somb = c[k]; const l = longe[k]; if (l.length) { m.instanceMatrix.array.set(l, c[k] * 16); c[k] += l.length / 16; } });
       t.malhas.forEach((m, k) => { if (m.count || c[k]) { m.count = c[k]; m.visible = c[k] > 0; m.instanceMatrix.needsUpdate = true; } }); }
   }
 }

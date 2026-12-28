@@ -15,6 +15,6 @@ export class Camera {
     const s = Math.sin(this.a), q = Math.cos(this.a), ci = Math.cos(this.i), si = Math.sin(this.i), tx = this.alvo.x, ty = this.alvo.y + this.alt, tz = this.alvo.z; let cx = tx - s * ci * this.d, cy = ty + si * this.d, cz = tz - q * ci * this.d;
     const l = limitar(raio(tx, ty, tz, cx, cy, cz, 0.35) - 0.03, 0.12, 1); this.livre = l < this.livre ? l : this.livre + (l - this.livre) * amortece(3, dt); cx = tx + (cx - tx) * this.livre; cy = ty + (cy - ty) * this.livre; cz = tz + (cz - tz) * this.livre;
     cy = Math.max(cy, Math.max(alturaChao(cx, cz), nivelAgua(cx, cz)) + 0.4); this.treme = Math.max(0, this.treme - dt * 2.4); const T = this.treme ** 2 * 0.3, t = performance.now() * 0.03, p = this.cam.position.set(cx + Math.sin(t * 1.7) * T, cy + Math.sin(t * 2.3) * T, cz + Math.cos(t * 1.9) * T);
-    if (this.livre > 0.2) empurrar(p, 0.25, p.y - 0.2, p.y + 0.2, 0); this.cam.lookAt(tx + s * 2, ty - si * 1.2 + 0.05, tz + q * 2); if (Math.abs(this.cam.fov - this.fov) > 0.02) { this.cam.fov = this.fov; this.cam.updateProjectionMatrix(); }
+    empurrar(p, this.livre > 0.2 ? 0.25 : 0.1, p.y - 0.2, p.y + 0.2, 0); this.cam.lookAt(tx + s * 2, ty - si * 1.2 + 0.05, tz + q * 2); if (Math.abs(this.cam.fov - this.fov) > 0.02) { this.cam.fov = this.fov; this.cam.updateProjectionMatrix(); }
   }
 }

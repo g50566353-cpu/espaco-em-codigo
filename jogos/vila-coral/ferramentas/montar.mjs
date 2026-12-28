@@ -25,7 +25,7 @@ const troca = (de, para) => {
 troca(/<script type="importmap">[\s\S]*?<\/script>/, `<script type="importmap">${JSON.stringify({ imports })}</script>`);
 troca(/<link rel="stylesheet" href="estilo\.css">/, `<style>\n${ler('estilo.css')}\n</style>`);
 // O pacote de modelos vai dentro da página, em base64; o jogo o lê do elemento #pacote.
-troca(/<div id="carrega">/, `<script id="pacote" type="application/octet-stream;base64">${readFileSync(join(raiz, 'dados/modelos.bin')).toString('base64')}</script>\n<div id="carrega">`);
+troca(/<noscript>/, `<script id="pacote" type="application/octet-stream;base64">${readFileSync(join(raiz, 'dados/modelos.bin')).toString('base64')}</script>\n<noscript>`);
 const saida = join(raiz, 'VILA-CORAL.html');
 writeFileSync(saida, html);
 console.log(`VILA-CORAL.html: ${(html.length / 1024).toFixed(0)} KB, ${Object.keys(imports).length} módulos`);

@@ -133,5 +133,7 @@ export function rota(x0, z0, x1, z1) {
   if (Math.hypot(x1 - x0, z1 - z0) < 30) return [ini, fim]; if (A.e === B.e) return [ini, A.p, B.p, fim];
   const D = new Float64Array(NOS.length).fill(1e9), de = new Int32Array(NOS.length).fill(-1), aberto = new Set(); const poe = (n, d, p) => { if (d < D[n]) { D[n] = d; de[n] = p; aberto.add(n); } }; poe(A.e.a, A.t, -1); poe(A.e.b, A.e.L - A.t, -1); let alvo = -1, melhor = 1e9;
   while (aberto.size) { let n = -1; for (const k of aberto) if (n < 0 || D[k] < D[n]) n = k; aberto.delete(n); if (D[n] >= melhor) break; if (n === B.e.a && D[n] + B.t < melhor) { melhor = D[n] + B.t; alvo = n; } if (n === B.e.b && D[n] + B.e.L - B.t < melhor) { melhor = D[n] + B.e.L - B.t; alvo = n; } for (const v of NOS[n].viz) poe(v, D[n] + Math.hypot(NOS[v].x - NOS[n].x, NOS[v].z - NOS[n].z), n); }
+  // Fora da cidade, quando a volta pela estrada é grande demais, vale cortar pelo campo.
+  if (melhor > 3 * Math.hypot(x1 - x0, z1 - z0) && !naCidade((x0 + x1) / 2, (z0 + z1) / 2, 3)) return [ini, fim];
   const l = [fim, B.p]; for (let n = alvo; n >= 0; n = de[n]) l.push({ x: NOS[n].x, z: NOS[n].z }); l.push(A.p, ini); return l.reverse();
 }

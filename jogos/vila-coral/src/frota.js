@@ -102,8 +102,8 @@ export class Frota {
       const rv = (a.vx - b.vx) * m.nx + (a.vz - b.vz) * m.nz; if (rv < 0) { const im = -rv * 1.25; a.vx += m.nx * im * ka; a.vz += m.nz * im * ka; b.vx -= m.nx * im * kb; b.vz -= m.nz * im * kb; if (rv < -2.5) { a.batida = b.batida = Math.min(1, -rv / 16); a.susto = b.susto = 1.6; } else if (rv < -0.6) { a.susto = Math.max(a.susto || 0, 0.4); b.susto = Math.max(b.susto || 0, 0.4); } }
     }
   }
-  passo(dt, foco, cam, q = 1) {
-    for (const c of this.lista) { const d = dist(c.x - foco.x, c.z - foco.z), perto = d < 170 * q; c.corpo.grupo.visible = perto || (c.e.meio !== 'terra' && d < 420 * q); if (!c.trilho && (c.dono || Math.abs(c.vx) + Math.abs(c.vz) + Math.abs(c.vy) > 0.02 || c.noAr || (c.e.meio === 'agua' && perto))) c.fisica(dt); if (c.corpo.grupo.visible) { const dc = Math.hypot(c.x - cam.x, c.y - cam.y, c.z - cam.z), k = c.corpo.nivel; c.pinta(dt, k === 0 ? (dc > 27 * q ? 1 : 0) : k === 1 ? (dc < 23 * q ? 0 : dc > 75 * q ? 2 : 1) : dc < 66 * q ? 1 : 2); } }
+  passo(dt, foco, cam, q = 1, f = 1) {
+    for (const c of this.lista) { const d = dist(c.x - foco.x, c.z - foco.z), perto = d < 170 * q; c.corpo.grupo.visible = perto || (c.e.meio !== 'terra' && d < 420 * q); if (!c.trilho && (c.dono || Math.abs(c.vx) + Math.abs(c.vz) + Math.abs(c.vy) > 0.02 || c.noAr || (c.e.meio === 'agua' && perto))) c.fisica(dt); if (c.corpo.grupo.visible) { const dc = Math.hypot(c.x - cam.x, c.y - cam.y, c.z - cam.z), k = c.corpo.nivel; c.pinta(dt, k === 0 ? (dc > 27 * q * f ? 1 : 0) : k === 1 ? (dc < 23 * q * f ? 0 : dc > 75 * q ? 2 : 1) : dc < 66 * q ? 1 : 2); } }
     this.choques(foco);
   }
 }
