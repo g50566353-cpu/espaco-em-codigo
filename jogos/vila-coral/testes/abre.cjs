@@ -7,7 +7,7 @@ exports.abre = async ({ aparelho = 'computador', url = process.env.URL_JOGO || '
   await p.addInitScript(() => { Element.prototype.requestPointerLock = function () { return Promise.resolve(); }; });
   await p.route('**/__mudou', (r) => r.abort()); const u = url + (aparelho ? '?aparelho=' + aparelho : ''); 
   // O progresso de exemplo é gravado antes, numa página leve do mesmo endereço. Num arquivo local, ler o armazenamento no primeiro instante da página às vezes devolve vazio.
-  if (salvo) { await p.goto(new URL('estilo.css', url).href); await p.evaluate((s) => localStorage.setItem('vila-coral-progresso-1', JSON.stringify(s)), salvo); }
+  if (salvo) { const leve = new URL('estilo.css', url).href; if (leve.startsWith('http')) await p.route(leve, (r) => r.fulfill({ contentType: 'text/plain', body: '' }), { times: 1 }); await p.goto(leve); await p.evaluate((s) => localStorage.setItem('vila-coral-progresso-1', JSON.stringify(s)), salvo); }
   await p.goto(u, { waitUntil: 'commit' }); if (aparelho) { try { await p.waitForFunction(() => window.__jogo || document.querySelector('#erro')?.hidden === false, null, { timeout: 40000 }); } catch (e) { erros.push('não abriu: ' + e.message.split('\n')[0]); } if (joga && !erros.length) await p.evaluate(() => { __jogo.nivel(3); __jogo.m.congelado = true; __jogo.joga(); }); }
   return { b, p, erros, fecha: () => b.close() };
 };

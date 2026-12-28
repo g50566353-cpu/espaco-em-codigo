@@ -381,3 +381,4 @@
 2026-12-28 21:05 loaded task-observer — 5 open observations
 2026-12-28 21:05 [espaco-em-codigo] session-start scan: files=46 parsed=46 principles=0
 2026-12-28 21:12:15 [espaco-em-codigo] checkpoint: jogo renomeado para Procurei e Achei Game, com a foto — none logged; incident: protocol ran one turn late after the compaction, restates 0026 (open), recorded in session-starts.log; incident: a recursive grep over the whole repository hit the 120 s limit, one-off, git grep used instead; no user corrections
+2026-12-28 21:17:56 [espaco-em-codigo] checkpoint: Procurei e Achei Game publicado — none logged; incident: the test's seeding page (estilo.css) does not exist in the published folder, so the shop test reported a 404 (project test bug, fixed in testes/abre.cjs); no user corrections
