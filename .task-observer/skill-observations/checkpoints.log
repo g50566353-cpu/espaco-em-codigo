@@ -378,3 +378,6 @@
 2026-12-28 20:00 [vila-coral] session-start scan: files=44 parsed=44 principles=0
 2026-12-28 20:30:02 [espaco-em-codigo] checkpoint: Vila Coral ruas, lojas e casas — logged 0045 (exit test skipped the input path), 0046 (flicker window shorter than the step); 0026 use_evidence appended (protocol late after compaction); no user corrections in this turn
 2026-12-28 20:54:51 [espaco-em-codigo] checkpoint: Vila Coral publicado — none logged; incident: test seeded the save at document start and local-file storage read empty there (project test bug, fixed in testes/abre.cjs, no skill covers it); no user corrections
+2026-12-28 21:05 loaded task-observer — 5 open observations
+2026-12-28 21:05 [espaco-em-codigo] session-start scan: files=46 parsed=46 principles=0
+2026-12-28 21:12:15 [espaco-em-codigo] checkpoint: jogo renomeado para Procurei e Achei Game, com a foto — none logged; incident: protocol ran one turn late after the compaction, restates 0026 (open), recorded in session-starts.log; incident: a recursive grep over the whole repository hit the 120 s limit, one-off, git grep used instead; no user corrections

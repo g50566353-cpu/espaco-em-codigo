@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Vila Coral · A ilha aberta</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2329b6d8'/%3E%3Cpath d='M16 5l3.2 7 7.6.8-5.7 5.1 1.6 7.5L16 21.6l-6.7 3.8 1.6-7.5-5.7-5.1 7.6-.8z' fill='%23ffd23c'/%3E%3C/svg%3E">
-<meta name="claude:search" content="Vila Coral é um jogo 3D de mundo aberto numa ilha colorida, feito com os modelos 3D da Vila Coral. A pessoa anda, corre, nada, compra casas, móveis, roupas e comida nas lojas, adota um bicho, dirige carros, moto e ônibus, pilota lancha, helicóptero e avião, ajuda os moradores em 13 missões, junta estrelas e faz um álbum de 30 bichos. Sem violência, com teclado e mouse ou botões na tela.">
+<title>Procurei e Achei Game</title>
+<link rel="icon" type="image/png" href="dados/icone.png">
+<meta name="claude:search" content="Procurei e Achei Game é um jogo 3D de mundo aberto numa ilha colorida, feito com os modelos 3D da Vila Coral. A pessoa anda, corre, nada, compra casas, móveis, roupas e comida nas lojas, adota um bicho, dirige carros, moto e ônibus, pilota lancha, helicóptero e avião, ajuda os moradores em 13 missões, junta estrelas e faz um álbum de 30 bichos. Sem violência, com teclado e mouse ou botões na tela.">
 <link rel="stylesheet" href="estilo.css">
 <script type="importmap">{ "imports": { "three": "./lib/three.module.min.js", "fflate": "./lib/fflate.module.js", "jogo/": "./src/" } }</script>
 </head>
 <body data-estado="carrega" data-modo="pe">
-<canvas id="c" tabindex="-1" aria-label="Vila Coral, jogo em 3D"></canvas>
+<canvas id="c" tabindex="-1" aria-label="Procurei e Achei Game, jogo em 3D"></canvas>
 
 <div id="hud">
   <div id="canto"><canvas id="mini" width="300" height="300" aria-hidden="true"></canvas><div id="hora"></div></div>
@@ -41,7 +41,7 @@
 </section>
 
 <section id="aparelho" hidden role="dialog" aria-modal="true" aria-labelledby="ondeJogar">
-  <p class="nome">Vila <em>Coral</em></p>
+  <div class="marca"><img src="dados/foto.webp" width="512" height="512" alt=""><p class="nome">Procurei e <em>Achei Game</em></p></div>
   <h2 id="ondeJogar">Onde você vai jogar?</h2>
   <div class="opcoes">
     <button data-tipo="celular"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="4" width="20" height="40" rx="4"/><path d="M21 38h6"/></svg><b>Celular</b><span>Botões na tela, cena mais leve</span><small></small></button>
@@ -51,7 +51,7 @@
 </section>
 
 <main id="menu" hidden>
-  <h1>Vila <em>Coral</em></h1>
+  <div class="marca"><img src="dados/foto.webp" width="512" height="512" alt=""><h1>Procurei e <em>Achei Game</em></h1></div>
   <p id="resumo"></p>
   <button id="jogar" class="grande">Jogar</button>
   <button id="trocaAparelho" class="calmo">Trocar aparelho</button>

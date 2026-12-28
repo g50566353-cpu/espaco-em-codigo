@@ -179,3 +179,5 @@
 2026-12-28 18:55 [vila-coral] session start 4-5: activation=ok (CLAUDE.md block v3.13.0; run very late after compaction, many tool calls came first, see 0026) concurrency=ok
 2026-12-28 20:00 [vila-coral] session start: 1 storage=ok 2 scan=files 44 parsed 44 3 review=last never, marker absent 6 staged=none 7 log=44 entries; 4-5 appended by the session
 2026-12-28 20:00:02 [espaco-em-codigo] session start 4-5: activation=ok, late after compaction (CLAUDE.md block v3.13.0) concurrency=ok
+2026-12-28 21:05 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 46 parsed 46 3 review=last never, marker absent 6 staged=none 7 log=46 entries; 4-5 appended by the session
+2026-12-28 21:05:14 [espaco-em-codigo] session start 4-5: activation=late (ran one turn after the compaction, CLAUDE.md block v3.13.0) concurrency=ok

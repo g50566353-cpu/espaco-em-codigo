@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORTA = Number(process.env.PORT) || 3000;
-const TIPO = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.bin': 'application/octet-stream' };
+const TIPO = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.bin': 'application/octet-stream', '.webp': 'image/webp', '.png': 'image/png' };
 const AVISO = '<script>new EventSource("/__mudou").onmessage = () => location.reload();</script>';
 const abertas = new Set();
 
@@ -35,4 +35,4 @@ http.createServer((pedido, resposta) => {
     resposta.writeHead(200, { 'content-type': TIPO[path.extname(arquivo)] || 'application/octet-stream', 'cache-control': 'no-store' });
     resposta.end(arquivo === path.join(RAIZ, 'index.html') ? dados + AVISO : dados);
   });
-}).listen(PORTA, () => console.log(`Vila Coral em http://localhost:${PORTA}`));
+}).listen(PORTA, () => console.log(`Procurei e Achei Game em http://localhost:${PORTA}`));

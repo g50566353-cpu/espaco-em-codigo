@@ -1,10 +1,12 @@
-# Vila Coral: a ilha aberta
+# Procurei e Achei Game
+
+O jogo se chamava Vila Coral. A pasta, o endereço e o progresso guardado continuam com `vila-coral`, para o link e o progresso antigos valerem. No jogo, Vila Coral é o nome da cidade.
 
 Jogo 3D de mundo aberto no navegador, feito com os modelos 3D da Vila Coral. Sem violência e sem nada para instalar.
 
 ## Jogar
 
-- Abra `VILA-CORAL.html` com dois cliques. O arquivo tem tudo dentro (cerca de 12 MB) e funciona sem internet.
+- Abra `PROCUREI-E-ACHEI-GAME.html` com dois cliques. O arquivo tem tudo dentro (cerca de 12 MB) e funciona sem internet.
 - O jogo pergunta em qual aparelho você está: celular, tablet ou computador.
 - O progresso fica salvo no próprio navegador.
 
