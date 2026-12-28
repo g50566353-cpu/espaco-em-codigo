@@ -376,3 +376,4 @@
 2026-12-28 19:16 [vila-coral] publish Vila Coral on GitHub Pages: none logged; corrections: none; incidents: one self-made log search ran past 120 s and was stopped, a one-off with no effect on the task.
 2026-12-28 20:00 loaded task-observer — 5 open observations
 2026-12-28 20:00 [vila-coral] session-start scan: files=44 parsed=44 principles=0
+2026-12-28 20:30:02 [espaco-em-codigo] checkpoint: Vila Coral ruas, lojas e casas — logged 0045 (exit test skipped the input path), 0046 (flicker window shorter than the step); 0026 use_evidence appended (protocol late after compaction); no user corrections in this turn

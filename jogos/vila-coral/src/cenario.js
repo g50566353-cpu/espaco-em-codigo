@@ -139,16 +139,16 @@ export class Ceu {
     const mn = prepara(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0, fog: false }), function nuvem(sh) { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vec3(0.32)*(1.0-noite*0.9);'); }), r = semente(9); this.nuvens = new THREE.InstancedMesh(geometria(76, 1), mn, 26); this.nuvens.frustumCulled = false; this.ln = Array.from({ length: 26 }, () => ({ x: r.entre(-900, 1100), z: r.entre(-900, 900), y: r.entre(110, 190), e: r.entre(8, 18), a: r() * 6, v: r.entre(1.2, 2.6) })); cena.add(this.nuvens);
     this.halo = null;
   }
-  passo(dt, foco) {
+  passo(dt, foco, perto = foco) {
     const H = this.hora, a = ((H - 6) / 12) * Math.PI, alt = Math.sin(a), dia = suave(-0.12, 0.22, alt), tarde = suave(0.5, 0.02, Math.abs(alt)) * (alt > -0.2 ? 1 : 0), u = this.u;
     noite.value = 1 - dia; const dir = u.sol.value.set(Math.cos(a) * 0.86, alt, 0.42).normalize();
     const mix = (n, d, t) => C(n).lerp(C(d), dia).lerp(C(t), tarde * 0.75); u.cima.value.copy(mix(0x0a1636, 0x2f8fe6, 0x5a78c8)); u.baixo.value.copy(mix(0x22355f, 0xbce7f8, 0xffbf8a)); this.cena.fog.color.copy(u.baixo.value);
-    // A luz que faz sombra anda uma vez por segundo, menos que um ponto da sombra: girar a cada quadro fazia sombra fina tremer.
     // De noite quem ilumina é a lua, do lado oposto; a troca acontece quando as duas estão apagadas.
-    const aS = ((Math.round(H * 35) / 35 - 6) / 12) * Math.PI, lua = alt < -0.02, L = this.dir || (this.dir = new THREE.Vector3()); L.set(Math.cos(aS) * 0.86, Math.sin(aS), 0.42).normalize(); if (lua) L.negate(); L.y = Math.max(L.y, 0.26); L.normalize(); this.sol.color.copy(lua ? C(0x9db8ff) : C(0xfff3dc).lerp(C(0xffa860), tarde)); this.sol.intensity = lua ? 1.15 * suave(0.02, 0.25, -alt) : 3.1 * suave(-0.02, 0.24, alt);
+    const lua = alt < -0.02, L = this.dir || (this.dir = new THREE.Vector3()); L.copy(dir); if (lua) L.negate(); L.y = Math.max(L.y, 0.26); L.normalize(); this.sol.color.copy(lua ? C(0x9db8ff) : C(0xfff3dc).lerp(C(0xffa860), tarde)); this.sol.intensity = lua ? 1.15 * suave(0.02, 0.25, -alt) : 3.1 * suave(-0.02, 0.24, alt);
     this.hemi.intensity = mistura(1.75, 1.55, dia); this.hemi.color.copy(mix(0x8fa3e6, 0xe3f4ff, 0xffd9bd)); this.hemi.groundColor.copy(mix(0x5a6394, 0xb0a27d, 0xa98768));
-    // A sombra anda em passos do tamanho de um ponto dela: a borda não treme quando a pessoa caminha.
-    const s = this.sol.shadow, px = (this.raio * 2) / s.mapSize.x, z = L, x = new THREE.Vector3(0, 1, 0).cross(z).normalize(), y = new THREE.Vector3().crossVectors(z, x), p = foco, cx = Math.round(p.dot(x) / px) * px, cy = Math.round(p.dot(y) / px) * px, cz = p.dot(z), T = this.sol.target.position; T.set(0, 0, 0).addScaledVector(x, cx).addScaledVector(y, cy).addScaledVector(z, cz); this.sol.position.copy(T).addScaledVector(L, 200);
+    // A sombra anda em passos do tamanho de um ponto dela: a borda não treme quando a pessoa caminha. A grade é presa a um lugar perto da pessoa;
+    // presa ao centro do mapa, ela escorregava a cada quadro com o giro do sol e a sombra fina tremia.
+    const s = this.sol.shadow, px = (this.raio * 2) / s.mapSize.x, z = L, x = new THREE.Vector3(0, 1, 0).cross(z).normalize(), y = new THREE.Vector3().crossVectors(z, x), p = foco, A = new THREE.Vector3(Math.round(perto.x / 8) * 8, Math.round(perto.y / 8) * 8, Math.round(perto.z / 8) * 8), rel = (e) => A.dot(e) + Math.round((p.dot(e) - A.dot(e)) / px) * px, cx = rel(x), cy = rel(y), cz = p.dot(z), T = this.sol.target.position; T.set(0, 0, 0).addScaledVector(x, cx).addScaledVector(y, cy).addScaledVector(z, cz); this.sol.position.copy(T).addScaledVector(L, 200);
     const M = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Vector3(), o = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0); this.ln.forEach((n, i) => { n.x += n.v * dt; if (n.x > 1200) n.x = -1000; M.compose(o.set(n.x, n.y, n.z), q.setFromAxisAngle(up, n.a), e.setScalar(n.e * suave(-1000, -800, n.x) * suave(1200, 1000, n.x) + 0.01)); this.nuvens.setMatrixAt(i, M); }); this.nuvens.instanceMatrix.needsUpdate = true;
   }
 }
