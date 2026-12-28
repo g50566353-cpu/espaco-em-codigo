@@ -7,11 +7,11 @@ import { alturaChao, empurrar, fundura, nivelAgua, ondaMar, piso, naPonte, rua, 
 const T = (n, nome, vmax, acel, giro, op = {}) => ({ n, nome, vmax, acel, giro, meio: 'terra', fechado: true, som: 1, ...op });
 export const TIPOS = {
   popular: T(80, 'Carro popular', 25, 9, 1.55), esportivo: T(81, 'Carro esportivo', 40, 16, 1.6, { som: 1.35 }), caminhonete: T(82, 'Caminhonete', 27, 9, 1.4, { som: 0.85 }), caminhao: T(83, 'Caminhão', 20, 5.5, 1.05, { som: 0.6 }), bombeiro: T(83, 'Caminhão dos bombeiros', 25, 8, 1.15, { som: 0.65, sirene: true, pinta: { orange: [0.82, 0.05, 0.06], white: [0.9, 0.12, 0.1] } }),
-  onibus: T(84, 'Ônibus', 20, 5.5, 1.0, { som: 0.55 }), van: T(85, 'Van', 23, 7.5, 1.3, { som: 0.8 }), moto: T(86, 'Moto', 33, 14, 1.9, { fechado: false, duas: true, som: 1.6, banco: [0, 3.05, -0.55] }), bicicleta: T(87, 'Bicicleta', 11, 5, 2.1, { fechado: false, duas: true, som: 0, banco: [0, 3.45, -0.75] }),
+  onibus: T(84, 'Ônibus', 20, 5.5, 1.0, { som: 0.55 }), van: T(85, 'Van', 23, 7.5, 1.3, { som: 0.8 }), moto: T(86, 'Moto', 33, 14, 1.9, { fechado: false, duas: true, som: 1.6, banco: [0, 3.5, 0.1], monta: [0.62, 0.1, 1.05] }), bicicleta: T(87, 'Bicicleta', 11, 5, 2.1, { fechado: false, duas: true, som: 0, banco: [0, 3.5, 0.1], monta: [0.45, 0.05, 1.05] }),
   ambulancia: T(88, 'Ambulância', 30, 10.5, 1.4, { sirene: true, som: 0.9 }), viatura: T(89, 'Viatura', 34, 12, 1.5, { sirene: true }), trator: T(90, 'Trator', 11, 5, 1.5, { som: 0.5 }),
   aviao: T(91, 'Avião', 46, 9, 0.85, { meio: 'ar', asa: true, som: 0.7 }), helicoptero: T(92, 'Helicóptero', 25, 9, 1.5, { meio: 'ar', som: 0.75 }),
-  pesca: T(93, 'Barco de pesca', 11, 4, 0.9, { meio: 'agua', fechado: false, som: 0.5, banco: [0, 2.35, -4.4], pe: true }), lancha: T(94, 'Lancha', 23, 9, 1.35, { meio: 'agua', fechado: false, som: 1.1, banco: [0, 2.2, -1.2] }), veleiro: T(95, 'Veleiro', 9, 2.6, 0.8, { meio: 'agua', fechado: false, som: 0, banco: [0, 2.2, -4.6] }),
-  cavalo: T(192, 'Cavalo', 12, 9, 2.4, { bicho: true, fechado: false, som: 0, banco: [0, 4.75, -0.7] }), elefante: T(190, 'Elefante', 6, 4, 1.5, { bicho: true, fechado: false, som: 0, banco: [0, 6.5, -1.6] }),
+  pesca: T(93, 'Barco de pesca', 11, 4, 0.9, { meio: 'agua', fechado: false, som: 0.5, banco: [0, 3.3, -7.3], pe: true }), lancha: T(94, 'Lancha', 23, 9, 1.35, { meio: 'agua', fechado: false, som: 1.1, banco: [1.3, 5.6, -0.7], monta: [0, 0, 0.9] }), veleiro: T(95, 'Veleiro', 9, 2.6, 0.8, { meio: 'agua', fechado: false, som: 0, banco: [0, 3.25, -7.6], pe: true }),
+  cavalo: T(192, 'Cavalo', 12, 9, 2.4, { bicho: true, fechado: false, som: 0, banco: [0, 4.65, 0], monta: [1.05, 0.35, 0.8] }), elefante: T(190, 'Elefante', 6, 4, 1.5, { bicho: true, fechado: false, som: 0, banco: [0, 5.8, -0.4], monta: [1.1, 0.45, 0.7] }),
 };
 export const CORES = { popular: ['red', [[0.82, 0.05, 0.06], [0.03, 0.2, 0.62], [0.9, 0.55, 0.02], [0.75, 0.78, 0.82], [0.03, 0.42, 0.2], [0.42, 0.09, 0.5]]], caminhonete: ['teal', [[0.01, 0.33, 0.35], [0.7, 0.18, 0.03], [0.1, 0.13, 0.2]]], van: ['white', [[0.94, 0.93, 0.85], [0.5, 0.72, 0.85], [0.93, 0.75, 0.4]]] };
 const Q = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1); let serie = 0;
@@ -31,7 +31,7 @@ export class Veiculo {
   solo(x, z, y = this.y) { return this.e.meio === 'agua' ? nivelAgua(x, z) : piso(x, z, y === 99 ? alturaChao(x, z) : y, 0.3); }
   get vf() { return this.vx * Math.sin(this.a) + this.vz * Math.cos(this.a); }
   some() { this.cena.remove(this.corpo.grupo); }
-  /** Lugar do banco no mundo. */
+  /** Lugar do assento (ou do convés, para quem vai de pé) no mundo. */
   banco(o) { const b = this.e.banco; this.corpo.grupo.updateMatrixWorld(true); return this.corpo.grupo.localToWorld(o.set(b[0] * U, b[1] * U, b[2] * U)); }
 
   fisica(dt) {

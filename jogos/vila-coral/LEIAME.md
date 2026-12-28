@@ -59,7 +59,7 @@ npm run montar
 bash testes/tudo.sh
 ```
 
-Precisa do Playwright com o Chromium. Um robô joga as 13 missões de verdade; os outros testes procuram coisa dentro de coisa, superfície que pisca, botão em cima de botão, e conferem teclado, toque, salvar e continuar.
+Precisa do Playwright com o Chromium. Um robô joga as 13 missões do começo ao fim (ele é levado direto até quem dá cada missão); os outros testes procuram coisa dentro de coisa, superfície que pisca, botão em cima de botão, e conferem teclado, toque, salvar e continuar.
 
 ## Limites
 

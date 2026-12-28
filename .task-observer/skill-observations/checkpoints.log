@@ -370,3 +370,6 @@
 2026-12-28 17:59 [costa-neon] session-start scan: files=42 parsed=42 principles=0
 2026-12-28 18:24 [vila-coral] session-start scan: files=42 parsed=42 principles=0
 2026-12-28 18:24 loaded task-observer — 5 open observations
+2026-12-28 18:55 loaded task-observer — 5 open observations
+2026-12-28 18:55 [vila-coral] session-start scan: files=42 parsed=42 principles=0
+2026-12-28 18:59 [vila-coral] Vila Coral open world game: logged 0043 (mixer rotations accumulate), 0044 (riders sunk into vehicles); extended 0026 (late protocol after compaction) and 0035 (one traffic run hides rare jams). User corrections: none.

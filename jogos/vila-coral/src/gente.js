@@ -18,8 +18,8 @@ export class Pessoa {
     if (this.corpo) this.cena.remove(this.corpo.grupo); this.n = n; this.alt = modelo(n).tam[1] * U; const c = (this.corpo = animado(n)); this.cena.add(c.grupo); this.mx = new THREE.AnimationMixer(c.grupo); const k = clipesDe(n);
     this.ac = { anda: this.mx.clipAction(k.Andar), corre: this.mx.clipAction(k.Correr), pula: this.mx.clipAction(semSubir(n)), senta: this.mx.clipAction(k.Sentar), acena: this.mx.clipAction(k.Acenar) };
     for (const q of Object.values(this.ac)) { q.play(); q.setEffectiveWeight(0); q.paused = false; } this.ac.senta.paused = true; this.ac.senta.time = 1.9; this.peso = { anda: 0, corre: 0, pula: 0, senta: 0, acena: 0 }; this.br = ['Braco.R', 'Braco.L', 'Tronco', 'Coxa.R', 'Coxa.L'].map((o) => c.osso(o)); this.cabeca = c.osso('Cabeca'); this.mexe = [...this.br, this.cabeca].filter(Boolean); this.base = this.mexe.map((o) => o.quaternion.clone());
-    // Altura do quadril sentado, para encostar no banco dos veículos.
-    this.quadril = 0.5 * this.alt * 0.62;
+    // Altura do assento na pose sentada, medida no modelo, para encostar no banco sem afundar.
+    this.quadril = this.alt * 0.131; this.monta = null;
   }
   acena(t = 2.4) { this.tAcena = t; }
   some() { this.cena.remove(this.corpo.grupo); }
@@ -34,8 +34,12 @@ export class Pessoa {
     this.mexe.forEach((o, i) => o.quaternion.copy(this.base[i])); this.mx.update(dt); this.mexe.forEach((o, i) => this.base[i].copy(o.quaternion)); g.position.set(this.x, this.y, this.z); g.rotation.set(0, this.a, 0);
     // Parado: respira. Nadando: corpo deitado e braçadas.
     const solto = 1 - Math.max(this.peso.anda, this.peso.corre, this.peso.pula, this.peso.senta); if (solto > 0.02 && m === 'pe') { const s = Math.sin(this.t * 1.9 + this.fase); this.br[0]?.quaternion.multiply(Q.setFromEuler(EU.set(0, 0, 0.035 * s * solto))); this.br[1]?.quaternion.multiply(Q.setFromEuler(EU.set(0, 0, -0.035 * s * solto))); this.cabeca?.quaternion.multiply(Q.setFromEuler(EU.set(0.02 * s, 0.12 * Math.sin(this.t * 0.6 + this.fase) * solto, 0))); }
+    // Montado: as pernas abrem para os lados do banco e os braços vão à frente, em vez de atravessar o veículo ou o bicho.
+    if (m === 'senta' && this.monta) { const [ab, cai, br] = this.monta, s = this.peso.senta; this.gira(this.br[3], 0, -ab * s, -cai * s); this.gira(this.br[4], 0, ab * s, cai * s); this.gira(this.br[0], -br * s, 0, 0); this.gira(this.br[1], -br * s, 0, 0); }
     this.deita = (this.deita || 0) + ((m === 'nada' ? 1 : 0) - (this.deita || 0)) * amortece(6, dt); if (this.deita > 0.01) { g.rotation.set(1.18 * this.deita, this.a, 0, 'YXZ'); const r = this.t * 5.2; this.br[0]?.quaternion.multiply(Q.setFromEuler(EU.set(-2.6 + Math.sin(r) * 1.1, 0, 0)).slerp(ID, 1 - this.deita)); this.br[1]?.quaternion.multiply(Q.setFromEuler(EU.set(-2.6 - Math.sin(r) * 1.1, 0, 0)).slerp(ID, 1 - this.deita)); this.br[3]?.quaternion.multiply(Q.setFromEuler(EU.set(Math.sin(r * 2) * 0.4 * this.deita, 0, 0))); this.br[4]?.quaternion.multiply(Q.setFromEuler(EU.set(-Math.sin(r * 2) * 0.4 * this.deita, 0, 0))); }
   }
+  /** Gira um osso em volta dos eixos do corpo (x lado, y cima, z frente), sem depender dos eixos do próprio osso. */
+  gira(o, x, y, z) { if (!o) return; P.identity(); for (let a = o.parent; a && a !== this.corpo.grupo; a = a.parent) P.premultiply(a.quaternion); Q.setFromEuler(EU.set(x, y, z, 'ZYX')); o.quaternion.premultiply(P).premultiply(Q).premultiply(P.invert()); }
   vira(alvo, dt, taxa = 9) { this.a += difAng(this.a, alvo) * amortece(taxa, dt); }
 }
-const ID = new THREE.Quaternion();
+const ID = new THREE.Quaternion(), P = new THREE.Quaternion();
