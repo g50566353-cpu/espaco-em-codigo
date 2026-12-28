@@ -88,6 +88,7 @@ m.salva = () => { try { localStorage.setItem(CHAVE, JSON.stringify({ dinheiro: m
 m.onde = guardado.onde || null;
 /** Lugar para retomar depois. Em missão, fuga, voo, mergulho ou queda vale o último lugar seguro. */
 function ondeEstou() {
+  if (m.semLugar) return null;   // progresso apagado: só volta a guardar quando a pessoa retoma o jogo
   const J = m.jogador, c = J.carro; if (!m.jogando || !m.vidaUrbana || !m.moradia) return m.onde;
   if (!['pe', 'carro'].includes(J.estado) || m.policia.estrelas || m.missoes.ativa || m.vidaUrbana.saque || J.nadando || (c ? c.noAr || c.destruido || c.vida <= 0 || (c.agua && !c.e.nautico) : !J.p.chao)) return m.onde;
   const n = (v) => +v.toFixed(2), f = c || J.p;
@@ -284,7 +285,7 @@ function mudar(e) {m.vidaUrbana.tocar=false; estado = e; m.jogando = e !== 'menu
 function telaCheia() { if (!TOQUE || document.fullscreenElement) return; try { document.documentElement.requestFullscreen?.({ navigationUI: 'hide' })?.then(() => screen.orientation?.lock?.('landscape')).catch(() => {}); } catch { /* sem permissão */ } }
 function jogar(deCasa) { telaCheia(); let a = Math.PI; if (deCasa !== true && retoma()) a = m.onde.a; else m.moradia.nascimento(); mudar('jogo'); aquece = 3; m.som.acorda(); m.som.pausa(false); m.entrada.prende(); m.camera.corta(a); tela.focus?.(); }
 function pausar() { mudar('pausa'); m.som.pausa(true); m.entrada.solta(); m.salva(); $('#continuar').focus(); }
-function continuar() { mudar('jogo'); aquece = 1; soma = conta = 0; m.som.pausa(false); m.entrada.prende(); }
+function continuar() { m.semLugar = false; mudar('jogo'); aquece = 1; soma = conta = 0; m.som.pausa(false); m.entrada.prende(); }
 let antesDoMapa = 'jogo';
 function alternaMapa() {
   if (estado === 'mapa') {
@@ -302,7 +303,7 @@ $('#jogar').onclick = () => jogar(); $('#deCasa').onclick = () => jogar(true);
 if (m.onde) { $('#jogar').textContent = 'Continuar'; $('#deCasa').hidden = false; } $('#continuar').onclick = continuar;
 for (const b of document.querySelectorAll('.trocaAparelho')) b.onclick = () => { if (estado !== 'menu') m.salva(); const u = new URL(location.href); if (!u.searchParams.has('aparelho')) return location.reload(); u.searchParams.delete('aparelho'); location.replace(u.href); };
 $('#reiniciar').onclick = () => { m.salva(); recarrega(); };
-$('#zerar').onclick = (e) => { const b = e.currentTarget; if (!b.dataset.certeza) { b.dataset.certeza = 1; b.textContent = 'Apagar tudo mesmo?'; setTimeout(() => { delete b.dataset.certeza; b.textContent = 'Apagar progresso'; }, 3000); return; } try { localStorage.removeItem(CHAVE); } catch { /* nada salvo */ } m.jogador.dinheiro = 0; m.missoes.feitas = {}; m.missoes.recordes = {}; encerrarServico(m.vidaUrbana);Object.assign(m.vidaUrbana,{consertos:0,corridas:0,etapa:0,final:'',banco:0,entregas:0,energia:0,guiando:false,saque:0,trabalho:null});m.vidaUrbana.bloqueios.fill(0);m.moradia.carregar();m.nav.pin=null;m.fitas.zera();m.onde=null;m.jogando=false;m.salva();m.jogando=true; b.textContent = 'Progresso apagado'; };
+$('#zerar').onclick = (e) => { const b = e.currentTarget; if (!b.dataset.certeza) { b.dataset.certeza = 1; b.textContent = 'Apagar tudo mesmo?'; setTimeout(() => { delete b.dataset.certeza; b.textContent = 'Apagar progresso'; }, 3000); return; } try { localStorage.removeItem(CHAVE); } catch { /* nada salvo */ } m.jogador.dinheiro = 0; m.missoes.feitas = {}; m.missoes.recordes = {}; encerrarServico(m.vidaUrbana);Object.assign(m.vidaUrbana,{consertos:0,corridas:0,etapa:0,final:'',banco:0,entregas:0,energia:0,guiando:false,saque:0,trabalho:null});m.vidaUrbana.bloqueios.fill(0);m.moradia.carregar();m.nav.pin=null;m.fitas.zera();m.onde=null;m.semLugar=true;m.salva(); b.textContent = 'Progresso apagado'; };
 if (TOQUE) { m.entrada.ligaToque($('#toque')); ligaRolagem(); $('#centro').append($('#dica'), $('#carronome'), $('#bairro')); }
 addEventListener('beforeunload', () => estado !== 'menu' && m.salva());
 // No celular a aba some sem avisar: guarda assim que o jogo sai da tela.

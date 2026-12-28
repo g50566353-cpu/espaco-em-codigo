@@ -33,6 +33,7 @@ let falhas = 0; const ve = (nome, ok, extra = '') => { if (!ok) falhas++; consol
     const c3 = await b.newContext(); let p = await c3.newPage(); await p.goto(url); await p.evaluate(() => localStorage.setItem('costa-neon', JSON.stringify({ dinheiro: 50, onde: { x: 'a', z: null, a: 1, carro: { tipo: 'nada' } }, fitas: ['x', 99, 2] }))); await p.close(); p = await abre(c3);
     r = await p.evaluate(() => { __jogo.jogar(); __jogo.passo(30); const { m } = __jogo; return { x: m.jogador.x, q: m.fitas.quantas }; }); ve('salvo estragado não quebra', Number.isFinite(r.x) && r.q === 1, r);
     r = await p.evaluate(() => { const { m, passo } = __jogo; m.salva(); document.querySelector('#zerar').click(); document.querySelector('#zerar').click(); const g = JSON.parse(localStorage.getItem('costa-neon')); return { onde: g.onde, fitas: g.fitas, jogando: m.jogando }; }); ve('apagar progresso limpa lugar e fitas', !r.onde && r.fitas.length === 0, r);
+    await p.evaluate(() => { __jogo.pausar(); document.querySelector('#reiniciar').click(); }); await p.waitForTimeout(1500); await p.waitForFunction(() => window.__jogo); r = await p.evaluate(() => [document.querySelector('#jogar').textContent, document.querySelector('#deCasa').hidden]); ve('depois de apagar, o menu começa do zero', r[0] === 'Jogar' && r[1], r);
   }
   if (parte === 'fitas') {
     const p = await abre(ctx);
