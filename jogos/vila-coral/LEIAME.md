@@ -15,6 +15,21 @@ Jogo 3D de mundo aberto no navegador, feito com os modelos 3D da Vila Coral. Sem
 - 31 personagens: quem conversa com você entra na mochila, e aí dá para jogar com essa pessoa.
 - 19 tipos de veículos e montarias: carros, caminhões, ônibus, moto, bicicleta, trator, barcos, helicóptero, avião, cavalo e elefante.
 - Trânsito, moradores nas calçadas, dia e noite.
+- Calçada em todas as ruas e estradas, e 480 vagas de estacionamento na cidade.
+- 22 lojas para entrar, de 7 tipos: mercado, restaurante, roupas, móveis, eletrônicos, bichos e carros.
+- 12 casas à venda, de 200 a 1600 moedas. Na sua casa dá para dormir, trocar de roupa e usar os móveis comprados; cada casa rende aluguel por dia.
+
+## Compras
+
+| Onde | O que muda no jogo |
+|---|---|
+| Mercado Coral, Restaurante | comida dá energia: correr mais e pular mais alto por um tempo |
+| Moda Coral | roupas para o personagem de camisa azul |
+| Casa Bonita, Vila Eletro | móveis e aparelhos aparecem em todas as suas casas |
+| Amigo Pet | o bicho adotado anda com você |
+| Auto Coral | carros para a garagem, pintura e motor turbo |
+
+As lojas e as casas aparecem no mapa como casinhas coloridas: amarelo é casa à venda, verde é casa sua. Durante uma missão as portas ficam fechadas.
 
 ## Comandos no computador
 
@@ -25,7 +40,7 @@ Jogo 3D de mundo aberto no navegador, feito com os modelos 3D da Vila Coral. Sem
 | Shift | correr, turbo |
 | Espaço | pular, frear, subir (no ar) |
 | X | descer (no ar) |
-| E | falar, entrar, sair, fazer carinho |
+| E | falar, entrar, sair, comprar, fazer carinho |
 | G, H | acenar, buzina |
 | M, C, Esc | mapa, mochila, pausa |
 
@@ -49,6 +64,7 @@ npm run montar
 | `src/cenario.js` | chão, ruas, mar, céu e as cópias dos modelos |
 | `src/jogador.js`, `src/frota.js`, `src/camera.js` | jogador, veículos e câmera |
 | `src/vida.js`, `src/gente.js` | trânsito, moradores e bichos |
+| `src/comercio.js`, `src/interiores.js` | lojas, preços, casas à venda, placas e o lado de dentro |
 | `src/missoes.js` | as 13 missões |
 | `src/tela.js`, `src/som.js`, `src/entrada.js` | interface, som e comandos |
 | `ferramentas/converter.mjs` | transforma os GLB de `estudio/espaco/projetos/vila_coral_3d/Modelos` em `dados/modelos.bin` |
@@ -59,7 +75,7 @@ npm run montar
 bash testes/tudo.sh
 ```
 
-Precisa do Playwright com o Chromium. Um robô joga as 13 missões do começo ao fim (ele é levado direto até quem dá cada missão); os outros testes procuram coisa dentro de coisa, superfície que pisca, botão em cima de botão, e conferem teclado, toque, salvar e continuar.
+Precisa do Playwright com o Chromium. Um robô joga as 13 missões do começo ao fim (ele é levado direto até quem dá cada missão); outro compra tudo em todas as lojas e casas; os demais procuram coisa dentro de coisa, superfície que pisca, botão em cima de botão, e conferem teclado, toque, salvar e continuar.
 
 ## Publicado no GitHub Pages
 

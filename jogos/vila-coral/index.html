@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Vila Coral · A ilha aberta</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2329b6d8'/%3E%3Cpath d='M16 5l3.2 7 7.6.8-5.7 5.1 1.6 7.5L16 21.6l-6.7 3.8 1.6-7.5-5.7-5.1 7.6-.8z' fill='%23ffd23c'/%3E%3C/svg%3E">
-<meta name="claude:search" content="Vila Coral é um jogo 3D de mundo aberto numa ilha colorida, feito com os modelos 3D da Vila Coral. A pessoa anda, corre, nada, dirige carros, moto e ônibus, pilota lancha, helicóptero e avião, ajuda os moradores em 13 missões, junta estrelas e faz um álbum de 30 bichos. Sem violência, com teclado e mouse ou botões na tela.">
+<meta name="claude:search" content="Vila Coral é um jogo 3D de mundo aberto numa ilha colorida, feito com os modelos 3D da Vila Coral. A pessoa anda, corre, nada, compra casas, móveis, roupas e comida nas lojas, adota um bicho, dirige carros, moto e ônibus, pilota lancha, helicóptero e avião, ajuda os moradores em 13 missões, junta estrelas e faz um álbum de 30 bichos. Sem violência, com teclado e mouse ou botões na tela.">
 <link rel="stylesheet" href="estilo.css">
 <script type="importmap">{ "imports": { "three": "./lib/three.module.min.js", "fflate": "./lib/fflate.module.js", "jogo/": "./src/" } }</script>
 </head>
@@ -16,6 +16,7 @@
   <div id="canto"><canvas id="mini" width="300" height="300" aria-hidden="true"></canvas><div id="hora"></div></div>
   <div id="faixa"><div id="missao" class="cartao" hidden><b></b><span></span></div><div id="tempo" class="cartao" hidden></div></div>
   <div id="topo">
+    <div id="energia" class="ficha" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 1.5L4 13.6h6.4L9 22.5l10.6-13h-6.8z" fill="#ff7a3c" stroke="#b8430f" stroke-width="1.4" stroke-linejoin="round"/></svg><b></b></div>
     <div id="moedas" class="ficha"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffc52e"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#d98a00" stroke-width="2"/></svg><b>0</b></div>
     <div id="estrelas" class="ficha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.5l-6.3 3.6 1.5-7.1L1.8 9.2 9 8.4z" fill="#ffc52e" stroke="#d98a00" stroke-width="1.4"/></svg><b>0</b></div>
     <div id="atalhos"><button id="bMapa">Mapa<kbd>M</kbd></button><button id="bMochila">Mochila<kbd>C</kbd></button><button id="bPausa" aria-label="Pausa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14M17 5v14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button></div>
@@ -54,7 +55,7 @@
   <p id="resumo"></p>
   <button id="jogar" class="grande">Jogar</button>
   <button id="trocaAparelho" class="calmo">Trocar aparelho</button>
-  <dl class="so-teclado"><dt>W A S D</dt><dd>andar e dirigir</dd><dt>Mouse</dt><dd>olhar em volta</dd><dt>Shift</dt><dd>correr, turbo</dd><dt>Espaço</dt><dd>pular, frear, subir</dd><dt>E</dt><dd>falar, entrar, fazer carinho</dd><dt>X</dt><dd>descer no ar</dd><dt>G</dt><dd>acenar</dd><dt>H</dt><dd>buzina</dd></dl>
+  <dl class="so-teclado"><dt>W A S D</dt><dd>andar e dirigir</dd><dt>Mouse</dt><dd>olhar em volta</dd><dt>Shift</dt><dd>correr, turbo</dd><dt>Espaço</dt><dd>pular, frear, subir</dd><dt>E</dt><dd>falar, entrar, comprar</dd><dt>X</dt><dd>descer no ar</dd><dt>G</dt><dd>acenar</dd><dt>H</dt><dd>buzina</dd></dl>
   <p class="so-toque">Jogue com o aparelho deitado. Alavanca à esquerda para andar, arraste a tela para olhar, botões à direita.</p>
 </main>
 
@@ -75,7 +76,7 @@
 </section>
 
 <section id="mochila" class="folha" hidden role="dialog" aria-label="Mochila">
-  <header><div id="abas" role="tablist"><button role="tab" data-aba="gente">Personagens</button><button role="tab" data-aba="bichos">Bichos</button><button role="tab" data-aba="garagem">Garagem</button></div><button class="fecha">Voltar</button></header>
+  <header><div id="abas" role="tablist"><button role="tab" data-aba="gente">Personagens</button><button role="tab" data-aba="bichos">Bichos</button><button role="tab" data-aba="garagem">Garagem</button><button role="tab" data-aba="casas">Casas</button><button role="tab" data-aba="roupas">Roupas</button></div><button class="fecha">Voltar</button></header>
   <p id="dicaAba"></p><div id="cartoes"></div>
 </section>
 

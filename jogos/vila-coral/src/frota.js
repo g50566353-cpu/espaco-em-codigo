@@ -13,7 +13,7 @@ export const TIPOS = {
   pesca: T(93, 'Barco de pesca', 11, 4, 0.9, { meio: 'agua', fechado: false, som: 0.5, banco: [0, 3.3, -7.3], pe: true }), lancha: T(94, 'Lancha', 23, 9, 1.35, { meio: 'agua', fechado: false, som: 1.1, banco: [1.3, 5.6, -0.7], monta: [0, 0, 0.9] }), veleiro: T(95, 'Veleiro', 9, 2.6, 0.8, { meio: 'agua', fechado: false, som: 0, banco: [0, 3.25, -7.6], pe: true }),
   cavalo: T(192, 'Cavalo', 12, 9, 2.4, { bicho: true, fechado: false, som: 0, banco: [0, 4.65, 0], monta: [1.05, 0.35, 0.8] }), elefante: T(190, 'Elefante', 6, 4, 1.5, { bicho: true, fechado: false, som: 0, banco: [0, 5.8, -0.4], monta: [1.1, 0.45, 0.7] }),
 };
-export const CORES = { popular: ['red', [[0.82, 0.05, 0.06], [0.03, 0.2, 0.62], [0.9, 0.55, 0.02], [0.75, 0.78, 0.82], [0.03, 0.42, 0.2], [0.42, 0.09, 0.5]]], caminhonete: ['teal', [[0.01, 0.33, 0.35], [0.7, 0.18, 0.03], [0.1, 0.13, 0.2]]], van: ['white', [[0.94, 0.93, 0.85], [0.5, 0.72, 0.85], [0.93, 0.75, 0.4]]] };
+export const CORES = { popular: ['red', [[0.82, 0.05, 0.06], [0.03, 0.2, 0.62], [0.9, 0.55, 0.02], [0.75, 0.78, 0.82], [0.03, 0.42, 0.2], [0.42, 0.09, 0.5]]], esportivo: ['sun', [[1, 0.72, 0.07], [0.82, 0.05, 0.06], [0.03, 0.2, 0.62]]], caminhonete: ['teal', [[0.01, 0.33, 0.35], [0.7, 0.18, 0.03], [0.1, 0.13, 0.2]]], van: ['white', [[0.94, 0.93, 0.85], [0.5, 0.72, 0.85], [0.93, 0.75, 0.4]]] };
 const Q = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1); let serie = 0;
 
 export class Veiculo {

@@ -10,12 +10,15 @@ const pulo = new Map();
 const semSubir = (n) => { let c = pulo.get(n); if (!c) { const o = clipesDe(n).Pular; c = new THREE.AnimationClip('Pular2', o.duration, o.tracks.filter((t) => !t.name.endsWith('.position'))); pulo.set(n, c); } return c; };
 const Q = new THREE.Quaternion(), EU = new THREE.Euler();
 
+/** Cores da roupa escolhida para o personagem de camisa azul; null deixa a original. */
+export const GUARDA = { troca: null };
+
 export class Pessoa {
   constructor(cena, n, x, y, z, a = 0) {
     this.n = n; this.cena = cena; this.x = x; this.y = y; this.z = z; this.a = a; this.vel = 0; this.modo = 'pe'; this.alt = modelo(n).tam[1] * U; this.fase = Math.random() * 9; this.visivel = true; this.t = Math.random() * 10; this.veste(n);
   }
   veste(n) {
-    if (this.corpo) this.cena.remove(this.corpo.grupo); this.n = n; this.alt = modelo(n).tam[1] * U; const c = (this.corpo = animado(n)); this.cena.add(c.grupo); this.mx = new THREE.AnimationMixer(c.grupo); const k = clipesDe(n);
+    if (this.corpo) this.cena.remove(this.corpo.grupo); this.n = n; this.alt = modelo(n).tam[1] * U; const c = (this.corpo = animado(n, n === 1 ? GUARDA.troca : null)); this.cena.add(c.grupo); this.mx = new THREE.AnimationMixer(c.grupo); const k = clipesDe(n);
     this.ac = { anda: this.mx.clipAction(k.Andar), corre: this.mx.clipAction(k.Correr), pula: this.mx.clipAction(semSubir(n)), senta: this.mx.clipAction(k.Sentar), acena: this.mx.clipAction(k.Acenar) };
     for (const q of Object.values(this.ac)) { q.play(); q.setEffectiveWeight(0); q.paused = false; } this.ac.senta.paused = true; this.ac.senta.time = 1.9; this.peso = { anda: 0, corre: 0, pula: 0, senta: 0, acena: 0 }; this.br = ['Braco.R', 'Braco.L', 'Tronco', 'Coxa.R', 'Coxa.L'].map((o) => c.osso(o)); this.cabeca = c.osso('Cabeca'); this.mexe = [...this.br, this.cabeca].filter(Boolean); this.base = this.mexe.map((o) => o.quaternion.clone());
     // Altura do assento na pose sentada, medida no modelo, para encostar no banco sem afundar.

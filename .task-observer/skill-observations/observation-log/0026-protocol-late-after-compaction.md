@@ -25,6 +25,7 @@ use_evidence:
   - 2026-12-25 used — recurred twice in one day on the open-world game sea update, several patches, tests and screenshots came before the scan
   - 2026-12-27 used — recurred on the long solar video after two compactions, script, renders and a commit came before the scan
   - 2026-12-27 used — again on the long solar video, four transcript page reads came before the scan
+  - 2026-12-28 used — third time that day on the open-world game, street edits and four test batches came before the scan, although the summary listed the protocol first
 escalated:
 ---
 
