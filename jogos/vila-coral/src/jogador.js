@@ -6,18 +6,23 @@ import { alturaChao, empurrar, fundura, nivelAgua, ondaMar, piso, raio, rua, NOS
 import { amortece, dist, limitar } from 'jogo/base.js';
 
 const V = new THREE.Vector3();
+/** Melhor lugar em volta do veículo para alguém ficar de pé. `extra` soma pontos ruins para cada candidato. */
+export function aoLado(c, extra = () => 0) {
+  const S = Math.sin(c.a), C = Math.cos(c.a), w = c.W / 2 + 0.55, l = c.L / 2 + 0.6, op = [[C * w, -S * w], [-C * w, S * w], [-S * l, -C * l], [S * l, C * l]]; let bom = null, nota = 1e9;
+  op.forEach(([dx, dz], i) => { for (const k of [1, 1.5]) { const q = { x: c.x + dx * k, z: c.z + dz * k }, y = Math.max(piso(q.x, q.z, c.y + 1.2), nivelAgua(q.x, q.z) - 0.9), o = { ...q }; empurrar(o, 0.32, y, y + 1.6); const n = Math.hypot(o.x - q.x, o.z - q.z) * 6 + Math.abs(y - c.y) + (fundura(q.x, q.z) > 0.8 ? 3 : 0) + (k > 1 ? 0.5 : 0) + (raio(c.x, c.y + 1, c.z, o.x, y + 1, o.z) < 0.9 && c.e.meio !== 'agua' ? 4 : 0) + extra(i, o, y); if (n < nota) { nota = n; bom = { ...o, y }; } } });
+  return bom;
+}
 export class Jogador {
   constructor(m, x, z, a, n = 1) { this.m = m; this.p = new Pessoa(m.cena, n, x, alturaChao(x, z), z, a); this.p.vx = this.p.vz = this.p.vy = 0; this.carro = null; this.moedas = 0; this.preso = 0; this.solo = 0; this.pulou = 9; }
   get x() { return (this.carro || this.p).x; } get z() { return (this.carro || this.p).z; } get y() { return (this.carro || this.p).y; }
   veiculoPerto() { let m = null, md = 2.7; if (this.carro) return null; for (const c of this.m.frota.lista) { if (c.reservado || c.dono === 'npc' && c.v > 7 || Math.abs(c.y - this.p.y) > 2.6) continue; const d = distVeiculo(c, this.p.x, this.p.z) - (c.e.meio === 'agua' ? 1.4 : 0); if (d < md) { md = d; m = c; } } return m; }
   entra(c) {
-    if (this.carro) return; if (c.trilho) this.m.transito?.solta(c); this.carro = c; c.dono = this; c.fixo = false; c.susto = 0; this.p.vel = 0; this.p.modo = 'senta'; this.m.eventos.emite('entrou', c);
+    if (this.carro) return; if (c.trilho) this.m.transito.empresta(c, this.p); this.carro = c; c.dono = this; c.fixo = false; c.susto = 0; this.p.vel = 0; this.p.modo = 'senta'; this.m.eventos.emite('entrou', c);
   }
   /** Sai pelo lado livre; em barco, para o píer ou para a água. Devolve false se não dá para sair ali. */
   sai(forca = false) {
     const c = this.carro; if (!c) return false; if (!forca && c.e.meio === 'ar' && c.y - Math.max(c.solo(c.x, c.z), nivelAgua(c.x, c.z)) > 1.2) { this.m.avisa('Pouse antes de sair: segure Descer.'); return false; } if (!forca && c.e.meio !== 'agua' && Math.hypot(c.vx, c.vz) > 9) { this.m.avisa('Freie antes de sair.'); return false; }
-    const S = Math.sin(c.a), C = Math.cos(c.a), w = c.W / 2 + 0.55, l = c.L / 2 + 0.6, op = [[C * w, -S * w], [-C * w, S * w], [-S * l, -C * l], [S * l, C * l]]; let bom = null, nota = 1e9;
-    for (const [dx, dz] of op) for (const k of [1, 1.5]) { const q = { x: c.x + dx * k, z: c.z + dz * k }, y = Math.max(piso(q.x, q.z, c.y + 1.2), nivelAgua(q.x, q.z) - 0.9), o = { ...q }; empurrar(o, 0.32, y, y + 1.6); const n = Math.hypot(o.x - q.x, o.z - q.z) * 6 + Math.abs(y - c.y) + (fundura(q.x, q.z) > 0.8 ? 3 : 0) + (k > 1 ? 0.5 : 0) + (raio(c.x, c.y + 1, c.z, o.x, y + 1, o.z) < 0.9 && c.e.meio !== 'agua' ? 4 : 0); if (n < nota) { nota = n; bom = { ...o, y }; } }
+    const bom = aoLado(c);
     const p = this.p; this.carro = null; c.dono = null; c.ctl.acel = c.ctl.dir = c.ctl.sobe = 0; c.ctl.freio = c.ctl.turbo = false; p.x = bom.x; p.z = bom.z; p.y = bom.y; p.vx = p.vz = p.vy = 0; p.a = c.a; p.modo = 'pe'; p.visivel = true; this.m.eventos.emite('saiu', c); return true;
   }
   passo(e, dt) { if (this.carro) this.dirige(e, dt); else this.caminha(e, dt); }

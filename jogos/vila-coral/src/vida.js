@@ -2,8 +2,9 @@
 import * as THREE from 'three';
 import { animado, clipesDe, modelo, U } from 'jogo/modelos.js';
 import { Pessoa, nomeDe } from 'jogo/gente.js';
-import { CORES } from 'jogo/frota.js';
-import { NOS, ARESTAS, XS, ZS, FAIXA_PE, SOLO, GUIA, LAGO, alturaChao, empurrar, fundura, nivelAgua, raio, dentro } from 'jogo/mapa.js';
+import { CORES, distVeiculo } from 'jogo/frota.js';
+import { aoLado } from 'jogo/jogador.js';
+import { NOS, ARESTAS, XS, ZS, FAIXA_PE, PASSEIO, SOLO, GUIA, LAGO, alturaChao, empurrar, fundura, nivelAgua, raio, rua, dentro } from 'jogo/mapa.js';
 import { acaso, amortece, difAng, dist, limitar, sorteia } from 'jogo/base.js';
 
 const entre = new Map(); ARESTAS.forEach((e) => { entre.set(e.a + ',' + e.b, e); entre.set(e.b + ',' + e.a, e); });
@@ -22,6 +23,8 @@ export class Transito {
     } return null;
   }
   solta(c) { for (const [k, v] of this.trava) if (v.c === c) this.trava.delete(k); c.trilho = null; c.dono = null; c.vx = Math.sin(c.a) * c.v; c.vz = Math.cos(c.a) * c.v; c.emprestado = true; if (c.piloto) { c.piloto.some(); c.piloto = null; } }
+  /** Alguém pega o veículo emprestado: ele para, e quem dirigia desce do lado oposto ao de quem chegou. */
+  empresta(c, quem) { const n = c.piloto?.n; c.v = 0; this.solta(c); this.m.gente?.desce(c, quem, n); }
   tira(c) { this.solta(c); this.m.frota.tira(c); }
   conduz(c, dt) {
     const m = this.m, r = c.trilho; if (c.susto > 0) { c.susto -= dt; c.v *= Math.exp(-4 * dt); c.x += c.vx * dt; c.z += c.vz * dt; c.vx *= Math.exp(-3 * dt); c.vz *= Math.exp(-3 * dt); this.chao(c, dt); return; }
@@ -60,7 +63,15 @@ export class Gente {
   constructor(m, total) { this.m = m; this.lista = []; this.total = total; this.sorte = [3, 4, 5, 8, 9, 10, 11, 12, 13, 18, 19, 20, 21, 22, 23, 24, 25, 30, 31, 7]; this.t = 0; }
   livre(n) { return !this.lista.some((o) => o.p.n === n) && this.m.jogador.p.n !== n && !this.m.fixos?.lista.some((o) => o.p.n === n); }
   nasce() { const J = this.m.jogador, l = this.sorte.filter((n) => this.livre(n)); if (!l.length) return; for (let k = 0; k < 12; k++) { const i = Math.floor(acaso(0, 5)), j = Math.floor(acaso(0, 4)), q = Math.floor(acaso(0, 4)), A = canto(i, j, q), B = canto(i, j, (q + 1) % 4), t = Math.random(), x = A.x + (B.x - A.x) * t, z = A.z + (B.z - A.z) * t, d = dist(x - J.x, z - J.z); if (d < 28 || d > 105 || (d < 80 && this.m.visivel(x, 3.4, z))) continue; const p = new Pessoa(this.m.cena, sorteia(l), x, SOLO + GUIA, z); this.lista.push({ p, i, j, q: (q + 1) % 4, s: 1, v: acaso(1.1, 1.7), para: 0, foge: 0, preso: 0, raio: 0.32, get x() { return p.x; }, get z() { return p.z; }, get y() { return p.y; } }); return; } }
-  alvo(o) { return canto(o.i, o.j, o.q); }
+  alvo(o) { return o.rumo || canto(o.i, o.j, o.q); }
+  /** Quem dirigia desce, acena e vai para a calçada: na cidade segue passeando; na estrada, espera na beira. */
+  desce(c, quem, n) {
+    const C = Math.cos(c.a), S = Math.sin(c.a), lado = (quem.x - c.x) * C - (quem.z - c.z) * S >= 0 ? 0 : 1, v = aoLado(c, (i, q, y) => (i === lado ? 3 : i > 1 ? 1.5 : 0) + (dist(q.x - quem.x, q.z - quem.z) < 0.9 ? 6 : 0) + (this.m.frota.lista.some((o) => o !== c && Math.abs(o.y - y) < 2 && distVeiculo(o, q.x, q.z) < 0.4) ? 6 : 0) + (this.lista.some((o) => dist(o.x - q.x, o.z - q.z) < 0.7) ? 3 : 0));
+    const l = this.sorte.filter((k) => this.livre(k)), p = new Pessoa(this.m.cena, n || sorteia(l.length ? l : this.sorte), v.x, v.y, v.z, c.a), r = rua(v.x, v.z), o = { p, i: 0, j: 0, q: 0, v: acaso(1.4, 1.8), para: 0, foge: 0, preso: 0, raio: 0.32, fala: 2.2, desceu: true, get x() { return p.x; }, get z() { return p.z; }, get y() { return p.y; } };
+    if (r) { const A = NOS[r.e.a], B = NOS[r.e.b], ux = (B.x - A.x) / r.e.L, uz = (B.z - A.z) / r.e.L, t = (v.x - A.x) * ux + (v.z - A.z) * uz, s = -(v.x - A.x) * uz + (v.z - A.z) * ux >= 0 ? 1 : -1, cid = A.cidade && B.cidade, k = s * (cid ? BEIRA : (4 + PASSEIO) / 2); o.rumo = { x: A.x + ux * t - uz * k, z: A.z + uz * t + ux * k }; o.fica = !cid; }
+    let m = 1e9; const R = o.rumo || p; for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) for (let q = 0; q < 4; q++) { const k = canto(i, j, q), d = dist(k.x - R.x, k.z - R.z); if (d < m) { m = d; Object.assign(o, { i, j, q }); } }
+    p.a = Math.atan2(quem.x - p.x, quem.z - p.z); p.acena(1.8); this.lista.push(o); return o;
+  }
   segue(o) { const op = [[o.i, o.j, (o.q + 1) % 4], [o.i, o.j, (o.q + 3) % 4]], [dx, dz] = [[-1, -1], [1, -1], [1, 1], [-1, 1]][o.q], sx = [1, 0, 3, 2], sz = [3, 2, 1, 0]; if (o.i + dx >= 0 && o.i + dx < 5) op.push([o.i + dx, o.j, sx[o.q]]); if (o.j + dz >= 0 && o.j + dz < 4) op.push([o.i, o.j + dz, sz[o.q]]); const bons = op.filter((q) => q.join() !== o.veio); o.veio = [o.i, o.j, o.q].join(); [o.i, o.j, o.q] = sorteia(bons.length ? bons : op); }
   passo(dt) {
     const J = this.m.jogador, cam = this.m.cam.position; for (const o of [...this.lista]) {
@@ -68,12 +79,12 @@ export class Gente {
       // Carro vindo: corre para o lado. Ninguém é atropelado nesta ilha.
       for (const c of this.m.frota.lista) { const vel = Math.hypot(c.vx, c.vz); if (vel < 2.5 || c.trilho || Math.abs(c.y - p.y) > 2.5) continue; const dx = p.x - c.x, dz = p.z - c.z, f = (dx * c.vx + dz * c.vz) / vel, l = (-dx * c.vz + dz * c.vx) / vel; if (f > -2 && f < 5 + vel * 0.75 && Math.abs(l) < c.W / 2 + 1.5) { if (o.foge <= 0) { this.m.fx.solta('susto', p.x, p.y + p.alt + 0.4, p.z, { tam: 0.7, vy: 0.6, esp: 0.05, vida: 0.8 }); this.m.som?.susto(p.x, p.z); } o.foge = 0.9; const s = l >= 0 ? 1 : -1; o.fa = Math.atan2(-c.vz * s, c.vx * s); } }
       if (o.foge > 0) { o.foge -= dt; p.vira(o.fa, dt, 16); v = 6.2; } else if (o.fala > 0) { o.fala -= dt; p.vira(Math.atan2(J.x - p.x, J.z - p.z), dt, 8); } else if (o.para > 0) o.para -= dt;
-      else { const q = this.alvo(o), dx = q.x - p.x, dz = q.z - p.z, l = dist(dx, dz); if (l < 0.7) { this.segue(o); if (Math.random() < 0.18) o.para = acaso(1.5, 5); } else { const naRua = Math.abs(p.y - SOLO) < 0.07; let espera = false; if (!naRua && l > 7) { const f = 1 / l, x = p.x + dx * f * 3, z = p.z + dz * f * 3; if (Math.abs(alturaChao(x, z) - SOLO) < 0.01) espera = this.m.frota.lista.some((c) => Math.hypot(c.vx, c.vz) > 1.5 && dist(c.x - x, c.z - z) < 15); } if (!espera) { p.vira(Math.atan2(dx, dz), dt, 6); v = naRua ? 2.6 : o.v; } } }
+      else { const q = this.alvo(o), dx = q.x - p.x, dz = q.z - p.z, l = dist(dx, dz); if (l < 0.7 && o.rumo) { if (o.fica) o.para = 1e9; else o.rumo = null; } else if (l < 0.7) { this.segue(o); if (Math.random() < 0.18) o.para = acaso(1.5, 5); } else { const naRua = Math.abs(p.y - SOLO) < 0.07; let espera = false; if (!naRua && l > 7) { const f = 1 / l, x = p.x + dx * f * 3, z = p.z + dz * f * 3; if (Math.abs(alturaChao(x, z) - SOLO) < 0.01) espera = this.m.frota.lista.some((c) => Math.hypot(c.vx, c.vz) > 1.5 && dist(c.x - x, c.z - z) < 15); } if (!espera) { p.vira(Math.atan2(dx, dz), dt, 6); v = naRua ? 2.6 : o.v; } } }
       p.vel += (v - p.vel) * amortece(8, dt); const x0 = p.x, z0 = p.z; p.x += Math.sin(p.a) * p.vel * dt; p.z += Math.cos(p.a) * p.vel * dt; { const b = empurrar(p, 0.3, p.y, p.y + 1.6); if (b && v > 0) { const lx = Math.cos(p.a), lz = -Math.sin(p.a); p.x += lx * dt * 0.8; p.z += lz * dt * 0.8; } for (const c of this.m.frota.lista) for (const k of c.pontos) { const cx = c.x + Math.sin(c.a) * k, cz = c.z + Math.cos(c.a) * k, e = dist(p.x - cx, p.z - cz), r = c.rc + 0.28; if (e < r && Math.abs(c.y - p.y) < 1.5) { p.x = cx + ((p.x - cx) / e) * r; p.z = cz + ((p.z - cz) / e) * r; } } }
       // Quem se cruza dá passagem: cada um desvia um pouco para o próprio lado.
       for (const w of [...this.lista, ...(this.m.fixos?.lista || [])]) { if (w === o) continue; const dx = p.x - w.x, dz = p.z - w.z, e = dist(dx, dz); if (e > 1.1 || Math.abs(w.y - p.y) > 1.5) continue; const nx = e > 0.01 ? dx / e : Math.cos(p.a), nz = e > 0.01 ? dz / e : -Math.sin(p.a); if (e < 0.68) { p.x += nx * (0.68 - e) * 0.6; p.z += nz * (0.68 - e) * 0.6; } p.x += -Math.cos(p.a) * dt * 0.7; p.z += Math.sin(p.a) * dt * 0.7; }
       empurrar(p, 0.3, p.y, p.y + 1.6);
-      if (v > 0 && dist(p.x - x0, p.z - z0) < v * dt * 0.25) o.preso += dt; else o.preso = Math.max(0, o.preso - dt); if (o.preso > 1.2) { o.preso = 0; this.segue(o); }
+      if (v > 0 && dist(p.x - x0, p.z - z0) < v * dt * 0.25) o.preso += dt; else o.preso = Math.max(0, o.preso - dt); if (o.preso > 1.2) { o.preso = 0; if (o.fica) o.para = 1e9; else if (o.rumo) o.rumo = null; else this.segue(o); }
       p.y += (alturaChao(p.x, p.z) - p.y) * amortece(16, dt); const dc = Math.hypot(p.x - cam.x, p.z - cam.z); p.visivel = dc < 120; o.pula = (o.pula || 0) + dt; if (dc < 45 || o.pula > 0.05) { p.passo(o.pula, dc < 16 * this.m.fino ? 0 : dc < 42 ? 1 : 2); o.pula = 0; }
     }
     this.t -= dt; if (this.t <= 0) { this.t = 0.35; if (this.lista.length < this.total && dist(J.x, J.z - 140) < 260) this.nasce(); }

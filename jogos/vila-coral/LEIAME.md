@@ -65,7 +65,7 @@ npm run montar
 | `src/mapa.js`, `src/povoa.js` | relevo, ruas e o que existe em cada lugar |
 | `src/cenario.js` | chão, ruas, mar, céu e as cópias dos modelos |
 | `src/jogador.js`, `src/frota.js`, `src/camera.js` | jogador, veículos e câmera |
-| `src/vida.js`, `src/gente.js` | trânsito, moradores e bichos |
+| `src/vida.js`, `src/gente.js` | trânsito, moradores e bichos; quem dirigia desce quando o veículo é emprestado (`testes/emprestimo.cjs` confere) |
 | `src/comercio.js`, `src/interiores.js` | lojas, preços, casas à venda, placas e o lado de dentro |
 | `src/missoes.js` | as 13 missões |
 | `src/tela.js`, `src/som.js`, `src/entrada.js` | interface, som e comandos |
