@@ -22,11 +22,11 @@ export class Jogador {
   }
   passo(e, dt) { if (this.carro) this.dirige(e, dt); else this.caminha(e, dt); }
   dirige(e, dt) {
-    const c = this.carro, k = c.ctl; k.acel = e.y; k.dir = e.x; k.turbo = e.corre && !c.e.bicho; k.sobe = 0; k.freio = false; if (c.e.meio === 'ar') k.sobe = (e.freioMao ? 1 : 0) - (e.mergulha ? 1 : 0); else k.freio = e.freioMao; if (e.entra) this.sai();
+    const c = this.carro, k = c.ctl; k.acel = e.y; k.dir = e.x; k.turbo = e.corre && !c.e.bicho; k.sobe = 0; k.freio = false; if (c.e.meio === 'ar') k.sobe = (e.freioMao ? 1 : 0) - (e.mergulha ? 1 : 0); else k.freio = e.freioMao; if (e.entra && this.sai()) return;   // já saiu: o que vem abaixo é só para quem continua dentro
     const p = this.p; p.visivel = !c.e.fechado; if (this.carro && !c.e.fechado) { c.banco(V); p.monta = c.e.monta || null; p.modo = c.e.pe ? 'pe' : 'senta'; p.vel = 0; p.x = V.x; p.y = V.y - (c.e.pe ? 0 : p.quadril); p.z = V.z; p.a = c.a; } else { p.x = c.x; p.y = c.y; p.z = c.z; }
   }
   caminha(e, dt) {
-    const p = this.p, A = this.m.camera.a, f = Math.hypot(e.x, e.y), agua = fundura(p.x, p.z), nv = nivelAgua(p.x, p.z), nada = agua > p.alt * 0.62 && p.y < nv + ondaMar(p.x, p.z, this.m.tempo) - p.alt * 0.05; let vm = nada ? (e.corre ? 3.6 : 2.4) : e.corre ? 7.6 : 4.1; if (!nada && agua > 0.35 && p.y < nv) vm *= 0.55; if (this.m.toque && f < 0.55) vm *= 0.5;
+    const p = this.p, A = this.m.camera.a; p.visivel = true; const f = Math.hypot(e.x, e.y), agua = fundura(p.x, p.z), nv = nivelAgua(p.x, p.z), nada = agua > p.alt * 0.62 && p.y < nv + ondaMar(p.x, p.z, this.m.tempo) - p.alt * 0.05; let vm = nada ? (e.corre ? 3.6 : 2.4) : e.corre ? 7.6 : 4.1; if (!nada && agua > 0.35 && p.y < nv) vm *= 0.55; if (this.m.toque && f < 0.55) vm *= 0.5;
     // A direção é relativa à câmera; o corpo gira para onde anda.
     const s = Math.sin(A), q = Math.cos(A), dx = f > 0.08 ? (s * e.y - q * e.x) / Math.max(1, f) : 0, dz = f > 0.08 ? (q * e.y + s * e.x) / Math.max(1, f) : 0, k = amortece(this.solo > 0.12 ? 2.6 : f > 0.08 ? 11 : 14, dt); p.vx += (dx * vm - p.vx) * k; p.vz += (dz * vm - p.vz) * k; if (f > 0.08) p.vira(Math.atan2(dx, dz), dt, 11);
     p.x += p.vx * dt; p.z += p.vz * dt; const x0 = p.x, z0 = p.z; empurrar(p, 0.32, p.y, p.y + p.alt); for (const c of this.m.frota.lista) { if (Math.abs(c.x - p.x) > 7 || Math.abs(c.z - p.z) > 7 || p.y > c.y + c.H * 0.8 || p.y + p.alt < c.y) continue; const r = c.rc + 0.3; for (const o of c.pontos) { const cx = c.x + Math.sin(c.a) * o, cz = c.z + Math.cos(c.a) * o, d = dist(p.x - cx, p.z - cz); if (d < r) { p.x = cx + ((p.x - cx) / d) * r; p.z = cz + ((p.z - cz) / d) * r; } } } void x0; void z0;

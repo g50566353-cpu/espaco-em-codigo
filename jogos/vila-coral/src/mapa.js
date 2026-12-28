@@ -6,7 +6,12 @@ export const U = 0.27;
 export const SOLO = 2.4;                 // altura do chão da cidade
 export const LADO = 56, MEIA = 4.5;      // distância entre ruas da cidade e meia largura da pista
 export const MEIO = LADO / 2 - MEIA;     // meia largura da quadra, calçada incluída
-export const CALCADA = 2.6, GUIA = 0.14;
+export const GUIA = 0.14;
+// Da rua para dentro da quadra: baia de estacionamento, calçada e só então o terreno das casas.
+export const VAGA = 2.6, CALCADA = 2.5, BAIA = 17.6, VAGAS_LADO = 6;   // fundo da baia, largura da calçada, meia extensão da baia e vagas por lado
+export const FAIXA_PE = 8.7;                                            // distância da faixa de pedestres até o centro do cruzamento
+export const UTIL = MEIO - VAGA - CALCADA;                             // meia largura que sobra para as construções
+export const PASSEIO = 6.2;                                            // nas estradas, a calçada vai da beira da pista (4 m) até aqui
 export const XS = [-140, -84, -28, 28, 84, 140], ZS = [30, 86, 142, 198, 254];
 export const LIM = { x0: -440, x1: 700, z0: -410, z1: 420 };
 export const LAGO = { x: -112, z: -72, rx: 40, rz: 27, y: 1.5 };
@@ -42,6 +47,9 @@ const cabeca = estrada(leste, [[348, 30, 2.8], [384, 30, 3.2]], null), outra = e
 // Porto: desce da orla até o píer.
 export const porto = estrada(G[4][5], [[178, 256, 2.2], [212, 258, 1.7], [228.5, 258, 1.5]], null);
 
+// Toda estrada tem calçada dos dois lados, menos no vão da ponte e dentro do pátio dos aviões, que têm piso próprio.
+for (const e of ARESTAS) { const a = NOS[e.a], b = NOS[e.b], mx = (a.x + b.x) / 2; e.vao = mx > PONTE.x0 && mx < PONTE.x1 && Math.abs(a.z - PONTE.z) < 2; e.calc = e.tipo === 'estrada' && !e.vao && !(mx > 522 && a.z < 14); }
+NOS.forEach((n, i) => { n.anel = n.viz.length === 1 && i !== porto && i !== patio; });   // fim de linha com calçada em volta
 const CEL = 20, GX = -460, GZ = -430, GN = 60, chave = (x, z) => limitar(Math.floor((x - GX) / CEL), 0, GN - 1) + GN * limitar(Math.floor((z - GZ) / CEL), 0, GN - 1);
 const celas = Array.from({ length: GN * GN }, () => ({ seg: [], cx: [] }));
 const naCaixa = (x0, z0, x1, z1, fn) => { for (let x = Math.floor((x0 - GX) / CEL); x <= Math.floor((x1 - GX) / CEL); x++) for (let z = Math.floor((z0 - GZ) / CEL); z <= Math.floor((z1 - GZ) / CEL); z++) if (x >= 0 && z >= 0 && x < GN && z < GN) fn(celas[x + z * GN]); };
@@ -50,6 +58,37 @@ for (const e of ARESTAS) { const a = NOS[e.a], b = NOS[e.b]; e.L = Math.hypot(b.
 export function rua(x, z, soEstrada = false) {
   let m = null; for (const e of celas[chave(x, z)].seg) { if (soEstrada && e.tipo === 'rua') continue; const a = NOS[e.a], t = limitar((x - a.x) * e.ux + (z - a.z) * e.uz, 0, e.L), d = Math.hypot(a.x + e.ux * t - x, a.z + e.uz * t - z); if (!m || d < m.d) m = { d, t, e }; }
   if (m) m.h = mistura(NOS[m.e.a].h, NOS[m.e.b].h, m.t / m.e.L); return m;
+}
+
+/**
+ * Calçadas das estradas, prontas para virar malha: { faixas: [[p4, p62, p84], ...] por trecho, pontas, voltas }.
+ * Cada estrada é seguida de ponta a ponta; a beirada é cortada onde encontra a beirada da vizinha, então duas calçadas nunca se cobrem.
+ */
+export function calcadas() {
+  const W = [4, PASSEIO, ACOST], fim = (i) => NOS[i].cidade || NOS[i].viz.length !== 2, linhas = [], vistas = new Set(), ar = new Map(); for (const e of ARESTAS) { ar.set(e.a + ',' + e.b, e); ar.set(e.b + ',' + e.a, e); }
+  NOS.forEach((n, i) => { if (!fim(i)) return; for (const k of n.viz) { let a = i, b = k; const e0 = ar.get(a + ',' + b); if (e0.tipo === 'rua' || vistas.has(e0)) continue; const l = [a]; for (;;) { const e = ar.get(a + ',' + b); vistas.add(e); l.push(b); if (fim(b)) break; const c = NOS[b].viz.find((q) => q !== a); a = b; b = c; } linhas.push(l); } });
+  // Beirada a w metros do eixo, do lado s (1 = direita de quem vai), com um pedaço a mais antes da ponta para a emenda.
+  const beira = (l, s, w) => { const p = l.map((i, k) => { const n = NOS[i], a = NOS[l[Math.max(0, k - 1)]], b = NOS[l[Math.min(l.length - 1, k + 1)]], u = (o, q) => { const d = Math.hypot(q.x - o.x, q.z - o.z) || 1; return [(q.x - o.x) / d, (q.z - o.z) / d]; }, U1 = k ? u(a, n) : u(n, b), U2 = k < l.length - 1 ? u(n, b) : U1; let mx = -(U1[1] + U2[1]), mz = U1[0] + U2[0]; const m = Math.hypot(mx, mz); mx /= m; mz /= m; const f = (w * s) / Math.max(0.5, -mx * U1[1] + mz * U1[0]); return { x: n.x + mx * f, z: n.z + mz * f, y: n.h }; }); return p; };
+  const antes = (p) => { const [a, b] = p, d = Math.hypot(b.x - a.x, b.z - a.z); return [{ x: a.x - ((b.x - a.x) / d) * 6, z: a.z - ((b.z - a.z) / d) * 6, y: a.y }, ...p]; };
+  const em = (p, t) => { const i = Math.min(p.length - 2, Math.max(0, Math.floor(t))), f = t - i, a = p[i], b = p[i + 1]; return { x: a.x + (b.x - a.x) * f, z: a.z + (b.z - a.z) * f, y: a.y + (b.y - a.y) * f }; };
+  /** Primeiro cruzamento de duas linhas: posição na primeira, contada em nós a partir da ponta. */
+  const cruza = (P, Q) => { const p = antes(P), q = antes(Q); for (let i = 0; i + 1 < Math.min(p.length, 9); i++) { let m = null; for (let k = 0; k + 1 < Math.min(q.length, 9); k++) { const a = p[i], b = p[i + 1], c = q[k], d = q[k + 1], rx = b.x - a.x, rz = b.z - a.z, sx = d.x - c.x, sz = d.z - c.z, D = rx * sz - rz * sx; if (Math.abs(D) < 1e-6) continue; const t = ((c.x - a.x) * sz - (c.z - a.z) * sx) / D, u = ((c.x - a.x) * rz - (c.z - a.z) * rx) / D; if (t >= 0 && t <= 1 && u >= 0 && u <= 1 && (m === null || t < m)) m = t; } if (m !== null) return i === 0 ? { ponto: em(p, m), t: 0 } : { ponto: em(p, i + m), t: i + m - 1 }; } return { ponto: P[0], t: 0 }; };
+  // Pontas de estrada em cada entroncamento, em ordem de giro.
+  const pontas = new Map(); linhas.forEach((l) => { for (const inv of [false, true]) { const q = inv ? [...l].reverse() : l, n = NOS[q[0]], o = NOS[q[1]]; (pontas.get(q[0]) || pontas.set(q[0], []).get(q[0])).push({ l, inv, q, g: Math.atan2(o.z - n.z, o.x - n.x) }); } });
+  const corta = (l, inv, s, w) => {
+    const q = inv ? [...l].reverse() : l, sq = inv ? -s : s, P = beira(q, sq, w), n = NOS[q[0]];
+    if (n.cidade) { const f = MEIA + CALCADA_FORA, o = NOS[q[1]], ex = Math.abs(o.x - n.x) > Math.abs(o.z - n.z); for (let k = 0; k + 1 < P.length; k++) { const v = (p) => (ex ? (p.x - n.x) * Math.sign(o.x - n.x) : (p.z - n.z) * Math.sign(o.z - n.z)), a = v(P[k]), b = v(P[k + 1]); if (b >= f) { const t = limitar((f - a) / (b - a), 0, 1); return { ponto: em(P, k + t), t: k + t }; } } }
+    // Na entrada do píer a calçada para antes das tábuas.
+    if (q[0] === porto && P[0].z > n.z) { for (let k = 0; k + 1 < P.length; k++) if (P[k + 1].x < PIERES[0].x0 - 0.4) { const t = (P[k].x - PIERES[0].x0 + 0.4) / (P[k].x - P[k + 1].x); return { ponto: em(P, k + t), t: k + t }; } }
+    const v = pontas.get(q[0]); if (v.length < 2) return { ponto: P[0], t: 0 }; const eu = v.find((r) => r.l === l && r.inv === inv), viz = v.filter((r) => r !== eu).map((r) => { let g = (r.g - eu.g) * sq; while (g <= 0) g += Math.PI * 2; return { r, g }; }).sort((a, b) => a.g - b.g)[0].r; return cruza(P, beira(viz.q, -sq, w));
+  };
+  const faixas = [], topos = [];
+  for (const l of linhas) for (const s of [1, -1]) {
+    const B = W.map((w) => beira(l, s, w)), A = W.map((w) => corta(l, false, s, w)), Z = W.map((w) => { const c = corta(l, true, s, w); return { ponto: c.ponto, t: l.length - 1 - c.t }; });
+    for (let k = 0; k + 1 < l.length; k++) { const e = ar.get(l[k] + ',' + l[k + 1]); if (!e.calc) continue; const p = W.map((_, i) => { const a = Math.max(k, A[i].t), b = Math.min(k + 1, Z[i].t); if (a > b) { const m = A[i].t > k + 1 ? A[i].ponto : Z[i].ponto; return [m, m]; } return [a === A[i].t ? A[i].ponto : em(B[i], a), b === Z[i].t ? Z[i].ponto : em(B[i], b)]; }); if (p.every(([a, b]) => Math.hypot(a.x - b.x, a.z - b.z) < 0.02)) continue; faixas.push({ a: p.map((q) => q[0]), b: p.map((q) => q[1]), s });
+      const solta = (i, o) => { const n = NOS[i]; return (n.viz.length === 1 && !n.anel) || (n.viz.length === 2 && o !== undefined && !ar.get(i + ',' + o).calc); }; if (solta(l[k], l[k - 1])) topos.push(p.map((q) => q[0])); if (solta(l[k + 1], l[k + 2])) topos.push(p.map((q) => q[1])); }
+  }
+  return { faixas, topos, voltas: NOS.filter((n) => n.anel).map((n) => { const o = NOS[n.viz[0]]; return { n, a: Math.atan2(n.x - o.x, n.z - o.z) }; }) };
 }
 
 /* ---------- relevo ---------- */
@@ -80,16 +119,25 @@ export function terreno(x, z) {
   const u = limitar((x - LIM.x0) / PASSO, 0, NX - 1.001), v = limitar((z - LIM.z0) / PASSO, 0, NZ - 1.001), i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, k = j * NX + i, A = ALT[k], B = ALT[k + 1], C = ALT[k + NX], D = ALT[k + NX + 1];
   return a + b < 1 ? A + (B - A) * a + (C - A) * b : D + (C - D) * (1 - a) + (B - D) * (1 - b);
 }
-export const ACOST = 7.4;   // onde o acostamento encosta no terreno
+export const ACOST = 8.4;   // onde o acostamento encosta no terreno
 export const naQuadra = (x, z) => { for (let j = 0; j + 1 < ZS.length; j++) for (let i = 0; i + 1 < XS.length; i++) if (x > XS[i] + MEIA && x < XS[i + 1] - MEIA && z > ZS[j] + MEIA && z < ZS[j + 1] - MEIA) return { i, j, x: XS[i] + LADO / 2, z: ZS[j] + LADO / 2 }; return null; };
-/** Calçada de fora da cidade: faixa ao lado das ruas da borda, aberta nas esquinas. */
+/** Baia de estacionamento: recorte na calçada, no nível da rua, no meio de cada lado da quadra. */
+export const naBaia = (x, z, q = naQuadra(x, z)) => { if (!q) return false; const a = Math.abs(x - q.x), b = Math.abs(z - q.z); return (a > MEIO - VAGA && b < BAIA) || (b > MEIO - VAGA && a < BAIA); };
+/** Todas as vagas: { x, z, a, i, j, lado }, com o carro no sentido da mão. */
+export const VAGAS = [];
+for (let j = 0; j + 1 < ZS.length; j++) for (let i = 0; i + 1 < XS.length; i++) for (const [lado, sx, sz] of [['s', 0, 1], ['n', 0, -1], ['l', 1, 0], ['o', -1, 0]]) for (let k = 0; k < VAGAS_LADO; k++) { const t = -BAIA + ((k + 0.5) * 2 * BAIA) / VAGAS_LADO, f = MEIO - VAGA / 2, cx = XS[i] + LADO / 2, cz = ZS[j] + LADO / 2; VAGAS.push({ x: cx + sx * f + sz * sz * t, z: cz + sz * f + sx * sx * t, a: sz ? (sz > 0 ? -Math.PI / 2 : Math.PI / 2) : sx > 0 ? 0 : Math.PI, i, j, lado }); }
+/** Calçada de fora da cidade: faixa contínua ao lado das ruas da borda, que só abre onde sai uma estrada. */
 export const CALCADA_FORA = 2.6;
-const naCalcadaFora = (x, z) => { const cx = x > XS[0] && x < XS.at(-1), cz = z > ZS[0] && z < ZS.at(-1), livre = (l, v) => l.every((q) => Math.abs(q - v) > MEIA); if (cx && livre(XS, x)) { const d = Math.max(ZS[0] - z, z - ZS.at(-1)); return d > MEIA && d < MEIA + CALCADA_FORA; } if (cz && livre(ZS, z)) { const d = Math.max(XS[0] - x, x - XS.at(-1)); return d > MEIA && d < MEIA + CALCADA_FORA; } return false; };
+/** Estradas que saem da cidade: { x, z, ex, ez } com a direção da saída. */
+export const SAIDAS = []; NOS.forEach((n) => { if (n.cidade) for (const k of n.viz) { const o = NOS[k]; if (o.cidade) continue; const dx = o.x - n.x, dz = o.z - n.z; SAIDAS.push(Math.abs(dx) > Math.abs(dz) ? { x: n.x, z: n.z, ex: Math.sign(dx), ez: 0 } : { x: n.x, z: n.z, ex: 0, ez: Math.sign(dz) }); } });
+const naCalcadaFora = (x, z) => !naCidade(x, z) && naCidade(x, z, CALCADA_FORA) && !SAIDAS.some((q) => (q.ex ? (x - q.x) * q.ex > 0 && Math.abs(z - q.z) < 4 : (z - q.z) * q.ez > 0 && Math.abs(x - q.x) < 4));
 export const naPonte = (x, z, f = 0) => x > PONTE.x0 - 1 && x < PONTE.x1 + 1 && Math.abs(z - PONTE.z) < PONTE.meia + f;
+/** Perfil da estrada a d metros do eixo: pista, calçada e talude até o terreno. */
+const perfil = (r) => { const d = r.d; if (d < 4) return 0; const e = r.e, fim = (r.t <= 0 && NOS[e.a].viz.length === 1 && NOS[e.a]) || (r.t >= e.L && NOS[e.b].viz.length === 1 && NOS[e.b]); if (!e.calc || (fim && !fim.anel)) return d < 4.2 ? 0 : ((4.2 - d) / (ACOST - 4.2)) * 0.5; return d < PASSEIO ? GUIA : GUIA - ((d - PASSEIO) / (ACOST - PASSEIO)) * (0.5 + GUIA); };
 export function alturaChao(x, z) {
-  if (naCidade(x, z)) return naQuadra(x, z) ? SOLO + GUIA : SOLO; if (naCidade(x, z, CALCADA_FORA + 0.1) && naCalcadaFora(x, z)) return SOLO + GUIA;
-  if (naPonte(x, z)) return PONTE.y; for (const p of PIERES) if (x > p.x0 && x < p.x1 && z > p.z0 && z < p.z1) return p.y;
-  let h = terreno(x, z); const r = rua(x, z, true); if (r && r.d < ACOST) h = Math.max(h, r.h - (r.d < 4.2 ? 0 : ((r.d - 4.2) / (ACOST - 4.2)) * 0.5));
+  if (naCidade(x, z)) { const q = naQuadra(x, z); return q && !naBaia(x, z, q) ? SOLO + GUIA : SOLO; } if (naCalcadaFora(x, z)) return SOLO + GUIA;
+  if (naPonte(x, z)) return PONTE.y + (Math.abs(z - PONTE.z) > 4 ? GUIA : 0); for (const p of PIERES) if (x > p.x0 && x < p.x1 && z > p.z0 && z < p.z1) return p.y;
+  let h = terreno(x, z); const r = rua(x, z, true); if (r && r.d < ACOST) h = Math.max(h, r.h + perfil(r));
   if (Math.abs(x - PISTA.x) < PISTA.meia && z > PISTA.z0 && z < PISTA.z1) h = Math.max(h, SOLO); return h;
 }
 export const noLago = (x, z) => Math.hypot((x - LAGO.x) / LAGO.rx, (z - LAGO.z) / LAGO.rz) < 1.35;

@@ -914,3 +914,45 @@ next_actor: review
 use_evidence:
 escalated:
 ---
+# 0043-animation-mixer-rotacoes-acumulam.md
+id: 43
+title: "Extra bone rotations added after the mixer update accumulate, because AnimationMixer only writes a bone when its animated value changes"
+status: open
+type: open-source
+skill: [threejs-gltf-loading]
+proposes_skill: []
+target_file: []
+siblings_checked: "threejs: threejs-scene-setup, threejs-materials-lighting excluded — assumed, neither covers animation"
+area: "Patterns 2 and 3, Gotchas (procedural motion on top of clips)"
+date: 2026-12-28
+session_context: "open world browser game with animated character models"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "grep -n for accumulat, premultiply, bone in SKILL.md and references - run in this session before writing"
+next_actor:
+use_evidence:
+escalated:
+---
+# 0044-passageiro-afundado-no-veiculo.md
+id: 44
+title: "Riders were seated by guessed offsets, so they sank into boats, bikes and animals, and every gameplay test still passed"
+status: open
+type: open-source
+skill: [threejs-gltf-loading]
+proposes_skill: []
+target_file: []
+siblings_checked: "threejs: threejs-scene-setup, threejs-materials-lighting excluded — assumed, neither covers placing one model on another"
+area: "Verify section (attaching one model to another)"
+date: 2026-12-28
+session_context: "open world browser game with vehicles, boats and mounts"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: none
+next_actor:
+use_evidence:
+escalated:
+---

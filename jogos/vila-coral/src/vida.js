@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { animado, clipesDe, modelo, U } from 'jogo/modelos.js';
 import { Pessoa, nomeDe } from 'jogo/gente.js';
 import { CORES } from 'jogo/frota.js';
-import { NOS, ARESTAS, XS, ZS, MEIA, SOLO, GUIA, LAGO, alturaChao, empurrar, fundura, nivelAgua, raio, dentro } from 'jogo/mapa.js';
+import { NOS, ARESTAS, XS, ZS, FAIXA_PE, SOLO, GUIA, LAGO, alturaChao, empurrar, fundura, nivelAgua, raio, dentro } from 'jogo/mapa.js';
 import { acaso, amortece, difAng, dist, limitar, sorteia } from 'jogo/base.js';
 
 const entre = new Map(); ARESTAS.forEach((e) => { entre.set(e.a + ',' + e.b, e); entre.set(e.b + ',' + e.a, e); });
@@ -12,7 +12,7 @@ const FAIXA = 1.75, LIVRES = new Set(ARESTAS.filter((e) => !(NOS[e.a].viz.length
 for (let mudou = true; mudou; ) { mudou = false; const g = new Map(); for (const e of LIVRES) for (const n of [e.a, e.b]) g.set(n, (g.get(n) || 0) + 1); for (const e of LIVRES) if (g.get(e.a) === 1 || g.get(e.b) === 1) { LIVRES.delete(e); mudou = true; } }
 
 export class Transito {
-  constructor(m, total = 13) { this.m = m; this.total = total; this.t = 0; this.trava = new Map(); }
+  constructor(m, total = 13) { this.m = m; this.total = total; this.t = 0; this.trava = new Map(); this.fila = new Map(); }
   proximo(de, em) { const op = NOS[em].viz.filter((k) => k !== de && LIVRES.has(entre.get(em + ',' + k))); return op.length ? sorteia(op) : de; }
   nasce() {
     const J = this.m.jogador, F = this.m.frota; for (let k = 0; k < 14; k++) {
@@ -30,14 +30,16 @@ export class Transito {
     let quer = c.cruza * (B.cidade || A.cidade ? 1 : 1.35); if (falta < 16) quer = Math.min(quer, curva > 0.5 ? 4.6 : curva > 0.2 ? 7 : quer);
     // Cruzamento: um carro por vez. Quem chega pega a vez; quem não pegou espera antes da faixa.
     // Em trecho curto, o cruzamento seguinte já conta: sem isso o carro só pediria a vez quando não dá mais para parar.
-    const adiante = [[r.em, falta, vx, vz]]; if (falta + L2 < 17 + c.L * 0.5) adiante.push([r.vai, falta + L2, 0, 0]);
+    const adiante = [[r.em, falta, vx, vz]]; for (let de = r.em, em = r.vai, f = falta + L2; f < 19 + c.L * 0.5; ) { adiante.push([em, f, 0, 0]); if (NOS[em].cidade || NOS[em].viz.length !== 2) break; const k = NOS[em].viz.find((q) => q !== de); de = em; em = k; f += dist(NOS[em].x - NOS[de].x, NOS[em].z - NOS[de].z); }
     for (const [id, f, dx, dz] of adiante) {
-      const E = NOS[id], saida = dx || dz; if (!(E.viz.length > 2 || (saida ? curva > 0.5 : E.cidade)) || f >= 17 + c.L * 0.5) continue; const v = this.trava.get(id), linha = f - 8.5 - c.L * 0.5, meio = v && v.c !== c && dist(v.c.x - E.x, v.c.z - E.z) < 9 + v.c.L * 0.5, sx = E.x + dx * (9 + c.L * 0.5) - dz * FAIXA, sz = E.z + dz * (9 + c.L * 0.5) + dx * FAIXA;
+      const E = NOS[id], saida = dx || dz; if (!(E.viz.length > 2 || (saida ? curva > 0.5 : E.cidade)) || f >= 19 + c.L * 0.5) continue; const P = E.cidade ? 10.5 : 8.5, v = this.trava.get(id), linha = f - P - c.L * 0.5, meio = v && v.c !== c && dist(v.c.x - E.x, v.c.z - E.z) < P + 0.5 + v.c.L * 0.5, sx = E.x + dx * (P + 0.5 + c.L * 0.5) - dz * FAIXA, sz = E.z + dz * (P + 0.5 + c.L * 0.5) + dx * FAIXA;
       // Só entra se couber do outro lado: ninguém para no meio e fecha o cruzamento.
       const cheio = saida && v?.c !== c && m.frota.lista.some((o) => o !== c && o.v < 1.5 && Math.cos(o.a - Math.atan2(dx, dz)) > 0.5 && dist(o.x - sx, o.z - sz) < (o.L + c.L) * 0.5 + 0.5 && Math.abs(-(o.x - sx) * dz + (o.z - sz) * dx) < 1.6);
-      if (!cheio && (!v || v.c === c || !m.frota.lista.includes(v.c) || (m.tempo - v.t > 7 && !meio))) { if (!v || v.c !== c) this.trava.set(id, { c, t: m.tempo }); } else if (linha > -1.5) quer = Math.min(quer, Math.max(0, linha) * 0.8);
+      // Quem está esperando há mais tempo é o próximo a passar.
+      const fila = this.fila.get(id), outro = fila && fila.c !== c && m.tempo - fila.visto < 0.3 && m.frota.lista.includes(fila.c); if (!cheio && !outro && v?.c !== c && linha < 4) this.fila.set(id, { c, visto: m.tempo });
+      if (!cheio && (v?.c === c || (!outro && (!v || !m.frota.lista.includes(v.c) || (m.tempo - v.t > 7 && !meio))))) { if (fila?.c === c) this.fila.delete(id); if (!v || v.c !== c) this.trava.set(id, { c, t: m.tempo }); } else if (linha > -1.5) quer = Math.min(quer, Math.max(0, linha) * 0.8);
     }
-    if (falta < Math.min(2.5, L * 0.4)) { r.de = r.em; r.em = r.vai; r.vai = this.proximo(r.de, r.em); r.passou = r.de; } if (r.passou !== undefined) { const p = NOS[r.passou]; if (dist(p.x - c.x, p.z - c.z) > 8 + c.L * 0.5) { const v = this.trava.get(r.passou); if (v?.c === c) this.trava.delete(r.passou); r.passou = undefined; } }
+    if (falta < Math.min(2.5, L * 0.4)) { r.de = r.em; r.em = r.vai; r.vai = this.proximo(r.de, r.em); r.passou = r.de; } if (r.passou !== undefined) { const p = NOS[r.passou]; if (dist(p.x - c.x, p.z - c.z) > (p.cidade ? 10 : 8) + c.L * 0.5) { const v = this.trava.get(r.passou); if (v?.c === c) this.trava.delete(r.passou); r.passou = undefined; } }
     const S = Math.sin(c.a), C = Math.cos(c.a); let livre = 99, quem = null; const ve = (x, z, larg, meio, q) => { const dx = x - c.x, dz = z - c.z, f = dx * S + dz * C; if (f < 0.5 || f > 24) return; if (Math.abs(-dx * C + dz * S) > larg) return; const g = f - c.L / 2 - meio; if (g < livre) { livre = g; quem = q; } };
     for (const o of m.frota.lista) if (o !== c && Math.abs(o.y - c.y) < 3) { const cruz = Math.abs(Math.sin(o.a - c.a)); if (Math.cos(o.a - c.a) < -0.6 && o.trilho) continue; if (!o.trilho && !o.dono && Math.abs(o.v) < 0.3) { const t1 = (o.x - A.x) * ux + (o.z - A.z) * uz, lat = t1 < L ? -(o.x - A.x) * uz + (o.z - A.z) * ux : -(o.x - B.x) * vz + (o.z - B.z) * vx; if (Math.abs(lat - FAIXA) > (c.W + mistura2(o.W, o.L, cruz)) / 2 - 0.2) continue; } ve(o.x, o.z, c.W / 2 + mistura2(o.W, o.L, cruz) / 2 + (o.trilho || o.dono ? 0.04 : -0.18), mistura2(o.L, o.W, cruz) / 2, o); } if (!m.jogador.carro) ve(m.jogador.p.x, m.jogador.p.z, c.W / 2 + 0.7, 0.5, m.jogador); for (const p of m.gente?.lista || []) ve(p.p.x, p.p.z, c.W / 2 + 0.45, 0.5, p); for (const b of m.bichos?.lista || []) if (b.perto) ve(b.x, b.z, c.W / 2 + b.raio, b.raio, b);
     if (livre < 24) quer = Math.min(quer, Math.max(0, livre - 1.6) * 0.8); if (livre < 5 && c.v < 0.6) { c.espera += dt; if (quem === m.jogador && c.espera > 1.6) { m.som?.buzina(c.x, c.z); c.espera = -3; } } else c.espera = Math.max(0, c.espera - dt); c.travado = c.v < 0.3 ? (c.travado || 0) + dt : 0;
@@ -52,7 +54,7 @@ export class Transito {
 const V = new THREE.Vector3(), mistura2 = (a, b, t) => a + (b - a) * t;
 
 /* ---------- gente ---------- */
-const BEIRA = MEIA + 2.05, canto = (i, j, k) => ({ x: k === 0 || k === 3 ? XS[i] + BEIRA : XS[i + 1] - BEIRA, z: k < 2 ? ZS[j] + BEIRA : ZS[j + 1] - BEIRA });
+const BEIRA = FAIXA_PE, canto = (i, j, k) => ({ x: k === 0 || k === 3 ? XS[i] + BEIRA : XS[i + 1] - BEIRA, z: k < 2 ? ZS[j] + BEIRA : ZS[j + 1] - BEIRA });
 const FALAS = ['Bom dia! Já subiu até o mirante? A vista é linda.', 'Aperte M para abrir o mapa. Tem missão espalhada pela ilha toda.', 'Dizem que uma baleia mora do lado do mar aberto.', 'Se cair na água, é só nadar até a praia.', 'O avião fica na outra ilha, depois da ponte vermelha.', 'Já achou alguma estrela dourada? São quarenta!', 'As capivaras adoram o lago perto da cachoeira.', 'Pode pegar um carro emprestado. Aqui todo mundo se conhece.', 'À noite a praça fica toda iluminada.', 'Na reserva tem girafa, leão e elefante. Entre pelo portão do sul.', 'Quer trocar de personagem? Abra a mochila com a tecla C.', 'Faz carinho nos bichos! Eles gostam.', 'Os pinguins ficam na praia do norte, atrás do morro.', 'O píer é o melhor lugar para ver o pôr do sol.'];
 export class Gente {
   constructor(m, total) { this.m = m; this.lista = []; this.total = total; this.sorte = [3, 4, 5, 8, 9, 10, 11, 12, 13, 18, 19, 20, 21, 22, 23, 24, 25, 30, 31, 7]; this.t = 0; }

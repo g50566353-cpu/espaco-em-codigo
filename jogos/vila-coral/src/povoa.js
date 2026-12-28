@@ -1,11 +1,11 @@
 // O que existe na ilha: quadras, construções, mobiliário de rua, fazenda, reserva, praia e mata. Preenche estaticos e colisores do mapa.
 import { semente, limitar } from 'jogo/base.js';
-import { U, SOLO, GUIA, LADO, MEIA, MEIO, CALCADA, XS, ZS, LAGO, PISTA, PONTE, PIERES, HELIPONTO, NOS, estaticos, solido, rua, dentro, naCidade, terreno, alturaChao, noLago, mirante, porto, patio } from 'jogo/mapa.js';
+import { U, SOLO, GUIA, LADO, MEIA, MEIO, UTIL, VAGA, XS, ZS, LAGO, PISTA, PONTE, PIERES, HELIPONTO, NOS, estaticos, solido, rua, dentro, naCidade, terreno, alturaChao, noLago, mirante, porto, patio } from 'jogo/mapa.js';
 
 const r = semente(2027), CHAO = SOLO + GUIA;
 export const lugares = {};               // nome: { x, z, a, y } — porta ou ponto de encontro
 export const pegadas = [];               // retângulos ocupados: {x0,x1,z0,z1,n}
-export const cercados = [], vagas = [], bancos = [], estrelas = [], postes = [], hortas = [];
+export const cercados = [], bancos = [], estrelas = [], postes = [], hortas = [];
 const E = { predio: 1.4 }, VERT = 0.25;
 
 /** Põe um modelo no mundo. a em radianos; e é a escala. solida: 'caixas' usa as peças do modelo, número vira um tronco redondo, null atravessa. */
@@ -34,7 +34,7 @@ const NOMES = { 40: 'escola', 41: 'hospital', 43: 'mercado', 46: 'oficina', 47: 
 
 function quadras(M) {
   for (let j = 0; j < 4; j++) for (let i = 0; i < 5; i++) {
-    const q = QUADRAS[j][i], cx = XS[i] + LADO / 2, cz = ZS[j] + LADO / 2, util = MEIO - CALCADA; if (q === 'praca') { praca(M, cx, cz); continue; }
+    const q = QUADRAS[j][i], cx = XS[i] + LADO / 2, cz = ZS[j] + LADO / 2, util = UTIL; if (q === 'praca') { praca(M, cx, cz); continue; }
     for (const [lado, a] of [['s', 0], ['n', Math.PI]]) {
       const l = q[lado], w = l.map((n) => M(n).tam[0] * U * E.predio), folga = (util * 2 - w.reduce((x, y) => x + y, 0)) / l.length; if (folga < 0.3) throw new Error(`quadra ${i},${j} ${lado} apertada: ${folga.toFixed(1)}`);
       let x = -util; l.forEach((n, k) => {
@@ -66,11 +66,11 @@ function praca(M, cx, cz) {
 }
 
 function mobiliario(M) {
-  // Postes, árvores e objetos na calçada, sempre a 0,8 m da guia e fora da frente das esquinas.
-  const meio = MEIA + 0.75, livreRua = (x, z) => rua(x, z)?.d > MEIA + 0.3; let k = 0;
+  // Postes, árvores e objetos na calçada, logo atrás das vagas; os semáforos ficam nas esquinas.
+  const meio = MEIA + 0.75, atras = MEIA + VAGA + 0.55, livreRua = (x, z) => rua(x, z)?.d > MEIA + 0.3; let k = 0;
   const calcada = (x, z, a) => { const v = k++ % 7; if (!livreRua(x, z)) return; if (v === 0 || v === 4) { poe(M, 164, x, z, a, 1.05, { solida: 0.16, y: CHAO }); postes.push({ x: x + Math.sin(a) * 1.7, z: z + Math.cos(a) * 1.7, y: CHAO + 5.2 }); } else if (v === 2) poe(M, 170, x, z, a, 0.8, { solida: 0.55, y: CHAO }); else if (v === 5) poe(M, 179, x, z, a, 0.8, { solida: 0.3, y: CHAO }); else if (v === 6) poe(M, 169, x, z, a + Math.PI, 0.7, { solida: 0.8, y: CHAO }); else poe(M, 59, x, z, r() * 6, r.entre(1.3, 1.6), { solida: 0.24, y: CHAO }); };
-  for (const x of XS) for (let j = 0; j < 4; j++) for (const s of [1, -1]) for (const t of [13, 28, 43]) { if ((x === XS[0] && s < 0) || (x === XS.at(-1) && s > 0)) continue; calcada(x + s * meio, ZS[j] + t + s, s > 0 ? -Math.PI / 2 : Math.PI / 2); }
-  for (const z of ZS) for (let i = 0; i < 5; i++) for (const s of [1, -1]) for (const t of [13, 28, 43]) { if ((z === ZS[0] && s < 0) || (z === ZS.at(-1) && s > 0)) continue; calcada(XS[i] + t - s * 1.4, z + s * meio, s > 0 ? Math.PI : 0); }
+  for (const x of XS) for (let j = 0; j < 4; j++) for (const s of [1, -1]) for (const t of [13, 28, 43]) { if ((x === XS[0] && s < 0) || (x === XS.at(-1) && s > 0)) continue; calcada(x + s * atras, ZS[j] + t + s, s > 0 ? -Math.PI / 2 : Math.PI / 2); }
+  for (const z of ZS) for (let i = 0; i < 5; i++) for (const s of [1, -1]) for (const t of [13, 28, 43]) { if ((z === ZS[0] && s < 0) || (z === ZS.at(-1) && s > 0)) continue; calcada(XS[i] + t - s * 1.4, z + s * atras, s > 0 ? Math.PI : 0); }
   for (const x of XS) for (const z of ZS) { if (x === XS[0] || x === XS.at(-1) || z === ZS[0] || z === ZS.at(-1)) continue; poe(M, 163, x + meio, z + meio, 0, 1, { solida: 0.14, y: CHAO }); poe(M, 163, x - meio, z - meio, Math.PI, 1, { solida: 0.14, y: CHAO }); }
   // Pontos de ônibus do lado de fora do meio-fio, com a frente para a rua.
   const PT = [[-56, ZS[4], 0], [56, ZS[4], 0], [XS[5], 170, Math.PI / 2], [XS[0], 114, -Math.PI / 2], [-56, ZS[0], Math.PI]]; lugares.pontos = [];
