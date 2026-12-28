@@ -10,7 +10,10 @@ import { construirComercio } from 'jogo/comercio.js';
 import { criarCidade, vento } from 'jogo/cidade.js';
 import { criarCeu, criarMar } from 'jogo/ceu_mar.js';
 import { Pos } from 'jogo/pos.js';
-import { FASE, materialGeral } from 'jogo/materiais.js';
+import { Clima } from 'jogo/clima.js';
+import { Fitas } from 'jogo/fitas.js';
+import { MODELOS } from 'jogo/carros_modelo.js';
+import { CLIMA, FASE, materialGeral } from 'jogo/materiais.js';
 import { Relogio } from 'jogo/relogio.js';
 import { Mar } from 'jogo/nautica.js';
 import { Frota, NEUTRO } from 'jogo/veiculos.js';
@@ -29,7 +32,7 @@ import { Entrada, PARADO, UNICAS, giro as viragem, ligaRolagem } from 'jogo/entr
 import { Combate } from 'jogo/combate.js';
 import { Pedestres } from 'jogo/pedestres.js';
 import { Guardas } from 'jogo/guardas.js';
-import { ve, alturaChao, X, VAGA, NIVEL_MAR, naAreia, fundura } from 'jogo/mapa.js';
+import { LIM, empurrar, alturaMar, ve, alturaChao, X, VAGA, NIVEL_MAR, naAreia, fundura } from 'jogo/mapa.js';
 import { dist, limitar, acaso } from 'jogo/base.js';
 
 const $ = (s) => document.querySelector(s), tela = $('#c'), CHAVE = 'costa-neon';
@@ -81,7 +84,29 @@ m.missoes = new Missoes(cena, m); m.hud = new Hud(m);
 m.jogador.guarda(guardado.armas); m.jogador.dinheiro = Math.max(0, Number(guardado.dinheiro) || 0); Object.assign(m.missoes.feitas, guardado.feitas); if (guardado.radio >= 0) m.som.estacao = guardado.radio | 0;
 m.ganha = (v) => { m.jogador.dinheiro += v; m.som.dinheiro(); };
 m.missoes.restauraRecordes(guardado.recordes);
-m.salva = () => { try { localStorage.setItem(CHAVE, JSON.stringify({ dinheiro: m.jogador.dinheiro, feitas: m.missoes.feitas, recordes: m.missoes.recordes, radio: m.som.estacao, armas: m.jogador.armas, cidade:m.vidaUrbana?.dados(),moradia:m.moradia?.dados() })); } catch { /* modo privado */ } };
+m.salva = () => { try { localStorage.setItem(CHAVE, JSON.stringify({ dinheiro: m.jogador.dinheiro, feitas: m.missoes.feitas, recordes: m.missoes.recordes, radio: m.som.estacao, armas: m.jogador.armas, cidade:m.vidaUrbana?.dados(),moradia:m.moradia?.dados(), fitas: m.fitas?.dados(), onde: ondeEstou() })); } catch { /* modo privado */ } };
+m.onde = guardado.onde || null;
+/** Lugar para retomar depois. Em missão, fuga, voo, mergulho ou queda vale o último lugar seguro. */
+function ondeEstou() {
+  const J = m.jogador, c = J.carro; if (!m.jogando || !m.vidaUrbana || !m.moradia) return m.onde;
+  if (!['pe', 'carro'].includes(J.estado) || m.policia.estrelas || m.missoes.ativa || m.vidaUrbana.saque || J.nadando || (c ? c.noAr || c.destruido || c.vida <= 0 || (c.agua && !c.e.nautico) : !J.p.chao)) return m.onde;
+  const n = (v) => +v.toFixed(2), f = c || J.p;
+  return (m.onde = { x: n(f.x), z: n(f.z), a: n(f.a), t: n(relogio.t), vida: Math.round(J.vida), colete: Math.round(J.colete), carro: c ? { tipo: c.tipo, cor: c.cor, vida: Math.round(c.vida), fixo: c.fixo ? m.frota.lista.filter((v) => v.fixo).indexOf(c) : -1 } : null });
+}
+/** Volta ao lugar salvo, no mesmo veículo. Devolve false quando o que foi salvo não serve mais. */
+function retoma() {
+  const o = m.onde, J = m.jogador, num = (v) => Number.isFinite(v); if (!o || ![o.x, o.z, o.a].every(num) || o.x < LIM.x0 || o.x > LIM.x1 || o.z < LIM.z0 || o.z > LIM.z1) return false;
+  if (num(o.t) && o.t >= 0) { relogio.t = o.t % 1440; relogio.aplica(true); } J.vida = limitar(+o.vida || 100, 25, 100); J.colete = limitar(+o.colete || 0, 0, 100);
+  const k = o.carro && MODELOS[o.carro.tipo] ? o.carro : null;
+  for (const v of [...m.frota.lista]) if (!v.fixo && dist(v.x - o.x, v.z - o.z) < 9) m.frota.remover(v);
+  for (const q of [...m.pessoas.lista]) if (q !== J.p && dist(q.x - o.x, q.z - o.z) < 4) m.pessoas.remover(q);
+  if (k) {
+    const fixo = m.frota.lista.filter((v) => v.fixo)[k.fixo], c = fixo?.tipo === k.tipo ? fixo : m.frota.criar(k.tipo, o.x, o.z, o.a, 'largado', num(k.cor) ? k.cor : undefined);
+    Object.assign(c, { x: o.x, z: o.z, a: o.a, vx: 0, vz: 0, vy: 0, w: 0, y: c.e.nautico ? NIVEL_MAR : alturaChao(o.x, o.z), vida: limitar(+k.vida || c.e.vida, c.e.vida * 0.3, c.e.vida), papel: 'jogador', motorista: 'jogador', blindagem: c.blindagem ?? 0.7 });
+    Object.assign(J.p, { x: o.x, z: o.z, a: o.a, y: c.y }); J.carro = c; J.estado = 'carro'; J.t = 0; m.hud.carro(c);
+  } else { const q = { x: o.x, z: o.z }; empurrar(q, 0.4, alturaChao(o.x, o.z), true); Object.assign(J.p, { ...q, a: o.a, y: alturaMar(q.x, q.z), vx: 0, vz: 0, vy: 0, vel: 0, chao: true }); }
+  m.camera.corta(o.a); return true;
+}
 m.armado = () => m.jogador.estado === 'pe' && m.jogador.arma !== 'punhos';
 /** Barulho ou briga: avisa quem está perto, a pé ou dirigindo. */
 m.alerta = (x, z, R, tipo, quem) => { m.pedestres.alerta(x, z, R, tipo, quem); if (tipo !== 'briga') for (const c of m.frota.lista) if (c.papel === 'transito' && dist(c.x - x, c.z - z) < R * 0.6) m.transito.panico(c, x, z); };
@@ -97,6 +122,7 @@ m.frota.criar('conversivel', X[6] + 8.3, 60.3, Math.PI - 0.24, 'parado', 0x35d0c
 m.relogio = relogio; m.mar = new Mar(m, cena);
 m.vidaUrbana=new VidaUrbana(m,cena,guardado.cidade);
 m.moradia=new Moradia(m,cena,geral,guardado.moradia);
+m.clima = new Clima(m, cena, TOQUE); m.fitas = new Fitas(m, cena, geral, guardado.fitas);
 m.nav = new Navegacao(m);
 for (const [tipo,x,z,a,cor] of [
   ['compacto',-34,-396.3,Math.PI/2],['utilitario',-234,396.3,-Math.PI/2],
@@ -117,6 +143,7 @@ function passo(dt, i) {
   m.tempo += dt; if (m.jogando) relogio.passo(dt); m.entrada.nadando = m.jogador.nadando; const J = m.jogador, f = J.carro || J.p; m.foco.x = f.x; m.foco.z = f.z;
   if (i.radio && J.carro) { m.som.trocaRadio(); m.hud.dica(m.som.nomeRadio()); m.salva(); }
   if(m.jogando){
+    m.clima.passo(dt);m.fitas.passo(dt);if((m.tSalva=(m.tSalva||0)+dt)>30){m.tSalva=0;m.salva();}
     m.vidaUrbana.passo(dt,i);
     if(estado==='celular')return;
   }
@@ -165,13 +192,13 @@ function desenha() {
   // À noite, um clarão fraco do lado da câmera mantém a silhueta de quem joga legível fora dos postes.
   if(!casa)ambiente.position.set(m.jogador.x+(cam3.position.x-m.jogador.x)*0.45,m.jogador.p.y+3.1,m.jogador.z+(cam3.position.z-m.jogador.z)*0.45);
   if(casa)ambiente.position.set(casa.x,3.93,casa.z);
-  const t = m.tempo, L = m.efeitos.luz; if (Math.abs(relogio.t - (relogio.feito ?? -9)) > 0.5) { relogio.feito = relogio.t; relogio.aplica(); cidade.luzes(relogio.dia, relogio.noite); } giraSombra(); ceu(t); mar(t, cam3.position); m.mar.desenha(m.frota.tempo || 0, cam3.position); cidade.ilha(cam3.position, t); vento(t); cidade.sinais(sinal(t, 'z'), sinal(t, 'x'));
+  const t = m.tempo, L = m.efeitos.luz; if (Math.abs(relogio.t - (relogio.feito ?? -9)) > 0.5) { relogio.feito = relogio.t; relogio.aplica(); cidade.luzes(relogio.claro, relogio.noite, m.clima.molhado); cena.fog.density = 0.0019 + CLIMA.nub * 0.0005 + m.clima.chuva * 0.0014; } giraSombra(); ceu(t); mar(t, cam3.position); m.mar.desenha(m.frota.tempo || 0, cam3.position); cidade.ilha(cam3.position, t); vento(t); cidade.sinais(sinal(t, 'z'), sinal(t, 'x'));
   let vtr = null, vd = 70;
   for (const c of m.frota.lista) {
     const d = dist(c.x - m.foco.x, c.z - m.foco.z); if (d > 170 || c.destruido) continue; const s = Math.sin(c.a), q = Math.cos(c.a), h = c.e.L / 2, w = c.e.W * 0.32, y = c.y + c.e.H * 0.44;
     const vx = cam3.position.x - c.x, vz = cam3.position.z - c.z, vf = (vx * s + vz * q) / dist(vx, vz), ff = Math.max(0, vf) ** 1.4, ft = Math.max(0, -vf) ** 1.2;
     if (!c.e.nautico && c.tipo !== 'aviao') for (const l of [1, -1]) { if (c.motorista && ff > 0.02) L.poe(c.x + s * (h + 0.08) - q * l * w, y, c.z + q * (h + 0.08) + s * l * w, 1.25, 1.5, 1.25, 0.85, 0.5 * ff); if ((c.motorista || c.luzFreio) && ft > 0.02) L.poe(c.x - s * (h + 0.1) - q * l * w, y + 0.05, c.z - q * (h + 0.1) + s * l * w, c.luzFreio ? 1.5 : 0.8, 2.2, 0.12, 0.14, (c.luzFreio ? 0.9 : 0.45) * ft); }
-    if (c.motorista && c.y<3 && d < 95 && !c.e.nautico && relogio.dia < 0.6) m.efeitos.leque(c);
+    if (c.motorista && c.y<3 && d < 95 && !c.e.nautico && relogio.claro < 0.6) m.efeitos.leque(c);
     if (emServico(c) || (c === m.jogador.carro && c.tipo === 'policia' && m.policia.estrelas)) {
       const f = (t * 5 + c.e.L + (c.lado || 0)) % 1; for (const l of [1, -1]) { const on = l > 0 ? f < 0.5 : f >= 0.5; L.poe(c.x - s * 0.35 - q * l * 0.38, c.y + 1.52, c.z - q * 0.35 + s * l * 0.38, on ? 3.4 : 0.7, l > 0 ? 3.2 : 0.2, 0.25, l > 0 ? 0.3 : 3.4, on ? 1 : 0.5); }
       if (d < vd) { vd = d; vtr = c; }
@@ -185,7 +212,7 @@ function desenha() {
   const c = m.jogador.carro; pos.nitro += ((c?.usandoNitro ? 1 : 0) - pos.nitro) * 0.12; pos.dano = Math.max(m.jogador.dor || 0, m.jogador.vida < 28 && estado === 'jogo' ? 0.3 + 0.12 * Math.sin(t * 6) : 0); pos.pb += ((m.jogador.estado === 'fim' ? 0.85 : 0) - pos.pb) * 0.05;
   const N = NIVEIS[nivel]; cidade.perto(cam3.position.x, cam3.position.z, N.fino * (TOQUE ? 0.7 : 1), N.ao ? 85 : 0); if (TOQUE) renderer.shadowMap.needsUpdate = !!(quadroSombra ^= 1);   // no celular a sombra é refeita um quadro sim, outro não
   { const k = c && m.jogador.estado === 'carro' ? relogio.noite : 0; farol.intensity = k && k * (c.e.nautico ? 240 : 420); if (k) { const s = Math.sin(c.a), q = Math.cos(c.a); farol.position.set(c.x + s * c.e.L * 0.46, c.y + c.e.H * 0.5, c.z + q * c.e.L * 0.46); farol.target.position.set(c.x + s * 26, c.y - 1.2, c.z + q * 26); } }
-  pos.agua = cam3.position.y < NIVEL_MAR - 0.05 && fundura(cam3.position.x, cam3.position.z) > 0.4 ? 1 : 0; pos.tempo = t; pos.forcaSol = 1 - relogio.noite; pos.fim.uniforms.mar.value.setRGB(0.03, 0.27, 0.33).multiplyScalar(1 - relogio.noite * 0.78 + relogio.dia * 0.35);
+  pos.agua = cam3.position.y < NIVEL_MAR - 0.05 && fundura(cam3.position.x, cam3.position.z) > 0.4 ? 1 : 0; pos.tempo = t; CLIMA.t.value = t % 3600; pos.forcaSol = (1 - relogio.noite) * (1 - CLIMA.nub); { const f = m.jogador.carro || m.jogador.p; m.clima.desenha(t, cam3.position, { x: f.vx || 0, z: f.vz || 0 }, relogio, pos.agua); } m.fitas.desenha(t, cam3.position, L); pos.fim.uniforms.mar.value.setRGB(0.03, 0.27, 0.33).multiplyScalar(1 - relogio.noite * 0.78 + relogio.dia * 0.35);
   renderer.info.reset(); vias(cam3.position);sombraLocal(m);
   sonda.atualiza(c||m.jogador.p,t,nivel>2);
   pos.desenha(cena, cam3);
@@ -255,7 +282,7 @@ $('#abrirCel').onclick=()=>alternaCelular();
 function mudar(e) {m.vidaUrbana.tocar=false; estado = e; m.jogando = e !== 'menu'; document.body.dataset.estado = e; m.entrada.ativo = e === 'jogo'; m.entrada.limpa(); }
 /** Tela cheia e deitada onde o navegador deixa (Android). No iPhone não existe e o jogo segue igual. */
 function telaCheia() { if (!TOQUE || document.fullscreenElement) return; try { document.documentElement.requestFullscreen?.({ navigationUI: 'hide' })?.then(() => screen.orientation?.lock?.('landscape')).catch(() => {}); } catch { /* sem permissão */ } }
-function jogar() { telaCheia(); m.moradia.nascimento(); mudar('jogo'); aquece = 3; m.som.acorda(); m.som.pausa(false); m.entrada.prende(); m.camera.corta(Math.PI); tela.focus?.(); }
+function jogar(deCasa) { telaCheia(); let a = Math.PI; if (deCasa !== true && retoma()) a = m.onde.a; else m.moradia.nascimento(); mudar('jogo'); aquece = 3; m.som.acorda(); m.som.pausa(false); m.entrada.prende(); m.camera.corta(a); tela.focus?.(); }
 function pausar() { mudar('pausa'); m.som.pausa(true); m.entrada.solta(); m.salva(); $('#continuar').focus(); }
 function continuar() { mudar('jogo'); aquece = 1; soma = conta = 0; m.som.pausa(false); m.entrada.prende(); }
 let antesDoMapa = 'jogo';
@@ -271,12 +298,15 @@ function alternaMapa() {
   }
 }
 $('#abrirMapa').onclick = $('#fecharMapa').onclick = $('#verMapa').onclick = alternaMapa;
-$('#jogar').onclick = jogar; $('#continuar').onclick = continuar;
+$('#jogar').onclick = () => jogar(); $('#deCasa').onclick = () => jogar(true);
+if (m.onde) { $('#jogar').textContent = 'Continuar'; $('#deCasa').hidden = false; } $('#continuar').onclick = continuar;
 for (const b of document.querySelectorAll('.trocaAparelho')) b.onclick = () => { if (estado !== 'menu') m.salva(); const u = new URL(location.href); if (!u.searchParams.has('aparelho')) return location.reload(); u.searchParams.delete('aparelho'); location.replace(u.href); };
 $('#reiniciar').onclick = () => { m.salva(); recarrega(); };
-$('#zerar').onclick = (e) => { const b = e.currentTarget; if (!b.dataset.certeza) { b.dataset.certeza = 1; b.textContent = 'Apagar tudo mesmo?'; setTimeout(() => { delete b.dataset.certeza; b.textContent = 'Apagar progresso'; }, 3000); return; } try { localStorage.removeItem(CHAVE); } catch { /* nada salvo */ } m.jogador.dinheiro = 0; m.missoes.feitas = {}; m.missoes.recordes = {}; encerrarServico(m.vidaUrbana);Object.assign(m.vidaUrbana,{consertos:0,corridas:0,etapa:0,final:'',banco:0,entregas:0,energia:0,guiando:false,saque:0,trabalho:null});m.vidaUrbana.bloqueios.fill(0);m.moradia.carregar();m.nav.pin=null;m.salva(); b.textContent = 'Progresso apagado'; };
+$('#zerar').onclick = (e) => { const b = e.currentTarget; if (!b.dataset.certeza) { b.dataset.certeza = 1; b.textContent = 'Apagar tudo mesmo?'; setTimeout(() => { delete b.dataset.certeza; b.textContent = 'Apagar progresso'; }, 3000); return; } try { localStorage.removeItem(CHAVE); } catch { /* nada salvo */ } m.jogador.dinheiro = 0; m.missoes.feitas = {}; m.missoes.recordes = {}; encerrarServico(m.vidaUrbana);Object.assign(m.vidaUrbana,{consertos:0,corridas:0,etapa:0,final:'',banco:0,entregas:0,energia:0,guiando:false,saque:0,trabalho:null});m.vidaUrbana.bloqueios.fill(0);m.moradia.carregar();m.nav.pin=null;m.fitas.zera();m.onde=null;m.jogando=false;m.salva();m.jogando=true; b.textContent = 'Progresso apagado'; };
 if (TOQUE) { m.entrada.ligaToque($('#toque')); ligaRolagem(); $('#centro').append($('#dica'), $('#carronome'), $('#bairro')); }
 addEventListener('beforeunload', () => estado !== 'menu' && m.salva());
+// No celular a aba some sem avisar: guarda assim que o jogo sai da tela.
+document.addEventListener('visibilitychange', () => document.hidden && estado !== 'menu' && m.salva());
 
 function quadro(agora) {
   requestAnimationFrame(quadro); if (!quadroAtivo) return; const real = Math.max(0, (agora - antes) / 1000) || 0.016; antes = agora; let dt = Math.min(real, 0.05); if (m.parada > 0) { m.parada -= real; dt *= 0.12; }   // golpe que pega segura a cena por um instante
@@ -292,7 +322,7 @@ function quadro(agora) {
 // Porta para os testes: simula sem desenhar e lê o estado.
 // Cada unidade vale 1/60 s; window.DT muda o tamanho do passo sem mudar o tempo simulado.
 let sobra = 0, pend = {};
-window.__jogo = { m, relogio, passo: (n, i = {}) => { const dt = window.DT || 1 / 60; for (let k = 0; k < n; k++) { const q = { ...PARADO, ...(typeof i === 'function' ? i(k) : i) }; for (const u in UNICAS) { if (q[u] !== UNICAS[u]) pend[u] = q[u]; q[u] = pend[u] ?? UNICAS[u]; } sobra += 1 / 60; while (sobra >= dt - 1e-9) { sobra -= dt; passo(dt, q); m.camera.passo(m.jogador, q, dt); Object.assign(q, UNICAS); pend = {}; } } }, mede, ajuste: () => ({ nivel, fixo }), desenha: () => { m.hud.passo(0.016); desenha(); }, info: () => ({ ...renderer.info.render }), estado: () => estado, jogar, pausar, nivel: (n) => { if (n >= 0) { nivel = n; ajusta(); } return nivel; }, congela: () => { quadroAtivo = false; }, NEUTRO, alturaChao };
+window.__jogo = { m, relogio, ondeEstou, retoma, passo: (n, i = {}) => { const dt = window.DT || 1 / 60; for (let k = 0; k < n; k++) { const q = { ...PARADO, ...(typeof i === 'function' ? i(k) : i) }; for (const u in UNICAS) { if (q[u] !== UNICAS[u]) pend[u] = q[u]; q[u] = pend[u] ?? UNICAS[u]; } sobra += 1 / 60; while (sobra >= dt - 1e-9) { sobra -= dt; passo(dt, q); m.camera.passo(m.jogador, q, dt); Object.assign(q, UNICAS); pend = {}; } } }, mede, ajuste: () => ({ nivel, fixo }), desenha: () => { m.hud.passo(0.016); desenha(); }, info: () => ({ ...renderer.info.render }), estado: () => estado, jogar, pausar, nivel: (n) => { if (n >= 0) { nivel = n; ajusta(); } return nivel; }, congela: () => { quadroAtivo = false; }, NEUTRO, alturaChao };
 desenha(); $('#carrega').hidden = true; mudar('menu');
 $('#total').textContent = m.nav.resumo() + '  •  ' + real(m.jogador.dinheiro);
 $('#jogar').focus(); requestAnimationFrame((t) => { antes = t; quadro(t); });

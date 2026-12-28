@@ -14,6 +14,8 @@ const apps=[
   ['musica','Rádio','#dfacff','M8 17V5l12-2v12M8 9l12-2M8 17a3 3 0 1 1-3-3h3m12 1a3 3 0 1 1-3-3h3'],
   ['foto','Câmera','#fd9ddf','M2 7h5l2-3h6l2 3h5v14H2zM16 14a4 4 0 1 1-8 0 4 4 0 0 1 8 0'],
   ['casas','Casas','#ffd48d','M2 11L12 3l10 8M5 9v12h14V9m-9 12v-7h4v7'],
+  ['tempo','Tempo','#9fc4ff','M7 15a4 4 0 1 1 1-8 5 5 0 0 1 9 2 3 3 0 0 1 0 6H7m1 3l-1 3m5-3l-1 3m5-3l-1 3'],
+  ['fitas','Fitas','#ff9ecb','M2 5h20v14H2zM9 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0m10 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0M7 19l1-3h8l1 3'],
   ['mapa','Mapa','#70ebfa','M2 5l7-2 6 2 7-2v16l-7 2-6-2-7 2zM9 3v16m6-14v16']
 ];
 export function celular(m,fechar,mapa,fotografar){
@@ -170,6 +172,23 @@ export function celular(m,fechar,mapa,fotografar){
           u.guiando=false;m.nav.pin={x:v.x,z:v.z,nome:v.e.nome};fechar();
         });
       }
+    }else if(id==='tempo'){
+      const c=m.clima;
+      tag('small','AGORA EM '+bairro(j.x,j.z).toUpperCase());tag('h3',c.nome);
+      tag('p',c.fixo?'Tempo travado por você. Escolha Automático para ele voltar a mudar sozinho.':'O tempo muda sozinho. Durante missões e trabalhos ele não vira.');
+      tag('p','Com a pista molhada o carro demora mais para frear e escorrega nas curvas.');
+      for(const [tipo,nome] of [[null,'Automático'],['limpo','Céu limpo'],['nublado','Nublado'],['chuva','Chuva'],['tempestade','Tempestade']])
+        botao(nome+(c.fixo===tipo?'  •  Escolhido':''),()=>{c.escolhe(tipo);tela('tempo');},c.fixo===tipo?'principal':'');
+    }else if(id==='fitas'){
+      const f=m.fitas;
+      tag('small','FITAS DA FREQUÊNCIA 87');tag('h3',f.quantas+' de '+f.total);
+      tag('p','São fitas cor-de-rosa que giram e brilham. Passe por cima, a pé ou dirigindo. Cada uma vale '+real(f.VALOR)+'. Há prêmio extra com 10, 20 e 30. A última dobra a duração do nitro.');
+      const falta=f.maisPerto(j.x,j.z);
+      if(falta)botao('Marcar a mais próxima • '+real(120),()=>{
+        if(u.trabalho||m.missoes.ativa){aviso.textContent='Termine a atividade antes.';return;}
+        gasto(120,()=>{u.guiando=false;m.nav.pin={x:falta.x,z:falta.z,nome:'Fita'};fechar();});
+      },'principal');
+      for(const [b,a,n] of f.porBairro())tag('p',b+'   •   '+a+' / '+n+(a===n?'   ✓':''));
     }else if(id==='musica'){
       tag('small','RÁDIO DO VEÍCULO');tag('h3',m.som.nomeRadio());tag('p','Sua seleção toca quando você dirige.');
       botao('Próxima estação',()=>{m.som.trocaRadio();m.salva();tela('musica');},'principal');

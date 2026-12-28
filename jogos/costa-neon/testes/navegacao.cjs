@@ -1,4 +1,5 @@
 // node testes/navegacao.cjs — Playwright com Chromium ou CANAL=chrome.
+require('./atual.cjs');
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const path = require('node:path');

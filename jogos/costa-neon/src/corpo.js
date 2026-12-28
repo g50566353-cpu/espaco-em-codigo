@@ -217,6 +217,7 @@ export class Corpos {
       if (re) { br += (-2.55 - br) * re; ab += (-0.55 - ab) * re; rz += (l * 0.3 - rz) * re; fechada = false; }
       if (ag && !mi) { br += (-2.35 - br) * ag; ab += (-1.75 - ab) * ag; rz += (-l * 0.2 - rz) * ag; }
       if (p.celular && l < 0) { if (p.celular === 2) { br = -1.15; ab = -0.75; rz = 0.2; } else { br = -0.75; ab = -2.25; rz = -0.12; ry = 0.4; } fechada = true; }
+      if (p.guardaChuva && l < 0) { br = -0.35; ab = -1.75; rz = 0.02; ry = 0; fechada = true; }
       if (p.aponta && l < 0) { br = -1.5; ab = -0.06; rz = 0.08; fechada = false; }
       // Nado: braçada alternada de crawl na horizontal; parado, os braços remam ao lado do corpo.
       if (nada) { const u = p.fase + (l > 0 ? 0 : Math.PI), cr2 = -(((u % 6.28319) + 6.28319) % 6.28319), fora = Math.max(0, Math.sin(u)); br = cr2 * nd - 0.75 * (1 - nd); ab = (-0.25 - fora * 0.9) * nd - (0.5 + 0.25 * Math.sin(p.fase * 1.3)) * (1 - nd); rz = l * (0.12 * nd + (0.85 + 0.3 * Math.sin(p.fase * 1.3)) * (1 - nd)); fechada = false; }

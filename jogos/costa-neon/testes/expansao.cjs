@@ -1,4 +1,5 @@
 // Executar com Playwright e CANAL=chrome. As viagens longas entre bairros são abreviadas.
+require('./atual.cjs');
 const {chromium}=require('playwright');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');

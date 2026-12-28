@@ -2,6 +2,17 @@
 
 Protótipo jogável de mundo aberto em 3D, no navegador. Cidade litorânea fictícia (Baía Coral) ao pôr do sol, com neon, praia, mar, ilha, trânsito, polícia e missões. Nome, mapa, carros, letreiros e músicas são originais.
 
+## Versão 7.0 · Dia de chuva
+
+- **Tempo.** O céu muda sozinho: limpo, nublado, chuva e tempestade. A chuva molha o asfalto, que reflete o neon, forma anéis nas poças e demora mais para secar do que para molhar. Na tempestade há trovão e um clarão lento, um por vez, sem piscar a tela.
+- **Pista molhada.** O carro demora mais para frear e escorrega nas curvas, e a moto sente mais. O trânsito anda mais devagar. A velocidade máxima não muda. Parte dos pedestres abre guarda-chuva. Durante missões e trabalhos o tempo não vira.
+- **C → Tempo** mostra o tempo atual e deixa travar um deles, ou voltar ao automático.
+- **Continuar de onde parou.** O jogo guarda o lugar, o veículo, a hora, a vida e o colete a cada 30 segundos e ao sair. No menu, **Continuar** volta para lá e **Começar do ponto de partida** usa a casa escolhida ou a orla. Em missão, fuga, voo ou mergulho vale o último lugar seguro.
+- **Fitas da Frequência 87.** São 30 fitas cor-de-rosa espalhadas pela cidade, pelos píeres e pela ilha. Cada uma vale R$ 200, com prêmio extra na 10ª, na 20ª e na 30ª. A última dobra a duração do nitro. **C → Fitas** mostra quantas faltam em cada bairro e marca a mais próxima por R$ 120.
+- **Consertos.** Barcos de passeio que encostavam no píer da ilha ficavam presos ali; agora saem de ré ou são trocados. O título do menu não é mais cortado em telas de 720 pontos de altura.
+
+Para testar esta versão: `node testes/clima.cjs clima`, `onde`, `fitas`, `barcos` e `tela`. `node testes/clima.cjs telas <pasta>` salva imagens de cada tempo.
+
 ## Versão 6.0 · Mar aberto
 
 - **Veículos sólidos.** Quem está a pé não atravessa mais a lataria: anda em volta, sobe no capô e no teto pulando e, ao embarcar, dá a volta por fora até a porta. Veículos também não entram uns nos outros nas batidas.
@@ -48,7 +59,7 @@ Baía Coral agora tem 70 quarteirões, a Vila do Trilho, o Jardim dos Ipês e o 
 - **E** no balcão permite falar com o contato da história, concluir uma entrega ou comprar comida e café. Segurar **G** por 2,4 segundos ativa um assalto. No toque, segure o botão do balcão. Saia da loja e perca as estrelas para receber o saque. Se for preso ou desmaiar antes, perde o saque. Cada caixa leva três minutos para reabrir.
 - **W** na pista acelera e faz decolar. Mantenha a tecla até atravessar o arco da campanha. Solte para nivelar. **A/D** viram, **S** desce e **O** liga ou desliga o pouso assistido. O avião faz uma curva automática perto da borda. Pare antes de usar **E** para sair.
 - **Trabalho** oferece entregas de 125 segundos. **Banco** guarda dinheiro, **Oficina** conserta veículos parados, **Câmera** permite baixar uma foto do jogo e **Rádio** troca a estação.
-- O saldo, a etapa da campanha, a escolha final e as entregas concluídas ficam no navegador. A posição, o veículo, as atividades temporárias e as perseguições não são mantidos ao fechar o jogo. O armazenamento depende da origem que o navegador atribui à prévia.
+- O saldo, a etapa da campanha, a escolha final e as entregas concluídas ficam no navegador. As atividades temporárias e as perseguições não são mantidas ao fechar o jogo. O armazenamento depende da origem que o navegador atribui à prévia.
 
 ## Mapa e progresso
 
@@ -119,6 +130,7 @@ No toque, **Mirar** liga e desliga, **Descer** e **Subir** servem para nadar, e 
 | `src/veiculos.js`, `carros_modelo.js` | física arcade única para todos os carros, e os modelos |
 | `src/transito.js`, `policia.js`, `pessoas.js` | trânsito, perseguição e pedestres |
 | `src/jogador.js`, `camera.js`, `entrada.js` | jogador, câmera, teclado, mouse e toque |
+| `src/clima.js`, `fitas.js` | tempo, chuva e guarda-chuvas; fitas escondidas |
 | `src/aparelho.js` | pergunta do aparelho, antes de montar a cidade |
 | `src/missoes.js`, `hud.js`, `audio.js`, `efeitos.js` | missões, painel, som e partículas |
 | `src/main.js` | junta tudo, menu, pausa e qualidade automática |

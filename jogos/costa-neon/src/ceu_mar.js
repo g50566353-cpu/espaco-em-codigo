@@ -23,15 +23,16 @@ export function criarCeu(renderer, cena) {
         float a = fb(u * vec2(1.5, 3.6) + vec2(t * 0.004, 0.0)), k = smoothstep(0.42, 0.72, a) * smoothstep(0.015, 0.12, n.y) * (1.0 - smoothstep(0.55, 0.95, n.y));
         float borda = smoothstep(0.46, 0.60, a) - smoothstep(0.60, 0.80, a);
         vec3 nuv = mix(vec3(0.58,0.54,0.63), vec3(1.0,0.70,0.49), pow(max(s,0.0), 1.5)) + vec3(1.0,0.55,0.35) * borda * (0.28 + 0.7 * pow(max(s,0.0), 4.0));
-        nuv = mix(mix(nuv, vec3(0.93,0.96,1.0) * (0.78 + 0.35*borda), dia), vec3(0.075,0.075,0.13) + vec3(0.10,0.11,0.17)*borda, noite);
+        float nb = nublado(); nuv = mix(mix(nuv, vec3(0.93,0.96,1.0) * (0.78 + 0.35*borda), dia), vec3(0.075,0.075,0.13) + vec3(0.10,0.11,0.17)*borda, noite);
+        k = mix(k, smoothstep(0.18, 0.66, a) * smoothstep(0.0, 0.12, n.y), nb); nuv = mix(nuv, cinza()*(0.62 + 0.62*a), nb);
         c = mix(c, nuv, k * 0.72);
         vec2 e = floor(n.xz / (n.y + 0.4) * 130.0); float q = h2(e);
-        c += vec3(0.9,0.85,1.0) * step(0.9965, q) * mix(smoothstep(0.35, 0.8, n.y)*0.8, smoothstep(0.02, 0.3, n.y)*(0.7+0.5*sin(t*2.0+q*900.0)), noite) * (1.0 - k) * (1.0 - dia);
-        c += vec3(0.7,0.78,1.0) * step(0.985, h2(e + 7.3)) * step(0.86, rn(n.xz*3.0 + 4.0)) * noite * 0.5 * (1.0 - k);
+        c += vec3(0.9,0.85,1.0) * step(0.9965, q) * mix(smoothstep(0.35, 0.8, n.y)*0.8, smoothstep(0.02, 0.3, n.y)*(0.7+0.5*sin(t*2.0+q*900.0)), noite) * (1.0 - k) * (1.0 - dia) * (1.0 - nb);
+        c += vec3(0.7,0.78,1.0) * step(0.985, h2(e + 7.3)) * step(0.86, rn(n.xz*3.0 + 4.0)) * noite * 0.5 * (1.0 - k) * (1.0 - nb);
       }
-      c = mix(c, mix(vec3(7.0,4.0,1.5), vec3(9.0,8.2,6.6), dia), smoothstep(0.99895, 0.99925, s) * step(-0.02, n.y));
+      c = mix(c, mix(vec3(7.0,4.0,1.5), vec3(9.0,8.2,6.6), dia), smoothstep(0.99895, 0.99925, s) * step(-0.02, n.y) * (1.0 - smoothstep(0.25, 0.7, nublado())));
       vec3 L = vec3(${LUA.toArray().map((v) => v.toFixed(4)).join(',')}); float l = dot(n, L);
-      if (l > 0.9988) { vec2 p = (n - L*l).xz * 34.0; float cr = 0.72 + 0.34*fb(p*1.7 + 5.0); c = mix(c, vec3(1.9,2.0,2.3)*cr, smoothstep(0.99885, 0.99905, l) * noite); }
+      if (l > 0.9988) { vec2 p = (n - L*l).xz * 34.0; float cr = 0.72 + 0.34*fb(p*1.7 + 5.0); c = mix(c, vec3(1.9,2.0,2.3)*cr, smoothstep(0.99885, 0.99905, l) * noite * (1.0 - smoothstep(0.25, 0.7, nublado()))); }
       gl_FragColor = vec4(c, 1.0);
     }`,
   });
@@ -47,7 +48,7 @@ export function criarCeu(renderer, cena) {
   /** O reflexo é refeito só quando a luz do céu mudou de verdade. */
   return (tempo) => {
     mat.uniforms.t.value = tempo;
-    if (Math.abs(FASE.r - feita.r) + Math.abs(FASE.g - feita.g) + Math.abs(FASE.b - feita.b) < 0.09) return;
+    if (Math.abs(FASE.r - feita.r) + Math.abs(FASE.g - feita.g) + Math.abs((FASE.b % 1) - (feita.b % 1)) + Math.abs(Math.floor(FASE.b) - Math.floor(feita.b)) / 64 < 0.09) return;
     feita.copy(FASE); chao.material.color.set(0x4a2f55).lerp(new THREE.Color(0x8a8078), FASE.r).lerp(new THREE.Color(0x15121f), FASE.g); const novo = pm.fromScene(mini, 0.02, 0.1, 50); cena.environment = novo.texture; rt?.dispose(); rt = novo;
   };
 }
@@ -92,11 +93,11 @@ export function criarMar(cena) {
         vec3 r = reflect(-v, n); r.y = abs(r.y) + 0.01; r = normalize(r);
         float raso = exp(-max(D, 0.0)*0.42);
         vec3 prof = mix(mix(vec3(0.030,0.105,0.215), vec3(0.018,0.16,0.33), dia), vec3(0.008,0.018,0.045), noite), claro = mix(mix(vec3(0.10,0.50,0.50), vec3(0.09,0.62,0.63), dia), vec3(0.02,0.075,0.105), noite);
-        vec3 cor = mix(prof, claro, raso);
+        claro *= 1.0 - 0.45*nublado(); vec3 cor = mix(mix(prof, cinza()*0.34, nublado()*0.6), claro, raso);
         cor += claro * pow(max(0.0, 1.0 - abs(rn(p*0.8 + t*0.35) - rn(p*0.8 - t*0.3 + 3.0))*3.2), 6.0) * raso * 0.55;                 // cáusticas no raso
         cor += claro * smoothstep(0.68, 0.95, a) * 0.22;                                                                              // crista translúcida
         cor = mix(cor, corCeu(r), clamp(fr, 0.0, 0.9));
-        cor += mix(vec3(1.0,0.55,0.25), vec3(1.0,0.96,0.88), dia) * pow(max(dot(r, S), 0.0), 260.0) * 2.4 * (1.0 - noite) + vec3(0.62,0.72,1.0) * pow(max(dot(r, L), 0.0), 150.0) * 0.9 * noite;
+        cor += mix(vec3(1.0,0.55,0.25), vec3(1.0,0.96,0.88), dia) * pow(max(dot(r, S), 0.0), 260.0) * 2.4 * (1.0 - noite) * (1.0 - nublado()) + vec3(0.62,0.72,1.0) * pow(max(dot(r, L), 0.0), 150.0) * 0.9 * noite * (1.0 - nublado());
         // Espuma: duas linhas que vão e voltam na beira, mais carneirinhos ao largo.
         float vai = sin(t*0.6 + rn(p*0.05)*7.0)*0.10 + rn(p*0.22)*0.16, esp = 1.0 - smoothstep(0.02, 0.17, abs(D - 0.10 - vai)); esp = max(esp, 0.75*(1.0 - smoothstep(0.0, 0.14, abs(D - 0.62 - vai*1.6)))); esp = max(esp, 1.0 - smoothstep(0.0, 0.10, D));
         esp *= smoothstep(0.26, 0.60, fb(p*0.9 + t*0.12) + 0.14); esp = max(esp, smoothstep(0.665, 0.78, fb(p*vec2(0.10,0.055) + vec2(t*0.05, 0.0)))*smoothstep(0.42, 0.62, fb(p*1.3 - t*0.2))*0.55*lod);

@@ -1,4 +1,5 @@
 // Cobertura específica da expansão. Aproxima o jogador dos pontos de interesse e usa os controles reais.
+require('./atual.cjs');
 const {chromium}=require('playwright');
 const path=require('node:path'),{pathToFileURL}=require('node:url'),assert=require('node:assert/strict');
 (async()=>{

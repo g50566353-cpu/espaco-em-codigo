@@ -146,10 +146,13 @@ export class Mar {
         if (!c.meta || dist(c.meta.x - c.x, c.meta.z - c.z) < 26 || (c.tMeta -= dt) < 0) { c.tMeta = 40; for (let t = 0; t < 8; t++) { const x = c.x + acaso(-220, 220), z = c.z + acaso(-220, 220); if (x < LIM.x1 - 40 && Math.abs(z) < LIM.z1 - 40 && fundura(x, z) > 2.4) { c.meta = { x, z }; break; } } c.meta ||= { x: c.x, z: c.z }; }
         c.tRumo = (c.tRumo || 0) - dt; if (c.tRumo <= 0) { c.tRumo = 0.25; let a = this.guia(c, c.meta.x, c.meta.z, 0.25); for (const o of [...L.filter((o) => o !== c && o.e.nautico), ...(J.nadando ? [J.p] : [])]) { const dx = o.x - c.x, dz = o.z - c.z, d = dist(dx, dz); if (d < 22 && dx * Math.sin(c.a) + dz * Math.cos(c.a) > 0) a += Math.sign(difAng(Math.atan2(dx, dz), c.a) || 1) * 0.9; } c.rumo = a; }
         const g = difAng(c.a, c.rumo ?? c.a); k.dir = limitar(-g * 1.8, -1, 1); k.acel = c.vf < c.e.vmax * c.ritmo * (Math.abs(g) > 0.8 ? 0.5 : 1) ? 0.8 : 0;
+        // Preso no píer ou no raso: em 3 s quase não saiu do lugar. Dá ré virando e escolhe outro destino; se não bastar, tenta para a frente. Depois de três tentativas, some quando ninguém estiver vendo e outro barco nasce no lugar.
+        if (c.tRe > 0) { c.tRe -= dt; k.acel = c.sentido; k.dir = c.ladoRe; if (c.tRe <= 0) { c.meta = c.marca = null; } }
+        else if (!c.marca || (c.marca.t += dt) > 3) { if (c.marca && dist(c.x - c.marca.x, c.z - c.marca.z) < 4) { c.voltas = (c.voltas || 0) + 1; c.preso ||= { x: c.x, z: c.z }; c.tRe = acaso(2.5, 5); c.sentido = c.sentido === -1 ? 1 : -1; c.ladoRe = Math.random() < 0.5 ? -1 : 1; } else if (c.preso && dist(c.x - c.preso.x, c.z - c.preso.z) > 22) { c.voltas = 0; c.preso = null; } c.marca = { x: c.x, z: c.z, t: 0 }; }
       }
     }
     this.t -= dt; if (this.t > 0) return; this.t = 0.5; let n = 0, p = 0;
-    for (const c of [...L]) { if (!c.e.nautico || c.fixo || c.missao || c.seu || c === J.carro) continue; const d = dist(c.x - m.foco.x, c.z - m.foco.z); if ((d > 330 || (c.papel === 'largado' && d > 130)) && !m.visivel(c.x, c.z, 170)) { m.frota.remover(c); continue; } if (c.papel === 'perseguicao') p++; else if (c.motorista) n++; }
+    for (const c of [...L]) { if (!c.e.nautico || c.fixo || c.missao || c.seu || c === J.carro) continue; const d = dist(c.x - m.foco.x, c.z - m.foco.z); if ((d > 330 || c.voltas > 2 || (c.papel === 'largado' && d > 130)) && !m.visivel(c.x, c.z, 170)) { m.frota.remover(c); continue; } if (c.papel === 'perseguicao') p++; else if (c.motorista) n++; }
     if (m.foco.x > 120 && n < 5) this.nasce(sorteia(['lancha', 'lancha', 'jetski', 'jetski', 'traineira']), 'mar', 90, 280);
     // Estrelas com o jogador na água: sai a patrulha.
     const P = m.policia; if (noMar && P.estrelas && P.oculto < 3 && p < Math.min(3, P.estrelas) && fundura(alvo.x, alvo.z) > 1.5) { const c = this.nasce('patrulha', 'perseguicao', 80, 150); if (c) { P.recruta(c); m.hud.aviso('Patrulha marítima a caminho', 'ruim'); } }

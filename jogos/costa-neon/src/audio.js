@@ -25,7 +25,7 @@ export class Som {
     // Motor: duas ondas graves + ruído, abertas por um filtro que segue o giro.
     this.mG = this.ganho(0, this.fx); const f = (this.mF = c.createBiquadFilter()); f.type = 'lowpass'; f.frequency.value = 300; f.Q.value = 2.5; f.connect(this.mG);
     this.m1 = this.osc('sawtooth', 50, this.ganho(0.5, f)); this.m2 = this.osc('square', 25, this.ganho(0.32, f)); this.m3 = this.osc('sawtooth', 75, this.ganho(0.2, f));
-    this.pneu = this.laco('bandpass', 1500, 6); this.pneu2 = this.laco('bandpass', 2300, 9); this.vento = this.laco('highpass', 1400, 0.4); this.mar = this.laco('lowpass', 520, 0.3); this.jato = this.laco('bandpass', 900, 0.8);
+    this.pneu = this.laco('bandpass', 1500, 6); this.pneu2 = this.laco('bandpass', 2300, 9); this.vento = this.laco('highpass', 1400, 0.4); this.mar = this.laco('lowpass', 520, 0.3); this.jato = this.laco('bandpass', 900, 0.8); this.chuva = this.laco('highpass', 2300, 0.3); this.chuva2 = this.laco('lowpass', 620, 0.3);
     this.sG = this.ganho(0, this.fx); const sf = c.createBiquadFilter(); sf.type = 'bandpass'; sf.frequency.value = 1100; sf.Q.value = 0.7; sf.connect(this.sG); this.s1 = this.osc('sawtooth', 700, sf); this.s2 = this.osc('square', 705, this.ganho(0.3, sf));
     this.bG = this.ganho(0, this.fx); this.osc('square', 392, this.bG); this.osc('square', 494, this.bG);
     const eco = c.createDelay(1); eco.delayTime.value = 0.29; const re = this.ganho(0.34, eco); eco.connect(re); this.eco = this.ganho(0.5, eco); eco.connect(this.musica);
@@ -55,6 +55,8 @@ export class Som {
       this.vai(this.vento.g.gain, mar ? limitar(v / 26, 0, 1) * (c.noAr ? 0.05 : 0.17) : limitar(v / 60, 0, 1) ** 2 * 0.1); this.vai(this.jato.g.gain, c.usandoNitro ? 0.4 : 0, 0.05); this.vai(this.jato.f.frequency, 700 + v * 22);
     } else { for (const g of [this.mG, this.pneu.g, this.pneu2.g, this.vento.g, this.jato.g, this.bG]) this.vai(g.gain, 0, 0.09); }
     this.vai(this.mar.g.gain, (J.x > 520 && J.x < 1100 ? limitar(1 - (dentroIlha(J.x, J.z) - 6) / 60, 0.08, 1) : limitar((J.x - 190) / 150, 0, 1)) * (J.mergulho > 0.6 ? 0.25 : 1) * (0.1 + 0.05 * Math.sin(m.tempo * 0.7)), 0.2);
+    // Chuva: chiado aberto na rua, abafado e grave debaixo de um teto.
+    const ch = m.clima?.chuva || 0, teto = m.clima?.casa || (c && !c.e.duas && !c.e.nautico && c.tipo !== 'conversivel') ? 1 : 0; this.vai(this.chuva.g.gain, ch * (teto ? 0.022 : 0.075), 0.3); this.vai(this.chuva2.g.gain, ch * (teto ? 0.2 : 0.11), 0.3);
     let d = 1e9; for (const p of m.frota.lista) if (p.papel === 'perseguicao' || p.papel === 'equipe') d = Math.min(d, dist(p.x - J.x, p.z - J.z));
     this.vai(this.sG.gain, d < 220 ? 0.15 / (1 + d / 24) + 0.012 : 0, 0.1); const u = d < 34 ? Math.abs(((m.tempo * 3.4) % 1) * 2 - 1) : 0.5 - 0.5 * Math.cos(m.tempo * 1.9); this.vai(this.s1.frequency, 640 + u * 720, 0.02); this.vai(this.s2.frequency, 645 + u * 722, 0.02);
     const toca = !!c && this.estacao < RADIOS.length && J.estado !== 'fim'; this.vai(this.musica.gain, toca ? 0.72 : 0, 0.12); if (toca) this.sequencia();
@@ -97,6 +99,8 @@ export class Som {
   buzina(x, z) { if (!this.ok) return; const t = this.c.currentTime, v = this.vol(x, z) * 0.09, f = acaso(330, 460); for (const d of [0, 0.22]) { this.nota('square', f, t + d, 0.17, v); this.nota('square', f * 1.26, t + d, 0.17, v); } }
   buzinaJogador(on) { if (this.ok) this.vai(this.bG.gain, on ? 0.09 : 0, 0.015); }
   toca(l, tipo = 'square', v = 0.1, p = 0.09, dur = 0.16) { if (!this.ok) return; const t = this.c.currentTime; l.forEach((n, i) => this.nota(tipo, HZ(n), t + i * p, dur, v)); }
+  /** Trovão: estalo distante e um ronco comprido, depois do clarão. */
+  trovao(espera, v) { if (!this.ok) return; const t = this.c.currentTime + espera; this.chiado(t, 0.5, v * 0.3, 'bandpass', 420); this.chiado(t + 0.12, 3.4, v * 0.75, 'lowpass', 190); this.nota('sine', 58, t + 0.1, 2.4, v * 0.35, this.fx, { ate: 26, at: 0.2 }); }
   /** Corpo ou casco batendo na água. */
   respingo(x, z) { if (!this.ok || this.c.currentTime < (this.ur || 0)) return; const t = this.c.currentTime, v = this.vol(x, z); this.ur = t + 0.12; this.chiado(t, 0.5, v * 0.5, 'bandpass', 900); this.chiado(t + 0.05, 0.8, v * 0.22, 'highpass', 2400); }
   porta() { if (this.ok) { const t = this.c.currentTime; this.chiado(t + 0.12, 0.09, 0.3, 'lowpass', 700); this.nota('triangle', 110, t + 0.12, 0.1, 0.3, this.fx, { ate: 60 }); } }

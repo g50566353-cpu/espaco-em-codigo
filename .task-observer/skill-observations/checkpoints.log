@@ -355,3 +355,6 @@
 2026-12-27 22:37 [espaco-em-codigo] voz do vídeo morar_debaixo_dagua: none logged. Correção "Tem que ser voz de homen": gosto deste canal e gênero de voz não informado pela lista do serviço; a escolha e a medida ficaram no IDEIAS.md do projeto. Incidente: teste de cinco vozes negado pelo classificador, resolvido medindo o áudio que já existia. Protocolo de início rodado tarde depois da compactação: repetição da observação 0026.
 2026-12-27 22:50 [espaco-em-codigo] final do vídeo morar_debaixo_dagua entregue: none logged; nenhuma correção nova neste turno.
 2026-12-27 23:14 [espaco-em-codigo] voz padrão John gravada no perfil da casa: none logged. Correção do usuário: "Sempre use essa voz nos videos": preferência do canal, guardada em perfil/perfil_da_casa.md, que a skill video-espaco já manda ler.
+2026-12-27 23:40 loaded task-observer — 5 open observations
+2026-12-27 23:40 [espaco-em-codigo] session-start scan: files=40 parsed=40 principles=0
+2026-12-28 00:13 [espaco-em-codigo] costa-neon 7 (clima, continuar, fitas): logged 1 observation, stale-build-passes-regression; no user correction in this task

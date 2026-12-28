@@ -54,7 +54,8 @@ export class Frota {
     const pista=areia?praia:naRua(c.x,c.z)||c.x<-640||c.x>300&&(naPonte(c.x,c.z)||naRuaIlha(c.x,c.z))?1:.91;
     // Filtra a transição entre pisos. Pneu em escorregamento deixa menos aderência para frear.
     c.piso=(c.piso??pista)+(pista-(c.piso??pista))*amortece(13,dt);
-    const grip=c.piso;
+    // Chuva: menos aderência para frear e virar. A velocidade máxima não muda.
+    const grip=c.piso*(1-(moto?.22:.17)*(this.molhado||0));
     const freio=(moto?25:e.massa>1.55?21:e.vmax>50?27:24)*grip*(1-.22*Math.min(1,Math.abs(c.vl)/8));
     const s = Math.sin(c.a), q = Math.cos(c.a);
     let vf = c.vx * s + c.vz * q, vl = -c.vx * q + c.vz * s;
@@ -62,12 +63,12 @@ export class Frota {
     let acel = morto ? 0 : k.acel;
     const nitro = !morto && k.nitro && c.nitro > 0.02 && acel > 0 && !c.agua;
     c.usandoNitro = nitro;
-    c.nitro = limitar(c.nitro + (nitro ? -dt / 3.2 : dt / 14 + (c.drift ? dt / 7 : 0)), 0, 1);
+    c.nitro = limitar(c.nitro + (nitro ? -dt / (c.tanque || 3.2) : dt / 14 + (c.drift ? dt / 7 : 0)), 0, 1);
     c.dir += (k.dir - c.dir) * amortece(Math.abs(k.dir) > 0.01 ? 9 : 14, dt);
     c.luzFreio = (acel < 0 && vf > 0.5) || k.freioMao;
 
     if (!c.noAr) {
-      const vmax = e.vmax * grip * (nitro ? 1.24 : 1), rap = Math.abs(vf);
+      const vmax = e.vmax * c.piso * (nitro ? 1.24 : 1), rap = Math.abs(vf);
       if (acel > 0) vf += (vf < -0.5 ? freio : e.acel * grip * (nitro ? 1.9 : 1) * Math.max(0, 1 - (vf / vmax) ** 2) + (vf < 12 ? 2.5 : 0)) * acel * dt;
       else if (acel < 0) vf += (vf > 0.6 ? freio : 10 * Math.max(0, 1 + vf / 12)) * acel * dt;
       else vf -= Math.sign(vf) * Math.min(rap, ((areia?5.6:1.55)+rap*rap*.00145) * dt);

@@ -14,11 +14,18 @@ const vec = (v) => `vec3(${v.x.toFixed(4)},${v.y.toFixed(4)},${v.z.toFixed(4)})`
  */
 export const FASE = new THREE.Color().setRGB(0, 0, 0.379, THREE.LinearSRGBColorSpace);
 export const LUA = new THREE.Vector3(0.80, 0.40, -0.45).normalize();
+/**
+ * Clima para os shaders. A nebulosidade (0 a 1, em 64 passos) vai na parte inteira de FASE.b; a parte com vírgula é a altura do sol.
+ * molhado = água no chão; pingos = chuva caindo agora.
+ */
+export const CLIMA = { nub: 0, molhado: { value: 0 }, pingos: { value: 0 }, t: { value: 0 } };
 /** Direção do sol no céu, com a mesma conta do shader. */
-export const dirSol = (alvo) => { const e = -0.4 + 1.4 * FASE.b; return alvo.set(Math.cos(e) * 0.9393, Math.sin(e), Math.cos(e) * 0.3431); };
+export const dirSol = (alvo) => { const e = -0.4 + 1.4 * (FASE.b % 1); return alvo.set(Math.cos(e) * 0.9393, Math.sin(e), Math.cos(e) * 0.3431); };
 /** Cor do céu em qualquer direção: usada pelo céu, pelo mar e pela névoa. */
 export const GLSL_CEU = /* glsl */`
-vec3 dirSol(){ float e = -0.4 + 1.4*fogColor.b; return vec3(cos(e)*0.9393, sin(e), cos(e)*0.3431); }
+float nublado(){ return floor(fogColor.b)/64.0; }
+vec3 cinza(){ return mix(mix(vec3(0.36,0.31,0.37), vec3(0.47,0.53,0.60), fogColor.r), vec3(0.036,0.040,0.070), fogColor.g); }
+vec3 dirSol(){ float e = -0.4 + 1.4*fract(fogColor.b); return vec3(cos(e)*0.9393, sin(e), cos(e)*0.3431); }
 vec3 corCeu(vec3 d){
   float h = max(d.y, 0.0), s = max(dot(d, dirSol()), 0.0), dia = fogColor.r, noite = fogColor.g;
   vec3 c = mix(vec3(1.0,0.57,0.32), vec3(0.92,0.57,0.44), smoothstep(0.0,0.12,h));
@@ -27,9 +34,10 @@ vec3 corCeu(vec3 d){
   vec3 cd = mix(vec3(0.66,0.82,0.95), vec3(0.34,0.60,0.92), smoothstep(0.0,0.22,h)); cd = mix(cd, vec3(0.085,0.27,0.66), smoothstep(0.14,0.85,h));
   vec3 cn = mix(vec3(0.150,0.105,0.215), vec3(0.050,0.055,0.135), smoothstep(0.0,0.20,h)); cn = mix(cn, vec3(0.010,0.016,0.048), smoothstep(0.15,0.75,h));
   c = mix(mix(c, cd, dia), cn, noite);
-  c += vec3(1.0,0.45,0.10) * pow(s, 6.0) * 0.34 * (1.0 - smoothstep(0.0,0.5,h)) * (1.0-dia*0.8) * (1.0-noite);
-  c += mix(vec3(1.0,0.62,0.25), vec3(1.0,0.95,0.85), dia) * pow(s, 160.0) * 0.8 * (1.0-noite);
-  float l = max(dot(d, ${vec(LUA)}), 0.0); c += vec3(0.45,0.55,0.85) * (pow(l, 9.0)*0.05 + pow(l, 260.0)*0.35) * noite;
+  float nb = nublado(), abre = 1.0 - nb; c = mix(c, cinza()*(1.12 - 0.42*smoothstep(0.0,0.6,h)), nb*0.94);
+  c += vec3(1.0,0.45,0.10) * pow(s, 6.0) * 0.34 * (1.0 - smoothstep(0.0,0.5,h)) * (1.0-dia*0.8) * (1.0-noite) * abre;
+  c += mix(vec3(1.0,0.62,0.25), vec3(1.0,0.95,0.85), dia) * pow(s, 160.0) * 0.8 * (1.0-noite) * abre;
+  float l = max(dot(d, ${vec(LUA)}), 0.0); c += vec3(0.45,0.55,0.85) * (pow(l, 9.0)*0.05 + pow(l, 260.0)*0.35) * noite * abre;
   return c;
 }`;
 /** Para shaders sem névoa, que precisam declarar a uniforme por conta própria: junte { fogColor: { value: FASE } }. */
@@ -67,25 +75,27 @@ const RELEVO = (f, k) => `if (vNw.y > 0.5) { float a = texture2D(rd, vPw.xz*${f}
 /** Luz somada que respeita a névoa: some com a distância em vez de clarear o horizonte. */
 export function somaComNevoa(m) { m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <fog_fragment>', '#ifdef USE_FOG\n gl_FragColor.rgb *= exp(-fogDensity*fogDensity*vFogDepth*vFogDepth*1.6);\n#endif'); }; m.customProgramCacheKey = () => 'soma'; return m; }
 
+/** Anéis de pingo: em cada célula um círculo nasce, abre e some, com atraso próprio. Devolve a inclinação da água. */
+const ANEIS = `vec2 aneis(vec2 p){ vec2 r = vec2(0.0); for (int k=0;k<2;k++){ vec2 q = p*(k==0?2.1:3.3) + float(k)*0.37, c = floor(q); float h = fract(sin(dot(c, vec2(12.9898,78.233)))*43758.5453), f = fract(agT*(0.9 + h*0.5) + h*7.0); vec2 d = fract(q) - 0.5 - (vec2(fract(h*13.0), fract(h*29.0)) - 0.5)*0.4; float l = length(d) + 1e-4; r += d/l*sin((l - f*0.42)*46.0)*smoothstep(0.075, 0.0, abs(l - f*0.42))*(1.0 - f)*0.34; } return r; }`;
 /** Asfalto: remendos, trincas, poças que espelham o céu. */
 export function materialAsfalto(map) {
   const m = new THREE.MeshStandardMaterial({ map, color: 0x9d97a6, roughness: 0.72, metalness: 0, envMapIntensity: 0.9 });
   m.onBeforeCompile = (s) => {
-    s.uniforms.rd = { value: RUIDO };
+    s.uniforms.rd = { value: RUIDO }; s.uniforms.agW = CLIMA.molhado; s.uniforms.agP = CLIMA.pingos; s.uniforms.agT = CLIMA.t;
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vPw; varying vec3 vNw;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvPw = (modelMatrix*vec4(position,1.0)).xyz; vNw = normal;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vPw; varying vec3 vNw; uniform sampler2D rd; float molhado;')
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vPw; varying vec3 vNw; uniform sampler2D rd; float molhado; uniform float agW, agP, agT;\n' + ANEIS)
       .replace('#include <map_fragment>', `#include <map_fragment>
         float A1 = texture2D(rd, vPw.xz*0.013).r, A2 = texture2D(rd, vPw.xz*0.047 + 0.3).r, A3 = texture2D(rd, vPw.xz*0.9).g;
-        molhado = smoothstep(0.545, 0.64, A1*0.62 + A2*0.38); diffuseColor.rgb *= 0.74 + A2*0.30 + A3*0.26;
+        molhado = smoothstep(0.545 - agW*0.11, 0.64 - agW*0.10, A1*0.62 + A2*0.38); float umido = max(molhado, agW*0.74); diffuseColor.rgb *= 0.74 + A2*0.30 + A3*0.26;
         float tr = abs(texture2D(rd, vPw.xz*0.034 + 0.7).r - 0.5); diffuseColor.rgb *= mix(0.45, 1.0, smoothstep(0.0, 0.0045 + fwidth(tr), tr));
         vec2 eixo = abs(mod(vPw.xz+vec2(45.,0.),90.)-45.);
         float via=mod(min(eixo.x,eixo.y),4.4);
         float faixa=1.-smoothstep(.13,.58,abs(abs(via-2.2)-.8));
         float borda=smoothstep(8.8,10.1,min(eixo.x,eixo.y));
-        diffuseColor.rgb *= (1.-faixa*(.11+.13*A2))*(1.-.43*borda)*(1.-molhado*.47);
+        diffuseColor.rgb *= (1.-faixa*(.11+.13*A2))*(1.-.43*borda)*(1.-umido*.47);
         diffuseColor.rgb += vec3(.024,.021,.017)*A3*borda;`)
-      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(0.53 + A3*0.29, 0.118, molhado);')
-      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + RELEVO('0.8', '(1.5 * (1.0 - molhado))'));
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(0.53 + A3*0.29, 0.118, umido);')
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + RELEVO('0.8', '(1.5 * (1.0 - umido))') + '\nif (agP > 0.02) { vec2 an = aneis(vPw.xz)*agP*(0.35 + 0.65*molhado)*(1.0 - smoothstep(9.0, 24.0, length(vViewPosition))); normal = normalize(normal + (viewMatrix*vec4(an.x, 0.0, an.y, 0.0)).xyz); }');
   };
   m.customProgramCacheKey = () => 'asfalto'; return m;
 }
@@ -127,7 +137,7 @@ export function materialGeral({ cidade = false, ...op } = {}) {
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vMat.x;')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vMat.y;')
       .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += diffuseColor.rgb * vMat.z;');
-    if (cidade) { mundo(s); s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\nif (vMat.z < 0.3 && vMat.x > 0.45) ' + DESGASTE).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + RELEVO('0.55', '1.1')); }
+    if (cidade) { mundo(s); s.uniforms.agW = CLIMA.molhado; s.fragmentShader = s.fragmentShader.replace('uniform sampler2D rd;', 'uniform sampler2D rd; uniform float agW;').replace('float roughnessFactor = vMat.x;', 'float agua = agW*step(0.5, vNw.y)*step(vMat.z, 0.3); diffuseColor.rgb *= 1.0 - agua*0.30; float roughnessFactor = mix(vMat.x, min(vMat.x, 0.30), agua);').replace('#include <color_fragment>', '#include <color_fragment>\nif (vMat.z < 0.3 && vMat.x > 0.45) ' + DESGASTE).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + RELEVO('0.55', '1.1')); }
   };
   m.customProgramCacheKey = () => (cidade ? 'cidade' : 'geral');
   return m;

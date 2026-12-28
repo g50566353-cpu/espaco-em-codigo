@@ -1,4 +1,5 @@
 // O robô encurta viagens para isolar as interações, colisões e transições de estado.
+require('./atual.cjs');
 const {chromium}=require('playwright');
 const path=require('node:path'),{pathToFileURL}=require('node:url'),assert=require('node:assert/strict');
 (async()=>{

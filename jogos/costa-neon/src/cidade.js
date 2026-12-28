@@ -49,7 +49,7 @@ export function criarCidade(cena) {
   palmeiras(cena, solto, r);
   const ilha = criarIlha(cena, neon, arbusto);
   /** Letreiros, janelas e poças de luz acompanham a hora: discretos ao sol, fortes à noite. */
-  const luzes = (dia, noite) => { neon.color.setScalar(2.6 - dia * 1.3 + noite * 0.5); placas.color.setScalar(1.7 - dia * 0.75 + noite * 0.25); brilho.color.setScalar(1 - dia * 0.86 + noite * 0.35); poca.color.setScalar(1 - dia * 0.93 + noite * 0.85); for (const f of Object.values(fachadas)) f.emissiveIntensity = 1.05 - dia * 0.8 + noite * 0.55; };
+  const luzes = (dia, noite, molhado = 0) => { neon.color.setScalar(2.6 - dia * 1.3 + noite * 0.5); placas.color.setScalar(1.7 - dia * 0.75 + noite * 0.25); brilho.color.setScalar(1 - dia * 0.86 + noite * 0.35); poca.color.setScalar((1 - dia * 0.93 + noite * 0.85) * (1 + molhado * 0.9)); for (const f of Object.values(fachadas)) f.emissiveIntensity = 1.05 - dia * 0.8 + noite * 0.55; };
   const sinais = semaforos(cena, solto);
   setores.clear(); finos.clear();   // as listas de construção somam mais de 100 MB; o que fica é a malha pronta
   return { geral, sinais, perto, ilha, luzes };

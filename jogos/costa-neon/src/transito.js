@@ -65,7 +65,7 @@ export class Transito {
     const m = this.m, k = c.ctl; if (!c.via && !c.volta) encaixa(c); const v = c.via, L = v ? eixos(v)[1] : null;
     k.nitro = false; k.freioMao = false;
     if (c.solto > 0) { c.solto -= dt; k.acel = 0; k.dir = 0; if (c.solto <= 0 && (!v || Math.abs(difAng(c.a, angVia(v))) > 1.9) && !c.curva) encaixa(c); return; }
-    if (c.panico > 0) c.panico -= dt; const medo = c.panico > 0; let alvo, quer = medo ? 23 : c.cruzeiro;
+    if (c.panico > 0) c.panico -= dt; const medo = c.panico > 0; let alvo, quer = medo ? 23 : c.cruzeiro * (1 - 0.16 * (m.frota.molhado || 0));
     if (c.curva) {
       while (c.curva.length && dist(c.curva[0].x - c.x, c.curva[0].z - c.z) < 3.2) c.curva.shift();
       if (!c.curva.length) c.curva = null; else { alvo = c.curva[Math.min(1, c.curva.length - 1)]; quer = Math.min(quer, medo ? 10 : 6.4); }
