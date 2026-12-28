@@ -22,3 +22,5 @@ As fontes estão no `roteiro.json`. O vídeo `e_se_ossos` já usa quedas, raio X
 Cuidados: a água-viva "quase consegue" (ela pode ser comida ou adoecer); os prazos do Sol e dos continentes são estimativas, por isso a fala diz "uns" e "podem"; o um décimo e o um milésimo são só a conta, sem afirmar que o tempo parece mais rápido.
 
 **Voz:** Archie, modelo `elevenlabs_v4` da Higgsfield, uma tomada só. As ressonâncias (F3 de 2614 Hz e F4 de 3497 Hz) ficam ao lado das do John (2672 e 3545), a voz masculina do vídeo anterior, e longe das da Elodie (3149 e 4194). Os tempos das palavras vêm da transcrição do OpusClip AI Producer (`voz_archie/ouvidas.json`). Para trocar a voz, rode `voz_archie/cortar.py`, `voz_archie/montar_linhas.mjs`, `gerar_palavras.py` e `gerar_plano.py`, e renderize de novo.
+
+**Final:** renderizado em 8 pedaços, 4 por vez (`render_pedacos.mjs --base final --partes 8 --juntos 4`), 12 minutos. O mixador entregou −16 LUFS; o áudio da entrega recebeu 2,3 dB com limitador e ficou em −14,7 LUFS.
