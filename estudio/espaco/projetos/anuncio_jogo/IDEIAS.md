@@ -13,6 +13,8 @@ E se você pudesse entrar no mundo dos nossos vídeos e jogar? Esse é o Procure
 
 ## Como refazer
 
+O áudio da voz fica fora do git, como nos outros projetos: baixe do histórico do Higgsfield (trabalho que começa com `5a5ea799`) para `voz_final/bruto/tudo.mp3`.
+
 Rode tudo nesta pasta, nesta ordem:
 
 1. `bash gravar_tudo.sh`: grava as cenas de `cenas_jogo.js` em `saida/q/`, só nos quadros pedidos por `cortes.json`. Para fotos de prova, use `node gravar.cjs a,b --fotos`.
@@ -20,5 +22,3 @@ Rode tudo nesta pasta, nesta ordem:
 3. `node montar.cjs --trecho 0,253` e também `253,506`, `506,760` e `760,1013` (podem rodar juntos): legendas de `palavras.json`, nome do jogo, aparelhos, cartão do comentário e marca d'água.
 4. `python3 som.py`: voz, música do jogo refeita em código e quatro efeitos, com alvo de -14 LUFS.
 5. `bash juntar.sh`: gera `entrega/procurei-e-achei-game.mp4`.
-
-A máscara de recorte de cada aparelho está em `APARELHO`, dentro de `montar.cjs`.
