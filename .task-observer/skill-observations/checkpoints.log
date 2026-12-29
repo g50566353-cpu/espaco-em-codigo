@@ -384,3 +384,7 @@
 2026-12-28 21:17:56 [espaco-em-codigo] checkpoint: Procurei e Achei Game publicado — none logged; incident: the test's seeding page (estilo.css) does not exist in the published folder, so the shop test reported a 404 (project test bug, fixed in testes/abre.cjs); no user corrections
 2026-12-28 23:39:40 [espaco-em-codigo] checkpoint: quem dirigia desce do veículo emprestado — none logged; no incidents; no user corrections (new feature request)
 2026-12-28 23:46:38 [espaco-em-codigo] checkpoint: mudança do empréstimo publicada — none logged; no incidents; no user corrections
+2026-12-29 00:02 loaded video-espaco — 18 open observations
+2026-12-29 00:16 loaded task-observer — 5 open observations
+2026-12-29 00:16 [saida] session-start scan: files=46 parsed=46 principles=0
+2026-12-29 00:19:46 [espaco-em-codigo] anuncio do jogo (video): extended 0026 (After a compaction, the protocol ran late again); no new observation. Incidents: slow moving average in som.py (project script bug, fixed); logo cut at the right edge (seen in the proof frames, fixed); audio peak above target (measured, fixed). No user corrections.

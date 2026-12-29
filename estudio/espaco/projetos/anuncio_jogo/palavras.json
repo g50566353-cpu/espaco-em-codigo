@@ -1,0 +1,576 @@
+[
+{
+"t": "E se",
+"a": 0.08,
+"b": 0.24,
+"ouro": false,
+"logo": false
+},
+{
+"t": "você",
+"a": 0.3,
+"b": 0.56,
+"ouro": false,
+"logo": false
+},
+{
+"t": "pudesse",
+"a": 0.58,
+"b": 1.0,
+"ouro": false,
+"logo": false
+},
+{
+"t": "entrar",
+"a": 1.04,
+"b": 1.32,
+"ouro": true,
+"logo": false
+},
+{
+"t": "no mundo",
+"a": 1.36,
+"b": 1.82,
+"ouro": true,
+"logo": false
+},
+{
+"t": "dos",
+"a": 1.86,
+"b": 2.0,
+"ouro": false,
+"logo": false
+},
+{
+"t": "nossos",
+"a": 2.04,
+"b": 2.36,
+"ouro": false,
+"logo": false
+},
+{
+"t": "vídeos",
+"a": 2.4,
+"b": 2.82,
+"ouro": true,
+"logo": false
+},
+{
+"t": "e jogar?",
+"a": 3.12,
+"b": 3.66,
+"ouro": true,
+"logo": false
+},
+{
+"t": "Esse",
+"a": 4.26,
+"b": 4.52,
+"ouro": false,
+"logo": false
+},
+{
+"t": "é o",
+"a": 4.54,
+"b": 4.64,
+"ouro": false,
+"logo": false
+},
+{
+"t": "Procurei",
+"a": 4.74,
+"b": 5.26,
+"ouro": false,
+"logo": true
+},
+{
+"t": "e",
+"a": 5.27,
+"b": 5.31,
+"ouro": false,
+"logo": true
+},
+{
+"t": "Achei",
+"a": 5.32,
+"b": 5.6,
+"ouro": false,
+"logo": true
+},
+{
+"t": "Game",
+"a": 5.7,
+"b": 6.02,
+"ouro": false,
+"logo": true
+},
+{
+"t": "uma",
+"a": 6.44,
+"b": 6.6,
+"ouro": false,
+"logo": false
+},
+{
+"t": "ilha inteira",
+"a": 6.64,
+"b": 7.38,
+"ouro": false,
+"logo": false
+},
+{
+"t": "aberta",
+"a": 7.64,
+"b": 8.22,
+"ouro": true,
+"logo": false
+},
+{
+"t": "pra você",
+"a": 8.38,
+"b": 8.74,
+"ouro": false,
+"logo": false
+},
+{
+"t": "explorar",
+"a": 8.76,
+"b": 9.26,
+"ouro": true,
+"logo": false
+},
+{
+"t": "Dá pra",
+"a": 9.84,
+"b": 10.06,
+"ouro": false,
+"logo": false
+},
+{
+"t": "pegar",
+"a": 10.08,
+"b": 10.28,
+"ouro": false,
+"logo": false
+},
+{
+"t": "um carro",
+"a": 10.3,
+"b": 10.56,
+"ouro": true,
+"logo": false
+},
+{
+"t": "emprestado",
+"a": 10.58,
+"b": 11.2,
+"ouro": true,
+"logo": false
+},
+{
+"t": "e quem",
+"a": 11.48,
+"b": 11.7,
+"ouro": false,
+"logo": false
+},
+{
+"t": "tava",
+"a": 11.74,
+"b": 11.92,
+"ouro": false,
+"logo": false
+},
+{
+"t": "dirigindo",
+"a": 11.96,
+"b": 12.5,
+"ouro": false,
+"logo": false
+},
+{
+"t": "ainda",
+"a": 12.64,
+"b": 12.86,
+"ouro": false,
+"logo": false
+},
+{
+"t": "desce",
+"a": 13.02,
+"b": 13.32,
+"ouro": true,
+"logo": false
+},
+{
+"t": "e acena",
+"a": 13.36,
+"b": 13.86,
+"ouro": true,
+"logo": false
+},
+{
+"t": "pra você",
+"a": 13.9,
+"b": 14.38,
+"ouro": false,
+"logo": false
+},
+{
+"t": "Dá pra",
+"a": 14.94,
+"b": 15.14,
+"ouro": false,
+"logo": false
+},
+{
+"t": "andar",
+"a": 15.16,
+"b": 15.34,
+"ouro": false,
+"logo": false
+},
+{
+"t": "de moto",
+"a": 15.4,
+"b": 15.96,
+"ouro": true,
+"logo": false
+},
+{
+"t": "de ônibus",
+"a": 16.18,
+"b": 16.8,
+"ouro": true,
+"logo": false
+},
+{
+"t": "pilotar",
+"a": 17.08,
+"b": 17.46,
+"ouro": false,
+"logo": false
+},
+{
+"t": "lancha",
+"a": 17.58,
+"b": 18.0,
+"ouro": true,
+"logo": false
+},
+{
+"t": "helicóptero",
+"a": 18.14,
+"b": 18.84,
+"ouro": true,
+"logo": false
+},
+{
+"t": "e até",
+"a": 19.02,
+"b": 19.34,
+"ouro": false,
+"logo": false
+},
+{
+"t": "avião!",
+"a": 19.4,
+"b": 19.82,
+"ouro": true,
+"logo": false
+},
+{
+"t": "São",
+"a": 20.42,
+"b": 20.64,
+"ouro": false,
+"logo": false
+},
+{
+"t": "13",
+"a": 20.66,
+"b": 20.96,
+"ouro": true,
+"logo": false
+},
+{
+"t": "missões",
+"a": 21.02,
+"b": 21.42,
+"ouro": true,
+"logo": false
+},
+{
+"t": "ajudando",
+"a": 21.48,
+"b": 21.82,
+"ouro": false,
+"logo": false
+},
+{
+"t": "os moradores",
+"a": 21.84,
+"b": 22.52,
+"ouro": false,
+"logo": false
+},
+{
+"t": "40",
+"a": 23.16,
+"b": 23.34,
+"ouro": true,
+"logo": false
+},
+{
+"t": "estrelas",
+"a": 23.38,
+"b": 23.82,
+"ouro": true,
+"logo": false
+},
+{
+"t": "escondidas",
+"a": 23.88,
+"b": 24.5,
+"ouro": false,
+"logo": false
+},
+{
+"t": "e",
+"a": 24.68,
+"b": 24.74,
+"ouro": false,
+"logo": false
+},
+{
+"t": "30",
+"a": 24.94,
+"b": 25.28,
+"ouro": true,
+"logo": false
+},
+{
+"t": "bichos",
+"a": 25.38,
+"b": 25.68,
+"ouro": true,
+"logo": false
+},
+{
+"t": "pra encontrar",
+"a": 25.74,
+"b": 26.36,
+"ouro": false,
+"logo": false
+},
+{
+"t": "Você",
+"a": 26.92,
+"b": 27.12,
+"ouro": false,
+"logo": false
+},
+{
+"t": "junta",
+"a": 27.18,
+"b": 27.36,
+"ouro": false,
+"logo": false
+},
+{
+"t": "moedas",
+"a": 27.44,
+"b": 27.92,
+"ouro": true,
+"logo": false
+},
+{
+"t": "entra",
+"a": 28.2,
+"b": 28.46,
+"ouro": false,
+"logo": false
+},
+{
+"t": "nas",
+"a": 28.5,
+"b": 28.66,
+"ouro": false,
+"logo": false
+},
+{
+"t": "lojas",
+"a": 28.72,
+"b": 29.1,
+"ouro": true,
+"logo": false
+},
+{
+"t": "troca",
+"a": 29.42,
+"b": 29.68,
+"ouro": false,
+"logo": false
+},
+{
+"t": "de roupa",
+"a": 29.72,
+"b": 30.2,
+"ouro": true,
+"logo": false
+},
+{
+"t": "e compra",
+"a": 30.38,
+"b": 30.76,
+"ouro": false,
+"logo": false
+},
+{
+"t": "a sua",
+"a": 30.78,
+"b": 31.0,
+"ouro": false,
+"logo": false
+},
+{
+"t": "própria",
+"a": 31.16,
+"b": 31.46,
+"ouro": false,
+"logo": false
+},
+{
+"t": "casa",
+"a": 31.58,
+"b": 31.94,
+"ouro": true,
+"logo": false
+},
+{
+"t": "É de",
+"a": 32.46,
+"b": 32.619,
+"ouro": false,
+"logo": false
+},
+{
+"t": "graça",
+"a": 32.659,
+"b": 33.06,
+"ouro": true,
+"logo": false
+},
+{
+"t": "roda",
+"a": 33.38,
+"b": 33.58,
+"ouro": false,
+"logo": false
+},
+{
+"t": "no celular",
+"a": 33.62,
+"b": 34.16,
+"ouro": true,
+"logo": false
+},
+{
+"t": "no tablet",
+"a": 34.38,
+"b": 34.94,
+"ouro": true,
+"logo": false
+},
+{
+"t": "e no",
+"a": 35.06,
+"b": 35.22,
+"ouro": false,
+"logo": false
+},
+{
+"t": "computador",
+"a": 35.26,
+"b": 35.78,
+"ouro": true,
+"logo": false
+},
+{
+"t": "e não",
+"a": 36.1,
+"b": 36.42,
+"ouro": false,
+"logo": false
+},
+{
+"t": "precisa",
+"a": 36.46,
+"b": 36.8,
+"ouro": false,
+"logo": false
+},
+{
+"t": "instalar",
+"a": 36.84,
+"b": 37.3,
+"ouro": false,
+"logo": false
+},
+{
+"t": "nada",
+"a": 37.46,
+"b": 37.8,
+"ouro": true,
+"logo": false
+},
+{
+"t": "Quer jogar",
+"a": 38.28,
+"b": 38.62,
+"ouro": true,
+"logo": false
+},
+{
+"t": "agora?",
+"a": 38.66,
+"b": 38.98,
+"ouro": false,
+"logo": false
+},
+{
+"t": "O link",
+"a": 39.42,
+"b": 39.7,
+"ouro": true,
+"logo": false
+},
+{
+"t": "do jogo",
+"a": 39.74,
+"b": 40.16,
+"ouro": false,
+"logo": false
+},
+{
+"t": "tá no",
+"a": 40.22,
+"b": 40.38,
+"ouro": false,
+"logo": false
+},
+{
+"t": "comentário",
+"a": 40.42,
+"b": 40.82,
+"ouro": true,
+"logo": false
+},
+{
+"t": "fixado!",
+"a": 40.9,
+"b": 41.42,
+"ouro": true,
+"logo": false
+}
+]
