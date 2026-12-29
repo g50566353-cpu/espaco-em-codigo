@@ -16,7 +16,7 @@ export function criarCelular(k) {
     for (let i = 0; i < 15; i++) {
       const x = 52 + i * 29.2, h = 40 + 95 * Math.abs(Math.sin(t * 3.1 + i * 0.9) * Math.cos(t * 1.7 + i * 1.7)), vira = clamp(modo * 1.6 - i / 25);
       c.globalAlpha = 1 - vira; c.fillStyle = '#FFFFFF'; c.beginPath(); c.roundRect(x - 9, 620 - h, 18, 2 * h, 9); c.fill();
-      if (vira > 0.01) { c.globalAlpha = vira; c.font = '900 46px Arial, sans-serif'; for (let j = 0; j < 6; j++) { const b = (i * 7 + j * 5 + Math.floor(t * 3 + i * 0.37)) % 3 ? 1 : 0; c.fillStyle = b ? '#5CF2FF' : '#FF9AD0'; c.fillText(String(b), x, 500 + j * 50); } }
+      if (vira > 0.01) { c.globalAlpha = vira; c.font = '900 46px Arial, sans-serif'; for (let j = 0; j < 6; j++) { const b = (i * 7 + j * 5 + ((i * j) >> 1)) % 3 ? 1 : 0; c.fillStyle = b ? '#5CF2FF' : '#FF9AD0'; c.fillText(String(b), x, 500 + j * 50); } }
       c.globalAlpha = 1;
     }
     c.fillStyle = 'rgba(255,255,255,0.3)'; c.beginPath(); c.roundRect(60, 800, 392, 14, 7); c.fill(); c.fillStyle = '#FFFFFF'; c.beginPath(); c.roundRect(60, 800, 40 + (t * 6) % 340, 14, 7); c.fill();
