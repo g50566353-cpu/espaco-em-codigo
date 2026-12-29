@@ -1,0 +1,1442 @@
+{
+ "titulo": "Como funciona o Bluetooth",
+ "total": 53.73,
+ "linhas": [
+  {
+   "id": "A1",
+   "texto": "Seu fone toca música sem nenhum fio.",
+   "t0": 0.25,
+   "t1": 2.85,
+   "dur": 2.6,
+   "pausa": 0.12,
+   "arquivo": "voz_final/A1.wav",
+   "pedacos": [
+    {
+     "texto": "Seu fone toca música",
+     "bruto": "Seu fone toca música",
+     "ouro": [],
+     "ver": [
+      "fone"
+     ],
+     "t0": 0.35,
+     "t1": 1.53,
+     "palavras": [
+      {
+       "t": "Seu",
+       "t0": 0.35,
+       "t1": 0.49
+      },
+      {
+       "t": "fone",
+       "t0": 0.59,
+       "t1": 0.79
+      },
+      {
+       "t": "toca",
+       "t0": 0.85,
+       "t1": 1.05
+      },
+      {
+       "t": "música",
+       "t0": 1.17,
+       "t1": 1.53
+      }
+     ]
+    },
+    {
+     "texto": "sem nenhum fio.",
+     "bruto": "sem nenhum *fio*.",
+     "ouro": [
+      "fio"
+     ],
+     "ver": [
+      "fone"
+     ],
+     "t0": 1.65,
+     "t1": 2.65,
+     "palavras": [
+      {
+       "t": "sem",
+       "t0": 1.65,
+       "t1": 1.79
+      },
+      {
+       "t": "nenhum",
+       "t0": 1.83,
+       "t1": 2.23
+      },
+      {
+       "t": "fio.",
+       "t0": 2.39,
+       "t1": 2.65
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "texto": "Então como ela atravessa o ar?",
+   "t0": 2.97,
+   "t1": 4.75,
+   "dur": 1.78,
+   "pausa": 0.12,
+   "arquivo": "voz_final/A2.wav",
+   "pedacos": [
+    {
+     "texto": "Então como ela",
+     "bruto": "Então como ela",
+     "ouro": [],
+     "ver": [
+      "notas"
+     ],
+     "t0": 3.07,
+     "t1": 3.83,
+     "palavras": [
+      {
+       "t": "Então",
+       "t0": 3.07,
+       "t1": 3.35
+      },
+      {
+       "t": "como",
+       "t0": 3.53,
+       "t1": 3.69
+      },
+      {
+       "t": "ela",
+       "t0": 3.73,
+       "t1": 3.83
+      }
+     ]
+    },
+    {
+     "texto": "atravessa o ar?",
+     "bruto": "*atravessa* o ar?",
+     "ouro": [
+      "atravessa"
+     ],
+     "ver": [
+      "notas"
+     ],
+     "t0": 3.87,
+     "t1": 4.55,
+     "palavras": [
+      {
+       "t": "atravessa",
+       "t0": 3.87,
+       "t1": 4.27
+      },
+      {
+       "t": "o",
+       "t0": 4.29,
+       "t1": 4.35
+      },
+      {
+       "t": "ar?",
+       "t0": 4.41,
+       "t1": 4.55
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "texto": "Primeiro, o celular transforma a música em zeros e uns.",
+   "t0": 4.87,
+   "t1": 8.65,
+   "dur": 3.78,
+   "pausa": 0.12,
+   "arquivo": "voz_final/B1.wav",
+   "pedacos": [
+    {
+     "texto": "Primeiro, o celular",
+     "bruto": "Primeiro, o celular",
+     "ouro": [],
+     "ver": [
+      "celular"
+     ],
+     "t0": 4.97,
+     "t1": 6.17,
+     "palavras": [
+      {
+       "t": "Primeiro,",
+       "t0": 4.97,
+       "t1": 5.37
+      },
+      {
+       "t": "o",
+       "t0": 5.69,
+       "t1": 5.71
+      },
+      {
+       "t": "celular",
+       "t0": 5.79,
+       "t1": 6.17
+      }
+     ]
+    },
+    {
+     "texto": "transforma a música",
+     "bruto": "transforma a música",
+     "ouro": [],
+     "ver": [
+      "celular"
+     ],
+     "t0": 6.23,
+     "t1": 7.35,
+     "palavras": [
+      {
+       "t": "transforma",
+       "t0": 6.23,
+       "t1": 6.75
+      },
+      {
+       "t": "a",
+       "t0": 6.77,
+       "t1": 6.81
+      },
+      {
+       "t": "música",
+       "t0": 6.89,
+       "t1": 7.35
+      }
+     ]
+    },
+    {
+     "texto": "em zeros e uns.",
+     "bruto": "em *zeros* e *uns*.",
+     "ouro": [
+      "zeros",
+      "uns"
+     ],
+     "ver": [
+      "bits"
+     ],
+     "t0": 7.39,
+     "t1": 8.45,
+     "palavras": [
+      {
+       "t": "em",
+       "t0": 7.39,
+       "t1": 7.53
+      },
+      {
+       "t": "zeros",
+       "t0": 7.65,
+       "t1": 7.99
+      },
+      {
+       "t": "e",
+       "t0": 8.03,
+       "t1": 8.069
+      },
+      {
+       "t": "uns.",
+       "t0": 8.149,
+       "t1": 8.45
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "texto": "Aí ele grita isso em ondas de rádio, que ninguém vê.",
+   "t0": 8.77,
+   "t1": 12.03,
+   "dur": 3.26,
+   "pausa": 0.12,
+   "arquivo": "voz_final/B2.wav",
+   "pedacos": [
+    {
+     "texto": "Aí ele grita isso",
+     "bruto": "Aí ele grita isso",
+     "ouro": [],
+     "ver": [
+      "ondas"
+     ],
+     "t0": 8.87,
+     "t1": 10.05,
+     "palavras": [
+      {
+       "t": "Aí",
+       "t0": 8.87,
+       "t1": 9.07
+      },
+      {
+       "t": "ele",
+       "t0": 9.21,
+       "t1": 9.35
+      },
+      {
+       "t": "grita",
+       "t0": 9.47,
+       "t1": 9.81
+      },
+      {
+       "t": "isso",
+       "t0": 9.89,
+       "t1": 10.05
+      }
+     ]
+    },
+    {
+     "texto": "em ondas de rádio,",
+     "bruto": "em ondas de *rádio*,",
+     "ouro": [
+      "rádio"
+     ],
+     "ver": [
+      "ondas"
+     ],
+     "t0": 10.09,
+     "t1": 11.05,
+     "palavras": [
+      {
+       "t": "em",
+       "t0": 10.09,
+       "t1": 10.21
+      },
+      {
+       "t": "ondas",
+       "t0": 10.27,
+       "t1": 10.53
+      },
+      {
+       "t": "de",
+       "t0": 10.57,
+       "t1": 10.65
+      },
+      {
+       "t": "rádio,",
+       "t0": 10.71,
+       "t1": 11.05
+      }
+     ]
+    },
+    {
+     "texto": "que ninguém vê.",
+     "bruto": "que ninguém *vê*.",
+     "ouro": [
+      "vê"
+     ],
+     "ver": [
+      "ondas"
+     ],
+     "t0": 11.15,
+     "t1": 11.83,
+     "palavras": [
+      {
+       "t": "que",
+       "t0": 11.15,
+       "t1": 11.21
+      },
+      {
+       "t": "ninguém",
+       "t0": 11.25,
+       "t1": 11.63
+      },
+      {
+       "t": "vê.",
+       "t0": 11.69,
+       "t1": 11.83
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B3",
+   "texto": "Onda apertada é um, onda esticada é zero.",
+   "t0": 12.15,
+   "t1": 15.39,
+   "dur": 3.24,
+   "pausa": 0.12,
+   "arquivo": "voz_final/B3.wav",
+   "pedacos": [
+    {
+     "texto": "Onda apertada é um,",
+     "bruto": "Onda *apertada* é um,",
+     "ouro": [
+      "apertada"
+     ],
+     "ver": [
+      "onda"
+     ],
+     "t0": 12.25,
+     "t1": 13.37,
+     "palavras": [
+      {
+       "t": "Onda",
+       "t0": 12.25,
+       "t1": 12.39
+      },
+      {
+       "t": "apertada",
+       "t0": 12.41,
+       "t1": 13.05
+      },
+      {
+       "t": "é",
+       "t0": 13.11,
+       "t1": 13.17
+      },
+      {
+       "t": "um,",
+       "t0": 13.25,
+       "t1": 13.37
+      }
+     ]
+    },
+    {
+     "texto": "onda esticada é zero.",
+     "bruto": "onda *esticada* é zero.",
+     "ouro": [
+      "esticada"
+     ],
+     "ver": [
+      "onda"
+     ],
+     "t0": 13.79,
+     "t1": 15.19,
+     "palavras": [
+      {
+       "t": "onda",
+       "t0": 13.79,
+       "t1": 13.93
+      },
+      {
+       "t": "esticada",
+       "t0": 13.97,
+       "t1": 14.53
+      },
+      {
+       "t": "é",
+       "t0": 14.77,
+       "t1": 14.83
+      },
+      {
+       "t": "zero.",
+       "t0": 14.91,
+       "t1": 15.19
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "texto": "Só que o ar tá lotado: tem wi-fi, tem micro-ondas...",
+   "t0": 15.51,
+   "t1": 19.13,
+   "dur": 3.62,
+   "pausa": 0.12,
+   "arquivo": "voz_final/C1.wav",
+   "pedacos": [
+    {
+     "texto": "Só que o ar tá lotado:",
+     "bruto": "Só que o ar tá *lotado*:",
+     "ouro": [
+      "lotado"
+     ],
+     "ver": [
+      "vizinhos"
+     ],
+     "t0": 15.61,
+     "t1": 16.89,
+     "palavras": [
+      {
+       "t": "Só",
+       "t0": 15.61,
+       "t1": 15.69
+      },
+      {
+       "t": "que",
+       "t0": 15.75,
+       "t1": 15.809
+      },
+      {
+       "t": "o",
+       "t0": 15.85,
+       "t1": 15.91
+      },
+      {
+       "t": "ar",
+       "t0": 15.969,
+       "t1": 16.07
+      },
+      {
+       "t": "tá",
+       "t0": 16.13,
+       "t1": 16.23
+      },
+      {
+       "t": "lotado:",
+       "t0": 16.27,
+       "t1": 16.89
+      }
+     ]
+    },
+    {
+     "texto": "tem wi-fi,",
+     "bruto": "tem wi-fi,",
+     "ouro": [],
+     "ver": [
+      "roteador"
+     ],
+     "t0": 17.19,
+     "t1": 17.93,
+     "palavras": [
+      {
+       "t": "tem",
+       "t0": 17.19,
+       "t1": 17.29
+      },
+      {
+       "t": "wi-fi,",
+       "t0": 17.33,
+       "t1": 17.93
+      }
+     ]
+    },
+    {
+     "texto": "tem micro-ondas...",
+     "bruto": "tem *micro-ondas*...",
+     "ouro": [
+      "micro-ondas"
+     ],
+     "ver": [
+      "microondas"
+     ],
+     "t0": 18.03,
+     "t1": 18.93,
+     "palavras": [
+      {
+       "t": "tem",
+       "t0": 18.03,
+       "t1": 18.13
+      },
+      {
+       "t": "micro-ondas...",
+       "t0": 18.17,
+       "t1": 18.93
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "texto": "Então o Bluetooth pula! São setenta e nove pistas, e ele troca de pista mil e seiscentas vezes por segundo!",
+   "t0": 19.25,
+   "t1": 26.87,
+   "dur": 7.62,
+   "pausa": 0.12,
+   "arquivo": "voz_final/C2.wav",
+   "pedacos": [
+    {
+     "texto": "Então o Bluetooth pula!",
+     "bruto": "Então o Bluetooth *pula*!",
+     "ouro": [
+      "pula"
+     ],
+     "ver": [
+      "pacote"
+     ],
+     "t0": 19.35,
+     "t1": 20.83,
+     "palavras": [
+      {
+       "t": "Então",
+       "t0": 19.35,
+       "t1": 19.67
+      },
+      {
+       "t": "o",
+       "t0": 19.81,
+       "t1": 19.85
+      },
+      {
+       "t": "Bluetooth",
+       "t0": 19.89,
+       "t1": 20.31
+      },
+      {
+       "t": "pula!",
+       "t0": 20.53,
+       "t1": 20.83
+      }
+     ]
+    },
+    {
+     "texto": "São setenta e nove pistas,",
+     "bruto": "São *setenta e nove* pistas,",
+     "ouro": [
+      "setenta e nove"
+     ],
+     "ver": [
+      "pistas"
+     ],
+     "t0": 21.31,
+     "t1": 22.95,
+     "palavras": [
+      {
+       "t": "São",
+       "t0": 21.31,
+       "t1": 21.47
+      },
+      {
+       "t": "setenta",
+       "t0": 21.87,
+       "t1": 22.158
+      },
+      {
+       "t": "e",
+       "t0": 22.158,
+       "t1": 22.23
+      },
+      {
+       "t": "nove",
+       "t0": 22.23,
+       "t1": 22.41
+      },
+      {
+       "t": "pistas,",
+       "t0": 22.53,
+       "t1": 22.95
+      }
+     ]
+    },
+    {
+     "texto": "e ele troca de pista",
+     "bruto": "e ele troca de pista",
+     "ouro": [],
+     "ver": [
+      "pacote"
+     ],
+     "t0": 23.21,
+     "t1": 24.21,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 23.21,
+       "t1": 23.23
+      },
+      {
+       "t": "ele",
+       "t0": 23.29,
+       "t1": 23.45
+      },
+      {
+       "t": "troca",
+       "t0": 23.47,
+       "t1": 23.71
+      },
+      {
+       "t": "de",
+       "t0": 23.75,
+       "t1": 23.81
+      },
+      {
+       "t": "pista",
+       "t0": 23.91,
+       "t1": 24.21
+      }
+     ]
+    },
+    {
+     "texto": "mil e seiscentas vezes",
+     "bruto": "*mil e seiscentas* vezes",
+     "ouro": [
+      "mil e seiscentas"
+     ],
+     "ver": [
+      "contador"
+     ],
+     "t0": 24.41,
+     "t1": 25.69,
+     "palavras": [
+      {
+       "t": "mil",
+       "t0": 24.41,
+       "t1": 24.631
+      },
+      {
+       "t": "e",
+       "t0": 24.631,
+       "t1": 24.742
+      },
+      {
+       "t": "seiscentas",
+       "t0": 24.742,
+       "t1": 25.35
+      },
+      {
+       "t": "vezes",
+       "t0": 25.41,
+       "t1": 25.69
+      }
+     ]
+    },
+    {
+     "texto": "por segundo!",
+     "bruto": "por segundo!",
+     "ouro": [],
+     "ver": [
+      "contador"
+     ],
+     "t0": 25.81,
+     "t1": 26.67,
+     "palavras": [
+      {
+       "t": "por",
+       "t0": 25.81,
+       "t1": 25.95
+      },
+      {
+       "t": "segundo!",
+       "t0": 26.07,
+       "t1": 26.67
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "texto": "Pista ocupada? Ele desvia.",
+   "t0": 26.99,
+   "t1": 28.91,
+   "dur": 1.92,
+   "pausa": 0.12,
+   "arquivo": "voz_final/C3.wav",
+   "pedacos": [
+    {
+     "texto": "Pista ocupada?",
+     "bruto": "Pista ocupada?",
+     "ouro": [],
+     "ver": [
+      "ocupada"
+     ],
+     "t0": 27.09,
+     "t1": 27.75,
+     "palavras": [
+      {
+       "t": "Pista",
+       "t0": 27.09,
+       "t1": 27.25
+      },
+      {
+       "t": "ocupada?",
+       "t0": 27.29,
+       "t1": 27.75
+      }
+     ]
+    },
+    {
+     "texto": "Ele desvia.",
+     "bruto": "Ele *desvia*.",
+     "ouro": [
+      "desvia"
+     ],
+     "ver": [
+      "pacote"
+     ],
+     "t0": 28.13,
+     "t1": 28.71,
+     "palavras": [
+      {
+       "t": "Ele",
+       "t0": 28.13,
+       "t1": 28.25
+      },
+      {
+       "t": "desvia.",
+       "t0": 28.31,
+       "t1": 28.71
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "texto": "E só o seu fone entende, porque, quando você pareia, os dois trocam uma chave secreta.",
+   "t0": 29.03,
+   "t1": 34.65,
+   "dur": 5.62,
+   "pausa": 0.12,
+   "arquivo": "voz_final/D1.wav",
+   "pedacos": [
+    {
+     "texto": "E só o seu fone entende,",
+     "bruto": "E só o seu fone entende,",
+     "ouro": [],
+     "ver": [
+      "fone"
+     ],
+     "t0": 29.13,
+     "t1": 30.51,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 29.13,
+       "t1": 29.17
+      },
+      {
+       "t": "só",
+       "t0": 29.37,
+       "t1": 29.47
+      },
+      {
+       "t": "o",
+       "t0": 29.51,
+       "t1": 29.55
+      },
+      {
+       "t": "seu",
+       "t0": 29.63,
+       "t1": 29.79
+      },
+      {
+       "t": "fone",
+       "t0": 29.87,
+       "t1": 30.03
+      },
+      {
+       "t": "entende,",
+       "t0": 30.07,
+       "t1": 30.51
+      }
+     ]
+    },
+    {
+     "texto": "porque, quando você pareia,",
+     "bruto": "porque, quando você *pareia*,",
+     "ouro": [
+      "pareia"
+     ],
+     "ver": [
+      "chaves"
+     ],
+     "t0": 30.81,
+     "t1": 32.09,
+     "palavras": [
+      {
+       "t": "porque,",
+       "t0": 30.81,
+       "t1": 31.05
+      },
+      {
+       "t": "quando",
+       "t0": 31.27,
+       "t1": 31.43
+      },
+      {
+       "t": "você",
+       "t0": 31.47,
+       "t1": 31.69
+      },
+      {
+       "t": "pareia,",
+       "t0": 31.73,
+       "t1": 32.09
+      }
+     ]
+    },
+    {
+     "texto": "os dois trocam",
+     "bruto": "os dois trocam",
+     "ouro": [],
+     "ver": [
+      "chaves"
+     ],
+     "t0": 32.41,
+     "t1": 33.29,
+     "palavras": [
+      {
+       "t": "os",
+       "t0": 32.41,
+       "t1": 32.53
+      },
+      {
+       "t": "dois",
+       "t0": 32.61,
+       "t1": 32.89
+      },
+      {
+       "t": "trocam",
+       "t0": 32.99,
+       "t1": 33.29
+      }
+     ]
+    },
+    {
+     "texto": "uma chave secreta.",
+     "bruto": "uma *chave* secreta.",
+     "ouro": [
+      "chave"
+     ],
+     "ver": [
+      "chaves"
+     ],
+     "t0": 33.33,
+     "t1": 34.45,
+     "palavras": [
+      {
+       "t": "uma",
+       "t0": 33.33,
+       "t1": 33.47
+      },
+      {
+       "t": "chave",
+       "t0": 33.57,
+       "t1": 33.83
+      },
+      {
+       "t": "secreta.",
+       "t0": 33.91,
+       "t1": 34.45
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E1",
+   "texto": "Mas o sinal tem um inimigo: você!",
+   "t0": 34.77,
+   "t1": 37.49,
+   "dur": 2.72,
+   "pausa": 0.12,
+   "arquivo": "voz_final/E1.wav",
+   "pedacos": [
+    {
+     "texto": "Mas o sinal tem um inimigo:",
+     "bruto": "Mas o sinal tem um *inimigo*:",
+     "ouro": [
+      "inimigo"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 34.87,
+     "t1": 36.37,
+     "palavras": [
+      {
+       "t": "Mas",
+       "t0": 34.87,
+       "t1": 34.99
+      },
+      {
+       "t": "o",
+       "t0": 35.03,
+       "t1": 35.07
+      },
+      {
+       "t": "sinal",
+       "t0": 35.15,
+       "t1": 35.47
+      },
+      {
+       "t": "tem",
+       "t0": 35.65,
+       "t1": 35.79
+      },
+      {
+       "t": "um",
+       "t0": 35.83,
+       "t1": 35.89
+      },
+      {
+       "t": "inimigo:",
+       "t0": 35.93,
+       "t1": 36.37
+      }
+     ]
+    },
+    {
+     "texto": "você!",
+     "bruto": "*você*!",
+     "ouro": [
+      "você"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 36.85,
+     "t1": 37.29,
+     "palavras": [
+      {
+       "t": "você!",
+       "t0": 36.85,
+       "t1": 37.29
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "texto": "Seu corpo é cheio de água, e água engole essa onda.",
+   "t0": 37.61,
+   "t1": 41.21,
+   "dur": 3.6,
+   "pausa": 0.12,
+   "arquivo": "voz_final/E2.wav",
+   "pedacos": [
+    {
+     "texto": "Seu corpo é cheio de água,",
+     "bruto": "Seu corpo é cheio de *água*,",
+     "ouro": [
+      "água"
+     ],
+     "ver": [
+      "agua"
+     ],
+     "t0": 37.71,
+     "t1": 39.17,
+     "palavras": [
+      {
+       "t": "Seu",
+       "t0": 37.71,
+       "t1": 37.87
+      },
+      {
+       "t": "corpo",
+       "t0": 37.93,
+       "t1": 38.19
+      },
+      {
+       "t": "é",
+       "t0": 38.23,
+       "t1": 38.33
+      },
+      {
+       "t": "cheio",
+       "t0": 38.43,
+       "t1": 38.71
+      },
+      {
+       "t": "de",
+       "t0": 38.77,
+       "t1": 38.87
+      },
+      {
+       "t": "água,",
+       "t0": 38.97,
+       "t1": 39.17
+      }
+     ]
+    },
+    {
+     "texto": "e água engole essa onda.",
+     "bruto": "e água *engole* essa onda.",
+     "ouro": [
+      "engole"
+     ],
+     "ver": [
+      "agua"
+     ],
+     "t0": 39.45,
+     "t1": 41.01,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 39.45,
+       "t1": 39.51
+      },
+      {
+       "t": "água",
+       "t0": 39.65,
+       "t1": 39.87
+      },
+      {
+       "t": "engole",
+       "t0": 39.99,
+       "t1": 40.47
+      },
+      {
+       "t": "essa",
+       "t0": 40.49,
+       "t1": 40.71
+      },
+      {
+       "t": "onda.",
+       "t0": 40.77,
+       "t1": 41.01
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "texto": "Por isso às vezes falha com o celular no bolso.",
+   "t0": 41.33,
+   "t1": 43.83,
+   "dur": 2.5,
+   "pausa": 0.12,
+   "arquivo": "voz_final/E3.wav",
+   "pedacos": [
+    {
+     "texto": "Por isso às vezes falha",
+     "bruto": "Por isso às vezes falha",
+     "ouro": [],
+     "ver": [
+      "bolso"
+     ],
+     "t0": 41.43,
+     "t1": 42.53,
+     "palavras": [
+      {
+       "t": "Por",
+       "t0": 41.43,
+       "t1": 41.53
+      },
+      {
+       "t": "isso",
+       "t0": 41.57,
+       "t1": 41.71
+      },
+      {
+       "t": "às",
+       "t0": 41.77,
+       "t1": 41.85
+      },
+      {
+       "t": "vezes",
+       "t0": 41.89,
+       "t1": 42.21
+      },
+      {
+       "t": "falha",
+       "t0": 42.27,
+       "t1": 42.53
+      }
+     ]
+    },
+    {
+     "texto": "com o celular no bolso.",
+     "bruto": "com o celular no *bolso*.",
+     "ouro": [
+      "bolso"
+     ],
+     "ver": [
+      "bolso"
+     ],
+     "t0": 42.57,
+     "t1": 43.63,
+     "palavras": [
+      {
+       "t": "com",
+       "t0": 42.57,
+       "t1": 42.65
+      },
+      {
+       "t": "o",
+       "t0": 42.69,
+       "t1": 42.71
+      },
+      {
+       "t": "celular",
+       "t0": 42.77,
+       "t1": 43.11
+      },
+      {
+       "t": "no",
+       "t0": 43.15,
+       "t1": 43.25
+      },
+      {
+       "t": "bolso.",
+       "t0": 43.29,
+       "t1": 43.63
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F1",
+   "texto": "E esse nome? É de um rei antigo, o Haroldo Dente Azul, que uniu a Dinamarca e a Noruega.",
+   "t0": 43.95,
+   "t1": 49.87,
+   "dur": 5.92,
+   "pausa": 0.12,
+   "arquivo": "voz_final/F1.wav",
+   "pedacos": [
+    {
+     "texto": "E esse nome?",
+     "bruto": "E esse nome?",
+     "ouro": [],
+     "ver": [
+      "rei"
+     ],
+     "t0": 44.05,
+     "t1": 44.63,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 44.05,
+       "t1": 44.09
+      },
+      {
+       "t": "esse",
+       "t0": 44.13,
+       "t1": 44.31
+      },
+      {
+       "t": "nome?",
+       "t0": 44.35,
+       "t1": 44.63
+      }
+     ]
+    },
+    {
+     "texto": "É de um rei antigo,",
+     "bruto": "É de um *rei* antigo,",
+     "ouro": [
+      "rei"
+     ],
+     "ver": [
+      "rei"
+     ],
+     "t0": 45.05,
+     "t1": 46.03,
+     "palavras": [
+      {
+       "t": "É",
+       "t0": 45.05,
+       "t1": 45.09
+      },
+      {
+       "t": "de",
+       "t0": 45.13,
+       "t1": 45.19
+      },
+      {
+       "t": "um",
+       "t0": 45.21,
+       "t1": 45.31
+      },
+      {
+       "t": "rei",
+       "t0": 45.37,
+       "t1": 45.51
+      },
+      {
+       "t": "antigo,",
+       "t0": 45.55,
+       "t1": 46.03
+      }
+     ]
+    },
+    {
+     "texto": "o Haroldo Dente Azul,",
+     "bruto": "o Haroldo *Dente Azul*,",
+     "ouro": [
+      "Dente Azul"
+     ],
+     "ver": [
+      "dente"
+     ],
+     "t0": 46.33,
+     "t1": 47.57,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 46.33,
+       "t1": 46.39
+      },
+      {
+       "t": "Haroldo",
+       "t0": 46.45,
+       "t1": 46.87
+      },
+      {
+       "t": "Dente",
+       "t0": 46.97,
+       "t1": 47.19
+      },
+      {
+       "t": "Azul,",
+       "t0": 47.25,
+       "t1": 47.57
+      }
+     ]
+    },
+    {
+     "texto": "que uniu a Dinamarca",
+     "bruto": "que uniu a Dinamarca",
+     "ouro": [],
+     "ver": [
+      "reinos"
+     ],
+     "t0": 47.85,
+     "t1": 48.89,
+     "palavras": [
+      {
+       "t": "que",
+       "t0": 47.85,
+       "t1": 47.93
+      },
+      {
+       "t": "uniu",
+       "t0": 47.97,
+       "t1": 48.17
+      },
+      {
+       "t": "a",
+       "t0": 48.19,
+       "t1": 48.25
+      },
+      {
+       "t": "Dinamarca",
+       "t0": 48.29,
+       "t1": 48.89
+      }
+     ]
+    },
+    {
+     "texto": "e a Noruega.",
+     "bruto": "e a *Noruega*.",
+     "ouro": [
+      "Noruega"
+     ],
+     "ver": [
+      "reinos"
+     ],
+     "t0": 49.03,
+     "t1": 49.67,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 49.03,
+       "t1": 49.07
+      },
+      {
+       "t": "a",
+       "t0": 49.11,
+       "t1": 49.15
+      },
+      {
+       "t": "Noruega.",
+       "t0": 49.19,
+       "t1": 49.67
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q1",
+   "texto": "E você: usa fone pra estudar ou pra fugir do mundo?",
+   "t0": 49.99,
+   "t1": 53.61,
+   "dur": 3.62,
+   "pausa": 0.12,
+   "arquivo": "voz_final/Q1.wav",
+   "pedacos": [
+    {
+     "texto": "E você:",
+     "bruto": "E você:",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 50.09,
+     "t1": 50.49,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 50.09,
+       "t1": 50.11
+      },
+      {
+       "t": "você:",
+       "t0": 50.17,
+       "t1": 50.49
+      }
+     ]
+    },
+    {
+     "texto": "usa fone pra estudar",
+     "bruto": "usa fone pra *estudar*",
+     "ouro": [
+      "estudar"
+     ],
+     "ver": [
+      "estudar"
+     ],
+     "t0": 50.99,
+     "t1": 52.11,
+     "palavras": [
+      {
+       "t": "usa",
+       "t0": 50.99,
+       "t1": 51.15
+      },
+      {
+       "t": "fone",
+       "t0": 51.25,
+       "t1": 51.49
+      },
+      {
+       "t": "pra",
+       "t0": 51.51,
+       "t1": 51.61
+      },
+      {
+       "t": "estudar",
+       "t0": 51.65,
+       "t1": 52.11
+      }
+     ]
+    },
+    {
+     "texto": "ou pra fugir do mundo?",
+     "bruto": "ou pra *fugir* do mundo?",
+     "ouro": [
+      "fugir"
+     ],
+     "ver": [
+      "fugir"
+     ],
+     "t0": 52.39,
+     "t1": 53.41,
+     "palavras": [
+      {
+       "t": "ou",
+       "t0": 52.39,
+       "t1": 52.45
+      },
+      {
+       "t": "pra",
+       "t0": 52.49,
+       "t1": 52.63
+      },
+      {
+       "t": "fugir",
+       "t0": 52.67,
+       "t1": 52.93
+      },
+      {
+       "t": "do",
+       "t0": 52.99,
+       "t1": 53.05
+      },
+      {
+       "t": "mundo?",
+       "t0": 53.11,
+       "t1": 53.41
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "voz": "final"
+}

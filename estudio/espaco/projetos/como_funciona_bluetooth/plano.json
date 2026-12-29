@@ -1,0 +1,1061 @@
+{
+ "titulo": "Como funciona o Bluetooth",
+ "estilo": "vivo",
+ "poeira": false,
+ "fundo": -4,
+ "cauda": 1.7,
+ "extra": "extra.js",
+ "objetos": {},
+ "planos": [
+  {
+   "de": "inicio",
+   "novo": "o fone tocando, sem fio",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.45,
+      1.55,
+      0.2
+     ],
+     "az": -5,
+     "el": 5,
+     "dist": 9.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.4,
+      1.55,
+      0.2
+     ],
+     "az": 3,
+     "el": 6,
+     "dist": 8.2,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "fone"
+  },
+  {
+   "de": "A2",
+   "novo": "o celular gigante e as notas no ar",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.4,
+      1.55,
+      0.2
+     ],
+     "az": 3,
+     "el": 6,
+     "dist": 8.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.85,
+      0.3
+     ],
+     "az": 0,
+     "el": 6,
+     "dist": 11.4,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "notas"
+  },
+  {
+   "de": "B1",
+   "novo": "a tela do celular",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.85,
+      0.3
+     ],
+     "az": 0,
+     "el": 6,
+     "dist": 11.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.15,
+      1.8,
+      0.2
+     ],
+     "az": 4,
+     "el": 6,
+     "dist": 10.9,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "celular"
+  },
+  {
+   "de": "B1.3",
+   "novo": "os zeros e uns saem da tela",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.15,
+      1.8,
+      0.2
+     ],
+     "az": 4,
+     "el": 6,
+     "dist": 10.9,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.9,
+      0.3
+     ],
+     "az": 2,
+     "el": 5,
+     "dist": 10.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "bits"
+  },
+  {
+   "de": "B2",
+   "novo": "o celular grita ondas de rádio",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.9,
+      0.3
+     ],
+     "az": 2,
+     "el": 5,
+     "dist": 10.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.05,
+      1.95,
+      0.3
+     ],
+     "az": -3,
+     "el": 5,
+     "dist": 11.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "ondas"
+  },
+  {
+   "de": "B3",
+   "novo": "a onda apertada e a esticada",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.05,
+      1.95,
+      0.3
+     ],
+     "az": -3,
+     "el": 5,
+     "dist": 11.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.05,
+      2.3,
+      0.4
+     ],
+     "az": 0,
+     "el": 4,
+     "dist": 10.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "onda"
+  },
+  {
+   "de": "C1",
+   "novo": "o ar lotado de ondas",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.05,
+      2.3,
+      0.4
+     ],
+     "az": 0,
+     "el": 4,
+     "dist": 10.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.05,
+      0
+     ],
+     "az": 2,
+     "el": 7,
+     "dist": 13.0,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "vizinhos"
+  },
+  {
+   "de": "C1.3",
+   "novo": "o micro-ondas também",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.05,
+      0
+     ],
+     "az": 2,
+     "el": 7,
+     "dist": 13.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.05,
+      1.95,
+      0
+     ],
+     "az": -2,
+     "el": 7,
+     "dist": 12.2,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "microondas"
+  },
+  {
+   "de": "C2",
+   "novo": "as pistas e o pacote que pula",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.05,
+      1.95,
+      0
+     ],
+     "az": -2,
+     "el": 7,
+     "dist": 12.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.05,
+      2.6,
+      0.2
+     ],
+     "az": 0,
+     "el": 4,
+     "dist": 12.2,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "pistas"
+  },
+  {
+   "de": "C2:mil",
+   "novo": "mil e seiscentos pulos",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.05,
+      2.6,
+      0.2
+     ],
+     "az": 0,
+     "el": 4,
+     "dist": 12.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.05,
+      2.75,
+      0.2
+     ],
+     "az": 4,
+     "el": 4,
+     "dist": 12.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "pacote"
+  },
+  {
+   "de": "C3",
+   "novo": "a pista ocupada",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.05,
+      2.75,
+      0.2
+     ],
+     "az": 4,
+     "el": 4,
+     "dist": 12.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.05,
+      2.5,
+      0.2
+     ],
+     "az": -2,
+     "el": 4,
+     "dist": 11.2,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "ocupada"
+  },
+  {
+   "de": "D1",
+   "novo": "só o fone certo entende",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.05,
+      2.5,
+      0.2
+     ],
+     "az": -2,
+     "el": 4,
+     "dist": 11.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.05,
+      1.95,
+      0.2
+     ],
+     "az": 2,
+     "el": 6,
+     "dist": 11.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "fone"
+  },
+  {
+   "de": "D1.2",
+   "novo": "as chaves iguais",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.05,
+      1.95,
+      0.2
+     ],
+     "az": 2,
+     "el": 6,
+     "dist": 11.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.05,
+      2.3,
+      0.4
+     ],
+     "az": -2,
+     "el": 5,
+     "dist": 11.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "chaves"
+  },
+  {
+   "de": "E1",
+   "novo": "o inimigo",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.05,
+      2.3,
+      0.4
+     ],
+     "az": -2,
+     "el": 5,
+     "dist": 11.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.95,
+      1.55,
+      0.5
+     ],
+     "az": -3,
+     "el": 5,
+     "dist": 7.6,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "E2",
+   "novo": "o corpo cheio de água",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.95,
+      1.55,
+      0.5
+     ],
+     "az": -3,
+     "el": 5,
+     "dist": 7.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.0,
+      1.55,
+      0.3
+     ],
+     "az": 2,
+     "el": 5,
+     "dist": 10.8,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "agua"
+  },
+  {
+   "de": "E3",
+   "novo": "o celular no bolso",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.0,
+      1.55,
+      0.3
+     ],
+     "az": 2,
+     "el": 5,
+     "dist": 10.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.15,
+      1.2,
+      0.5
+     ],
+     "az": -5,
+     "el": 5,
+     "dist": 6.4,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "bolso"
+  },
+  {
+   "de": "F1",
+   "novo": "o rei antigo",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.0,
+      2.4,
+      0
+     ],
+     "az": -8,
+     "el": 6,
+     "dist": 12.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.1,
+      2.3,
+      0
+     ],
+     "az": 2,
+     "el": 5,
+     "dist": 11.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "rei"
+  },
+  {
+   "de": "F1.3",
+   "novo": "o dente azul",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.1,
+      2.3,
+      0
+     ],
+     "az": 2,
+     "el": 5,
+     "dist": 11.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.55,
+      2.7,
+      0
+     ],
+     "az": 4,
+     "el": 2,
+     "dist": 8.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "dente"
+  },
+  {
+   "de": "F1.4",
+   "novo": "os dois reinos se juntam",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.55,
+      2.7,
+      0
+     ],
+     "az": 4,
+     "el": 2,
+     "dist": 8.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.0,
+      1.95,
+      0.3
+     ],
+     "az": -2,
+     "el": 7,
+     "dist": 11.2,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "reinos"
+  },
+  {
+   "de": "Q1",
+   "novo": "o mascote estudando",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.4,
+      0.3
+     ],
+     "az": -8,
+     "el": 9,
+     "dist": 8.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.3,
+      0.3
+     ],
+     "az": 0,
+     "el": 8,
+     "dist": 7.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "Q1.3",
+   "novo": "ele foge na nuvem",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.3,
+      0.3
+     ],
+     "az": 0,
+     "el": 8,
+     "dist": 7.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.5,
+      0.1
+     ],
+     "az": 5,
+     "el": 3,
+     "dist": 9.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "fugir"
+  }
+ ],
+ "eventos": [
+  {
+   "tipo": "som",
+   "em": "A1:fio",
+   "nota": "plim",
+   "volume": 0.55
+  },
+  {
+   "tipo": "som",
+   "em": "A2:atravessa",
+   "nota": "tique",
+   "volume": 0.7
+  },
+  {
+   "tipo": "som",
+   "em": "B1:zeros",
+   "nota": "plim",
+   "volume": 0.55
+  },
+  {
+   "tipo": "som",
+   "em": "B2:grita",
+   "nota": "grave",
+   "volume": 0.3
+  },
+  {
+   "tipo": "som",
+   "em": "B3:um",
+   "nota": "plim",
+   "volume": 0.55
+  },
+  {
+   "tipo": "som",
+   "em": "B3:zero",
+   "nota": "grave",
+   "volume": 0.3
+  },
+  {
+   "tipo": "som",
+   "em": "C1:lotado",
+   "nota": "grave",
+   "volume": 0.3
+  },
+  {
+   "tipo": "som",
+   "em": "C2:pula",
+   "nota": "plim",
+   "volume": 0.55
+  },
+  {
+   "tipo": "som",
+   "em": "C2:setenta",
+   "nota": "tique",
+   "volume": 0.7
+  },
+  {
+   "tipo": "som",
+   "em": "C2:mil",
+   "nota": "plim",
+   "volume": 0.55
+  },
+  {
+   "tipo": "som",
+   "em": "C3:ocupada",
+   "nota": "grave",
+   "volume": 0.3
+  },
+  {
+   "tipo": "som",
+   "em": "C3:desvia",
+   "nota": "plim",
+   "volume": 0.55
+  },
+  {
+   "tipo": "som",
+   "em": "D1:pareia",
+   "nota": "tique",
+   "volume": 0.7
+  },
+  {
+   "tipo": "som",
+   "em": "D1:secreta",
+   "nota": "impacto",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "E1.2",
+   "nota": "impacto",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "E2:corpo",
+   "nota": "tique",
+   "volume": 0.7
+  },
+  {
+   "tipo": "som",
+   "em": "E2:engole",
+   "nota": "grave",
+   "volume": 0.3
+  },
+  {
+   "tipo": "som",
+   "em": "E3:falha",
+   "nota": "grave",
+   "volume": 0.3
+  },
+  {
+   "tipo": "som",
+   "em": "F1:rei",
+   "nota": "impacto",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "F1:azul",
+   "nota": "plim",
+   "volume": 0.55
+  },
+  {
+   "tipo": "som",
+   "em": "F1:noruega",
+   "nota": "plim",
+   "volume": 0.55
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:estudar",
+   "nota": "tique",
+   "volume": 0.7
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:fugir",
+   "nota": "plim",
+   "volume": 0.55
+  },
+  {
+   "tipo": "tremor",
+   "nome": "fone",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "notas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "celular",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "bits",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "ondas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "onda",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "vizinhos",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "roteador",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "microondas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "pacote",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "pistas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "contador",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "ocupada",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "chaves",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "mascote",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "agua",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "bolso",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "rei",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "dente",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "reinos",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "estudar",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "fugir",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  }
+ ]
+}

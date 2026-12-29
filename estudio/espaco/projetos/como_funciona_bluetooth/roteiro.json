@@ -1,0 +1,151 @@
+{
+ "titulo": "Como funciona o Bluetooth",
+ "pergunta_mae": "Como a música chega no fone sem fio?",
+ "perfil": "@Procureiea",
+ "fontes": [
+  "Setenta e nove canais de 1 MHz e 1.600 saltos por segundo (valor nominal do Bluetooth clássico, o usado para música; o Bluetooth LE usa 40 canais). MathWorks: https://ch.mathworks.com/help/bluetooth/ug/end-to-end-bluetooth-br-edr-phy-simulation-with-wlan-interference-and-adaptive-frequency-hopping.html",
+  "Desvio dos canais ocupados: salto de frequência adaptativo, na especificação desde a versão 1.2 (2003), com pelo menos vinte canais em uso. Patente US 7.773.560: https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7773560",
+  "Zero e um viram duas frequências vizinhas (GFSK): a do um é um pouco mais alta, então a onda é um pouco mais curta. Na vida real a diferença é minúscula; na tela ela é exagerada. A música é comprimida por um codec, como o SBC. https://www.rtings.com/headphones/learn/what-is-bluetooth ; https://gcore.com/learning/how-bluetooth-audio-works",
+  "A faixa de 2,4 GHz é dividida com o wi-fi e com o vazamento dos fornos de micro-ondas. Patente US 6.704.346: https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6704346",
+  "Parear cria chaves secretas compartilhadas, guardadas para as próximas conexões. https://www.rtings.com/headphones/learn/what-is-bluetooth",
+  "O corpo atrapalha: medidas mostram cerca de 15 dB a menos com uma pessoa na frente do aparelho, porque a água absorve em 2,4 GHz. https://arxiv.org/pdf/2006.06822",
+  "O nome: Harald \"Bluetooth\" Gormsson, conhecido por unir a Dinamarca e a Noruega em 958. Bluetooth SIG: https://bluetooth.com/about-us/bluetooth-origin/",
+  "Nada está em escala. As cores das ondas, as pistas e as chaves são desenhos para explicar."
+ ],
+ "voz_guia": {
+  "mac": "Luciana",
+  "taxa": 190
+ },
+ "voz_final": {
+  "servico": "elevenlabs",
+  "id": "bd072316-f77c-588b-b6e5-e46b9b03d008",
+  "modelo": "eleven_v4",
+  "nome": "Archie (Higgsfield)"
+ },
+ "falas": [
+  {
+   "id": "A1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Seu fone toca música|fone",
+    "sem nenhum *fio*.|fone"
+   ]
+  },
+  {
+   "id": "A2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Então como ela|notas",
+    "*atravessa* o ar?|notas"
+   ]
+  },
+  {
+   "id": "B1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Primeiro, o celular|celular",
+    "transforma a música|celular",
+    "em *zeros* e *uns*.|bits"
+   ]
+  },
+  {
+   "id": "B2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Aí ele grita isso|ondas",
+    "em ondas de *rádio*,|ondas",
+    "que ninguém *vê*.|ondas"
+   ]
+  },
+  {
+   "id": "B3",
+   "pausa": 0.12,
+   "pedacos": [
+    "Onda *apertada* é um,|onda",
+    "onda *esticada* é zero.|onda"
+   ]
+  },
+  {
+   "id": "C1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Só que o ar tá *lotado*:|vizinhos",
+    "tem wi-fi,|roteador",
+    "tem *micro-ondas*...|microondas"
+   ]
+  },
+  {
+   "id": "C2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Então o Bluetooth *pula*!|pacote",
+    "São *setenta e nove* pistas,|pistas",
+    "e ele troca de pista|pacote",
+    "*mil e seiscentas* vezes|contador",
+    "por segundo!|contador"
+   ]
+  },
+  {
+   "id": "C3",
+   "pausa": 0.12,
+   "pedacos": [
+    "Pista ocupada?|ocupada",
+    "Ele *desvia*.|pacote"
+   ]
+  },
+  {
+   "id": "D1",
+   "pausa": 0.12,
+   "pedacos": [
+    "E só o seu fone entende,|fone",
+    "porque, quando você *pareia*,|chaves",
+    "os dois trocam|chaves",
+    "uma *chave* secreta.|chaves"
+   ]
+  },
+  {
+   "id": "E1",
+   "pausa": 0.12,
+   "pedacos": [
+    "Mas o sinal tem um *inimigo*:|mascote",
+    "*você*!|mascote"
+   ]
+  },
+  {
+   "id": "E2",
+   "pausa": 0.12,
+   "pedacos": [
+    "Seu corpo é cheio de *água*,|agua",
+    "e água *engole* essa onda.|agua"
+   ]
+  },
+  {
+   "id": "E3",
+   "pausa": 0.12,
+   "pedacos": [
+    "Por isso às vezes falha|bolso",
+    "com o celular no *bolso*.|bolso"
+   ]
+  },
+  {
+   "id": "F1",
+   "pausa": 0.12,
+   "pedacos": [
+    "E esse nome?|rei",
+    "É de um *rei* antigo,|rei",
+    "o Haroldo *Dente Azul*,|dente",
+    "que uniu a Dinamarca|reinos",
+    "e a *Noruega*.|reinos"
+   ]
+  },
+  {
+   "id": "Q1",
+   "pausa": 0.12,
+   "pedacos": [
+    "E você:|mascote",
+    "usa fone pra *estudar*|estudar",
+    "ou pra *fugir* do mundo?|fugir"
+   ]
+  }
+ ]
+}
