@@ -911,127 +911,152 @@
   {
    "tipo": "som",
    "em": "A1:cidade",
-   "nota": "plim"
+   "nota": "plim",
+   "volume": 0.55
   },
   {
    "tipo": "som",
    "em": "A2.2",
-   "nota": "grave"
+   "nota": "grave",
+   "volume": 0.3
   },
   {
    "tipo": "som",
    "em": "B1:ruas",
-   "nota": "plim"
+   "nota": "plim",
+   "volume": 0.55
   },
   {
    "tipo": "som",
    "em": "B1:energia",
-   "nota": "tique"
+   "nota": "tique",
+   "volume": 0.7
   },
   {
    "tipo": "som",
    "em": "B2:pasta",
-   "nota": "grave"
+   "nota": "grave",
+   "volume": 0.3
   },
   {
    "tipo": "som",
    "em": "B2:pecas",
-   "nota": "tique"
+   "nota": "tique",
+   "volume": 0.7
   },
   {
    "tipo": "som",
    "em": "B3:trinta",
-   "nota": "plim"
+   "nota": "plim",
+   "volume": 0.55
   },
   {
    "tipo": "som",
    "em": "C1:chefe",
-   "nota": "plim"
+   "nota": "plim",
+   "volume": 0.55
   },
   {
    "tipo": "som",
    "em": "C1:chip",
-   "nota": "impacto"
+   "nota": "impacto",
+   "volume": 0.35
   },
   {
    "tipo": "som",
    "em": "C2:moeda",
-   "nota": "tique"
+   "nota": "tique",
+   "volume": 0.7
   },
   {
    "tipo": "som",
    "em": "C2:bilhoes",
-   "nota": "plim"
+   "nota": "plim",
+   "volume": 0.55
   },
   {
    "tipo": "som",
    "em": "D1:forno",
-   "nota": "grave"
+   "nota": "grave",
+   "volume": 0.3
   },
   {
    "tipo": "som",
    "em": "D2:gruda",
-   "nota": "plim"
+   "nota": "plim",
+   "volume": 0.55
   },
   {
    "tipo": "som",
    "em": "E1:esquenta",
-   "nota": "grave"
+   "nota": "grave",
+   "volume": 0.3
   },
   {
    "tipo": "som",
    "em": "E2:bloco",
-   "nota": "impacto"
+   "nota": "impacto",
+   "volume": 0.35
   },
   {
    "tipo": "som",
    "em": "E2:ventilador",
-   "nota": "tique"
+   "nota": "tique",
+   "volume": 0.7
   },
   {
    "tipo": "som",
    "em": "F1:bolinhas",
-   "nota": "tique"
+   "nota": "tique",
+   "volume": 0.7
   },
   {
    "tipo": "som",
    "em": "F1:apertadas",
-   "nota": "impacto"
+   "nota": "impacto",
+   "volume": 0.35
   },
   {
    "tipo": "som",
    "em": "F1:forma",
-   "nota": "plim"
+   "nota": "plim",
+   "volume": 0.55
   },
   {
    "tipo": "som",
    "em": "G1.2:trinta",
-   "nota": "grave"
+   "nota": "grave",
+   "volume": 0.3
   },
   {
    "tipo": "som",
    "em": "G1.4",
-   "nota": "plim"
+   "nota": "plim",
+   "volume": 0.55
   },
   {
    "tipo": "som",
    "em": "H1:ligam",
-   "nota": "tique"
+   "nota": "tique",
+   "volume": 0.7
   },
   {
    "tipo": "som",
    "em": "H1:funcionou",
-   "nota": "plim"
+   "nota": "plim",
+   "volume": 0.55
   },
   {
    "tipo": "som",
    "em": "H1:caixa",
-   "nota": "impacto"
+   "nota": "impacto",
+   "volume": 0.35
   },
   {
    "tipo": "som",
    "em": "Q1:amigos",
-   "nota": "plim"
+   "nota": "plim",
+   "volume": 0.55
   },
   {
    "tipo": "tremor",

@@ -39,6 +39,6 @@ planos, ant = [], INICIO
 for de, novo, heroi, para, op in PLANOS:
     op = dict(op); cd = op.pop('cam_de', None); curva = op.pop('curva', 'suave')
     planos.append({'de': de, 'novo': novo, 'longo': True, 'continuo': bool(planos) and cd is None, 'compo': {'x': 0.5, 'y': 0.37}, 'camera': {'de': cd or ant, 'para': para, 'curva': curva}, 'heroi': heroi, **op}); ant = para
-eventos = [{'tipo': 'som', 'em': e, 'nota': n} for e, n in SONS] + [{'tipo': 'tremor', 'nome': n, 'em': 'inicio', 'forca': 0, 'dur': 0.01} for n in NOMES]
+eventos = [{'tipo': 'som', 'em': e, 'nota': n, 'volume': {'grave': 0.3, 'impacto': 0.35, 'plim': 0.55, 'tique': 0.7}[n]} for e, n in SONS] + [{'tipo': 'tremor', 'nome': n, 'em': 'inicio', 'forca': 0, 'dur': 0.01} for n in NOMES]
 json.dump({'titulo': 'Como é feito um videogame', 'estilo': 'vivo', 'poeira': False, 'cauda': 1.7, 'extra': 'extra.js', 'objetos': {}, 'planos': planos, 'eventos': eventos}, open(os.path.join(AQUI, 'plano.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(planos), 'planos')

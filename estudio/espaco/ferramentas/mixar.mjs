@@ -48,9 +48,10 @@ if (lin.voz !== 'muda') for (const l of lin.linhas) {
 if (vozes.length) f.push(`${vozes.join('')}amix=inputs=${vozes.length}:normalize=0:dropout_transition=0,apad,atrim=0:${DUR.toFixed(3)},asplit=2[voz][vozk]`);
 else f.push(`anullsrc=r=44100:cl=mono,atrim=0:${DUR.toFixed(3)},asplit=2[voz][vozk]`);
 // efeitos tonais
+// o first_pts=0 devolve o silêncio do começo: sem ele o ffmpeg novo só desloca o relógio, e a soma começa no primeiro efeito (tudo adiantado)
 const fx = [];
 sons.forEach((s, i) => NOTAS[s.nota].forEach(([ex, d, atraso], j) => {
-  f.push(`aevalsrc=exprs=${ex}:s=44100:d=${d},volume=${s.vol},adelay=${Math.max(0, Math.round((s.t + atraso) * 1000))}:all=1[s${i}_${j}]`);
+  f.push(`aevalsrc=exprs=${ex}:s=44100:d=${d},volume=${s.vol},adelay=${Math.max(0, Math.round((s.t + atraso) * 1000))}:all=1,aresample=async=1:first_pts=0[s${i}_${j}]`);
   fx.push(`[s${i}_${j}]`);
 }));
 if (fx.length) f.push(`${fx.join('')}amix=inputs=${fx.length}:normalize=0:dropout_transition=0,apad,atrim=0:${DUR.toFixed(3)},volume=0.55[efe]`);
