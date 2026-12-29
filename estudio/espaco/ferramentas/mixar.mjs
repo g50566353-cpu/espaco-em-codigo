@@ -3,7 +3,7 @@
 //   node estudio/espaco/ferramentas/mixar.mjs <projeto> --video saida/rascunho_mudo.mp4 --saida saida/rascunho.mp4
 // Efeitos: os eventos "som" do plano (nota: plim, grave, impacto, tique) e um "impacto" em cada explosão.
 // Música: "musica": { "arquivo": "musica.mp3", "volume": -20 } no plano (o arquivo é da pessoa, com licença dela).
-// Sem música, um fundo tonal baixinho (duas notas paradas, sem acorde que resolve): "fundo": false desliga.
+// Sem música, um fundo tonal baixinho (duas notas paradas, sem acorde que resolve): "fundo": false desliga; "fundo": -4 abaixa 4 dB.
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -65,7 +65,7 @@ if (plano.musica && plano.musica.arquivo) {
   f.push(`[${n}:a]aresample=44100,aformat=channel_layouts=mono,atrim=0:${DUR.toFixed(3)},volume=${plano.musica.volume ?? -20}dB,afade=t=in:d=0.8[cama]`);
   n++; temFundo = true;
 } else if (temFundo) {
-  f.push(`aevalsrc=exprs=0.05*sin(2*PI*110*t)*(0.85+0.15*sin(2*PI*0.21*t))+0.032*sin(2*PI*164.81*t)*(0.85+0.15*sin(2*PI*0.17*t+1))+0.014*sin(2*PI*329.6*t):s=44100:d=${DUR.toFixed(3)},afade=t=in:d=1.5[cama]`);
+  f.push(`aevalsrc=exprs=0.05*sin(2*PI*110*t)*(0.85+0.15*sin(2*PI*0.21*t))+0.032*sin(2*PI*164.81*t)*(0.85+0.15*sin(2*PI*0.17*t+1))+0.014*sin(2*PI*329.6*t):s=44100:d=${DUR.toFixed(3)},volume=${typeof plano.fundo === 'number' ? plano.fundo : 0}dB,afade=t=in:d=1.5[cama]`);
 }
 if (temFundo) { f.push('[cama][vozk]sidechaincompress=threshold=0.02:ratio=6:attack=30:release=400[camad]'); f.push('[voz][efe][camad]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[mix]'); }
 else { f.push('[vozk]anullsink'); f.push('[voz][efe]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[mix]'); }

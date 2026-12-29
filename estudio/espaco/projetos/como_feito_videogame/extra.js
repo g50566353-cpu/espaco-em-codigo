@@ -33,6 +33,9 @@ export function montar({ THREE, scene, tempo, registrar }) {
   malha(new THREE.SphereGeometry(1500, 32, 24), new THREE.MeshBasicMaterial({ map: texCeu, side: THREE.BackSide, fog: false, depthWrite: false }), scene).renderOrder = -10;
   const cen = criarCenario(kt); scene.add(cen.g); cen.g.children.filter((o) => o.geometry?.type === 'CircleGeometry' && o.position.y === 6.6).forEach((o) => { o.visible = false; });
 
+  // as faixas amarelas do chão somem com a legenda dourada, então aqui elas são roxas e escuras
+  cen.g.traverse((o) => { if (o.isMesh) for (const a of [].concat(o.material)) if (!a.map && a.color && ['ffc22e', 'ffc91f', 'ffcc33'].includes(a.color.getHexString())) a.color.set('#3B2A8F'); });
+
   // ---------- brilhos e plaquinhas ----------
   const texPonto = radial([[0, 'rgba(255,255,255,1)'], [0.35, 'rgba(255,255,255,0.85)'], [0.6, 'rgba(255,255,255,0.25)'], [1, 'rgba(255,255,255,0)']]);
   const texEstrela = tela(64, 64, (g) => { g.translate(32, 32); g.fillStyle = '#FFFFFF'; for (const a of [0, PI / 2, PI / 4, -PI / 4]) { g.save(); g.rotate(a); g.beginPath(); g.moveTo(-31, 0); g.lineTo(0, -4); g.lineTo(31, 0); g.lineTo(0, 4); g.closePath(); g.fill(); g.restore(); } });
@@ -44,7 +47,7 @@ export function montar({ THREE, scene, tempo, registrar }) {
   const pVel = placa(0.62, 1000, 104), pBi = placa(0.62, 960, 112), pRob = placa(0.95, 640), pSeg = placa(0.95, 860);
 
   // cada estação é um grupo: só aparece na vez dela e no passeio pela fábrica (A2)
-  const E = {}, estacao = (n) => (E[n] = grupo(scene)), mTr = mat('#2A3550', { roughness: 0.6 }), mAm = mat('#FFC22E', { roughness: 0.45 }), mBr = mat('#F4F8FB', { roughness: 0.45 });
+  const E = {}, estacao = (n) => (E[n] = grupo(scene)), mTr = mat('#2A3550', { roughness: 0.6 }), mAm = mat('#3B2A8F', { roughness: 0.45 }), mBr = mat('#F4F8FB', { roughness: 0.45 });
   // a mesa inclinada que segura a placa; devolve o grupo local da placa (z sai da placa)
   const mesa = (pai, x, inc, y) => { const q = grupo(pai, [x, y, 0]); q.rotation.x = inc; malha(bloco(THREE, LP + 0.4, AP + 0.4, 0.2, 0.08), mBr, q, [0, 0, -0.17]); malha(bloco(THREE, LP + 0.46, 0.1, 0.34, 0.04), mAm, q, [0, -AP / 2 - 0.2, -0.1]); malha(bloco(THREE, 1.1, y - 0.42, 0.7, 0.1), mTr, pai, [x, (y - 0.42) / 2, -0.3]); malha(bloco(THREE, 2.4, 0.16, 1.7, 0.07), mTr, pai, [x, 0.08, -0.2]); return q; };
   const noMundo = (q, x, y, z) => { q.updateWorldMatrix(true, false); return q.localToWorld(V(x, y, z)); };

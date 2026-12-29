@@ -163,7 +163,7 @@ export function criarControle(k, cor = '#F7FAFD') {
 // ---------- a injeção de plástico: funil, canhão cortado com a rosca, e a forma de duas metades ----------
 export function criarInjetora(k) {
   const { THREE, mat, malha, caixa, cil, grupo } = k, g = grupo(), mE = mat('#2A3550', { roughness: 0.6 }), mR = mat('#0FA39B', { roughness: 0.45 }), mM = mat('#AEBBC8', { roughness: 0.3, metalness: 0.35 }), mV = mat('#CFEFFF', { transparent: true, opacity: 0.25, roughness: 0.1, depthWrite: false, side: THREE.DoubleSide });
-  const YC = 2.05; caixa(-2.35, 2.35, 0, 0.5, -1.0, 0.7, mE, g); caixa(-2.35, 2.35, 0.5, 0.58, 0.55, 0.72, mat('#FFC22E', { roughness: 0.5 }), g); for (const x of [-1.95, -0.7]) caixa(x - 0.12, x + 0.12, 0.5, YC - 0.4, -0.3, 0.1, mE, g);
+  const YC = 2.05; caixa(-2.35, 2.35, 0, 0.5, -1.0, 0.7, mE, g); caixa(-2.35, 2.35, 0.5, 0.58, 0.55, 0.72, mat('#3B2A8F', { roughness: 0.5 }), g); for (const x of [-1.95, -0.7]) caixa(x - 0.12, x + 0.12, 0.5, YC - 0.4, -0.3, 0.1, mE, g);
   // o canhão: meia-cana atrás, para a rosca ficar à vista
   const cano = malha(new THREE.CylinderGeometry(0.42, 0.42, 2.1, 48, 1, true, PI / 2, PI), mat('#C4573A', { roughness: 0.5, side: THREE.DoubleSide }), g, [-1.25, YC, 0]); cano.rotation.set(0, 0, PI / 2); cano.rotation.order = 'ZYX';
   const bico = malha(new THREE.CylinderGeometry(0.42, 0.12, 0.28, 40), mR, g, [-0.06, YC, 0]); bico.rotation.z = PI / 2; caixa(-2.42, -2.28, YC - 0.5, YC + 0.5, -0.5, 0.5, mR, g);

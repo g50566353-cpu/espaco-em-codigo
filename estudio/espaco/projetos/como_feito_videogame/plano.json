@@ -2,6 +2,7 @@
  "titulo": "Como é feito um videogame",
  "estilo": "vivo",
  "poeira": false,
+ "fundo": -4,
  "cauda": 1.7,
  "extra": "extra.js",
  "objetos": {},
@@ -426,12 +427,12 @@
     "para": {
      "alvo": [
       32.8,
-      3.3,
+      3.05,
       0.5
      ],
      "az": 0,
      "el": 5,
-     "dist": 11.6,
+     "dist": 12.4,
      "mm": 28
     },
     "curva": "chega"
@@ -451,23 +452,23 @@
     "de": {
      "alvo": [
       32.8,
-      3.3,
+      3.05,
       0.5
      ],
      "az": 0,
      "el": 5,
-     "dist": 11.6,
+     "dist": 12.4,
      "mm": 28
     },
     "para": {
      "alvo": [
-      33,
-      3.75,
+      32.9,
+      3.3,
       0.5
      ],
      "az": 3,
      "el": 3,
-     "dist": 12.2,
+     "dist": 13.2,
      "mm": 28
     },
     "curva": "suave"

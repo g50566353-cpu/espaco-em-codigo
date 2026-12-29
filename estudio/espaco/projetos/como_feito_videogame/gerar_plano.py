@@ -17,8 +17,8 @@ PLANOS = [
  ('B2.3', 'a cabeça põe as peças', 'pecas', cam(C - 0.35, 2.05, 0.3, 1, 15, 10.2), {}),
  ('B3', 'chuva de peças', 'pecas', cam(C - 0.3, 2.45, 0.3, -3, 13, 11.2), {}),
  ('C1', 'o chip desce com a coroa', 'chip', cam(H - 0.35, 2.1, 0.3, -1, 17, 9.8), {'cam_de': cam(H - 0.2, 2.35, 0.3, -9, 14, 10.4)}),
- ('C2', 'a pastilha e a moeda', 'moeda', cam(H - 0.2, 3.3, 0.5, 0, 5, 11.6), {'curva': 'chega'}),
- ('C2.3', 'as chavinhas na lupa', 'chavinhas', cam(H, 3.75, 0.5, 3, 3, 12.2), {}),
+ ('C2', 'a pastilha e a moeda', 'moeda', cam(H - 0.2, 3.05, 0.5, 0, 5, 12.4), {'curva': 'chega'}),
+ ('C2.3', 'as chavinhas na lupa', 'chavinhas', cam(H - 0.1, 3.3, 0.5, 3, 3, 13.2), {}),
  ('D1', 'a placa entra no forno', 'forno', cam(F + 0.1, 2.3, 0.4, 3, 7, 11.8), {'cam_de': cam(F + 0.2, 2.2, 0.4, -5, 9, 13.0)}),
  ('D2', 'a pasta derrete na lupa', 'solda', cam(F + 0.25, 2.75, 1.8, 0, 3, 10.4), {'curva': 'chega'}),
  ('E1', 'o chip fica vermelho de quente', 'chipquente', cam(R - 0.35, 1.95, 0.3, -1, 15, 9.6), {'cam_de': cam(R - 0.3, 1.9, 0.3, -9, 13, 9.6)}),
@@ -40,5 +40,5 @@ for de, novo, heroi, para, op in PLANOS:
     op = dict(op); cd = op.pop('cam_de', None); curva = op.pop('curva', 'suave')
     planos.append({'de': de, 'novo': novo, 'longo': True, 'continuo': bool(planos) and cd is None, 'compo': {'x': 0.5, 'y': 0.37}, 'camera': {'de': cd or ant, 'para': para, 'curva': curva}, 'heroi': heroi, **op}); ant = para
 eventos = [{'tipo': 'som', 'em': e, 'nota': n, 'volume': {'grave': 0.3, 'impacto': 0.35, 'plim': 0.55, 'tique': 0.7}[n]} for e, n in SONS] + [{'tipo': 'tremor', 'nome': n, 'em': 'inicio', 'forca': 0, 'dur': 0.01} for n in NOMES]
-json.dump({'titulo': 'Como é feito um videogame', 'estilo': 'vivo', 'poeira': False, 'cauda': 1.7, 'extra': 'extra.js', 'objetos': {}, 'planos': planos, 'eventos': eventos}, open(os.path.join(AQUI, 'plano.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump({'titulo': 'Como é feito um videogame', 'estilo': 'vivo', 'poeira': False, 'fundo': -4, 'cauda': 1.7, 'extra': 'extra.js', 'objetos': {}, 'planos': planos, 'eventos': eventos}, open(os.path.join(AQUI, 'plano.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(planos), 'planos')
