@@ -20,7 +20,8 @@ for i in range(int(DUR / T) + 1):
 fx = np.zeros(N); seq = lambda t, l, v=0.12, p=0.07: [nota(fx, 'triangle', hz(n), t + k * p, 0.24, v) for k, n in enumerate(l)]
 estrela = 553 / 24 + 1.12
 seq(4.6, [72, 79, 84]); seq(estrela, [72, 76, 79, 84, 88]); seq(27.05, [83, 88, 91], 0.08); seq(39.48, [76, 83, 88])
-def ler(a): return np.frombuffer(subprocess.run(['ffmpeg','-nostdin','-v','error','-i',a,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout, np.float32).astype(float)
+# A voz passa por um compressor leve, para o limitador final só aparar poucos dB.
+def ler(a): return np.frombuffer(subprocess.run(['ffmpeg','-nostdin','-v','error','-i',a,'-af','acompressor=threshold=0.09:ratio=3.5:attack=4:release=90:knee=4,alimiter=limit=0.5:level=disabled:attack=2:release=50','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout, np.float32).astype(float)
 voz = np.zeros(N); v = ler(f'{AQUI}/voz_final/bruto/tudo.mp3')[:N]; voz[:len(v)] = v
 rms = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9); ativa = np.abs(voz) > 0.01
 media = lambda x, k: (lambda c: (c[np.minimum(np.arange(len(x)) + k // 2, len(x))] - c[np.maximum(np.arange(len(x)) - k // 2, 0)]) / k)(np.concatenate([[0], np.cumsum(x)]))
