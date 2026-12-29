@@ -1,0 +1,1233 @@
+{
+ "titulo": "Como é feito um videogame",
+ "estilo": "vivo",
+ "poeira": false,
+ "cauda": 1.7,
+ "extra": "extra.js",
+ "objetos": {},
+ "planos": [
+  {
+   "de": "inicio",
+   "novo": "o videogame fechado",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.4,
+      1.5,
+      0.5
+     ],
+     "az": -5,
+     "el": 16,
+     "dist": 12.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.4,
+      1.5,
+      0.4
+     ],
+     "az": -2,
+     "el": 18,
+     "dist": 12.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "console"
+  },
+  {
+   "de": "A1.2",
+   "novo": "a tampa sobe: tem uma cidade dentro",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.4,
+      1.5,
+      0.4
+     ],
+     "az": -2,
+     "el": 18,
+     "dist": 12.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.45,
+      1.45,
+      0.3
+     ],
+     "az": -5,
+     "el": 30,
+     "dist": 10.0,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "cidade"
+  },
+  {
+   "de": "A2",
+   "novo": "o mascote chama",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.45,
+      1.45,
+      0.3
+     ],
+     "az": -5,
+     "el": 30,
+     "dist": 10.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.75,
+      1.4,
+      0.8
+     ],
+     "az": -8,
+     "el": 14,
+     "dist": 9.8,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "A2.2",
+   "novo": "a fábrica em fila",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.75,
+      1.4,
+      0.8
+     ],
+     "az": -8,
+     "el": 14,
+     "dist": 9.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      15.0,
+      1.9,
+      0
+     ],
+     "az": -67,
+     "el": 13,
+     "dist": 23,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "fabrica"
+  },
+  {
+   "de": "B1",
+   "novo": "a placa verde",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      12.6,
+      1.8,
+      0.2
+     ],
+     "az": -13,
+     "el": 12,
+     "dist": 10.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      12.9,
+      1.75,
+      0.2
+     ],
+     "az": -3,
+     "el": 10,
+     "dist": 9.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "placa"
+  },
+  {
+   "de": "B1:ruas",
+   "novo": "as ruas de cobre se desenham",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      12.9,
+      1.75,
+      0.2
+     ],
+     "az": -3,
+     "el": 10,
+     "dist": 9.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      12.65,
+      1.8,
+      0.2
+     ],
+     "az": -1,
+     "el": 14,
+     "dist": 9.2,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "ruas"
+  },
+  {
+   "de": "B1.3",
+   "novo": "a energia corre pelas ruas",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      12.65,
+      1.8,
+      0.2
+     ],
+     "az": -1,
+     "el": 14,
+     "dist": 9.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      12.65,
+      1.8,
+      0.2
+     ],
+     "az": 2,
+     "el": 18,
+     "dist": 8.8,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "energia"
+  },
+  {
+   "de": "B2",
+   "novo": "o rodo passa a pasta",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      21.7,
+      1.85,
+      0.2
+     ],
+     "az": -10,
+     "el": 15,
+     "dist": 9.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      21.65,
+      1.85,
+      0.2
+     ],
+     "az": -2,
+     "el": 17,
+     "dist": 9.8,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "pasta"
+  },
+  {
+   "de": "B2.3",
+   "novo": "a cabeça põe as peças",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      21.65,
+      1.85,
+      0.2
+     ],
+     "az": -2,
+     "el": 17,
+     "dist": 9.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      21.65,
+      2.05,
+      0.3
+     ],
+     "az": 1,
+     "el": 15,
+     "dist": 10.2,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "pecas"
+  },
+  {
+   "de": "B3",
+   "novo": "chuva de peças",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      21.65,
+      2.05,
+      0.3
+     ],
+     "az": 1,
+     "el": 15,
+     "dist": 10.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      21.7,
+      2.45,
+      0.3
+     ],
+     "az": -3,
+     "el": 13,
+     "dist": 11.2,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "pecas"
+  },
+  {
+   "de": "C1",
+   "novo": "o chip desce com a coroa",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      32.8,
+      2.35,
+      0.3
+     ],
+     "az": -9,
+     "el": 14,
+     "dist": 10.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      32.65,
+      2.1,
+      0.3
+     ],
+     "az": -1,
+     "el": 17,
+     "dist": 9.8,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "chip"
+  },
+  {
+   "de": "C2",
+   "novo": "a pastilha e a moeda",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      32.65,
+      2.1,
+      0.3
+     ],
+     "az": -1,
+     "el": 17,
+     "dist": 9.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      32.8,
+      3.3,
+      0.5
+     ],
+     "az": 0,
+     "el": 5,
+     "dist": 11.6,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "moeda"
+  },
+  {
+   "de": "C2.3",
+   "novo": "as chavinhas na lupa",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      32.8,
+      3.3,
+      0.5
+     ],
+     "az": 0,
+     "el": 5,
+     "dist": 11.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      33,
+      3.75,
+      0.5
+     ],
+     "az": 3,
+     "el": 3,
+     "dist": 12.2,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "chavinhas"
+  },
+  {
+   "de": "D1",
+   "novo": "a placa entra no forno",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      44.2,
+      2.2,
+      0.4
+     ],
+     "az": -5,
+     "el": 9,
+     "dist": 13.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      44.1,
+      2.3,
+      0.4
+     ],
+     "az": 3,
+     "el": 7,
+     "dist": 11.8,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "forno"
+  },
+  {
+   "de": "D2",
+   "novo": "a pasta derrete na lupa",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      44.1,
+      2.3,
+      0.4
+     ],
+     "az": 3,
+     "el": 7,
+     "dist": 11.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      44.25,
+      2.75,
+      1.8
+     ],
+     "az": 0,
+     "el": 3,
+     "dist": 10.4,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "solda"
+  },
+  {
+   "de": "E1",
+   "novo": "o chip fica vermelho de quente",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      53.7,
+      1.9,
+      0.3
+     ],
+     "az": -9,
+     "el": 13,
+     "dist": 9.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      53.65,
+      1.95,
+      0.3
+     ],
+     "az": -1,
+     "el": 15,
+     "dist": 9.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "chipquente"
+  },
+  {
+   "de": "E2",
+   "novo": "o bloco de metal e o ventilador",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      53.65,
+      1.95,
+      0.3
+     ],
+     "az": -1,
+     "el": 15,
+     "dist": 9.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      53.55,
+      2.0,
+      0.3
+     ],
+     "az": 1,
+     "el": 19,
+     "dist": 9.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "metal"
+  },
+  {
+   "de": "F1",
+   "novo": "a máquina de plástico e a forma",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      64.15,
+      2.3,
+      0.2
+     ],
+     "az": -6,
+     "el": 8,
+     "dist": 13.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      64.05,
+      2.3,
+      0.2
+     ],
+     "az": -2,
+     "el": 6,
+     "dist": 12.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "molde"
+  },
+  {
+   "de": "F1.3",
+   "novo": "a rosca empurra e a forma aperta",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      64.05,
+      2.3,
+      0.2
+     ],
+     "az": -2,
+     "el": 6,
+     "dist": 12.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      64.1,
+      2.2,
+      0.4
+     ],
+     "az": -2,
+     "el": 5,
+     "dist": 12.2,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "rosca"
+  },
+  {
+   "de": "G1",
+   "novo": "duas fileiras de robôs",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      73.4,
+      1.7,
+      0
+     ],
+     "az": -66,
+     "el": 12,
+     "dist": 16.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      74.6,
+      1.7,
+      0
+     ],
+     "az": -60,
+     "el": 15,
+     "dist": 17.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "robos"
+  },
+  {
+   "de": "G1.4",
+   "novo": "um videogame a cada trinta segundos",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      74.6,
+      1.7,
+      0
+     ],
+     "az": -60,
+     "el": 15,
+     "dist": 17.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      75.4,
+      1.8,
+      0
+     ],
+     "az": -52,
+     "el": 18,
+     "dist": 18.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "robos"
+  },
+  {
+   "de": "H1",
+   "novo": "ligam e testam",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      86.8,
+      1.75,
+      0.6
+     ],
+     "az": -8,
+     "el": 9,
+     "dist": 12.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      87,
+      1.7,
+      0.6
+     ],
+     "az": 1,
+     "el": 12,
+     "dist": 12.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "teste"
+  },
+  {
+   "de": "H1.3",
+   "novo": "vai pra caixa",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      87,
+      1.7,
+      0.6
+     ],
+     "az": 1,
+     "el": 12,
+     "dist": 12.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      87,
+      1.45,
+      1.2
+     ],
+     "az": -2,
+     "el": 15,
+     "dist": 12.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "caixa"
+  },
+  {
+   "de": "Q1",
+   "novo": "o mascote joga no sofá",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      150,
+      1.4,
+      0.3
+     ],
+     "az": -9,
+     "el": 8,
+     "dist": 9.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      150,
+      1.35,
+      0.3
+     ],
+     "az": 0,
+     "el": 6,
+     "dist": 8.8,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "Q1.3",
+   "novo": "os amigos aparecem",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      150,
+      1.35,
+      0.3
+     ],
+     "az": 0,
+     "el": 6,
+     "dist": 8.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      150,
+      1.45,
+      0.0
+     ],
+     "az": 1,
+     "el": 6,
+     "dist": 14.4,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "amigos"
+  }
+ ],
+ "eventos": [
+  {
+   "tipo": "som",
+   "em": "A1:cidade",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "A2.2",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "B1:ruas",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "B1:energia",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "B2:pasta",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "B2:pecas",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "B3:trinta",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "C1:chefe",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "C1:chip",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "C2:moeda",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "C2:bilhoes",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "D1:forno",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "D2:gruda",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "E1:esquenta",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "E2:bloco",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "E2:ventilador",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "F1:bolinhas",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "F1:apertadas",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "F1:forma",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "G1.2:trinta",
+   "nota": "grave"
+  },
+  {
+   "tipo": "som",
+   "em": "G1.4",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "H1:ligam",
+   "nota": "tique"
+  },
+  {
+   "tipo": "som",
+   "em": "H1:funcionou",
+   "nota": "plim"
+  },
+  {
+   "tipo": "som",
+   "em": "H1:caixa",
+   "nota": "impacto"
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:amigos",
+   "nota": "plim"
+  },
+  {
+   "tipo": "tremor",
+   "nome": "console",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "cidade",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "mascote",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "fabrica",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "placa",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "ruas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "energia",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "rodo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "pasta",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "pecas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "contador",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "chip",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "moeda",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "chavinhas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "placaforno",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "forno",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "solda",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "chipquente",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "metal",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "ventilador",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "molde",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "bolinhas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "rosca",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "robos",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "teste",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "caixa",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "sozinho",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "amigos",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  }
+ ]
+}

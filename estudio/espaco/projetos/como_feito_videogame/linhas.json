@@ -1,0 +1,1499 @@
+{
+ "titulo": "Como é feito um videogame",
+ "total": 52.63,
+ "linhas": [
+  {
+   "id": "A1",
+   "texto": "Dentro de todo videogame existe uma cidade.",
+   "t0": 0.25,
+   "t1": 3.19,
+   "dur": 2.94,
+   "pausa": 0.12,
+   "arquivo": "voz_final/A1.wav",
+   "pedacos": [
+    {
+     "texto": "Dentro de todo videogame",
+     "bruto": "Dentro de todo videogame",
+     "ouro": [],
+     "ver": [
+      "console"
+     ],
+     "t0": 0.35,
+     "t1": 1.77,
+     "palavras": [
+      {
+       "t": "Dentro",
+       "t0": 0.35,
+       "t1": 0.65
+      },
+      {
+       "t": "de",
+       "t0": 0.69,
+       "t1": 0.77
+      },
+      {
+       "t": "todo",
+       "t0": 0.93,
+       "t1": 1.13
+      },
+      {
+       "t": "videogame",
+       "t0": 1.21,
+       "t1": 1.77
+      }
+     ]
+    },
+    {
+     "texto": "existe uma cidade.",
+     "bruto": "existe uma *cidade*.",
+     "ouro": [
+      "cidade"
+     ],
+     "ver": [
+      "cidade"
+     ],
+     "t0": 1.91,
+     "t1": 2.99,
+     "palavras": [
+      {
+       "t": "existe",
+       "t0": 1.91,
+       "t1": 2.29
+      },
+      {
+       "t": "uma",
+       "t0": 2.33,
+       "t1": 2.43
+      },
+      {
+       "t": "cidade.",
+       "t0": 2.51,
+       "t1": 2.99
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "texto": "Bora ver como ela é construída?",
+   "t0": 3.31,
+   "t1": 4.81,
+   "dur": 1.5,
+   "pausa": 0.12,
+   "arquivo": "voz_final/A2.wav",
+   "pedacos": [
+    {
+     "texto": "Bora ver",
+     "bruto": "Bora ver",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 3.41,
+     "t1": 3.75,
+     "palavras": [
+      {
+       "t": "Bora",
+       "t0": 3.41,
+       "t1": 3.59
+      },
+      {
+       "t": "ver",
+       "t0": 3.63,
+       "t1": 3.75
+      }
+     ]
+    },
+    {
+     "texto": "como ela é construída?",
+     "bruto": "como ela é *construída*?",
+     "ouro": [
+      "construída"
+     ],
+     "ver": [
+      "fabrica"
+     ],
+     "t0": 3.79,
+     "t1": 4.61,
+     "palavras": [
+      {
+       "t": "como",
+       "t0": 3.79,
+       "t1": 3.89
+      },
+      {
+       "t": "ela",
+       "t0": 3.93,
+       "t1": 4.01
+      },
+      {
+       "t": "é",
+       "t0": 4.03,
+       "t1": 4.05
+      },
+      {
+       "t": "construída?",
+       "t0": 4.09,
+       "t1": 4.61
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "texto": "Tudo começa com uma placa cheia de ruas de cobre, por onde passa a energia.",
+   "t0": 4.93,
+   "t1": 9.51,
+   "dur": 4.58,
+   "pausa": 0.12,
+   "arquivo": "voz_final/B1.wav",
+   "pedacos": [
+    {
+     "texto": "Tudo começa",
+     "bruto": "Tudo começa",
+     "ouro": [],
+     "ver": [
+      "placa"
+     ],
+     "t0": 5.03,
+     "t1": 5.73,
+     "palavras": [
+      {
+       "t": "Tudo",
+       "t0": 5.03,
+       "t1": 5.23
+      },
+      {
+       "t": "começa",
+       "t0": 5.27,
+       "t1": 5.73
+      }
+     ]
+    },
+    {
+     "texto": "com uma placa cheia de ruas de cobre,",
+     "bruto": "com uma placa cheia de *ruas de cobre*,",
+     "ouro": [
+      "ruas de cobre"
+     ],
+     "ver": [
+      "ruas"
+     ],
+     "t0": 5.81,
+     "t1": 7.89,
+     "palavras": [
+      {
+       "t": "com",
+       "t0": 5.81,
+       "t1": 5.89
+      },
+      {
+       "t": "uma",
+       "t0": 5.93,
+       "t1": 6.05
+      },
+      {
+       "t": "placa",
+       "t0": 6.15,
+       "t1": 6.43
+      },
+      {
+       "t": "cheia",
+       "t0": 6.65,
+       "t1": 6.95
+      },
+      {
+       "t": "de",
+       "t0": 7.01,
+       "t1": 7.09
+      },
+      {
+       "t": "ruas",
+       "t0": 7.15,
+       "t1": 7.37
+      },
+      {
+       "t": "de",
+       "t0": 7.39,
+       "t1": 7.45
+      },
+      {
+       "t": "cobre,",
+       "t0": 7.57,
+       "t1": 7.89
+      }
+     ]
+    },
+    {
+     "texto": "por onde passa a energia.",
+     "bruto": "por onde passa a *energia*.",
+     "ouro": [
+      "energia"
+     ],
+     "ver": [
+      "energia"
+     ],
+     "t0": 8.07,
+     "t1": 9.31,
+     "palavras": [
+      {
+       "t": "por",
+       "t0": 8.07,
+       "t1": 8.17
+      },
+      {
+       "t": "onde",
+       "t0": 8.19,
+       "t1": 8.45
+      },
+      {
+       "t": "passa",
+       "t0": 8.49,
+       "t1": 8.73
+      },
+      {
+       "t": "a",
+       "t0": 8.75,
+       "t1": 8.79
+      },
+      {
+       "t": "energia.",
+       "t0": 8.83,
+       "t1": 9.31
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "texto": "Uma máquina passa uma pasta de metal, e outra coloca as peças.",
+   "t0": 9.63,
+   "t1": 13.53,
+   "dur": 3.9,
+   "pausa": 0.12,
+   "arquivo": "voz_final/B2.wav",
+   "pedacos": [
+    {
+     "texto": "Uma máquina passa",
+     "bruto": "Uma máquina passa",
+     "ouro": [],
+     "ver": [
+      "rodo"
+     ],
+     "t0": 9.73,
+     "t1": 10.63,
+     "palavras": [
+      {
+       "t": "Uma",
+       "t0": 9.73,
+       "t1": 9.85
+      },
+      {
+       "t": "máquina",
+       "t0": 9.95,
+       "t1": 10.33
+      },
+      {
+       "t": "passa",
+       "t0": 10.45,
+       "t1": 10.63
+      }
+     ]
+    },
+    {
+     "texto": "uma pasta de metal,",
+     "bruto": "uma *pasta de metal*,",
+     "ouro": [
+      "pasta de metal"
+     ],
+     "ver": [
+      "pasta"
+     ],
+     "t0": 10.67,
+     "t1": 11.77,
+     "palavras": [
+      {
+       "t": "uma",
+       "t0": 10.67,
+       "t1": 10.79
+      },
+      {
+       "t": "pasta",
+       "t0": 10.93,
+       "t1": 11.23
+      },
+      {
+       "t": "de",
+       "t0": 11.27,
+       "t1": 11.33
+      },
+      {
+       "t": "metal,",
+       "t0": 11.39,
+       "t1": 11.77
+      }
+     ]
+    },
+    {
+     "texto": "e outra coloca as peças.",
+     "bruto": "e outra coloca as *peças*.",
+     "ouro": [
+      "peças"
+     ],
+     "ver": [
+      "pecas"
+     ],
+     "t0": 12.03,
+     "t1": 13.33,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 12.03,
+       "t1": 12.09
+      },
+      {
+       "t": "outra",
+       "t0": 12.19,
+       "t1": 12.39
+      },
+      {
+       "t": "coloca",
+       "t0": 12.45,
+       "t1": 12.73
+      },
+      {
+       "t": "as",
+       "t0": 12.77,
+       "t1": 12.85
+      },
+      {
+       "t": "peças.",
+       "t0": 12.93,
+       "t1": 13.33
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B3",
+   "texto": "Tem máquina que põe mais de trinta por segundo!",
+   "t0": 13.65,
+   "t1": 16.51,
+   "dur": 2.86,
+   "pausa": 0.12,
+   "arquivo": "voz_final/B3.wav",
+   "pedacos": [
+    {
+     "texto": "Tem máquina que põe",
+     "bruto": "Tem máquina que põe",
+     "ouro": [],
+     "ver": [
+      "pecas"
+     ],
+     "t0": 13.75,
+     "t1": 14.65,
+     "palavras": [
+      {
+       "t": "Tem",
+       "t0": 13.75,
+       "t1": 13.89
+      },
+      {
+       "t": "máquina",
+       "t0": 13.95,
+       "t1": 14.31
+      },
+      {
+       "t": "que",
+       "t0": 14.35,
+       "t1": 14.47
+      },
+      {
+       "t": "põe",
+       "t0": 14.49,
+       "t1": 14.65
+      }
+     ]
+    },
+    {
+     "texto": "mais de trinta por segundo!",
+     "bruto": "mais de *trinta* por segundo!",
+     "ouro": [
+      "trinta"
+     ],
+     "ver": [
+      "contador"
+     ],
+     "t0": 14.71,
+     "t1": 16.31,
+     "palavras": [
+      {
+       "t": "mais",
+       "t0": 14.71,
+       "t1": 14.91
+      },
+      {
+       "t": "de",
+       "t0": 14.93,
+       "t1": 15.01
+      },
+      {
+       "t": "trinta",
+       "t0": 15.21,
+       "t1": 15.57
+      },
+      {
+       "t": "por",
+       "t0": 15.61,
+       "t1": 15.69
+      },
+      {
+       "t": "segundo!",
+       "t0": 15.79,
+       "t1": 16.31
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "texto": "E aqui vai o chefe da cidade: o chip.",
+   "t0": 16.63,
+   "t1": 19.33,
+   "dur": 2.7,
+   "pausa": 0.12,
+   "arquivo": "voz_final/C1.wav",
+   "pedacos": [
+    {
+     "texto": "E aqui vai",
+     "bruto": "E aqui vai",
+     "ouro": [],
+     "ver": [
+      "chip"
+     ],
+     "t0": 16.73,
+     "t1": 17.27,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 16.73,
+       "t1": 16.77
+      },
+      {
+       "t": "aqui",
+       "t0": 16.83,
+       "t1": 17.09
+      },
+      {
+       "t": "vai",
+       "t0": 17.13,
+       "t1": 17.27
+      }
+     ]
+    },
+    {
+     "texto": "o chefe da cidade:",
+     "bruto": "o *chefe* da cidade:",
+     "ouro": [
+      "chefe"
+     ],
+     "ver": [
+      "chip"
+     ],
+     "t0": 17.29,
+     "t1": 18.33,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 17.29,
+       "t1": 17.33
+      },
+      {
+       "t": "chefe",
+       "t0": 17.45,
+       "t1": 17.75
+      },
+      {
+       "t": "da",
+       "t0": 17.79,
+       "t1": 17.85
+      },
+      {
+       "t": "cidade:",
+       "t0": 17.93,
+       "t1": 18.33
+      }
+     ]
+    },
+    {
+     "texto": "o chip.",
+     "bruto": "o *chip*.",
+     "ouro": [
+      "chip"
+     ],
+     "ver": [
+      "chip"
+     ],
+     "t0": 18.65,
+     "t1": 19.13,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 18.65,
+       "t1": 18.69
+      },
+      {
+       "t": "chip.",
+       "t0": 18.81,
+       "t1": 19.13
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "texto": "É menor que uma moeda de um real, mas tem mais de dez bilhões de chavinhas.",
+   "t0": 19.45,
+   "t1": 24.17,
+   "dur": 4.72,
+   "pausa": 0.12,
+   "arquivo": "voz_final/C2.wav",
+   "pedacos": [
+    {
+     "texto": "É menor que",
+     "bruto": "É menor que",
+     "ouro": [],
+     "ver": [
+      "chip"
+     ],
+     "t0": 19.55,
+     "t1": 20.01,
+     "palavras": [
+      {
+       "t": "É",
+       "t0": 19.55,
+       "t1": 19.59
+      },
+      {
+       "t": "menor",
+       "t0": 19.63,
+       "t1": 19.93
+      },
+      {
+       "t": "que",
+       "t0": 19.97,
+       "t1": 20.01
+      }
+     ]
+    },
+    {
+     "texto": "uma moeda de um real,",
+     "bruto": "uma *moeda* de um real,",
+     "ouro": [
+      "moeda"
+     ],
+     "ver": [
+      "moeda"
+     ],
+     "t0": 20.05,
+     "t1": 21.07,
+     "palavras": [
+      {
+       "t": "uma",
+       "t0": 20.05,
+       "t1": 20.15
+      },
+      {
+       "t": "moeda",
+       "t0": 20.21,
+       "t1": 20.49
+      },
+      {
+       "t": "de",
+       "t0": 20.55,
+       "t1": 20.63
+      },
+      {
+       "t": "um",
+       "t0": 20.67,
+       "t1": 20.77
+      },
+      {
+       "t": "real,",
+       "t0": 20.83,
+       "t1": 21.07
+      }
+     ]
+    },
+    {
+     "texto": "mas tem mais de dez bilhões",
+     "bruto": "mas tem mais de *dez bilhões*",
+     "ouro": [
+      "dez bilhões"
+     ],
+     "ver": [
+      "chavinhas"
+     ],
+     "t0": 21.39,
+     "t1": 23.23,
+     "palavras": [
+      {
+       "t": "mas",
+       "t0": 21.39,
+       "t1": 21.53
+      },
+      {
+       "t": "tem",
+       "t0": 21.57,
+       "t1": 21.71
+      },
+      {
+       "t": "mais",
+       "t0": 21.77,
+       "t1": 21.97
+      },
+      {
+       "t": "de",
+       "t0": 21.99,
+       "t1": 22.07
+      },
+      {
+       "t": "dez",
+       "t0": 22.25,
+       "t1": 22.55
+      },
+      {
+       "t": "bilhões",
+       "t0": 22.73,
+       "t1": 23.23
+      }
+     ]
+    },
+    {
+     "texto": "de chavinhas.",
+     "bruto": "de *chavinhas*.",
+     "ouro": [
+      "chavinhas"
+     ],
+     "ver": [
+      "chavinhas"
+     ],
+     "t0": 23.27,
+     "t1": 23.97,
+     "palavras": [
+      {
+       "t": "de",
+       "t0": 23.27,
+       "t1": 23.33
+      },
+      {
+       "t": "chavinhas.",
+       "t0": 23.37,
+       "t1": 23.97
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "texto": "Aí vai tudo pro forno, a uns duzentos e quarenta graus.",
+   "t0": 24.29,
+   "t1": 27.59,
+   "dur": 3.3,
+   "pausa": 0.12,
+   "arquivo": "voz_final/D1.wav",
+   "pedacos": [
+    {
+     "texto": "Aí vai tudo",
+     "bruto": "Aí vai tudo",
+     "ouro": [],
+     "ver": [
+      "placaforno"
+     ],
+     "t0": 24.39,
+     "t1": 25.07,
+     "palavras": [
+      {
+       "t": "Aí",
+       "t0": 24.39,
+       "t1": 24.55
+      },
+      {
+       "t": "vai",
+       "t0": 24.59,
+       "t1": 24.83
+      },
+      {
+       "t": "tudo",
+       "t0": 24.87,
+       "t1": 25.07
+      }
+     ]
+    },
+    {
+     "texto": "pro forno,",
+     "bruto": "pro *forno*,",
+     "ouro": [
+      "forno"
+     ],
+     "ver": [
+      "forno"
+     ],
+     "t0": 25.09,
+     "t1": 25.61,
+     "palavras": [
+      {
+       "t": "pro",
+       "t0": 25.09,
+       "t1": 25.25
+      },
+      {
+       "t": "forno,",
+       "t0": 25.31,
+       "t1": 25.61
+      }
+     ]
+    },
+    {
+     "texto": "a uns duzentos e quarenta graus.",
+     "bruto": "a uns duzentos e quarenta *graus*.",
+     "ouro": [
+      "graus"
+     ],
+     "ver": [
+      "forno"
+     ],
+     "t0": 25.79,
+     "t1": 27.39,
+     "palavras": [
+      {
+       "t": "a",
+       "t0": 25.79,
+       "t1": 25.83
+      },
+      {
+       "t": "uns",
+       "t0": 25.87,
+       "t1": 25.99
+      },
+      {
+       "t": "duzentos",
+       "t0": 26.33,
+       "t1": 26.627
+      },
+      {
+       "t": "e",
+       "t0": 26.627,
+       "t1": 26.693
+      },
+      {
+       "t": "quarenta",
+       "t0": 26.693,
+       "t1": 26.99
+      },
+      {
+       "t": "graus.",
+       "t0": 27.03,
+       "t1": 27.39
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D2",
+   "texto": "A pasta derrete e gruda as peças.",
+   "t0": 27.71,
+   "t1": 30.09,
+   "dur": 2.38,
+   "pausa": 0.12,
+   "arquivo": "voz_final/D2.wav",
+   "pedacos": [
+    {
+     "texto": "A pasta derrete",
+     "bruto": "A pasta *derrete*",
+     "ouro": [
+      "derrete"
+     ],
+     "ver": [
+      "solda"
+     ],
+     "t0": 27.81,
+     "t1": 28.85,
+     "palavras": [
+      {
+       "t": "A",
+       "t0": 27.81,
+       "t1": 27.85
+      },
+      {
+       "t": "pasta",
+       "t0": 27.95,
+       "t1": 28.21
+      },
+      {
+       "t": "derrete",
+       "t0": 28.27,
+       "t1": 28.85
+      }
+     ]
+    },
+    {
+     "texto": "e gruda as peças.",
+     "bruto": "e *gruda* as peças.",
+     "ouro": [
+      "gruda"
+     ],
+     "ver": [
+      "solda"
+     ],
+     "t0": 28.89,
+     "t1": 29.89,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 28.89,
+       "t1": 28.93
+      },
+      {
+       "t": "gruda",
+       "t0": 29.05,
+       "t1": 29.29
+      },
+      {
+       "t": "as",
+       "t0": 29.31,
+       "t1": 29.41
+      },
+      {
+       "t": "peças.",
+       "t0": 29.49,
+       "t1": 29.89
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E1",
+   "texto": "Só que o chip esquenta muito jogando.",
+   "t0": 30.21,
+   "t1": 32.37,
+   "dur": 2.16,
+   "pausa": 0.12,
+   "arquivo": "voz_final/E1.wav",
+   "pedacos": [
+    {
+     "texto": "Só que o chip",
+     "bruto": "Só que o chip",
+     "ouro": [],
+     "ver": [
+      "chipquente"
+     ],
+     "t0": 30.31,
+     "t1": 30.83,
+     "palavras": [
+      {
+       "t": "Só",
+       "t0": 30.31,
+       "t1": 30.39
+      },
+      {
+       "t": "que",
+       "t0": 30.43,
+       "t1": 30.47
+      },
+      {
+       "t": "o",
+       "t0": 30.51,
+       "t1": 30.55
+      },
+      {
+       "t": "chip",
+       "t0": 30.61,
+       "t1": 30.83
+      }
+     ]
+    },
+    {
+     "texto": "esquenta muito jogando.",
+     "bruto": "*esquenta* muito jogando.",
+     "ouro": [
+      "esquenta"
+     ],
+     "ver": [
+      "chipquente"
+     ],
+     "t0": 30.89,
+     "t1": 32.17,
+     "palavras": [
+      {
+       "t": "esquenta",
+       "t0": 30.89,
+       "t1": 31.25
+      },
+      {
+       "t": "muito",
+       "t0": 31.43,
+       "t1": 31.73
+      },
+      {
+       "t": "jogando.",
+       "t0": 31.77,
+       "t1": 32.17
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "texto": "Então ele ganha um bloco de metal e um ventilador.",
+   "t0": 32.49,
+   "t1": 35.35,
+   "dur": 2.86,
+   "pausa": 0.12,
+   "arquivo": "voz_final/E2.wav",
+   "pedacos": [
+    {
+     "texto": "Então ele ganha",
+     "bruto": "Então ele ganha",
+     "ouro": [],
+     "ver": [
+      "metal"
+     ],
+     "t0": 32.59,
+     "t1": 33.21,
+     "palavras": [
+      {
+       "t": "Então",
+       "t0": 32.59,
+       "t1": 32.87
+      },
+      {
+       "t": "ele",
+       "t0": 32.91,
+       "t1": 33.03
+      },
+      {
+       "t": "ganha",
+       "t0": 33.07,
+       "t1": 33.21
+      }
+     ]
+    },
+    {
+     "texto": "um bloco de metal",
+     "bruto": "um bloco de *metal*",
+     "ouro": [
+      "metal"
+     ],
+     "ver": [
+      "metal"
+     ],
+     "t0": 33.25,
+     "t1": 34.23,
+     "palavras": [
+      {
+       "t": "um",
+       "t0": 33.25,
+       "t1": 33.39
+      },
+      {
+       "t": "bloco",
+       "t0": 33.43,
+       "t1": 33.69
+      },
+      {
+       "t": "de",
+       "t0": 33.73,
+       "t1": 33.79
+      },
+      {
+       "t": "metal",
+       "t0": 33.85,
+       "t1": 34.23
+      }
+     ]
+    },
+    {
+     "texto": "e um ventilador.",
+     "bruto": "e um *ventilador*.",
+     "ouro": [
+      "ventilador"
+     ],
+     "ver": [
+      "ventilador"
+     ],
+     "t0": 34.37,
+     "t1": 35.15,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 34.37,
+       "t1": 34.41
+      },
+      {
+       "t": "um",
+       "t0": 34.45,
+       "t1": 34.51
+      },
+      {
+       "t": "ventilador.",
+       "t0": 34.55,
+       "t1": 35.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F1",
+   "texto": "E a casca? São bolinhas de plástico, derretidas e apertadas numa forma.",
+   "t0": 35.47,
+   "t1": 40.31,
+   "dur": 4.84,
+   "pausa": 0.12,
+   "arquivo": "voz_final/F1.wav",
+   "pedacos": [
+    {
+     "texto": "E a casca?",
+     "bruto": "E a casca?",
+     "ouro": [],
+     "ver": [
+      "molde"
+     ],
+     "t0": 35.57,
+     "t1": 36.13,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 35.57,
+       "t1": 35.63
+      },
+      {
+       "t": "a",
+       "t0": 35.67,
+       "t1": 35.69
+      },
+      {
+       "t": "casca?",
+       "t0": 35.77,
+       "t1": 36.13
+      }
+     ]
+    },
+    {
+     "texto": "São bolinhas de plástico,",
+     "bruto": "São *bolinhas* de plástico,",
+     "ouro": [
+      "bolinhas"
+     ],
+     "ver": [
+      "bolinhas"
+     ],
+     "t0": 36.63,
+     "t1": 37.85,
+     "palavras": [
+      {
+       "t": "São",
+       "t0": 36.63,
+       "t1": 36.75
+      },
+      {
+       "t": "bolinhas",
+       "t0": 36.79,
+       "t1": 37.17
+      },
+      {
+       "t": "de",
+       "t0": 37.19,
+       "t1": 37.25
+      },
+      {
+       "t": "plástico,",
+       "t0": 37.37,
+       "t1": 37.85
+      }
+     ]
+    },
+    {
+     "texto": "derretidas",
+     "bruto": "derretidas",
+     "ouro": [],
+     "ver": [
+      "rosca"
+     ],
+     "t0": 38.03,
+     "t1": 38.71,
+     "palavras": [
+      {
+       "t": "derretidas",
+       "t0": 38.03,
+       "t1": 38.71
+      }
+     ]
+    },
+    {
+     "texto": "e apertadas numa forma.",
+     "bruto": "e apertadas numa *forma*.",
+     "ouro": [
+      "forma"
+     ],
+     "ver": [
+      "molde"
+     ],
+     "t0": 38.81,
+     "t1": 40.11,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 38.81,
+       "t1": 38.85
+      },
+      {
+       "t": "apertadas",
+       "t0": 38.89,
+       "t1": 39.51
+      },
+      {
+       "t": "numa",
+       "t0": 39.55,
+       "t1": 39.69
+      },
+      {
+       "t": "forma.",
+       "t0": 39.83,
+       "t1": 40.11
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G1",
+   "texto": "Numa fábrica do Japão, trinta e dois robôs montam um videogame a cada trinta segundos!",
+   "t0": 40.43,
+   "t1": 45.73,
+   "dur": 5.3,
+   "pausa": 0.12,
+   "arquivo": "voz_final/G1.wav",
+   "pedacos": [
+    {
+     "texto": "Numa fábrica do Japão,",
+     "bruto": "Numa fábrica do *Japão*,",
+     "ouro": [
+      "Japão"
+     ],
+     "ver": [
+      "robos"
+     ],
+     "t0": 40.53,
+     "t1": 41.65,
+     "palavras": [
+      {
+       "t": "Numa",
+       "t0": 40.53,
+       "t1": 40.69
+      },
+      {
+       "t": "fábrica",
+       "t0": 40.79,
+       "t1": 41.11
+      },
+      {
+       "t": "do",
+       "t0": 41.15,
+       "t1": 41.23
+      },
+      {
+       "t": "Japão,",
+       "t0": 41.27,
+       "t1": 41.65
+      }
+     ]
+    },
+    {
+     "texto": "trinta e dois robôs",
+     "bruto": "trinta e dois *robôs*",
+     "ouro": [
+      "robôs"
+     ],
+     "ver": [
+      "robos"
+     ],
+     "t0": 41.89,
+     "t1": 42.95,
+     "palavras": [
+      {
+       "t": "trinta",
+       "t0": 41.89,
+       "t1": 42.21
+      },
+      {
+       "t": "e",
+       "t0": 42.21,
+       "t1": 42.301
+      },
+      {
+       "t": "dois",
+       "t0": 42.301,
+       "t1": 42.53
+      },
+      {
+       "t": "robôs",
+       "t0": 42.57,
+       "t1": 42.95
+      }
+     ]
+    },
+    {
+     "texto": "montam um videogame",
+     "bruto": "montam um videogame",
+     "ouro": [],
+     "ver": [
+      "robos"
+     ],
+     "t0": 43.05,
+     "t1": 43.93,
+     "palavras": [
+      {
+       "t": "montam",
+       "t0": 43.05,
+       "t1": 43.31
+      },
+      {
+       "t": "um",
+       "t0": 43.35,
+       "t1": 43.41
+      },
+      {
+       "t": "videogame",
+       "t0": 43.45,
+       "t1": 43.93
+      }
+     ]
+    },
+    {
+     "texto": "a cada trinta segundos!",
+     "bruto": "a cada *trinta* segundos!",
+     "ouro": [
+      "trinta"
+     ],
+     "ver": [
+      "robos"
+     ],
+     "t0": 43.97,
+     "t1": 45.53,
+     "palavras": [
+      {
+       "t": "a",
+       "t0": 43.97,
+       "t1": 43.99
+      },
+      {
+       "t": "cada",
+       "t0": 44.07,
+       "t1": 44.29
+      },
+      {
+       "t": "trinta",
+       "t0": 44.47,
+       "t1": 44.79
+      },
+      {
+       "t": "segundos!",
+       "t0": 44.89,
+       "t1": 45.53
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "H1",
+   "texto": "Aí ligam, testam... funcionou? Vai pra caixa!",
+   "t0": 45.85,
+   "t1": 49.55,
+   "dur": 3.7,
+   "pausa": 0.12,
+   "arquivo": "voz_final/H1.wav",
+   "pedacos": [
+    {
+     "texto": "Aí ligam, testam...",
+     "bruto": "Aí ligam, *testam*...",
+     "ouro": [
+      "testam"
+     ],
+     "ver": [
+      "teste"
+     ],
+     "t0": 45.95,
+     "t1": 47.33,
+     "palavras": [
+      {
+       "t": "Aí",
+       "t0": 45.95,
+       "t1": 46.11
+      },
+      {
+       "t": "ligam,",
+       "t0": 46.17,
+       "t1": 46.51
+      },
+      {
+       "t": "testam...",
+       "t0": 46.89,
+       "t1": 47.33
+      }
+     ]
+    },
+    {
+     "texto": "funcionou?",
+     "bruto": "funcionou?",
+     "ouro": [],
+     "ver": [
+      "teste"
+     ],
+     "t0": 47.79,
+     "t1": 48.21,
+     "palavras": [
+      {
+       "t": "funcionou?",
+       "t0": 47.79,
+       "t1": 48.21
+      }
+     ]
+    },
+    {
+     "texto": "Vai pra caixa!",
+     "bruto": "Vai pra *caixa*!",
+     "ouro": [
+      "caixa"
+     ],
+     "ver": [
+      "caixa"
+     ],
+     "t0": 48.69,
+     "t1": 49.35,
+     "palavras": [
+      {
+       "t": "Vai",
+       "t0": 48.69,
+       "t1": 48.81
+      },
+      {
+       "t": "pra",
+       "t0": 48.85,
+       "t1": 48.97
+      },
+      {
+       "t": "caixa!",
+       "t0": 49.01,
+       "t1": 49.35
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q1",
+   "texto": "E você: joga sozinho ou com os amigos?",
+   "t0": 49.67,
+   "t1": 52.51,
+   "dur": 2.84,
+   "pausa": 0.12,
+   "arquivo": "voz_final/Q1.wav",
+   "pedacos": [
+    {
+     "texto": "E você:",
+     "bruto": "E você:",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 49.77,
+     "t1": 50.21,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 49.77,
+       "t1": 49.81
+      },
+      {
+       "t": "você:",
+       "t0": 49.87,
+       "t1": 50.21
+      }
+     ]
+    },
+    {
+     "texto": "joga sozinho",
+     "bruto": "joga *sozinho*",
+     "ouro": [
+      "sozinho"
+     ],
+     "ver": [
+      "sozinho"
+     ],
+     "t0": 50.63,
+     "t1": 51.33,
+     "palavras": [
+      {
+       "t": "joga",
+       "t0": 50.63,
+       "t1": 50.81
+      },
+      {
+       "t": "sozinho",
+       "t0": 50.87,
+       "t1": 51.33
+      }
+     ]
+    },
+    {
+     "texto": "ou com os amigos?",
+     "bruto": "ou com os *amigos*?",
+     "ouro": [
+      "amigos"
+     ],
+     "ver": [
+      "amigos"
+     ],
+     "t0": 51.51,
+     "t1": 52.31,
+     "palavras": [
+      {
+       "t": "ou",
+       "t0": 51.51,
+       "t1": 51.57
+      },
+      {
+       "t": "com",
+       "t0": 51.63,
+       "t1": 51.71
+      },
+      {
+       "t": "os",
+       "t0": 51.75,
+       "t1": 51.83
+      },
+      {
+       "t": "amigos?",
+       "t0": 51.87,
+       "t1": 52.31
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "voz": "final"
+}

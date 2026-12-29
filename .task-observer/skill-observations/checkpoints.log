@@ -389,3 +389,6 @@
 2026-12-29 00:16 [saida] session-start scan: files=46 parsed=46 principles=0
 2026-12-29 00:19:46 [espaco-em-codigo] anuncio do jogo (video): extended 0026 (After a compaction, the protocol ran late again); no new observation. Incidents: slow moving average in som.py (project script bug, fixed); logo cut at the right edge (seen in the proof frames, fixed); audio peak above target (measured, fixed). No user corrections.
 2026-12-29 00:24:37 [espaco-em-codigo] anuncio do jogo (video), after review: no new observation. Incidents: the car lines were shown without the driver until the reviewer pointed at the per-word sheet, and the limiter took over 6 dB off the voice (one-off scripts of this project; both fixed). No user corrections.
+2026-12-29 14:58 loaded video-espaco — 18 open observations
+2026-12-29 15:07 loaded task-observer — 5 open observations
+2026-12-29 15:07 [espaco-em-codigo] session-start scan: files=46 parsed=46 principles=0
