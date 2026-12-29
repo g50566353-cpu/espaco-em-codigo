@@ -17,6 +17,7 @@ reference:
 commands_verified: none
 next_actor: review
 use_evidence:
+  - 2026-12-29 used — recurred on the Bluetooth video, props, scene and two frame sheets came before the scan, although the summary listed the protocol first
   - 2026-12-29 used — missed again after a later compaction, several tool calls ran before the protocol
   - 2026-12-18 used — recurred after a second compaction on a video task, the task-list call and a paid-flow status poll came before the scan
   - 2026-12-21 used — third occurrence on a car video, the scene was written and drafted before the scan ran

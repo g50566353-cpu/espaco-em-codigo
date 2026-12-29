@@ -13,7 +13,7 @@
 | Onda apertada é um, esticada é zero | a mesma onda anda para a direita: o trecho apertado para no meio com a placa 1, depois o esticado com a placa 0 |
 | O ar lotado | dois vizinhos, um roteador e um micro-ondas soltam ondas ao mesmo tempo |
 | 79 pistas, 1.600 trocas por segundo | um quadro com 79 linhas de verdade e um trem de bolinhas que muda de linha |
-| Pista ocupada, ele desvia | 23 linhas ficam vermelhas (um canal de wi-fi) e o trem passa a parar só nas livres |
+| Pista ocupada, ele desvia | 23 linhas ficam vermelhas (perto da largura de um canal de wi-fi) e o trem passa a parar só nas livres |
 | A chave secreta | uma chave de cada lado, elas trocam de lugar e viram um cadeado; a vizinha só ouve "?#%!" |
 | O corpo é o inimigo | um boneco de vidro enche de água e a onda morre dentro dele |
 | O bolso | o celular encolhe e entra no bolso de trás, e as notas caem cinzas |

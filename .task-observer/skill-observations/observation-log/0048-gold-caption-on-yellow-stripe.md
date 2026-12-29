@@ -17,6 +17,7 @@ reference:
 commands_verified: none
 next_actor: review
 use_evidence:
+  - 2026-12-29 used — on the Bluetooth video the caption band warning fired on all 21 shots over a dark blue floor with clearly readable captions, so the warning is also a false positive there
 escalated:
 ---
 
