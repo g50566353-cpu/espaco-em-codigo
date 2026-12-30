@@ -1,0 +1,1173 @@
+{
+ "titulo": "Como os fogos de artifício fazem cores e desenhos",
+ "total": 46.409,
+ "linhas": [
+  {
+   "id": "A1",
+   "texto": "Um fogo de artifício não explode de qualquer jeito:",
+   "t0": 0.25,
+   "t1": 3.39,
+   "dur": 3.14,
+   "pausa": 0.08,
+   "arquivo": "voz_final/A1.wav",
+   "pedacos": [
+    {
+     "texto": "Um fogo de artifício",
+     "bruto": "Um fogo de artifício",
+     "ouro": [],
+     "ver": [
+      "capsula"
+     ],
+     "t0": 0.35,
+     "t1": 1.43,
+     "palavras": [
+      {
+       "t": "Um",
+       "t0": 0.35,
+       "t1": 0.43
+      },
+      {
+       "t": "fogo",
+       "t0": 0.51,
+       "t1": 0.69
+      },
+      {
+       "t": "de",
+       "t0": 0.73,
+       "t1": 0.77
+      },
+      {
+       "t": "artifício",
+       "t0": 0.81,
+       "t1": 1.43
+      }
+     ]
+    },
+    {
+     "texto": "não explode de qualquer jeito:",
+     "bruto": "não explode de qualquer jeito:",
+     "ouro": [],
+     "ver": [
+      "capsula"
+     ],
+     "t0": 1.59,
+     "t1": 3.19,
+     "palavras": [
+      {
+       "t": "não",
+       "t0": 1.59,
+       "t1": 1.73
+      },
+      {
+       "t": "explode",
+       "t0": 1.77,
+       "t1": 2.25
+      },
+      {
+       "t": "de",
+       "t0": 2.27,
+       "t1": 2.35
+      },
+      {
+       "t": "qualquer",
+       "t0": 2.39,
+       "t1": 2.73
+      },
+      {
+       "t": "jeito:",
+       "t0": 2.81,
+       "t1": 3.19
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "texto": "tem um desenho escondido lá dentro.",
+   "t0": 3.47,
+   "t1": 5.53,
+   "dur": 2.06,
+   "pausa": 0.08,
+   "arquivo": "voz_final/A2.wav",
+   "pedacos": [
+    {
+     "texto": "tem um desenho escondido",
+     "bruto": "tem um *desenho* escondido",
+     "ouro": [
+      "desenho"
+     ],
+     "ver": [
+      "capsula"
+     ],
+     "t0": 3.57,
+     "t1": 4.81,
+     "palavras": [
+      {
+       "t": "tem",
+       "t0": 3.57,
+       "t1": 3.69
+      },
+      {
+       "t": "um",
+       "t0": 3.71,
+       "t1": 3.75
+      },
+      {
+       "t": "desenho",
+       "t0": 3.81,
+       "t1": 4.269
+      },
+      {
+       "t": "escondido",
+       "t0": 4.309,
+       "t1": 4.81
+      }
+     ]
+    },
+    {
+     "texto": "lá dentro.",
+     "bruto": "lá *dentro*.",
+     "ouro": [
+      "dentro"
+     ],
+     "ver": [
+      "capsula"
+     ],
+     "t0": 4.85,
+     "t1": 5.33,
+     "palavras": [
+      {
+       "t": "lá",
+       "t0": 4.85,
+       "t1": 4.93
+      },
+      {
+       "t": "dentro.",
+       "t0": 4.99,
+       "t1": 5.33
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "texto": "Abre a cápsula e olha: um monte de bolinhas de pólvora, já arrumadas em forma de coração.",
+   "t0": 5.61,
+   "t1": 11.19,
+   "dur": 5.58,
+   "pausa": 0.08,
+   "arquivo": "voz_final/B1.wav",
+   "pedacos": [
+    {
+     "texto": "Abre a cápsula e olha:",
+     "bruto": "Abre a cápsula e olha:",
+     "ouro": [],
+     "ver": [
+      "coracao"
+     ],
+     "t0": 5.71,
+     "t1": 6.89,
+     "palavras": [
+      {
+       "t": "Abre",
+       "t0": 5.71,
+       "t1": 5.83
+      },
+      {
+       "t": "a",
+       "t0": 5.87,
+       "t1": 5.89
+      },
+      {
+       "t": "cápsula",
+       "t0": 5.97,
+       "t1": 6.41
+      },
+      {
+       "t": "e",
+       "t0": 6.53,
+       "t1": 6.57
+      },
+      {
+       "t": "olha:",
+       "t0": 6.69,
+       "t1": 6.89
+      }
+     ]
+    },
+    {
+     "texto": "um monte de bolinhas de pólvora,",
+     "bruto": "um monte de *bolinhas* de pólvora,",
+     "ouro": [
+      "bolinhas"
+     ],
+     "ver": [
+      "coracao"
+     ],
+     "t0": 7.39,
+     "t1": 9.11,
+     "palavras": [
+      {
+       "t": "um",
+       "t0": 7.39,
+       "t1": 7.49
+      },
+      {
+       "t": "monte",
+       "t0": 7.65,
+       "t1": 7.93
+      },
+      {
+       "t": "de",
+       "t0": 7.97,
+       "t1": 8.05
+      },
+      {
+       "t": "bolinhas",
+       "t0": 8.089,
+       "t1": 8.45
+      },
+      {
+       "t": "de",
+       "t0": 8.47,
+       "t1": 8.53
+      },
+      {
+       "t": "pólvora,",
+       "t0": 8.69,
+       "t1": 9.11
+      }
+     ]
+    },
+    {
+     "texto": "já arrumadas em forma de coração.",
+     "bruto": "já arrumadas em forma de *coração*.",
+     "ouro": [
+      "coração"
+     ],
+     "ver": [
+      "coracao"
+     ],
+     "t0": 9.35,
+     "t1": 10.99,
+     "palavras": [
+      {
+       "t": "já",
+       "t0": 9.35,
+       "t1": 9.47
+      },
+      {
+       "t": "arrumadas",
+       "t0": 9.49,
+       "t1": 10.01
+      },
+      {
+       "t": "em",
+       "t0": 10.03,
+       "t1": 10.13
+      },
+      {
+       "t": "forma",
+       "t0": 10.19,
+       "t1": 10.39
+      },
+      {
+       "t": "de",
+       "t0": 10.43,
+       "t1": 10.51
+      },
+      {
+       "t": "coração.",
+       "t0": 10.53,
+       "t1": 10.99
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "texto": "O desenho que tá aqui é o que abre no céu.",
+   "t0": 11.27,
+   "t1": 13.77,
+   "dur": 2.5,
+   "pausa": 0.08,
+   "arquivo": "voz_final/B2.wav",
+   "pedacos": [
+    {
+     "texto": "O desenho que tá aqui",
+     "bruto": "O desenho que tá aqui",
+     "ouro": [],
+     "ver": [
+      "coracao"
+     ],
+     "t0": 11.37,
+     "t1": 12.35,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 11.37,
+       "t1": 11.41
+      },
+      {
+       "t": "desenho",
+       "t0": 11.45,
+       "t1": 11.81
+      },
+      {
+       "t": "que",
+       "t0": 11.85,
+       "t1": 11.91
+      },
+      {
+       "t": "tá",
+       "t0": 11.95,
+       "t1": 12.03
+      },
+      {
+       "t": "aqui",
+       "t0": 12.07,
+       "t1": 12.35
+      }
+     ]
+    },
+    {
+     "texto": "é o que abre no céu.",
+     "bruto": "é o que abre no *céu*.",
+     "ouro": [
+      "céu"
+     ],
+     "ver": [
+      "fogo"
+     ],
+     "t0": 12.53,
+     "t1": 13.57,
+     "palavras": [
+      {
+       "t": "é",
+       "t0": 12.53,
+       "t1": 12.57
+      },
+      {
+       "t": "o",
+       "t0": 12.59,
+       "t1": 12.63
+      },
+      {
+       "t": "que",
+       "t0": 12.71,
+       "t1": 12.83
+      },
+      {
+       "t": "abre",
+       "t0": 12.95,
+       "t1": 13.13
+      },
+      {
+       "t": "no",
+       "t0": 13.17,
+       "t1": 13.29
+      },
+      {
+       "t": "céu.",
+       "t0": 13.35,
+       "t1": 13.57
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "texto": "Pra subir, ela entra num tubo. A carga de baixo explode e cospe a cápsula lá pra cima.",
+   "t0": 13.85,
+   "t1": 19.87,
+   "dur": 6.02,
+   "pausa": 0.08,
+   "arquivo": "voz_final/C1.wav",
+   "pedacos": [
+    {
+     "texto": "Pra subir, ela entra num tubo.",
+     "bruto": "Pra subir, ela entra num *tubo*.",
+     "ouro": [
+      "tubo"
+     ],
+     "ver": [
+      "tubo"
+     ],
+     "t0": 13.95,
+     "t1": 15.69,
+     "palavras": [
+      {
+       "t": "Pra",
+       "t0": 13.95,
+       "t1": 14.05
+      },
+      {
+       "t": "subir,",
+       "t0": 14.13,
+       "t1": 14.45
+      },
+      {
+       "t": "ela",
+       "t0": 14.71,
+       "t1": 14.87
+      },
+      {
+       "t": "entra",
+       "t0": 14.91,
+       "t1": 15.11
+      },
+      {
+       "t": "num",
+       "t0": 15.17,
+       "t1": 15.35
+      },
+      {
+       "t": "tubo.",
+       "t0": 15.39,
+       "t1": 15.69
+      }
+     ]
+    },
+    {
+     "texto": "A carga de baixo explode",
+     "bruto": "A carga de baixo explode",
+     "ouro": [],
+     "ver": [
+      "carga"
+     ],
+     "t0": 16.23,
+     "t1": 17.77,
+     "palavras": [
+      {
+       "t": "A",
+       "t0": 16.23,
+       "t1": 16.27
+      },
+      {
+       "t": "carga",
+       "t0": 16.37,
+       "t1": 16.61
+      },
+      {
+       "t": "de",
+       "t0": 16.65,
+       "t1": 16.73
+      },
+      {
+       "t": "baixo",
+       "t0": 16.79,
+       "t1": 17.05
+      },
+      {
+       "t": "explode",
+       "t0": 17.09,
+       "t1": 17.77
+      }
+     ]
+    },
+    {
+     "texto": "e cospe a cápsula lá pra cima.",
+     "bruto": "e *cospe* a cápsula lá pra cima.",
+     "ouro": [
+      "cospe"
+     ],
+     "ver": [
+      "capsula"
+     ],
+     "t0": 17.81,
+     "t1": 19.67,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 17.81,
+       "t1": 17.85
+      },
+      {
+       "t": "cospe",
+       "t0": 18.05,
+       "t1": 18.35
+      },
+      {
+       "t": "a",
+       "t0": 18.39,
+       "t1": 18.41
+      },
+      {
+       "t": "cápsula",
+       "t0": 18.49,
+       "t1": 18.91
+      },
+      {
+       "t": "lá",
+       "t0": 19.03,
+       "t1": 19.17
+      },
+      {
+       "t": "pra",
+       "t0": 19.19,
+       "t1": 19.29
+      },
+      {
+       "t": "cima.",
+       "t0": 19.39,
+       "t1": 19.67
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "texto": "Esse mesmo fogo acende um pavio lento. Ele vai queimando enquanto ela sobe, e só chega no meio lá no alto.",
+   "t0": 19.95,
+   "t1": 26.77,
+   "dur": 6.82,
+   "pausa": 0.08,
+   "arquivo": "voz_final/C2.wav",
+   "pedacos": [
+    {
+     "texto": "Esse mesmo fogo acende",
+     "bruto": "Esse mesmo fogo acende",
+     "ouro": [],
+     "ver": [
+      "pavio"
+     ],
+     "t0": 20.05,
+     "t1": 21.49,
+     "palavras": [
+      {
+       "t": "Esse",
+       "t0": 20.05,
+       "t1": 20.23
+      },
+      {
+       "t": "mesmo",
+       "t0": 20.29,
+       "t1": 20.57
+      },
+      {
+       "t": "fogo",
+       "t0": 20.73,
+       "t1": 21.09
+      },
+      {
+       "t": "acende",
+       "t0": 21.15,
+       "t1": 21.49
+      }
+     ]
+    },
+    {
+     "texto": "um pavio lento.",
+     "bruto": "um *pavio* lento.",
+     "ouro": [
+      "pavio"
+     ],
+     "ver": [
+      "pavio"
+     ],
+     "t0": 21.53,
+     "t1": 22.43,
+     "palavras": [
+      {
+       "t": "um",
+       "t0": 21.53,
+       "t1": 21.61
+      },
+      {
+       "t": "pavio",
+       "t0": 21.65,
+       "t1": 21.99
+      },
+      {
+       "t": "lento.",
+       "t0": 22.07,
+       "t1": 22.43
+      }
+     ]
+    },
+    {
+     "texto": "Ele vai queimando enquanto ela sobe,",
+     "bruto": "Ele vai queimando enquanto ela sobe,",
+     "ouro": [],
+     "ver": [
+      "pavio"
+     ],
+     "t0": 22.91,
+     "t1": 24.59,
+     "palavras": [
+      {
+       "t": "Ele",
+       "t0": 22.91,
+       "t1": 23.01
+      },
+      {
+       "t": "vai",
+       "t0": 23.05,
+       "t1": 23.19
+      },
+      {
+       "t": "queimando",
+       "t0": 23.21,
+       "t1": 23.71
+      },
+      {
+       "t": "enquanto",
+       "t0": 23.73,
+       "t1": 23.99
+      },
+      {
+       "t": "ela",
+       "t0": 24.03,
+       "t1": 24.15
+      },
+      {
+       "t": "sobe,",
+       "t0": 24.29,
+       "t1": 24.59
+      }
+     ]
+    },
+    {
+     "texto": "e só chega no meio lá no alto.",
+     "bruto": "e só chega no meio lá no *alto*.",
+     "ouro": [
+      "alto"
+     ],
+     "ver": [
+      "pavio"
+     ],
+     "t0": 24.75,
+     "t1": 26.57,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 24.75,
+       "t1": 24.79
+      },
+      {
+       "t": "só",
+       "t0": 24.87,
+       "t1": 25.03
+      },
+      {
+       "t": "chega",
+       "t0": 25.09,
+       "t1": 25.31
+      },
+      {
+       "t": "no",
+       "t0": 25.35,
+       "t1": 25.45
+      },
+      {
+       "t": "meio",
+       "t0": 25.51,
+       "t1": 25.77
+      },
+      {
+       "t": "lá",
+       "t0": 25.93,
+       "t1": 26.05
+      },
+      {
+       "t": "no",
+       "t0": 26.09,
+       "t1": 26.19
+      },
+      {
+       "t": "alto.",
+       "t0": 26.29,
+       "t1": 26.57
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "texto": "Aí... bum! As bolinhas voam todas juntas, e o coração cresce inteiro.",
+   "t0": 26.85,
+   "t1": 32.229,
+   "dur": 5.379,
+   "pausa": 0.08,
+   "arquivo": "voz_final/C3.wav",
+   "pedacos": [
+    {
+     "texto": "Aí...",
+     "bruto": "Aí...",
+     "ouro": [],
+     "ver": [
+      "pavio"
+     ],
+     "t0": 26.95,
+     "t1": 27.15,
+     "palavras": [
+      {
+       "t": "Aí...",
+       "t0": 26.95,
+       "t1": 27.15
+      }
+     ]
+    },
+    {
+     "texto": "bum!",
+     "bruto": "*bum*!",
+     "ouro": [
+      "bum"
+     ],
+     "ver": [
+      "fogo"
+     ],
+     "t0": 27.73,
+     "t1": 28.05,
+     "palavras": [
+      {
+       "t": "bum!",
+       "t0": 27.73,
+       "t1": 28.05
+      }
+     ]
+    },
+    {
+     "texto": "As bolinhas voam todas juntas,",
+     "bruto": "As bolinhas voam todas *juntas*,",
+     "ouro": [
+      "juntas"
+     ],
+     "ver": [
+      "fogo"
+     ],
+     "t0": 28.51,
+     "t1": 30.35,
+     "palavras": [
+      {
+       "t": "As",
+       "t0": 28.51,
+       "t1": 28.61
+      },
+      {
+       "t": "bolinhas",
+       "t0": 28.65,
+       "t1": 29.05
+      },
+      {
+       "t": "voam",
+       "t0": 29.17,
+       "t1": 29.41
+      },
+      {
+       "t": "todas",
+       "t0": 29.57,
+       "t1": 29.87
+      },
+      {
+       "t": "juntas,",
+       "t0": 29.93,
+       "t1": 30.35
+      }
+     ]
+    },
+    {
+     "texto": "e o coração cresce inteiro.",
+     "bruto": "e o coração cresce inteiro.",
+     "ouro": [],
+     "ver": [
+      "fogo"
+     ],
+     "t0": 30.45,
+     "t1": 32.029,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 30.45,
+       "t1": 30.47
+      },
+      {
+       "t": "o",
+       "t0": 30.51,
+       "t1": 30.57
+      },
+      {
+       "t": "coração",
+       "t0": 30.59,
+       "t1": 31.03
+      },
+      {
+       "t": "cresce",
+       "t0": 31.11,
+       "t1": 31.41
+      },
+      {
+       "t": "inteiro.",
+       "t0": 31.47,
+       "t1": 32.029
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "texto": "E a cor? É metal esquentando!",
+   "t0": 32.309,
+   "t1": 34.749,
+   "dur": 2.44,
+   "pausa": 0.08,
+   "arquivo": "voz_final/D1.wav",
+   "pedacos": [
+    {
+     "texto": "E a cor?",
+     "bruto": "E a *cor*?",
+     "ouro": [
+      "cor"
+     ],
+     "ver": [
+      "metais"
+     ],
+     "t0": 32.409,
+     "t1": 32.849,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 32.409,
+       "t1": 32.449
+      },
+      {
+       "t": "a",
+       "t0": 32.489,
+       "t1": 32.509
+      },
+      {
+       "t": "cor?",
+       "t0": 32.609,
+       "t1": 32.849
+      }
+     ]
+    },
+    {
+     "texto": "É metal esquentando!",
+     "bruto": "É *metal* esquentando!",
+     "ouro": [
+      "metal"
+     ],
+     "ver": [
+      "metais"
+     ],
+     "t0": 33.369,
+     "t1": 34.549,
+     "palavras": [
+      {
+       "t": "É",
+       "t0": 33.369,
+       "t1": 33.409
+      },
+      {
+       "t": "metal",
+       "t0": 33.449,
+       "t1": 33.809
+      },
+      {
+       "t": "esquentando!",
+       "t0": 33.849,
+       "t1": 34.549
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D2",
+   "texto": "Cobre dá azul. Estrôncio, vermelho. Sódio, amarelo. E bário, verde.",
+   "t0": 34.829,
+   "t1": 40.849,
+   "dur": 6.02,
+   "pausa": 0.08,
+   "arquivo": "voz_final/D2.wav",
+   "pedacos": [
+    {
+     "texto": "Cobre dá azul.",
+     "bruto": "*Cobre* dá azul.",
+     "ouro": [
+      "Cobre"
+     ],
+     "ver": [
+      "cobre"
+     ],
+     "t0": 34.929,
+     "t1": 35.869,
+     "palavras": [
+      {
+       "t": "Cobre",
+       "t0": 34.929,
+       "t1": 35.289
+      },
+      {
+       "t": "dá",
+       "t0": 35.389,
+       "t1": 35.489
+      },
+      {
+       "t": "azul.",
+       "t0": 35.549,
+       "t1": 35.869
+      }
+     ]
+    },
+    {
+     "texto": "Estrôncio, vermelho.",
+     "bruto": "*Estrôncio*, vermelho.",
+     "ouro": [
+      "Estrôncio"
+     ],
+     "ver": [
+      "estroncio"
+     ],
+     "t0": 36.329,
+     "t1": 37.569,
+     "palavras": [
+      {
+       "t": "Estrôncio,",
+       "t0": 36.329,
+       "t1": 36.909
+      },
+      {
+       "t": "vermelho.",
+       "t0": 37.089,
+       "t1": 37.569
+      }
+     ]
+    },
+    {
+     "texto": "Sódio, amarelo.",
+     "bruto": "*Sódio*, amarelo.",
+     "ouro": [
+      "Sódio"
+     ],
+     "ver": [
+      "sodio"
+     ],
+     "t0": 38.029,
+     "t1": 39.069,
+     "palavras": [
+      {
+       "t": "Sódio,",
+       "t0": 38.029,
+       "t1": 38.409
+      },
+      {
+       "t": "amarelo.",
+       "t0": 38.589,
+       "t1": 39.069
+      }
+     ]
+    },
+    {
+     "texto": "E bário, verde.",
+     "bruto": "E *bário*, verde.",
+     "ouro": [
+      "bário"
+     ],
+     "ver": [
+      "bario"
+     ],
+     "t0": 39.469,
+     "t1": 40.649,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 39.469,
+       "t1": 39.509
+      },
+      {
+       "t": "bário,",
+       "t0": 39.629,
+       "t1": 39.969
+      },
+      {
+       "t": "verde.",
+       "t0": 40.269,
+       "t1": 40.649
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D3",
+   "texto": "E o azul é o mais difícil de fazer!",
+   "t0": 40.929,
+   "t1": 43.269,
+   "dur": 2.34,
+   "pausa": 0.08,
+   "arquivo": "voz_final/D3.wav",
+   "pedacos": [
+    {
+     "texto": "E o azul é o mais difícil de fazer!",
+     "bruto": "E o azul é o mais *difícil* de fazer!",
+     "ouro": [
+      "difícil"
+     ],
+     "ver": [
+      "cobre"
+     ],
+     "t0": 41.029,
+     "t1": 43.069,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 41.029,
+       "t1": 41.069
+      },
+      {
+       "t": "o",
+       "t0": 41.129,
+       "t1": 41.169
+      },
+      {
+       "t": "azul",
+       "t0": 41.229,
+       "t1": 41.569
+      },
+      {
+       "t": "é",
+       "t0": 41.629,
+       "t1": 41.669
+      },
+      {
+       "t": "o",
+       "t0": 41.689,
+       "t1": 41.749
+      },
+      {
+       "t": "mais",
+       "t0": 41.889,
+       "t1": 42.149
+      },
+      {
+       "t": "difícil",
+       "t0": 42.169,
+       "t1": 42.589
+      },
+      {
+       "t": "de",
+       "t0": 42.629,
+       "t1": 42.709
+      },
+      {
+       "t": "fazer!",
+       "t0": 42.749,
+       "t1": 43.069
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q1",
+   "texto": "Qual cor de fogo você acha mais bonita? Comenta aí!",
+   "t0": 43.349,
+   "t1": 46.329,
+   "dur": 2.98,
+   "pausa": 0.08,
+   "arquivo": "voz_final/Q1.wav",
+   "pedacos": [
+    {
+     "texto": "Qual cor de fogo você acha",
+     "bruto": "Qual cor de fogo você acha",
+     "ouro": [],
+     "ver": [
+      "cores"
+     ],
+     "t0": 43.449,
+     "t1": 44.589,
+     "palavras": [
+      {
+       "t": "Qual",
+       "t0": 43.449,
+       "t1": 43.569
+      },
+      {
+       "t": "cor",
+       "t0": 43.629,
+       "t1": 43.749
+      },
+      {
+       "t": "de",
+       "t0": 43.789,
+       "t1": 43.869
+      },
+      {
+       "t": "fogo",
+       "t0": 43.969,
+       "t1": 44.169
+      },
+      {
+       "t": "você",
+       "t0": 44.229,
+       "t1": 44.409
+      },
+      {
+       "t": "acha",
+       "t0": 44.469,
+       "t1": 44.589
+      }
+     ]
+    },
+    {
+     "texto": "mais bonita?",
+     "bruto": "mais *bonita*?",
+     "ouro": [
+      "bonita"
+     ],
+     "ver": [
+      "cores"
+     ],
+     "t0": 44.629,
+     "t1": 45.189,
+     "palavras": [
+      {
+       "t": "mais",
+       "t0": 44.629,
+       "t1": 44.789
+      },
+      {
+       "t": "bonita?",
+       "t0": 44.829,
+       "t1": 45.189
+      }
+     ]
+    },
+    {
+     "texto": "Comenta aí!",
+     "bruto": "*Comenta* aí!",
+     "ouro": [
+      "Comenta"
+     ],
+     "ver": [
+      "cores"
+     ],
+     "t0": 45.629,
+     "t1": 46.129,
+     "palavras": [
+      {
+       "t": "Comenta",
+       "t0": 45.629,
+       "t1": 45.929
+      },
+      {
+       "t": "aí!",
+       "t0": 45.969,
+       "t1": 46.129
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "voz": "final"
+}

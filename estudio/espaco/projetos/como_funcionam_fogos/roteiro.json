@@ -1,0 +1,120 @@
+{
+ "titulo": "Como os fogos de artifício fazem cores e desenhos",
+ "pergunta_mae": "Como um fogo de artifício desenha um coração no céu?",
+ "perfil": "@Procureiea",
+ "fontes": [
+  "O desenho: as bolinhas (estrelas) são arrumadas dentro da cápsula no formato que vai aparecer no céu, e a carga do meio empurra todas para fora ao mesmo tempo. AIP Inside Science: https://www.aip.org/inside-science/firework-shapes-smiley-faces-hearts-and-stars-oh-my ; Live Science: https://www.livescience.com/33369-fireworks-shapes-patterns-pyrotechnics.html",
+  "O tubo (morteiro), a carga de subida e o pavio de atraso, que acende no disparo e queima enquanto a cápsula sobe. NOVA/PBS: https://www.pbs.org/wgbh/nova/fireworks/anat_nf.html ; NBC News: https://www.nbcnews.com/news/amp/wbna52374833 ; patente US 9.506.730: https://patents.google.com/patent/US9506730",
+  "As cores: sais de estrôncio (vermelho), sódio (amarelo), bário (verde) e cobre (azul) emitem luz quando esquentam. NOVA/PBS: https://www.pbs.org/wgbh/nova/article/fireworks-chemistry-colors ; Science Friday: https://www.sciencefriday.com/?p=22205",
+  "O azul é o mais difícil: quente demais, a cor do cobre desbota. Science Friday e NOVA (os mesmos endereços).",
+  "Nada está em escala. São compostos dos metais (sais), não pedaços de metal puro; a fala simplifica. O desenho é plano: de lado, o coração vira uma linha."
+ ],
+ "voz_guia": {
+  "mac": "Luciana",
+  "taxa": 190
+ },
+ "voz_final": {
+  "servico": "elevenlabs",
+  "id": "bd072316-f77c-588b-b6e5-e46b9b03d008",
+  "modelo": "eleven_v4",
+  "nome": "Archie (Higgsfield)"
+ },
+ "falas": [
+  {
+   "id": "A1",
+   "pausa": 0.08,
+   "pedacos": [
+    "Um fogo de artifício|capsula",
+    "não explode de qualquer jeito:|capsula"
+   ]
+  },
+  {
+   "id": "A2",
+   "pausa": 0.08,
+   "pedacos": [
+    "tem um *desenho* escondido|capsula",
+    "lá *dentro*.|capsula"
+   ]
+  },
+  {
+   "id": "B1",
+   "pausa": 0.08,
+   "pedacos": [
+    "Abre a cápsula e olha:|coracao",
+    "um monte de *bolinhas* de pólvora,|coracao",
+    "já arrumadas em forma de *coração*.|coracao"
+   ]
+  },
+  {
+   "id": "B2",
+   "pausa": 0.08,
+   "pedacos": [
+    "O desenho que tá aqui|coracao",
+    "é o que abre no *céu*.|fogo"
+   ]
+  },
+  {
+   "id": "C1",
+   "pausa": 0.08,
+   "pedacos": [
+    "Pra subir, ela entra num *tubo*.|tubo",
+    "A carga de baixo explode|carga",
+    "e *cospe* a cápsula lá pra cima.|capsula"
+   ]
+  },
+  {
+   "id": "C2",
+   "pausa": 0.08,
+   "pedacos": [
+    "Esse mesmo fogo acende|pavio",
+    "um *pavio* lento.|pavio",
+    "Ele vai queimando enquanto ela sobe,|pavio",
+    "e só chega no meio lá no *alto*.|pavio"
+   ]
+  },
+  {
+   "id": "C3",
+   "pausa": 0.08,
+   "pedacos": [
+    "Aí...|pavio",
+    "*bum*!|fogo",
+    "As bolinhas voam todas *juntas*,|fogo",
+    "e o coração cresce inteiro.|fogo"
+   ]
+  },
+  {
+   "id": "D1",
+   "pausa": 0.08,
+   "pedacos": [
+    "E a *cor*?|metais",
+    "É *metal* esquentando!|metais"
+   ]
+  },
+  {
+   "id": "D2",
+   "pausa": 0.08,
+   "pedacos": [
+    "*Cobre* dá azul.|cobre",
+    "*Estrôncio*, vermelho.|estroncio",
+    "*Sódio*, amarelo.|sodio",
+    "E *bário*, verde.|bario"
+   ]
+  },
+  {
+   "id": "D3",
+   "pausa": 0.08,
+   "pedacos": [
+    "E o azul é o mais *difícil* de fazer!|cobre"
+   ]
+  },
+  {
+   "id": "Q1",
+   "pausa": 0.08,
+   "pedacos": [
+    "Qual cor de fogo você acha|cores",
+    "mais *bonita*?|cores",
+    "*Comenta* aí!|cores"
+   ]
+  }
+ ]
+}

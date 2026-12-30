@@ -1,0 +1,914 @@
+{
+ "titulo": "Como os fogos de artifício fazem cores e desenhos",
+ "estilo": "vivo",
+ "poeira": false,
+ "fundo": -4,
+ "cauda": 0.1,
+ "extra": "extra.js",
+ "objetos": {},
+ "planos": [
+  {
+   "de": "inicio",
+   "novo": "o coração no céu e a cápsula fechada",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.2,
+      4.25,
+      0
+     ],
+     "az": -7,
+     "el": -4,
+     "dist": 12.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.15,
+      4.0,
+      0
+     ],
+     "az": -2,
+     "el": -3,
+     "dist": 11.8,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "capsula"
+  },
+  {
+   "de": "A2",
+   "novo": "uma fresta: tem alguma coisa lá dentro",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.15,
+      4.0,
+      0
+     ],
+     "az": -2,
+     "el": -3,
+     "dist": 11.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.17,
+      2.8,
+      0
+     ],
+     "az": 5,
+     "el": 3,
+     "dist": 9.2,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "capsula"
+  },
+  {
+   "de": "B1",
+   "novo": "a cápsula aberta: um coração",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.17,
+      2.8,
+      0
+     ],
+     "az": 5,
+     "el": 3,
+     "dist": 9.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.17,
+      2.8,
+      0
+     ],
+     "az": -2,
+     "el": 3,
+     "dist": 8.8,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "coracao"
+  },
+  {
+   "de": "B1.2",
+   "novo": "as bolinhas de perto",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.62,
+      2.98,
+      0
+     ],
+     "az": 20,
+     "el": 6,
+     "dist": 4.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.42,
+      2.92,
+      0
+     ],
+     "az": 9,
+     "el": 3,
+     "dist": 5.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "coracao"
+  },
+  {
+   "de": "B1.3",
+   "novo": "arrumadas em forma de coração",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.42,
+      2.92,
+      0
+     ],
+     "az": 9,
+     "el": 3,
+     "dist": 5.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.17,
+      2.8,
+      0
+     ],
+     "az": -4,
+     "el": 3,
+     "dist": 8.4,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "coracao"
+  },
+  {
+   "de": "B2",
+   "novo": "o mesmo desenho abre no céu",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.17,
+      2.8,
+      0
+     ],
+     "az": -4,
+     "el": 3,
+     "dist": 8.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.1,
+      6.1,
+      0
+     ],
+     "az": 2,
+     "el": -4,
+     "dist": 16.0,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "coracao"
+  },
+  {
+   "de": "C1",
+   "novo": "a cápsula entra no tubo",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.2,
+      2.9,
+      0
+     ],
+     "az": -9,
+     "el": 5,
+     "dist": 12.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.2,
+      2.75,
+      0
+     ],
+     "az": -3,
+     "el": 4,
+     "dist": 10.8,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "tubo"
+  },
+  {
+   "de": "C1.2",
+   "novo": "a carga de baixo",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.35,
+      1.25,
+      0
+     ],
+     "az": 9,
+     "el": 7,
+     "dist": 7.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.4,
+      1.15,
+      0
+     ],
+     "az": 4,
+     "el": 5,
+     "dist": 6.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "carga"
+  },
+  {
+   "de": "C1.3",
+   "novo": "a cápsula sai voando",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.2,
+      4.6,
+      0
+     ],
+     "az": -4,
+     "el": -3,
+     "dist": 14.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.1,
+      11.5,
+      0
+     ],
+     "az": 0,
+     "el": -20,
+     "dist": 17.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "tubo"
+  },
+  {
+   "de": "C2",
+   "novo": "a subida e o pavio acendendo",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      11,
+      0
+     ],
+     "az": -7,
+     "el": 0,
+     "dist": 8.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      18,
+      0
+     ],
+     "az": 2,
+     "el": 0,
+     "dist": 7.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "pavio"
+  },
+  {
+   "de": "C2.3",
+   "novo": "o pavio queimando de perto",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      19,
+      0
+     ],
+     "az": 20,
+     "el": -4,
+     "dist": 4.9,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      25,
+      0
+     ],
+     "az": 6,
+     "el": 0,
+     "dist": 4.3,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "pavio"
+  },
+  {
+   "de": "C2.4",
+   "novo": "o fogo chegando lá no alto",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      28,
+      0
+     ],
+     "az": -8,
+     "el": 0,
+     "dist": 8.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      34,
+      0
+     ],
+     "az": 3,
+     "el": 0,
+     "dist": 6.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "pavio"
+  },
+  {
+   "de": "C3",
+   "novo": "o fogo chega no meio",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      34,
+      0
+     ],
+     "az": 3,
+     "el": 0,
+     "dist": 6.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      34,
+      0
+     ],
+     "az": 2,
+     "el": 0,
+     "dist": 6.3,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "capsula"
+  },
+  {
+   "de": "C3:bum",
+   "novo": "bum: o coração cresce",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      34,
+      0
+     ],
+     "az": 2,
+     "el": 0,
+     "dist": 6.3,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      34,
+      0
+     ],
+     "az": -4,
+     "el": 0,
+     "dist": 21,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "fogo"
+  },
+  {
+   "de": "C3.4",
+   "novo": "a turma olhando o coração inteiro",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      6.6,
+      0
+     ],
+     "az": -6,
+     "el": -13,
+     "dist": 18.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      6.8,
+      0
+     ],
+     "az": 1,
+     "el": -14,
+     "dist": 16.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "fogo"
+  },
+  {
+   "de": "D1",
+   "novo": "os quatro metais na bancada",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.2,
+      2.0,
+      0
+     ],
+     "az": -9,
+     "el": 4,
+     "dist": 12.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.22,
+      2.0,
+      0
+     ],
+     "az": -3,
+     "el": 2,
+     "dist": 11.8,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "metais"
+  },
+  {
+   "de": "D2",
+   "novo": "cada metal dá uma cor",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.22,
+      2.0,
+      0
+     ],
+     "az": -3,
+     "el": 2,
+     "dist": 11.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.22,
+      2.05,
+      0
+     ],
+     "az": 4,
+     "el": 1,
+     "dist": 11.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "metais"
+  },
+  {
+   "de": "D3",
+   "novo": "o azul é o mais difícil",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -1.1,
+      1.85,
+      0
+     ],
+     "az": -4,
+     "el": 3,
+     "dist": 9.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -1.1,
+      1.85,
+      0
+     ],
+     "az": 3,
+     "el": 1,
+     "dist": 9.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "cobre"
+  },
+  {
+   "de": "Q1",
+   "novo": "as quatro cores e a turma",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      5.8,
+      0
+     ],
+     "az": -5,
+     "el": -12,
+     "dist": 15.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      5.6,
+      0
+     ],
+     "az": 3,
+     "el": -12,
+     "dist": 13.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "cores"
+  }
+ ],
+ "eventos": [
+  {
+   "tipo": "som",
+   "em": "A1:explode",
+   "nota": "impacto",
+   "volume": 0.42
+  },
+  {
+   "tipo": "som",
+   "em": "A2:desenho",
+   "nota": "plim",
+   "volume": 0.5
+  },
+  {
+   "tipo": "som",
+   "em": "B1:bolinhas",
+   "nota": "tique",
+   "volume": 0.7
+  },
+  {
+   "tipo": "som",
+   "em": "B1:coracao",
+   "nota": "plim",
+   "volume": 0.5
+  },
+  {
+   "tipo": "som",
+   "em": "B2:abre",
+   "nota": "impacto",
+   "volume": 0.42
+  },
+  {
+   "tipo": "som",
+   "em": "C1:tubo",
+   "nota": "tique",
+   "volume": 0.7
+  },
+  {
+   "tipo": "som",
+   "em": "C1:explode",
+   "nota": "grave",
+   "volume": 0.3
+  },
+  {
+   "tipo": "som",
+   "em": "C1:cospe",
+   "nota": "impacto",
+   "volume": 0.42
+  },
+  {
+   "tipo": "som",
+   "em": "C2:acende",
+   "nota": "tique",
+   "volume": 0.7
+  },
+  {
+   "tipo": "som",
+   "em": "C2:alto",
+   "nota": "grave",
+   "volume": 0.3
+  },
+  {
+   "tipo": "som",
+   "em": "C3:bum",
+   "nota": "impacto",
+   "volume": 0.42
+  },
+  {
+   "tipo": "som",
+   "em": "C3:inteiro",
+   "nota": "plim",
+   "volume": 0.5
+  },
+  {
+   "tipo": "som",
+   "em": "D1:metal",
+   "nota": "tique",
+   "volume": 0.7
+  },
+  {
+   "tipo": "som",
+   "em": "D2:azul",
+   "nota": "plim",
+   "volume": 0.5
+  },
+  {
+   "tipo": "som",
+   "em": "D2:vermelho",
+   "nota": "plim",
+   "volume": 0.5
+  },
+  {
+   "tipo": "som",
+   "em": "D2:amarelo",
+   "nota": "plim",
+   "volume": 0.5
+  },
+  {
+   "tipo": "som",
+   "em": "D2:verde",
+   "nota": "plim",
+   "volume": 0.5
+  },
+  {
+   "tipo": "som",
+   "em": "D3:dificil",
+   "nota": "grave",
+   "volume": 0.3
+  },
+  {
+   "tipo": "som",
+   "em": "D3:fazer",
+   "nota": "plim",
+   "volume": 0.5
+  },
+  {
+   "tipo": "som",
+   "em": "Q1",
+   "nota": "impacto",
+   "volume": 0.42
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:bonita",
+   "nota": "plim",
+   "volume": 0.5
+  },
+  {
+   "tipo": "tremor",
+   "nome": "capsula",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "coracao",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "fogo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "tubo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "carga",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "pavio",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "metais",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "cobre",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "estroncio",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "sodio",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "bario",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "cores",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "mascote",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  }
+ ]
+}
