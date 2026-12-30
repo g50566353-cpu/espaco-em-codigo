@@ -189,3 +189,5 @@
 2026-12-29 17:33 [espaco-em-codigo] session start 4-5: activation=ok (CLAUDE.md block v3.13.0; ran late, after 3 calls following the compaction) concurrency=ok
 2026-12-30 12:59 [como_funcionam_fogos] session start: 1 storage=ok 2 scan=files 49 parsed 49 3 review=last never, marker absent 6 staged=none 7 log=49 entries; 4-5 appended by the session
 2026-12-30 13:00:02 [espaco-em-codigo] session start 4-5: activation=ok (CLAUDE.md block v3.13.0) concurrency=ok (protocol ran late after compaction, see 0026)
+2026-12-30 18:25 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 50 parsed 50 3 review=last never, marker absent 6 staged=none 7 log=50 entries; 4-5 appended by the session
+2026-12-30 18:25 [espaco-em-codigo] session start 4-5: activation=ok (CLAUDE.md block v3.13.0) concurrency=ok; protocolo atrasado: rodou depois do render da fechadura, nao antes da primeira ferramenta apos a compactacao (obs. 0026)

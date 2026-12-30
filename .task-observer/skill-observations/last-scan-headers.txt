@@ -1065,3 +1065,24 @@ next_actor: review
 use_evidence:
 escalated:
 ---
+# 0050-body-exemption-hid-inner-overlap.md
+id: 50
+title: "Marking an animated prop as one body hid 26 balls swelling into each other, so the overlap check passed with zero pairs"
+status: open
+type: open-source
+skill: [video-espaco]
+proposes_skill: []
+target_file: [estudio/espaco/ferramentas/atravessar.mjs]
+siblings_checked: "none — no family registry (skill-observations/skill-families.md absent); no other installed skill uses this overlap tool"
+area: "overlap check (atravessar.mjs), userData.corpo exemption"
+date: 2026-12-30
+session_context: "Building a short 3D explainer about fireworks; a reviewer read the scene code before the final render"
+parked_until:
+resolved:
+resolution:
+reference: "estudio/espaco/projetos/como_funcionam_fogos/pecas.js (criarCapsula) and commit 2f09c82"
+commands_verified: "`node estudio/espaco/ferramentas/atravessar.mjs como_funcionam_fogos` returned 0 moving and 0 still pairs on the defective version; `grep -n -i corpo .claude/skills/video-espaco/SKILL.md` returned no line"
+next_actor: review
+use_evidence:
+escalated:
+---
