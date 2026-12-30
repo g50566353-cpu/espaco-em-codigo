@@ -1,0 +1,113 @@
+{
+ "titulo": "Como funciona uma fechadura comum por dentro",
+ "pergunta_mae": "Por que a chave do vizinho entra na sua fechadura, mas não gira?",
+ "inicio": 0,
+ "perfil": "@Procureiea",
+ "fontes": [
+  "O cilindro (tambor), a carcaça, os pares de pinos, as molas e a linha de corte; sem chave ou com a chave errada, algum pino atravessa a linha e o cilindro não gira. Wikipedia, Pin tumbler lock: https://en.wikipedia.org/wiki/Pin_tumbler_lock ; patente US 8.082.766: https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8082766",
+  "A chave de outra casa entra quando o perfil do buraco é igual e só os cortes (dentes) mudam. Hammer & Hand: https://hammerandhand.com/?p=3026 ; Bitting: https://en.wikipedia.org/wiki/Bitting_(key)",
+  "Meio milímetro: o passo entre uma altura de corte e a seguinte é de 0,015 polegada (0,38 mm) na Schlage e 0,023 polegada (0,58 mm) na Kwikset, então meio milímetro já é outra chave. McMaster-Carr: https://www.mcmaster.com/products/lock-rekeying-kits ; Lock Picking 101: https://www.lockpicking101.com/viewtopic.php?p=280482",
+  "Só vale para a chave do vizinho que tem o mesmo perfil: muitas chaves nem entram. A fechadura está ampliada e cortada ao meio; as cores são ilustrativas."
+ ],
+ "voz_guia": {
+  "mac": "Luciana",
+  "taxa": 210
+ },
+ "voz_final": {
+  "servico": "elevenlabs",
+  "id": "bd072316-f77c-588b-b6e5-e46b9b03d008",
+  "modelo": "eleven_v4",
+  "nome": "Archie (Higgsfield)"
+ },
+ "falas": [
+  {
+   "id": "A1",
+   "pausa": 0,
+   "pedacos": [
+    "Por que a chave do vizinho|chave",
+    "entra na sua fechadura,|chave",
+    "mas *trava* e não gira|chave",
+    "de jeito nenhum?|mascote"
+   ]
+  },
+  {
+   "id": "B1",
+   "pausa": 0,
+   "pedacos": [
+    "Olha ela por *dentro*:|fechadura",
+    "um cilindro que gira,|cilindro",
+    "preso por cinco pares de *pininhos*,|pinos",
+    "com molas em cima.|molas"
+   ]
+  },
+  {
+   "id": "B2",
+   "pausa": 0,
+   "pedacos": [
+    "Essa é a *linha* de *corte*:|linha",
+    "se um pino atravessar ela,|linha",
+    "*nada* gira.|cilindro"
+   ]
+  },
+  {
+   "id": "C1",
+   "pausa": 0,
+   "pedacos": [
+    "Sem chave, os pinos de cima|pinos",
+    "descem e *atravessam* a linha.|linha"
+   ]
+  },
+  {
+   "id": "C2",
+   "pausa": 0,
+   "pedacos": [
+    "A chave do vizinho cabe no buraco,|chave",
+    "mas os *dentes* são outros:|dentes",
+    "uns pinos sobem *demais*,|pinos",
+    "outros, de *menos*.|pinos",
+    "Travou! *Reprovado*!|cilindro"
+   ]
+  },
+  {
+   "id": "D1",
+   "pausa": 0,
+   "pedacos": [
+    "Agora a chave *certa*:|chave",
+    "cada dentinho sobe um pino|dentes",
+    "na altura *exata*.|pinos"
+   ]
+  },
+  {
+   "id": "D2",
+   "pausa": 0,
+   "pedacos": [
+    "Os cinco cortes formam|linha",
+    "uma linha *reta* perfeita,|linha",
+    "o cilindro gira *livre*|cilindro",
+    "e puxa o *trinco*.|trinco",
+    "*Aprovado*!|trinco"
+   ]
+  },
+  {
+   "id": "E1",
+   "pausa": 0,
+   "pedacos": [
+    "E o mais chocante:|dentes",
+    "basta *um* dente|dentes",
+    "com *meio* *milímetro* de diferença|dentes",
+    "pra um pino só|pinos",
+    "travar a porta *inteira*!|porta"
+   ]
+  },
+  {
+   "id": "Q1",
+   "pausa": 0,
+   "pedacos": [
+    "Você já ficou *trancado*|porta",
+    "do lado de fora de casa|porta",
+    "sem chave?|mascote",
+    "*Sim* ou *nunca*?|mascote"
+   ]
+  }
+ ]
+}

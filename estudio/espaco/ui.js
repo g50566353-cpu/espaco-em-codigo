@@ -163,17 +163,18 @@ export function criarUI(raiz, W, H) {
 
   // legenda de UMA palavra por vez (autor, retorno do v8): pequena, no centro, trocando a cada palavra falada.
   // escala/dy/alpha vêm da cena (entrada "pop" com ressalto e saída suave); o retângulo medido é o da palavra em escala 1.
-  function legendaPalavra({ texto, cor = null, ouro = false, escala = 1, alpha = 1, dy = 0, y = 0.64, x = 0.465, estilo = {} }) {
+  function legendaPalavra({ texto, partes = null, cor = null, ouro = false, escala = 1, alpha = 1, dy = 0, y = 0.64, x = 0.465, estilo = {} }) {
     const peso = estilo.peso ?? 800, sombra = estilo.sombra ?? 1, espaco = estilo.espaco ?? '-.005em', usaVeu = estilo.veu ?? true;
     n++;
     const fs = Math.round(W > H ? 0.062 * H : Math.min(0.036 * H, 0.058 * W)); // deitado (16:9): a altura é o lado menor
     const t = document.createElement('div');
     t.setAttribute('data-texto', 'legenda');
     t.style.cssText = `position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;font:${peso} ${fs}px ${FONTE.titulo};letter-spacing:${espaco};color:${cor || (ouro ? COR.texto.ouro : COR.texto.branco)};text-shadow:0 2px 10px rgba(0,0,0,${0.9 * sombra}),0 0 3px rgba(0,0,0,${0.75 * sombra});transform-origin:50% 55%${W > H ? `;-webkit-text-stroke:${(fs * 0.16).toFixed(1)}px rgba(10,10,38,.92);paint-order:stroke fill` : ''}`; // deitado: contorno escuro, porque a legenda passa sobre piso e calçada claros
-    t.textContent = texto;
+    if (partes) { t.style.color = COR.texto.branco; partes.forEach((p, i) => { if (i) t.append(' '); const sp = document.createElement('span'); sp.textContent = p.t; if (p.ouro) sp.style.color = COR.texto.ouro; t.append(sp); }); } else t.textContent = texto;
     raiz.appendChild(t);
-    const r0 = t.getBoundingClientRect();
     const mE = 0.06 * W, mD = (H > W ? 0.14 : 0.06) * W;
+    let r0 = t.getBoundingClientRect();
+    if (partes && r0.width > W - mE - mD) { t.style.fontSize = `${Math.floor(fs * (W - mE - mD) / r0.width)}px`; r0 = t.getBoundingClientRect(); } // bloco comprido: a fonte diminui até caber
     const left = clamp(x * W - r0.width / 2, mE, W - mD - r0.width);
     const top = y * H - r0.height / 2;
     t.style.left = left + 'px'; t.style.top = top + 'px';

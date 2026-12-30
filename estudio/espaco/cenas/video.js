@@ -92,10 +92,23 @@ function tempo(x, onde = 'tempo') {
 const lista = (arr, onde = 'lista') => (arr || []).map((m, k) => ({ ...m, t0: tempo(m.de, `${onde} ${k + 1}, "de"`), t1: tempo(m.ate, `${onde} ${k + 1}, "ate"`) })).sort((a, b) => a.t0 - b.t0);
 const DUR = PLANO.duracao != null ? tempo(PLANO.duracao, 'duracao') : FIM_FALA + (PLANO.cauda ?? 1.7);
 
-// legenda: a própria fala, UMA palavra por vez; *palavra* sai em dourado
+// legenda: a própria fala, UMA palavra por vez (ou em blocos, ver legenda_blocos); *palavra* sai em dourado
 const ouroFlags = (bruto) => { const out = []; bruto.split(/(\*[^*]+\*)/).filter(Boolean).forEach((seg) => { const gold = seg.startsWith('*'); seg.replace(/\*/g, '').split(' ').filter(Boolean).forEach((w) => out.push({ w, gold })); }); const res = []; out.forEach((o) => { if (/^[,.:?!;]+$/.test(o.w) && res.length) res[res.length - 1].w += o.w; else res.push({ ...o }); }); return res; };
 const PAL = [];
-for (const l of LIN.linhas) for (const p of l.pedacos) { const fl = ouroFlags(p.bruto || p.texto); p.palavras.forEach((w, i) => { const q = fl[i]; PAL.push({ t: (q ? q.w : w.t).replace(/[,.:;]+$/, ''), ouro: !!(q && q.gold), t0: w.t0, t1: w.t1 }); }); }
+for (const l of LIN.linhas) for (const p of l.pedacos) { const fl = ouroFlags(p.bruto || p.texto); p.palavras.forEach((w, i) => { const q = fl[i]; PAL.push({ t: (q ? q.w : w.t).replace(/[,.:;]+$/, ''), ouro: !!(q && q.gold), t0: w.t0, t1: w.t1, pedaco: p, fim: i === p.palavras.length - 1 }); }); }
+// "legenda_blocos": 3 no plano junta a fala em blocos de 2 a 3 palavras, sem passar de um pedaço para o outro. O corte evita
+// terminar um bloco em palavra de ligação ("de", "um", "que"), e a palavra dourada continua dourada dentro do bloco.
+const LIGA = /^(a|o|as|os|um|uma|de|do|da|dos|das|no|na|em|e|é|que|pra|por|com|sem|mas|se|não|cada|sua|seu)$/i;
+if (PLANO.legenda_blocos) {
+  const max = PLANO.legenda_blocos, blocos = [];
+  for (const ped of new Set(PAL.map((w) => w.pedaco))) {
+    const ws = PAL.filter((w) => w.pedaco === ped), n = ws.length, custo = [0], volta = [0];
+    for (let j = 1; j <= n; j++) { custo[j] = Infinity; for (let k = 1; k <= Math.min(max, j); k++) { const c = custo[j - k] + (k === 1 ? 6 : 0) + (j < n && LIGA.test(ws[j - 1].t) ? 2 : 0) + 0.1 * (max - k); if (c < custo[j]) { custo[j] = c; volta[j] = k; } } }
+    const saida = []; for (let j = n; j > 0; j -= volta[j]) saida.unshift(ws.slice(j - volta[j], j));
+    for (const b of saida) blocos.push({ t: b.map((w) => w.t).join(' '), partes: b.map((w) => ({ t: w.t, ouro: w.ouro })), ouro: b.some((w) => w.ouro), t0: b[0].t0, t1: b[b.length - 1].t1 });
+  }
+  PAL.splice(0, PAL.length, ...blocos);
+}
 const palavraEm = (t) => { let k = -1; for (let i = 0; i < PAL.length && PAL[i].t0 - 0.02 <= t; i++) k = i; if (k < 0) return null; const w = PAL[k], nx = PAL[k + 1]; const segue = !!nx && nx.t0 - w.t1 < 0.32; if (!segue && t >= w.t1 + 0.24) return null; return { w, u: t - w.t0 + 0.02, sai: segue ? 0 : suave(entre(t, w.t1 + 0.1, w.t1 + 0.24)) }; };
 
 // ---------- planos de câmera: cada um começa numa âncora e vai até o próximo ----------
@@ -509,7 +522,7 @@ export function montar({ scene, camera, ui, comp, W, H }) {
       const pw = s.legenda === false ? null : palavraEm(tt);
       if (pw) {
         const pop = costas(pw.u / 0.2, ST.legenda.pop);
-        ui.legendaPalavra({ texto: pw.w.t, ouro: pw.w.ouro, escala: (0.8 + 0.2 * pop) * (1 - 0.03 * pw.sai), alpha: clamp(pw.u / 0.07) * (1 - pw.sai), dy: 0.008 * H * (1 - suave(clamp(pw.u / 0.2))) - 0.004 * H * ST.legenda.deriva * suave(clamp((pw.u - 0.2) / 0.6)), y: s.leg ?? (W > H ? 0.88 : 0.64), ...(W > H ? { x: 0.5 } : {}), estilo: ST.legenda });
+        ui.legendaPalavra({ texto: pw.w.t, partes: pw.w.partes, ouro: pw.w.ouro, escala: (0.8 + 0.2 * pop) * (1 - 0.03 * pw.sai), alpha: (pw.w.partes ? clamp(0.6 + pw.u / 0.1) : clamp(pw.u / 0.07)) * (1 - pw.sai), /* em blocos a troca não pode apagar a legenda por um quadro */ dy: 0.008 * H * (1 - suave(clamp(pw.u / 0.2))) - 0.004 * H * ST.legenda.deriva * suave(clamp((pw.u - 0.2) / 0.6)), y: s.leg ?? (W > H ? 0.88 : 0.64), ...(W > H ? { x: 0.5 } : {}), estilo: ST.legenda });
       }
       if (s.heroi && reg[s.heroi] && reg[s.heroi].c) comp.registrar(V3(reg[s.heroi].c), reg[s.heroi].r, { heroi: true, macro: !!s.macro });
       analisar(s);

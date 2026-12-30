@@ -1,0 +1,1296 @@
+{
+ "titulo": "Como funciona uma fechadura comum por dentro",
+ "total": 42.781,
+ "linhas": [
+  {
+   "id": "A1",
+   "texto": "Por que a chave do vizinho entra na sua fechadura, mas trava e não gira de jeito nenhum?",
+   "t0": 0,
+   "t1": 5.11,
+   "dur": 5.11,
+   "pausa": 0,
+   "arquivo": "voz_final/A1.wav",
+   "pedacos": [
+    {
+     "texto": "Por que a chave do vizinho",
+     "bruto": "Por que a chave do vizinho",
+     "ouro": [],
+     "ver": [
+      "chave"
+     ],
+     "t0": 0.08,
+     "t1": 1.4,
+     "palavras": [
+      {
+       "t": "Por",
+       "t0": 0.08,
+       "t1": 0.18
+      },
+      {
+       "t": "que",
+       "t0": 0.22,
+       "t1": 0.3
+      },
+      {
+       "t": "a",
+       "t0": 0.34,
+       "t1": 0.36
+      },
+      {
+       "t": "chave",
+       "t0": 0.5,
+       "t1": 0.76
+      },
+      {
+       "t": "do",
+       "t0": 0.78,
+       "t1": 0.84
+      },
+      {
+       "t": "vizinho",
+       "t0": 0.9,
+       "t1": 1.4
+      }
+     ]
+    },
+    {
+     "texto": "entra na sua fechadura,",
+     "bruto": "entra na sua fechadura,",
+     "ouro": [],
+     "ver": [
+      "chave"
+     ],
+     "t0": 1.46,
+     "t1": 2.68,
+     "palavras": [
+      {
+       "t": "entra",
+       "t0": 1.46,
+       "t1": 1.74
+      },
+      {
+       "t": "na",
+       "t0": 1.78,
+       "t1": 1.84
+      },
+      {
+       "t": "sua",
+       "t0": 1.92,
+       "t1": 2.02
+      },
+      {
+       "t": "fechadura,",
+       "t0": 2.08,
+       "t1": 2.68
+      }
+     ]
+    },
+    {
+     "texto": "mas trava e não gira",
+     "bruto": "mas *trava* e não gira",
+     "ouro": [
+      "trava"
+     ],
+     "ver": [
+      "chave"
+     ],
+     "t0": 2.88,
+     "t1": 4.22,
+     "palavras": [
+      {
+       "t": "mas",
+       "t0": 2.88,
+       "t1": 3.02
+      },
+      {
+       "t": "trava",
+       "t0": 3.16,
+       "t1": 3.58
+      },
+      {
+       "t": "e",
+       "t0": 3.68,
+       "t1": 3.72
+      },
+      {
+       "t": "não",
+       "t0": 3.78,
+       "t1": 3.94
+      },
+      {
+       "t": "gira",
+       "t0": 4.019,
+       "t1": 4.22
+      }
+     ]
+    },
+    {
+     "texto": "de jeito nenhum?",
+     "bruto": "de jeito nenhum?",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 4.28,
+     "t1": 5.02,
+     "palavras": [
+      {
+       "t": "de",
+       "t0": 4.28,
+       "t1": 4.38
+      },
+      {
+       "t": "jeito",
+       "t0": 4.5,
+       "t1": 4.74
+      },
+      {
+       "t": "nenhum?",
+       "t0": 4.78,
+       "t1": 5.02
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "texto": "Olha ela por dentro: um cilindro que gira, preso por cinco pares de pininhos, com molas em cima.",
+   "t0": 5.11,
+   "t1": 10.17,
+   "dur": 5.06,
+   "pausa": 0,
+   "arquivo": "voz_final/B1.wav",
+   "pedacos": [
+    {
+     "texto": "Olha ela por dentro:",
+     "bruto": "Olha ela por *dentro*:",
+     "ouro": [
+      "dentro"
+     ],
+     "ver": [
+      "fechadura"
+     ],
+     "t0": 5.14,
+     "t1": 5.9,
+     "palavras": [
+      {
+       "t": "Olha",
+       "t0": 5.14,
+       "t1": 5.26
+      },
+      {
+       "t": "ela",
+       "t0": 5.3,
+       "t1": 5.44
+      },
+      {
+       "t": "por",
+       "t0": 5.46,
+       "t1": 5.56
+      },
+      {
+       "t": "dentro:",
+       "t0": 5.62,
+       "t1": 5.9
+      }
+     ]
+    },
+    {
+     "texto": "um cilindro que gira,",
+     "bruto": "um cilindro que gira,",
+     "ouro": [],
+     "ver": [
+      "cilindro"
+     ],
+     "t0": 6.02,
+     "t1": 7.1,
+     "palavras": [
+      {
+       "t": "um",
+       "t0": 6.02,
+       "t1": 6.12
+      },
+      {
+       "t": "cilindro",
+       "t0": 6.16,
+       "t1": 6.58
+      },
+      {
+       "t": "que",
+       "t0": 6.6,
+       "t1": 6.72
+      },
+      {
+       "t": "gira,",
+       "t0": 6.82,
+       "t1": 7.1
+      }
+     ]
+    },
+    {
+     "texto": "preso por cinco pares de pininhos,",
+     "bruto": "preso por cinco pares de *pininhos*,",
+     "ouro": [
+      "pininhos"
+     ],
+     "ver": [
+      "pinos"
+     ],
+     "t0": 7.2,
+     "t1": 9,
+     "palavras": [
+      {
+       "t": "preso",
+       "t0": 7.2,
+       "t1": 7.46
+      },
+      {
+       "t": "por",
+       "t0": 7.48,
+       "t1": 7.58
+      },
+      {
+       "t": "cinco",
+       "t0": 7.76,
+       "t1": 8
+      },
+      {
+       "t": "pares",
+       "t0": 8.1,
+       "t1": 8.36
+      },
+      {
+       "t": "de",
+       "t0": 8.4,
+       "t1": 8.5
+      },
+      {
+       "t": "pininhos,",
+       "t0": 8.52,
+       "t1": 9
+      }
+     ]
+    },
+    {
+     "texto": "com molas em cima.",
+     "bruto": "com molas em cima.",
+     "ouro": [],
+     "ver": [
+      "molas"
+     ],
+     "t0": 9.1,
+     "t1": 10.04,
+     "palavras": [
+      {
+       "t": "com",
+       "t0": 9.1,
+       "t1": 9.24
+      },
+      {
+       "t": "molas",
+       "t0": 9.3,
+       "t1": 9.6
+      },
+      {
+       "t": "em",
+       "t0": 9.62,
+       "t1": 9.74
+      },
+      {
+       "t": "cima.",
+       "t0": 9.8,
+       "t1": 10.04
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "texto": "Essa é a linha de corte: se um pino atravessar ela, nada gira.",
+   "t0": 10.17,
+   "t1": 13.63,
+   "dur": 3.46,
+   "pausa": 0,
+   "arquivo": "voz_final/B2.wav",
+   "pedacos": [
+    {
+     "texto": "Essa é a linha de corte:",
+     "bruto": "Essa é a *linha* de *corte*:",
+     "ouro": [
+      "linha",
+      "corte"
+     ],
+     "ver": [
+      "linha"
+     ],
+     "t0": 10.2,
+     "t1": 11.4,
+     "palavras": [
+      {
+       "t": "Essa",
+       "t0": 10.2,
+       "t1": 10.5
+      },
+      {
+       "t": "é",
+       "t0": 10.56,
+       "t1": 10.58
+      },
+      {
+       "t": "a",
+       "t0": 10.62,
+       "t1": 10.64
+      },
+      {
+       "t": "linha",
+       "t0": 10.7,
+       "t1": 10.84
+      },
+      {
+       "t": "de",
+       "t0": 10.88,
+       "t1": 11
+      },
+      {
+       "t": "corte:",
+       "t0": 11.04,
+       "t1": 11.4
+      }
+     ]
+    },
+    {
+     "texto": "se um pino atravessar ela,",
+     "bruto": "se um pino atravessar ela,",
+     "ouro": [],
+     "ver": [
+      "linha"
+     ],
+     "t0": 11.52,
+     "t1": 12.68,
+     "palavras": [
+      {
+       "t": "se",
+       "t0": 11.52,
+       "t1": 11.58
+      },
+      {
+       "t": "um",
+       "t0": 11.62,
+       "t1": 11.7
+      },
+      {
+       "t": "pino",
+       "t0": 11.74,
+       "t1": 11.9
+      },
+      {
+       "t": "atravessar",
+       "t0": 11.94,
+       "t1": 12.42
+      },
+      {
+       "t": "ela,",
+       "t0": 12.52,
+       "t1": 12.68
+      }
+     ]
+    },
+    {
+     "texto": "nada gira.",
+     "bruto": "*nada* gira.",
+     "ouro": [
+      "nada"
+     ],
+     "ver": [
+      "cilindro"
+     ],
+     "t0": 12.92,
+     "t1": 13.54,
+     "palavras": [
+      {
+       "t": "nada",
+       "t0": 12.92,
+       "t1": 13.2
+      },
+      {
+       "t": "gira.",
+       "t0": 13.3,
+       "t1": 13.54
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "texto": "Sem chave, os pinos de cima descem e atravessam a linha.",
+   "t0": 13.63,
+   "t1": 16.79,
+   "dur": 3.16,
+   "pausa": 0,
+   "arquivo": "voz_final/C1.wav",
+   "pedacos": [
+    {
+     "texto": "Sem chave, os pinos de cima",
+     "bruto": "Sem chave, os pinos de cima",
+     "ouro": [],
+     "ver": [
+      "pinos"
+     ],
+     "t0": 13.66,
+     "t1": 15.1,
+     "palavras": [
+      {
+       "t": "Sem",
+       "t0": 13.66,
+       "t1": 13.78
+      },
+      {
+       "t": "chave,",
+       "t0": 13.86,
+       "t1": 14.2
+      },
+      {
+       "t": "os",
+       "t0": 14.3,
+       "t1": 14.4
+      },
+      {
+       "t": "pinos",
+       "t0": 14.46,
+       "t1": 14.7
+      },
+      {
+       "t": "de",
+       "t0": 14.72,
+       "t1": 14.84
+      },
+      {
+       "t": "cima",
+       "t0": 14.9,
+       "t1": 15.1
+      }
+     ]
+    },
+    {
+     "texto": "descem e atravessam a linha.",
+     "bruto": "descem e *atravessam* a linha.",
+     "ouro": [
+      "atravessam"
+     ],
+     "ver": [
+      "linha"
+     ],
+     "t0": 15.22,
+     "t1": 16.74,
+     "palavras": [
+      {
+       "t": "descem",
+       "t0": 15.22,
+       "t1": 15.62
+      },
+      {
+       "t": "e",
+       "t0": 15.7,
+       "t1": 15.74
+      },
+      {
+       "t": "atravessam",
+       "t0": 15.8,
+       "t1": 16.379
+      },
+      {
+       "t": "a",
+       "t0": 16.4,
+       "t1": 16.44
+      },
+      {
+       "t": "linha.",
+       "t0": 16.5,
+       "t1": 16.74
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "texto": "A chave do vizinho cabe no buraco, mas os dentes são outros: uns pinos sobem demais, outros, de menos. Travou! Reprovado!",
+   "t0": 16.79,
+   "t1": 23.65,
+   "dur": 6.86,
+   "pausa": 0,
+   "arquivo": "voz_final/C2.wav",
+   "pedacos": [
+    {
+     "texto": "A chave do vizinho cabe no buraco,",
+     "bruto": "A chave do vizinho cabe no buraco,",
+     "ouro": [],
+     "ver": [
+      "chave"
+     ],
+     "t0": 16.82,
+     "t1": 18.48,
+     "palavras": [
+      {
+       "t": "A",
+       "t0": 16.82,
+       "t1": 16.86
+      },
+      {
+       "t": "chave",
+       "t0": 16.92,
+       "t1": 17.14
+      },
+      {
+       "t": "do",
+       "t0": 17.16,
+       "t1": 17.22
+      },
+      {
+       "t": "vizinho",
+       "t0": 17.28,
+       "t1": 17.66
+      },
+      {
+       "t": "cabe",
+       "t0": 17.74,
+       "t1": 17.94
+      },
+      {
+       "t": "no",
+       "t0": 17.98,
+       "t1": 18.06
+      },
+      {
+       "t": "buraco,",
+       "t0": 18.1,
+       "t1": 18.48
+      }
+     ]
+    },
+    {
+     "texto": "mas os dentes são outros:",
+     "bruto": "mas os *dentes* são outros:",
+     "ouro": [
+      "dentes"
+     ],
+     "ver": [
+      "dentes"
+     ],
+     "t0": 18.58,
+     "t1": 19.82,
+     "palavras": [
+      {
+       "t": "mas",
+       "t0": 18.58,
+       "t1": 18.7
+      },
+      {
+       "t": "os",
+       "t0": 18.74,
+       "t1": 18.84
+      },
+      {
+       "t": "dentes",
+       "t0": 18.92,
+       "t1": 19.22
+      },
+      {
+       "t": "são",
+       "t0": 19.26,
+       "t1": 19.4
+      },
+      {
+       "t": "outros:",
+       "t0": 19.48,
+       "t1": 19.82
+      }
+     ]
+    },
+    {
+     "texto": "uns pinos sobem demais,",
+     "bruto": "uns pinos sobem *demais*,",
+     "ouro": [
+      "demais"
+     ],
+     "ver": [
+      "pinos"
+     ],
+     "t0": 19.94,
+     "t1": 21.18,
+     "palavras": [
+      {
+       "t": "uns",
+       "t0": 19.94,
+       "t1": 20.06
+      },
+      {
+       "t": "pinos",
+       "t0": 20.12,
+       "t1": 20.38
+      },
+      {
+       "t": "sobem",
+       "t0": 20.44,
+       "t1": 20.66
+      },
+      {
+       "t": "demais,",
+       "t0": 20.7,
+       "t1": 21.18
+      }
+     ]
+    },
+    {
+     "texto": "outros, de menos.",
+     "bruto": "outros, de *menos*.",
+     "ouro": [
+      "menos"
+     ],
+     "ver": [
+      "pinos"
+     ],
+     "t0": 21.42,
+     "t1": 22.36,
+     "palavras": [
+      {
+       "t": "outros,",
+       "t0": 21.42,
+       "t1": 21.76
+      },
+      {
+       "t": "de",
+       "t0": 21.88,
+       "t1": 21.94
+      },
+      {
+       "t": "menos.",
+       "t0": 22,
+       "t1": 22.36
+      }
+     ]
+    },
+    {
+     "texto": "Travou! Reprovado!",
+     "bruto": "Travou! *Reprovado*!",
+     "ouro": [
+      "Reprovado"
+     ],
+     "ver": [
+      "cilindro"
+     ],
+     "t0": 22.44,
+     "t1": 23.58,
+     "palavras": [
+      {
+       "t": "Travou!",
+       "t0": 22.44,
+       "t1": 22.82
+      },
+      {
+       "t": "Reprovado!",
+       "t0": 22.94,
+       "t1": 23.58
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "texto": "Agora a chave certa: cada dentinho sobe um pino na altura exata.",
+   "t0": 23.65,
+   "t1": 27.59,
+   "dur": 3.94,
+   "pausa": 0,
+   "arquivo": "voz_final/D1.wav",
+   "pedacos": [
+    {
+     "texto": "Agora a chave certa:",
+     "bruto": "Agora a chave *certa*:",
+     "ouro": [
+      "certa"
+     ],
+     "ver": [
+      "chave"
+     ],
+     "t0": 23.68,
+     "t1": 24.86,
+     "palavras": [
+      {
+       "t": "Agora",
+       "t0": 23.68,
+       "t1": 24.06
+      },
+      {
+       "t": "a",
+       "t0": 24.08,
+       "t1": 24.12
+      },
+      {
+       "t": "chave",
+       "t0": 24.2,
+       "t1": 24.42
+      },
+      {
+       "t": "certa:",
+       "t0": 24.54,
+       "t1": 24.86
+      }
+     ]
+    },
+    {
+     "texto": "cada dentinho sobe um pino",
+     "bruto": "cada dentinho sobe um pino",
+     "ouro": [],
+     "ver": [
+      "dentes"
+     ],
+     "t0": 24.96,
+     "t1": 26.44,
+     "palavras": [
+      {
+       "t": "cada",
+       "t0": 24.96,
+       "t1": 25.18
+      },
+      {
+       "t": "dentinho",
+       "t0": 25.22,
+       "t1": 25.7
+      },
+      {
+       "t": "sobe",
+       "t0": 25.8,
+       "t1": 26
+      },
+      {
+       "t": "um",
+       "t0": 26.04,
+       "t1": 26.16
+      },
+      {
+       "t": "pino",
+       "t0": 26.2,
+       "t1": 26.44
+      }
+     ]
+    },
+    {
+     "texto": "na altura exata.",
+     "bruto": "na altura *exata*.",
+     "ouro": [
+      "exata"
+     ],
+     "ver": [
+      "pinos"
+     ],
+     "t0": 26.48,
+     "t1": 27.54,
+     "palavras": [
+      {
+       "t": "na",
+       "t0": 26.48,
+       "t1": 26.52
+      },
+      {
+       "t": "altura",
+       "t0": 26.56,
+       "t1": 26.96
+      },
+      {
+       "t": "exata.",
+       "t0": 27.04,
+       "t1": 27.54
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D2",
+   "texto": "Os cinco cortes formam uma linha reta perfeita, o cilindro gira livre e puxa o trinco. Aprovado!",
+   "t0": 27.59,
+   "t1": 33.05,
+   "dur": 5.46,
+   "pausa": 0,
+   "arquivo": "voz_final/D2.wav",
+   "pedacos": [
+    {
+     "texto": "Os cinco cortes formam",
+     "bruto": "Os cinco cortes formam",
+     "ouro": [],
+     "ver": [
+      "linha"
+     ],
+     "t0": 27.62,
+     "t1": 28.86,
+     "palavras": [
+      {
+       "t": "Os",
+       "t0": 27.62,
+       "t1": 27.74
+      },
+      {
+       "t": "cinco",
+       "t0": 27.8,
+       "t1": 28.02
+      },
+      {
+       "t": "cortes",
+       "t0": 28.12,
+       "t1": 28.54
+      },
+      {
+       "t": "formam",
+       "t0": 28.6,
+       "t1": 28.86
+      }
+     ]
+    },
+    {
+     "texto": "uma linha reta perfeita,",
+     "bruto": "uma linha *reta* perfeita,",
+     "ouro": [
+      "reta"
+     ],
+     "ver": [
+      "linha"
+     ],
+     "t0": 28.88,
+     "t1": 30.24,
+     "palavras": [
+      {
+       "t": "uma",
+       "t0": 28.88,
+       "t1": 29.04
+      },
+      {
+       "t": "linha",
+       "t0": 29.08,
+       "t1": 29.3
+      },
+      {
+       "t": "reta",
+       "t0": 29.36,
+       "t1": 29.56
+      },
+      {
+       "t": "perfeita,",
+       "t0": 29.62,
+       "t1": 30.24
+      }
+     ]
+    },
+    {
+     "texto": "o cilindro gira livre",
+     "bruto": "o cilindro gira *livre*",
+     "ouro": [
+      "livre"
+     ],
+     "ver": [
+      "cilindro"
+     ],
+     "t0": 30.32,
+     "t1": 31.44,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 30.32,
+       "t1": 30.36
+      },
+      {
+       "t": "cilindro",
+       "t0": 30.42,
+       "t1": 30.78
+      },
+      {
+       "t": "gira",
+       "t0": 30.86,
+       "t1": 31.04
+      },
+      {
+       "t": "livre",
+       "t0": 31.14,
+       "t1": 31.44
+      }
+     ]
+    },
+    {
+     "texto": "e puxa o trinco.",
+     "bruto": "e puxa o *trinco*.",
+     "ouro": [
+      "trinco"
+     ],
+     "ver": [
+      "trinco"
+     ],
+     "t0": 31.54,
+     "t1": 32.28,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 31.54,
+       "t1": 31.58
+      },
+      {
+       "t": "puxa",
+       "t0": 31.66,
+       "t1": 31.84
+      },
+      {
+       "t": "o",
+       "t0": 31.88,
+       "t1": 31.9
+      },
+      {
+       "t": "trinco.",
+       "t0": 31.98,
+       "t1": 32.28
+      }
+     ]
+    },
+    {
+     "texto": "Aprovado!",
+     "bruto": "*Aprovado*!",
+     "ouro": [
+      "Aprovado"
+     ],
+     "ver": [
+      "trinco"
+     ],
+     "t0": 32.4,
+     "t1": 32.98,
+     "palavras": [
+      {
+       "t": "Aprovado!",
+       "t0": 32.4,
+       "t1": 32.98
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E1",
+   "texto": "E o mais chocante: basta um dente com meio milímetro de diferença pra um pino só travar a porta inteira!",
+   "t0": 33.05,
+   "t1": 38.97,
+   "dur": 5.92,
+   "pausa": 0,
+   "arquivo": "voz_final/E1.wav",
+   "pedacos": [
+    {
+     "texto": "E o mais chocante:",
+     "bruto": "E o mais chocante:",
+     "ouro": [],
+     "ver": [
+      "dentes"
+     ],
+     "t0": 33.08,
+     "t1": 34.08,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 33.08,
+       "t1": 33.12
+      },
+      {
+       "t": "o",
+       "t0": 33.16,
+       "t1": 33.18
+      },
+      {
+       "t": "mais",
+       "t0": 33.32,
+       "t1": 33.54
+      },
+      {
+       "t": "chocante:",
+       "t0": 33.56,
+       "t1": 34.08
+      }
+     ]
+    },
+    {
+     "texto": "basta um dente",
+     "bruto": "basta *um* dente",
+     "ouro": [
+      "um"
+     ],
+     "ver": [
+      "dentes"
+     ],
+     "t0": 34.2,
+     "t1": 35.08,
+     "palavras": [
+      {
+       "t": "basta",
+       "t0": 34.2,
+       "t1": 34.54
+      },
+      {
+       "t": "um",
+       "t0": 34.6,
+       "t1": 34.74
+      },
+      {
+       "t": "dente",
+       "t0": 34.82,
+       "t1": 35.08
+      }
+     ]
+    },
+    {
+     "texto": "com meio milímetro de diferença",
+     "bruto": "com *meio* *milímetro* de diferença",
+     "ouro": [
+      "meio",
+      "milímetro"
+     ],
+     "ver": [
+      "dentes"
+     ],
+     "t0": 35.14,
+     "t1": 36.82,
+     "palavras": [
+      {
+       "t": "com",
+       "t0": 35.14,
+       "t1": 35.28
+      },
+      {
+       "t": "meio",
+       "t0": 35.42,
+       "t1": 35.6
+      },
+      {
+       "t": "milímetro",
+       "t0": 35.66,
+       "t1": 36.12
+      },
+      {
+       "t": "de",
+       "t0": 36.18,
+       "t1": 36.24
+      },
+      {
+       "t": "diferença",
+       "t0": 36.28,
+       "t1": 36.82
+      }
+     ]
+    },
+    {
+     "texto": "pra um pino só",
+     "bruto": "pra um pino só",
+     "ouro": [],
+     "ver": [
+      "pinos"
+     ],
+     "t0": 36.92,
+     "t1": 37.7,
+     "palavras": [
+      {
+       "t": "pra",
+       "t0": 36.92,
+       "t1": 37.02
+      },
+      {
+       "t": "um",
+       "t0": 37.06,
+       "t1": 37.16
+      },
+      {
+       "t": "pino",
+       "t0": 37.18,
+       "t1": 37.4
+      },
+      {
+       "t": "só",
+       "t0": 37.56,
+       "t1": 37.7
+      }
+     ]
+    },
+    {
+     "texto": "travar a porta inteira!",
+     "bruto": "travar a porta *inteira*!",
+     "ouro": [
+      "inteira"
+     ],
+     "ver": [
+      "porta"
+     ],
+     "t0": 37.78,
+     "t1": 38.9,
+     "palavras": [
+      {
+       "t": "travar",
+       "t0": 37.78,
+       "t1": 38.08
+      },
+      {
+       "t": "a",
+       "t0": 38.1,
+       "t1": 38.14
+      },
+      {
+       "t": "porta",
+       "t0": 38.2,
+       "t1": 38.42
+      },
+      {
+       "t": "inteira!",
+       "t0": 38.46,
+       "t1": 38.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q1",
+   "texto": "Você já ficou trancado do lado de fora de casa sem chave? Sim ou nunca?",
+   "t0": 38.97,
+   "t1": 42.781,
+   "dur": 3.811,
+   "pausa": 0,
+   "arquivo": "voz_final/Q1.wav",
+   "pedacos": [
+    {
+     "texto": "Você já ficou trancado",
+     "bruto": "Você já ficou *trancado*",
+     "ouro": [
+      "trancado"
+     ],
+     "ver": [
+      "porta"
+     ],
+     "t0": 39,
+     "t1": 39.98,
+     "palavras": [
+      {
+       "t": "Você",
+       "t0": 39,
+       "t1": 39.16
+      },
+      {
+       "t": "já",
+       "t0": 39.2,
+       "t1": 39.3
+      },
+      {
+       "t": "ficou",
+       "t0": 39.34,
+       "t1": 39.5
+      },
+      {
+       "t": "trancado",
+       "t0": 39.56,
+       "t1": 39.98
+      }
+     ]
+    },
+    {
+     "texto": "do lado de fora de casa",
+     "bruto": "do lado de fora de casa",
+     "ouro": [],
+     "ver": [
+      "porta"
+     ],
+     "t0": 40.02,
+     "t1": 41.14,
+     "palavras": [
+      {
+       "t": "do",
+       "t0": 40.02,
+       "t1": 40.08
+      },
+      {
+       "t": "lado",
+       "t0": 40.12,
+       "t1": 40.3
+      },
+      {
+       "t": "de",
+       "t0": 40.34,
+       "t1": 40.4
+      },
+      {
+       "t": "fora",
+       "t0": 40.56,
+       "t1": 40.74
+      },
+      {
+       "t": "de",
+       "t0": 40.78,
+       "t1": 40.88
+      },
+      {
+       "t": "casa",
+       "t0": 40.92,
+       "t1": 41.14
+      }
+     ]
+    },
+    {
+     "texto": "sem chave?",
+     "bruto": "sem chave?",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 41.24,
+     "t1": 41.8,
+     "palavras": [
+      {
+       "t": "sem",
+       "t0": 41.24,
+       "t1": 41.38
+      },
+      {
+       "t": "chave?",
+       "t0": 41.46,
+       "t1": 41.8
+      }
+     ]
+    },
+    {
+     "texto": "Sim ou nunca?",
+     "bruto": "*Sim* ou *nunca*?",
+     "ouro": [
+      "Sim",
+      "nunca"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 41.98,
+     "t1": 42.72,
+     "palavras": [
+      {
+       "t": "Sim",
+       "t0": 41.98,
+       "t1": 42.22
+      },
+      {
+       "t": "ou",
+       "t0": 42.26,
+       "t1": 42.34
+      },
+      {
+       "t": "nunca?",
+       "t0": 42.4,
+       "t1": 42.72
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "voz": "final"
+}

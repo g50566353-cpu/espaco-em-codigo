@@ -59,6 +59,7 @@ npm run video -- final meu_video            # 1080x1920, 24 qps, -14 LUFS, pasta
 ```
 
 - **`estilo`**: `classico`, `limpo` ou `vivo` (design de `estilos.js`; `npm run video -- estilos <nome> --t 3` mostra o mesmo quadro nos três).
+- **`legenda_blocos`**: `3` mostra a legenda em blocos de 2 a 3 palavras, em vez de uma palavra por vez. O bloco nunca passa de um pedaço da fala para o outro, então escreva pedaços de 2 palavras ou mais.
 - **`formato`**: sem este campo o vídeo é vertical (9:16). `"deitado"` faz 16:9: rascunho 960×540 e final 1920×1080, com a legenda contornada de escuro. Vídeo de vários minutos: renderize com `node estudio/espaco/ferramentas/render_pedacos.mjs <nome> --base rascunho` (ou `--base final`), que divide em pedaços, roda alguns ao mesmo tempo, junta, confere e mixa. Exemplo: `projetos/energia_solar_casa`.
 - **`cauda`**: quanto tempo o vídeo segue depois da última palavra. O padrão é 1,7 s, e a câmera continua andando: o vídeo nunca pode parecer que acabou.
 - **`luz`**: de onde vem a luz dos planetas. `{ "de": "sol" }` vem de um objeto. `"camera"` vem do lado da câmera (bom para close). `[x, y, z]` é uma direção fixa. Sem `luz`, ela vem da primeira estrela do plano ou, se não houver estrela, da câmera. Cada plano de câmera pode trocar a luz com o mesmo campo.
@@ -170,7 +171,7 @@ Saturno: os anéis vão bem além do raio do planeta, e o `enquadrar` mede só o
 | `pulso` | ponto de luz que viaja de um objeto a outro, com rastro | `em`, `ate`, `de`, `para`, `cor`, `tamanho` |
 | `onda` | esfera transparente que cresce a partir do alvo (choque, som, sinal) | `em`, `alvo` (ou `pos`), `raio0` (de onde começa), `raio` (até onde vai), `dur`, `cor` |
 | `rebobinar` | ícone ◀◀ e linhas de vídeo (para a hipótese desfeita) | `em`, `ate` |
-| `som` | efeito tonal na mixagem | `em`, `nota` (`plim`, `grave`, `impacto`, `tique`), `volume` |
+| `som` | efeito na mixagem | `em`, `nota` (tonais: `plim`, `grave`, `impacto`, `tique`; secos: `trava`, `carimbo`, `trinco`), `volume` |
 
 Dê `nome` a um evento para o roteiro poder pedir por ele: `{ "tipo": "pulso", "nome": "luz", ... }` e no roteiro `"oito minutos|luz"`. Cada explosão já ganha um som de impacto. Use um som por acontecimento, poucos e tonais.
 

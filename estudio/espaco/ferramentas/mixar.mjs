@@ -23,6 +23,10 @@ const NOTAS = {
   plim: [['0.30*sin(2*PI*1318.5*t)*exp(-7*t)+0.08*sin(2*PI*2637*t)*exp(-11*t)', 0.7, 0], ['0.30*sin(2*PI*1760*t)*exp(-7*t)+0.07*sin(2*PI*3520*t)*exp(-11*t)', 0.7, 0.09]],
   grave: [['0.55*sin(2*PI*82.41*t)*exp(-2.2*t)+0.22*sin(2*PI*164.8*t)*exp(-3.2*t)', 1.8, 0]],
   impacto: [['0.75*sin(2*PI*55*t)*exp(-3.0*t)+0.35*sin(2*PI*110*t)*exp(-5*t)+0.12*sin(2*PI*220*t)*exp(-9*t)', 1.4, 0]],
+  // sons secos, para quando a cena pede um barulho de verdade (chave travando, carimbo batendo, trinco correndo)
+  trava: [['(0.55*(random(0)*2-1)*exp(-90*t)+0.7*sin(2*PI*190*t)*exp(-42*t)+0.35*sin(2*PI*1150*t)*exp(-70*t))', 0.25, 0], ['(0.4*(random(1)*2-1)*exp(-110*t)+0.5*sin(2*PI*150*t)*exp(-45*t))', 0.25, 0.085]],
+  carimbo: [['(0.45*(random(2)*2-1)*exp(-55*t)+0.95*sin(2*PI*85*t)*exp(-17*t)+0.3*sin(2*PI*240*t)*exp(-32*t))', 0.5, 0]],
+  trinco: [['(0.35*(random(3)*2-1)*exp(-60*t)+0.4*sin(2*PI*820*t)*exp(-50*t))', 0.2, 0], ['(0.6*(random(4)*2-1)*exp(-80*t)+0.6*sin(2*PI*260*t)*exp(-36*t)+0.25*sin(2*PI*1650*t)*exp(-60*t))', 0.3, 0.11]],
   tique: [['0.22*sin(2*PI*2093*t)*exp(-30*t)', 0.25, 0]],
 };
 const sons = [];

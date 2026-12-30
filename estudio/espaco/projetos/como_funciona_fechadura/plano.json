@@ -1,0 +1,1122 @@
+{
+ "titulo": "Como funciona uma fechadura comum por dentro",
+ "estilo": "vivo",
+ "poeira": false,
+ "fundo": -5,
+ "cauda": 0.03,
+ "legenda_blocos": 3,
+ "extra": "extra.js",
+ "objetos": {},
+ "planos": [
+  {
+   "de": "inicio",
+   "novo": "a chave errada entra e trava",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.05,
+      1.38,
+      0.35
+     ],
+     "az": -30,
+     "el": 6,
+     "dist": 3.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.1,
+      1.38,
+      0.35
+     ],
+     "az": -24,
+     "el": 5,
+     "dist": 3.8,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "chave"
+  },
+  {
+   "de": "A1.3",
+   "novo": "a chave força e não gira",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.28,
+      1.25,
+      0.3
+     ],
+     "az": -30,
+     "el": 12,
+     "dist": 2.1,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.28,
+      1.25,
+      0.3
+     ],
+     "az": -12,
+     "el": 7,
+     "dist": 1.8,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "chave"
+  },
+  {
+   "de": "A1.4",
+   "novo": "a cara de quem não entende",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.12,
+      1.42,
+      0.3
+     ],
+     "az": -20,
+     "el": 4,
+     "dist": 3.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.16,
+      1.44,
+      0.3
+     ],
+     "az": -10,
+     "el": 3,
+     "dist": 3.3,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "B1",
+   "novo": "a fechadura ampliada abre",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.1,
+      5.4,
+      0
+     ],
+     "az": -18,
+     "el": 6,
+     "dist": 13.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.1,
+      5.4,
+      0
+     ],
+     "az": -4,
+     "el": 2,
+     "dist": 12.0,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "fechadura"
+  },
+  {
+   "de": "B1.3",
+   "novo": "os cinco pares de pinos caem",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.1,
+      5.4,
+      0
+     ],
+     "az": -4,
+     "el": 2,
+     "dist": 12.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.1,
+      5.6,
+      0
+     ],
+     "az": 6,
+     "el": 4,
+     "dist": 8.9,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "pinos"
+  },
+  {
+   "de": "B2",
+   "novo": "a linha de corte aparece",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -1.0,
+      5.25,
+      0
+     ],
+     "az": -30,
+     "el": 8,
+     "dist": 6.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.1,
+      5.35,
+      0
+     ],
+     "az": -4,
+     "el": 1,
+     "dist": 8.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "linha"
+  },
+  {
+   "de": "B2.2",
+   "novo": "um pino atravessa a linha",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.0,
+      5.45,
+      0
+     ],
+     "az": 12,
+     "el": 3,
+     "dist": 6.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.05,
+      5.45,
+      0
+     ],
+     "az": 5,
+     "el": 2,
+     "dist": 5.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "linha"
+  },
+  {
+   "de": "C1",
+   "novo": "sem chave os pinos de cima caem",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.1,
+      5.55,
+      0
+     ],
+     "az": -12,
+     "el": 4,
+     "dist": 9.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.1,
+      5.5,
+      0
+     ],
+     "az": -3,
+     "el": 2,
+     "dist": 8.7,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "pinos"
+  },
+  {
+   "de": "C2",
+   "novo": "a chave do vizinho entra",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.9,
+      5.25,
+      0
+     ],
+     "az": 10,
+     "el": 4,
+     "dist": 12.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.5,
+      5.25,
+      0
+     ],
+     "az": 2,
+     "el": 2,
+     "dist": 12.2,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "chave"
+  },
+  {
+   "de": "C2.2",
+   "novo": "os dentes são outros",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.1,
+      5.1,
+      0
+     ],
+     "az": -14,
+     "el": 9,
+     "dist": 8.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.05,
+      5.1,
+      0
+     ],
+     "az": -6,
+     "el": 6,
+     "dist": 7.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "dentes"
+  },
+  {
+   "de": "C2.3",
+   "novo": "uns altos, outros baixos",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.05,
+      5.1,
+      0
+     ],
+     "az": -6,
+     "el": 6,
+     "dist": 7.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.1,
+      5.4,
+      0
+     ],
+     "az": 4,
+     "el": 1,
+     "dist": 8.0,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "pinos"
+  },
+  {
+   "de": "C2:travou",
+   "novo": "reprovado",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.1,
+      5.35,
+      0
+     ],
+     "az": 3,
+     "el": 2,
+     "dist": 11.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.2,
+      5.35,
+      0
+     ],
+     "az": -4,
+     "el": 3,
+     "dist": 12.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "cilindro"
+  },
+  {
+   "de": "D1",
+   "novo": "a chave certa entra",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.9,
+      5.25,
+      0
+     ],
+     "az": -12,
+     "el": 4,
+     "dist": 12.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.5,
+      5.25,
+      0
+     ],
+     "az": -2,
+     "el": 2,
+     "dist": 12.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "chave"
+  },
+  {
+   "de": "D1.2",
+   "novo": "cada dentinho sobe um pino",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.1,
+      5.2,
+      0
+     ],
+     "az": 14,
+     "el": 5,
+     "dist": 8.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.05,
+      5.25,
+      0
+     ],
+     "az": 6,
+     "el": 3,
+     "dist": 7.8,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "dentes"
+  },
+  {
+   "de": "D2",
+   "novo": "os cinco cortes em linha",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.05,
+      5.25,
+      0
+     ],
+     "az": 6,
+     "el": 3,
+     "dist": 7.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.1,
+      5.4,
+      0
+     ],
+     "az": 0,
+     "el": 1,
+     "dist": 8.2,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "linha"
+  },
+  {
+   "de": "D2.3",
+   "novo": "o cilindro gira livre",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.0,
+      5.25,
+      0
+     ],
+     "az": -4,
+     "el": 10,
+     "dist": 9.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.1,
+      5.2,
+      0
+     ],
+     "az": -14,
+     "el": 22,
+     "dist": 10.2,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "cilindro"
+  },
+  {
+   "de": "D2.4",
+   "novo": "o trinco corre e a porta abre",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.06,
+      1.34,
+      0.2
+     ],
+     "az": -16,
+     "el": 8,
+     "dist": 3.1,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.05,
+      1.38,
+      0.2
+     ],
+     "az": -8,
+     "el": 5,
+     "dist": 4.1,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "trinco"
+  },
+  {
+   "de": "E1",
+   "novo": "de volta: um dente só",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.05,
+      5.25,
+      0
+     ],
+     "az": -14,
+     "el": 6,
+     "dist": 8.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.05,
+      5.2,
+      0
+     ],
+     "az": -5,
+     "el": 4,
+     "dist": 6.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "dentes"
+  },
+  {
+   "de": "E1.3",
+   "novo": "meio milímetro",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.05,
+      5.2,
+      0
+     ],
+     "az": -5,
+     "el": 4,
+     "dist": 6.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.12,
+      5.17,
+      0
+     ],
+     "az": 5,
+     "el": 3,
+     "dist": 3.7,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "dentes"
+  },
+  {
+   "de": "E1.5",
+   "novo": "a porta inteira travada",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.0,
+      1.36,
+      0.2
+     ],
+     "az": -22,
+     "el": 6,
+     "dist": 3.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.05,
+      1.42,
+      0.2
+     ],
+     "az": -12,
+     "el": 4,
+     "dist": 5.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "porta"
+  },
+  {
+   "de": "Q1",
+   "novo": "trancado do lado de fora",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.1,
+      2.1,
+      0
+     ],
+     "az": -8,
+     "el": 3,
+     "dist": 8.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.1,
+      2.0,
+      0
+     ],
+     "az": 4,
+     "el": 2,
+     "dist": 7.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "porta"
+  },
+  {
+   "de": "Q1.3",
+   "novo": "sim ou nunca?",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.1,
+      2.0,
+      0
+     ],
+     "az": 4,
+     "el": 2,
+     "dist": 7.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.2,
+      1.72,
+      0.4
+     ],
+     "az": 2,
+     "el": 2,
+     "dist": 5.0,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "mascote"
+  }
+ ],
+ "eventos": [
+  {
+   "tipo": "som",
+   "em": "inicio+0.06",
+   "nota": "trinco",
+   "volume": 0.5
+  },
+  {
+   "tipo": "som",
+   "em": "inicio+0.68",
+   "nota": "trava",
+   "volume": 1.0
+  },
+  {
+   "tipo": "som",
+   "em": "inicio+1.12",
+   "nota": "carimbo",
+   "volume": 0.95
+  },
+  {
+   "tipo": "som",
+   "em": "A1:trava",
+   "nota": "trava",
+   "volume": 0.9
+  },
+  {
+   "tipo": "som",
+   "em": "A1:gira",
+   "nota": "trava",
+   "volume": 0.75
+  },
+  {
+   "tipo": "som",
+   "em": "A1:jeito",
+   "nota": "trava",
+   "volume": 0.75
+  },
+  {
+   "tipo": "som",
+   "em": "A1:nenhum",
+   "nota": "trava",
+   "volume": 0.8
+  },
+  {
+   "tipo": "som",
+   "em": "B1:ela",
+   "nota": "grave",
+   "volume": 0.25
+  },
+  {
+   "tipo": "som",
+   "em": "B1:cinco+0.13",
+   "nota": "tique",
+   "volume": 0.8
+  },
+  {
+   "tipo": "som",
+   "em": "B1:cinco+0.28",
+   "nota": "tique",
+   "volume": 0.8
+  },
+  {
+   "tipo": "som",
+   "em": "B1:cinco+0.43",
+   "nota": "tique",
+   "volume": 0.8
+  },
+  {
+   "tipo": "som",
+   "em": "B1:cinco+0.58",
+   "nota": "tique",
+   "volume": 0.8
+  },
+  {
+   "tipo": "som",
+   "em": "B1:cinco+0.73",
+   "nota": "tique",
+   "volume": 0.8
+  },
+  {
+   "tipo": "som",
+   "em": "B1:molas",
+   "nota": "plim",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "B2",
+   "nota": "plim",
+   "volume": 0.4
+  },
+  {
+   "tipo": "som",
+   "em": "B2:atravessar",
+   "nota": "tique",
+   "volume": 0.8
+  },
+  {
+   "tipo": "som",
+   "em": "B2:gira",
+   "nota": "trava",
+   "volume": 0.8
+  },
+  {
+   "tipo": "som",
+   "em": "C1:descem",
+   "nota": "tique",
+   "volume": 0.8
+  },
+  {
+   "tipo": "som",
+   "em": "C1:atravessam",
+   "nota": "grave",
+   "volume": 0.28
+  },
+  {
+   "tipo": "som",
+   "em": "C2:buraco",
+   "nota": "trinco",
+   "volume": 0.5
+  },
+  {
+   "tipo": "som",
+   "em": "C2:demais",
+   "nota": "tique",
+   "volume": 0.7
+  },
+  {
+   "tipo": "som",
+   "em": "C2:menos",
+   "nota": "tique",
+   "volume": 0.7
+  },
+  {
+   "tipo": "som",
+   "em": "C2:travou",
+   "nota": "trava",
+   "volume": 1.0
+  },
+  {
+   "tipo": "som",
+   "em": "C2:reprovado+0.13",
+   "nota": "carimbo",
+   "volume": 0.95
+  },
+  {
+   "tipo": "som",
+   "em": "D1:pino",
+   "nota": "trinco",
+   "volume": 0.5
+  },
+  {
+   "tipo": "som",
+   "em": "D2:cinco+0.00",
+   "nota": "tique",
+   "volume": 0.7
+  },
+  {
+   "tipo": "som",
+   "em": "D2:cinco+0.13",
+   "nota": "tique",
+   "volume": 0.7
+  },
+  {
+   "tipo": "som",
+   "em": "D2:cinco+0.26",
+   "nota": "tique",
+   "volume": 0.7
+  },
+  {
+   "tipo": "som",
+   "em": "D2:cinco+0.39",
+   "nota": "tique",
+   "volume": 0.7
+  },
+  {
+   "tipo": "som",
+   "em": "D2:cinco+0.52",
+   "nota": "tique",
+   "volume": 0.7
+  },
+  {
+   "tipo": "som",
+   "em": "D2:reta",
+   "nota": "plim",
+   "volume": 0.45
+  },
+  {
+   "tipo": "som",
+   "em": "D2:puxa",
+   "nota": "trinco",
+   "volume": 0.9
+  },
+  {
+   "tipo": "som",
+   "em": "D2:aprovado+0.13",
+   "nota": "carimbo",
+   "volume": 0.95
+  },
+  {
+   "tipo": "som",
+   "em": "D2:aprovado+0.3",
+   "nota": "plim",
+   "volume": 0.45
+  },
+  {
+   "tipo": "som",
+   "em": "E1:milimetro",
+   "nota": "tique",
+   "volume": 0.8
+  },
+  {
+   "tipo": "som",
+   "em": "E1:travar",
+   "nota": "trava",
+   "volume": 0.9
+  },
+  {
+   "tipo": "som",
+   "em": "E1:porta",
+   "nota": "trava",
+   "volume": 0.9
+  },
+  {
+   "tipo": "som",
+   "em": "E1:inteira",
+   "nota": "carimbo",
+   "volume": 0.7
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:trancado",
+   "nota": "grave",
+   "volume": 0.28
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:sim",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:nunca",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "tremor",
+   "nome": "chave",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "fechadura",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "cilindro",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "pinos",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "molas",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "linha",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "dentes",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "trinco",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "porta",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "mascote",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  }
+ ]
+}
