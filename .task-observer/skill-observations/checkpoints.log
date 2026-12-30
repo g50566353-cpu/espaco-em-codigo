@@ -402,3 +402,4 @@
 2026-12-30 12:44 loaded video-espaco — 21 open observations
 2026-12-30 12:59 loaded task-observer — 5 open observations
 2026-12-30 12:59 [como_funcionam_fogos] session-start scan: files=49 parsed=49 principles=0
+2026-12-30 13:09:42 [espaco-em-codigo] checkpoint: video como_funcionam_fogos | logged 0050 (Marking an animated prop as one body hid 26 balls swelling into each other, so the overlap check passed with zero pairs) | incidents: protocol ran late after compaction = restatement of 0026; reviewer found light colour jumps and 9 silent frames at the end = scene fixes specific to this video, not generalised | user corrections: none
