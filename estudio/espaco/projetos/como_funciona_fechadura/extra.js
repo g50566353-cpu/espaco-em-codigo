@@ -84,8 +84,8 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
         const ab = ease(t, T('B1:ela') - 0.05, T('B1:dentro') + 0.22); fe.tampa.visible = ab < 0.985; fe.tampa.position.set(0.4 * ab, -0.3 * ab, 3.2 * ab); fe.tampa.rotation.x = 0.9 * ab; fe.tampa.scale.setScalar(Math.max(0.001, 1 - CS(entre(ab, 0.35, 1))));
 
         // ---------- as chaves ----------
-        const entraE = ease(t, T('C2') - 0.02, T('C2:buraco') + 0.12), saiE = ease(t, T('D1') - 0.06, T('D1') + 0.3), faltaE = 4.6 * (1 - entraE) + 5.2 * saiE, temE = est(t, 'C2') && saiE < 0.99; kE.g.visible = temE; kE.g.position.x = -faltaE; kE.g.userData.casinha.rotation.z = 0.35 * Math.sin(t * 7) * (1 - 0.6 * ease(t, T('C2:buraco'), T('C2:dentes')));
-        const eC = 0.55 * entre(t, T('D1:a') - 0.05, T('D1:cada')) + 0.45 * ease(t, T('D1:cada'), T('D1:pino') + 0.1), faltaC = 5.0 * (1 - eC), temC = t > T('D1:a') - 0.05; kC.g.visible = temC; kC.g.position.x = -faltaC;
+        const entraE = ease(t, T('C2') - 0.02, T('C2:buraco') + 0.12), saiE = ease(t, T('D1') - 0.16, T('D1') + 0.2), faltaE = 4.6 * (1 - entraE) + 7 * saiE, temE = est(t, 'C2') && saiE < 0.99; kE.g.visible = temE; kE.g.position.x = -faltaE; kE.g.userData.casinha.rotation.z = 0.35 * Math.sin(t * 7) * (1 - 0.6 * ease(t, T('C2:buraco'), T('C2:dentes')));
+        const eC = 0.62 * entre(t, T('D1') + 0.1, T('D1:cada')) + 0.38 * ease(t, T('D1:cada'), T('D1:pino') + 0.1), faltaC = 7 * (1 - eC), temC = t > T('D1') + 0.1; kC.g.visible = temC; kC.g.position.x = -faltaC;
 
         // ---------- a altura da ponta de cada pino ----------
         const livre = est(t, 'D2:gira', 'D2.4') ? ease(t, T('D2:gira') - 0.06, T('D2:livre') + 0.22) : 0, volta = est(t, 'B1:cilindro') && t < T('B1:cinco') ? ease(t, T('B1:cilindro') + 0.02, T('B1:gira') + 0.24) : 0;
@@ -127,7 +127,7 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
       }
 
       // ---------- carimbos ----------
-      const a1 = 1.02, r2 = T('C2:reprovado') + 0.02, a2 = T('D2:aprovado') + 0.02; carimba(REP, t, t < 10 ? a1 : r2, t < 10 ? 2.75 : T('D1') + 0.12, t < 10 ? { ny: 0.19 } : { ny: 0.17 }); carimba(APR, t, a2, T('E1') + 0.0, { ny: 0.19, giro: -0.1 });
+      const a1 = 1.02, r2 = T('C2:reprovado') - 0.1, a2 = T('D2:aprovado') - 0.12; carimba(REP, t, t < 10 ? a1 : r2, t < 10 ? 2.75 : T('D1') + 0.12, t < 10 ? { ny: 0.19 } : { ny: 0.17 }); carimba(APR, t, a2, T('E1') + 0.0, { ny: 0.19, giro: -0.1 });
 
       // ---------- o mascote ----------
       for (const p of [m.pernaE, m.pernaD, m.bracoE, m.bracoD, m.gCabeca]) p.rotation.set(0, 0, 0); let x = 0, y = 0, z = 1.0, ry = 0, ex = 'feliz';

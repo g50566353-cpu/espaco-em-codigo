@@ -942,7 +942,7 @@
   },
   {
    "tipo": "som",
-   "em": "C2:reprovado+0.13",
+   "em": "C2:reprovado+0.02",
    "nota": "carimbo",
    "volume": 0.95
   },
@@ -996,7 +996,7 @@
   },
   {
    "tipo": "som",
-   "em": "D2:aprovado+0.13",
+   "em": "D2:aprovado+0.01",
    "nota": "carimbo",
    "volume": 0.95
   },

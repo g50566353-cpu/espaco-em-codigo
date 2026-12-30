@@ -81,7 +81,6 @@ export function criarPorta(k, bloco) {
   malha(bloco(THREE, 0.54, 0.7, 0.18, 0.05), mCaixa, folha, [XF + dx, YF, 0.092]); const ros = malha(new THREE.CylinderGeometry(0.21, 0.21, 0.06, 48), mat('#2FB5A8', { roughness: 0.4 }), folha, [XF + dx, YF, 0.21]); ros.rotation.x = PI / 2;
   const miolo = grupo(folha, [XF + dx, YF, ZF]); malha(new THREE.BoxGeometry(0.05, 0.3, 0.012), mat('#0D2A3E'), miolo, [0, -0.02, 0.004]);
   const trinco = malha(bloco(THREE, 0.52, 0.2, 0.09, 0.02), mAco, folha, [-0.05 + dx, YF, 0.092]); trinco.userData.encaixe = true;
-  const puxador = malha(new THREE.SphereGeometry(0.085, 28, 20), mAco, folha, [XF + dx, 0.72, 0.1]); puxador.scale.z = 0.8;
   // a caixinha do batente, onde o trinco entra
   caixa(0.06, 0.34, YF - 0.2, YF - 0.11, 0.055, 0.18, mCaixa, casa); caixa(0.06, 0.34, YF + 0.11, YF + 0.2, 0.055, 0.18, mCaixa, casa); caixa(0.27, 0.34, YF - 0.11, YF + 0.11, 0.055, 0.18, mCaixa, casa);
   return { g, casa, folha, miolo, trinco, X_TRINCO: -0.05 + dx };

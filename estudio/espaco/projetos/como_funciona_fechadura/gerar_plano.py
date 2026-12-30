@@ -31,8 +31,8 @@ PLANOS = [
 ]
 SONS = [(0.06, 'trinco', 0.5), (0.68, 'trava', 1.0), (1.12, 'carimbo', 0.95), ('A1:trava', 'trava', 0.9), ('A1:gira', 'trava', 0.75), ('A1:jeito', 'trava', 0.75), ('A1:nenhum', 'trava', 0.8),
  ('B1:ela', 'grave', 0.25), *[(f'B1:cinco+{0.13 + 0.15 * i:.2f}', 'tique', 0.8) for i in range(5)], ('B1:molas', 'plim', 0.35), ('B2', 'plim', 0.4), ('B2:atravessar', 'tique', 0.8), ('B2:gira', 'trava', 0.8), ('C1:descem', 'tique', 0.8), ('C1:atravessam', 'grave', 0.28),
- ('C2:buraco', 'trinco', 0.5), ('C2:demais', 'tique', 0.7), ('C2:menos', 'tique', 0.7), ('C2:travou', 'trava', 1.0), ('C2:reprovado+0.13', 'carimbo', 0.95), ('D1:pino', 'trinco', 0.5), *[(f'D2:cinco+{0.13 * i:.2f}', 'tique', 0.7) for i in range(5)], ('D2:reta', 'plim', 0.45),
- ('D2:puxa', 'trinco', 0.9), ('D2:aprovado+0.13', 'carimbo', 0.95), ('D2:aprovado+0.3', 'plim', 0.45), ('E1:milimetro', 'tique', 0.8), ('E1:travar', 'trava', 0.9), ('E1:porta', 'trava', 0.9), ('E1:inteira', 'carimbo', 0.7), ('Q1:trancado', 'grave', 0.28), ('Q1:sim', 'tique', 0.6), ('Q1:nunca', 'tique', 0.6)]
+ ('C2:buraco', 'trinco', 0.5), ('C2:demais', 'tique', 0.7), ('C2:menos', 'tique', 0.7), ('C2:travou', 'trava', 1.0), ('C2:reprovado+0.02', 'carimbo', 0.95), ('D1:pino', 'trinco', 0.5), *[(f'D2:cinco+{0.13 * i:.2f}', 'tique', 0.7) for i in range(5)], ('D2:reta', 'plim', 0.45),
+ ('D2:puxa', 'trinco', 0.9), ('D2:aprovado+0.01', 'carimbo', 0.95), ('D2:aprovado+0.3', 'plim', 0.45), ('E1:milimetro', 'tique', 0.8), ('E1:travar', 'trava', 0.9), ('E1:porta', 'trava', 0.9), ('E1:inteira', 'carimbo', 0.7), ('Q1:trancado', 'grave', 0.28), ('Q1:sim', 'tique', 0.6), ('Q1:nunca', 'tique', 0.6)]
 NOMES = ['chave', 'fechadura', 'cilindro', 'pinos', 'molas', 'linha', 'dentes', 'trinco', 'porta', 'mascote']
 planos, ant = [], INICIO
 for de, novo, heroi, para, op in PLANOS:
