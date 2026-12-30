@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera o plano.json dos fogos de artifício (câmera, sons e nomes). O vídeo acaba num corte seco: cauda de 0,1 s."""
+"""Gera o plano.json dos fogos de artifício (câmera, sons e nomes). O vídeo acaba num corte seco: a cauda negativa tira o silêncio que sobra no fim da voz."""
 import json, os
 AQUI = os.path.dirname(os.path.abspath(__file__))
 def cam(x, y, z, az, el, dist, mm=28): return {'alvo': [round(x, 2), y, z], 'az': az, 'el': el, 'dist': dist, 'mm': mm}
@@ -34,5 +34,5 @@ for de, novo, heroi, para, op in PLANOS:
     op = dict(op); cd = op.pop('cam_de', None); curva = op.pop('curva', 'suave')
     planos.append({'de': de, 'novo': novo, 'longo': True, 'continuo': bool(planos) and cd is None, 'compo': {'x': 0.5, 'y': 0.37}, 'camera': {'de': cd or ant, 'para': para, 'curva': curva}, 'heroi': heroi, **op}); ant = para
 eventos = [{'tipo': 'som', 'em': e, 'nota': n, 'volume': VOL[n]} for e, n in SONS] + [{'tipo': 'tremor', 'nome': n, 'em': 'inicio', 'forca': 0, 'dur': 0.01} for n in NOMES]
-json.dump({'titulo': 'Como os fogos de artifício fazem cores e desenhos', 'estilo': 'vivo', 'poeira': False, 'fundo': -4, 'cauda': 0.1, 'extra': 'extra.js', 'objetos': {}, 'planos': planos, 'eventos': eventos}, open(os.path.join(AQUI, 'plano.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump({'titulo': 'Como os fogos de artifício fazem cores e desenhos', 'estilo': 'vivo', 'poeira': False, 'fundo': -4, 'cauda': -0.16, 'extra': 'extra.js', 'objetos': {}, 'planos': planos, 'eventos': eventos}, open(os.path.join(AQUI, 'plano.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(planos), 'planos')

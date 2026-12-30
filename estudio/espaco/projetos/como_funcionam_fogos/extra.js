@@ -44,14 +44,14 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
   // ---------- as faíscas ----------
   const F = criarFaiscas(kt); scene.add(F.me); const Fc = criarFaiscas(kt, 700); scene.add(Fc.me); Fc.me.renderOrder = -5; Fc.me.material.depthTest = true;
   for (let i = 0; i < 520; i++) { const a = PI * (0.06 + 0.88 * hash(i * 1.7)), y = 6 + 190 * Math.pow(hash(i * 2.9), 1.15); Fc.poe(230 * Math.cos(a), y, -230 * Math.sin(a), COR(['#FFFFFF', '#BFD0FF', '#FFE3B8'][i % 3]), 0.45 + 0.75 * hash(i * 4.3), 0.55 + 0.4 * hash(i * 6.1)); } Fc.fecha();
-  const BR = COR('#FFF3D6'), LAR = COR('#FF9A3C'), BRASA = COR('#FF5A14'), VERM = COR('#FF1F3D'), HS = coracao(30), CD = METAIS.map((m) => COR(m.cor)), tmpC = COR('#000');
+  const BR = COR('#FFF3D6'), LAR = COR('#FF9A3C'), BRASA = COR('#FF5A14'), VERM = COR('#FF1F3D'), HS = coracao(NB), CD = METAIS.map((m) => COR(m.cor)), tmpC = COR('#000');
   const esfera = (n) => Array.from({ length: n }, (_, i) => { const y = 1 - 2 * (i + 0.5) / n, a = i * 2.39996, q = Math.sqrt(1 - y * y); return [q * Math.cos(a), y, q * Math.sin(a)]; }), BOLA = esfera(84);
   // um fogo aberto no céu: as estrelas saem juntas do meio, com rastro, e apagam devagar. Devolve quanta luz ele dá.
-  let luz = 0; const corLuz = COR('#FFFFFF');
+  let luz = 0; const corLuz = COR('#000000'), soma = (cor, L) => { luz += L; corLuz.r += cor.r * L; corLuz.g += cor.g * L; corLuz.b += cor.b * L; };
   const fogo = (t, t0, { c, r, cor, coracao: ehC = true, k = 3, vida = 2.2, tam = 0.24, passo = 0.045, rastro = 11, queda = 0.22, brilho = 1 }) => {
     const s = t - t0; if (s <= 0 || s >= vida) return 0; const ab = (q) => 1 - Math.exp(-k * q), al = (1 - CS(entre(s, vida * 0.5, vida))) * entre(s, 0, 0.08) * brilho, D = ehC ? HS : BOLA;
     for (let i = 0; i < D.length; i++) for (let j = 0; j < rastro; j++) { const q = s - j * passo; if (q <= 0) break; const w = 1 - j / rastro, e = ab(q) * r; F.poe(c.x + D[i][0] * e, c.y + D[i][1] * e - queda * q * q, c.z + (D[i][2] || 0) * e, cor, tam * (0.35 + 0.65 * w) * (j ? 0.8 : 1), al * (j ? 0.55 * w * w : 1)); }
-    const cl = entre(s, 0, 0.1) * (1 - CS(entre(s, 0.1, 0.75))); F.poe(c.x, c.y, c.z, tmpC.copy(cor).lerp(BR, 0.5), r * 0.8, 0.5 * cl * brilho); const L = al * (1 - 0.5 * entre(s, 0, vida)); if (L > luz) { luz = L; corLuz.copy(cor); } return al;
+    const cl = entre(s, 0, 0.1) * (1 - CS(entre(s, 0.1, 0.75))); F.poe(c.x, c.y, c.z, tmpC.copy(cor).lerp(BR, 0.5), r * 0.8, 0.5 * cl * brilho); soma(cor, al * (1 - 0.5 * entre(s, 0, vida)) * CS(entre(s, 0, 0.45))); return al;
   };
   // uma chama: bolinhas de luz que sobem e afinam
   const chama = (t, x, y, z, cor, h, k, semente = 0, larg = 0.2) => { if (k < 0.02) return; for (let i = 0; i < 74; i++) { const u = (t * 1.25 + hash(i + semente) + i / 74) % 1, a = i * 2.4 + semente, q = larg * (1 - u) * (0.35 + 0.65 * hash(i * 3 + semente)), on = 0.05 * u * Math.sin(t * 5 + i); F.poe(x + q * Math.cos(a) + on, y + h * u, z + q * Math.sin(a), cor, 0.27 * (1 - 0.68 * u) * (0.6 + 0.4 * Math.min(1.2, h)), k * 0.8 * Math.sin(PI * Math.min(1, u * 1.15 + 0.08))); } };
@@ -70,7 +70,7 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
 
   return {
     desenhar(t) {
-      F.zera(); luz = 0; const REG = (n, p, r) => registrar(n, p, r, true); nuvens.forEach((o, i) => { o.position.x += 0; o.rotation.y = 0.02 * Math.sin(i); });
+      F.zera(); luz = 0; corLuz.setRGB(0, 0, 0); const REG = (n, p, r) => registrar(n, p, r, true); nuvens.forEach((o, i) => { o.position.x += 0; o.rotation.y = 0.02 * Math.sin(i); });
       const s1 = t < T('C1') - 0.001, s2 = est(t, 'C1', 'C2'), s3 = est(t, 'C2', 'C3.4'), s4 = est(t, 'C3.4', 'D1'), s5 = est(t, 'D1', 'Q1'), s6 = est(t, 'Q1'), bum = T('C3:bum');
 
       // ---------- a cápsula ----------
@@ -79,11 +79,11 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
       if (s1) { cy += 1.75 * ease(t, T('B2') - 0.1, T('B2') + 0.75); if (t < T('A2')) gira = -0.35 + 0.3 * entre(t, 0, T('A2')) + 0.02 * Math.sin(t * 24) * (1 - entre(t, T('A2') - 0.35, T('A2') - 0.1)) * 0; }
       const cospe = T('C1:cospe') - 0.04;
       if (s2) { ck = 0.72; const e = ease(t, T('C1:entra') - 0.15, T('C1:tubo') + 0.15); cy = lerp(4.35, 1.5, e); if (t > cospe) cy = 1.5 + 7.5 * (t - cospe) * (t - cospe) + 2.2 * (t - cospe); else if (t > T('C1:explode')) cy += 0.018 * Math.sin(t * 55) * ease(t, T('C1:explode'), T('C1:explode') + 0.2); if (cy > 30) vis = false; }
-      if (s3) { const p = alvoCam(); cx = p.x + 0.1 * Math.sin(t * 1.7); cy = p.y - 3.2 * (1 - CS(entre(t, T('C2') - 0.35, T('C2') + 0.3))) + (est(t, 'C2.3', 'C2.4') ? 0.72 : 0) + 0.06 * Math.sin(t * 3.1); ck = 1; gira = 0.1 * Math.sin(t * 1.3); pav = entre(t, T('C2:acende'), T('C2:alto') + 0.25); }
+      if (s3) { const p = alvoCam(); cx = p.x + 0.1 * Math.sin(t * 1.7); cy = p.y - 3.2 * (1 - CS(entre(t, T('C2') - 0.35, T('C2') + 0.3))) + (est(t, 'C2.3', 'C2.4') ? 0.72 : 0) + 0.06 * Math.sin(t * 3.1); ck = 1; gira = 0.1 * Math.sin(t * 1.3); pav = 0.012 + 0.988 * entre(t, T('C2:acende'), T('C2:alto') + 0.25); }
       cap.g.visible = vis; cap.g.position.set(cx, cy, cz); cap.g.scale.setScalar(ck); cap.corpo.rotation.set(0, gira, 0); cap.dobra.parent.rotation.y = 0; const yP = cap.pavio(pav);
       const onda = est(t, 'B1:bolinhas', 'B2') ? (t - T('B1:bolinhas')) * 1.6 : est(t, 'B2:aqui', 'C1') ? (t - T('B2:aqui')) * 1.6 : -9, onda2 = est(t, 'B1:arrumadas', 'B2') ? (t - T('B1:arrumadas')) * 1.15 : -9;
-      cap.bolas.forEach((b, i) => { const u = onda - i / NB, u2 = onda2 - i / NB; b.scale.setScalar(1 + 0.45 * Math.exp(-(u * 9) * (u * 9)) + 0.45 * Math.exp(-(u2 * 9) * (u2 * 9))); });
-      cap.mB.emissiveIntensity = 0.28 + (s1 ? 0.3 * ease(t, T('B1:coracao'), T('B1:coracao') + 0.3) : 0.2); cap.miolo.material.emissiveIntensity = s3 ? 1.5 * ease(t, T('C2:alto') + 0.1, bum - 0.05) : 0; cap.miolo.scale.set(1, 1, 0.45).multiplyScalar(s3 ? 1 + 0.25 * ease(t, T('C2:alto') + 0.2, bum) : 1);
+      cap.bolas.forEach((b, i) => { const u = onda - i / NB, u2 = onda2 - i / NB; b.material.emissiveIntensity = 0.24 + (s1 ? 0.3 * ease(t, T('B1:coracao'), T('B1:coracao') + 0.3) : 0.2) + 1.1 * Math.exp(-(u * 7) * (u * 7)) + 1.1 * Math.exp(-(u2 * 7) * (u2 * 7)); });
+      cap.miolo.material.emissiveIntensity = s3 ? 1.5 * ease(t, T('C2:alto') + 0.1, bum - 0.05) : 0; cap.miolo.scale.set(1, 1, 0.45).multiplyScalar(s3 ? 1 + 0.25 * ease(t, T('C2:alto') + 0.2, bum) : 1);
       if (vis) { REG('capsula', V(cx, cy, cz), R * ck); if (fresta > 0.5 && t < T('B1') + 0.5) { const q = fresta * (1 - ease(t, T('B1'), T('B1') + 0.4)); F.poe(cx + 0.5, cy, 0.35, VERM, 1.25, 0.38 * q); } if (abre > 0.5) REG('coracao', V(cx, cy, 0.05), 0.85 * ck); }
       pedestal.visible = s1; banco.visible = s1;
 
@@ -93,8 +93,8 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
 
       // ---------- C1: o tubo e a carga de baixo ----------
       tubo.g.visible = s2; if (s2) {
-        tubo.g.position.set(X0, 0, 0); const ex = T('C1:explode') - 0.05, fo = ease(t, ex, ex + 0.35); tubo.mG.emissiveIntensity = 0.0 + 1.3 * fo; tubo.graos.visible = t < cospe + 0.1; REG('tubo', V(X0, 1.7, 0), 1.3); REG('carga', V(X0, 0.42, 0), 0.5);
-        if (fo > 0) { const fim = 1 - ease(t, cospe + 0.7, cospe + 1.5); for (let i = 0; i < 90; i++) { const u = (t * 2.2 + hash(i)) % 1, a = i * 2.4, q = 0.62 * Math.sqrt(hash(i * 7)); F.poe(X0 + q * Math.cos(a), 0.32 + u * (t > cospe ? 3.0 : 0.38), -Math.abs(0.5 * q * Math.sin(a)) + 0.1, i % 3 ? LAR : BR, 0.26 * (1 - 0.5 * u), 0.5 * fo * fim * Math.sin(PI * Math.min(1, u + 0.12))); } luz = Math.max(luz, 0.8 * fo * fim); if (luz === 0.8 * fo * fim) corLuz.copy(LAR); }
+        tubo.g.position.set(X0, 0, 0); const ex = T('C1:explode') - 0.05, fo = ease(t, ex, ex + 0.35); tubo.mG.emissiveIntensity = 0.0 + 1.3 * fo; poeK(tubo.graos, 1 - ease(t, cospe, cospe + 0.35)); REG('tubo', V(X0, 1.7, 0), 1.3); REG('carga', V(X0, 0.42, 0), 0.5);
+        if (fo > 0) { const fim = 1 - ease(t, cospe + 0.7, cospe + 1.5); for (let i = 0; i < 90; i++) { const u = (t * 2.2 + hash(i)) % 1, a = i * 2.4, q = 0.62 * Math.sqrt(hash(i * 7)); F.poe(X0 + q * Math.cos(a), 0.32 + u * (t > cospe ? 3.0 : 0.38), -Math.abs(0.5 * q * Math.sin(a)) + 0.1, i % 3 ? LAR : BR, 0.26 * (1 - 0.5 * u), 0.5 * fo * fim * Math.sin(PI * Math.min(1, u + 0.12))); } soma(LAR, 0.8 * fo * fim); }
         if (t > cospe) for (let i = 0; i < 130; i++) { const t0 = cospe + 0.5 * hash(i * 1.9), s = (t - t0) * 0.8; if (s < 0 || s > 1.4) continue; const a = i * 2.4, v = 4 + 9 * hash(i * 2.7), q = 0.9 * hash(i * 5.3); F.poe(X0 + q * Math.cos(a) * (0.5 + 1.6 * s), HT + v * s - 3.4 * s * s, q * Math.sin(a) * (0.4 + s), i % 3 ? LAR : BR, 0.17 * (1 - 0.55 * s / 1.4), 0.85 * (1 - CS(s / 1.4))); }
         if (t > cospe && vis) for (let i = 0; i < 26; i++) { const u = i / 26; F.poe(cx, cy - 0.8 - 2.6 * u, 0, i % 2 ? LAR : BR, 0.34 * (1 - u), 0.7 * (1 - u)); }
       }
@@ -102,7 +102,7 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
       // ---------- C2: a subida e o pavio ----------
       if (s3 && t < bum) {
         for (let i = 0; i < 210; i++) { const u = (t * 1.5 + hash(i)) % 1; F.poe(cx + 0.55 * (hash(i * 3.1) - 0.5) * (0.5 + 1.6 * u), cy - 1.22 - 5.2 * u, 0.4 * (hash(i * 5.7) - 0.5), i % 4 ? BRASA : LAR, 0.17 * (1 - 0.6 * u), 0.46 * Math.sin(PI * Math.min(1, u + 0.1)) * (1 - 0.55 * ease(t, T('C2:sobe'), bum))); }
-        if (pav > 0 && pav < 1) { const y = cy + yP; for (let i = 0; i < 26; i++) { const u = (t * 2.4 + hash(i * 2.3)) % 1, a = i * 2.4; F.poe(cx + 0.24 * u * Math.cos(a), y + 0.24 * u * Math.sin(a), 0.2 + 0.1 * u, i % 2 ? BR : LAR, 0.07 * (1 - 0.6 * u), 0.9 * (1 - u)); } F.poe(cx, y, 0.2, LAR, 0.42, 0.75); F.poe(cx, y, 0.22, BR, 0.17, 1); }
+        if (pav > 0 && pav < 1) { const y = cy + yP; for (let i = 0; i < 26; i++) { const u = (t * 2.4 + hash(i * 2.3)) % 1, a = i * 2.4; F.poe(cx + 0.24 * u * Math.cos(a), y + 0.24 * u * Math.sin(a), 0.32 + 0.1 * u, i % 2 ? BR : LAR, 0.07 * (1 - 0.6 * u), 0.9 * (1 - u)); } F.poe(cx, y, 0.32, LAR, 0.42, 0.75); F.poe(cx, y, 0.33, BR, 0.17, 1); }
         const q = ease(t, T('C2:alto') + 0.15, bum - 0.03); if (q > 0) F.poe(cx, cy, 0.3, LAR, 0.45 + 0.75 * q, 0.8 * q); REG('pavio', V(cx, cy + yP * (pav > 0 ? 1 : 0.6), 0.1), 0.35);
       }
       // ---------- C3: bum! o coração cresce inteiro ----------
@@ -113,8 +113,8 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
       // ---------- D: os quatro metais ----------
       ban.g.visible = s5; if (s5) {
         const pal = ['D2:cobre', 'D2:estroncio', 'D2:sodio', 'D2:bario'], cp = ['D2:azul', 'D2:vermelho', 'D2:amarelo', 'D2:verde'], esq = ease(t, T('D1:metal') - 0.05, T('D1:metal') + 0.5), CEU = [[-1.5, 5.5], [1.9, 5.9], [-1.3, 5.2], [1.8, 5.7]];
-        ban.am.forEach((a, i) => { const e = ease(t, T(pal[i]) + 0.05, T(cp[i]) + 0.12), seg = i < 3 ? 1 - 0.45 * ease(t, T(pal[i + 1]), T(pal[i + 1]) + 0.4) : 1, d3 = i === 0 && est(t, 'D3') ? ease(t, T('D3:azul') + 0.1, T('D3:azul') + 0.55) * (1 - ease(t, T('D3:fazer') - 0.15, T('D3:fazer') + 0.15)) : 0; tmpC.copy(LAR).lerp(CD[i], e); const c = tmpC.clone(); if (d3) c.lerp(COR('#E8F0FF'), 0.9 * d3);
-          const h = lerp(0.45, est(t, 'D3') ? (i === 0 ? 1.7 : 0.6) : 1.5 * seg, e); a.mm.emissiveIntensity = 0.42 * esq * (1 - 0.7 * e); a.q.position.y = 1.4; chama(t, a.x, 1.36, 0.16, c, h, esq * (est(t, 'D3') && i ? 0.5 : 1), i * 17, 0.24); if (e > 0.02 && h > 0.6) F.poe(a.x, 1.75, -0.1, c, 0.85, 0.2 * e);
+        ban.am.forEach((a, i) => { const e = ease(t, T(pal[i]) + 0.05, T(cp[i]) + 0.12), seg = i < 3 ? 1 - 0.45 * ease(t, T(pal[i + 1]), T(pal[i + 1]) + 0.4) : 1, d3 = i === 0 && est(t, 'D3') ? ease(t, T('D3:azul') + 0.1, T('D3:azul') + 0.55) * (1 - ease(t, T('D3:fazer') - 0.15, T('D3:fazer') + 0.15)) : 0; const c = CD[i].clone(); if (d3) c.lerp(COR('#E8F0FF'), 0.9 * d3);
+          const h = lerp(0.45, est(t, 'D3') ? (i === 0 ? 1.7 : 0.6) : 1.5 * seg, e); a.mm.emissiveIntensity = 0.95 * esq * (1 - 0.75 * e); a.q.position.y = 1.4; chama(t, a.x, 1.36, 0.16, c, h, e * (est(t, 'D3') && i ? 0.5 : 1), i * 17, 0.24); if (e > 0.02 && h > 0.6) F.poe(a.x, 1.75, -0.1, c, 0.85, 0.2 * e);
           REG(a.nome, V(a.x, 1.5, 0.1), 0.42); if (t < T('D3')) fogo(t, T(cp[i]) - 0.08, { c: V(CEU[i][0], CEU[i][1], -7), r: 1.75, cor: CD[i], coracao: false, vida: 1.9, tam: 0.2 }); }); REG('metais', V(-0.39, 1.3, 0), 1.5);
         if (est(t, 'D3')) fogo(t, T('D3:fazer') - 0.1, { c: V(-0.2, 4.9, -7), r: 1.6, cor: CD[0], coracao: true, vida: 2.2, tam: 0.24 });
       }
@@ -132,7 +132,7 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
       else { x = 0; y = pula(0.08); z = 0.5; ry = 0; ex = 'rindo'; if (t < T('Q1.3') - 0.05) { festa(0.92, 0.12); } else { const q = ease(t, T('Q1.3') - 0.05, T('Q1.3') + 0.12), b = 0.16 * Math.sin(t * 16); m.bracoE.rotation.z = lerp(-2.4, -0.35, q); m.bracoD.rotation.z = lerp(2.4, 0.35, q); m.bracoE.rotation.x = m.bracoD.rotation.x = (-0.95 + b) * q; m.gCabeca.rotation.x = 0.12 * q; y = 0; } }
       m.g.visible = ver; m.expressao(ex); m.falar(abertura(t)); m.piscar(piscada(t)); m.g.position.set(x, y, z); m.g.rotation.set(0, ry, 0); sM.visible = ver && !s1; sM.position.set(x, 0.012, z); if (ver) REG('mascote', V(x, y + 0.9, z), 0.9);
       povo.forEach(([p, px, pz, an], i) => { p.g.visible = s4 || s6; if (!p.g.visible) return; p.g.position.set(px, 0, pz - (s6 ? 0.7 : 0)); p.g.rotation.y = s4 ? PI - 0.12 * px : -0.12 * px; p.animar(an, t * 0.9 + i * 0.37); });
-      luzF.color.copy(corLuz); luzF.intensity = 0.55 * luz; F.fecha();
+      luzF.color.copy(corLuz).multiplyScalar(1 / Math.max(0.001, luz)); luzF.intensity = 0.55 * Math.min(1, luz); F.fecha();
     },
   };
 }

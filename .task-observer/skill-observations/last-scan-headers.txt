@@ -570,6 +570,7 @@ reference:
 commands_verified: none
 next_actor: review
 use_evidence:
+  - 2026-12-29 used — recurred on the Bluetooth video, props, scene and two frame sheets came before the scan, although the summary listed the protocol first
   - 2026-12-29 used — missed again after a later compaction, several tool calls ran before the protocol
   - 2026-12-18 used — recurred after a second compaction on a video task, the task-list call and a paid-flow status poll came before the scan
   - 2026-12-21 used — third occurrence on a car video, the scene was written and drafted before the scan ran
@@ -1038,6 +1039,28 @@ resolved:
 resolution:
 reference:
 commands_verified: none
+next_actor: review
+use_evidence:
+  - 2026-12-29 used — on the Bluetooth video the caption band warning fired on all 21 shots over a dark blue floor with clearly readable captions, so the warning is also a false positive there
+escalated:
+---
+# 0049-flicker-check-misses-single-frames.md
+id: 49
+title: "The flicker check samples about one instant per second, so lane lines lit for a single frame passed as zero flicker and a reviewer found them"
+status: open
+type: internal
+skill: [video-espaco]
+proposes_skill: []
+target_file: ["estudio/espaco/ferramentas/piscar.mjs"]
+siblings_checked: "none"
+area: "Draft check, flicker detector"
+date: 2026-12-29
+session_context: "Making the short about how Bluetooth works"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "`node estudio/espaco/ferramentas/piscar.mjs como_funciona_bluetooth` reported 0 of 56 instants; 12 consecutive frames of the final render tiled with ffmpeg showed full-width lines switching on and off frame by frame"
 next_actor: review
 use_evidence:
 escalated:

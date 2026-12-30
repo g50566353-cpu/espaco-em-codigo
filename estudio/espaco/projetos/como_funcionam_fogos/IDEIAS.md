@@ -2,7 +2,7 @@
 
 - **Gancho (escrito por quem pediu):** "Um fogo de artifício não explode de qualquer jeito — tem um desenho escondido lá dentro."
 - **Resposta que se repete depois:** o desenho já está arrumado dentro da cápsula, e a cor vem do metal que esquenta.
-- **Final (escrito por quem pediu):** "Qual cor de fogo você acha mais bonita? Comenta aí!", com corte seco logo depois (cauda de 0,1 s).
+- **Final (escrito por quem pediu):** "Qual cor de fogo você acha mais bonita? Comenta aí!", com corte seco logo depois (o vídeo acaba dois quadros depois da voz).
 - **Palco:** uma praça da Vila Coral à noite. A cápsula é uma maquete cortada ao meio, a mesma do começo até o "bum".
 
 | Ideia | O que a pessoa vê |

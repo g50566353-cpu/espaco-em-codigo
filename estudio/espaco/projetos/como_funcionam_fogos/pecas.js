@@ -7,7 +7,10 @@ const PI = Math.PI;
 export function coracao(n) {
   const f = (a) => [16 * Math.sin(a) ** 3 / 16.5, (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a) + 2.4) / 16.5];
   const M = 720, P = Array.from({ length: M + 1 }, (_, i) => f(i / M * 2 * PI)), L = [0]; for (let i = 1; i <= M; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
-  const r = []; let j = 0; for (let i = 0; i < n; i++) { const d = (i + 0.0) / n * L[M]; while (L[j + 1] < d) j++; const u = (d - L[j]) / (L[j + 1] - L[j] || 1); r.push([P[j][0] + (P[j + 1][0] - P[j][0]) * u, P[j][1] + (P[j + 1][1] - P[j][1]) * u]); } return r;
+  const r = []; let j = 0; for (let i = 0; i < n; i++) { const d = (i + 0.0) / n * L[M]; while (L[j + 1] < d) j++; const u = (d - L[j]) / (L[j + 1] - L[j] || 1); r.push([P[j][0] + (P[j + 1][0] - P[j][0]) * u, P[j][1] + (P[j + 1][1] - P[j][1]) * u]); }
+  // as bolinhas do entalhe e da ponta ficam afastadas do meio, para uma não encostar na outra
+  for (const p of r) if (Math.abs(p[0]) > 0.001 && Math.abs(p[0]) < 0.118) p[0] = 0.118 * Math.sign(p[0]);
+  return r;
 }
 export const NB = 26, R = 1.1, RC = 0.74;
 
@@ -25,8 +28,8 @@ export function criarCapsula(k) {
   // o pavio: do lado de fora, embaixo, até a carga do meio. A parte queimada é outro cilindro, que cresce de baixo para cima
   const Y0 = -R - 0.2, Y1 = -0.17, pv = malha(new THREE.CylinderGeometry(0.045, 0.045, 1, 16), mat('#FFFFFF', { roughness: 0.5, emissive: new THREE.Color('#8892B8'), emissiveIntensity: 0.5 }), corpo), qm = malha(new THREE.CylinderGeometry(0.047, 0.047, 1, 16), mat('#6B3A1E', { roughness: 1 }), corpo); pv.position.z = qm.position.z = 0.03;
   const pavio = (u) => { const y = Y0 + (Y1 - Y0) * u; pv.scale.y = Math.max(0.001, Y1 - y); pv.position.y = (Y1 + y) / 2; pv.visible = u < 0.995; qm.scale.y = Math.max(0.001, y - Y0); qm.position.y = (Y0 + y) / 2; qm.visible = u > 0.005; return y; }; pavio(0);
-  const mB = mat('#FF2E55', { roughness: 0.45, emissive: new THREE.Color('#FF2E55'), emissiveIntensity: 0.28 }), H = coracao(NB), bolas = H.map(([x, y]) => malha(new THREE.SphereGeometry(0.083, 22, 16), mB, corpo, [x * RC, y * RC, 0.05]));
-  return { g, corpo, dobra, bolas, mB, H, miolo, pavio };
+  const H = coracao(NB), bolas = H.map(([x, y]) => malha(new THREE.SphereGeometry(0.078, 22, 16), mat('#FF2E55', { roughness: 0.45, emissive: new THREE.Color('#FF4A66'), emissiveIntensity: 0.28 }), corpo, [x * RC, y * RC, 0.165]));
+  return { g, corpo, dobra, bolas, H, miolo, pavio };
 }
 
 // ---------- o tubo cortado, com a carga de subida no fundo ----------

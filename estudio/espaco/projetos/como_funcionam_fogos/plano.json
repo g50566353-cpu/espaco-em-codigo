@@ -3,7 +3,7 @@
  "estilo": "vivo",
  "poeira": false,
  "fundo": -4,
- "cauda": 0.1,
+ "cauda": -0.16,
  "extra": "extra.js",
  "objetos": {},
  "planos": [
