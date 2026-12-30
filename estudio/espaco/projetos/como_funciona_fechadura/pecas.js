@@ -8,7 +8,7 @@ export const XS = [-1.2, -0.6, 0, 0.6, 1.2];       // onde fica cada par de pino
 export const RP = 0.75, PZ = -0.18, X0 = -1.8, X1 = 2.0, TETO = 2.15, HD = 0.5, RPINO = 0.15;
 export const CORTE = RP + 0.007;                     // a altura da linha de corte
 export const SOLTO = -0.2;                           // a ponta do pino sem chave
-export const CERTA = [0.05, -0.12, 0.18, -0.06, 0.1], ERRADA = [0.24, -0.12, -0.12, 0.17, 0.1];   // a altura do dente embaixo de cada pino
+export const CERTA = [0.05, -0.12, 0.18, -0.06, 0.1], ERRADA = [0.24, -0.12, -0.12, 0.17, -0.1];   // a altura do dente embaixo de cada pino
 export const COMP = CERTA.map((b) => RP - b);        // o pino de baixo tem o tamanho que falta até a linha de corte
 export const BASE = -0.5;
 // a altura do lombo da chave em x (com a chave toda dentro)

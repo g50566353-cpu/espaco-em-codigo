@@ -156,7 +156,7 @@
    "de": "B1.3",
    "novo": "os cinco pares de pinos caem",
    "longo": true,
-   "continuo": true,
+   "continuo": false,
    "compo": {
     "x": 0.5,
     "y": 0.37
@@ -164,13 +164,13 @@
    "camera": {
     "de": {
      "alvo": [
-      -0.1,
-      5.4,
+      0.1,
+      5.55,
       0
      ],
-     "az": -4,
-     "el": 2,
-     "dist": 12.0,
+     "az": 15,
+     "el": 5,
+     "dist": 9.8,
      "mm": 28
     },
     "para": {
@@ -179,12 +179,12 @@
       5.6,
       0
      ],
-     "az": 6,
-     "el": 4,
-     "dist": 8.9,
+     "az": 4,
+     "el": 3,
+     "dist": 8.7,
      "mm": 28
     },
-    "curva": "chega"
+    "curva": "suave"
    },
    "heroi": "pinos"
   },
@@ -806,43 +806,43 @@
    "tipo": "som",
    "em": "inicio+0.06",
    "nota": "trinco",
-   "volume": 0.5
+   "volume": 0.95
   },
   {
    "tipo": "som",
-   "em": "inicio+0.68",
+   "em": "inicio+0.7",
    "nota": "trava",
-   "volume": 1.0
+   "volume": 1.7
   },
   {
    "tipo": "som",
    "em": "inicio+1.12",
    "nota": "carimbo",
-   "volume": 0.95
+   "volume": 1.28
   },
   {
    "tipo": "som",
-   "em": "A1:trava",
+   "em": "A1:trava+0.11",
    "nota": "trava",
-   "volume": 0.9
+   "volume": 1.53
   },
   {
    "tipo": "som",
-   "em": "A1:gira",
+   "em": "A1:gira+0.11",
    "nota": "trava",
-   "volume": 0.75
+   "volume": 1.27
   },
   {
    "tipo": "som",
-   "em": "A1:jeito",
+   "em": "A1:jeito+0.14",
    "nota": "trava",
-   "volume": 0.75
+   "volume": 1.27
   },
   {
    "tipo": "som",
-   "em": "A1:nenhum",
+   "em": "A1:nenhum+0.17",
    "nota": "trava",
-   "volume": 0.8
+   "volume": 1.36
   },
   {
    "tipo": "som",
@@ -900,13 +900,19 @@
   },
   {
    "tipo": "som",
-   "em": "B2:gira",
+   "em": "B2:gira+0.07",
    "nota": "trava",
+   "volume": 1.36
+  },
+  {
+   "tipo": "som",
+   "em": "C1:descem+0.12",
+   "nota": "tique",
    "volume": 0.8
   },
   {
    "tipo": "som",
-   "em": "C1:descem",
+   "em": "C1:descem+0.3",
    "nota": "tique",
    "volume": 0.8
   },
@@ -920,7 +926,7 @@
    "tipo": "som",
    "em": "C2:buraco",
    "nota": "trinco",
-   "volume": 0.5
+   "volume": 0.95
   },
   {
    "tipo": "som",
@@ -936,21 +942,21 @@
   },
   {
    "tipo": "som",
-   "em": "C2:travou",
+   "em": "C2:travou+0.11",
    "nota": "trava",
-   "volume": 1.0
+   "volume": 1.7
   },
   {
    "tipo": "som",
    "em": "C2:reprovado+0.02",
    "nota": "carimbo",
-   "volume": 0.95
+   "volume": 1.28
   },
   {
    "tipo": "som",
    "em": "D1:pino",
    "nota": "trinco",
-   "volume": 0.5
+   "volume": 0.95
   },
   {
    "tipo": "som",
@@ -992,13 +998,13 @@
    "tipo": "som",
    "em": "D2:puxa",
    "nota": "trinco",
-   "volume": 0.9
+   "volume": 1.71
   },
   {
    "tipo": "som",
    "em": "D2:aprovado+0.01",
    "nota": "carimbo",
-   "volume": 0.95
+   "volume": 1.28
   },
   {
    "tipo": "som",
@@ -1014,21 +1020,21 @@
   },
   {
    "tipo": "som",
-   "em": "E1:travar",
+   "em": "E1:travar+0.14",
    "nota": "trava",
-   "volume": 0.9
+   "volume": 1.53
   },
   {
    "tipo": "som",
-   "em": "E1:porta",
+   "em": "E1:porta+0.11",
    "nota": "trava",
-   "volume": 0.9
+   "volume": 1.53
   },
   {
    "tipo": "som",
-   "em": "E1:inteira",
+   "em": "E1:inteira+0.15",
    "nota": "carimbo",
-   "volume": 0.7
+   "volume": 0.94
   },
   {
    "tipo": "som",
