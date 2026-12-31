@@ -21,12 +21,12 @@ const detalhe = (tipo, k) => (detalhes[tipo + k] ??= junta(BARCOS[tipo], k));
 
 /** Espuma atrás dos barcos: bolinhas brancas que crescem e afundam. */
 class Espuma {
-  constructor(cena, n = 160) { this.n = n; this.l = []; const g = new THREE.SphereGeometry(0.5, 7, 5); this.m = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ color: 0xf4fbff, roughness: 0.9 }), n); this.m.frustumCulled = false; this.m.count = 0; this.m.visible = false; this.o = new THREE.Object3D(); cena.add(this.m); }
-  solta(x, z, vx, vz, r, vida) { if (this.l.length >= this.n) this.l.shift(); this.l.push({ x, z, vx, vz, r, t: 0, vida }); }
+  constructor(cena, n = 220) { this.n = n; this.l = []; const g = new THREE.SphereGeometry(0.5, 12, 6); this.m = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ color: 0xf4fbff, roughness: 0.9 }), n); this.m.frustumCulled = false; this.m.count = 0; this.m.visible = false; this.o = new THREE.Object3D(); cena.add(this.m); }
+  solta(x, z, vx, vz, r, vida) { if (this.l.length >= this.n) this.l.shift(); const q = Math.random(); this.l.push({ x: x + (q - 0.5) * 0.3, z: z + (((q * 7) % 1) - 0.5) * 0.3, vx, vz, r: r * (0.55 + 0.55 * ((q * 13) % 1)), t: 0, vida: vida * (0.7 + 0.5 * q) }); }
   /** A esteira sai dos dois lados da popa; andando rápido, a proa também levanta água. */
   barco(c, dt) {
     const v = Math.abs(c.v); if (v < 1.2) return; c.rastro = (c.rastro || 0) + v * dt; if (c.rastro < Math.max(0.5, v * 0.06)) return; c.rastro = 0; const S = Math.sin(c.a), C = Math.cos(c.a), k = limitar(v / 14, 0.25, 1);
-    for (const s of [1, -1]) { const b = 0.45 * s; this.solta(c.x - S * 2.2 + C * b, c.z - C * 2.2 - S * b, C * s * 0.7 * k, -S * s * 0.7 * k, 0.34 + 0.4 * k, 1.1 + 1.2 * k); if (v > 6) this.solta(c.x + S * 1.5 + C * s * 0.85, c.z + C * 1.5 - S * s * 0.85, C * s * 2 * k, -S * s * 2 * k, 0.26 + 0.2 * k, 0.6); }
+    for (const s of [1, -1]) { const b = 0.45 * s; this.solta(c.x - S * 2.5 + C * b * 0.4, c.z - C * 2.5 - S * b * 0.4, C * s * 0.3 * k, -S * s * 0.3 * k, 0.3 + 0.25 * k, 0.9 + 0.7 * k); this.solta(c.x - S * 2.2 + C * b, c.z - C * 2.2 - S * b, C * s * 0.7 * k, -S * s * 0.7 * k, 0.34 + 0.4 * k, 1.1 + 1.2 * k); if (v > 6) this.solta(c.x + S * 1.5 + C * s * 0.85, c.z + C * 1.5 - S * s * 0.85, C * s * 2 * k, -S * s * 2 * k, 0.26 + 0.2 * k, 0.6); }
   }
   passo(dt) {   // o mar desenhado é plano, então a espuma fica no nível dele e não na onda que balança o barco
     this.l = this.l.filter((p) => (p.t += dt) < p.vida); this.m.count = this.l.length; this.m.visible = this.l.length > 0; if (!this.l.length) return;
