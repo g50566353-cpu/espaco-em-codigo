@@ -1,7 +1,7 @@
 // Lojas e casas à venda: o que existe, onde fica, quanto custa e as placas da rua.
 import * as THREE from 'three';
 import { animado, modelo, U } from 'jogo/modelos.js';
-import { lugares, expostos, guias } from 'jogo/povoa.js';
+import { lugares, expostos, guias, tabuletas } from 'jogo/povoa.js';
 import { FONTE, arredonda, cabe, escrita, quadros, faixaTexto, preco, setas } from 'jogo/paineis.js';
 export { FONTE, arredonda, cabe, escrita };
 import { alturaChao, empurrar, solido } from 'jogo/mapa.js';
@@ -87,8 +87,12 @@ export function fachadas(cena, CS) {
   p(-84, 5.85, -7 + 5.72, 13, 1.95, faixaTexto('#0f8f86', [['LAR CORAL', 1.7], ['CASAS À VENDA', 1, '#ffe08a']]), { ppm: 74 }); [[-99, 0], [-92.6, 1], [-75.4, 2], [-67.6, 3]].forEach(([x], k) => { const c = [CS[0], CS[8], CS[5], CS[11]][k]; p(x, 0.55, 15.6, 1.9, 1.05, preco(c.nome, c.preco, '#0f8f86'), { ppm: 120 }); });
   p(84 - 3.6, 5.45, -4 + 6.34, 14.8, 1.25, faixaTexto('#a81a14', [['CORPO DE BOMBEIROS', 1]]), { ppm: 74 }); [-9.4, -3.6, 2.2].forEach((x, k) => p(84 + x, 4.72, -4 + 6.02, 0.8, 0.5, (g, W, H) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); g.fillStyle = '#a81a14'; cabe(g, String(k + 1), W / 2, H * 0.54, W, H * 0.9); }, { ppm: 120 }));
   for (const q of guias) Q.push(...setas(q, q.y, [{ t: 'Auto Coral: carros', ...lugares.autocoral, cor: '#1d4fb0' }, { t: 'Lar Coral: casas', ...lugares.larcoral, cor: '#0f8f86' }, { t: 'Bombeiros', ...lugares.bombeiros, cor: '#d9271e' }, { t: 'Fazenda e haras', x: -224, z: 100, cor: '#7a8f2a' }, { t: 'Porto e barcos', x: 228, z: 300, cor: '#1f7fb5' }]));
-  return quadros(cena, Q);
+  quadros(cena, Q); const R = [], mad = (t, sub) => (g, W, H) => { g.fillStyle = '#6d4526'; g.fillRect(0, 0, W, H); g.fillStyle = '#fff8e8'; arredonda(g, H * 0.07, H * 0.07, W - H * 0.14, H * 0.86, H * 0.12); g.fill(); g.fillStyle = '#4a2d14'; cabe(g, t, W / 2, H * (sub ? 0.37 : 0.53), W * 0.9, H * (sub ? 0.46 : 0.62)); if (sub) { g.fillStyle = '#7a8f2a'; cabe(g, sub, W / 2, H * 0.74, W * 0.9, H * 0.24, 800); } };
+  for (const a of [0, Math.PI]) R.push({ x: -224, y: alturaChao(-224, 118) + 4.2, z: 117 + Math.cos(a) * 0.1, a, w: 5.6, h: 1.0, luz: 1, pinta: mad('Fazenda e Haras Coral') }); for (const z of [30, 86]) for (const s of [1, -1]) R.push({ x: -157 + s * 0.12, y: alturaChao(-157, z) + 6.35, z, a: (s * Math.PI) / 2, w: 11.4, h: 1.5, luz: 1, pinta: s > 0 ? mad('Área rural', 'Fazenda, plantações e haras') : mad('Centro da vila', 'Boa viagem!') });
+  R.push({ x: -178, y: alturaChao(-178, 38) + 2.35, z: 38.6 - 1.55, a: Math.PI, w: 3, h: 0.5, luz: 1, pinta: mad('Direto da roça') }); for (const q of tabuletas) { const y = alturaChao(q.x, q.z), pe = new THREE.Mesh(new THREE.BoxGeometry(0.09, 1.1, 0.09), haste2()); pe.position.set(q.x, y + 0.5, q.z - 0.06); cena.add(pe); for (const a of [0, Math.PI]) R.push({ x: q.x, y: y + 1.15, z: q.z + Math.cos(a) * 0.012, a, w: 1.5, h: 0.5, ppm: 110, pinta: mad(q.nome) }); }
+  quadros(cena, R);
 }
+let mad2 = null; const haste2 = () => (mad2 ||= new THREE.MeshLambertMaterial({ color: 0x6b4a2f }));
 /** Centro do prédio que tem a porta em l. */
 export function predio(l) { const m = modelo(l.n), frente = (m.mn[2] + m.tam[2]) * U * 1.4, s = Math.cos(l.a) >= 0 ? 1 : -1; return { x: l.x, z: l.z - s * (0.5 + frente), y: alturaChao(l.x, l.z) + 0.02 }; }
 /** Troca de cores do personagem de camisa azul conforme a roupa escolhida. */

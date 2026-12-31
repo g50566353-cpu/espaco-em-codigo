@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { geometria, modelo, MAT, U, noite, prepara } from 'jogo/modelos.js';
 import { suave, limitar, mistura, semente } from 'jogo/base.js';
 import * as mapa from 'jogo/mapa.js';
-import { postes, hortas, fios, letreiros } from 'jogo/povoa.js';
+import { postes, hortas, fios, letreiros, canteiros, caminhos, moinhos } from 'jogo/povoa.js';
 import { cabe, escrita, arredonda } from 'jogo/comercio.js';
 const { SOLO, GUIA, XS, ZS, MEIA, MEIO, UTIL, VAGA, BAIA, VAGAS_LADO, PASSEIO, LADO, CALCADA_FORA, LAGO, PISTA, PONTE, PIERES, HELIPONTO, LIM, PASSO, NX, NZ, ALT, NOS, ARESTAS, ACOST, dentro } = mapa;
 
@@ -21,7 +21,7 @@ bloco(x0, x1, z0, z1, y, fundo, cor, lado = cor, ladoX = lado, ladoZ = lado) { t
   geo() { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(this.u, 2)); g.setIndex(this.i); g.computeBoundingSphere(); return g; }
 }
 const C = (h) => new THREE.Color(h), LAMB = (op) => new THREE.MeshLambertMaterial({ vertexColors: true, ...op });
-const COR = { areia: C(0xf3dca2), molhada: C(0xd9bd83), grama: C(0x86c957), grama2: C(0x6fb84a), pasto: C(0xa5d264), rocha: C(0x8d95a5), neve: C(0xf4f7fb), terra: C(0xb98a57), savana: C(0xe0c873), mata: C(0x4f9d43), calcada: C(0xd8dde4), guia: C(0xb4bcc8), asfalto: C(0x4a5468), madeira: C(0xc98f4f), madeira2: C(0x9c6a35), fundo: C(0xd7c48f) };
+const COR = { areia: C(0xf3dca2), molhada: C(0xd9bd83), grama: C(0x86c957), grama2: C(0x6fb84a), pasto: C(0xa5d264), rocha: C(0x8d95a5), neve: C(0xf4f7fb), terra: C(0xb98a57), savana: C(0xe0c873), mata: C(0x4f9d43), calcada: C(0xd8dde4), guia: C(0xb4bcc8), asfalto: C(0x4a5468), madeira: C(0xc98f4f), madeira2: C(0x9c6a35), fundo: C(0xd7c48f), roca: C(0x9a6a42), batida: C(0xd9b98a) };
 /** Cor do chão de cada bioma. */
 export const COR_BIOMA = { savana: C(0xe3c667), gelo: C(0xf1f7fd), pinheiros: C(0x5c9a48), selva: C(0x37963f), bambu: C(0x93cf56), deserto: C(0xdb8a50), pantano: C(0x74ad50) };
 const corDaqui = (x, z) => { const c = COR.grama2.clone(), b = mapa.bioma(x, z); return b ? c.lerp(COR_BIOMA[b.b.id], b.w) : c; };
@@ -31,8 +31,8 @@ function chao(cena) {
   const nor = new Float32Array(NX * NZ * 3);
   for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) {
     const k = j * NX + i, x = LIM.x0 + i * PASSO, z = LIM.z0 + j * PASSO, y = ALT[k], d = dentro(x, z), nx = h(i - 1, j) - h(i + 1, j), nz = h(i, j - 1) - h(i, j + 1), l = Math.hypot(nx, 2 * PASSO, nz), incl = 1 - (2 * PASSO) / l; nor[k * 3] = nx / l; nor[k * 3 + 1] = (2 * PASSO) / l; nor[k * 3 + 2] = nz / l;
-    c.copy(COR.grama).lerp(COR.grama2, limitar(0.5 + ruido(x, z) * 0.8, 0, 1)); if (z < -40 && x < 160) c.lerp(COR.mata, 0.35 * suave(-40, -120, z)); if (x < -150 && z > -75 && z < 120) c.lerp(COR.pasto, 0.6);
-    if (x > 178 && x < 272 && z > -134 && z < 6) c.lerp(COR.pasto, 0.7); const bio = mapa.bioma(x, z), frio = bio?.b.id === 'gelo' ? bio.w : 0; if (bio) c.lerp(COR_BIOMA[bio.b.id], bio.w * (0.9 + 0.1 * ruido(x * 1.4, z * 1.4))); if (hortas.some((q) => x > q.x0 - 2 && x < q.x1 + 2 && z > q.z0 - 2 && z < q.z1 + 2)) c.lerp(COR.terra, 0.75);
+    c.copy(COR.grama).lerp(COR.grama2, limitar(0.5 + ruido(x, z) * 0.8, 0, 1)); if (z < -40 && x < 160) c.lerp(COR.mata, 0.35 * suave(-40, -120, z)); if (x < -150 && x > -330 && z > -75 && z < 246) c.lerp(COR.pasto, 0.6);
+     const bio = mapa.bioma(x, z), frio = bio?.b.id === 'gelo' ? bio.w : 0; if (bio) c.lerp(COR_BIOMA[bio.b.id], bio.w * (0.9 + 0.1 * ruido(x * 1.4, z * 1.4))); if (hortas.some((q) => x > q.x0 - 2 && x < q.x1 + 2 && z > q.z0 - 2 && z < q.z1 + 2)) c.lerp(COR.terra, 0.75);
     if (y > 9) c.lerp(COR.rocha, suave(14, 23, y + ruido(x * 2, z * 2) * 3) * (1 - frio)); c.lerp(COR.rocha, suave(0.12, 0.26, incl) * (1 - frio * 0.55)); if (y > 26) c.lerp(COR.neve, suave(27, 31, y));
     if (d < 50) c.lerp(COR.areia, 1 - suave(30, 46, d + ruido(x * 1.7, z * 1.7) * 5)); if (d < 6) c.lerp(COR.molhada, 1 - suave(-1, 5, d)); if (d < -4) c.lerp(COR.fundo, 1 - suave(-20, -4, d)); for (const q of mapa.LAGOS) { const lg = Math.hypot((x - q.x) / q.rx, (z - q.z) / q.rz); if (lg < 1.45) c.lerp(COR.areia, 1 - suave(1.15, 1.45, lg)); } if (frio && d > -6) c.lerp(COR.neve, frio * 0.85);
     const b = 1 + (r() - 0.5) * 0.05; cor[k * 3] = c.r * b; cor[k * 3 + 1] = c.g * b; cor[k * 3 + 2] = c.b * b;
@@ -77,6 +77,7 @@ function ruas(cena) {
   const o = CALCADA_FORA, a0 = MEIA + o, corre = (de, ate, vaos, fn) => { let p = de; for (const [v, w] of vaos.sort((a, b) => a[0] - b[0])) { fn(p, v); p = w; } fn(p, ate); }, sai = (ex, ez) => mapa.SAIDAS.filter((q) => q.ex === ex && q.ez === ez).map((q) => { const c = ex ? q.z : q.x; return [c - (q.antes ? PASSEIO : MEIA), c + (q.depois ? PASSEIO : MEIA)]; });
   for (const s of [1, -1]) { const X = s > 0 ? XS.at(-1) : XS[0], Z = s > 0 ? ZS.at(-1) : ZS[0], v = (c) => (s > 0 ? [c + MEIA, c + a0] : [c - a0, c - MEIA]); corre(ZS[0] - a0, ZS.at(-1) + a0, sai(s, 0), (p, q) => Q.bloco(...v(X), p, q, y, S - 1, COR.calcada, COR.guia, COR.guia, COR.calcada)); corre(XS[0] - MEIA, XS.at(-1) + MEIA, sai(0, s), (p, q) => Q.bloco(p, q, ...v(Z), y, S - 1, COR.calcada, COR.guia, COR.calcada, COR.guia)); }
   for (const s of [1, -1]) { const z = PONTE.z + s * (MEIA + 0.55); Q.bloco(PONTE.x0, PONTE.x1, z - 0.55, z + 0.55, PONTE.y + GUIA, PONTE.y - 0.1, COR.calcada, COR.guia); }
+  for (const p of canteiros) Q.bloco(p.x0, p.x1, p.z0, p.z1, S + 0.07, S - 0.4, COR.roca, COR.terra); for (const p of caminhos) Q.bloco(p.x0, p.x1, p.z0, p.z1, S + 0.06, S - 0.4, COR.batida, COR.terra);
   for (const p of mapa.PISOS) Q.bloco(p.x0, p.x1, p.z0, p.z1, p.y, p.y - 0.7, C(p.cor), COR.guia);
   // Pedestal da estrela na praça, píer, pista do aeroporto e heliponto.
   const cx = mapa.praca.x, cz = mapa.praca.z; for (const [R, h0, h1, k] of [[4.6, 0, 0.45, 0xffffff], [3.4, 0.45, 0.9, 0x4fc4cf], [1.1, 0.9, 3.1, 0xffffff]]) for (let s = 0; s < 20; s++) { const p = (q, h) => [cx + Math.sin((q / 20) * 6.2832) * R, y + h, cz + Math.cos((q / 20) * 6.2832) * R]; Q.quad(p(s, h0), p(s + 1, h0), p(s + 1, h1), p(s, h1), C(k)); Q.quad([cx, y + h1, cz], p(s, h1), p(s + 0.5, h1), p(s + 1, h1), C(k)); } mapa.solido({ x: cx, z: cz, r: 4.6, y0: S, y1: y + 0.45 }); mapa.solido({ x: cx, z: cz, r: 3.4, y0: S, y1: y + 0.9 }); mapa.solido({ x: cx, z: cz, r: 1.1, y0: S, y1: y + 6 });
@@ -148,11 +149,11 @@ export class Ceu {
 }
 
 /** Cópias paradas: um InstancedMesh por modelo e nível, refeito quando a câmera anda. */
-const PERTO = { predio: [42, 120, 900], natureza: [20, 55, 330], rua: [22, 55, 210], objeto: [16, 40, 120], veiculo: [30, 80, 300] }, CURTO = { 69: 70, 70: 60, 71: 95, 72: 150, 73: 170, 172: 240, 164: 260, 165: 300, 63: 1200, 74: 1100, 67: 700, 50: 700, 51: 900, 79: 260, 300: 320, 302: 420, 303: 90, 307: 220, 310: 420, 311: 150, 312: 100, 313: 150, 314: 150, 317: 200, 318: 200, 319: 260, 322: 60, 324: 800, 325: 420 };
+const PERTO = { predio: [42, 120, 900], natureza: [20, 55, 330], rua: [22, 55, 210], objeto: [16, 40, 120], veiculo: [30, 80, 300] }, CURTO = { 69: 70, 70: 60, 71: 95, 72: 150, 73: 170, 172: 240, 164: 260, 165: 300, 63: 1200, 74: 1100, 67: 700, 50: 700, 51: 900, 79: 260, 300: 320, 302: 420, 303: 90, 307: 220, 310: 420, 311: 150, 312: 100, 313: 150, 314: 150, 317: 200, 318: 200, 319: 260, 322: 60, 324: 800, 325: 420, 340: 170, 341: 170, 342: 150, 343: 130, 344: 130, 345: 100, 346: 90, 347: 90, 350: 170, 366: 100, 348: 240, 349: 240, 351: 160, 356: 110, 361: 170, 363: 90, 364: 120, 333: 420, 336: 170, 335: 170, 337: 260 };
 export class Parados {
   constructor(cena, lista, qualidade = 1) {
     this.q = qualidade; this.sombra = 80; this.fino = 1; this.tipos = []; const por = new Map(); for (const s of lista) (por.get(s.n) || por.set(s.n, []).get(s.n)).push(s); const M = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
-    for (const [n, l] of por) { const m = modelo(n), d = PERTO[m.cls], t = { n, max: CURTO[n] || d[2], d, itens: l.map((s) => ({ x: s.x, y: s.y, z: s.z, a: s.a, e: s.e, q: new THREE.Quaternion().setFromAxisAngle(up, s.a), r: Math.max(...m.tam) * U * s.e * 0.6, k: 2 })), malhas: [0, 1, 2].map((k) => { const i = new THREE.InstancedMesh(geometria(n, k), MAT, l.length); i.count = 0; i.frustumCulled = false; i.castShadow = k < 2 || m.cls === 'predio'; i.receiveShadow = true; i.instanceMatrix.setUsage(THREE.DynamicDrawUsage); i.somb = 0; i.onBeforeShadow = () => { i.todos = i.count; i.count = i.somb; }; i.onAfterShadow = () => { i.count = i.todos; }; cena.add(i); return i; }) }; this.tipos.push(t); }
+    for (const [n, l] of por) { const m = modelo(n), d = n >= 340 && n < 351 || n === 366 ? [13, 36, 200] : PERTO[m.cls], t = { n, max: CURTO[n] || d[2], d, itens: l.map((s) => ({ x: s.x, y: s.y, z: s.z, a: s.a, e: s.e, q: new THREE.Quaternion().setFromAxisAngle(up, s.a), r: Math.max(...m.tam) * U * s.e * 0.6, k: 2 })), malhas: [0, 1, 2].map((k) => { const i = new THREE.InstancedMesh(geometria(n, k), MAT, l.length); i.count = 0; i.frustumCulled = false; i.castShadow = k < 2 || m.cls === 'predio'; i.receiveShadow = true; i.instanceMatrix.setUsage(THREE.DynamicDrawUsage); i.somb = 0; i.onBeforeShadow = () => { i.todos = i.count; i.count = i.somb; }; i.onAfterShadow = () => { i.count = i.todos; }; cena.add(i); return i; }) }; this.tipos.push(t); }
     this.uP = new THREE.Vector3(1e9, 0, 0); this.uD = new THREE.Vector3(); this.uF = new THREE.Vector3(); this.D = new THREE.Vector3(); this.M = M; this.qq = q; this.t = 9;
   }
   passo(cam, dt, ja = false) {
@@ -191,4 +192,9 @@ const MORA = { savana: 'Leão, elefante, girafa e zebra', gelo: 'Pinguins', pinh
 function entradas(cena) {
   const mats = {}; for (const q of letreiros) { const cor = '#' + COR_BIOMA[q.id].getHexString(); const m = (mats[q.id] ||= new THREE.MeshLambertMaterial({ map: escrita(768, 300, (g, W, H) => { g.fillStyle = '#6d4526'; g.fillRect(0, 0, W, H); g.fillStyle = '#fff8e8'; arredonda(g, 14, 14, W - 28, H - 28, 30); g.fill(); g.fillStyle = cor; arredonda(g, 26, 26, W - 52, 26, 13); g.fill(); g.fillStyle = '#4a2d14'; cabe(g, q.nome, W / 2, 128, W - 90, 104); g.fillStyle = '#7a5230'; cabe(g, MORA[q.id], W / 2, 220, W - 90, 46, 800); }) })), b = new THREE.Mesh(new THREE.PlaneGeometry(3.7, 1.45), m); b.position.set(q.x + Math.sin(q.a) * 0.085, q.y + 2.2, q.z + Math.cos(q.a) * 0.085); b.rotation.y = q.a; b.receiveShadow = true; cena.add(b); }
 }
-export function monta(cena) { chao(cena); ruas(cena); ponte(cena); entradas(cena); return { agua: new Agua(cena), postes: new Postes(cena), fios: new Fios(cena) }; }
+/** Pás dos moinhos, girando devagar com o vento. */
+class Moinhos {
+  constructor(cena) { this.l = moinhos.map((q) => { const o = new THREE.Mesh(geometria(354, 0), MAT); o.position.set(q.x, q.y, q.z); o.scale.setScalar(q.e); o.castShadow = true; o.rotation.order = 'YXZ'; o.rotation.y = q.a; cena.add(o); return o; }); }
+  passo(t, cam, far) { this.l.forEach((o, i) => { o.visible = Math.hypot(o.position.x - cam.position.x, o.position.z - cam.position.z) < Math.min(420, far); o.rotation.z = t * 0.55 + i; }); }
+}
+export function monta(cena) { chao(cena); ruas(cena); ponte(cena); entradas(cena); return { agua: new Agua(cena), postes: new Postes(cena), fios: new Fios(cena), moinhos: new Moinhos(cena) }; }

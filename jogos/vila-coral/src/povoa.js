@@ -2,12 +2,15 @@
 import { semente, limitar } from 'jogo/base.js';
 import { POSTE } from 'jogo/pecas.js';
 import { AUTO, LAR, QUARTEL, TOTEM, BASE, CERQUINHA, SETAS, MASTRO } from 'jogo/predios.js';
+import { PLANTAS, PAS } from 'jogo/rural.js';
 import { U, SOLO, GUIA, LADO, MEIA, MEIO, UTIL, VAGA, XS, ZS, LAGO, PISTA, PONTE, PIERES, HELIPONTO, NOS, estaticos, solido, rua, dentro, naCidade, terreno, alturaChao, noLago, mirante, patio, bioma, BIOMAS, LAGOS, fundura, linhas, estacoes, arestaDe, ACOST, PASSEIO, SAIDAS, ESQUINAS, ILHOTAS } from 'jogo/mapa.js';
 
 const r = semente(2027), CHAO = SOLO + GUIA;
 export const lugares = {};               // nome: { x, z, a, y } — porta ou ponto de encontro
 export const pegadas = [];               // retângulos ocupados: {x0,x1,z0,z1,n}
 export const cercados = [], bancos = [], estrelas = [], postes = [], hortas = [];
+/** Canteiros de terra e caminhos de chão batido da área rural (retângulos), moinhos com pás e placas da fazenda. */
+export const canteiros = [], caminhos = [], moinhos = [], tabuletas = [];
 /** Fios entre dois postes e placas de entrada dos biomas. */
 export const fios = [], letreiros = [];
 const E = { predio: 1.4 }, VERT = 0.25;
@@ -118,11 +121,38 @@ function fazenda(M) {
   // Pasto cercado, com porteira aberta para a estrada; os bichos ficam dentro.
   const cerca = (x0, z0, x1, z1, abre) => { cercados.push({ x0, z0, x1, z1 }); const w = 15.8 * U, nx = Math.round((x1 - x0) / w), nz = Math.round((z1 - z0) / w); for (let i = 0; i < nx; i++) { const x = x0 + ((i + 0.5) * (x1 - x0)) / nx; for (const z of [z0, z1]) if (!(abre && Math.hypot(x - abre[0], z - abre[1]) < 3.4)) ripa(x, z, 0, (x1 - x0) / nx / w); } for (let i = 0; i < nz; i++) { const z = z0 + ((i + 0.5) * (z1 - z0)) / nz; for (const x of [x0, x1]) if (!(abre && Math.hypot(x - abre[0], z - abre[1]) < 3.4)) ripa(x, z, Math.PI / 2, (z1 - z0) / nz / w); } };
   const ripa = (x, z, a, e) => { const y = terreno(x, z), l = (15.8 * U * e) / 2, C = Math.abs(Math.cos(a)) > 0.5; estaticos.push({ n: 172, x, y: y - 0.05, z, a, e }); solido({ x0: x - (C ? l : 0.1), x1: x + (C ? l : 0.1), z0: z - (C ? 0.1 : l), z1: z + (C ? 0.1 : l), y0: y - 1, y1: y + 1.15, n: 172 }); };
-  cerca(-290, -66, -204, -12, [-246, -12]); cerca(-268, 62, -222, 84, [-222, 74]);
-  cerca(184, -128, 266, 2, [236, 2]); lugares.reserva = { x: 236, z: 7, a: 0 }; cercados[2].reserva = true;   // haras: os cavalos soltos num cercado grande
-  poe(M, 52, 203, -10, 0, 1.4, { pegada: true }); { const m = M(52); lugares.haras = { x: 203, z: -10 + (m.mn[2] + m.tam[2]) * U * 1.4 + 0.5, a: 0, n: 52 }; } poe(M, 53, 252, -108, Math.PI, 1.2, { pegada: true }); for (const [x, z] of [[212, -9], [213.6, -10.4], [243, -99], [260, -98]]) poe(M, 318, x, z, r() * 3, 1, { solida: 0.75 });
-  hortas.push({ x0: -212, x1: -166, z0: 48, z1: 82 }); for (let i = 0; i < 9; i++) for (let j = 0; j < 7; j++) poe(M, j % 2 ? 72 : 69, -209 + i * 5, 51 + j * 4.6, r() * 6, j % 2 ? 0.55 : 0.8, { solida: null });
-  for (const [x, z, a] of [[-216, 38, 0.3], [-214.6, 40.4, 1.2], [-243, 28, 0], [-196, 30, 0.8]]) poe(M, 318, x, z, a, 1, { solida: 0.75 });
+  const S = SOLO, chao = { y: S }, planta = (x0, x1, z0, z1, tipo, passo, nome) => { hortas.push({ x0, x1, z0, z1 }); canteiros.push({ x0, x1, z0, z1 }); const n = Math.floor((x1 - x0) / 4), m = Math.floor((z1 - z0 - 1) / passo) + 1, dx = (x1 - x0 - n * 4) / 2; for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) poe(M, PLANTAS[Array.isArray(tipo) ? tipo[j % tipo.length] : tipo], x0 + dx + 2 + i * 4, z0 + (z1 - z0 - (m - 1) * passo) / 2 + j * passo, (i + j) % 2 ? Math.PI : 0, 1, { solida: null, y: alturaChao(x0 + dx + 2 + i * 4, z0 + j * passo) + 0.06 }); if (nome) tabuletas.push({ x: x0 + 1.2, z: z1 + 0.7, nome }); };
+  // A horta da missão continua no lugar: plantas baixas, por onde o trator passa.
+  hortas.push({ x0: -212, x1: -166, z0: 48, z1: 82 }); for (let j = 0; j < 12; j++) for (let i = 0; i < 11; i++) { const x = -209 + i * 4, z = 50.4 + j * 2.7; poe(M, PLANTAS[['cenoura', 'repolho', 'alface'][j % 3]], x, z, 0, 1, { solida: null, y: terreno(x, z) + 0.02 }); }
+
+  // Pastos ao norte da estrada: vacas de um lado, ovelhas do outro.
+  cerca(-290, -66, -204, -12, [-246, -12]); cerca(-198, -58, -164, -6, [-181, -6]);
+  // Chiqueiro e galinheiro, atrás da casa.
+  cerca(-268, 60, -222, 84, [-222, 72]);
+  // Haras: picadeiro grande ao lado do caminho, loja e baias logo abaixo.
+  cerca(-290, 118, -232, 157, [-232, 137]); { const m = M(52); poe(M, 52, -240, 168.4, 0, 1.4, { pegada: true, y: S }); lugares.haras = { x: -240, z: 168.4 + (m.mn[2] + m.tam[2]) * U * 1.4 + 0.5, a: 0, n: 52 }; } poe(M, 53, -268, 167.6, 0, 1.15, { pegada: true, y: S });
+  // Bichos pequenos: coelhos e patos.
+  cerca(-266, 218, -232, 236, [-232, 227]);
+
+  // Lavouras, duas fileiras de talhões a leste do caminho.
+  planta(-217, -190, 118, 143, 'milho', 1.7, 'Milho'); planta(-186, -159, 118, 143, 'girassol', 1.8, 'Girassol'); planta(-217, -190, 147, 171, 'trigo', 1.5, 'Trigo'); planta(-186, -159, 147, 171, 'tomate', 1.8, 'Tomate');
+  planta(-217, -190, 185, 207, 'abobora', 2.1, 'Abóbora'); planta(-217, -190, 212, 236, 'cana', 1.8, 'Cana'); planta(-186, -159, 212, 236, 'morango', 1.5, 'Morango');
+  // Estufa com alface e morango; o corredor do meio fica livre.
+  poe(M, 358, -172.5, 196, 0, 1, { pegada: true, y: S }); hortas.push({ x0: -177, x1: -168, z0: 187, z1: 205 }); for (const dx of [-2.9, -1.6, 1.6, 2.9]) for (let k = 0; k < 4; k++) poe(M, PLANTAS[Math.abs(dx) < 2 ? 'alface' : 'morango'], -172.5 + dx, 189.6 + k * 4.2, Math.PI / 2, 1, { solida: null, y: S + 0.02 });
+  // Pomar: laranjeiras e macieiras em linha.
+  hortas.push({ x0: -284, x1: -232, z0: 187, z1: 213 }); for (let i = 0; i < 9; i++) for (let j = 0; j < 5; j++) poe(M, i < 5 ? 348 : 349, -281 + i * 5.8, 189.4 + j * 5.4, (i * 7 + j * 3) % 6, 1.1, { solida: 0.2, y: S });
+  tabuletas.push({ x: -232.5, z: 187.4, nome: 'Pomar' }, { x: -178.4, z: 206, nome: 'Estufa' });
+
+  // Caminhos de terra batida que ligam tudo, do asfalto até o fim da lavoura.
+  caminhos.push({ x0: -226.6, x1: -221.4, z0: 113.4, z1: 176 }, { x0: -290, x1: -159, z0: 176, z1: 181.4 }, { x0: -226.6, x1: -221.4, z0: 181.4, z1: 238 });
+  poe(M, 359, -224, 117, Math.PI, 1, { pegada: true, y: S }); lugares.campo = { x: -224, z: 121, a: 0 }; for (const z of [30, 86]) { poe(M, 360, -157, z, Math.PI / 2, 1, { y: S }); }
+
+  // Benfeitorias em volta da casa e objetos espalhados.
+  poe(M, 352, -250.5, 45, 0, 1, { pegada: true }); poe(M, 353, -281, 48, 2.6, 1.15, { solida: 2.6, pegada: true }); poe(M, 353, -224, 245, Math.PI, 1.2, { solida: 2.8, pegada: true }); for (const [x, z, a, e, y] of [[-281, 48, 2.6, 1.15, alturaChao(-281, 48)], [-224, 245, Math.PI, 1.2, alturaChao(-224, 245)]]) moinhos.push({ x: x + Math.sin(a) * PAS[2] * e, z: z + Math.cos(a) * PAS[2] * e, y: y + PAS[1] * e, a, e });
+  poe(M, 355, -190, 41, 0, 1, { pegada: true }); poe(M, 362, -178, 38.6, Math.PI, 1, { pegada: true }); lugares.barracaDaRoca = { x: -178, z: 36, a: Math.PI }; poe(M, 363, -173, 38, 0.3, 1); poe(M, 357, -263, 65, 0, 1.15, { pegada: true });
+  for (const [x, z, a] of [[-203.5, 130, 0.3], [-172.5, 159, -0.4], [-203.5, 224, 0.5], [-189, 57, 0]]) poe(M, 351, x, z, a, 1.15, { solida: 0.25 });
+  for (const [x, z, a] of [[-250, -60, 0], [-272, -20, 0], [-181, -52, 0], [-240, 80, 0], [-262, 122, 0], [-250, 232, 0]]) poe(M, 356, x, z, a, 1); for (const [x, z] of [[-226, -58], [-262, -58], [-190, -20], [-280, 124], [-246, 152], [-240, 222]]) poe(M, 364, x, z, 0.2, 1);
+  for (const [x, z, a] of [[-229.6, 160, 0.2], [-187.8, 183.4, 1.4]]) poe(M, 361, x, z, a, 1); for (const [x, z, a] of [[-216, 38, 0.3], [-214.6, 40.4, 1.2], [-243, 28, 0], [-196, 30, 0.8], [-256, 174, 0.2], [-254.4, 172.6, 1.1], [-249, 184.6, 0], [-219.4, 182.6, 0.5], [-160.4, 145, 0.9], [-230, 116.6, 0.2]]) poe(M, 318, x, z, a, 1, { solida: 0.75 });
 }
 function morroEAeroporto(M) {
   const g = NOS[mirante]; lugares.mirante = { x: g.x - 4, z: g.z, a: Math.PI }; poe(M, 51, -52, -262, 0, 1.6, { solida: 1.6 }); poe(M, 50, -40, -246, 0.6, 1.5, { solida: 1.7, pegada: true });
@@ -139,7 +169,7 @@ function mata(M) {
   for (const s of estaticos) { const k = ch(s.x, s.z); (usados.get(k) || usados.set(k, []).get(k)).push([s.x, s.z, 1.5]); }
   const ESC = { 59: [1.8, 2.7, 0.3, 1.8], 60: [1.9, 3, 0.3, 1.6], 61: [1.7, 2.4, 0.3, 2], 62: [1.7, 2.4, 0.3, 2], 72: [1, 1.7, null, 1], 73: [0.8, 2.1, 'pedra', 1.4], 69: [0.9, 1.4, null, 0.8], 70: [0.8, 1.2, null, 0.4], 71: [1, 1.5, null, 1] };
   for (const g of REG) for (let k = 0; k < g.n; k++) {
-    const x = r.entre(g.x0, g.x1), z = r.entre(g.z0, g.z1), n = r.um(g.l), [e0, e1, s, raio] = ESC[n], q = rua(x, z), i = dentro(x, z); if (i < (n === 61 || n === 62 ? 13 : 32) || (q && q.d < 11) || naCidade(x, z, 8) || noLago(x, z) || bioma(x, z)?.w > 0.35 || !cabe(x, z, 2.5) || hortas.some((h) => x > h.x0 - 3 && x < h.x1 + 3 && z > h.z0 - 3 && z < h.z1 + 3)) continue;
+    const x = r.entre(g.x0, g.x1), z = r.entre(g.z0, g.z1), n = r.um(g.l), [e0, e1, s, raio] = ESC[n], q = rua(x, z), i = dentro(x, z); if (i < (n === 61 || n === 62 ? 13 : 32) || (q && q.d < 11) || naCidade(x, z, 8) || noLago(x, z) || bioma(x, z)?.w > 0.35 || !cabe(x, z, 2.5) || hortas.some((h) => x > h.x0 - 3 && x < h.x1 + 3 && z > h.z0 - 3 && z < h.z1 + 3) || caminhos.some((h) => x > h.x0 - 3 && x < h.x1 + 3 && z > h.z0 - 3 && z < h.z1 + 6)) continue;
     const c = cercados.find((c) => x > c.x0 - 2 && x < c.x1 + 2 && z > c.z0 - 2 && z < c.z1 + 2); if (c && (!c.reserva || r() < 0.65 || x < c.x0 + 5 || x > c.x1 - 5 || z < c.z0 + 5 || z > c.z1 - 5)) continue; if (vizinho(x, z, raio)) continue;
     const decl = Math.max(Math.abs(terreno(x + 2, z) - terreno(x - 2, z)), Math.abs(terreno(x, z + 2) - terreno(x, z - 2))) / 4; if (decl > 0.75) continue; const e = r.entre(e0, e1), y = Math.min(terreno(x, z), terreno(x + 0.5, z), terreno(x - 0.5, z), terreno(x, z + 0.5), terreno(x, z - 0.5)) - 0.03;
     poe(M, n, x, z, r() * 6.28, e, { y, solida: s === 'pedra' ? 0.62 * e : s }); const kk = ch(x, z); (usados.get(kk) || usados.set(kk, []).get(kk)).push([x, z, raio]);

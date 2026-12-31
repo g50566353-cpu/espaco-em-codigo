@@ -434,3 +434,5 @@
 2026-12-31 21:32 [espaco-em-codigo] checkpoint: none logged. Published the game to gh-pages; testes/barcos.cjs stopped on the published folder because the save seeding opens estilo.css, absent there (project test helper, not a skill); no user corrections.
 2026-12-31 22:00 loaded task-observer — 5 open observations
 2026-12-31 22:00 [vila-coral] session-start scan: files=56 parsed=56 principles=0
+2026-12-31 22:19 loaded task-observer — 5 open observations
+2026-12-31 22:19 [vila-coral] session-start scan: files=56 parsed=56 principles=0

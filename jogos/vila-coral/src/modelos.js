@@ -40,6 +40,10 @@ export function prepara(mat, extra) {
 export const MAT = prepara(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0 }));
 
 const geos = new Map();
+/** Folha chata dos dois lados: nasce em (0,0,0), alarga no meio e cai na ponta. p.comp, p.larg, p.sobe e p.cai em metros; p.gira é para onde ela aponta. */
+function folha(p) {
+  const S = Math.sin(p.gira), C = Math.cos(p.gira), L = p.larg / 2, em = (f, y, l) => [S * f + C * l, y, C * f - S * l], B = em(0, 0, 0), D = em(p.comp * 0.5, p.sobe, L), E = em(p.comp * 0.5, p.sobe, -L), T = em(p.comp, p.sobe - p.cai, 0), pos = [B, D, E, E, D, T, B, E, D, D, E, T].flat(), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); return g;
+}
 /**
  * Casco por seções: p.sec é uma lista de [z, [[x, y], ...]], da popa à proa, com meia seção da quilha até a borda. O outro lado é o espelho.
  * p.fecha tampa a popa; p.por muda a cor por faixa de altura não é preciso: cada faixa do casco é uma peça própria.
@@ -55,8 +59,8 @@ function casco(p) {
 export function junta(partes, nivel = 0) {
   const P = [], N = [], C = [], I = [], J = [], O = [], o = new THREE.Object3D(), v = new THREE.Vector3(), nm = new THREE.Matrix3(), c = new THREE.Color();
   for (const p of partes) {
-    if (p.fino && nivel) continue; const k = [1, 0.7, 0.5][nivel], s = Math.max(4, Math.round((p.seg || 12) * k)); let g;
-    if (p.f === 'caixa') g = new THREE.BoxGeometry(p.w, p.h, p.d); else if (p.f === 'cil') g = new THREE.CylinderGeometry(p.r1, p.r0, p.h, s, 1, false, p.ini || 0, p.arco || Math.PI * 2); else if (p.f === 'anel') g = new THREE.TorusGeometry(p.r0, p.r1, nivel ? 4 : 6, s, p.arco || Math.PI * 2); else if (p.f === 'ext') { g = new THREE.ExtrudeGeometry(new THREE.Shape(p.pts.map((q) => new THREE.Vector2(...q))), { depth: p.d, bevelEnabled: false, steps: 1 }); g.translate(0, 0, -p.d / 2); } else if (p.f === 'torno') g = new THREE.LatheGeometry(p.pts.map((q) => new THREE.Vector2(...q)), Math.max(6, Math.round((p.seg || 16) * k))); else if (p.f === 'casco') g = casco(p, nivel); else { g = p.f === 'pedra' ? new THREE.IcosahedronGeometry(0.5, 0) : new THREE.SphereGeometry(0.5, Math.max(6, s), Math.max(4, Math.round(s * 0.65))); g.scale(p.w, p.h, p.d); }
+    if (p.fino && nivel >= p.fino) continue; const k = [1, 0.7, 0.5][nivel], s = Math.max(4, Math.round((p.seg || 12) * k)); let g;
+    if (p.f === 'caixa') g = new THREE.BoxGeometry(p.w, p.h, p.d); else if (p.f === 'cil') g = new THREE.CylinderGeometry(p.r1, p.r0, p.h, p.seg < 4 ? 3 : s, 1, !!p.oco, p.ini || 0, p.arco || Math.PI * 2); else if (p.f === 'folha') g = folha(p); else if (p.f === 'anel') g = new THREE.TorusGeometry(p.r0, p.r1, nivel ? 4 : 6, s, p.arco || Math.PI * 2); else if (p.f === 'ext') { g = new THREE.ExtrudeGeometry(new THREE.Shape(p.pts.map((q) => new THREE.Vector2(...q))), { depth: p.d, bevelEnabled: false, steps: 1 }); g.translate(0, 0, -p.d / 2); } else if (p.f === 'torno') g = new THREE.LatheGeometry(p.pts.map((q) => new THREE.Vector2(...q)), Math.max(6, Math.round((p.seg || 16) * k))); else if (p.f === 'casco') g = casco(p, nivel); else { g = p.f === 'pedra' ? new THREE.IcosahedronGeometry(0.5, 0) : new THREE.SphereGeometry(0.5, Math.max(p.seg < 7 ? 4 + (nivel < 2) : 6, s), Math.max(p.seg < 7 ? 3 : 4, Math.round(s * 0.65))); g.scale(p.w, p.h, p.d); }
     o.position.set(p.x, p.y, p.z); o.rotation.set(p.rx || 0, p.ry || 0, p.rz || 0); o.updateMatrix(); nm.getNormalMatrix(o.matrix); c.set(p.c); const a = g.attributes, b = P.length / 3;
     for (let i = 0; i < a.position.count; i++) { v.fromBufferAttribute(a.position, i).applyMatrix4(o.matrix); P.push(v.x, v.y, v.z); v.fromBufferAttribute(a.normal, i).applyMatrix3(nm).normalize(); N.push(v.x, v.y, v.z); C.push(c.r, c.g, c.b, p.brilha ? 2 : p.liso ?? 0.85); J.push(p.jan ? 1 : 0); O.push(p.o || 0); }
     if (g.index) for (const i of g.index.array) I.push(b + i); else for (let i = 0; i < a.position.count; i++) I.push(b + i); g.dispose();
