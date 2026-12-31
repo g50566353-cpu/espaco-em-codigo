@@ -424,3 +424,4 @@
 2026-12-31 17:02 [espaco-em-codigo] Christian New Year short (origem_ano_novo_cristao): logged 0054 (rest pose cached per render chunk); use evidence added to 0048, 0052, 0053; no user corrections in this stretch; incident: session start protocol ran after the first tool calls following a compaction (same as 0026, recorded in session-starts.log)
 2026-12-31 18:53 loaded video-espaco — 26 open observations
 2026-12-31 18:53 [espaco-em-codigo] session-start scan: files=54 parsed=54 principles=0
+2026-12-31 19:15 [espaco-em-codigo] Christian New Year short, slower version: logged 0055 (speech rate never measured), from the user correction that the video was too fast; incident: a timing script failed an assertion and the draft ran on the previous timings, caught by reading the output and redone, not logged because chaining with && already covers it
