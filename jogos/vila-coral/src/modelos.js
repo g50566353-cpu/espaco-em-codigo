@@ -1,6 +1,7 @@
 // Modelos 3D da Vila Coral: abre o pacote, monta as geometrias sob demanda e cria cópias paradas ou animadas.
 import * as THREE from 'three';
-import { inflateSync, unzlibSync } from 'fflate';
+import { unzlibSync } from 'fflate';
+import { EXTRAS } from 'jogo/pecas.js';
 
 /** Metros por unidade dos modelos: a pessoa de 6,5 unidades fica com 1,75 m. */
 export const U = 0.27;
@@ -18,7 +19,7 @@ export async function carrega(progresso = () => {}) {
     z = new Uint8Array(n); let o = 0; for (const p of partes) { z.set(p, o); o += p.length; }
   }
   const a = unzlibSync(z), dv = new DataView(a.buffer, a.byteOffset), nj = dv.getUint32(0, true), cab = JSON.parse(new TextDecoder().decode(a.subarray(4, 4 + nj)));
-  const ini = 4 + nj + ((4 - (nj % 4)) % 4); bin = a.slice(ini).buffer; M = new Map(cab.map((m) => [m.n, m]));
+  const ini = 4 + nj + ((4 - (nj % 4)) % 4); bin = a.slice(ini).buffer; M = new Map(cab.map((m) => [m.n, m])); for (const [n, m] of EXTRAS) M.set(n, m);
 }
 const abre = ([o, n], C, passo) => { const s = new C(bin.slice(o, o + n * C.BYTES_PER_ELEMENT)); if (passo) for (let i = passo; i < n; i++) s[i] += s[i - passo]; return s; };
 export const modelo = (n) => M.get(n);
@@ -39,10 +40,23 @@ export function prepara(mat, extra) {
 export const MAT = prepara(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0 }));
 
 const geos = new Map();
+/** Formas simples viram uma geometria só, com os mesmos atributos dos modelos do pacote. No nível de longe as peças finas somem e as curvas têm menos lados. */
+export function junta(partes, nivel = 0) {
+  const P = [], N = [], C = [], I = [], o = new THREE.Object3D(), v = new THREE.Vector3(), nm = new THREE.Matrix3(), c = new THREE.Color();
+  for (const p of partes) {
+    if (p.fino && nivel) continue; const k = [1, 0.7, 0.5][nivel], s = Math.max(4, Math.round((p.seg || 12) * k)); let g;
+    if (p.f === 'caixa') g = new THREE.BoxGeometry(p.w, p.h, p.d); else if (p.f === 'cil') g = new THREE.CylinderGeometry(p.r1, p.r0, p.h, s, 1, false, p.ini || 0, p.arco || Math.PI * 2); else if (p.f === 'anel') g = new THREE.TorusGeometry(p.r0, p.r1, nivel ? 4 : 6, s); else { g = p.f === 'pedra' ? new THREE.IcosahedronGeometry(0.5, 0) : new THREE.SphereGeometry(0.5, Math.max(6, s), Math.max(4, Math.round(s * 0.65))); g.scale(p.w, p.h, p.d); }
+    o.position.set(p.x, p.y, p.z); o.rotation.set(p.rx || 0, p.ry || 0, p.rz || 0); o.updateMatrix(); nm.getNormalMatrix(o.matrix); c.set(p.c); const a = g.attributes, b = P.length / 3;
+    for (let i = 0; i < a.position.count; i++) { v.fromBufferAttribute(a.position, i).applyMatrix4(o.matrix); P.push(v.x, v.y, v.z); v.fromBufferAttribute(a.normal, i).applyMatrix3(nm).normalize(); N.push(v.x, v.y, v.z); C.push(c.r, c.g, c.b, p.brilha ? 2 : p.liso ?? 0.85); }
+    if (g.index) for (const i of g.index.array) I.push(b + i); else for (let i = 0; i < a.position.count; i++) I.push(b + i); g.dispose();
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 4)); g.setAttribute('janela', new THREE.Float32BufferAttribute(new Float32Array(P.length / 3), 1)); g.setIndex(I); g.computeBoundingSphere(); g.computeBoundingBox(); return g;
+}
 /** Geometria em metros, já na escala pedida. troca: { nomeDaCor: [r,g,b] } pinta uma variação (carros de outra cor). */
 export function geometria(n, nivel = 0, troca = null) {
   const ch = n + '/' + nivel + (troca ? JSON.stringify(troca) : ''); let g = geos.get(ch); if (g) return g;
   const m = M.get(n); if (!m) throw new Error('modelo ' + n + ' não está no pacote');
+  if (m.extra) { g = junta(m.partes, nivel); geos.set(ch, g); return g; }
   const l = m.niveis[nivel], q = abre(l.pos, TIPOS.pos, 3), nv = q.length / 3, pos = new Float32Array(q.length), mat = abre(l.mat, TIPOS.mat), cor = new Float32Array(nv * 4), jan = new Float32Array(nv), pele = !!l.jo;
   for (let i = 0; i < q.length; i++) pos[i] = m.mn[i % 3] + (q[i] / 65535) * m.tam[i % 3];
   if (!pele) for (let i = 0; i < pos.length; i++) pos[i] *= U;

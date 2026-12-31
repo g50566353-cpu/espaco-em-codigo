@@ -4,7 +4,7 @@ import { animado, clipesDe, modelo, U } from 'jogo/modelos.js';
 import { Pessoa, nomeDe } from 'jogo/gente.js';
 import { CORES, distVeiculo } from 'jogo/frota.js';
 import { aoLado } from 'jogo/jogador.js';
-import { NOS, ARESTAS, XS, ZS, FAIXA_PE, PASSEIO, SOLO, GUIA, LAGO, alturaChao, empurrar, fundura, nivelAgua, raio, rua, dentro } from 'jogo/mapa.js';
+import { NOS, ARESTAS, XS, ZS, FAIXA_PE, PASSEIO, MEIA, SOLO, GUIA, LAGO, alturaChao, empurrar, fundura, nivelAgua, raio, rua, dentro } from 'jogo/mapa.js';
 import { acaso, amortece, difAng, dist, limitar, sorteia } from 'jogo/base.js';
 
 const entre = new Map(); ARESTAS.forEach((e) => { entre.set(e.a + ',' + e.b, e); entre.set(e.b + ',' + e.a, e); });
@@ -64,7 +64,7 @@ const V = new THREE.Vector3(), mistura2 = (a, b, t) => a + (b - a) * t;
 
 /* ---------- gente ---------- */
 const BEIRA = FAIXA_PE, canto = (i, j, k) => ({ x: k === 0 || k === 3 ? XS[i] + BEIRA : XS[i + 1] - BEIRA, z: k < 2 ? ZS[j] + BEIRA : ZS[j + 1] - BEIRA });
-const FALAS = ['Bom dia! Já subiu até o mirante? A vista é linda.', 'Aperte M para abrir o mapa. Tem missão espalhada pela ilha toda.', 'Dizem que uma baleia mora do lado do mar aberto.', 'Se cair na água, é só nadar até a praia.', 'O avião fica na outra ilha, depois da ponte vermelha.', 'Já achou alguma estrela dourada? São quarenta!', 'As capivaras adoram o lago perto da cachoeira.', 'Pode pegar um carro emprestado. Aqui todo mundo se conhece.', 'À noite a praça fica toda iluminada.', 'Na reserva tem girafa, leão e elefante. Entre pelo portão do sul.', 'Quer trocar de personagem? Abra a mochila com a tecla C.', 'Faz carinho nos bichos! Eles gostam.', 'Os pinguins ficam na praia do norte, atrás do morro.', 'O píer é o melhor lugar para ver o pôr do sol.'];
+const FALAS = ['Bom dia! Já subiu até o mirante? A vista é linda.', 'Aperte M para abrir o mapa. Tem missão espalhada pela ilha toda.', 'Dizem que uma baleia mora do lado do mar aberto.', 'Se cair na água, é só nadar até a praia.', 'O avião fica na outra ilha, depois da ponte vermelha.', 'Já achou alguma estrela dourada? São sessenta!', 'As capivaras adoram o lago perto da cachoeira.', 'Pode pegar um carro emprestado. Aqui todo mundo se conhece.', 'À noite a praça fica toda iluminada.', 'Na savana tem girafa, leão e elefante. É só seguir a estrada depois do haras.', 'Leva um casaco! Lá no norte tudo é neve, e os pinguins adoram.', 'Os pandas moram no bambuzal, do outro lado da fazenda.', 'Tem um templo escondido na selva. Dá para subir até o alto!', 'Quer trocar de personagem? Abra a mochila com a tecla C.', 'Faz carinho nos bichos! Eles gostam.', 'Quer comprar uma casa? Fale com a Bia, na Imobiliária Lar Coral.', 'Os carros mais bonitos estão na Auto Coral. Dá para olhar um por um.', 'O píer é o melhor lugar para ver o pôr do sol.'];
 export class Gente {
   constructor(m, total) { this.m = m; this.lista = []; this.total = total; this.sorte = [3, 4, 5, 8, 9, 10, 11, 12, 13, 18, 19, 20, 21, 22, 23, 24, 25, 30, 31, 7]; this.t = 0; }
   livre(n) { return !this.lista.some((o) => o.p.n === n) && this.m.jogador.p.n !== n && !this.m.fixos?.lista.some((o) => o.p.n === n); }
@@ -74,7 +74,7 @@ export class Gente {
   desce(c, quem, n) {
     const C = Math.cos(c.a), S = Math.sin(c.a), lado = (quem.x - c.x) * C - (quem.z - c.z) * S >= 0 ? 0 : 1, v = aoLado(c, (i, q, y) => (i === lado ? 3 : i > 1 ? 1.5 : 0) + (dist(q.x - quem.x, q.z - quem.z) < 0.9 ? 6 : 0) + (this.m.frota.lista.some((o) => o !== c && Math.abs(o.y - y) < 2 && distVeiculo(o, q.x, q.z) < 0.4) ? 6 : 0) + (this.lista.some((o) => dist(o.x - q.x, o.z - q.z) < 0.7) ? 3 : 0));
     const l = this.sorte.filter((k) => this.livre(k)), p = new Pessoa(this.m.cena, n || sorteia(l.length ? l : this.sorte), v.x, v.y, v.z, c.a), r = rua(v.x, v.z), o = { p, i: 0, j: 0, q: 0, v: acaso(1.4, 1.8), para: 0, foge: 0, preso: 0, raio: 0.32, fala: 2.2, desceu: true, get x() { return p.x; }, get z() { return p.z; }, get y() { return p.y; } };
-    if (r) { const A = NOS[r.e.a], B = NOS[r.e.b], ux = (B.x - A.x) / r.e.L, uz = (B.z - A.z) / r.e.L, t = (v.x - A.x) * ux + (v.z - A.z) * uz, s = -(v.x - A.x) * uz + (v.z - A.z) * ux >= 0 ? 1 : -1, cid = A.cidade && B.cidade, k = s * (cid ? BEIRA : (4 + PASSEIO) / 2); o.rumo = { x: A.x + ux * t - uz * k, z: A.z + uz * t + ux * k }; o.fica = !cid; }
+    if (r) { const A = NOS[r.e.a], B = NOS[r.e.b], ux = (B.x - A.x) / r.e.L, uz = (B.z - A.z) / r.e.L, t = (v.x - A.x) * ux + (v.z - A.z) * uz, s = -(v.x - A.x) * uz + (v.z - A.z) * ux >= 0 ? 1 : -1, cid = A.cidade && B.cidade, k = s * (cid ? BEIRA : (MEIA + PASSEIO) / 2); o.rumo = { x: A.x + ux * t - uz * k, z: A.z + uz * t + ux * k }; o.fica = !cid; }
     let m = 1e9; const R = o.rumo || p; for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) for (let q = 0; q < 4; q++) { const k = canto(i, j, q), d = dist(k.x - R.x, k.z - R.z); if (d < m) { m = d; Object.assign(o, { i, j, q }); } }
     p.a = Math.atan2(quem.x - p.x, quem.z - p.z); p.acena(1.8); this.lista.push(o); return o;
   }
@@ -101,11 +101,24 @@ export class Gente {
 /* ---------- bichos ---------- */
 const casa = (n, qtd, x, z, r, op = {}) => ({ n, qtd, x, z, r, ...op });
 const LARES = [
-  casa(193, 3, -262, -38, 20), casa(195, 4, -232, -40, 20), casa(192, 1, -276, -28, 12), casa(194, 3, -246, 73, 11), casa(200, 4, -238, 73, 10), casa(200, 2, -226, 30, 8),
-  casa(186, 2, 206, -98, 18), casa(187, 1, 246, -108, 14), casa(188, 1, 250, -84, 14), casa(191, 2, 228, -54, 22), casa(196, 3, 208, -30, 18), casa(190, 2, 248, -26, 14),
-  casa(184, 2, -200, -150, 26), casa(189, 1, -230, -150, 24), casa(185, 2, -170, -196, 20), casa(182, 4, -160, -90, 24), casa(197, 2, -150, -230, 16), casa(198, 3, 120, -120, 22), casa(199, 1, 150, -150, 12), casa(205, 2, 140, -80, 18), casa(188, 1, 180, -200, 22),
-  casa(183, 4, LAGO.x + 26, LAGO.z + 34, 13), casa(201, 4, LAGO.x, LAGO.z, 17, { agua: 1 }), casa(206, 3, LAGO.x - 34, LAGO.z + 30, 9), casa(207, 1, LAGO.x + 44, LAGO.z + 14, 8),
-  casa(202, 5, 0, -334, 13), casa(207, 3, -110, 296, 14), casa(203, 2, 150, 268, 12), casa(204, 2, -170, 262, 12), casa(180, 2, 14, 130, 14), casa(181, 2, -16, 104, 13), casa(181, 1, 106, 146, 9), casa(208, 6, 244, 330, 12, { agua: 1, fundo: -0.75 }), casa(209, 1, 430, 260, 50, { agua: 1, fundo: -1.15, e: 1.5 }), casa(203, 2, 500, 60, 12), casa(192, 1, 300, 110, 12),
+  // Fazenda e haras
+  casa(193, 3, -262, -38, 20), casa(195, 4, -232, -40, 20), casa(192, 1, -276, -28, 12), casa(194, 3, -246, 73, 11), casa(200, 4, -238, 73, 10), casa(200, 2, -226, 30, 8), casa(192, 3, 226, -44, 26), casa(192, 2, 214, -84, 18), casa(182, 2, 246, -30, 12),
+  // Savana
+  casa(186, 3, 300, -372, 24), casa(190, 3, 340, -470, 26), casa(191, 2, 372, -366, 30), casa(191, 2, 300, -500, 26), casa(196, 4, 352, -410, 26), casa(196, 3, 450, -430, 22),
+  // Terra Gelada
+  casa(202, 6, -128, -826, 16), casa(202, 5, -72, -908, 16), casa(202, 3, 20, -836, 18),
+  // Mata dos Pinheiros
+  casa(189, 2, 54, -470, 24), casa(189, 1, -112, -510, 22), casa(184, 3, 26, -536, 24), casa(205, 3, -70, -440, 20), casa(182, 4, -66, -530, 20),
+  // Selva
+  casa(188, 2, -470, -326, 24), casa(188, 1, -390, -400, 20), casa(198, 5, -520, -440, 24), casa(199, 2, -400, -500, 14), casa(203, 4, -452, -334, 22), casa(204, 4, -376, -436, 18), casa(206, 3, -436, -338, 9),
+  // Bambuzal
+  casa(185, 4, -628, -190, 24), casa(187, 2, -600, -130, 24),
+  // Terra dos Coalas
+  casa(197, 4, -560, 80, 22), casa(197, 3, -540, -12, 18),
+  // Pantanal
+  casa(183, 4, LAGO.x + 26, LAGO.z + 34, 13), casa(201, 4, LAGO.x, LAGO.z, 17, { agua: 1 }), casa(206, 3, LAGO.x - 34, LAGO.z + 30, 9), casa(207, 1, LAGO.x + 44, LAGO.z + 14, 8), casa(203, 2, LAGO.x - 46, LAGO.z + 6, 8),
+  // Floresta, praia, mar e cidade
+  casa(182, 3, -160, -110, 20), casa(184, 1, -200, -150, 22), casa(205, 1, -170, -196, 18), casa(207, 3, -110, 296, 14), casa(203, 2, 150, 270, 12), casa(208, 6, 244, 330, 12, { agua: 1, fundo: -0.75 }), casa(208, 5, 268, 318, 16, { agua: 1, fundo: -0.9 }), casa(209, 1, 430, 260, 50, { agua: 1, fundo: -1.15, e: 1.5 }), casa(180, 2, 14, 130, 14), casa(181, 2, -16, 104, 13), casa(181, 1, 106, 146, 9), casa(192, 1, 290, 110, 10),
 ];
 const ESPECIE = { 180: 'Cachorro', 181: 'Gato', 182: 'Coelho', 183: 'Capivara', 184: 'Raposa', 185: 'Panda', 186: 'Leão', 187: 'Tigre', 188: 'Onça-pintada', 189: 'Urso', 190: 'Elefante', 191: 'Girafa', 192: 'Cavalo', 193: 'Vaca', 194: 'Porco', 195: 'Ovelha', 196: 'Zebra', 197: 'Coala', 198: 'Macaco', 199: 'Bicho-preguiça', 200: 'Galinha', 201: 'Pato', 202: 'Pinguim', 203: 'Arara', 204: 'Tucano', 205: 'Coruja', 206: 'Sapo', 207: 'Tartaruga', 208: 'Peixe-palhaço', 209: 'Baleia' };
 export const especies = Object.entries(ESPECIE).map(([n, nome]) => ({ n: +n, nome }));

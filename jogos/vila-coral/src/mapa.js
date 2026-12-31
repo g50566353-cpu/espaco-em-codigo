@@ -49,7 +49,7 @@ const eixo = (x, z, r) => { const q = naEsquina(x, z); return q ? q.d : r.d; };
 /* ---------- relevo ---------- */
 export const naCidade = (x, z, f = 0) => x > XS[0] - MEIA - f && x < XS.at(-1) + MEIA + f && z > ZS[0] - MEIA - f && z < ZS.at(-1) + MEIA + f;
 const onda = (a) => 1 + 0.035 * Math.sin(a * 3 + 1) + 0.022 * Math.sin(a * 5 + 2.4) + 0.012 * Math.sin(a * 9);
-const TERRAS = [[-560, -90, 232, 272], [-430, -430, 262, 222], [-60, -670, 340, 302], [300, -410, 262, 282], [0, -390, 330, 170]];   // deserto e bambuzal, selva, serra e gelo, savana, pinheiros
+const TERRAS = [[-560, -90, 232, 272], [-430, -430, 262, 222], [-60, -670, 340, 302], [300, -410, 262, 282], [0, -390, 330, 170], [-292, -270, 190, 170]];   // deserto e bambuzal, selva, serra e gelo, savana, pinheiros
 /** Metros para dentro da costa; negativo é mar. */
 export function dentro(x, z) {
   const p = (cx, cz, rx, rz) => { const r = Math.hypot((x - cx) / rx, (z - cz) / rz); return (onda(Math.atan2((z - cz) / rz, (x - cx) / rx)) - r) * Math.min(rx, rz); };

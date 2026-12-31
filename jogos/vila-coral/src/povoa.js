@@ -1,11 +1,14 @@
 // O que existe na ilha: quadras, construções, mobiliário de rua, fazenda, reserva, praia e mata. Preenche estaticos e colisores do mapa.
 import { semente, limitar } from 'jogo/base.js';
-import { U, SOLO, GUIA, LADO, MEIA, MEIO, UTIL, VAGA, XS, ZS, LAGO, PISTA, PONTE, PIERES, HELIPONTO, NOS, estaticos, solido, rua, dentro, naCidade, terreno, alturaChao, noLago, mirante, porto, patio } from 'jogo/mapa.js';
+import { POSTE } from 'jogo/pecas.js';
+import { U, SOLO, GUIA, LADO, MEIA, MEIO, UTIL, VAGA, XS, ZS, LAGO, PISTA, PONTE, PIERES, HELIPONTO, NOS, estaticos, solido, rua, dentro, naCidade, terreno, alturaChao, noLago, mirante, patio, bioma, BIOMAS, LAGOS, fundura, linhas, estacoes, arestaDe, ACOST, PASSEIO, SAIDAS, ESQUINAS } from 'jogo/mapa.js';
 
 const r = semente(2027), CHAO = SOLO + GUIA;
 export const lugares = {};               // nome: { x, z, a, y } — porta ou ponto de encontro
 export const pegadas = [];               // retângulos ocupados: {x0,x1,z0,z1,n}
 export const cercados = [], bancos = [], estrelas = [], postes = [], hortas = [];
+/** Fios entre dois postes e placas de entrada dos biomas. */
+export const fios = [], letreiros = [];
 const E = { predio: 1.4 }, VERT = 0.25;
 
 /** Põe um modelo no mundo. a em radianos; e é a escala. solida: 'caixas' usa as peças do modelo, número vira um tronco redondo, null atravessa. */
@@ -68,21 +71,22 @@ function praca(M, cx, cz) {
 function mobiliario(M) {
   // Postes, árvores e objetos na calçada, logo atrás das vagas; os semáforos ficam nas esquinas.
   const meio = MEIA + 0.75, atras = MEIA + VAGA + 0.55, livreRua = (x, z) => rua(x, z)?.d > MEIA + 0.3; let k = 0;
-  const calcada = (x, z, a) => { const v = k++ % 7; if (!livreRua(x, z)) return; if (v === 0 || v === 4) { poe(M, 164, x, z, a, 1.05, { solida: 0.16, y: CHAO }); postes.push({ x: x + Math.sin(a) * 1.7, z: z + Math.cos(a) * 1.7, y: CHAO + 5.2 }); } else if (v === 2) poe(M, 170, x, z, a, 0.8, { solida: 0.55, y: CHAO }); else if (v === 5) poe(M, 179, x, z, a, 0.8, { solida: 0.3, y: CHAO }); else if (v === 6) poe(M, 169, x, z, a + Math.PI, 0.7, { solida: 0.8, y: CHAO }); else poe(M, 59, x, z, r() * 6, r.entre(1.3, 1.6), { solida: 0.24, y: CHAO }); };
-  for (const x of XS) for (let j = 0; j < 4; j++) for (const s of [1, -1]) for (const t of [13, 28, 43]) { if ((x === XS[0] && s < 0) || (x === XS.at(-1) && s > 0)) continue; calcada(x + s * atras, ZS[j] + t + s, s > 0 ? -Math.PI / 2 : Math.PI / 2); }
-  for (const z of ZS) for (let i = 0; i < 5; i++) for (const s of [1, -1]) for (const t of [13, 28, 43]) { if ((z === ZS[0] && s < 0) || (z === ZS.at(-1) && s > 0)) continue; calcada(XS[i] + t - s * 1.4, z + s * atras, s > 0 ? Math.PI : 0); }
+  // Um poste de luz no meio de cada lado de quarteirão; nos outros lugares, árvores, lixeira, hidrante e banco em rodízio.
+  const calcada = (x, z, a, t) => { if (!livreRua(x, z)) return; if (t === 28) { poe(M, 164, x, z, a, 1.05, { solida: 0.16, y: CHAO }); postes.push({ x: x + Math.sin(a) * 1.7, z: z + Math.cos(a) * 1.7, y: CHAO + 5.2, chao: CHAO }); return; } const v = k++ % 5; if (v === 1) poe(M, 170, x, z, a, 0.8, { solida: 0.55, y: CHAO }); else if (v === 3) poe(M, 179, x, z, a, 0.8, { solida: 0.3, y: CHAO }); else if (v === 4) poe(M, 169, x, z, a + Math.PI, 0.7, { solida: 0.8, y: CHAO }); else poe(M, 59, x, z, r() * 6, r.entre(1.3, 1.6), { solida: 0.24, y: CHAO }); };
+  for (const x of XS) for (let j = 0; j < 4; j++) for (const s of [1, -1]) for (const t of [13, 28, 43]) { if ((x === XS[0] && s < 0) || (x === XS.at(-1) && s > 0)) continue; calcada(x + s * atras, ZS[j] + t + s, s > 0 ? -Math.PI / 2 : Math.PI / 2, t); }
+  for (const z of ZS) for (let i = 0; i < 5; i++) for (const s of [1, -1]) for (const t of [13, 28, 43]) { if ((z === ZS[0] && s < 0) || (z === ZS.at(-1) && s > 0)) continue; calcada(XS[i] + t - s * 1.4, z + s * atras, s > 0 ? Math.PI : 0, t); }
   for (const x of XS) for (const z of ZS) { if (x === XS[0] || x === XS.at(-1) || z === ZS[0] || z === ZS.at(-1)) continue; poe(M, 163, x + meio, z + meio, 0, 1, { solida: 0.14, y: CHAO }); poe(M, 163, x - meio, z - meio, Math.PI, 1, { solida: 0.14, y: CHAO }); }
   // Pontos de ônibus do lado de fora do meio-fio, com a frente para a rua.
   const PT = [[-56, ZS[4], 0], [56, ZS[4], 0], [XS[5], 170, Math.PI / 2], [XS[0], 114, -Math.PI / 2], [-56, ZS[0], Math.PI]]; lugares.pontos = [];
   for (const [x, z, a] of PT) { const fx = Math.sin(a), fz = Math.cos(a), px = x + fx * (MEIA + 4.6), pz = z + fz * (MEIA + 4.6); poe(M, 173, px, pz, a + Math.PI, 1.05, { pegada: true, y: Math.max(alturaChao(px, pz), SOLO) }); lugares.pontos.push({ x: x + fx * 2.3, z: z + fz * 2.3, a: a + Math.PI / 2, px: x + fx * (MEIA + 1.6), pz: z + fz * (MEIA + 1.6) }); }
-  for (const [x, z, a, n] of [[-147.5, 92.5, 0, 166], [147.5, 135, 0, 167], [147.5, 34.7, -1.5, 168], [290, 36, 1.57, 167], [376, 36.6, -1.57, 168], [-147.5, 34.8, 1.5, 167], [34.8, 22, 3.14, 167], [44, -118, 2.4, 167], [-290, 14, 1.2, 166]]) poe(M, n, x, z, a, 0.95, { solida: 0.12 });
+  for (const [x, z, a, n] of [[-147.5, 92.5, 0, 166], [147.5, 135, 0, 167], [147.5, 36.4, -1.5, 168], [290, 35.6, 1.57, 167], [376, 36.6, -1.57, 168], [-147.5, 36.4, 1.5, 167], [34.8, 22, 3.14, 167], [44, -118, 2.4, 167], [-288, 7, 1.2, 166]]) poe(M, n, x, z, a, 0.95, { solida: 0.12 });
 }
 
 function praiaEPorto(M) {
   let k = 0; for (let x = -196; x <= 176; x += 11.5) { k++; let z = 262; while (dentro(x, z) > 15 && z < 420) z += 1; const px = x + r.entre(-2, 2), pz = z - r.entre(0, 3); if (Math.abs(px - 228) < 22) continue; if (k % 3 === 0) poe(M, 177, px, pz, Math.PI + r.entre(-0.4, 0.4) + Math.PI, 1, { solida: 0.35 }); else if (k % 3 === 1) { poe(M, 175, px, pz, r() * 6, 1, { solida: 0.12 }); poe(M, 176, px + 1.5, pz + 0.6, r.entre(-0.3, 0.3), 1, { solida: null }); }
     if (k % 2) poe(M, r.um([61, 62]), px + 5, pz - r.entre(6, 11), r() * 6, r.entre(1.7, 2.3), { solida: 0.3 }); }
   for (const [x, z] of [[-60, 268], [30, 268], [110, 267]]) { poe(M, 174, x, z + 2, 0, 1.15, { pegada: true }); (lugares.barracas ||= []).push({ x, z: z + 5.2, a: 0 }); }
-  poe(M, 53, 194, 246, Math.PI / 2, 1.25, { pegada: true }); lugares.porto = { x: 219, z: 262, a: 0 }; for (const [x, z] of [[213, 266], [214.6, 266.2], [213.7, 268], [218, 249]]) poe(M, 148, x, z, r(), 2);
+  poe(M, 53, 194, 241.5, Math.PI / 2, 1.25, { pegada: true }); lugares.porto = { x: 219, z: 263.8, a: 0 }; for (const [x, z] of [[213, 269], [214.6, 269.2], [213.7, 271], [204, 245]]) poe(M, 148, x, z, r(), 2);
   poe(M, 50, 250, 262, 0.4, 1.3, { pegada: true }); lugares.salvavidas = { x: 243, z: 268, a: -0.5 };
 }
 function fazenda(M) {
@@ -91,9 +95,10 @@ function fazenda(M) {
   const cerca = (x0, z0, x1, z1, abre) => { cercados.push({ x0, z0, x1, z1 }); const w = 15.8 * U, nx = Math.round((x1 - x0) / w), nz = Math.round((z1 - z0) / w); for (let i = 0; i < nx; i++) { const x = x0 + ((i + 0.5) * (x1 - x0)) / nx; for (const z of [z0, z1]) if (!(abre && Math.hypot(x - abre[0], z - abre[1]) < 3.4)) ripa(x, z, 0, (x1 - x0) / nx / w); } for (let i = 0; i < nz; i++) { const z = z0 + ((i + 0.5) * (z1 - z0)) / nz; for (const x of [x0, x1]) if (!(abre && Math.hypot(x - abre[0], z - abre[1]) < 3.4)) ripa(x, z, Math.PI / 2, (z1 - z0) / nz / w); } };
   const ripa = (x, z, a, e) => { const y = terreno(x, z), l = (15.8 * U * e) / 2, C = Math.abs(Math.cos(a)) > 0.5; estaticos.push({ n: 172, x, y: y - 0.05, z, a, e }); solido({ x0: x - (C ? l : 0.1), x1: x + (C ? l : 0.1), z0: z - (C ? 0.1 : l), z1: z + (C ? 0.1 : l), y0: y - 1, y1: y + 1.15, n: 172 }); };
   cerca(-290, -66, -204, -12, [-246, -12]); cerca(-268, 62, -222, 84, [-222, 74]);
-  cerca(184, -128, 266, 2, [236, 2]); lugares.reserva = { x: 236, z: 7, a: 0 }; cercados[2].reserva = true;
+  cerca(184, -128, 266, 2, [236, 2]); lugares.reserva = { x: 236, z: 7, a: 0 }; cercados[2].reserva = true;   // haras: os cavalos soltos num cercado grande
+  poe(M, 52, 203, -10, 0, 1.4, { pegada: true }); poe(M, 53, 252, -108, Math.PI, 1.2, { pegada: true }); for (const [x, z] of [[212, -9], [213.6, -10.4], [243, -99], [260, -98]]) poe(M, 318, x, z, r() * 3, 1, { solida: 0.75 });
   hortas.push({ x0: -212, x1: -166, z0: 48, z1: 82 }); for (let i = 0; i < 9; i++) for (let j = 0; j < 7; j++) poe(M, j % 2 ? 72 : 69, -209 + i * 5, 51 + j * 4.6, r() * 6, j % 2 ? 0.55 : 0.8, { solida: null });
-  for (let i = 0; i < 4; i++) { const x = -176 - i * 33.1 * U * 1.3, z = 9; poe(M, 165, x, z, 0, 1.3, { solida: null }); solido({ x: x + 14 * U * 1.3, z, r: 0.2, y0: 0, y1: 9 }); }
+  for (const [x, z, a] of [[-216, 38, 0.3], [-214.6, 40.4, 1.2], [-243, 28, 0], [-196, 30, 0.8]]) poe(M, 318, x, z, a, 1, { solida: 0.75 });
 }
 function morroEAeroporto(M) {
   const g = NOS[mirante]; lugares.mirante = { x: g.x - 4, z: g.z, a: Math.PI }; poe(M, 51, -52, -262, 0, 1.6, { solida: 1.6 }); poe(M, 50, -40, -246, 0.6, 1.5, { solida: 1.7, pegada: true });
@@ -110,18 +115,73 @@ function mata(M) {
   for (const s of estaticos) { const k = ch(s.x, s.z); (usados.get(k) || usados.set(k, []).get(k)).push([s.x, s.z, 1.5]); }
   const ESC = { 59: [1.8, 2.7, 0.3, 1.8], 60: [1.9, 3, 0.3, 1.6], 61: [1.7, 2.4, 0.3, 2], 62: [1.7, 2.4, 0.3, 2], 72: [1, 1.7, null, 1], 73: [0.8, 2.1, 'pedra', 1.4], 69: [0.9, 1.4, null, 0.8], 70: [0.8, 1.2, null, 0.4], 71: [1, 1.5, null, 1] };
   for (const g of REG) for (let k = 0; k < g.n; k++) {
-    const x = r.entre(g.x0, g.x1), z = r.entre(g.z0, g.z1), n = r.um(g.l), [e0, e1, s, raio] = ESC[n], q = rua(x, z), i = dentro(x, z); if (i < (n === 61 || n === 62 ? 13 : 32) || (q && q.d < 9.5) || naCidade(x, z, 8) || noLago(x, z) || !cabe(x, z, 2.5) || hortas.some((h) => x > h.x0 - 3 && x < h.x1 + 3 && z > h.z0 - 3 && z < h.z1 + 3)) continue;
+    const x = r.entre(g.x0, g.x1), z = r.entre(g.z0, g.z1), n = r.um(g.l), [e0, e1, s, raio] = ESC[n], q = rua(x, z), i = dentro(x, z); if (i < (n === 61 || n === 62 ? 13 : 32) || (q && q.d < 11) || naCidade(x, z, 8) || noLago(x, z) || bioma(x, z)?.w > 0.35 || !cabe(x, z, 2.5) || hortas.some((h) => x > h.x0 - 3 && x < h.x1 + 3 && z > h.z0 - 3 && z < h.z1 + 3)) continue;
     const c = cercados.find((c) => x > c.x0 - 2 && x < c.x1 + 2 && z > c.z0 - 2 && z < c.z1 + 2); if (c && (!c.reserva || r() < 0.65 || x < c.x0 + 5 || x > c.x1 - 5 || z < c.z0 + 5 || z > c.z1 - 5)) continue; if (vizinho(x, z, raio)) continue;
     const decl = Math.max(Math.abs(terreno(x + 2, z) - terreno(x - 2, z)), Math.abs(terreno(x, z + 2) - terreno(x, z - 2))) / 4; if (decl > 0.75) continue; const e = r.entre(e0, e1), y = Math.min(terreno(x, z), terreno(x + 0.5, z), terreno(x - 0.5, z), terreno(x, z + 0.5), terreno(x, z - 0.5)) - 0.03;
     poe(M, n, x, z, r() * 6.28, e, { y, solida: s === 'pedra' ? 0.62 * e : s }); const kk = ch(x, z); (usados.get(kk) || usados.set(kk, []).get(kk)).push([x, z, raio]);
   }
 }
+
+/* ---------- estradas e biomas ---------- */
+/** Postes de madeira com luz ao longo de todas as estradas e em volta da cidade, ligados por fios. */
+function rede(M) {
+  const livre = (x, z) => !estaticos.some((s) => Math.abs(s.x - x) < 2.2 && Math.abs(s.z - z) < 2.2 && s.n !== 172) && cabe(x, z, 0.6);
+  const finca = (x, z, a, y, incl, ant, vao) => { poe(M, 300, x, z, a, 1, { solida: 0.2, y }); const S = Math.sin(a), C = Math.cos(a), [, ly, lz] = POSTE.lampada; postes.push({ x: x + S * lz, z: z + C * lz, y: y + ly, chao: y - GUIA + 0.1, a, incl }); const p = { x, z, y, a }; if (ant && Math.hypot(ant.x - x, ant.z - z) < vao) for (const s of [-1, 1]) { const f = (q) => [q.x + Math.cos(q.a) * POSTE.braco * s, q.y + POSTE.fio, q.z - Math.sin(q.a) * POSTE.braco * s]; fios.push([f(ant), f(p)]); } return p; };
+  const VAO = 33; for (const l of linhas()) {
+    const E = estacoes(l), t = E.at(-1).s - E[0].s; if (t < 26) continue; const n = Math.max(1, Math.round((t - 12) / VAO)), lado = 1, d = lado * (PASSEIO - 0.5); let ant = null;
+    for (let k = 0; k <= n; k++) {
+      let alvo = E[0].s + 7 + (k / n) * (t - 14), feito = null; for (const dt of [0, 2.5, -2.5, 5, -5]) { const s = alvo + dt, i = Math.max(0, E.findIndex((e, j) => j + 1 < E.length && E[j + 1].s >= s)), a = E[i], b = E[i + 1], f = limitar((s - a.s) / (b.s - a.s), 0, 1); if (!a.e.calc || a.e.cais || a.e.vao) continue; const q = (o, w) => o.p[w] + (w === 'x' ? o.n[0] : o.n[1]) * o.f * d, x = q(a, 'x') + (q(b, 'x') - q(a, 'x')) * f, z = q(a, 'z') + (q(b, 'z') - q(a, 'z')) * f, y = a.p.y + (b.p.y - a.p.y) * f; if (!livre(x, z)) continue; feito = finca(x, z, Math.atan2(-a.n[0] * lado, -a.n[1] * lado), y + GUIA, (b.p.y - a.p.y) / (b.s - a.s), ant, VAO * 1.5); break; } ant = feito || ant;
+    }
+  }
+  // Volta da cidade: dois postes por quarteirão na calçada de fora, saltando pontos de ônibus e saídas.
+  const o = MEIA + 2.1, X0 = XS[0] - o, X1 = XS.at(-1) + o, Z0 = ZS[0] - o, Z1 = ZS.at(-1) + o;
+  const corre = (fixo, l, eixo, a) => { let ant = null; for (let i = 0; i + 1 < l.length; i++) for (const t of [14, 42]) { const c = l[i] + t, x = eixo === 'x' ? c : fixo, z = eixo === 'x' ? fixo : c; if (SAIDAS.some((q) => Math.hypot(q.x - x, q.z - z) < 11) || !livre(x, z)) { continue; } ant = finca(x, z, a, CHAO, 0, ant, 62); } };
+  corre(Z0, XS, 'x', 0); corre(Z1, XS, 'x', Math.PI); corre(X0, ZS, 'z', Math.PI / 2); corre(X1, ZS, 'z', -Math.PI / 2);
+}
+/** Placa de trânsito em cada braço dos entroncamentos de fora da cidade e placa de boas-vindas onde a estrada entra num bioma. */
+function sinais(M) {
+  const vistos = new Set(); for (const q of ESQUINAS) if (!q.cidade) for (const b of [q.a, q.b]) { const k = q.no + ',' + b.k; if (vistos.has(k)) continue; vistos.add(k); const n = NOS[q.no], t = b.corte + 5, x = n.x + b.u[0] * t + b.u[1] * (MEIA + 0.7), z = n.z + b.u[1] * t - b.u[0] * (MEIA + 0.7); if (rua(x, z).d > MEIA + 0.4 && cabe(x, z, 0.5)) poe(M, vistos.size % 3 ? 166 : 167, x, z, Math.atan2(b.u[0], b.u[1]), 0.95, { solida: 0.12 }); }
+  for (const l0 of linhas()) for (const l of [l0, [...l0].reverse()]) { let dentroDe = bioma(NOS[l[0]].x, NOS[l[0]].z)?.b.id; const ar = arestaDe(); for (let i = 1; i < l.length; i++) { const n = NOS[l[i]], b = bioma(n.x, n.z), id = b && b.w > 0.5 ? b.b.id : null; if (id === dentroDe) continue; dentroDe = id; if (!id) continue; const e = ar.get(l[i - 1] + ',' + l[i]), s = e.a === l[i - 1] ? 1 : -1, ux = e.ux * s, uz = e.uz * s, d = ACOST + 2.3, x = n.x - uz * d, z = n.z + ux * d; if (letreiros.some((q) => q.id === id && Math.hypot(q.x - x, q.z - z) < 40) || !cabe(x, z, 2)) continue; const a = Math.atan2(-ux, -uz); poe(M, 319, x, z, a, 1, { pegada: true, y: terreno(x, z) - 0.1 }); letreiros.push({ x, z, y: terreno(x, z) - 0.1, a, id, nome: b.b.nome }); } }
+}
+/** O que nasce em cada bioma: [modelo, peso, menor escala, maior escala, raio sólido, espaço em volta]. */
+const FLORA = {
+  savana: { n: 330, l: [[301, 10, 0.9, 1.5, 0.26, 7], [302, 2, 0.9, 1.25, 1.15, 13], [303, 22, 0.8, 1.5, null, 1.6], [309, 4, 0.8, 1.5, 0.6, 4], [73, 3, 0.8, 1.6, 'pedra', 4], [72, 3, 0.8, 1.2, null, 2]] },
+  gelo: { n: 330, l: [[306, 14, 0.9, 1.7, 0.24, 4.5], [307, 9, 0.7, 2, 0.75, 4], [73, 3, 0.8, 1.7, 'pedra', 4], [317, 1, 0.9, 1.1, 0.5, 9]] },
+  pinheiros: { n: 950, l: [[60, 22, 1.7, 3.1, 0.3, 3.2], [322, 9, 0.8, 1.5, null, 1], [69, 6, 0.9, 1.4, null, 1.2], [323, 2, 0.9, 1.2, 'caixas', 5], [73, 3, 0.8, 1.8, 'pedra', 2.5], [72, 4, 1, 1.5, null, 1.6]] },
+  selva: { n: 1250, l: [[310, 9, 0.8, 1.25, 0.5, 5], [59, 6, 1.9, 2.8, 0.3, 3], [61, 5, 1.6, 2.3, 0.3, 3], [69, 14, 1, 2.1, null, 1.1], [72, 6, 1, 1.8, null, 1.5], [71, 4, 1, 1.5, null, 1.4], [323, 2, 0.9, 1.2, 'caixas', 5]] },
+  bambu: { n: 950, l: [[304, 26, 0.8, 1.35, 0.6, 2.7], [69, 5, 0.8, 1.3, null, 1.2], [73, 3, 0.8, 1.5, 'pedra', 3], [70, 5, 0.8, 1.2, null, 0.8], [71, 3, 0.9, 1.4, null, 1.6]] },
+  deserto: { n: 270, l: [[305, 14, 0.9, 1.5, 0.26, 5.5], [315, 6, 0.7, 1.9, 1, 5], [303, 14, 0.7, 1.2, null, 1.8], [309, 3, 0.7, 1.3, 0.6, 5]] },
+  pantano: { n: 150, l: [[62, 5, 1.7, 2.4, 0.3, 4], [69, 8, 0.9, 1.6, null, 1.2], [312, 8, 0.9, 1.4, null, 1.2], [59, 3, 1.7, 2.3, 0.3, 4]] },
+  campo: { n: 620, l: [[59, 10, 1.8, 2.7, 0.3, 4], [60, 5, 1.8, 2.7, 0.3, 4], [72, 5, 1, 1.7, null, 1.5], [70, 7, 0.8, 1.2, null, 0.6], [71, 3, 1, 1.5, null, 1.5], [73, 3, 0.8, 2, 'pedra', 2.5]] },
+};
+function biomas(M) {
+  const g = semente(777), perto = new Map(), ch = (x, z) => Math.floor(x / 14) + ',' + Math.floor(z / 14), poeP = (x, z, d) => { const k = ch(x, z); (perto.get(k) || perto.set(k, []).get(k)).push([x, z, d]); }, colado = (x, z, d) => { for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) for (const o of perto.get(Math.floor(x / 14) + a + ',' + (Math.floor(z / 14) + b)) || []) if (Math.hypot(o[0] - x, o[1] - z) < Math.max(d, o[2])) return true; return false; };
+  const alto = (n, x, z, a, e, op) => poe(M, n, x, z, a, e, op);
+  // Marcos: um lugar para achar em cada bioma.
+  const base = (x, z, r0) => Math.min(...[0, 1, 2, 3, 4, 5, 6, 7].map((k) => terreno(x + Math.sin(k * 0.785) * r0, z + Math.cos(k * 0.785) * r0)));
+  alto(324, -372, -470, 0.35, 1, { y: base(-372, -470, 8) - 0.05, pegada: true }); lugares.templo = { x: -372, z: -459, a: 0 };
+  alto(325, -612, -226, 0.9, 1, { pegada: true }); alto(325, -622, -150, 1.2, 1, { pegada: true }); lugares.bambuzal = { x: -628, z: -160, a: 1.2 };
+  for (const [x, z, a] of [[-132, -846, 1.2], [-122, -860, 0.5], [-64, -852, -0.9]]) alto(308, x, z, a, 1, { y: base(x, z, 2.6) - 0.05, pegada: true }); lugares.iglus = { x: -112, z: -846, a: 0 };
+  for (const [x, z, e] of [[-266, -806, 5.4], [-306, -786, 3.4], [122, -810, 3.8]]) { alto(63, x, z, g() * 0.8, e, { solida: 3.5 * e, y: base(x, z, 3.5 * e) - 1.2 }); pegadas.push({ x0: x - 4 * e, x1: x + 4 * e, z0: z - 4 * e, z1: z + 4 * e, n: 'montanha' }); }
+  alto(50, 438, -384, 0.6, 1.4, { solida: 1.6, pegada: true }); lugares.savana = { x: 430, z: -384, a: -1.5 }; alto(50, -6, -528, 0.4, 1.4, { solida: 1.6, pegada: true }); lugares.pinheiral = { x: -13, z: -528, a: -1.5 };
+  alto(32, 32, -452, -Math.PI / 2, 1.4, { pegada: true });
+  for (const [x, z, e] of [[-600, 78, 5.5], [-532, 84, 4.2], [-622, -6, 3.4]]) alto(315, x, z, g() * 6, e, { solida: 1.1 * e, y: base(x, z, e) - 0.5, pegada: true });
+  for (const s of estaticos) poeP(s.x, s.z, s.n === 172 ? 1.5 : 2.6);
+  const planta = (id, l, x, z) => { let s = l.reduce((q, i) => q + i[1], 0) * g(), it = l[0]; for (const i of l) if ((s -= i[1]) <= 0) { it = i; break; } const [n, , e0, e1, sol, esp] = it, b = bioma(x, z); if (id === 'campo' ? b && b.w > 0.3 : !(b && b.b.id === id && b.w > 0.25)) return; const q = rua(x, z), i = dentro(x, z); if (i < 34 || (q && q.d < (n === 302 || n === 315 || n === 310 ? 14 : 11)) || naCidade(x, z, 9) || fundura(x, z) > 0 || (n !== 312 && noLago(x, z)) || !cabe(x, z, 2.5) || cercados.some((c) => x > c.x0 - 3 && x < c.x1 + 3 && z > c.z0 - 3 && z < c.z1 + 3)) return; if (colado(x, z, esp)) return; const t = (a, c) => terreno(x + a, z + c), decl = Math.max(Math.abs(t(2, 0) - t(-2, 0)), Math.abs(t(0, 2) - t(0, -2))) / 4; if (decl > 0.6) return; const e = e0 + (e1 - e0) * g(), y = Math.min(t(0, 0), t(0.6, 0), t(-0.6, 0), t(0, 0.6), t(0, -0.6)) - 0.04; alto(n, x, z, g() * 6.28, e, { y, solida: sol === 'pedra' ? 0.62 * e : typeof sol === 'number' ? sol * e : sol }); poeP(x, z, esp); };
+  for (const b of BIOMAS) { const F = FLORA[b.id]; for (let k = 0; k < F.n; k++) { const a = g() * 6.283, r0 = Math.sqrt(g()) * 1.05; planta(b.id, F.l, b.x + Math.sin(a) * b.rx * r0, b.z + Math.cos(a) * b.rz * r0); } }
+  for (let k = 0; k < FLORA.campo.n; k++) { const x = -800 + g() * 1360, z = -940 + g() * 1120; if (x > -390 && x < 390 && z > -345) continue; planta('campo', FLORA.campo.l, x, z); }
+  // Água: vitórias-régias e taboas nos lagos, corais no recife.
+  for (const [L, n] of [[LAGOS[0], 14], [LAGOS[1], 0], [LAGOS[2], 12]]) for (let k = 0; k < n; k++) { const a = g() * 6.283, r0 = 0.35 + g() * 0.5, x = L.x + Math.sin(a) * L.rx * r0, z = L.z + Math.cos(a) * L.rz * r0; if (fundura(x, z) < 0.35 || estaticos.some((s) => s.n === 311 && Math.hypot(s.x - x, s.z - z) < 2.4)) continue; alto(311, x, z, g() * 6, 0.8 + g() * 0.6, { solida: null, y: L.y + 0.02 }); }
+  for (let k = 0; k < 420; k++) { const x = 236 + g() * 110, z = 262 + g() * 84, f = fundura(x, z); if (f < 1 || f > 2.3 || colado(x, z, 2.2) || PIERES.some((p) => x > p.x0 - 4 && x < p.x1 + 8 && z > p.z0 - 4 && z < p.z1 + 6)) continue; alto(k % 2 ? 313 : 314, x, z, g() * 6, 0.9 + g() * 0.9, { solida: null, y: terreno(x, z) - 0.05 }); poeP(x, z, 2.2); }
+}
 /** Ilhotas de areia no mar: o modelo inteiro, com a base cortada escondida debaixo d'água. */
-export const ILHOTAS = [[-300, 372, 1.9], [-420, -150, 1.6], [330, 330, 2.2], [120, -396, 1.7]];
+export const ILHOTAS = [[-300, 372, 1.9], [-430, 262, 1.6], [330, 330, 2.2], [636, -330, 1.7]];
 function ilhotas(M) { for (const [x, z, e] of ILHOTAS) { const s = poe(M, 74, x, z, x, e, { solida: null, y: 0.12 }); solido({ x, z, r: 12.6 * U * e, y0: -8, y1: 0.12 + 0.5 * U * e, praia: true }); void s; } }
 
 function estrelasPeloMapa() {
   const P = [[0, 114, 5.6], [-112, 86, 0], [112, 170, 0], [-56, 142, 0], [84, 58, 0], [-28, 226, 0], [228.5, 349, 0], [258, 349.5, 0], [-262, 2, 0], [-189, 65, 0], [-248, -40, 0], [LAGO.x, LAGO.z, 1.2], [-70, -56, 0], [-24, -258, 0], [96, -162, 0], [58, -112, 0], [-196, -232, 0], [-288, -84, 0], [-314, -10, 0], [136, -278, 0], [262, -146, 0], [235, -60, 0], [415, 30, 0], [566, 30, 0], [520, 84, 0], [566, 128, 0], [470, 90, 0], [-160, 300, 0], [60, 296, 0], [160, 290, 0], ...ILHOTAS.map(([x, z]) => [x + 5, z + 4, 0.9]), [-40, -306, 0], [312, 78, 0], [250, 130, 0], [30, -20, 0], [-250, 104, 0], [-340, 60, 0]];
+  // As novas entram sempre no fim: o progresso salvo guarda a posição de cada estrela nesta lista.
+  P.push([-372, -470, 3.5], [-612, -226, 0], [-622, -150, 0], [-112, -852, 0], [-60, -905, 0], [122, -770, 0], [-300, -740, 0], [326, -412, 0], [430, -384, 0], [398, -322, 0], [470, -470, 0], [-13, -528, 0], [60, -500, 0], [-134, -468, 0], [-40, -650, 0], [-436, -346, 0], [-560, -488, 0], [-592, -316, 0], [-590, 34, 0], [-600, 60, 0]);
   for (const [x, z, y] of P) estrelas.push({ x, z, y: Math.max(alturaChao(x, z), 0) + 1.1 + y });
 }
-export function povoa(M) { quadras(M); mobiliario(M); praiaEPorto(M); fazenda(M); morroEAeroporto(M); ilhotas(M); mata(M); estrelasPeloMapa(); }
+export function povoa(M) { quadras(M); mobiliario(M); praiaEPorto(M); fazenda(M); morroEAeroporto(M); ilhotas(M); mata(M); sinais(M); rede(M); biomas(M); estrelasPeloMapa(); }

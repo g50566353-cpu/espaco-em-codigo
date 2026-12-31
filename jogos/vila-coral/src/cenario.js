@@ -3,7 +3,8 @@ import * as THREE from 'three';
 import { geometria, modelo, MAT, U, noite, prepara } from 'jogo/modelos.js';
 import { suave, limitar, mistura, semente } from 'jogo/base.js';
 import * as mapa from 'jogo/mapa.js';
-import { postes, hortas } from 'jogo/povoa.js';
+import { postes, hortas, fios, letreiros } from 'jogo/povoa.js';
+import { cabe, escrita, arredonda } from 'jogo/comercio.js';
 const { SOLO, GUIA, XS, ZS, MEIA, MEIO, UTIL, VAGA, BAIA, VAGAS_LADO, PASSEIO, LADO, CALCADA_FORA, LAGO, PISTA, PONTE, PIERES, HELIPONTO, LIM, PASSO, NX, NZ, ALT, NOS, ARESTAS, ACOST, dentro } = mapa;
 
 /** Junta triângulos soltos com cor por vértice. */
@@ -16,7 +17,7 @@ class Malha {
   /** Bloco com topo e lados até o fundo. */
 bloco(x0, x1, z0, z1, y, fundo, cor, lado = cor, ladoX = lado, ladoZ = lado) { this.quad([x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0], cor); this.quad([x0, fundo, z1], [x1, fundo, z1], [x1, y, z1], [x0, y, z1], ladoZ); this.quad([x1, fundo, z0], [x0, fundo, z0], [x0, y, z0], [x1, y, z0], ladoZ); this.quad([x1, fundo, z1], [x1, fundo, z0], [x1, y, z0], [x1, y, z1], ladoX); this.quad([x0, fundo, z0], [x0, fundo, z1], [x0, y, z1], [x0, y, z0], ladoX); }
   /** Separa em ladrilhos de `lado` metros, para a câmera só desenhar os que vê. */
-  ladrilhos(lado = 320) { const o = new Map(); for (let q = 0; q * 12 < this.p.length; q++) { const a = q * 12, k = Math.floor(this.p[a] / lado) + ',' + Math.floor(this.p[a + 2] / lado); let m = o.get(k); if (!m) o.set(k, (m = new Malha())); const n = m.p.length / 3; for (const [x, w] of [['p', 12], ['n', 12], ['c', 12], ['u', 8]]) for (let i = 0; i < w; i++) m[x].push(this[x][q * w + i]); m.i.push(n, n + 1, n + 2, n, n + 2, n + 3); } return [...o.values()]; }
+  ladrilhos(lado = 480) { const o = new Map(); for (let q = 0; q * 12 < this.p.length; q++) { const a = q * 12, k = Math.floor(this.p[a] / lado) + ',' + Math.floor(this.p[a + 2] / lado); let m = o.get(k); if (!m) o.set(k, (m = new Malha())); const n = m.p.length / 3; for (const [x, w] of [['p', 12], ['n', 12], ['c', 12], ['u', 8]]) for (let i = 0; i < w; i++) m[x].push(this[x][q * w + i]); m.i.push(n, n + 1, n + 2, n, n + 2, n + 3); } return [...o.values()]; }
   geo() { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(this.u, 2)); g.setIndex(this.i); g.computeBoundingSphere(); return g; }
 }
 const C = (h) => new THREE.Color(h), LAMB = (op) => new THREE.MeshLambertMaterial({ vertexColors: true, ...op });
@@ -106,7 +107,7 @@ export class Agua {
         float dif = max(dot(N,sol),0.0); c *= amb + luz*(0.35+0.65*dif); float fr = pow(1.0-max(dot(N,V),0.0), 4.0); c = mix(c, neb*1.02, fr*0.55);
         vec3 R = reflect(-sol, N); c += luz*pow(max(dot(R,V),0.0), 140.0)*1.6*longe; c += luz*0.05*max(0.0, sin(P.x*1.3+t)*sin(P.z*1.1-t*1.2)-0.55)*longe;
         float beira = prof + 0.16*sin(t*0.8+P.x*0.12+P.z*0.1) + 0.07*sin(P.x*1.7+P.z*1.3); float esp = (1.0-smoothstep(0.10,0.34,beira))*0.85 + (1.0-smoothstep(0.0,0.10,abs(beira-0.72-0.2*sin(t*0.5))))*0.28; c = mix(c, (amb+luz*0.8)*vec3(0.95), clamp(esp,0.0,1.0)*(nivel>0.5?0.5:1.0));
-        float a = mix(0.5, 0.97, 1.0-exp(-prof*0.75)); a = max(a, esp*0.8); a = mix(a, 1.0, clamp(d*0.004,0.0,1.0)); c = mix(c, neb, smoothstep(dn.x, dn.y, d)); gl_FragColor = vec4(c, a);
+        float a = mix(0.42, 0.97, 1.0-exp(-prof*0.5)); a = max(a, esp*0.8); a = mix(a, 1.0, clamp(d*0.004,0.0,1.0)); c = mix(c, neb, smoothstep(dn.x, dn.y, d)); gl_FragColor = vec4(c, a);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }` });
@@ -146,7 +147,7 @@ export class Ceu {
 }
 
 /** Cópias paradas: um InstancedMesh por modelo e nível, refeito quando a câmera anda. */
-const PERTO = { predio: [42, 120, 900], natureza: [20, 55, 330], rua: [22, 55, 210], objeto: [16, 40, 120], veiculo: [30, 80, 300] }, CURTO = { 69: 70, 70: 60, 71: 95, 72: 150, 73: 170, 172: 240, 164: 260, 165: 300, 63: 1200, 74: 1100, 67: 700, 50: 700, 51: 900, 79: 260 };
+const PERTO = { predio: [42, 120, 900], natureza: [20, 55, 330], rua: [22, 55, 210], objeto: [16, 40, 120], veiculo: [30, 80, 300] }, CURTO = { 69: 70, 70: 60, 71: 95, 72: 150, 73: 170, 172: 240, 164: 260, 165: 300, 63: 1200, 74: 1100, 67: 700, 50: 700, 51: 900, 79: 260, 300: 320, 302: 420, 303: 90, 307: 220, 310: 420, 311: 150, 312: 100, 313: 150, 314: 150, 317: 200, 318: 200, 319: 260, 322: 60, 324: 800, 325: 420 };
 export class Parados {
   constructor(cena, lista, qualidade = 1) {
     this.q = qualidade; this.sombra = 80; this.fino = 1; this.tipos = []; const por = new Map(); for (const s of lista) (por.get(s.n) || por.set(s.n, []).get(s.n)).push(s); const M = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
@@ -170,7 +171,23 @@ export class Parados {
 /** Brilho dos postes à noite: uma mancha de luz no chão e a lâmpada acesa, sem luz de verdade por poste. */
 class Postes {
   constructor(cena) { const g = new THREE.SphereGeometry(0.34, 10, 8), m = new THREE.MeshBasicMaterial({ color: 0xffe2a0, transparent: true, opacity: 0 }); this.m = new THREE.InstancedMesh(g, m, postes.length); const M = new THREE.Matrix4(); postes.forEach((p, i) => { M.makeScale(1, 0.4, 1).setPosition(p.x, p.y - 0.12, p.z); this.m.setMatrixAt(i, M); }); this.m.frustumCulled = false; cena.add(this.m);
-    const t = document.createElement('canvas'); t.width = t.height = 64; const c = t.getContext('2d'), r = c.createRadialGradient(32, 32, 2, 32, 32, 32); r.addColorStop(0, 'rgba(255,214,140,.85)'); r.addColorStop(0.5, 'rgba(255,196,110,.3)'); r.addColorStop(1, 'rgba(255,190,100,0)'); c.fillStyle = r; c.fillRect(0, 0, 64, 64); const p = new THREE.PlaneGeometry(11, 11); p.rotateX(-Math.PI / 2); this.c = new THREE.InstancedMesh(p, new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(t), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 }), postes.length); postes.forEach((q, i) => { M.identity().setPosition(q.x, SOLO + GUIA + 0.05, q.z); this.c.setMatrixAt(i, M); }); this.c.frustumCulled = false; this.c.renderOrder = 2; cena.add(this.c); }
-  passo() { const n = suave(0.35, 0.8, noite.value); this.m.visible = this.c.visible = n > 0.01; this.m.material.opacity = n; this.c.material.opacity = n * 0.55; }
+    const t = document.createElement('canvas'); t.width = t.height = 64; const c = t.getContext('2d'), r = c.createRadialGradient(32, 32, 2, 32, 32, 32); r.addColorStop(0, 'rgba(255,214,140,.85)'); r.addColorStop(0.5, 'rgba(255,196,110,.3)'); r.addColorStop(1, 'rgba(255,190,100,0)'); c.fillStyle = r; c.fillRect(0, 0, 64, 64); const p = new THREE.PlaneGeometry(14, 14); p.rotateX(-Math.PI / 2); this.c = new THREE.InstancedMesh(p, new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(t), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 }), postes.length); const e = new THREE.Euler(), o = new THREE.Vector3(), Q = new THREE.Quaternion(), um = new THREE.Vector3(1, 1, 1); postes.forEach((q, i) => { /* Na ladeira a mancha deita na pista; a do poste de estrada olha para o lado da rua. */ M.compose(o.set(q.x, q.chao + 0.05, q.z), Q.setFromEuler(e.set(0, q.a || 0, Math.atan(q.incl || 0) * (q.a === undefined ? 0 : -1), 'YXZ')), um); this.c.setMatrixAt(i, M); }); this.c.frustumCulled = false; this.c.renderOrder = 2; cena.add(this.c); }
+  passo() { const n = suave(0.35, 0.8, noite.value); this.m.visible = this.c.visible = n > 0.01; this.m.material.opacity = n; this.c.material.opacity = n * 0.7; }
 }
-export function monta(cena) { chao(cena); ruas(cena); ponte(cena); return { agua: new Agua(cena), postes: new Postes(cena) }; }
+/** Fios entre os postes: fitas viradas para a câmera que nunca ficam mais finas que um ponto da tela; de longe perdem a cor em vez de piscar. */
+class Fios {
+  constructor(cena) {
+    this.u = { px: { value: 0.002 }, cor: { value: C(0x2a2f38) }, neb: { value: C(0xffffff) } }; this.m = [];
+    const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: this.u, vertexShader: 'attribute vec3 dir; attribute float lado; uniform float px; varying float A; void main(){ vec4 v = modelViewMatrix*vec4(position,1.0); vec3 t = (modelViewMatrix*vec4(dir,0.0)).xyz; float d = length(v.xyz), w = max(0.02, px*d); vec3 n = normalize(cross(t, v.xyz)+vec3(1e-6)); v.xyz += n*lado*w; A = (0.02/w)*(1.0-smoothstep(150.0,230.0,d)); gl_Position = projectionMatrix*v; }', fragmentShader: 'uniform vec3 cor; varying float A; void main(){ gl_FragColor = vec4(cor, min(1.0, A*1.6)); }' });
+    const gr = new Map(); for (const f of fios) { const k = Math.floor(f[0][0] / 320) + ',' + Math.floor(f[0][2] / 320); (gr.get(k) || gr.set(k, []).get(k)).push(f); }
+    for (const l of gr.values()) { const p = [], d = [], s = [], ix = [], N = 9; for (const [a, b] of l) { const barriga = Math.hypot(a[0] - b[0], a[2] - b[2]) * 0.028, em = (t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - barriga * 4 * t * (1 - t), a[2] + (b[2] - a[2]) * t]; for (let k = 0; k <= N; k++) { const q = em(k / N), r = em((k + 0.5) / N), n = p.length / 3; for (const w of [-1, 1]) { p.push(...q); d.push(r[0] - q[0], r[1] - q[1], r[2] - q[2]); s.push(w); } if (k < N) ix.push(n, n + 1, n + 3, n, n + 3, n + 2); } }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('dir', new THREE.Float32BufferAttribute(d, 3)); g.setAttribute('lado', new THREE.Float32BufferAttribute(s, 1)); g.setIndex(ix); g.computeBoundingSphere(); const m = new THREE.Mesh(g, mat); m.renderOrder = 3; cena.add(m); this.m.push(m); }
+  }
+  passo(cam, altura) { this.u.px.value = (Math.tan((cam.fov * Math.PI) / 360) / altura) * 0.75; for (const m of this.m) { const e = m.geometry.boundingSphere; m.visible = e.center.distanceTo(cam.position) - e.radius < 232; } }
+}
+/** Placas de entrada dos biomas, com o nome e quem mora lá. */
+const MORA = { savana: 'Leão, elefante, girafa e zebra', gelo: 'Pinguins', pinheiros: 'Urso, raposa, coruja e coelho', selva: 'Onça, macaco, preguiça, arara e tucano', bambu: 'Panda e tigre', deserto: 'Coalas', pantano: 'Capivara, pato, sapo e tartaruga' };
+function entradas(cena) {
+  const mats = {}; for (const q of letreiros) { const cor = '#' + COR_BIOMA[q.id].getHexString(); const m = (mats[q.id] ||= new THREE.MeshLambertMaterial({ map: escrita(768, 300, (g, W, H) => { g.fillStyle = '#6d4526'; g.fillRect(0, 0, W, H); g.fillStyle = '#fff8e8'; arredonda(g, 14, 14, W - 28, H - 28, 30); g.fill(); g.fillStyle = cor; arredonda(g, 26, 26, W - 52, 26, 13); g.fill(); g.fillStyle = '#4a2d14'; cabe(g, q.nome, W / 2, 128, W - 90, 104); g.fillStyle = '#7a5230'; cabe(g, MORA[q.id], W / 2, 220, W - 90, 46, 800); }) })), b = new THREE.Mesh(new THREE.PlaneGeometry(3.7, 1.45), m); b.position.set(q.x + Math.sin(q.a) * 0.085, q.y + 2.2, q.z + Math.cos(q.a) * 0.085); b.rotation.y = q.a; b.receiveShadow = true; cena.add(b); }
+}
+export function monta(cena) { chao(cena); ruas(cena); ponte(cena); entradas(cena); return { agua: new Agua(cena), postes: new Postes(cena), fios: new Fios(cena) }; }
