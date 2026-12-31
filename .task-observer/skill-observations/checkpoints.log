@@ -442,3 +442,4 @@
 2026-12-31 23:11 [vila-coral] session-start scan: files=56 parsed=56 principles=0
 2026-12-31 23:24 [espaco-em-codigo] checkpoint: Procurei e Achei 4 (lojas, zona rural, bombeiros, moradores, barcos, mar). Logged 0057 and 0058 (see titles), extended 0026. Correction 'você não adicionou a loja' is 0057; port and farm crew failure is 0058; protocol run late after compaction is 0026
 2026-12-31 23:29 [espaco-em-codigo] checkpoint: after review — coral size restored, old saves freed, tests rerun. No new observation: the saved-spot finding extends 0056
+2026-12-31 23:31 [espaco-em-codigo] checkpoint: Procurei e Achei Game published to the public page. None logged: no user correction and no incident in this turn
