@@ -57,34 +57,34 @@ Análise de 589 quadros a 12 qps (49.1 s).
 | p06 | 8.75 | 0.75 | Roma também | roma 39% da altura | herói cortado pela borda |
 | p07 | 9.50 | 2.92 | setembro é o 7, outubro é o 8 | meses 43% da altura | herói cortado pela borda |
 | p08 | 12.42 | 2.25 | novembro é o 9, dezembro é o 10 | meses 46% da altura | herói cortado pela borda; herói maior que a largura (afaste a câmera ou use "macro": true) |
-| p09 | 14.67 | 2.17 | Júlio César | cesar 30% da altura | ok |
-| p10 | 16.83 | 2.58 | a roda gira de março para janeiro | roda 43% da altura | herói cortado pela borda |
+| p09 | 14.67 | 2.17 | Júlio César | cesar 29% da altura | ok |
+| p10 | 16.83 | 2.58 | a roda gira de março para janeiro | roda 36% da altura | herói cortado pela borda |
 | p11 | 19.42 | 2.83 | Jano, o deus de duas caras | jano 29% da altura | ok |
 | p12 | 22.25 | 1.33 | uma cara olha para 2026 | jano 32% da altura | herói cortado pela borda |
 | p13 | 23.58 | 1.17 | a outra olha para 2027 | jano 31% da altura | herói cortado pela borda |
 | p14 | 24.75 | 2.33 | o globo: a virada não é junta | globo 40% da altura | ok |
 | p15 | 27.08 | 2.42 | Kiribati entra primeiro | kiribati 18% da altura | ok |
 | p16 | 29.50 | 3.00 | o vizinho entra 25 horas depois | samoa 19% da altura | ok |
-| p17 | 32.50 | 1.25 | a roupa vira branca | branco 40% da altura | herói cortado pela borda |
-| p18 | 33.75 | 1.42 | a turma de branco e a bandeira | branco 26% da altura | ok |
-| p19 | 35.17 | 1.08 | as praias do Rio | praia 29% da altura | herói cortado pela borda |
+| p17 | 32.50 | 1.25 | a roupa vira branca | branco 35% da altura | ok |
+| p18 | 33.75 | 1.42 | a turma de branco e a bandeira | branco 25% da altura | ok |
+| p19 | 35.17 | 1.08 | as praias do Rio | praia 25% da altura | ok |
 | p20 | 36.25 | 0.83 | anos 70 | praia 39% da altura | herói cortado pela borda |
-| p21 | 37.08 | 1.58 | o barquinho de flores da umbanda e do candomblé | barquinho 22% da altura | ok |
-| p22 | 38.67 | 1.50 | paz e renovação | barquinho 33% da altura | ok |
-| p23 | 40.17 | 1.08 | os fogos da meia-noite | mascote 24% da altura | herói fora da janela (entre 12% e 60% da altura) |
+| p21 | 37.08 | 1.58 | o barquinho de flores da umbanda e do candomblé | barquinho 20% da altura | ok |
+| p22 | 38.67 | 1.50 | paz e renovação | barquinho 29% da altura | ok |
+| p23 | 40.17 | 1.08 | os fogos da meia-noite | mascote 23% da altura | herói fora da janela (entre 12% e 60% da altura) |
 | p24 | 41.25 | 1.08 | a fogueira na China antiga | fogueira 20% da altura | ok |
 | p25 | 42.33 | 1.42 | o bambu estoura | bambu 30% da altura | ok |
 | p26 | 43.75 | 1.50 | as sombras fogem | sombra 35% da altura | ok |
-| p27 | 45.25 | 2.17 | de branco na festa | mascote 39% da altura | herói cortado pela borda |
-| p28 | 47.42 | 0.75 | de pijama no sofá | pijama 39% da altura | herói cortado pela borda; herói fora da janela (entre 12% e 60% da altura) |
-| p29 | 48.17 | 0.92 | os dois: comenta aí | mascote 48% da altura | herói cortado pela borda; herói fora da janela (entre 12% e 60% da altura) |
+| p27 | 45.25 | 2.17 | de branco na festa | mascote 37% da altura | herói cortado pela borda |
+| p28 | 47.42 | 0.75 | de pijama no sofá | pijama 36% da altura | herói cortado pela borda; herói fora da janela (entre 12% e 60% da altura) |
+| p29 | 48.17 | 0.92 | os dois: comenta aí | mascote 46% da altura | herói cortado pela borda; herói fora da janela (entre 12% e 60% da altura) |
 
 ## Resultado
 
 **Nenhum alerta.**
 
 
-54 aviso(s) (confira no quadro):
+52 aviso(s) (confira no quadro):
 
 - p01 (0.0 s): herói cortado pela borda
 - p02 (2.0 s): herói cortado pela borda
@@ -101,8 +101,6 @@ Análise de 589 quadros a 12 qps (49.1 s).
 - p10 (16.8 s): herói cortado pela borda
 - p12 (22.3 s): herói cortado pela borda
 - p13 (23.6 s): herói cortado pela borda
-- p17 (32.5 s): herói cortado pela borda
-- p19 (35.2 s): herói cortado pela borda
 - p20 (36.3 s): herói cortado pela borda
 - p23 (40.2 s): herói fora da janela (entre 12% e 60% da altura)
 - p27 (45.3 s): herói cortado pela borda
@@ -139,6 +137,6 @@ Análise de 589 quadros a 12 qps (49.1 s).
 - p27: a faixa da legenda fica clara por 2.2 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
 - p28: a faixa da legenda fica clara por 0.8 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
 - p29: a faixa da legenda fica clara por 0.9 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
-- composição: B:texto sobre o heroi em 9.3 s
+- composição: B:texto sobre o heroi em 2.0 s
 
 Folha de contato (1 quadro por segundo): `saida/folha.jpg`
