@@ -1,0 +1,1089 @@
+{
+ "titulo": "Como funciona a ponta da caneta esferográfica",
+ "estilo": "vivo",
+ "poeira": false,
+ "fundo": -5,
+ "cauda": 0.03,
+ "legenda_blocos": 3,
+ "extra": "extra.js",
+ "objetos": {},
+ "planos": [
+  {
+   "de": "inicio",
+   "novo": "a caneta sem bolinha jorra e mancha tudo",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.18,
+      1.5,
+      0.1
+     ],
+     "az": -16,
+     "el": 10,
+     "dist": 5.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.18,
+      1.45,
+      0.1
+     ],
+     "az": -8,
+     "el": 9,
+     "dist": 4.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "tinta"
+  },
+  {
+   "de": "A1.2",
+   "novo": "o bico está vazio",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.05,
+      1.18,
+      0.12
+     ],
+     "az": 14,
+     "el": 8,
+     "dist": 2.3,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.08,
+      1.14,
+      0.12
+     ],
+     "az": 6,
+     "el": 5,
+     "dist": 1.75,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "ponta"
+  },
+  {
+   "de": "A1.4",
+   "novo": "a caneta no bolso, limpa",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.04,
+      1.55,
+      0.2
+     ],
+     "az": -14,
+     "el": 4,
+     "dist": 2.9,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.06,
+      1.52,
+      0.2
+     ],
+     "az": -4,
+     "el": 3,
+     "dist": 2.3,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "bolso"
+  },
+  {
+   "de": "B1",
+   "novo": "a ponta ampliada e cortada",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      5.8,
+      0
+     ],
+     "az": -16,
+     "el": 6,
+     "dist": 12.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      5.6,
+      0
+     ],
+     "az": -4,
+     "el": 3,
+     "dist": 9.6,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "bico"
+  },
+  {
+   "de": "B1.2",
+   "novo": "a bolinha de metal",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      4.2,
+      0
+     ],
+     "az": 12,
+     "el": 4,
+     "dist": 6.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      4.45,
+      0
+     ],
+     "az": 5,
+     "el": 3,
+     "dist": 7.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "bolinha"
+  },
+  {
+   "de": "B1.4",
+   "novo": "igual ao roll-on",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.4,
+      5.6,
+      0
+     ],
+     "az": -10,
+     "el": 4,
+     "dist": 15.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      1.5,
+      5.6,
+      0
+     ],
+     "az": -3,
+     "el": 3,
+     "dist": 14.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "desodorante"
+  },
+  {
+   "de": "B2",
+   "novo": "a caneta sai do papel e a bolinha fecha o bico",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.2,
+      4.8,
+      0
+     ],
+     "az": 14,
+     "el": 9,
+     "dist": 10.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      5.2,
+      0
+     ],
+     "az": 4,
+     "el": 2,
+     "dist": 7.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "bolinha"
+  },
+  {
+   "de": "B2.3",
+   "novo": "a tinta grossa para",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      5.2,
+      0
+     ],
+     "az": 4,
+     "el": 2,
+     "dist": 7.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      5.85,
+      0
+     ],
+     "az": -4,
+     "el": 2,
+     "dist": 7.6,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "tinta"
+  },
+  {
+   "de": "C1",
+   "novo": "a bolinha encosta e gira",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      4.8,
+      0
+     ],
+     "az": 12,
+     "el": 9,
+     "dist": 9.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.1,
+      4.65,
+      0
+     ],
+     "az": 4,
+     "el": 7,
+     "dist": 8.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "bolinha"
+  },
+  {
+   "de": "C1.3",
+   "novo": "o risco sai no papel",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.1,
+      4.65,
+      0
+     ],
+     "az": 4,
+     "el": 7,
+     "dist": 8.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.5,
+      4.35,
+      0
+     ],
+     "az": 14,
+     "el": 13,
+     "dist": 8.2,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "risco"
+  },
+  {
+   "de": "C1.4",
+   "novo": "aprovado",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.2,
+      4.8,
+      0
+     ],
+     "az": 10,
+     "el": 10,
+     "dist": 11.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.1,
+      4.9,
+      0
+     ],
+     "az": 4,
+     "el": 8,
+     "dist": 12.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "risco"
+  },
+  {
+   "de": "D1",
+   "novo": "a caneta inteira e o furinho",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.05,
+      1.9,
+      0.1
+     ],
+     "az": -14,
+     "el": 6,
+     "dist": 6.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.05,
+      2.0,
+      0.1
+     ],
+     "az": -4,
+     "el": 4,
+     "dist": 5.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "furo"
+  },
+  {
+   "de": "D1.2",
+   "novo": "o furinho de perto",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.05,
+      2.0,
+      0.1
+     ],
+     "az": -4,
+     "el": 4,
+     "dist": 5.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.4,
+      2.33,
+      0.2
+     ],
+     "az": 4,
+     "el": 3,
+     "dist": 1.9,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "furo"
+  },
+  {
+   "de": "D1.4",
+   "novo": "o ar entra pelo furo",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.15,
+      2.2,
+      0
+     ],
+     "az": 8,
+     "el": 5,
+     "dist": 5.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.12,
+      2.3,
+      0
+     ],
+     "az": -3,
+     "el": 3,
+     "dist": 5.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "ar"
+  },
+  {
+   "de": "D2",
+   "novo": "o dedo tampa o furo",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.2,
+      2.25,
+      0
+     ],
+     "az": 14,
+     "el": 4,
+     "dist": 4.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.14,
+      2.25,
+      0
+     ],
+     "az": 3,
+     "el": 3,
+     "dist": 4.9,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "furo"
+  },
+  {
+   "de": "D2.3",
+   "novo": "a tinta trava",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.14,
+      2.25,
+      0
+     ],
+     "az": 3,
+     "el": 3,
+     "dist": 4.9,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.1,
+      2.15,
+      0
+     ],
+     "az": -4,
+     "el": 3,
+     "dist": 5.4,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "tinta"
+  },
+  {
+   "de": "E1",
+   "novo": "a tampa e o furo do topo",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.1,
+      1.85,
+      0
+     ],
+     "az": -22,
+     "el": 26,
+     "dist": 5.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.05,
+      2.1,
+      0
+     ],
+     "az": -8,
+     "el": 38,
+     "dist": 4.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "tampa"
+  },
+  {
+   "de": "E1.3",
+   "novo": "salvar vidas",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.05,
+      2.1,
+      0
+     ],
+     "az": -8,
+     "el": 38,
+     "dist": 4.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.12,
+      2.35,
+      0
+     ],
+     "az": -3,
+     "el": 14,
+     "dist": 5.6,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "tampa"
+  },
+  {
+   "de": "E2",
+   "novo": "a tampa entala no caminho do ar",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.5,
+      0
+     ],
+     "az": -10,
+     "el": 4,
+     "dist": 9.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.35,
+      0
+     ],
+     "az": 0,
+     "el": 2,
+     "dist": 8.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "garganta"
+  },
+  {
+   "de": "E2.3",
+   "novo": "o ar passa pelo furo",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.35,
+      0
+     ],
+     "az": 0,
+     "el": 2,
+     "dist": 8.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.2,
+      0
+     ],
+     "az": 5,
+     "el": 3,
+     "dist": 6.0,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "ar"
+  },
+  {
+   "de": "Q1",
+   "novo": "você já sabia?",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.12,
+      2.1,
+      0.1
+     ],
+     "az": -8,
+     "el": 5,
+     "dist": 6.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.16,
+      2.15,
+      0.1
+     ],
+     "az": 2,
+     "el": 3,
+     "dist": 5.3,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "Q1.4",
+   "novo": "sim ou descobriu agora?",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.16,
+      2.15,
+      0.1
+     ],
+     "az": 2,
+     "el": 3,
+     "dist": 5.3,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.3,
+      2.15,
+      0.1
+     ],
+     "az": 5,
+     "el": 3,
+     "dist": 4.8,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "mascote"
+  }
+ ],
+ "eventos": [
+  {
+   "tipo": "som",
+   "em": "inicio+0.04",
+   "nota": "grave",
+   "volume": 0.45
+  },
+  {
+   "tipo": "som",
+   "em": "inicio+1.12",
+   "nota": "carimbo",
+   "volume": 1.28
+  },
+  {
+   "tipo": "som",
+   "em": "A1:ponta",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "A1:nao-0.12",
+   "nota": "trinco",
+   "volume": 1.33
+  },
+  {
+   "tipo": "som",
+   "em": "A1:bolso",
+   "nota": "plim",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "B1:bolinha",
+   "nota": "plim",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "B1:dura",
+   "nota": "tique",
+   "volume": 0.8
+  },
+  {
+   "tipo": "som",
+   "em": "B1:encaixada+0.16",
+   "nota": "trava",
+   "volume": 1.27
+  },
+  {
+   "tipo": "som",
+   "em": "B1:desodorante",
+   "nota": "plim",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "B2:fecha+0.08",
+   "nota": "trava",
+   "volume": 1.53
+  },
+  {
+   "tipo": "som",
+   "em": "B2:nao",
+   "nota": "trava",
+   "volume": 1.02
+  },
+  {
+   "tipo": "som",
+   "em": "C1:arrastou+0.1",
+   "nota": "tique",
+   "volume": 0.7
+  },
+  {
+   "tipo": "som",
+   "em": "C1:gira",
+   "nota": "trinco",
+   "volume": 0.95
+  },
+  {
+   "tipo": "som",
+   "em": "C1:passa",
+   "nota": "plim",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "C1:aprovado+0.03",
+   "nota": "carimbo",
+   "volume": 1.28
+  },
+  {
+   "tipo": "som",
+   "em": "D1:furinho",
+   "nota": "tique",
+   "volume": 0.7
+  },
+  {
+   "tipo": "som",
+   "em": "D1:meio",
+   "nota": "plim",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "D1:ar",
+   "nota": "trinco",
+   "volume": 0.76
+  },
+  {
+   "tipo": "som",
+   "em": "D1:pressao",
+   "nota": "plim",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "D2:tampar+0.12",
+   "nota": "trava",
+   "volume": 1.36
+  },
+  {
+   "tipo": "som",
+   "em": "D2:vacuo",
+   "nota": "grave",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "D2:trava+0.02",
+   "nota": "trava",
+   "volume": 1.7
+  },
+  {
+   "tipo": "som",
+   "em": "D2:descer",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "E1:segredo",
+   "nota": "trinco",
+   "volume": 0.95
+  },
+  {
+   "tipo": "som",
+   "em": "E1:furo",
+   "nota": "tique",
+   "volume": 0.7
+  },
+  {
+   "tipo": "som",
+   "em": "E1:salvar",
+   "nota": "plim",
+   "volume": 0.5
+  },
+  {
+   "tipo": "som",
+   "em": "E2:tampa+0.06",
+   "nota": "trava",
+   "volume": 1.36
+  },
+  {
+   "tipo": "som",
+   "em": "E2:ar",
+   "nota": "plim",
+   "volume": 0.45
+  },
+  {
+   "tipo": "som",
+   "em": "E2:dentro",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:furinho",
+   "nota": "tique",
+   "volume": 0.7
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:sim",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:descobriu",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "tremor",
+   "nome": "ponta",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "tinta",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "bolso",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "bico",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "bolinha",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "desodorante",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "papel",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "risco",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "furo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "ar",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "tampa",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "garganta",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "mascote",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  }
+ ]
+}

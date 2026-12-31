@@ -1,0 +1,116 @@
+{
+ "titulo": "Como funciona a ponta da caneta esferográfica",
+ "pergunta_mae": "O que segura a tinta dentro da caneta?",
+ "inicio": 0,
+ "perfil": "@Procureiea",
+ "fontes": [
+  "A bolinha gira dentro de um soquete justo, funciona como tampa que segura a tinta e leva a tinta para o papel. HowStuffWorks: https://home.howstuffworks.com/pen.htm/printable",
+  "A tinta a óleo da esferográfica é grossa (cerca de 10.000 a 30.000 mPa·s a 20 °C) e tinta fina demais vaza. Patente US 8.524.802: https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8524802",
+  "O diâmetro da bolinha dá a largura do traço: 0,7 mm nas canetas de ponta 0,7. Nas de ponta média ela chega a cerca de 1 mm. Wikipedia, Ballpoint pen: https://en.wikipedia.org/wiki/Ballpoint_pen",
+  "O furo no meio do tubo iguala a pressão de dentro e de fora; sem ele se forma vácuo e a tinta para. Now I Know: https://nowiknow.com/the-hole-truth-about-ballpoint-pens/ ; Bic Cristal: https://en.wikipedia.org/wiki/Bic_Cristal",
+  "O furo da tampa reduz o risco de asfixia se a tampa for aspirada (norma ISO 11540). Snopes: https://www.snopes.com/fact-check/holes-pen-caps-prevent-choking/ ; ISO: https://www.iso.org/standard/81889.html",
+  "O furo da tampa reduz o risco, mas não o elimina. A caneta está ampliada e cortada ao meio; as cores são ilustrativas."
+ ],
+ "voz_guia": {
+  "mac": "Luciana",
+  "taxa": 210
+ },
+ "voz_final": {
+  "servico": "elevenlabs",
+  "id": "bd072316-f77c-588b-b6e5-e46b9b03d008",
+  "modelo": "eleven_v4",
+  "nome": "Archie (Higgsfield)"
+ },
+ "falas": [
+  {
+   "id": "A1",
+   "pausa": 0,
+   "pedacos": [
+    "Tem uma peça *menor* que um *milímetro*|ponta",
+    "na ponta da sua caneta|ponta",
+    "que faz ela *não* vazar|tinta",
+    "no seu *bolso*.|bolso"
+   ]
+  },
+  {
+   "id": "B1",
+   "pausa": 0,
+   "pedacos": [
+    "Olha a ponta bem de perto:|bico",
+    "uma *bolinha* de metal super *dura*,|bolinha",
+    "encaixada certinho no bico,|bolinha",
+    "igual um desodorante *roll-on*.|desodorante"
+   ]
+  },
+  {
+   "id": "B2",
+   "pausa": 0,
+   "pedacos": [
+    "Parou de escrever?|papel",
+    "A bolinha *fecha* o bico,|bolinha",
+    "e a tinta, que é bem *grossa*,|tinta",
+    "*não* escorre.|tinta"
+   ]
+  },
+  {
+   "id": "C1",
+   "pausa": 0,
+   "pedacos": [
+    "Arrastou no papel?|papel",
+    "Ela *gira*, pega a tinta por trás|bolinha",
+    "e passa pro papel.|risco",
+    "*Aprovado*!|risco"
+   ]
+  },
+  {
+   "id": "D1",
+   "pausa": 0,
+   "pedacos": [
+    "Segredo *um*:|furo",
+    "esse furinho minúsculo|furo",
+    "no *meio* do tubo.|furo",
+    "Ele deixa o *ar* entrar|ar",
+    "e iguala a *pressão*.|ar"
+   ]
+  },
+  {
+   "id": "D2",
+   "pausa": 0,
+   "pedacos": [
+    "Se *tampar* o furinho,|furo",
+    "forma um *vácuo*,|tinta",
+    "a tinta *trava*|tinta",
+    "e para de descer!|tinta"
+   ]
+  },
+  {
+   "id": "E1",
+   "pausa": 0,
+   "pedacos": [
+    "Segredo *dois*:|tampa",
+    "o furo no *topo* da tampa|tampa",
+    "existe pra *salvar* vidas.|tampa"
+   ]
+  },
+  {
+   "id": "E2",
+   "pausa": 0,
+   "pedacos": [
+    "Se uma criança *engolir* a tampa|garganta",
+    "sem querer,|garganta",
+    "o *ar* ainda passa|ar",
+    "por *dentro* dela.|ar"
+   ]
+  },
+  {
+   "id": "Q1",
+   "pausa": 0,
+   "pedacos": [
+    "Você já *sabia*|mascote",
+    "pra que servia o *furinho*|furo",
+    "no meio da caneta?|furo",
+    "*Sim* ou descobriu *agora*?|mascote"
+   ]
+  }
+ ]
+}
