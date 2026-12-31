@@ -1,0 +1,1269 @@
+{
+ "titulo": "Por que estamos em 2027?",
+ "estilo": "vivo",
+ "poeira": false,
+ "fundo": -5,
+ "cauda": 0.03,
+ "legenda_blocos": 3,
+ "extra": "extra.js",
+ "objetos": {},
+ "planos": [
+  {
+   "de": "inicio",
+   "novo": "a folhinha vira os anos até 2027 e o zoom cai no d.C.",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.12,
+      2.0,
+      0
+     ],
+     "az": -8,
+     "el": 3,
+     "dist": 6.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.02,
+      1.88,
+      0
+     ],
+     "az": 2,
+     "el": 0,
+     "dist": 4.12,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "calendario"
+  },
+  {
+   "de": "A1:mundo",
+   "novo": "o mundo inteiro em 2027",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.08,
+      2.15,
+      0
+     ],
+     "az": -9,
+     "el": 4,
+     "dist": 7.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.08,
+      2.25,
+      0
+     ],
+     "az": 0,
+     "el": 2,
+     "dist": 6.7,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "globo"
+  },
+  {
+   "de": "A1:dez",
+   "novo": "e se fosse o ano 10.000?",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.08,
+      2.25,
+      0
+     ],
+     "az": 0,
+     "el": 2,
+     "dist": 6.7,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.06,
+      2.9,
+      0
+     ],
+     "az": 3,
+     "el": 0,
+     "dist": 5.4,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "dezmil"
+  },
+  {
+   "de": "B1",
+   "novo": "o mesmo calendário em quase todo o planeta",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.08,
+      2.1,
+      0
+     ],
+     "az": -8,
+     "el": 5,
+     "dist": 7.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.08,
+      2.1,
+      0
+     ],
+     "az": 2,
+     "el": 2,
+     "dist": 6.7,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "globo"
+  },
+  {
+   "de": "B1.2",
+   "novo": "o monge Dionísio, ano 525",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.5,
+      0
+     ],
+     "az": -8,
+     "el": 5,
+     "dist": 5.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.42,
+      0
+     ],
+     "az": 3,
+     "el": 3,
+     "dist": 4.9,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "monge"
+  },
+  {
+   "de": "B1.3",
+   "novo": "a história em duas partes",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.2,
+      0
+     ],
+     "az": -9,
+     "el": 3,
+     "dist": 7.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.2,
+      0
+     ],
+     "az": 0,
+     "el": 1,
+     "dist": 6.5,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "linha"
+  },
+  {
+   "de": "B1.6",
+   "novo": "o nascimento de Jesus no meio da linha",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.6,
+      -0.6
+     ],
+     "az": -7,
+     "el": 5,
+     "dist": 8.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.5,
+      -0.6
+     ],
+     "az": 2,
+     "el": 3,
+     "dist": 7.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "presepio"
+  },
+  {
+   "de": "C1",
+   "novo": "Êxodo 12 na Bíblia",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.95,
+      0
+     ],
+     "az": -8,
+     "el": 5,
+     "dist": 6.3,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.0,
+      0
+     ],
+     "az": 3,
+     "el": 2,
+     "dist": 5.7,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "biblia"
+  },
+  {
+   "de": "C1.3",
+   "novo": "Moisés no Egito",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.3,
+      1.2,
+      0
+     ],
+     "az": -5,
+     "el": 3,
+     "dist": 6.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.28,
+      0
+     ],
+     "az": 2,
+     "el": 2,
+     "dist": 7.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "moises"
+  },
+  {
+   "de": "C1.6",
+   "novo": "o povo livre no mar aberto",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.3,
+      0
+     ],
+     "az": 5,
+     "el": 7,
+     "dist": 7.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.18,
+      0
+     ],
+     "az": 0,
+     "el": 5,
+     "dist": 7.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "povo"
+  },
+  {
+   "de": "D1",
+   "novo": "os oito dias do Natal",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.5,
+      0
+     ],
+     "az": -7,
+     "el": 3,
+     "dist": 7.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.5,
+      0
+     ],
+     "az": 0,
+     "el": 1,
+     "dist": 7.0,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "dias"
+  },
+  {
+   "de": "D1.3",
+   "novo": "Lucas 2: o menino recebe o nome",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.55,
+      -0.6
+     ],
+     "az": 6,
+     "el": 4,
+     "dist": 7.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.45,
+      -0.3
+     ],
+     "az": 0,
+     "el": 2,
+     "dist": 6.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "presepio"
+  },
+  {
+   "de": "E1",
+   "novo": "a contagem dos segundos",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.05,
+      2.05,
+      0
+     ],
+     "az": 8,
+     "el": 4,
+     "dist": 6.9,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.05,
+      2.1,
+      0
+     ],
+     "az": 0,
+     "el": 2,
+     "dist": 6.2,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "relogio"
+  },
+  {
+   "de": "E1.2",
+   "novo": "a multidão com velas na frente da igreja",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.95,
+      -1.7
+     ],
+     "az": -6,
+     "el": 6,
+     "dist": 11.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.88,
+      -1.6
+     ],
+     "az": 1,
+     "el": 4,
+     "dist": 10.2,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "igreja"
+  },
+  {
+   "de": "E1.4",
+   "novo": "o culto",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.05,
+      -0.6
+     ],
+     "az": 5,
+     "el": 5,
+     "dist": 7.7,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.95,
+      -0.6
+     ],
+     "az": 0,
+     "el": 3,
+     "dist": 7.0,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "culto"
+  },
+  {
+   "de": "E1.5",
+   "novo": "a família em oração",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.45,
+      0
+     ],
+     "az": -6,
+     "el": 7,
+     "dist": 6.9,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.4,
+      0
+     ],
+     "az": 0,
+     "el": 5,
+     "dist": 6.3,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "familia"
+  },
+  {
+   "de": "E1.6",
+   "novo": "obrigado, 2026",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.25,
+      0
+     ],
+     "az": -7,
+     "el": 3,
+     "dist": 6.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.25,
+      0
+     ],
+     "az": 2,
+     "el": 2,
+     "dist": 5.9,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "velho"
+  },
+  {
+   "de": "E1.7",
+   "novo": "2027 entregue a Deus",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.25,
+      0
+     ],
+     "az": 2,
+     "el": 2,
+     "dist": 5.9,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.45,
+      0
+     ],
+     "az": 0,
+     "el": 0,
+     "dist": 6.8,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "novo"
+  },
+  {
+   "de": "F1",
+   "novo": "Eclesiastes 3 na Bíblia",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.95,
+      0
+     ],
+     "az": 8,
+     "el": 5,
+     "dist": 6.3,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.0,
+      0
+     ],
+     "az": -3,
+     "el": 2,
+     "dist": 5.7,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "biblia"
+  },
+  {
+   "de": "F1.2",
+   "novo": "a mesma árvore nas quatro estações",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.1,
+      2.0,
+      0
+     ],
+     "az": -6,
+     "el": 5,
+     "dist": 8.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.1,
+      1.9,
+      0
+     ],
+     "az": 0,
+     "el": 3,
+     "dist": 7.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "estacoes"
+  },
+  {
+   "de": "Q1",
+   "novo": "no culto",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.0,
+      -0.4
+     ],
+     "az": -4,
+     "el": 4,
+     "dist": 7.3,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.9,
+      -0.4
+     ],
+     "az": 1,
+     "el": 3,
+     "dist": 6.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "culto"
+  },
+  {
+   "de": "Q1.2",
+   "novo": "em casa",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.45,
+      0
+     ],
+     "az": 5,
+     "el": 6,
+     "dist": 6.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.36,
+      0
+     ],
+     "az": -1,
+     "el": 5,
+     "dist": 6.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "familia"
+  },
+  {
+   "de": "Q1.3",
+   "novo": "os dois: comenta aí",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.6,
+      0
+     ],
+     "az": 3,
+     "el": 3,
+     "dist": 7.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.55,
+      0
+     ],
+     "az": 0,
+     "el": 2,
+     "dist": 6.6,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "mascote"
+  }
+ ],
+ "eventos": [
+  {
+   "tipo": "som",
+   "em": "inicio+0.05",
+   "nota": "trinco",
+   "volume": 1.33
+  },
+  {
+   "tipo": "som",
+   "em": "inicio+0.19",
+   "nota": "trinco",
+   "volume": 1.33
+  },
+  {
+   "tipo": "som",
+   "em": "inicio+0.33",
+   "nota": "trinco",
+   "volume": 1.33
+  },
+  {
+   "tipo": "som",
+   "em": "inicio+0.47",
+   "nota": "trinco",
+   "volume": 1.33
+  },
+  {
+   "tipo": "som",
+   "em": "inicio+0.72",
+   "nota": "plim",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "A1:mundo",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "A1:dez+0.04",
+   "nota": "trava",
+   "volume": 1.36
+  },
+  {
+   "tipo": "som",
+   "em": "A1:dez+0.2",
+   "nota": "carimbo",
+   "volume": 1.22
+  },
+  {
+   "tipo": "som",
+   "em": "B1:calendario",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "B1:calendario+0.4",
+   "nota": "tique",
+   "volume": 0.5
+  },
+  {
+   "tipo": "som",
+   "em": "B1:calendario+0.8",
+   "nota": "tique",
+   "volume": 0.5
+  },
+  {
+   "tipo": "som",
+   "em": "B1:cristao",
+   "nota": "plim",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "B1:historia",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "B1:antes",
+   "nota": "trava",
+   "volume": 1.19
+  },
+  {
+   "tipo": "som",
+   "em": "B1:depois",
+   "nota": "plim",
+   "volume": 0.5
+  },
+  {
+   "tipo": "som",
+   "em": "B1:nascimento",
+   "nota": "plim",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "C1",
+   "nota": "grave",
+   "volume": 0.3
+  },
+  {
+   "tipo": "som",
+   "em": "C1:exodo",
+   "nota": "plim",
+   "volume": 0.4
+  },
+  {
+   "tipo": "som",
+   "em": "C1:marcar",
+   "nota": "impacto",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "C1:primeiro+5.52",
+   "nota": "carimbo",
+   "volume": 1.28
+  },
+  {
+   "tipo": "som",
+   "em": "C1:livramento",
+   "nota": "plim",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "D1",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "D1:oitavo",
+   "nota": "trava",
+   "volume": 1.53
+  },
+  {
+   "tipo": "som",
+   "em": "D1:lucas",
+   "nota": "tique",
+   "volume": 0.5
+  },
+  {
+   "tipo": "som",
+   "em": "D1:recebeu+0.3",
+   "nota": "plim",
+   "volume": 0.5
+  },
+  {
+   "tipo": "som",
+   "em": "E1+0.43",
+   "nota": "tique",
+   "volume": 0.9
+  },
+  {
+   "tipo": "som",
+   "em": "E1+0.86",
+   "nota": "tique",
+   "volume": 0.9
+  },
+  {
+   "tipo": "som",
+   "em": "E1+1.29",
+   "nota": "tique",
+   "volume": 0.9
+  },
+  {
+   "tipo": "som",
+   "em": "E1+1.72",
+   "nota": "tique",
+   "volume": 0.9
+  },
+  {
+   "tipo": "som",
+   "em": "E1:vigilia",
+   "nota": "plim",
+   "volume": 0.3
+  },
+  {
+   "tipo": "som",
+   "em": "E1:culto",
+   "nota": "tique",
+   "volume": 0.5
+  },
+  {
+   "tipo": "som",
+   "em": "E1:orando",
+   "nota": "tique",
+   "volume": 0.4
+  },
+  {
+   "tipo": "som",
+   "em": "E1:agradecendo",
+   "nota": "plim",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "E1:entregando",
+   "nota": "plim",
+   "volume": 0.5
+  },
+  {
+   "tipo": "som",
+   "em": "F1:eclesiastes",
+   "nota": "plim",
+   "volume": 0.4
+  },
+  {
+   "tipo": "som",
+   "em": "F1:certo",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "F1:cada",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "F1:debaixo",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:culto",
+   "nota": "tique",
+   "volume": 0.5
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:orando",
+   "nota": "tique",
+   "volume": 0.5
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:dois",
+   "nota": "plim",
+   "volume": 0.4
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:comenta",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "tremor",
+   "nome": "calendario",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "dc",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "globo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "dezmil",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "monge",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "linha",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "antes",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "depois",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "presepio",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "nome",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "biblia",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "moises",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "egito",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "mes",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "povo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "dias",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "relogio",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "igreja",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "culto",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "familia",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "velho",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "novo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "estacoes",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "mascote",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "igrejinha",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  }
+ ]
+}

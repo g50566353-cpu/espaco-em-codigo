@@ -570,6 +570,7 @@ reference:
 commands_verified: none
 next_actor: review
 use_evidence:
+  - 2026-12-31 used — recurred on the New Year video, two scene-writing calls and a test render came before the scan, although the summary listed the protocol first
   - 2026-12-31 used — recurred on the pen video, fixes, commits and one full final render came before the scan, although the summary listed the protocol first
   - 2026-12-30 used — recurred on the lock video, edits, two commits, a review and the final render start came before the scan, although the summary listed the protocol first
   - 2026-12-29 used — recurred on the Bluetooth video, props, scene and two frame sheets came before the scan, although the summary listed the protocol first
@@ -1043,6 +1044,7 @@ reference:
 commands_verified: none
 next_actor: review
 use_evidence:
+  - 2026-12-31 used — used on the New Year video, contrast warnings were read frame by frame and seven shots were reframed so the captions fall on the ground and not on white clothes
   - 2026-12-29 used — on the Bluetooth video the caption band warning fired on all 21 shots over a dark blue floor with clearly readable captions, so the warning is also a false positive there
 escalated:
 ---
@@ -1065,6 +1067,7 @@ reference:
 commands_verified: "`node estudio/espaco/ferramentas/piscar.mjs como_funciona_bluetooth` reported 0 of 56 instants; 12 consecutive frames of the final render tiled with ffmpeg showed full-width lines switching on and off frame by frame"
 next_actor: review
 use_evidence:
+  - 2026-12-31 used — used on the New Year video, the single-frame scan pointed at beach stripes strobing under a fast camera move, but its times were halved on the 12 fps draft and a reviewer placed them
   - 2026-12-31 used — recurred on the pen video, highlights on the rippling ink jumped every frame while the flicker check reported zero, found by tiling consecutive frames of the final
 escalated:
 ---
@@ -1109,5 +1112,47 @@ commands_verified: none
 next_actor: review
 use_evidence:
   - 2026-12-31 used — recurred on the pen video, the tip was drawn without its ball and the closed ball left the gap open, and a reviewer found both although the idea table had a state column
+escalated:
+---
+# 0052-roupa-por-cima-deixa-aparecer-a-de-baixo.md
+id: 52
+title: "A costume built over a pack character let the original hair and suspenders show through, no check looked under the costume, and the user reported it mid-render"
+status: open
+type: open-source
+skill: [video-espaco]
+proposes_skill: []
+target_file: []
+siblings_checked: "none — no family registry (skill-observations/skill-families.md absent); dressing pack characters with extra parts happens only in the video-espaco projects"
+area: "Quando o vocabulário do plano não basta (extra.js) and the overlap check"
+date: 2026-12-31
+session_context: "Short video on the origin of New Year, a woman dressed in a white turban and dress over a pack character"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: none
+next_actor: review
+use_evidence:
+escalated:
+---
+# 0053-tempo-da-palavra-casa-pelo-comeco.md
+id: 53
+title: "A word-timed event matched the start of a longer earlier word, so each number was revealed before the narration said it and the check reported zero alerts"
+status: open
+type: open-source
+skill: [video-espaco]
+proposes_skill: []
+target_file: [estudio/espaco/cenas/video.js]
+siblings_checked: "none — no family registry (skill-observations/skill-families.md absent); the word-time names exist only in the video-espaco engine"
+area: "Time names in the plan (word times resolved by prefix)"
+date: 2026-12-31
+session_context: "Short video on the origin of New Year, month names that hide the numbers seven to ten"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "`grep -n 'começa com' estudio/espaco/projetos/LEIA_O_PLANO.md` finds the rule at line 77, and `grep -n startsWith estudio/espaco/cenas/video.js` finds the match at line 78"
+next_actor: review
+use_evidence:
 escalated:
 ---

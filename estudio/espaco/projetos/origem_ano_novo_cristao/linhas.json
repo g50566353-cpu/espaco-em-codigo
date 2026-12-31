@@ -1,0 +1,1450 @@
+{
+ "titulo": "Por que estamos em 2027?",
+ "total": 46.867,
+ "linhas": [
+  {
+   "id": "A1",
+   "texto": "Você já parou pra pensar por que o mundo inteiro tá entrando em dois mil e vinte e sete, e não no ano dez mil?",
+   "t0": 0,
+   "t1": 5.15,
+   "dur": 5.15,
+   "pausa": 0,
+   "arquivo": "voz_final/A1.wav",
+   "pedacos": [
+    {
+     "texto": "Você já parou pra pensar",
+     "bruto": "Você já *parou* pra pensar",
+     "ouro": [
+      "parou"
+     ],
+     "ver": [
+      "dc"
+     ],
+     "t0": 0.06,
+     "t1": 1.08,
+     "palavras": [
+      {
+       "t": "Você",
+       "t0": 0.06,
+       "t1": 0.24
+      },
+      {
+       "t": "já",
+       "t0": 0.28,
+       "t1": 0.38
+      },
+      {
+       "t": "parou",
+       "t0": 0.4,
+       "t1": 0.58
+      },
+      {
+       "t": "pra",
+       "t0": 0.6,
+       "t1": 0.72
+      },
+      {
+       "t": "pensar",
+       "t0": 0.74,
+       "t1": 1.08
+      }
+     ]
+    },
+    {
+     "texto": "por que o mundo inteiro",
+     "bruto": "por que o mundo *inteiro*",
+     "ouro": [
+      "inteiro"
+     ],
+     "ver": [
+      "calendario"
+     ],
+     "t0": 1.16,
+     "t1": 2.2,
+     "palavras": [
+      {
+       "t": "por",
+       "t0": 1.16,
+       "t1": 1.26
+      },
+      {
+       "t": "que",
+       "t0": 1.32,
+       "t1": 1.38
+      },
+      {
+       "t": "o",
+       "t0": 1.4,
+       "t1": 1.46
+      },
+      {
+       "t": "mundo",
+       "t0": 1.56,
+       "t1": 1.78
+      },
+      {
+       "t": "inteiro",
+       "t0": 1.82,
+       "t1": 2.2
+      }
+     ]
+    },
+    {
+     "texto": "tá entrando em dois mil e vinte e sete,",
+     "bruto": "tá entrando em dois *mil* e vinte e sete,",
+     "ouro": [
+      "mil"
+     ],
+     "ver": [
+      "calendario"
+     ],
+     "t0": 2.26,
+     "t1": 4,
+     "palavras": [
+      {
+       "t": "tá",
+       "t0": 2.26,
+       "t1": 2.34
+      },
+      {
+       "t": "entrando",
+       "t0": 2.38,
+       "t1": 2.68
+      },
+      {
+       "t": "em",
+       "t0": 2.7,
+       "t1": 2.78
+      },
+      {
+       "t": "dois",
+       "t0": 3,
+       "t1": 3.15
+      },
+      {
+       "t": "mil",
+       "t0": 3.15,
+       "t1": 3.33
+      },
+      {
+       "t": "e",
+       "t0": 3.33,
+       "t1": 3.4
+      },
+      {
+       "t": "vinte",
+       "t0": 3.4,
+       "t1": 3.64
+      },
+      {
+       "t": "e",
+       "t0": 3.64,
+       "t1": 3.7
+      },
+      {
+       "t": "sete,",
+       "t0": 3.7,
+       "t1": 4
+      }
+     ]
+    },
+    {
+     "texto": "e não no ano dez mil?",
+     "bruto": "e não no ano *dez* mil?",
+     "ouro": [
+      "dez"
+     ],
+     "ver": [
+      "dezmil"
+     ],
+     "t0": 4.12,
+     "t1": 5.1,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 4.12,
+       "t1": 4.18
+      },
+      {
+       "t": "não",
+       "t0": 4.28,
+       "t1": 4.42
+      },
+      {
+       "t": "no",
+       "t0": 4.46,
+       "t1": 4.52
+      },
+      {
+       "t": "ano",
+       "t0": 4.56,
+       "t1": 4.68
+      },
+      {
+       "t": "dez",
+       "t0": 4.72,
+       "t1": 4.9
+      },
+      {
+       "t": "mil?",
+       "t0": 4.9,
+       "t1": 5.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "texto": "O calendário que quase o planeta inteiro usa foi organizado no mundo cristão e divide a história em duas: antes de Cristo e depois de Cristo, contando a partir do nascimento de Jesus.",
+   "t0": 5.15,
+   "t1": 14.13,
+   "dur": 8.98,
+   "pausa": 0,
+   "arquivo": "voz_final/B1.wav",
+   "pedacos": [
+    {
+     "texto": "O calendário que quase o planeta inteiro usa",
+     "bruto": "O *calendário* que quase o planeta inteiro usa",
+     "ouro": [
+      "calendário"
+     ],
+     "ver": [
+      "globo"
+     ],
+     "t0": 5.18,
+     "t1": 7.24,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 5.18,
+       "t1": 5.2
+      },
+      {
+       "t": "calendário",
+       "t0": 5.26,
+       "t1": 5.7
+      },
+      {
+       "t": "que",
+       "t0": 5.74,
+       "t1": 5.84
+      },
+      {
+       "t": "quase",
+       "t0": 5.9,
+       "t1": 6.12
+      },
+      {
+       "t": "o",
+       "t0": 6.14,
+       "t1": 6.18
+      },
+      {
+       "t": "planeta",
+       "t0": 6.2,
+       "t1": 6.52
+      },
+      {
+       "t": "inteiro",
+       "t0": 6.56,
+       "t1": 6.92
+      },
+      {
+       "t": "usa",
+       "t0": 7.04,
+       "t1": 7.24
+      }
+     ]
+    },
+    {
+     "texto": "foi organizado no mundo cristão",
+     "bruto": "foi organizado no mundo *cristão*",
+     "ouro": [
+      "cristão"
+     ],
+     "ver": [
+      "monge"
+     ],
+     "t0": 7.36,
+     "t1": 8.8,
+     "palavras": [
+      {
+       "t": "foi",
+       "t0": 7.36,
+       "t1": 7.44
+      },
+      {
+       "t": "organizado",
+       "t0": 7.48,
+       "t1": 8
+      },
+      {
+       "t": "no",
+       "t0": 8.039,
+       "t1": 8.1
+      },
+      {
+       "t": "mundo",
+       "t0": 8.16,
+       "t1": 8.34
+      },
+      {
+       "t": "cristão",
+       "t0": 8.38,
+       "t1": 8.8
+      }
+     ]
+    },
+    {
+     "texto": "e divide a história em duas:",
+     "bruto": "e divide a *história* em duas:",
+     "ouro": [
+      "história"
+     ],
+     "ver": [
+      "linha"
+     ],
+     "t0": 8.9,
+     "t1": 10.22,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 8.9,
+       "t1": 8.92
+      },
+      {
+       "t": "divide",
+       "t0": 8.98,
+       "t1": 9.2
+      },
+      {
+       "t": "a",
+       "t0": 9.22,
+       "t1": 9.24
+      },
+      {
+       "t": "história",
+       "t0": 9.28,
+       "t1": 9.68
+      },
+      {
+       "t": "em",
+       "t0": 9.72,
+       "t1": 9.8
+      },
+      {
+       "t": "duas:",
+       "t0": 9.88,
+       "t1": 10.22
+      }
+     ]
+    },
+    {
+     "texto": "antes de Cristo",
+     "bruto": "*antes* de Cristo",
+     "ouro": [
+      "antes"
+     ],
+     "ver": [
+      "antes"
+     ],
+     "t0": 10.34,
+     "t1": 11.06,
+     "palavras": [
+      {
+       "t": "antes",
+       "t0": 10.34,
+       "t1": 10.56
+      },
+      {
+       "t": "de",
+       "t0": 10.6,
+       "t1": 10.7
+      },
+      {
+       "t": "Cristo",
+       "t0": 10.72,
+       "t1": 11.06
+      }
+     ]
+    },
+    {
+     "texto": "e depois de Cristo,",
+     "bruto": "e *depois* de Cristo,",
+     "ouro": [
+      "depois"
+     ],
+     "ver": [
+      "depois"
+     ],
+     "t0": 11.14,
+     "t1": 12.02,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 11.14,
+       "t1": 11.16
+      },
+      {
+       "t": "depois",
+       "t0": 11.22,
+       "t1": 11.56
+      },
+      {
+       "t": "de",
+       "t0": 11.6,
+       "t1": 11.64
+      },
+      {
+       "t": "Cristo,",
+       "t0": 11.7,
+       "t1": 12.02
+      }
+     ]
+    },
+    {
+     "texto": "contando a partir do nascimento de Jesus.",
+     "bruto": "contando a partir do *nascimento* de Jesus.",
+     "ouro": [
+      "nascimento"
+     ],
+     "ver": [
+      "presepio"
+     ],
+     "t0": 12.1,
+     "t1": 13.98,
+     "palavras": [
+      {
+       "t": "contando",
+       "t0": 12.1,
+       "t1": 12.42
+      },
+      {
+       "t": "a",
+       "t0": 12.44,
+       "t1": 12.48
+      },
+      {
+       "t": "partir",
+       "t0": 12.52,
+       "t1": 12.8
+      },
+      {
+       "t": "do",
+       "t0": 12.84,
+       "t1": 12.88
+      },
+      {
+       "t": "nascimento",
+       "t0": 12.94,
+       "t1": 13.44
+      },
+      {
+       "t": "de",
+       "t0": 13.48,
+       "t1": 13.56
+      },
+      {
+       "t": "Jesus.",
+       "t0": 13.6,
+       "t1": 13.98
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "texto": "Já o primeiro Ano Novo da Bíblia tá em Êxodo doze: Deus mandou Moisés marcar o mês da saída do Egito como o primeiro do ano. Recomeçar era sinal de livramento e gratidão!",
+   "t0": 14.13,
+   "t1": 23.47,
+   "dur": 9.34,
+   "pausa": 0,
+   "arquivo": "voz_final/C1.wav",
+   "pedacos": [
+    {
+     "texto": "Já o primeiro Ano Novo da Bíblia",
+     "bruto": "Já o *primeiro* Ano Novo da Bíblia",
+     "ouro": [
+      "primeiro"
+     ],
+     "ver": [
+      "biblia"
+     ],
+     "t0": 14.16,
+     "t1": 15.62,
+     "palavras": [
+      {
+       "t": "Já",
+       "t0": 14.16,
+       "t1": 14.26
+      },
+      {
+       "t": "o",
+       "t0": 14.28,
+       "t1": 14.34
+      },
+      {
+       "t": "primeiro",
+       "t0": 14.38,
+       "t1": 14.74
+      },
+      {
+       "t": "Ano",
+       "t0": 14.78,
+       "t1": 14.9
+      },
+      {
+       "t": "Novo",
+       "t0": 14.96,
+       "t1": 15.12
+      },
+      {
+       "t": "da",
+       "t0": 15.16,
+       "t1": 15.22
+      },
+      {
+       "t": "Bíblia",
+       "t0": 15.32,
+       "t1": 15.62
+      }
+     ]
+    },
+    {
+     "texto": "tá em Êxodo doze:",
+     "bruto": "tá em *Êxodo* doze:",
+     "ouro": [
+      "Êxodo"
+     ],
+     "ver": [
+      "biblia"
+     ],
+     "t0": 15.72,
+     "t1": 16.76,
+     "palavras": [
+      {
+       "t": "tá",
+       "t0": 15.72,
+       "t1": 15.8
+      },
+      {
+       "t": "em",
+       "t0": 15.82,
+       "t1": 15.94
+      },
+      {
+       "t": "Êxodo",
+       "t0": 16,
+       "t1": 16.28
+      },
+      {
+       "t": "doze:",
+       "t0": 16.42,
+       "t1": 16.76
+      }
+     ]
+    },
+    {
+     "texto": "Deus mandou Moisés",
+     "bruto": "Deus mandou *Moisés*",
+     "ouro": [
+      "Moisés"
+     ],
+     "ver": [
+      "moises"
+     ],
+     "t0": 16.9,
+     "t1": 17.78,
+     "palavras": [
+      {
+       "t": "Deus",
+       "t0": 16.9,
+       "t1": 17.08
+      },
+      {
+       "t": "mandou",
+       "t0": 17.12,
+       "t1": 17.32
+      },
+      {
+       "t": "Moisés",
+       "t0": 17.36,
+       "t1": 17.78
+      }
+     ]
+    },
+    {
+     "texto": "marcar o mês da saída do Egito",
+     "bruto": "marcar o mês da saída do *Egito*",
+     "ouro": [
+      "Egito"
+     ],
+     "ver": [
+      "egito"
+     ],
+     "t0": 17.84,
+     "t1": 19.48,
+     "palavras": [
+      {
+       "t": "marcar",
+       "t0": 17.84,
+       "t1": 18.12
+      },
+      {
+       "t": "o",
+       "t0": 18.16,
+       "t1": 18.2
+      },
+      {
+       "t": "mês",
+       "t0": 18.28,
+       "t1": 18.48
+      },
+      {
+       "t": "da",
+       "t0": 18.52,
+       "t1": 18.58
+      },
+      {
+       "t": "saída",
+       "t0": 18.7,
+       "t1": 18.98
+      },
+      {
+       "t": "do",
+       "t0": 19.02,
+       "t1": 19.08
+      },
+      {
+       "t": "Egito",
+       "t0": 19.14,
+       "t1": 19.48
+      }
+     ]
+    },
+    {
+     "texto": "como o primeiro do ano.",
+     "bruto": "como o *primeiro* do ano.",
+     "ouro": [
+      "primeiro"
+     ],
+     "ver": [
+      "mes"
+     ],
+     "t0": 19.58,
+     "t1": 20.62,
+     "palavras": [
+      {
+       "t": "como",
+       "t0": 19.58,
+       "t1": 19.72
+      },
+      {
+       "t": "o",
+       "t0": 19.74,
+       "t1": 19.8
+      },
+      {
+       "t": "primeiro",
+       "t0": 19.84,
+       "t1": 20.22
+      },
+      {
+       "t": "do",
+       "t0": 20.28,
+       "t1": 20.36
+      },
+      {
+       "t": "ano.",
+       "t0": 20.44,
+       "t1": 20.62
+      }
+     ]
+    },
+    {
+     "texto": "Recomeçar era sinal de livramento e gratidão!",
+     "bruto": "Recomeçar era sinal de *livramento* e gratidão!",
+     "ouro": [
+      "livramento"
+     ],
+     "ver": [
+      "povo"
+     ],
+     "t0": 20.7,
+     "t1": 23.42,
+     "palavras": [
+      {
+       "t": "Recomeçar",
+       "t0": 20.7,
+       "t1": 21.36
+      },
+      {
+       "t": "era",
+       "t0": 21.4,
+       "t1": 21.54
+      },
+      {
+       "t": "sinal",
+       "t0": 21.6,
+       "t1": 21.8
+      },
+      {
+       "t": "de",
+       "t0": 21.86,
+       "t1": 21.92
+      },
+      {
+       "t": "livramento",
+       "t0": 21.98,
+       "t1": 22.68
+      },
+      {
+       "t": "e",
+       "t0": 22.7,
+       "t1": 22.74
+      },
+      {
+       "t": "gratidão!",
+       "t0": 22.84,
+       "t1": 23.42
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "texto": "E o primeiro de janeiro? É o oitavo dia do Natal, quando, em Lucas dois, o menino recebeu o nome de Jesus.",
+   "t0": 23.47,
+   "t1": 28.79,
+   "dur": 5.32,
+   "pausa": 0,
+   "arquivo": "voz_final/D1.wav",
+   "pedacos": [
+    {
+     "texto": "E o primeiro de janeiro?",
+     "bruto": "E o primeiro de *janeiro*?",
+     "ouro": [
+      "janeiro"
+     ],
+     "ver": [
+      "dias"
+     ],
+     "t0": 23.5,
+     "t1": 24.38,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 23.5,
+       "t1": 23.52
+      },
+      {
+       "t": "o",
+       "t0": 23.54,
+       "t1": 23.58
+      },
+      {
+       "t": "primeiro",
+       "t0": 23.62,
+       "t1": 23.9
+      },
+      {
+       "t": "de",
+       "t0": 23.94,
+       "t1": 24
+      },
+      {
+       "t": "janeiro?",
+       "t0": 24.04,
+       "t1": 24.38
+      }
+     ]
+    },
+    {
+     "texto": "É o oitavo dia do Natal,",
+     "bruto": "É o *oitavo* dia do Natal,",
+     "ouro": [
+      "oitavo"
+     ],
+     "ver": [
+      "dias"
+     ],
+     "t0": 24.48,
+     "t1": 25.72,
+     "palavras": [
+      {
+       "t": "É",
+       "t0": 24.48,
+       "t1": 24.5
+      },
+      {
+       "t": "o",
+       "t0": 24.54,
+       "t1": 24.56
+      },
+      {
+       "t": "oitavo",
+       "t0": 24.62,
+       "t1": 25.02
+      },
+      {
+       "t": "dia",
+       "t0": 25.12,
+       "t1": 25.26
+      },
+      {
+       "t": "do",
+       "t0": 25.3,
+       "t1": 25.36
+      },
+      {
+       "t": "Natal,",
+       "t0": 25.4,
+       "t1": 25.72
+      }
+     ]
+    },
+    {
+     "texto": "quando, em Lucas dois,",
+     "bruto": "quando, em *Lucas* dois,",
+     "ouro": [
+      "Lucas"
+     ],
+     "ver": [
+      "presepio"
+     ],
+     "t0": 25.82,
+     "t1": 26.9,
+     "palavras": [
+      {
+       "t": "quando,",
+       "t0": 25.82,
+       "t1": 26.06
+      },
+      {
+       "t": "em",
+       "t0": 26.18,
+       "t1": 26.28
+      },
+      {
+       "t": "Lucas",
+       "t0": 26.32,
+       "t1": 26.58
+      },
+      {
+       "t": "dois,",
+       "t0": 26.66,
+       "t1": 26.9
+      }
+     ]
+    },
+    {
+     "texto": "o menino recebeu o nome de Jesus.",
+     "bruto": "o menino recebeu o nome de *Jesus*.",
+     "ouro": [
+      "Jesus"
+     ],
+     "ver": [
+      "nome"
+     ],
+     "t0": 27,
+     "t1": 28.72,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 27,
+       "t1": 27.02
+      },
+      {
+       "t": "menino",
+       "t0": 27.08,
+       "t1": 27.38
+      },
+      {
+       "t": "recebeu",
+       "t0": 27.42,
+       "t1": 27.84
+      },
+      {
+       "t": "o",
+       "t0": 27.88,
+       "t1": 27.92
+      },
+      {
+       "t": "nome",
+       "t0": 27.98,
+       "t1": 28.18
+      },
+      {
+       "t": "de",
+       "t0": 28.22,
+       "t1": 28.28
+      },
+      {
+       "t": "Jesus.",
+       "t0": 28.34,
+       "t1": 28.72
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E1",
+   "texto": "Por isso, em vez de só contar os segundos, milhões de cristãos passam a virada em vigília, no culto ou orando em família, agradecendo o ano que terminou e entregando o próximo a Deus.",
+   "t0": 28.79,
+   "t1": 38.35,
+   "dur": 9.56,
+   "pausa": 0,
+   "arquivo": "voz_final/E1.wav",
+   "pedacos": [
+    {
+     "texto": "Por isso, em vez de só contar os segundos,",
+     "bruto": "Por isso, em vez de só contar os *segundos*,",
+     "ouro": [
+      "segundos"
+     ],
+     "ver": [
+      "relogio"
+     ],
+     "t0": 28.82,
+     "t1": 30.78,
+     "palavras": [
+      {
+       "t": "Por",
+       "t0": 28.82,
+       "t1": 28.92
+      },
+      {
+       "t": "isso,",
+       "t0": 29,
+       "t1": 29.18
+      },
+      {
+       "t": "em",
+       "t0": 29.3,
+       "t1": 29.36
+      },
+      {
+       "t": "vez",
+       "t0": 29.4,
+       "t1": 29.54
+      },
+      {
+       "t": "de",
+       "t0": 29.58,
+       "t1": 29.64
+      },
+      {
+       "t": "só",
+       "t0": 29.78,
+       "t1": 29.88
+      },
+      {
+       "t": "contar",
+       "t0": 29.94,
+       "t1": 30.22
+      },
+      {
+       "t": "os",
+       "t0": 30.24,
+       "t1": 30.32
+      },
+      {
+       "t": "segundos,",
+       "t0": 30.36,
+       "t1": 30.78
+      }
+     ]
+    },
+    {
+     "texto": "milhões de cristãos",
+     "bruto": "*milhões* de cristãos",
+     "ouro": [
+      "milhões"
+     ],
+     "ver": [
+      "igreja"
+     ],
+     "t0": 30.94,
+     "t1": 31.98,
+     "palavras": [
+      {
+       "t": "milhões",
+       "t0": 30.94,
+       "t1": 31.36
+      },
+      {
+       "t": "de",
+       "t0": 31.4,
+       "t1": 31.46
+      },
+      {
+       "t": "cristãos",
+       "t0": 31.5,
+       "t1": 31.98
+      }
+     ]
+    },
+    {
+     "texto": "passam a virada em vigília,",
+     "bruto": "passam a virada em *vigília*,",
+     "ouro": [
+      "vigília"
+     ],
+     "ver": [
+      "igreja"
+     ],
+     "t0": 32.06,
+     "t1": 33.4,
+     "palavras": [
+      {
+       "t": "passam",
+       "t0": 32.06,
+       "t1": 32.299
+      },
+      {
+       "t": "a",
+       "t0": 32.32,
+       "t1": 32.36
+      },
+      {
+       "t": "virada",
+       "t0": 32.42,
+       "t1": 32.78
+      },
+      {
+       "t": "em",
+       "t0": 32.82,
+       "t1": 32.92
+      },
+      {
+       "t": "vigília,",
+       "t0": 32.96,
+       "t1": 33.4
+      }
+     ]
+    },
+    {
+     "texto": "no culto",
+     "bruto": "no *culto*",
+     "ouro": [
+      "culto"
+     ],
+     "ver": [
+      "culto"
+     ],
+     "t0": 33.5,
+     "t1": 34.14,
+     "palavras": [
+      {
+       "t": "no",
+       "t0": 33.5,
+       "t1": 33.64
+      },
+      {
+       "t": "culto",
+       "t0": 33.68,
+       "t1": 34.14
+      }
+     ]
+    },
+    {
+     "texto": "ou orando em família,",
+     "bruto": "ou *orando* em família,",
+     "ouro": [
+      "orando"
+     ],
+     "ver": [
+      "familia"
+     ],
+     "t0": 34.22,
+     "t1": 35.2,
+     "palavras": [
+      {
+       "t": "ou",
+       "t0": 34.22,
+       "t1": 34.38
+      },
+      {
+       "t": "orando",
+       "t0": 34.44,
+       "t1": 34.7
+      },
+      {
+       "t": "em",
+       "t0": 34.72,
+       "t1": 34.8
+      },
+      {
+       "t": "família,",
+       "t0": 34.86,
+       "t1": 35.2
+      }
+     ]
+    },
+    {
+     "texto": "agradecendo o ano que terminou",
+     "bruto": "*agradecendo* o ano que terminou",
+     "ouro": [
+      "agradecendo"
+     ],
+     "ver": [
+      "velho"
+     ],
+     "t0": 35.32,
+     "t1": 36.72,
+     "palavras": [
+      {
+       "t": "agradecendo",
+       "t0": 35.32,
+       "t1": 35.96
+      },
+      {
+       "t": "o",
+       "t0": 36,
+       "t1": 36.04
+      },
+      {
+       "t": "ano",
+       "t0": 36.08,
+       "t1": 36.2
+      },
+      {
+       "t": "que",
+       "t0": 36.22,
+       "t1": 36.3
+      },
+      {
+       "t": "terminou",
+       "t0": 36.34,
+       "t1": 36.72
+      }
+     ]
+    },
+    {
+     "texto": "e entregando o próximo a Deus.",
+     "bruto": "e *entregando* o próximo a Deus.",
+     "ouro": [
+      "entregando"
+     ],
+     "ver": [
+      "novo"
+     ],
+     "t0": 36.82,
+     "t1": 38.28,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 36.82,
+       "t1": 36.86
+      },
+      {
+       "t": "entregando",
+       "t0": 36.9,
+       "t1": 37.42
+      },
+      {
+       "t": "o",
+       "t0": 37.44,
+       "t1": 37.5
+      },
+      {
+       "t": "próximo",
+       "t0": 37.54,
+       "t1": 37.88
+      },
+      {
+       "t": "a",
+       "t0": 37.92,
+       "t1": 37.94
+      },
+      {
+       "t": "Deus.",
+       "t0": 38,
+       "t1": 38.28
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F1",
+   "texto": "Como diz Eclesiastes três: há um tempo certo pra cada propósito debaixo do céu.",
+   "t0": 38.35,
+   "t1": 42.65,
+   "dur": 4.3,
+   "pausa": 0,
+   "arquivo": "voz_final/F1.wav",
+   "pedacos": [
+    {
+     "texto": "Como diz Eclesiastes três:",
+     "bruto": "Como diz *Eclesiastes* três:",
+     "ouro": [
+      "Eclesiastes"
+     ],
+     "ver": [
+      "biblia"
+     ],
+     "t0": 38.38,
+     "t1": 39.72,
+     "palavras": [
+      {
+       "t": "Como",
+       "t0": 38.38,
+       "t1": 38.52
+      },
+      {
+       "t": "diz",
+       "t0": 38.58,
+       "t1": 38.7
+      },
+      {
+       "t": "Eclesiastes",
+       "t0": 38.76,
+       "t1": 39.38
+      },
+      {
+       "t": "três:",
+       "t0": 39.44,
+       "t1": 39.72
+      }
+     ]
+    },
+    {
+     "texto": "há um tempo certo",
+     "bruto": "há um *tempo* certo",
+     "ouro": [
+      "tempo"
+     ],
+     "ver": [
+      "estacoes"
+     ],
+     "t0": 39.82,
+     "t1": 40.78,
+     "palavras": [
+      {
+       "t": "há",
+       "t0": 39.82,
+       "t1": 39.88
+      },
+      {
+       "t": "um",
+       "t0": 39.92,
+       "t1": 40
+      },
+      {
+       "t": "tempo",
+       "t0": 40.04,
+       "t1": 40.26
+      },
+      {
+       "t": "certo",
+       "t0": 40.46,
+       "t1": 40.78
+      }
+     ]
+    },
+    {
+     "texto": "pra cada propósito debaixo do céu.",
+     "bruto": "pra cada *propósito* debaixo do céu.",
+     "ouro": [
+      "propósito"
+     ],
+     "ver": [
+      "estacoes"
+     ],
+     "t0": 40.86,
+     "t1": 42.62,
+     "palavras": [
+      {
+       "t": "pra",
+       "t0": 40.86,
+       "t1": 41
+      },
+      {
+       "t": "cada",
+       "t0": 41.04,
+       "t1": 41.24
+      },
+      {
+       "t": "propósito",
+       "t0": 41.28,
+       "t1": 41.84
+      },
+      {
+       "t": "debaixo",
+       "t0": 41.88,
+       "t1": 42.24
+      },
+      {
+       "t": "do",
+       "t0": 42.28,
+       "t1": 42.34
+      },
+      {
+       "t": "céu.",
+       "t0": 42.44,
+       "t1": 42.62
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q1",
+   "texto": "Você passa a virada no culto, orando em casa com a família ou os dois? Comenta aí!",
+   "t0": 42.65,
+   "t1": 46.867,
+   "dur": 4.217,
+   "pausa": 0,
+   "arquivo": "voz_final/Q1.wav",
+   "pedacos": [
+    {
+     "texto": "Você passa a virada no culto,",
+     "bruto": "Você passa a virada no *culto*,",
+     "ouro": [
+      "culto"
+     ],
+     "ver": [
+      "culto"
+     ],
+     "t0": 42.68,
+     "t1": 44,
+     "palavras": [
+      {
+       "t": "Você",
+       "t0": 42.68,
+       "t1": 42.88
+      },
+      {
+       "t": "passa",
+       "t0": 42.92,
+       "t1": 43.08
+      },
+      {
+       "t": "a",
+       "t0": 43.12,
+       "t1": 43.14
+      },
+      {
+       "t": "virada",
+       "t0": 43.18,
+       "t1": 43.44
+      },
+      {
+       "t": "no",
+       "t0": 43.46,
+       "t1": 43.56
+      },
+      {
+       "t": "culto,",
+       "t0": 43.6,
+       "t1": 44
+      }
+     ]
+    },
+    {
+     "texto": "orando em casa com a família",
+     "bruto": "*orando* em casa com a família",
+     "ouro": [
+      "orando"
+     ],
+     "ver": [
+      "familia"
+     ],
+     "t0": 44.2,
+     "t1": 45.56,
+     "palavras": [
+      {
+       "t": "orando",
+       "t0": 44.2,
+       "t1": 44.42
+      },
+      {
+       "t": "em",
+       "t0": 44.44,
+       "t1": 44.56
+      },
+      {
+       "t": "casa",
+       "t0": 44.6,
+       "t1": 44.88
+      },
+      {
+       "t": "com",
+       "t0": 44.92,
+       "t1": 44.98
+      },
+      {
+       "t": "a",
+       "t0": 45.02,
+       "t1": 45.06
+      },
+      {
+       "t": "família",
+       "t0": 45.1,
+       "t1": 45.56
+      }
+     ]
+    },
+    {
+     "texto": "ou os dois?",
+     "bruto": "ou os *dois*?",
+     "ouro": [
+      "dois"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 45.76,
+     "t1": 46.26,
+     "palavras": [
+      {
+       "t": "ou",
+       "t0": 45.76,
+       "t1": 45.82
+      },
+      {
+       "t": "os",
+       "t0": 45.86,
+       "t1": 45.94
+      },
+      {
+       "t": "dois?",
+       "t0": 45.98,
+       "t1": 46.26
+      }
+     ]
+    },
+    {
+     "texto": "Comenta aí!",
+     "bruto": "*Comenta* aí!",
+     "ouro": [
+      "Comenta"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 46.34,
+     "t1": 46.8,
+     "palavras": [
+      {
+       "t": "Comenta",
+       "t0": 46.34,
+       "t1": 46.6
+      },
+      {
+       "t": "aí!",
+       "t0": 46.64,
+       "t1": 46.8
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "voz": "final"
+}
