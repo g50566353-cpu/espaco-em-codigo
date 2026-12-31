@@ -43,8 +43,8 @@ export class Entrada {
   le() {
     const b = this.bot, e = (a, c) => (a ? 1 : 0) - (c ? 1 : 0), ar = this.modo === 'ar', chao = this.modo === 'chao';
     const i = { x: limitar(e(this.tem('KeyD', 'ArrowRight'), this.tem('KeyA', 'ArrowLeft')) + this.pino.x, -1, 1), y: limitar(e(this.tem('KeyW', 'ArrowUp') || (chao && b.acel), this.tem('KeyS', 'ArrowDown') || (chao && b.re)) + this.pino.y * (chao && (b.acel || b.re) ? 0 : 1), -1, 1),
-      corre: this.tem('ShiftLeft', 'ShiftRight') || !!b.nitro, pula: this.foi('Space') || !!b.pulou, freioMao: this.tem('Space') || !!b.freio || (ar && !!b.acel), mergulha: this.tem('KeyX', 'ControlLeft') || (ar && !!b.re), entra: this.foi('KeyE', 'KeyF', 'Enter') || !!b.entrou, buzina: this.tem('KeyH') || !!b.buzina, acena: this.foi('KeyG'), ox: this.ox, oy: this.oy };
-    this.ox = this.oy = 0; this.apertou.clear(); b.pulou = b.entrou = false; return i;
+      corre: this.tem('ShiftLeft', 'ShiftRight') || !!b.nitro, pula: this.foi('Space') || !!b.pulou, freioMao: this.tem('Space') || !!b.freio || (ar && !!b.acel), mergulha: this.tem('KeyX', 'ControlLeft') || (ar && !!b.re), entra: this.foi('KeyE', 'KeyF', 'Enter') || !!b.entrou, buzina: this.tem('KeyH') || !!b.buzina, acena: this.foi('KeyG') || !!b.aguou, ox: this.ox, oy: this.oy };
+    this.ox = this.oy = 0; this.apertou.clear(); b.pulou = b.entrou = b.aguou = false; return i;
   }
   /** Controles de toque: alavanca à esquerda, câmera arrastando, botões à direita. */
   ligaToque(raiz) {
@@ -54,7 +54,7 @@ export class Entrada {
     const fim = (e) => { if (e.pointerId !== id) return; id = null; this.pino.x = this.pino.y = 0; bola.style.transform = ''; }; base.addEventListener('pointerup', fim); base.addEventListener('pointercancel', fim);
     const olha = (e) => olhos.set(e.pointerId, [e.clientX, e.clientY]); this.tela.addEventListener('pointerdown', olha);
     addEventListener('pointermove', (e) => { const u = olhos.get(e.pointerId); if (!u) return; const [dx, dy] = desgira(e.clientX - u[0], e.clientY - u[1]); this.ox += dx * 2.2; this.oy += dy * 2.2; olha(e); }); for (const f of ['pointerup', 'pointercancel']) addEventListener(f, (e) => olhos.delete(e.pointerId));
-    for (const b of raiz.querySelectorAll('[data-b]')) { const n = b.dataset.b; b.addEventListener('pointerdown', () => { this.bot[n] = true; if (n === 'freio') this.bot.pulou = true; if (n === 'entra') this.bot.entrou = true; b.classList.add('on'); }); for (const f of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(f, () => { this.bot[n] = false; b.classList.remove('on'); }); }
+    for (const b of raiz.querySelectorAll('[data-b]')) { const n = b.dataset.b; b.addEventListener('pointerdown', () => { this.bot[n] = true; if (n === 'freio') this.bot.pulou = true; if (n === 'entra') this.bot.entrou = true; if (n === 'agua') this.bot.aguou = true; b.classList.add('on'); }); for (const f of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(f, () => { this.bot[n] = false; b.classList.remove('on'); }); }
     raiz.addEventListener('touchstart', (e) => { e.preventDefault(); }, { passive: false }); this.tela.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false }); for (const g of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(g, (e) => e.preventDefault());
   }
 }

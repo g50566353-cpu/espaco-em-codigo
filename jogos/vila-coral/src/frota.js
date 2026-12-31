@@ -2,12 +2,13 @@
 import * as THREE from 'three';
 import { animado, clipesDe, junta, modelo, MAT, U } from 'jogo/modelos.js';
 import { BARCOS } from 'jogo/pecas.js';
+import { CAMINHAO, letreiro, mexe } from 'jogo/bombeiros.js';
 import { amortece, difAng, limitar, mistura, dist } from 'jogo/base.js';
 import { alturaChao, empurrar, fundura, nivelAgua, ondaMar, piso, naPonte, rua, LIM } from 'jogo/mapa.js';
 
 const T = (n, nome, vmax, acel, giro, op = {}) => ({ n, nome, vmax, acel, giro, meio: 'terra', fechado: true, som: 1, ...op });
 export const TIPOS = {
-  popular: T(80, 'Carro popular', 25, 9, 1.55), esportivo: T(81, 'Carro esportivo', 40, 16, 1.6, { som: 1.35 }), caminhonete: T(82, 'Caminhonete', 27, 9, 1.4, { som: 0.85 }), caminhao: T(83, 'Caminhão', 20, 5.5, 1.05, { som: 0.6 }), bombeiro: T(83, 'Caminhão dos bombeiros', 25, 8, 1.15, { som: 0.65, sirene: true, pinta: { orange: [0.82, 0.05, 0.06], white: [0.9, 0.12, 0.1] } }),
+  popular: T(80, 'Carro popular', 25, 9, 1.55), esportivo: T(81, 'Carro esportivo', 40, 16, 1.6, { som: 1.35 }), caminhonete: T(82, 'Caminhonete', 27, 9, 1.4, { som: 0.85 }), caminhao: T(83, 'Caminhão', 20, 5.5, 1.05, { som: 0.6 }), bombeiro: T(CAMINHAO, 'Caminhão dos bombeiros', 26, 8.5, 1.15, { som: 0.65, sirene: true, medida: [2.5, 3.3, 8] }),
   onibus: T(84, 'Ônibus', 20, 5.5, 1.0, { som: 0.55 }), van: T(85, 'Van', 23, 7.5, 1.3, { som: 0.8 }), moto: T(86, 'Moto', 33, 14, 1.9, { fechado: false, duas: true, som: 1.6, banco: [0, 3.5, 0.1], monta: [0.62, 0.1, 1.05] }), bicicleta: T(87, 'Bicicleta', 11, 5, 2.1, { fechado: false, duas: true, som: 0, banco: [0, 3.5, 0.1], monta: [0.45, 0.05, 1.05] }),
   ambulancia: T(88, 'Ambulância', 30, 10.5, 1.4, { sirene: true, som: 0.9 }), viatura: T(89, 'Viatura', 34, 12, 1.5, { sirene: true }), trator: T(90, 'Trator', 11, 5, 1.5, { som: 0.5 }),
   aviao: T(91, 'Avião', 46, 9, 0.85, { meio: 'ar', asa: true, som: 0.7 }), helicoptero: T(92, 'Helicóptero', 25, 9, 1.5, { meio: 'ar', som: 0.75 }),
@@ -37,7 +38,7 @@ class Espuma {
 export class Veiculo {
   constructor(cena, tipo, x, z, a = 0, cor = null) {
     const e = (this.e = TIPOS[tipo]); if (!e) throw new Error('veículo ' + tipo); this.id = ++serie; this.tipo = tipo; this.cena = cena; const m = modelo(e.n), pinta = e.pinta || (cor && CORES[tipo] ? { [CORES[tipo][0]]: cor } : null); this.cor = cor;
-    this.L = m.tam[2] * U; this.W = Math.min(m.tam[0] * U, e.asa ? 3.2 : 99); this.H = m.tam[1] * U; if (tipo === 'helicoptero') { this.L = 6; this.W = 2.4; } this.corpo = animado(e.n, pinta); cena.add(this.corpo.grupo); if (BARCOS[tipo]) { this.extra = new THREE.Mesh(detalhe(tipo, 0), MAT); this.extra.castShadow = this.extra.receiveShadow = true; this.corpo.grupo.add(this.extra); }
+    this.L = m.tam[2] * U; this.W = Math.min(m.tam[0] * U, e.asa ? 3.2 : 99); this.H = m.tam[1] * U; if (tipo === 'helicoptero') { this.L = 6; this.W = 2.4; } if (e.medida) [this.W, this.H, this.L] = e.medida; this.corpo = animado(e.n, pinta); cena.add(this.corpo.grupo); if (BARCOS[tipo]) { this.extra = new THREE.Mesh(detalhe(tipo, 0), MAT); this.extra.castShadow = this.extra.receiveShadow = true; this.corpo.grupo.add(this.extra); } if (tipo === 'bombeiro') { this.placa = letreiro(); this.corpo.grupo.add(this.placa); }
     this.x = x; this.z = z; this.a = a; this.y = this.solo(x, z, 99); this.vx = this.vz = this.vy = 0; this.v = 0; this.dir = 0; this.roda = 0; this.inc = this.rol = 0; this.ctl = { acel: 0, dir: 0, freio: false, sobe: 0, turbo: false }; this.dono = null; this.noAr = false; this.t = Math.random() * 9; this.parado = 0; this.batida = 0;
     // Rodas: ossos dos eixos. As da frente também viram.
     this.eixos = m.ossos.map((o, i) => ({ o, i })).filter(({ o }) => /^Eixo/.test(o.n)).map(({ i }) => { const b = this.corpo.ossos[i], p = new THREE.Vector3(); this.corpo.grupo.updateMatrixWorld(true); b.getWorldPosition(p); this.corpo.grupo.worldToLocal(p); return { b, q: b.quaternion.clone(), frente: p.z > this.L * 0.12, r: Math.max(0.2, p.y) }; });
@@ -100,6 +101,7 @@ export class Veiculo {
     else if (!this.noAr) { const h = (x, z) => this.solo(x, z, this.y + 0.2); inc = Math.atan2(h(this.x - S * l, this.z - C * l) - h(this.x + S * l, this.z + C * l), 2 * l); rol = Math.atan2(h(this.x - C * w, this.z + S * w) - h(this.x + C * w, this.z - S * w), 2 * w) * -1; inc = limitar(inc, -0.4, 0.4); rol = limitar(rol, -0.3, 0.3); if (e.duas) rol = this.dir * limitar(this.v / 16, 0, 0.45); else rol += -this.dir * limitar(this.v / 60, 0, 0.05); } else inc = limitar(-this.vy * 0.03, -0.3, 0.3);
     this.inc += (inc - this.inc) * amortece(9, dt || 1); this.rol += (rol - this.rol) * amortece(8, dt || 1); g.position.set(this.x, this.y + Math.abs(Math.sin(this.inc)) * l * 0.18 - (e.meio === 'agua' ? CALADO : 0), this.z); g.rotation.set(this.inc, this.a, this.rol, 'YXZ');
     for (const r of this.eixos) { r.b.quaternion.copy(r.q); r.b.quaternion.premultiply(Q.setFromAxisAngle(X, this.roda % 6.28318)); if (r.frente && !e.duas) r.b.quaternion.premultiply(Q2.setFromAxisAngle(Y, -this.dir * 0.42)); }
+    if (this.placa) { this.placa.visible = nivel < 2; mexe(this, dt || 0); }
     if (this.helice) { this.ph = (this.ph || 0) + this.giroH * 26 * (dt || 0); this.helice.quaternion.copy(this.qh).premultiply(Q.setFromAxisAngle(Y, this.ph % 6.28318)); if (this.rotor) this.rotor.quaternion.copy(this.qr).premultiply(Q.setFromAxisAngle(X, (this.ph * 1.3) % 6.28318)); }
     if (this.mx) { const v = Math.abs(this.v), k = limitar((v - 4) / 3, 0, 1), al = v < 0.2 ? { Repouso: 1, Andar: 0, Correr: 0 } : { Repouso: 0, Andar: 1 - k, Correr: k }; for (const n in al) { this.pesoB[n] += (al[n] - this.pesoB[n]) * amortece(8, dt); this.ac[n].setEffectiveWeight(this.pesoB[n]); } this.ac.Andar.setEffectiveTimeScale(limitar(v / 2, 0.5, 2)); this.ac.Correr.setEffectiveTimeScale(limitar(v / 8, 0.7, 1.4)); this.mx.update(dt); }
   }
