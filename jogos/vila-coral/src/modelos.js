@@ -85,10 +85,15 @@ export function geometria(n, nivel = 0, troca = null) {
     if (m.ossos) { const a = new Uint8Array(nv * 4), b = new Uint8Array(nv * 4); for (let i = 0; i < nv; i++) { a[i * 4] = o ? o[i] : 0; b[i * 4] = 255; } g.setAttribute('skinIndex', new THREE.BufferAttribute(a, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(b, 4, true)); }
     geos.set(ch, g); return g;
   }
+  // Variação de cor: só a cor é nova; forma, ossos e índices são os mesmos do original, na mesma memória.
+  if (troca) {
+    const b = geometria(n, nivel), mat = abre(m.niveis[nivel].mat, TIPOS.mat), cor = b.attributes.color.array.slice(); for (let i = 0; i < mat.length; i++) { const k = troca[m.mats[mat[i]].n]; if (k) cor.set(k, i * 4); }
+    g = new THREE.BufferGeometry(); for (const a in b.attributes) g.setAttribute(a, a === 'color' ? new THREE.BufferAttribute(cor, 4) : b.attributes[a]); g.setIndex(b.index); g.boundingSphere = b.boundingSphere; g.boundingBox = b.boundingBox; geos.set(ch, g); return g;
+  }
   const l = m.niveis[nivel], q = abre(l.pos, TIPOS.pos, 3), nv = q.length / 3, pos = new Float32Array(q.length), mat = abre(l.mat, TIPOS.mat), cor = new Float32Array(nv * 4), jan = new Float32Array(nv), pele = !!l.jo;
   for (let i = 0; i < q.length; i++) pos[i] = m.mn[i % 3] + (q[i] / 65535) * m.tam[i % 3];
   if (!pele) for (let i = 0; i < pos.length; i++) pos[i] *= U;
-  for (let i = 0; i < nv; i++) { const c = m.mats[mat[i]], k = troca?.[c.n] || c.c; cor[i * 4] = k[0]; cor[i * 4 + 1] = k[1]; cor[i * 4 + 2] = k[2]; cor[i * 4 + 3] = ACESO.has(c.n) ? 2 : c.r; jan[i] = m.cls === 'predio' && c.n === 'sky' ? 1 : 0; }
+  for (let i = 0; i < nv; i++) { const c = m.mats[mat[i]], k = c.c; cor[i * 4] = k[0]; cor[i * 4 + 1] = k[1]; cor[i * 4 + 2] = k[2]; cor[i * 4 + 3] = ACESO.has(c.n) ? 2 : c.r; jan[i] = m.cls === 'predio' && c.n === 'sky' ? 1 : 0; }
   g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(abre(l.nor, TIPOS.nor, 3), 3, true)); g.setAttribute('color', new THREE.BufferAttribute(cor, 4)); g.setAttribute('janela', new THREE.BufferAttribute(jan, 1));
   g.setIndex(new THREE.BufferAttribute(abre(l.idx, TIPOS.idx, 1), 1));
   if (pele) { g.setAttribute('skinIndex', new THREE.BufferAttribute(abre(l.jo, TIPOS.jo, 4), 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(abre(l.pe, TIPOS.pe), 4, true)); }

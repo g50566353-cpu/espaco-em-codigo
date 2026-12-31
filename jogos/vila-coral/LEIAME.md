@@ -16,7 +16,7 @@ Jogo 3D de mundo aberto no navegador, feito com os modelos 3D da Vila Coral. Sem
 - 7 biomas com bichos, plantas e marcos próprios: Savana, Terra Gelada, Mata dos Pinheiros, Selva, Bambuzal, Terra dos Coalas e Pantanal, mais o recife no mar. A Estrada dos Biomas passa por eles.
 - 14 missões, 74 estrelas escondidas e um álbum de 35 bichos.
 - Mar para explorar: mergulho com um minuto de fôlego (X desce, Espaço sobe), submarino, naufrágio, cidade submersa, recifes, 12 baús, 3 ilhas com píer e 13 lugares para descobrir. Quem fica sem ar só sobe; ninguém se machuca.
-- Corpo de bombeiros com caminhão, mangueira e chamados pelo rádio. Moradores com rotina, que entram nas lojas, trabalham e levam a pessoa até um lugar.
+- Corpo de bombeiros com caminhão, mangueira e chamados pelo rádio. Moradores com rotina, que entram nas lojas, trabalham e levam a pessoa até um lugar. Além dos 31 personagens, 62 moradores com nome e visual próprios: até 54 na rua no computador e 28 no celular.
 - 31 personagens: quem conversa com você entra na mochila, e aí dá para jogar com essa pessoa.
 - 21 tipos de veículos e montarias: carros, caminhões, caminhão de bombeiros, ônibus, moto, bicicleta, trator, lancha, pesqueiro, veleiro, moto aquática, submarino, helicóptero, avião, cavalo e elefante.
 - Trânsito, moradores nas calçadas, dia e noite.
@@ -76,6 +76,7 @@ npm run montar
 | `src/marinhos.js` | modelos do mar: corais, naufrágio, ruínas, baú, farol e bichos marinhos |
 | `src/recifes.js` | onde fica cada coisa do mar e das ilhas (baús e lugares são salvos pela posição e pelo id: só acrescente no fim) |
 | `src/mar.js` | o mergulho por dentro: neblina, luz, cardumes, fôlego, baús e descobertas |
+| `src/povo.js` | os 62 moradores extras: corpo, nome e cores de cada um |
 | `src/moradores.js` | portas, bancos, turmas de trabalho e falas dos moradores |
 | `src/bombeiros.js` | caminhão, fogo e chamados |
 | `src/rural.js` | plantações, haras, pomar e estufa |

@@ -5,6 +5,8 @@ import { amortece, difAng, limitar } from 'jogo/base.js';
 
 const NOMES = { 1: 'Você', 2: 'Lia', 3: 'Caio', 4: 'Bia', 5: 'Ivo', 6: 'Luna', 7: 'Bento', 8: 'Rosa', 9: 'Davi', 10: 'Nina', 11: 'Tom', 12: 'Leo', 13: 'Eva', 14: 'Raul', 15: 'Tainá', 16: 'Gil', 17: 'Mara', 18: 'Paco', 19: 'Sol', 20: 'Cris', 21: 'Malu', 22: 'Otto', 23: 'Dora', 24: 'Zeca', 25: 'Jade', 26: 'André', 27: 'Ana', 28: 'Beto', 29: 'Mel', 30: 'Gui', 31: 'Yara' };
 export const nomeDe = (n) => NOMES[n] || modelo(n)?.nome;
+/** Nome de quem está na rua: o do morador, ou o do personagem. */
+export const chama = (p) => p.povo?.nome || nomeDe(p.n);
 const pulo = new Map();
 /** O salto do pacote sobe o corpo por conta própria; no jogo quem sobe é a física, então o clipe fica só com a pose. */
 const semSubir = (n) => { let c = pulo.get(n); if (!c) { const o = clipesDe(n).Pular; c = new THREE.AnimationClip('Pular2', o.duration, o.tracks.filter((t) => !t.name.endsWith('.position'))); pulo.set(n, c); } return c; };
@@ -14,11 +16,12 @@ const Q = new THREE.Quaternion(), EU = new THREE.Euler();
 export const GUARDA = { troca: null };
 
 export class Pessoa {
-  constructor(cena, n, x, y, z, a = 0) {
-    this.n = n; this.cena = cena; this.x = x; this.y = y; this.z = z; this.a = a; this.vel = 0; this.modo = 'pe'; this.alt = modelo(n).tam[1] * U; this.fase = Math.random() * 9; this.visivel = true; this.t = Math.random() * 10; this.veste(n);
+  /** povo: morador com cores próprias (povo.js); sem ele, a pessoa é o personagem original. */
+  constructor(cena, n, x, y, z, a = 0, povo = null) {
+    this.povo = povo; this.n = n; this.cena = cena; this.x = x; this.y = y; this.z = z; this.a = a; this.vel = 0; this.modo = 'pe'; this.alt = modelo(n).tam[1] * U; this.fase = Math.random() * 9; this.visivel = true; this.t = Math.random() * 10; this.veste(n);
   }
   veste(n) {
-    if (this.corpo) this.cena.remove(this.corpo.grupo); this.n = n; this.alt = modelo(n).tam[1] * U; const c = (this.corpo = animado(n, n === 1 ? GUARDA.troca : null)); this.cena.add(c.grupo); this.mx = new THREE.AnimationMixer(c.grupo); const k = clipesDe(n);
+    if (this.corpo) this.cena.remove(this.corpo.grupo); this.n = n; this.alt = modelo(n).tam[1] * U; const c = (this.corpo = animado(n, this.povo?.troca || (n === 1 ? GUARDA.troca : null))); this.cena.add(c.grupo); this.mx = new THREE.AnimationMixer(c.grupo); const k = clipesDe(n);
     this.ac = { anda: this.mx.clipAction(k.Andar), corre: this.mx.clipAction(k.Correr), pula: this.mx.clipAction(semSubir(n)), senta: this.mx.clipAction(k.Sentar), acena: this.mx.clipAction(k.Acenar) };
     for (const q of Object.values(this.ac)) { q.play(); q.setEffectiveWeight(0); q.paused = false; } this.ac.senta.paused = true; this.ac.senta.time = 1.9; this.peso = { anda: 0, corre: 0, pula: 0, senta: 0, acena: 0 }; this.br = ['Braco.R', 'Braco.L', 'Tronco', 'Coxa.R', 'Coxa.L'].map((o) => c.osso(o)); this.cabeca = c.osso('Cabeca'); this.mexe = [...this.br, this.cabeca].filter(Boolean); this.base = this.mexe.map((o) => o.quaternion.clone());
     // Altura do assento na pose sentada, medida no modelo, para encostar no banco sem afundar.

@@ -1,6 +1,6 @@
 // O que os moradores sabem fazer: conhecer a cidade, entrar nas lojas, sentar, conversar, trabalhar, guiar alguém e falar do que está acontecendo.
 import * as THREE from 'three';
-import { XS, ZS, FAIXA_PE, alturaChao, empurrar, estaticos } from 'jogo/mapa.js';
+import { XS, ZS, FAIXA_PE, alturaChao, empurrar, estaticos, praca } from 'jogo/mapa.js';
 import { lugares, estrelas } from 'jogo/povoa.js';
 import { dist, limitar, sorteia } from 'jogo/base.js';
 
@@ -22,6 +22,8 @@ export class Cidade {
     for (const l of lugares.casas) { if (this.portas.some((p) => dist(p.x - l.x, p.z - l.z) < 2)) continue; const e = liga(l.x, l.z, 16); if (e) this.portas.push({ ...e, x: l.x, z: l.z, a: l.a, nome: 'casa', tipo: 'casa' }); }
     this.bancos = []; for (const s of estaticos) { if (s.n !== 169) continue; const fx = Math.sin(s.a), fz = Math.cos(s.a), x = s.x + fx * 0.95, z = s.z + fz * 0.95, e = liga(x, z, 20); if (!e) continue; for (const l of [-0.55, 0.55]) this.bancos.push({ ...e, x, z, sx: s.x + fz * l * s.e, sz: s.z - fx * l * s.e, sy: (s.y ?? alturaChao(s.x, s.z)) + 0.52 * s.e, a: s.a, quem: null }); }
   }
+  /** Pontos em volta da fonte da praça, onde as pessoas param para olhar e conversar. */
+  get fonte() { if (!this.fo) { this.fo = []; for (const [R, n] of [[7.5, 9], [11.5, 12]]) for (let k = 0; k < n; k++) { const a = ((k + (R > 9 ? 0.5 : 0)) / n) * Math.PI * 2, x = praca.x + Math.sin(a) * R, z = praca.z + Math.cos(a) * R, e = liga(x, z, 45); if (e) this.fo.push({ ...e, x, z }); } } return this.fo; }
   /** Menor caminho pelas calçadas até o lado onde fica a porta. */
   caminho(o, p) {
     { const A = canto(p.i, p.j, p.k), B = canto(p.i, p.j, (p.k + 1) % 4), L = dist(B.x - A.x, B.z - A.z), ux = (B.x - A.x) / L, uz = (B.z - A.z) / L, dx = o.x - A.x, dz = o.z - A.z, t = dx * ux + dz * uz; if (Math.abs(dx * uz - dz * ux) < 1.2 && t > -0.5 && t < L + 0.5) return []; }   // já está nesse lado
