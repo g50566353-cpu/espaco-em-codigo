@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { geometria, animado, clipesDe, modelo, MAT, U } from 'jogo/modelos.js';
 import { Pessoa, nomeDe } from 'jogo/gente.js';
-import { LOJAS, PARTES, escrita, cabe, arredonda, corRGB } from 'jogo/comercio.js';
+import { LOJAS, PARTES, escrita, cabe, arredonda, corRGB, maquetes } from 'jogo/comercio.js';
 import { CORES } from 'jogo/frota.js';
 import { amortece, limitar } from 'jogo/base.js';
 
@@ -15,7 +15,7 @@ export class Interior {
   constructor(m, oque) {
     this.m = m; this.oque = oque; this.cena = new THREE.Scene(); this.caixas = []; this.pontos = []; this.lixo = []; this.anima = []; this.t = 0; this.giro = 0; this.sobe = 0;
     if (oque.loja) this.montaLoja(oque.loja, LOJAS[oque.loja]); else this.montaCasa(oque.casa);
-    this.luzes(); this.p = new Pessoa(this.cena, m.jogador.p.n, 0, 0, this.d / 2 - 0.75, Math.PI); this.p.vx = this.p.vz = this.p.vy = 0; this.pulou = 9; this.olho = new THREE.Vector3(0, 0, this.p.z); this.p.passo(0.01, 0); this.pontos.push({ tipo: 'sair', x: 0, z: this.d / 2 - 0.3, r: 1.15, t: 'Sair', f: () => m.sai() });
+    this.luzes(); this.p = new Pessoa(this.cena, m.jogador.p.n, 0, 0, this.d / 2 - 0.75, Math.PI); this.p.vx = this.p.vz = this.p.vy = 0; this.pulou = 9; this.olho = new THREE.Vector3(0, 0, this.p.z); this.p.passo(0.01, 0); this.pontos.push({ tipo: 'sair', x: 0, z: this.d / 2 - 0.3, r: 1.35, t: 'Sair', f: () => m.sai() });
   }
   /* ---------- montagem ---------- */
   luzes() {
@@ -34,33 +34,45 @@ export class Interior {
   }
   janela(x, z = -this.d / 2, a = 0) { this.caixas.push(a ? { x0: x - 0.06, x1: x + 0.06, z0: z - 0.85, z1: z + 0.85, y0: 1.2, h: 2.5, n: 'janela', solto: true, parede: true } : { x0: x - 0.85, x1: x + 0.85, z0: z, z1: z + 0.1, y0: 1.2, h: 2.5, n: 'janela', solto: true }); const g = new THREE.Group(), q = new THREE.BoxGeometry(1.7, 1.3, 0.08), v = new THREE.PlaneGeometry(1.5, 1.1), noite = this.m.ceu.hora < 6 || this.m.ceu.hora > 18.5, b = new THREE.BoxGeometry(0.06, 1.1, 0.03), h = new THREE.BoxGeometry(1.5, 0.06, 0.03), br = cor(0xffffff); this.lixo.push(q, v, b, h); g.add(new THREE.Mesh(q, br)); const k = new THREE.Mesh(v, new THREE.MeshBasicMaterial({ color: noite ? 0x23345e : 0x9fdcf2 })); k.position.z = 0.045; g.add(k); for (const f of [b, h]) { const r = new THREE.Mesh(f, br); r.position.z = 0.062; g.add(r); } g.position.set(x, 1.85, z); g.rotation.y = a; g.translateZ(0.04); this.cena.add(g); }
   /** Etiqueta flutuante, sempre virada para quem olha. */
-  etiqueta(x, y, z, a, b, fundo = '#fffaf0') { const t = escrita(320, 128, (g) => { g.fillStyle = fundo; arredonda(g, 4, 4, 312, 120, 26); g.fill(); g.fillStyle = '#123a57'; cabe(g, a, 160, 42, 290, 42, 800); g.fillStyle = b.startsWith('Seu') || b.startsWith('Usando') || b.startsWith('Com') ? '#23803d' : '#c5392d'; cabe(g, b, 160, 92, 290, 42); }), s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false })); s.scale.set(1.45, 0.58, 1); s.position.set(x, y, z); this.cena.add(s); return s; }
+  etiqueta(x, y, z, a, b, fundo = '#fffaf0') { const t = escrita(320, 128, (g) => { g.fillStyle = fundo; arredonda(g, 4, 4, 312, 120, 26); g.fill(); g.fillStyle = '#123a57'; cabe(g, a, 160, 42, 290, 42, 800); g.fillStyle = b.startsWith('Seu') || b.startsWith('Sua') || b.startsWith('Na sua') || b.startsWith('Usando') || b.startsWith('Com') ? '#23803d' : '#c5392d'; cabe(g, b, 160, 92, 290, 42); }), s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false })); s.scale.set(1.45, 0.58, 1); s.position.set(x, y, z); this.cena.add(s); return s; }
   tira(o) { this.cena.remove(o); o.traverse((q) => { if (q.isSprite) { q.material.map?.dispose(); q.material.dispose(); } }); }
 
   /* ---------- lojas ---------- */
+  /**
+   * Os produtos ficam encostados nas paredes e o meio da loja é um salão vazio: dá para andar em linha reta da porta até qualquer um.
+   * A sala cresce até tudo caber, com pelo menos 4,5 m livres no centro.
+   */
   montaLoja(tipo, L) {
-    const larg = (i) => Math.max(1.45, i.tipo === 'tinta' ? 1.1 : medida(i.n, i.e).w + 0.3), fundoDe = (i) => (i.tipo === 'tinta' ? 0.9 : Math.max(0.9, medida(i.n, i.e).d + 0.2)), F = L.filas.map((f) => ({ f, w: f.reduce((s, i) => s + larg(i) + 0.45, -0.45), d: Math.max(...f.map(fundoDe)) }));
-    const w = Math.max(9, ...F.map((f) => f.w + 2.4)), d = 3.1 + F.reduce((s, f) => s + f.d + 1.9, 0) + 1; this.sala(w, d, { parede: 0xf6e7cf, chao: 0xe8d3b0, rodape: L.cor, piso: tipo === 'moveis' ? 'tabua' : 'xadrez' });
-    const madeira = cor(0xb9824e), claro = cor(0xfff3df), base = cor(L.cor, 0.7); this.bloco(3.2, 0.95, 0.7, madeira, 0, 0.475, -d / 2 + 2.1, true); this.bloco(3.4, 0.08, 0.86, claro, 0, 0.99, -d / 2 + 2.1);
-    const v = (this.vendedor = new Pessoa(this.cena, L.n, 0, 0, -d / 2 + 1.05, 0)); v.acena(2.6); this.caixas.push({ x0: -0.35, x1: 0.35, z0: -d / 2 + 0.7, z1: -d / 2 + 1.4, h: v.alt, n: 'vendedor' }); this.pontos.push({ tipo: 'vendedor', x: 0, z: -d / 2 + 2.9, r: 1.0, t: 'Falar com ' + nomeDe(L.n), f: () => { v.acena(1.6); this.m.tela.conversa(L.n, nomeDe(L.n), [L.ola]); } });
+    const lista = tipo === 'imobiliaria' ? maquetes(this.m.casas) : L.filas.flat(), VAO = 0.45, BALCAO = 3.6, B = lista.map((i) => { const t = i.tipo === 'tinta' ? { w: 0.7, d: 0.7 } : medida(i.n, i.e); return { i, w: Math.max(1.3, t.w + 0.3), d: Math.max(0.9, t.d + 0.2) }; });
+    // Reparte a lista em quatro trechos de parede (esquerda, fundo à esquerda, fundo à direita, direita), cheios por igual.
+    const reparte = (cap, f) => { const o = [[], [], [], []]; let k = 0, usado = 0; for (const b of B) { while (k < 4 && usado + b.w > cap[k] * f + 1e-6) { k++; usado = 0; } if (k > 3) return null; o[k].push(b); usado += b.w + VAO; } return o; };
+    let w = 10, d, T = null; for (; !T; w += 0.5) { d = Math.max(8, w * 0.72); const fundo = Math.max(0.9, ...B.map((b) => b.d)); const lado = Math.min(fundo, 9), meio = w / 2 - BALCAO / 2, so = B.reduce((q, b) => q + b.w + VAO, 0); const capF = meio - 0.4; if (so <= 2 * capF) { T = reparte([0, capF, capF, 0], 1) || null; if (T) break; } const cF = meio - lado - 0.5, cL = d - fundo - 2.6; if (w - 2 * lado < 4.5 || d - fundo < 4.6 || cL < 1.3) continue; for (let f = 0.4; f <= 1.0001 && !T; f += 0.05) T = reparte([cL, Math.max(0, cF), Math.max(0, cF), cL], f); if (T) break; if (w > 40) throw new Error('loja sem lugar: ' + tipo); }
+    this.sala(w, d, { parede: 0xf6e7cf, chao: 0xe8d3b0, rodape: L.cor, piso: ['moveis', 'imobiliaria', 'haras'].includes(tipo) ? 'tabua' : 'xadrez' });
+    const madeira = cor(0xb9824e), claro = cor(0xfff3df), base = cor(L.cor, 0.7); this.bloco(2.6, 0.95, 0.6, madeira, 0, 0.475, -d / 2 + 1.55, true); this.bloco(2.8, 0.08, 0.74, claro, 0, 0.99, -d / 2 + 1.55);
+    // Tapete da porta até o balcão: mostra o caminho livre.
+    const tp = new THREE.PlaneGeometry(1.9, d - 3.6); tp.rotateX(-Math.PI / 2); this.lixo.push(tp); this.peca(tp, base, 0, 0.011, 0.55).castShadow = false;
+    const v = (this.vendedor = new Pessoa(this.cena, L.n, 0, 0, -d / 2 + 0.7, 0)); v.acena(2.6); this.caixas.push({ x0: -0.35, x1: 0.35, z0: -d / 2 + 0.38, z1: -d / 2 + 1.05, h: v.alt, n: 'vendedor' }); this.pontos.push({ tipo: 'vendedor', x: 0, z: -d / 2 + 2.45, r: 1.1, t: 'Falar com ' + nomeDe(L.n), f: () => { v.acena(1.6); this.m.tela.conversa(L.n, nomeDe(L.n), [L.ola]); } });
     const nome = new THREE.Mesh(new THREE.PlaneGeometry(4, 0.8), new THREE.MeshStandardMaterial({ roughness: 0.8, map: escrita(800, 160, (g, W, H) => { g.fillStyle = L.cor; g.fillRect(0, 0, W, H); g.fillStyle = '#fff'; cabe(g, L.nome, W / 2, H / 2 + 4, W - 60, 110); }) })); nome.position.set(0, 2.5, -d / 2 + 0.04); this.cena.add(nome); for (const s of [-1, 1]) this.janela(s * (w / 2 - 1.6));
-    let z = -d / 2 + 3.1 + 0.9; for (const { f, w: lf, d: df } of F) { let x = -lf / 2; for (const i of f) { const k = larg(i); this.expoe(i, x + k / 2, z + df / 2, k, fundoDe(i), base, claro); x += k + 0.45; } z += df + 1.9; }
+    const espalha = (l, a, b, fn) => { if (!l.length) return; const soma = l.reduce((q, o) => q + o.w, 0), folga = Math.min(1.1, (b - a - soma) / l.length), larg = soma + folga * (l.length - 1); let t = (a + b) / 2 - larg / 2; for (const o of l) { fn(o, t + o.w / 2); t += o.w + folga; } }, FD = Math.max(0.9, ...T[1].concat(T[2]).map((o) => o.d), 1.9);
+    espalha(T[0], -d / 2 + FD + 0.5, d / 2 - 1.7, (o, t) => this.expoe(o.i, -w / 2 + 0.16 + o.d / 2, t, o.d, o.w, base, claro, Math.PI / 2)); espalha(T[3], -d / 2 + FD + 0.5, d / 2 - 1.7, (o, t) => this.expoe(o.i, w / 2 - 0.16 - o.d / 2, t, o.d, o.w, base, claro, -Math.PI / 2));
+    const canto = (l) => (l.length ? Math.max(...l.map((o) => o.d)) + 0.6 : 0.35); espalha(T[1], -w / 2 + canto(T[0]), -BALCAO / 2, (o, t) => this.expoe(o.i, t, -d / 2 + 0.16 + o.d / 2, o.w, o.d, base, claro, 0)); espalha(T[2], BALCAO / 2, w / 2 - canto(T[3]), (o, t) => this.expoe(o.i, t, -d / 2 + 0.16 + o.d / 2, o.w, o.d, base, claro, 0));
   }
   /** Produto no pedestal, com etiqueta de preço e o botão de compra quando a pessoa chega perto. */
-  expoe(i, x, z, w, d, base, claro) {
+  expoe(i, x, z, w, d, base, claro, a = 0) {
     this.bloco(w, i.h, d, base, x, i.h / 2, z, true); this.bloco(w - 0.08, 0.03, d - 0.08, claro, x, i.h + 0.015, z); const y = i.h + 0.03; let alto;
     if (i.tipo === 'tinta') { const g = new THREE.CylinderGeometry(0.26, 0.26, 0.5, 24), t = new THREE.CylinderGeometry(0.21, 0.21, 0.02, 24); this.lixo.push(g, t); this.peca(g, cor(0xc9d2da, 0.45), x, y + 0.25, z); this.peca(t, cor(i.cor, 0.4), x, y + 0.505, z); const f = new THREE.CylinderGeometry(0.265, 0.265, 0.26, 24, 1, true); this.lixo.push(f); this.peca(f, cor(i.cor, 0.6), x, y + 0.24, z); alto = 0.55; }
-    else if (i.tipo === 'roupa') { const c = animado(1, { [PARTES[i.parte][0]]: corRGB(i.cor) }); c.grupo.position.set(x, y, z); this.cena.add(c.grupo); this.animado(c, 1, 0); alto = modelo(1).tam[1] * U; }
-    else if (modelo(i.n).ossos && i.tipo === 'pet') { const c = animado(i.n); c.grupo.scale.setScalar(i.e); c.grupo.position.set(x, y, z); c.grupo.rotation.y = 0.35; this.cena.add(c.grupo); this.animado(c, i.n, 1); alto = medida(i.n, i.e).h; }
-    else if (modelo(i.n).ossos) { const c = animado(i.n); c.grupo.position.set(x, y - modelo(i.n).mn[1] * U, z); this.cena.add(c.grupo); alto = medida(i.n, i.e).h; }
-    else { const b = this.movel(i.n, x, z, 0, i.e, { y, solido: false }); alto = b.h - y; }
-    const p = { tipo: 'produto', i, x, z, w, d, ex: x, ey: y + alto + 0.38, ez: z }; this.pontos.push(p); this.marca(p);
+    else if (i.tipo === 'roupa') { const c = animado(1, { [PARTES[i.parte][0]]: corRGB(i.cor) }); c.grupo.position.set(x, y, z); c.grupo.rotation.y = a * 0.7; this.cena.add(c.grupo); this.animado(c, 1, 0); alto = modelo(1).tam[1] * U; }
+    else if (modelo(i.n).ossos && i.tipo === 'pet') { const c = animado(i.n); c.grupo.scale.setScalar(i.e); c.grupo.position.set(x, y, z); c.grupo.rotation.y = a ? a * 0.75 : 0.35; this.cena.add(c.grupo); this.animado(c, i.n, 1); alto = medida(i.n, i.e).h; }
+    else if (modelo(i.n).ossos) { const m = modelo(i.n), q = [(m.mn[0] + m.tam[0] / 2) * U * i.e, (m.mn[2] + m.tam[2] / 2) * U * i.e], S = Math.sin(a), C = Math.cos(a), c = animado(i.n); c.grupo.scale.setScalar(i.e); c.grupo.position.set(x - (q[0] * C + q[1] * S), y - m.mn[1] * U * i.e, z - (-q[0] * S + q[1] * C)); c.grupo.rotation.y = a; this.cena.add(c.grupo); if (i.vivo) this.animado(c, i.n, 1); alto = medida(i.n, i.e).h; }
+    else { const b = this.movel(i.n, x, z, a, i.e, { y, solido: false }); alto = b.h - y; }
+    const p = { tipo: 'produto', i, x, z, w, d, a, ex: x, ey: y + alto + 0.38, ez: z }; this.pontos.push(p); this.marca(p);
   }
   animado(c, n, vivo) { const mx = new THREE.AnimationMixer(c.grupo), k = clipesDe(n); if (vivo && k.Repouso) { mx.clipAction(k.Repouso).play(); mx.setTime(Math.random() * 2); this.anima.push(mx); } }
   /** Texto do botão e da etiqueta conforme o que a pessoa já tem. */
   situacao(i) {
     const m = this.m, tem = m.temItem(i); if (i.tipo === 'comida') return { b: `${i.preco} moedas`, t: `${POR} ${i.nome} · ${i.preco}` };
     if (!tem) return { b: `${i.preco} moedas`, t: `${i.tipo === 'pet' ? 'Adotar' : POR} ${i.nome} · ${i.preco}` };
+    if (i.tipo === 'casa') return { b: 'Sua casa', t: `Marcar caminho: ${i.nome}` }; if (i.tipo === 'carro') return { b: 'Na sua garagem', t: '' };
     if (i.tipo === 'roupa') return m.veste[i.parte] === i.cor ? { b: 'Usando', t: 'Tirar ' + i.nome } : { b: 'Seu', t: 'Vestir ' + i.nome }; if (i.tipo === 'pet') return m.petNum === i.n ? { b: 'Com você', t: 'Deixar em casa: ' + i.nome } : { b: 'Seu', t: 'Levar para passear: ' + i.nome }; if (i.tipo === 'tinta') return m.pintura === i.cor ? { b: 'Usando', t: 'Voltar à cor original' } : { b: 'Seu', t: 'Usar ' + i.nome }; return { b: 'Seu', t: '' };
   }
   marca(p) { const s = this.situacao(p.i); if (p.b === s.b) return; p.b = s.b; if (p.placa) this.tira(p.placa); p.placa = this.etiqueta(p.ex, p.ey, p.ez, p.i.nome, s.b); }
@@ -89,13 +101,13 @@ export class Interior {
   /* ---------- a cada quadro ---------- */
   /** O que o botão de ação faz aqui dentro. */
   proxima() {
-    const p = this.p; let b = null; for (const q of this.pontos) { let d; if (q.tipo === 'produto') { const dx = Math.max(0, Math.abs(p.x - q.x) - q.w / 2), dz = Math.max(0, Math.abs(p.z - q.z) - q.d / 2); d = Math.hypot(dx, dz) + Math.hypot(p.x - q.x, p.z - q.z) * 0.05; if (d > 0.95) continue; } else { d = Math.hypot(p.x - q.x, p.z - q.z); if (d > q.r) continue; } if (!b || d < b.d) b = { d, q }; }
+    const p = this.p; let b = null; for (const q of this.pontos) { let d; if (q.tipo === 'produto') { const dx = Math.max(0, Math.abs(p.x - q.x) - q.w / 2), dz = Math.max(0, Math.abs(p.z - q.z) - q.d / 2); d = Math.hypot(dx, dz) + Math.hypot(p.x - q.x, p.z - q.z) * 0.05; if (d > 1.25) continue; } else { d = Math.hypot(p.x - q.x, p.z - q.z); if (d > q.r) continue; } if (!b || d < b.d) b = { d, q }; }
     // A etiqueta do produto escolhido cresce e passa para a frente de tudo.
     const s0 = b?.q.placa || null; if (s0 !== this.viva) { for (const [s, on] of [[this.viva, false], [s0, true]]) if (s) { s.scale.set(on ? 1.85 : 1.45, on ? 0.74 : 0.58, 1); s.material.depthTest = !on; s.renderOrder = on ? 5 : 0; } this.viva = s0; }
     if (!b) return null; const q = b.q; if (q.tipo !== 'produto') return q; const s = this.situacao(q.i); return s.t ? { t: s.t, f: () => { this.m.compra(q.i); this.remarca(); } } : null;
   }
   passo(dt, e) {
-    this.t += dt; const p = this.p, A = Math.PI + this.giro, f = Math.hypot(e.x, e.y); this.giro = limitar(this.giro - e.ox * 0.0018, -0.5, 0.5); this.sobe = limitar(this.sobe + e.oy * 0.0014, -0.18, 0.35); let vm = e.corre ? 5 : 3.2; if (this.m.toque && f < 0.55) vm *= 0.55;
+    this.t += dt; const p = this.p, A = Math.PI + this.giro, f = Math.hypot(e.x, e.y); this.giro = limitar(this.giro - e.ox * 0.0018, -0.8, 0.8); this.sobe = limitar(this.sobe + e.oy * 0.0014, -0.18, 0.35); let vm = e.corre ? 6.2 : 4.2; if (this.m.toque && f < 0.55) vm *= 0.55;
     const s = Math.sin(A), q = Math.cos(A), dx = f > 0.08 ? (s * e.y - q * e.x) / Math.max(1, f) : 0, dz = f > 0.08 ? (q * e.y + s * e.x) / Math.max(1, f) : 0, k = amortece(12, dt); p.vx += (dx * vm - p.vx) * k; p.vz += (dz * vm - p.vz) * k; if (f > 0.08) p.vira(Math.atan2(dx, dz), dt, 11); p.x += p.vx * dt; p.z += p.vz * dt;
     for (let v = 0; v < 2; v++) for (const c of this.caixas) { if (c.solto || c.y0 > 1.7) continue; const nx = limitar(p.x, c.x0, c.x1), nz = limitar(p.z, c.z0, c.z1), ex = p.x - nx, ez = p.z - nz, d = Math.hypot(ex, ez); if (d >= RAIO) continue; if (d > 1e-5) { p.x = nx + (ex / d) * RAIO; p.z = nz + (ez / d) * RAIO; } else { const l = [[p.x - c.x0, -1, 0], [c.x1 - p.x, 1, 0], [p.z - c.z0, 0, -1], [c.z1 - p.z, 0, 1]].sort((a, b) => a[0] - b[0])[0]; p.x += l[1] * (l[0] + RAIO); p.z += l[2] * (l[0] + RAIO); } }
     p.x = limitar(p.x, -this.w / 2 + RAIO + 0.06, this.w / 2 - RAIO - 0.06); p.z = limitar(p.z, -this.d / 2 + RAIO + 0.06, this.d / 2 - RAIO); p.vel = Math.hypot(p.vx, p.vz); if (e.acena) p.acena(2.2); p.passo(dt, 0); this.vendedor?.passo(dt, 0); for (const x of this.anima) x.update(dt);
@@ -103,7 +115,7 @@ export class Interior {
   }
   /** Câmera de frente: acompanha a pessoa de leve e aceita um giro curto. */
   filma(cam, dt = 1) {
-    const p = this.p, k = amortece(6, dt), o = this.olho, fov = 42, meia = Math.tan((fov * Math.PI) / 360), D = this.oque.loja ? 8.6 : 8, vis = D * meia * cam.aspect, lim = Math.max(0, this.w / 2 - vis * 0.72); o.x += (limitar(p.x, -lim, lim) - o.x) * k; o.z += (limitar(p.z, -this.d / 2 + 2.6, this.d / 2 - 1.8) - o.z) * k; const i = (this.oque.loja ? 0.55 : 0.5) + this.sobe, a = this.giro;
+    const p = this.p, k = amortece(6, dt), o = this.olho, fov = 42, meia = Math.tan((fov * Math.PI) / 360), D = this.oque.loja ? limitar(this.d * 0.55 + 3.6, 8.2, 12.5) : 8, vis = D * meia * cam.aspect, lim = Math.max(0, this.w / 2 - vis * 0.72); o.x += (limitar(p.x, -lim, lim) - o.x) * k; o.z += (limitar(p.z, -this.d / 2 + 2.6, this.d / 2 - 1.8) - o.z) * k; const i = (this.oque.loja ? 0.55 : 0.5) + this.sobe, a = this.giro;
     cam.position.set(o.x + Math.sin(a) * Math.cos(i) * D, 1 + Math.sin(i) * D, o.z + Math.cos(a) * Math.cos(i) * D); cam.lookAt(o.x, 1, o.z - 0.3); if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
   }
   desfaz() { for (const x of this.lixo) x.dispose(); this.cena.traverse((o) => { if (o.isMesh && !o.isSkinnedMesh) for (const m of [o.material].flat()) if (m !== MAT) { m.map?.dispose(); m.dispose(); } else void m; if (o.isSprite) { o.material.map?.dispose(); o.material.dispose(); } if (o.isSkinnedMesh) o.skeleton.dispose(); }); this.cena.clear(); }

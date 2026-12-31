@@ -18,8 +18,11 @@ export const ROUPAS = [roupa('camiseta', 'Camiseta vermelha', '#e5383b', 20), ro
 export const MOVEIS = [movel(99, 'Sofá', 60), movel(128, 'Poltrona', 40), movel(129, 'Mesa de centro', 25), movel(100, 'Mesa de jantar', 50), movel(106, 'Pia', 45), movel(103, 'Estante', 35), movel(117, 'Luminária', 20), movel(109, 'Vaso de planta', 15)];
 export const ELETROS = [movel(133, 'Televisão', 90), movel(131, 'Computador', 120), movel(104, 'Geladeira', 80), movel(105, 'Fogão', 70), movel(139, 'Relógio de parede', 20), movel(116, 'Abajur', 15)];
 export const PETS = [pet(180, 'Cachorro', 100), pet(181, 'Gato', 100), pet(182, 'Coelho', 80), pet(207, 'Tartaruga', 80), pet(194, 'Porquinho', 140), pet(183, 'Capivara', 200)];
-export const CARROS = [carro('moto', 86, 'Moto', 120), carro('caminhonete', 82, 'Caminhonete', 150), carro('esportivo', 81, 'Esportivo', 350), carro('viatura', 89, 'Viatura', 400)];
+export const CARROS = [carro('moto', 86, 'Moto', 120), carro('caminhonete', 82, 'Caminhonete', 150), carro('van', 85, 'Van', 220), carro('esportivo', 81, 'Esportivo', 350), carro('viatura', 89, 'Viatura', 400), { ...carro('helicoptero', 92, 'Helicóptero', 800), e: 0.5, h: 0.5 }];
+export const MONTARIAS = [{ ...carro('cavalo', 192, 'Cavalo', 80), vivo: true }, { ...carro('elefante', 190, 'Elefante', 450), vivo: true }];
 export const TINTAS = [tinta('vermelha', '#e8383c'), tinta('azul', '#2f6fd6'), tinta('amarela', '#ffc21a'), tinta('verde', '#2fa35a'), tinta('roxa', '#8a4fd0'), tinta('branca', '#f2f0e6')];
+/** Miniaturas das casas na imobiliária: todas com perto de 1,5 m de frente. */
+const MAQUETE = { 32: 0.24, 33: 0.21, 34: 0.21, 35: 0.2, 36: 0.135, 37: 0.24 };
 const TURBO = { id: 'turbo', tipo: 'turbo', n: 159, nome: 'Motor turbo', preco: 200, e: 1, h: 0.7 };
 
 export const LOJAS = {
@@ -29,17 +32,23 @@ export const LOJAS = {
   moveis: { nome: 'Casa Bonita', cor: '#c9772b', n: 12, ola: 'Comprou aqui, nós entregamos e montamos em todas as suas casas.', filas: [MOVEIS.slice(0, 4), MOVEIS.slice(4)] },
   eletros: { nome: 'Vila Eletro', cor: '#2f6fd6', n: 11, ola: 'Tudo ligado e testado! A entrega nas suas casas é grátis.', filas: [ELETROS.slice(0, 3), ELETROS.slice(3)] },
   pets: { nome: 'Amigo Pet', cor: '#8a4fd0', n: 24, ola: 'Estes amigos procuram uma casa. Quem você adotar passeia com você pela ilha.', filas: [PETS.slice(0, 3), PETS.slice(3)] },
-  carros: { nome: 'Auto Coral', cor: '#1d3f8f', n: 5, ola: 'Carro comprado aqui fica na sua garagem. A pintura vale para o popular, a caminhonete e o esportivo. O turbo, para todos.', filas: [CARROS, [...TINTAS, TURBO]] },
+  carros: { nome: 'Auto Coral', cor: '#1d3f8f', n: 26, ola: 'Pode chegar perto e olhar com calma! Carro comprado aqui fica na sua garagem, e você chama pela mochila. A pintura vale para o popular, a caminhonete e o esportivo. O turbo, para todos.', filas: [CARROS, [...TINTAS, TURBO]] },
+  imobiliaria: { nome: 'Lar Coral', cor: '#0f8f86', n: 27, ola: 'Aqui estão as maquetes de todas as casas à venda na cidade. Escolha a sua! Cada casa rende aluguel todo dia.', filas: [] },
+  haras: { nome: 'Haras Coral', cor: '#8a5a2b', n: 22, ola: 'Nossos bichos adoram passear. Quem você levar daqui vem quando você chamar pela mochila.', filas: [MONTARIAS] },
 };
 /** Todas as lojas da cidade: { tipo, loja, l }. Os prédios já existem no mapa; aqui cada um ganha um ramo. */
 export function lojas() {
   const ramos = ['roupas', 'moveis', 'pets', 'eletros'], o = []; let k = 0;
   for (const [nome, l] of Object.entries(lugares)) { if (Array.isArray(l)) continue; const tipo = l.n === 43 ? 'mercado' : l.n === 44 ? 'restaurante' : l.n === 46 ? 'carros' : l.n === 42 ? ramos[k++ % 4] : null; if (tipo) o.push({ tipo, loja: LOJAS[tipo], l, nome }); }
-  return o;
+  // A imobiliária ocupa a loja mais perto da praça; as outras continuam com o ramo que já tinham.
+  const perto = o.filter((q) => q.l.n === 42).sort((a, b) => Math.hypot(a.l.x, a.l.z - 114) - Math.hypot(b.l.x, b.l.z - 114))[0]; perto.tipo = 'imobiliaria'; perto.loja = LOJAS.imobiliaria;
+  o.push({ tipo: 'haras', loja: LOJAS.haras, l: lugares.haras, nome: 'haras' }); return o;
 }
 const VENDA = [[4, 'Casa da Esquina', 200], [21, 'Casa do Centro', 220], [47, 'Casa da Praça', 240], [20, 'Casa Amarela', 300], [15, 'Casa do Hospital', 320], [28, 'Casa do Parque', 340], [17, 'Sobrado do Centro', 480], [43, 'Sobrado do Bairro', 500], [50, 'Casa da Orla', 650], [62, 'Casa do Mar', 700], [27, 'Mansão do Jardim', 1400], [29, 'Mansão Real', 1600]];
 /** Casas à venda: { id, nome, preco, l, n, porte }. O id é a posição da casa na cidade e vai para o progresso salvo. */
 export const casas = () => VENDA.map(([id, nome, preco]) => { const l = lugares.casas[id]; return { id, nome, preco, l, n: l.n, porte: l.n === 36 ? 2 : l.n === 33 || l.n === 35 ? 1 : 0 }; });
+/** As casas como produtos da imobiliária. */
+export const maquetes = (CS) => CS.map((c) => ({ id: 'casa' + c.id, tipo: 'casa', casa: c, n: c.n, nome: c.nome, preco: c.preco, e: MAQUETE[c.n] || 0.2, h: 0.72 }));
 export const aluguel = (c) => Math.max(5, Math.round(c.preco * 0.03));
 
 /* ---------- texto em textura ---------- */
@@ -52,7 +61,7 @@ export function escrita(w, h, pinta) { const c = document.createElement('canvas'
 /** Letreiros das lojas e placas das casas. Devolve { muda(casa, minha) } para trocar a placa depois da compra. */
 export function placas(cena, LJ, CS) {
   // Altura e avanço do letreiro em cada prédio, medidos na fachada: por cima do toldo, na frente do enfeite redondo.
-  const FACHADA = { 42: [4.4, 0.78, 3.42, 3.95], 43: [6, 0.8, 3.42, 5.84], 44: [4.6, 0.8, 3.46, 4.34], 46: [6.4, 0.86, 4.0, 4.86] }, haste = new THREE.MeshStandardMaterial({ color: 0x6b4a2f, roughness: 0.9 }), mats = {};
+  const FACHADA = { 42: [4.4, 0.78, 3.42, 3.95], 43: [6, 0.8, 3.42, 5.84], 44: [4.6, 0.8, 3.46, 4.34], 46: [6.4, 0.86, 4.0, 4.86], 52: [4.6, 0.7, 3.5, 4.05] }, haste = new THREE.MeshStandardMaterial({ color: 0x6b4a2f, roughness: 0.9 }), mats = {};
   for (const { tipo, loja, l } of LJ) {
     const [w, h, y, z] = FACHADA[l.n], m = (mats[tipo] ||= [new THREE.MeshStandardMaterial({ color: loja.cor, roughness: 0.7 }), new THREE.MeshStandardMaterial({ roughness: 0.7, map: escrita(1024, Math.round((1024 * h) / w), (g, W, H) => { g.fillStyle = loja.cor; g.fillRect(0, 0, W, H); g.strokeStyle = '#fff'; g.lineWidth = 10; arredonda(g, 14, 14, W - 28, H - 28, 34); g.stroke(); g.fillStyle = '#fff'; cabe(g, loja.nome, W / 2, H / 2 + 6, W - 110, H * 0.66); }) })]);
     const p = predio(l), b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.12), m[0]), fr = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m[1]); fr.position.z = 0.066; b.add(fr); b.position.set(p.x + Math.sin(l.a) * z, p.y + y, p.z + Math.cos(l.a) * z); b.rotation.y = l.a; b.castShadow = true; cena.add(b);

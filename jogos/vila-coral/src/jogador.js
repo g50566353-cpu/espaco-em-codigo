@@ -39,7 +39,7 @@ export class Jogador {
     p.x = limitar(p.x, LIM.x0 - 245, LIM.x1 + 245); p.z = limitar(p.z, LIM.z0 - 245, LIM.z1 + 245); this.pulou += dt; if (e.pula) this.pulou = 0;
     if (nada) { const alvo = nv + ondaMar(p.x, p.z, this.m.tempo) - p.alt * (0.52 - 0.37 * Math.min(1, (agua / p.alt - 0.62) * 2)); p.y += (alvo - p.y) * amortece(5, dt); p.vy = 0; p.modo = 'nada'; this.solo = 0; if (this.pulou < 0.1) { p.vy = 3.4; this.pulou = 9; } }
     else {
-      const h = piso(p.x, p.z, p.y); if (p.y > h + 0.03 || p.vy > 0) { p.vy -= (p.vy > 0 ? 17 : 24) * dt; p.y += p.vy * dt; this.solo += dt; if (p.y <= h) { p.y = h; p.vy = 0; this.solo = 0; } else if (p.y - h < 0.35 && p.vy <= 0 && this.solo < 0.1) { p.y = h; p.vy = 0; this.solo = 0; } } else { p.y += (h - p.y) * amortece(26, dt); p.vy = 0; this.solo = 0; }
+      const h = piso(p.x, p.z, p.y); if (p.y > h + 0.03 || p.vy > 0) { p.vy -= (p.vy > 0 ? 17 : 24) * dt; p.y += p.vy * dt; this.solo += dt; if (p.y <= h) { p.y = h; p.vy = 0; this.solo = 0; } else if (p.y - h < 0.35 && p.vy <= 0 && this.solo < 0.1) { p.y = h; p.vy = 0; this.solo = 0; } } else { p.y = Math.max(p.y + (h - p.y) * amortece(26, dt), h - 0.12); p.vy = 0; this.solo = 0; }
       if (this.pulou < 0.13 && this.solo < 0.12) { p.vy = forte ? 8.6 : 7.2; p.y += 0.04; this.solo = 1; this.pulou = 9; this.m.som?.pulo(); } p.modo = this.solo > 0.09 ? 'ar' : 'pe';
     }
     p.vel = Math.hypot(p.vx, p.vz); if (!Number.isFinite(p.x + p.y + p.z)) this.resgata();

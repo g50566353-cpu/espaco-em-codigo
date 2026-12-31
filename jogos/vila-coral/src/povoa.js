@@ -96,7 +96,7 @@ function fazenda(M) {
   const ripa = (x, z, a, e) => { const y = terreno(x, z), l = (15.8 * U * e) / 2, C = Math.abs(Math.cos(a)) > 0.5; estaticos.push({ n: 172, x, y: y - 0.05, z, a, e }); solido({ x0: x - (C ? l : 0.1), x1: x + (C ? l : 0.1), z0: z - (C ? 0.1 : l), z1: z + (C ? 0.1 : l), y0: y - 1, y1: y + 1.15, n: 172 }); };
   cerca(-290, -66, -204, -12, [-246, -12]); cerca(-268, 62, -222, 84, [-222, 74]);
   cerca(184, -128, 266, 2, [236, 2]); lugares.reserva = { x: 236, z: 7, a: 0 }; cercados[2].reserva = true;   // haras: os cavalos soltos num cercado grande
-  poe(M, 52, 203, -10, 0, 1.4, { pegada: true }); poe(M, 53, 252, -108, Math.PI, 1.2, { pegada: true }); for (const [x, z] of [[212, -9], [213.6, -10.4], [243, -99], [260, -98]]) poe(M, 318, x, z, r() * 3, 1, { solida: 0.75 });
+  poe(M, 52, 203, -10, 0, 1.4, { pegada: true }); { const m = M(52); lugares.haras = { x: 203, z: -10 + (m.mn[2] + m.tam[2]) * U * 1.4 + 0.5, a: 0, n: 52 }; } poe(M, 53, 252, -108, Math.PI, 1.2, { pegada: true }); for (const [x, z] of [[212, -9], [213.6, -10.4], [243, -99], [260, -98]]) poe(M, 318, x, z, r() * 3, 1, { solida: 0.75 });
   hortas.push({ x0: -212, x1: -166, z0: 48, z1: 82 }); for (let i = 0; i < 9; i++) for (let j = 0; j < 7; j++) poe(M, j % 2 ? 72 : 69, -209 + i * 5, 51 + j * 4.6, r() * 6, j % 2 ? 0.55 : 0.8, { solida: null });
   for (const [x, z, a] of [[-216, 38, 0.3], [-214.6, 40.4, 1.2], [-243, 28, 0], [-196, 30, 0.8]]) poe(M, 318, x, z, a, 1, { solida: 0.75 });
 }
