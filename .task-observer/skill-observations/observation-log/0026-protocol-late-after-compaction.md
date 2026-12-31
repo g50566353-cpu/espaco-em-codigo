@@ -17,6 +17,7 @@ reference:
 commands_verified: none
 next_actor: review
 use_evidence:
+  - 2026-12-31 used — recurred on the pen video, fixes, commits and one full final render came before the scan, although the summary listed the protocol first
   - 2026-12-30 used — recurred on the lock video, edits, two commits, a review and the final render start came before the scan, although the summary listed the protocol first
   - 2026-12-29 used — recurred on the Bluetooth video, props, scene and two frame sheets came before the scan, although the summary listed the protocol first
   - 2026-12-29 used — missed again after a later compaction, several tool calls ran before the protocol

@@ -570,6 +570,7 @@ reference:
 commands_verified: none
 next_actor: review
 use_evidence:
+  - 2026-12-31 used — recurred on the pen video, fixes, commits and one full final render came before the scan, although the summary listed the protocol first
   - 2026-12-30 used — recurred on the lock video, edits, two commits, a review and the final render start came before the scan, although the summary listed the protocol first
   - 2026-12-29 used — recurred on the Bluetooth video, props, scene and two frame sheets came before the scan, although the summary listed the protocol first
   - 2026-12-29 used — missed again after a later compaction, several tool calls ran before the protocol
@@ -1064,6 +1065,7 @@ reference:
 commands_verified: "`node estudio/espaco/ferramentas/piscar.mjs como_funciona_bluetooth` reported 0 of 56 instants; 12 consecutive frames of the final render tiled with ffmpeg showed full-width lines switching on and off frame by frame"
 next_actor: review
 use_evidence:
+  - 2026-12-31 used — recurred on the pen video, highlights on the rippling ink jumped every frame while the flicker check reported zero, found by tiling consecutive frames of the final
 escalated:
 ---
 # 0050-body-exemption-hid-inner-overlap.md
@@ -1106,5 +1108,6 @@ reference:
 commands_verified: none
 next_actor: review
 use_evidence:
+  - 2026-12-31 used — recurred on the pen video, the tip was drawn without its ball and the closed ball left the gap open, and a reviewer found both although the idea table had a state column
 escalated:
 ---

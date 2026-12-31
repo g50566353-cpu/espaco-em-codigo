@@ -410,3 +410,5 @@
 2026-12-31 12:19 loaded video-espaco — 23 open observations
 2026-12-31 12:48 loaded task-observer — 5 open observations
 2026-12-31 12:48 [espaco-em-codigo] session-start scan: files=51 parsed=51 principles=0
+2026-12-31 12:55 [espaco-em-codigo] pen video delivered — no new observation; use_evidence added to 0051 (check sees presence, not state), 0049 (flicker check misses single frames), 0026 (protocol late after compaction); user corrections: none; incidents: two final renders stopped or redone for a cut glint, jumping ink highlights and detached drips, covered by 0049
+2026-12-31 12:55 [espaco-em-codigo] session-start scan: files=51 parsed=51 principles=0

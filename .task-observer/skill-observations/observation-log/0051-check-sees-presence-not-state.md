@@ -17,6 +17,7 @@ reference:
 commands_verified: none
 next_actor: review
 use_evidence:
+  - 2026-12-31 used — recurred on the pen video, the tip was drawn without its ball and the closed ball left the gap open, and a reviewer found both although the idea table had a state column
 escalated:
 ---
 
