@@ -191,3 +191,5 @@
 2026-12-30 13:00:02 [espaco-em-codigo] session start 4-5: activation=ok (CLAUDE.md block v3.13.0) concurrency=ok (protocol ran late after compaction, see 0026)
 2026-12-30 18:25 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 50 parsed 50 3 review=last never, marker absent 6 staged=none 7 log=50 entries; 4-5 appended by the session
 2026-12-30 18:25 [espaco-em-codigo] session start 4-5: activation=ok (CLAUDE.md block v3.13.0) concurrency=ok; protocolo atrasado: rodou depois do render da fechadura, nao antes da primeira ferramenta apos a compactacao (obs. 0026)
+2026-12-31 12:48 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 51 parsed 51 3 review=last never, marker absent 6 staged=none 7 log=51 entries; 4-5 appended by the session
+2026-12-31 12:48 [espaco-em-codigo] session start 4-5: activation=ok (CLAUDE.md block v3.13.0) concurrency=ok

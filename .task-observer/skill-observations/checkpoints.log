@@ -408,3 +408,5 @@
 2026-12-30 18:25 [espaco-em-codigo] session-start scan: files=50 parsed=50 principles=0
 2026-12-30 18:35 [espaco-em-codigo] video fechadura (42,8 s) entregue: registradas 0050 (body exemption hid inner overlap, no comeco da sessao) e 0051 (check sees presence, not state); 0026 ganhou nova recorrencia (protocolo atrasado apos compactacao); nenhuma correcao da pessoa usuaria
 2026-12-31 12:19 loaded video-espaco — 23 open observations
+2026-12-31 12:48 loaded task-observer — 5 open observations
+2026-12-31 12:48 [espaco-em-codigo] session-start scan: files=51 parsed=51 principles=0
