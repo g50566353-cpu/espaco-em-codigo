@@ -432,3 +432,5 @@
 2026-12-31 20:05 [espaco-em-codigo] session-start scan: files=55 parsed=55 principles=0
 2026-12-31 20:28 [espaco-em-codigo] checkpoint: 0056 A saved position can sit inside a building added later. Not logged: three moored boats placed in shallow water (one-off placement, now covered by testes/barcos.cjs); night photo script run with a wrong argument (one-off, rerun with parts 0 and 1); no user corrections this session.
 2026-12-31 21:32 [espaco-em-codigo] checkpoint: none logged. Published the game to gh-pages; testes/barcos.cjs stopped on the published folder because the save seeding opens estilo.css, absent there (project test helper, not a skill); no user corrections.
+2026-12-31 22:00 loaded task-observer — 5 open observations
+2026-12-31 22:00 [vila-coral] session-start scan: files=56 parsed=56 principles=0

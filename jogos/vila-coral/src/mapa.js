@@ -10,14 +10,32 @@ export const MEIO = LADO / 2 - MEIA;     // meia largura da quadra, calçada inc
 // Da rua para dentro da quadra: baia de estacionamento, calçada e só então o terreno das casas.
 export const VAGA = 2.6, CALCADA = 2.5, BAIA = 17.6, VAGAS_LADO = 6;   // fundo da baia, largura da calçada, meia extensão da baia e vagas por lado
 export const UTIL = MEIO - VAGA - CALCADA;                             // meia largura que sobra para as construções
-export const LIM = { x0: -860, x1: 700, z0: -1010, z1: 420 };
+export const LIM = { x0: -860, x1: 700, z0: -1010, z1: 780 };
 export const LAGO = { x: -112, z: -72, rx: 40, rz: 27, y: 1.5 };
 /** Lagos: o da cachoeira, o bebedouro da savana e a lagoa da selva. */
 export const LAGOS = [LAGO, { x: 326, z: -432, rx: 21, rz: 15, y: 1.5 }, { x: -436, z: -366, rx: 22, rz: 15, y: 1.5 }];
 export const PISTA = { x: 566, z0: -72, z1: 132, meia: 9 };
 export const PIERES = [{ x0: 226, x1: 231, z0: 262.5, z1: 352, y: 1.15 }, { x0: 226, x1: 262, z0: 347, z1: 352, y: 1.15 }, { x0: 196, x1: 231, z0: 316, z1: 320.5, y: 1.15 }];
+/** Pátios calçados fora da rua, no mesmo nível da calçada: concessionária, imobiliária e bombeiros. */
+export const PISOS = [{ x0: -46.5, x1: -9.5, z0: -15, z1: 22.9, y: SOLO + GUIA, cor: 0xc9d3de }, { x0: -88, x1: -80, z0: -2, z1: 22.9, y: SOLO + GUIA, cor: 0xe6d3b1 }, { x0: 64, x1: 104, z0: -17, z1: 22.9, y: SOLO + GUIA, cor: 0xbfc7d2 }];
 export const HELIPONTO = { x: 520, z: 84, r: 7 };
 export const praca = { x: 0, z: 114 };
+/** Ilhas do mar do sul: { id, nome, x, z, rx, rz, alto }. São terreno de verdade, com praia e fundo em volta. */
+export const ILHAS = [
+  { id: 'farol', nome: 'Ilha do Farol', x: 70, z: 520, rx: 50, rz: 42, alto: 5 },
+  { id: 'tesouro', nome: 'Ilha do Tesouro', x: 330, z: 610, rx: 66, rz: 52, alto: 7 },
+  { id: 'coqueiros', nome: 'Ilha dos Coqueiros', x: -270, z: 580, rx: 58, rz: 48, alto: 3 },
+];
+/** Ilhotas de areia no mar (modelo 74): [x, z, escala]. O fundo sobe em volta delas. */
+export const ILHOTAS = [[-300, 372, 1.9], [-430, 262, 1.6], [330, 330, 2.2], [636, -330, 1.7]];
+/** Terrenos aplainados para construir: a altura vira a da cidade, com uma rampa de `f` metros na borda. */
+export const PLANOS = [
+  { x0: -106, x1: 14, z0: -20, z1: 26, f: 14 },      // imobiliária e concessionária, ao longo da avenida
+  { x0: 50, x1: 118, z0: -20, z1: 26, f: 14 },       // corpo de bombeiros
+  { x0: -296, x1: -156, z0: 114, z1: 192, f: 16 }, { x0: -268, x1: -156, z0: 176, z1: 240, f: 16 },   // lavouras e haras
+];
+/** Relevos do fundo do mar: recifes altos perto do porto e um canyon mais longe. [x, z, raio, altura]. */
+const FUNDOS = [[300, 392, 34, 5], [352, 440, 40, 6], [252, 470, 46, 8], [170, 420, 36, 5], [-40, 430, 44, 6], [-150, 470, 50, 8], [180, 640, 60, 10], [-90, 660, 70, 11], [480, 480, 56, 9], [-420, 460, 60, 8], [120, 700, 60, -7], [420, 700, 70, -6], [0, 590, 40, -5]];
 
 /* ---------- biomas ---------- */
 /** Cada bioma é uma elipse com nome, cor de mapa e os bichos que moram lá. A mistura na borda é suave. */
@@ -34,7 +52,7 @@ export const BIOMAS = [
 export function bioma(x, z) { let m = null; const o = 0.05 * Math.sin(x * 0.045 + 1.7 * Math.sin(z * 0.031)) + 0.04 * Math.sin(z * 0.06 + x * 0.02); for (const b of BIOMAS) { const w = suave(1.1, 0.86, Math.hypot((x - b.x) / b.rx, (z - b.z) / b.rz) + o); if (w > 0 && (!m || w > m.w)) m = { b, w }; } return m; }
 
 /* ---------- busca por perto ---------- */
-const CEL = 20, GX = -880, GZ = -1030, GN = 82, chave = (x, z) => limitar(Math.floor((x - GX) / CEL), 0, GN - 1) + GN * limitar(Math.floor((z - GZ) / CEL), 0, GN - 1);
+const CEL = 20, GX = -880, GZ = -1030, GN = 96, chave = (x, z) => limitar(Math.floor((x - GX) / CEL), 0, GN - 1) + GN * limitar(Math.floor((z - GZ) / CEL), 0, GN - 1);
 const celas = Array.from({ length: GN * GN }, () => ({ seg: [], cx: [] }));
 const naCaixa = (x0, z0, x1, z1, fn) => { for (let x = Math.floor((x0 - GX) / CEL); x <= Math.floor((x1 - GX) / CEL); x++) for (let z = Math.floor((z0 - GZ) / CEL); z <= Math.floor((z1 - GZ) / CEL); z++) if (x >= 0 && z >= 0 && x < GN && z < GN) fn(celas[x + z * GN]); };
 for (const e of ARESTAS) { const a = NOS[e.a], b = NOS[e.b]; naCaixa(Math.min(a.x, b.x) - 30, Math.min(a.z, b.z) - 30, Math.max(a.x, b.x) + 30, Math.max(a.z, b.z) + 30, (c) => c.seg.push(e)); }
@@ -54,12 +72,19 @@ const TERRAS = [[-560, -90, 232, 272], [-430, -430, 262, 222], [-60, -670, 340, 
 export function dentro(x, z) {
   const p = (cx, cz, rx, rz) => { const r = Math.hypot((x - cx) / rx, (z - cz) / rz); return (onda(Math.atan2((z - cz) / rz, (x - cx) / rx)) - r) * Math.min(rx, rz); };
   // As terras novas se emendam à ilha antiga com uma união macia, sem quina na praia; a ilha do aeroporto continua separada.
-  let m = p(0, 0, 404, 356); if (z < 240 && x < 640) for (const [cx, cz, rx, rz] of TERRAS) { const v = p(cx, cz, rx, rz), h = Math.max(60 - Math.abs(m - v), 0) / 60; m = Math.max(m, v) + h * h * 15; } return Math.max(m, p(550, 30, 112, 140));
+  let m = p(0, 0, 404, 356); if (z < 240 && x < 640) for (const [cx, cz, rx, rz] of TERRAS) { const v = p(cx, cz, rx, rz), h = Math.max(60 - Math.abs(m - v), 0) / 60; m = Math.max(m, v) + h * h * 15; } if (z > 400) for (const q of ILHAS) m = Math.max(m, p(q.x, q.z, q.rx, q.rz)); return Math.max(m, p(550, 30, 112, 140));
 }
 const MORROS = [[-30, -206, 128, 30], [-108, -146, 50, 17], [96, -190, 78, 9], [-226, -196, 60, 7], [-346, 100, 36, 4], [-262, -800, 96, 27], [118, -806, 74, 15], [-560, -488, 62, 11], [-352, -350, 46, 8], [482, -470, 56, 9], [262, -330, 50, 5], [66, -500, 62, 9], [-134, -468, 64, 11], [-648, 96, 44, 9], [-560, -120, 60, 7]];
+/** Fundo do mar: rampa até 11 m, depois desce devagar até uns 24 m, com dunas, recifes e vales. */
+function fundoDoMar(x, z, i) {
+  let h = i > -85 ? i * 0.13 : -11.05 - 12 * suave(-85, -330, i); const f = suave(-50, -130, i); if (f) { h += f * (0.9 * Math.sin(x * 0.045 + Math.sin(z * 0.03)) * Math.sin(z * 0.05) + 0.5 * Math.sin(x * 0.11 + z * 0.07)); for (const [cx, cz, r, a] of FUNDOS) { const d = Math.hypot(x - cx, z - cz) / r; if (d < 1) h += a * f * (1 - d * d) ** 2; } }
+  for (const [cx, cz, e] of ILHOTAS) { const d = Math.hypot(x - cx, z - cz), r = 3.4 * e; if (d < r * 6) h = Math.max(h, -0.35 - Math.max(0, d - r * 0.6) * 0.5); }
+  return Math.max(-27, h);
+}
 function base(x, z) {
-  const i = dentro(x, z); let h = i < 0 ? Math.max(-11, i * 0.13) : i < 26 ? i * 0.058 : mistura(1.5, SOLO, suave(26, 52, i));
+  const i = dentro(x, z); let h = i < 0 ? fundoDoMar(x, z, i) : i < 26 ? i * 0.058 : mistura(1.5, SOLO, suave(26, 52, i));
   if (i > 20) { const f = suave(20, 60, i); for (const [cx, cz, r, a] of MORROS) { const d = Math.hypot(x - cx, z - cz) / r; if (d < 1) h += a * f * (1 - d * d) ** 2; } if (x < 420) h += f * (1 - suave(90, 40, 0)) * 0.7 * (Math.sin(x * 0.031 + 2) * Math.sin(z * 0.027) + 0.5 * Math.sin(x * 0.071 + z * 0.05)) * suave(0, 60, Math.max(-150 - x, x - 150, 20 - z, z - 262)); }
+  if (z > 400) for (const q of ILHAS) { const d = Math.hypot((x - q.x) / q.rx, (z - q.z) / q.rz) * 1.35; if (d < 1) h += q.alto * (1 - d * d) ** 2; }
   for (const q of LAGOS) { const l = Math.hypot((x - q.x) / q.rx, (z - q.z) / q.rz); if (l < 1.5) h = mistura(q === LAGO ? -1.6 : -0.9, l < 1.28 ? Math.min(h, SOLO + 0.6) : h, suave(0.72, 1.28, l)); }
   return h;
 }
@@ -68,6 +93,7 @@ export const PASSO = 5, NX = Math.round((LIM.x1 - LIM.x0) / PASSO) + 1, NZ = Mat
 for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) {
   const x = LIM.x0 + i * PASSO, z = LIM.z0 + j * PASSO; let h = base(x, z);
   const fora = Math.max(XS[0] - MEIA - x, x - XS.at(-1) - MEIA, ZS[0] - MEIA - z, z - ZS.at(-1) - MEIA); if (fora < 24) h = mistura(SOLO, h, suave(4, 24, fora));
+  for (const q of PLANOS) { const d = Math.max(q.x0 - x, x - q.x1, q.z0 - z, z - q.z1); if (d < q.f) h = mistura(SOLO, h, suave(0, q.f, d)); }
   if (Math.abs(x - PISTA.x) < 24 && z > PISTA.z0 - 14 && z < PISTA.z1 + 14) h = mistura(SOLO, h, suave(15, 24, Math.abs(x - PISTA.x)));
   const r = rua(x, z, true); if (r && !noVao(x, z)) h = mistura(r.h, h, suave(ACOST, 28, r.d));
   // Debaixo do asfalto o terreno afunda: a pista e o acostamento cobrem o desnível, e nenhuma superfície fica rente a outra.
@@ -92,7 +118,7 @@ export const naPonte = (x, z, f = 0) => x > PONTE.x0 - 1 && x < PONTE.x1 + 1 && 
 const perfil = (r, d, z) => { if (d < MEIA) return 0; const e = r.e, fim = (r.t <= 0 && NOS[e.a].viz.length === 1 && NOS[e.a]) || (r.t >= e.L && NOS[e.b].viz.length === 1 && NOS[e.b]); if (!e.calc || (fim && !fim.anel) || (e.cais && z > PONTE_PORTO)) return -((d - MEIA) / 4) * 0.5; return d < PASSEIO ? GUIA : GUIA - ((d - PASSEIO) / (ACOST - PASSEIO)) * (0.5 + GUIA); }, PONTE_PORTO = 258;
 export function alturaChao(x, z) {
   if (naCidade(x, z)) { const q = naQuadra(x, z); return q && !naBaia(x, z, q) ? SOLO + GUIA : SOLO; } if (naCalcadaFora(x, z)) { const q = naEsquina(x, z); return q && q.d < MEIA ? SOLO : SOLO + GUIA; }
-  if (naPonte(x, z)) return PONTE.y + (Math.abs(z - PONTE.z) > MEIA ? GUIA : 0); for (const p of PIERES) if (x > p.x0 && x < p.x1 && z > p.z0 && z < p.z1) return p.y;
+  if (naPonte(x, z)) return PONTE.y + (Math.abs(z - PONTE.z) > MEIA ? GUIA : 0); for (const p of PIERES) if (x > p.x0 && x < p.x1 && z > p.z0 && z < p.z1) return p.y; if (z > -20 && z < 23) for (const p of PISOS) if (x > p.x0 && x < p.x1 && z > p.z0 && z < p.z1) return p.y;
   let h = terreno(x, z); const r = rua(x, z, true); if (r && r.d < ACOST) { const d = eixo(x, z, r); if (d < ACOST) h = Math.max(h, r.h + perfil(r, d, z)); }
   if (Math.abs(x - PISTA.x) < PISTA.meia && z > PISTA.z0 && z < PISTA.z1) h = Math.max(h, SOLO); return h;
 }

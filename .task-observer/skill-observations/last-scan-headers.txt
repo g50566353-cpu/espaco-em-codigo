@@ -1201,3 +1201,24 @@ next_actor:
 use_evidence:
 escalated:
 ---
+# 0056-saved-position-inside-new-building.md
+id: 56
+title: "A saved position can sit inside a building added later, and the sweep test that found the case was changed to skip it"
+status: open
+type: open-source
+skill: [save-systems]
+proposes_skill: []
+target_file: []
+siblings_checked: "game skills: level-design, physics-tuning, game-universe-studio — excluded, none covers restoring a player from a save; assumed, only save-systems read (SKILL.md, workflow step 6 and pattern 3)"
+area: "load defensively and versioned migration"
+date: 2026-12-31
+session_context: "open-world browser game whose map was enlarged after players already had saves"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "`grep -n -i 'position|spawn|inside|geometry|migrat' .claude/skills/save-systems/SKILL.md` returned lines 20, 52, 60 and the migration lines; none checks a restored position against the current level"
+next_actor:
+use_evidence:
+escalated:
+---

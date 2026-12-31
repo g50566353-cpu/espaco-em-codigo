@@ -1,7 +1,9 @@
 // Lojas e casas à venda: o que existe, onde fica, quanto custa e as placas da rua.
 import * as THREE from 'three';
-import { modelo, U } from 'jogo/modelos.js';
-import { lugares } from 'jogo/povoa.js';
+import { animado, modelo, U } from 'jogo/modelos.js';
+import { lugares, expostos, guias } from 'jogo/povoa.js';
+import { FONTE, arredonda, cabe, escrita, quadros, faixaTexto, preco, setas } from 'jogo/paineis.js';
+export { FONTE, arredonda, cabe, escrita };
 import { alturaChao, empurrar, solido } from 'jogo/mapa.js';
 
 const rgb = (h) => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; };
@@ -29,19 +31,19 @@ export const LOJAS = {
   mercado: { nome: 'Mercado Coral', cor: '#2f9e4f', n: 20, ola: 'Bem-vindo ao mercado! Comida boa dá energia: você corre mais e pula mais alto.', filas: [[comida(151, 'Maçã', 4, 40, 1.5), comida(152, 'Banana', 4, 40), comida(157, 'Pão', 6, 60), comida(158, 'Leite', 7, 70, 1.5)], [comida(156, 'Suco', 8, 80, 1.4), comida(155, 'Refrigerante', 8, 80, 1.5)]] },
   restaurante: { nome: 'Restaurante', cor: '#d8352f', n: 13, ola: 'Mesa para um? Nossa comida sustenta: a energia dura bastante.', filas: [[comida(153, 'Hambúrguer', 15, 180, 1.4), comida(154, 'Pizza', 18, 240, 0.9), comida(156, 'Suco', 8, 80, 1.4)]] },
   roupas: { nome: 'Moda Coral', cor: '#e2559b', n: 25, ola: 'Olha que cores! As roupas são do tamanho do personagem de camisa azul.', filas: [ROUPAS.slice(0, 6), ROUPAS.slice(6)] },
-  moveis: { nome: 'Casa Bonita', cor: '#c9772b', n: 12, ola: 'Comprou aqui, nós entregamos e montamos em todas as suas casas.', filas: [MOVEIS.slice(0, 4), MOVEIS.slice(4)] },
+  moveis: { nome: 'Casa Bonita', cor: '#c9772b', n: 19, ola: 'Comprou aqui, nós entregamos e montamos em todas as suas casas.', filas: [MOVEIS.slice(0, 4), MOVEIS.slice(4)] },
   eletros: { nome: 'Vila Eletro', cor: '#2f6fd6', n: 11, ola: 'Tudo ligado e testado! A entrega nas suas casas é grátis.', filas: [ELETROS.slice(0, 3), ELETROS.slice(3)] },
   pets: { nome: 'Amigo Pet', cor: '#8a4fd0', n: 24, ola: 'Estes amigos procuram uma casa. Quem você adotar passeia com você pela ilha.', filas: [PETS.slice(0, 3), PETS.slice(3)] },
-  carros: { nome: 'Auto Coral', cor: '#1d3f8f', n: 26, ola: 'Pode chegar perto e olhar com calma! Carro comprado aqui fica na sua garagem, e você chama pela mochila. A pintura vale para o popular, a caminhonete e o esportivo. O turbo, para todos.', filas: [CARROS, [...TINTAS, TURBO]] },
+  carros: { nome: 'Auto Coral', cor: '#1d4fb0', n: 26, ola: 'Bem-vindo à Auto Coral! Aqui dentro e no pátio lá fora é tudo à venda. Carro comprado fica na sua garagem, e você chama pela mochila. Pintura e turbo são na Oficina do Leo.', filas: [CARROS] },
+  oficina: { nome: 'Oficina do Leo', cor: '#e07b1f', n: 12, ola: 'Quer mudar a cor do carro ou andar mais rápido? A pintura vale para o popular, a caminhonete e o esportivo. O turbo, para todos.', filas: [[...TINTAS, TURBO]] },
   imobiliaria: { nome: 'Lar Coral', cor: '#0f8f86', n: 27, ola: 'Aqui estão as maquetes de todas as casas à venda na cidade. Escolha a sua! Cada casa rende aluguel todo dia.', filas: [] },
   haras: { nome: 'Haras Coral', cor: '#8a5a2b', n: 22, ola: 'Nossos bichos adoram passear. Quem você levar daqui vem quando você chamar pela mochila.', filas: [MONTARIAS] },
 };
 /** Todas as lojas da cidade: { tipo, loja, l }. Os prédios já existem no mapa; aqui cada um ganha um ramo. */
 export function lojas() {
   const ramos = ['roupas', 'moveis', 'pets', 'eletros'], o = []; let k = 0;
-  for (const [nome, l] of Object.entries(lugares)) { if (Array.isArray(l)) continue; const tipo = l.n === 43 ? 'mercado' : l.n === 44 ? 'restaurante' : l.n === 46 ? 'carros' : l.n === 42 ? ramos[k++ % 4] : null; if (tipo) o.push({ tipo, loja: LOJAS[tipo], l, nome }); }
-  // A imobiliária ocupa a loja mais perto da praça; as outras continuam com o ramo que já tinham.
-  const perto = o.filter((q) => q.l.n === 42).sort((a, b) => Math.hypot(a.l.x, a.l.z - 114) - Math.hypot(b.l.x, b.l.z - 114))[0]; perto.tipo = 'imobiliaria'; perto.loja = LOJAS.imobiliaria;
+  for (const [nome, l] of Object.entries(lugares)) { if (Array.isArray(l)) continue; const tipo = l.n === 43 ? 'mercado' : l.n === 44 ? 'restaurante' : l.n === 46 ? 'oficina' : l.n === 42 ? ramos[k++ % 4] : null; if (tipo) o.push({ tipo, loja: LOJAS[tipo], l, nome }); }
+  o.push({ tipo: 'carros', loja: LOJAS.carros, l: lugares.autocoral, nome: 'autocoral', propria: true }, { tipo: 'imobiliaria', loja: LOJAS.imobiliaria, l: lugares.larcoral, nome: 'larcoral', propria: true });
   o.push({ tipo: 'haras', loja: LOJAS.haras, l: lugares.haras, nome: 'haras' }); return o;
 }
 const VENDA = [[4, 'Casa da Esquina', 200], [21, 'Casa do Centro', 220], [47, 'Casa da Praça', 240], [20, 'Casa Amarela', 300], [15, 'Casa do Hospital', 320], [28, 'Casa do Parque', 340], [17, 'Sobrado do Centro', 480], [43, 'Sobrado do Bairro', 500], [50, 'Casa da Orla', 650], [62, 'Casa do Mar', 700], [27, 'Mansão do Jardim', 1400], [29, 'Mansão Real', 1600]];
@@ -51,18 +53,12 @@ export const casas = () => VENDA.map(([id, nome, preco]) => { const l = lugares.
 export const maquetes = (CS) => CS.map((c) => ({ id: 'casa' + c.id, tipo: 'casa', casa: c, n: c.n, nome: c.nome, preco: c.preco, e: MAQUETE[c.n] || 0.2, h: 0.72 }));
 export const aluguel = (c) => Math.max(5, Math.round(c.preco * 0.03));
 
-/* ---------- texto em textura ---------- */
-export const FONTE = 'ui-rounded,"Nunito","Arial Rounded MT Bold",system-ui,sans-serif';
-export function arredonda(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
-/** Escreve reduzindo a letra até caber. */
-export function cabe(g, t, x, y, larg, tam, peso = 900) { do g.font = `${peso} ${tam}px ${FONTE}`; while (g.measureText(t).width > larg && (tam -= 2) > 8); g.fillText(t, x, y); }
-export function escrita(w, h, pinta) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.textAlign = 'center'; g.textBaseline = 'middle'; pinta(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
-
 /** Letreiros das lojas e placas das casas. Devolve { muda(casa, minha) } para trocar a placa depois da compra. */
 export function placas(cena, LJ, CS) {
   // Altura e avanço do letreiro em cada prédio, medidos na fachada: por cima do toldo, na frente do enfeite redondo.
   const FACHADA = { 42: [4.4, 0.78, 3.42, 3.95], 43: [6, 0.8, 3.42, 5.84], 44: [4.6, 0.8, 3.46, 4.34], 46: [6.4, 0.86, 4.0, 4.86], 52: [4.6, 0.7, 3.5, 4.05] }, haste = new THREE.MeshStandardMaterial({ color: 0x6b4a2f, roughness: 0.9 }), mats = {};
-  for (const { tipo, loja, l } of LJ) {
+  for (const { tipo, loja, l, propria } of LJ) {
+    if (propria) continue;   // a concessionária e a imobiliária têm letreiro próprio
     const [w, h, y, z] = FACHADA[l.n], m = (mats[tipo] ||= [new THREE.MeshStandardMaterial({ color: loja.cor, roughness: 0.7 }), new THREE.MeshStandardMaterial({ roughness: 0.7, map: escrita(1024, Math.round((1024 * h) / w), (g, W, H) => { g.fillStyle = loja.cor; g.fillRect(0, 0, W, H); g.strokeStyle = '#fff'; g.lineWidth = 10; arredonda(g, 14, 14, W - 28, H - 28, 34); g.stroke(); g.fillStyle = '#fff'; cabe(g, loja.nome, W / 2, H / 2 + 6, W - 110, H * 0.66); }) })]);
     const p = predio(l), b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.12), m[0]), fr = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m[1]); fr.position.z = 0.066; b.add(fr); b.position.set(p.x + Math.sin(l.a) * z, p.y + y, p.z + Math.cos(l.a) * z); b.rotation.y = l.a; b.castShadow = true; cena.add(b);
   }
@@ -72,6 +68,26 @@ export function placas(cena, LJ, CS) {
     const g = new THREE.Group(), pe = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.5, 0.1), haste), t = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.86, 0.08), haste), fr = new THREE.Mesh(new THREE.PlaneGeometry(1.44, 0.8)); fr.position.z = 0.046; t.add(fr); pe.position.set(0, 0.75, -0.095); t.position.y = 1.52; pe.castShadow = t.castShadow = true; g.add(pe, t); g.position.set(q.x, q.y, q.z); g.rotation.y = l.a; cena.add(g); solido({ x: q.x, z: q.z, r: 0.14, y0: q.y - 1, y1: q.y + 2 }); feitas.set(c.id, fr); c.placa = q;
   }
   return { muda(c, minha) { const t = feitas.get(c.id), v = t.material; v.map?.dispose(); v.dispose(); const m = new THREE.MeshStandardMaterial({ roughness: 0.8, map: escrita(512, 294, (g, W, H) => { g.fillStyle = '#fffaf0'; g.fillRect(0, 0, W, H); g.fillStyle = minha ? '#2f9e4f' : '#ff5b4d'; g.fillRect(0, 0, W, 118); g.fillStyle = '#fff'; cabe(g, minha ? 'Sua casa' : 'À venda', W / 2, 62, W - 50, 80); g.fillStyle = '#123a57'; if (minha) cabe(g, c.nome, W / 2, 206, W - 50, 64); else { cabe(g, `${c.preco}`, W / 2, 186, W - 60, 108); cabe(g, 'moedas', W / 2, 260, W - 60, 42, 800); } }) }); t.material = m; } };
+}
+/** Carros à mostra na Auto Coral. Os que têm `venda` podem ser comprados ali mesmo, no pátio. */
+export class Expo {
+  constructor(cena, lista) {
+    this.lista = lista.map((q) => { const i = q.venda && CARROS.find((c) => c.carro === q.tipo), c = animado(q.n, q.cor ? { [{ 80: 'red', 81: 'sun', 82: 'teal' }[q.n]]: q.cor } : null), m = modelo(q.n), [w, h, d] = m.tam.map((v) => v * U); c.grupo.position.set(q.x, q.y, q.z); c.grupo.rotation.y = q.a; c.grupo.visible = false; cena.add(c.grupo); if (!q.alto) { const r = Math.min(w, 2.6) / 2, n = Math.max(1, Math.round(d / (r * 1.5))); for (let k = 0; k < n; k++) { const t = n === 1 ? 0 : -d / 2 + r + ((d - 2 * r) * k) / (n - 1); solido({ x: q.x + Math.sin(q.a) * t, z: q.z + Math.cos(q.a) * t, r, y0: q.y - 0.2, y1: q.y + h }); } } return { ...q, i, c, L: d, W: w, H: h }; });
+  }
+  passo(cam, q = 1) { for (const o of this.lista) { const d = Math.hypot(o.x - cam.x, o.y - cam.y, o.z - cam.z); o.c.grupo.visible = d < (o.alto ? 240 : 130) * q; if (o.c.grupo.visible) { o.c.poeNivel(d < 16 * q ? 0 : d < 48 * q ? 1 : 2); o.c.malha.castShadow = d < 60; } } }
+  /** O veículo à venda mais perto de quem está a pé. */
+  perto(x, z) { let m = null; for (const o of this.lista) { if (!o.i) continue; const d = Math.hypot(o.x - x, o.z - z); if (d < 4.4 && (!m || d < m.d)) m = { d, o }; } return m; }
+}
+/** Letreiros da Auto Coral, da Lar Coral e dos bombeiros, preços do pátio e as setas da praça. */
+export function fachadas(cena, CS) {
+  const y = alturaChao(-28, 5), Q = [], p = (x, yy, z, w, h, pinta, op = {}) => Q.push({ x, y: y + yy, z, w, h, pinta, a: 0, luz: 1, ...op });
+  p(-28, 9.55, -8 + 3.47, 20.4, 3.3, faixaTexto('#12357c', [['AUTO CORAL', 2.3], ['CARROS À VENDA', 1, '#ffc52e']]), { ppm: 64 }); p(-28, 9.55, -8 + 2.93, 20.4, 3.3, faixaTexto('#12357c', [['AUTO CORAL', 1]]), { a: Math.PI, ppm: 40 });
+  p(-28, 4.68, -8 + 6.03, 7.4, 1.3, faixaTexto('#1d4fb0', [['ENTRE E ESCOLHA', 1]]), { ppm: 70 }); for (const [a, z] of [[0, 21.44], [Math.PI, 20.96]]) p(-45, 5.35, z, 4.4, 2.3, faixaTexto('#12357c', [['AUTO', 1], ['CORAL', 1, '#ffc52e']]), { a, ppm: 90 });
+  for (const o of expostos) if (o.venda) { const c = CARROS.find((i) => i.carro === o.tipo), s = Math.sign(-28 - o.x), k = o.tipo === 'helicoptero' ? 1.3 : 1; p(o.x - s * 1.75 * k, 0.86, o.z + 2.42 * k + 0.07, 1.7, 0.95, preco(c.nome, c.preco), { ppm: 130, luz: 1 }); }
+  p(-84, 5.85, -7 + 5.72, 13, 1.95, faixaTexto('#0f8f86', [['LAR CORAL', 1.7], ['CASAS À VENDA', 1, '#ffe08a']]), { ppm: 74 }); [[-99, 0], [-92.6, 1], [-75.4, 2], [-67.6, 3]].forEach(([x], k) => { const c = [CS[0], CS[8], CS[5], CS[11]][k]; p(x, 0.55, 15.6, 1.9, 1.05, preco(c.nome, c.preco, '#0f8f86'), { ppm: 120 }); });
+  p(84 - 3.6, 5.45, -4 + 6.34, 14.8, 1.25, faixaTexto('#a81a14', [['CORPO DE BOMBEIROS', 1]]), { ppm: 74 }); [-9.4, -3.6, 2.2].forEach((x, k) => p(84 + x, 4.72, -4 + 6.02, 0.8, 0.5, (g, W, H) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); g.fillStyle = '#a81a14'; cabe(g, String(k + 1), W / 2, H * 0.54, W, H * 0.9); }, { ppm: 120 }));
+  for (const q of guias) Q.push(...setas(q, q.y, [{ t: 'Auto Coral: carros', ...lugares.autocoral, cor: '#1d4fb0' }, { t: 'Lar Coral: casas', ...lugares.larcoral, cor: '#0f8f86' }, { t: 'Bombeiros', ...lugares.bombeiros, cor: '#d9271e' }, { t: 'Fazenda e haras', x: -224, z: 100, cor: '#7a8f2a' }, { t: 'Porto e barcos', x: 228, z: 300, cor: '#1f7fb5' }]));
+  return quadros(cena, Q);
 }
 /** Centro do prédio que tem a porta em l. */
 export function predio(l) { const m = modelo(l.n), frente = (m.mn[2] + m.tam[2]) * U * 1.4, s = Math.cos(l.a) >= 0 ? 1 : -1; return { x: l.x, z: l.z - s * (0.5 + frente), y: alturaChao(l.x, l.z) + 0.02 }; }

@@ -40,23 +40,38 @@ export function prepara(mat, extra) {
 export const MAT = prepara(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0 }));
 
 const geos = new Map();
+/**
+ * Casco por seções: p.sec é uma lista de [z, [[x, y], ...]], da popa à proa, com meia seção da quilha até a borda. O outro lado é o espelho.
+ * p.fecha tampa a popa; p.por muda a cor por faixa de altura não é preciso: cada faixa do casco é uma peça própria.
+ */
+function casco(p) {
+  const pos = [], idx = [], L = p.sec.map(([z, m]) => [...m.map(([x, y]) => [x, y, z]).reverse(), ...m.slice(p.aberto || m[0][0] > 1e-4 ? 0 : 1).map(([x, y]) => [-x, y, z])]), n = L[0].length; for (const s of L) for (const q of s) pos.push(...q);
+  const corte = p.sec[0][1].length - 1;   // entre a metade direita e a esquerda só há face quando a quilha é uma aresta única
+  for (let i = 0; i + 1 < L.length; i++) for (let j = 0; j + 1 < n; j++) { if (p.aberto && j === corte) continue; const a = i * n + j, b = a + 1, c = a + n, d = c + 1; idx.push(a, c, b, b, c, d); }
+  if (p.fecha) { const b = pos.length / 3; for (const q of L[0]) pos.push(...q); for (let j = 1; j + 1 < n; j++) idx.push(b, b + j, b + j + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
 /** Formas simples viram uma geometria só, com os mesmos atributos dos modelos do pacote. No nível de longe as peças finas somem e as curvas têm menos lados. */
 export function junta(partes, nivel = 0) {
-  const P = [], N = [], C = [], I = [], o = new THREE.Object3D(), v = new THREE.Vector3(), nm = new THREE.Matrix3(), c = new THREE.Color();
+  const P = [], N = [], C = [], I = [], J = [], O = [], o = new THREE.Object3D(), v = new THREE.Vector3(), nm = new THREE.Matrix3(), c = new THREE.Color();
   for (const p of partes) {
     if (p.fino && nivel) continue; const k = [1, 0.7, 0.5][nivel], s = Math.max(4, Math.round((p.seg || 12) * k)); let g;
-    if (p.f === 'caixa') g = new THREE.BoxGeometry(p.w, p.h, p.d); else if (p.f === 'cil') g = new THREE.CylinderGeometry(p.r1, p.r0, p.h, s, 1, false, p.ini || 0, p.arco || Math.PI * 2); else if (p.f === 'anel') g = new THREE.TorusGeometry(p.r0, p.r1, nivel ? 4 : 6, s); else { g = p.f === 'pedra' ? new THREE.IcosahedronGeometry(0.5, 0) : new THREE.SphereGeometry(0.5, Math.max(6, s), Math.max(4, Math.round(s * 0.65))); g.scale(p.w, p.h, p.d); }
+    if (p.f === 'caixa') g = new THREE.BoxGeometry(p.w, p.h, p.d); else if (p.f === 'cil') g = new THREE.CylinderGeometry(p.r1, p.r0, p.h, s, 1, false, p.ini || 0, p.arco || Math.PI * 2); else if (p.f === 'anel') g = new THREE.TorusGeometry(p.r0, p.r1, nivel ? 4 : 6, s, p.arco || Math.PI * 2); else if (p.f === 'ext') { g = new THREE.ExtrudeGeometry(new THREE.Shape(p.pts.map((q) => new THREE.Vector2(...q))), { depth: p.d, bevelEnabled: false, steps: 1 }); g.translate(0, 0, -p.d / 2); } else if (p.f === 'torno') g = new THREE.LatheGeometry(p.pts.map((q) => new THREE.Vector2(...q)), Math.max(6, Math.round((p.seg || 16) * k))); else if (p.f === 'casco') g = casco(p, nivel); else { g = p.f === 'pedra' ? new THREE.IcosahedronGeometry(0.5, 0) : new THREE.SphereGeometry(0.5, Math.max(6, s), Math.max(4, Math.round(s * 0.65))); g.scale(p.w, p.h, p.d); }
     o.position.set(p.x, p.y, p.z); o.rotation.set(p.rx || 0, p.ry || 0, p.rz || 0); o.updateMatrix(); nm.getNormalMatrix(o.matrix); c.set(p.c); const a = g.attributes, b = P.length / 3;
-    for (let i = 0; i < a.position.count; i++) { v.fromBufferAttribute(a.position, i).applyMatrix4(o.matrix); P.push(v.x, v.y, v.z); v.fromBufferAttribute(a.normal, i).applyMatrix3(nm).normalize(); N.push(v.x, v.y, v.z); C.push(c.r, c.g, c.b, p.brilha ? 2 : p.liso ?? 0.85); }
+    for (let i = 0; i < a.position.count; i++) { v.fromBufferAttribute(a.position, i).applyMatrix4(o.matrix); P.push(v.x, v.y, v.z); v.fromBufferAttribute(a.normal, i).applyMatrix3(nm).normalize(); N.push(v.x, v.y, v.z); C.push(c.r, c.g, c.b, p.brilha ? 2 : p.liso ?? 0.85); J.push(p.jan ? 1 : 0); O.push(p.o || 0); }
     if (g.index) for (const i of g.index.array) I.push(b + i); else for (let i = 0; i < a.position.count; i++) I.push(b + i); g.dispose();
   }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 4)); g.setAttribute('janela', new THREE.Float32BufferAttribute(new Float32Array(P.length / 3), 1)); g.setIndex(I); g.computeBoundingSphere(); g.computeBoundingBox(); return g;
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 4)); g.setAttribute('janela', new THREE.Float32BufferAttribute(J, 1)); if (O.some((q) => q)) g.userData.ossos = O; g.setIndex(I); g.computeBoundingSphere(); g.computeBoundingBox(); return g;
 }
 /** Geometria em metros, já na escala pedida. troca: { nomeDaCor: [r,g,b] } pinta uma variação (carros de outra cor). */
 export function geometria(n, nivel = 0, troca = null) {
   const ch = n + '/' + nivel + (troca ? JSON.stringify(troca) : ''); let g = geos.get(ch); if (g) return g;
   const m = M.get(n); if (!m) throw new Error('modelo ' + n + ' não está no pacote');
-  if (m.extra) { g = junta(m.partes, nivel); geos.set(ch, g); return g; }
+  if (m.extra) {
+    g = junta(m.pinta && troca ? m.partes.map((p) => (troca[p.tinta] ? { ...p, c: new THREE.Color(...troca[p.tinta]) } : p)) : m.partes, nivel); const o = g.userData.ossos, nv = g.attributes.position.count;
+    if (m.ossos) { const a = new Uint8Array(nv * 4), b = new Uint8Array(nv * 4); for (let i = 0; i < nv; i++) { a[i * 4] = o ? o[i] : 0; b[i * 4] = 255; } g.setAttribute('skinIndex', new THREE.BufferAttribute(a, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(b, 4, true)); }
+    geos.set(ch, g); return g;
+  }
   const l = m.niveis[nivel], q = abre(l.pos, TIPOS.pos, 3), nv = q.length / 3, pos = new Float32Array(q.length), mat = abre(l.mat, TIPOS.mat), cor = new Float32Array(nv * 4), jan = new Float32Array(nv), pele = !!l.jo;
   for (let i = 0; i < q.length; i++) pos[i] = m.mn[i % 3] + (q[i] / 65535) * m.tam[i % 3];
   if (!pele) for (let i = 0; i < pos.length; i++) pos[i] *= U;
@@ -79,11 +94,12 @@ export function clipesDe(n) {
 }
 /** Cópia com ossos: { grupo, malha, osso(nome), troca(n) }. O grupo fica em metros, com a frente para +z e os pés em y = 0. */
 export function animado(n, troca = null) {
-  const m = M.get(n), grupo = new THREE.Group(), ossos = m.ossos.map((o, i) => { const b = new THREE.Bone(); b.name = 'o' + i; b.position.fromArray(o.t); b.quaternion.fromArray(o.q); b.scale.fromArray(o.s); return b; }), raiz = new THREE.Group(); raiz.scale.setScalar(U); grupo.add(raiz);
+  const m = M.get(n), grupo = new THREE.Group(), ossos = m.ossos.map((o, i) => { const b = new THREE.Bone(); b.name = 'o' + i; b.position.fromArray(o.t); b.quaternion.fromArray(o.q); b.scale.fromArray(o.s); return b; }), raiz = new THREE.Group(); raiz.scale.setScalar(m.extra ? 1 : U); grupo.add(raiz);
   m.ossos.forEach((o, i) => (o.p < 0 ? raiz : ossos[o.p]).add(ossos[i]));
-  const inv = m.ossos.map((o) => (o.ib ? new THREE.Matrix4().fromArray(o.ib) : new THREE.Matrix4())), malha = new THREE.SkinnedMesh(geometria(n, 0, troca), MAT); malha.bindMode = 'attached';
+  if (m.extra) raiz.updateMatrixWorld(true);
+  const inv = m.ossos.map((o, i) => (m.extra ? ossos[i].matrixWorld.clone().invert() : o.ib ? new THREE.Matrix4().fromArray(o.ib) : new THREE.Matrix4())), malha = new THREE.SkinnedMesh(geometria(n, 0, troca), MAT); malha.bindMode = 'attached';
   raiz.add(malha); malha.bind(new THREE.Skeleton(ossos, inv), new THREE.Matrix4()); malha.castShadow = true; malha.receiveShadow = true;
   // A esfera de corte é fixa e folgada: braço esticado ou asa aberta não faz o corpo sumir na beira da tela.
-  const e = new THREE.Box3(new THREE.Vector3(...m.mn), new THREE.Vector3(m.mn[0] + m.tam[0], m.mn[1] + m.tam[1], m.mn[2] + m.tam[2])).getBoundingSphere(new THREE.Sphere()); e.radius *= 1.25; malha.boundingSphere = e;
+  const e = new THREE.Box3(new THREE.Vector3(...m.mn), new THREE.Vector3(m.mn[0] + m.tam[0], m.mn[1] + m.tam[1], m.mn[2] + m.tam[2])).getBoundingSphere(new THREE.Sphere()); if (m.extra) { e.center.multiplyScalar(U); e.radius *= U; } e.radius *= 1.25; malha.boundingSphere = e;
   return { n, grupo, raiz, malha, ossos, nivel: 0, osso: (nome) => ossos[m.ossos.findIndex((o) => o.n === nome)], poeNivel(k) { if (k !== this.nivel) { this.nivel = k; malha.geometry = geometria(n, k, troca); } } };
 }

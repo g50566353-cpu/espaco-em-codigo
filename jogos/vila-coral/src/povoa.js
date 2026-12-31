@@ -1,7 +1,8 @@
 // O que existe na ilha: quadras, construções, mobiliário de rua, fazenda, reserva, praia e mata. Preenche estaticos e colisores do mapa.
 import { semente, limitar } from 'jogo/base.js';
 import { POSTE } from 'jogo/pecas.js';
-import { U, SOLO, GUIA, LADO, MEIA, MEIO, UTIL, VAGA, XS, ZS, LAGO, PISTA, PONTE, PIERES, HELIPONTO, NOS, estaticos, solido, rua, dentro, naCidade, terreno, alturaChao, noLago, mirante, patio, bioma, BIOMAS, LAGOS, fundura, linhas, estacoes, arestaDe, ACOST, PASSEIO, SAIDAS, ESQUINAS } from 'jogo/mapa.js';
+import { AUTO, LAR, QUARTEL, TOTEM, BASE, CERQUINHA, SETAS, MASTRO } from 'jogo/predios.js';
+import { U, SOLO, GUIA, LADO, MEIA, MEIO, UTIL, VAGA, XS, ZS, LAGO, PISTA, PONTE, PIERES, HELIPONTO, NOS, estaticos, solido, rua, dentro, naCidade, terreno, alturaChao, noLago, mirante, patio, bioma, BIOMAS, LAGOS, fundura, linhas, estacoes, arestaDe, ACOST, PASSEIO, SAIDAS, ESQUINAS, ILHOTAS } from 'jogo/mapa.js';
 
 const r = semente(2027), CHAO = SOLO + GUIA;
 export const lugares = {};               // nome: { x, z, a, y } — porta ou ponto de encontro
@@ -82,6 +83,29 @@ function mobiliario(M) {
   for (const [x, z, a, n] of [[-147.5, 92.5, 0, 166], [147.5, 135, 0, 167], [147.5, 36.4, -1.5, 168], [290, 35.6, 1.57, 167], [376, 36.6, -1.57, 168], [-147.5, 36.4, 1.5, 167], [34.8, 22, 3.14, 167], [44, -118, 2.4, 167], [-288, 7, 1.2, 166]]) poe(M, n, x, z, a, 0.95, { solida: 0.12 });
 }
 
+/** Carros à mostra na Auto Coral: { n, tipo, x, y, z, a, venda }. Quem desenha e vende é o comércio. */
+export const expostos = [];
+/** Postes de setas: { x, z, y }. */
+export const guias = [];
+/** Avenida norte: imobiliária, concessionária e corpo de bombeiros, cada um no fim de uma rua, para ser visto de longe. */
+function avenida(M) {
+  const y = CHAO + 0.02, chao = { y }, ocupa = (x0, x1, z0, z1, n) => pegadas.push({ x0, x1, z0, z1, n });
+  // Auto Coral.
+  poe(M, AUTO, -28, -8, 0, 1, chao); ocupa(-46.6, -9.4, -15.3, 22.8, 'concessionaria'); lugares.autocoral = { x: -28, z: -0.7, a: 0, n: AUTO };
+  const base = (x, z, e = 1) => { poe(M, BASE, x, z, 0, e, { ...chao, solida: null }); solido({ x, z, r: 2.95 * e, y0: y - 1, y1: y + 0.28 * e, n: BASE }); return y + 0.28 * e; };
+  for (const [tipo, n, x, z, a, e] of [['esportivo', 81, -41.6, 16.4, 0.55, 1], ['moto', 86, -35.2, 16.4, 0.55, 1], ['caminhonete', 82, -20.8, 16.4, -0.55, 1], ['viatura', 89, -14.4, 16.4, -0.55, 1], ['van', 85, -41.6, 8.6, 0.55, 1], ['helicoptero', 92, -15.4, 7.6, -0.4, 1.3]]) expostos.push({ n, tipo, x, z, a, y: base(x, z, e), venda: true });
+  expostos.push({ n: 80, x: -38.4, z: -5.4, a: 0.35, y: y + 0.24 }, { n: 81, x: -17.6, z: -5.4, a: -0.35, y: y + 0.24, cor: [0.03, 0.2, 0.62] });
+  poe(M, TOTEM, -45, 21.2, 0, 1, chao); expostos.push({ n: 82, x: -45, z: 21.2, a: 0, y: y + 7.13, cor: [0.82, 0.05, 0.06], alto: true }); for (const x of [-32.4, -23.6]) poe(M, 71, x, 12, 0, 1.3, { ...chao, solida: null });
+  // Lar Coral, com miniaturas das casas no jardim.
+  poe(M, LAR, -84, -7, 0, 1, chao); ocupa(-104.5, -62.5, -14, 22.8, 'imobiliaria'); lugares.larcoral = { x: -84, z: -0.9, a: 0, n: LAR };
+  for (const [n, x] of [[32, -99], [35, -92.6], [33, -75.4], [36, -67.6]]) poe(M, n, x, 12, 0, 0.5, { y: SOLO });
+  for (const x of [-102.9, -99.9, -96.9, -93.9, -90.9, -77.1, -74.1, -71.1, -68.1, -65.1]) poe(M, CERQUINHA, x, 21.4, 0, 1, { y: SOLO });
+  for (const [n, x, z, e] of [[71, -89.6, 4, 1.3], [71, -78.4, 4, 1.3], [59, -102, -2, 2], [59, -65.6, -3, 2], [72, -97, 1.4, 1.2], [72, -71, 1.4, 1.2], [70, -88.9, 9, 1], [70, -79.1, 9, 1], [70, -88.9, 16, 1], [70, -79.1, 16, 1]]) poe(M, n, x, z, r() * 6, e, { y: SOLO, solida: n === 59 ? 0.28 : null });
+  // Corpo de bombeiros: as garagens dão para a avenida.
+  poe(M, QUARTEL, 84, -4, 0, 1, chao); ocupa(63.6, 104.4, -17.4, 22.8, 'bombeiros'); lugares.bombeiros = { x: 92.9, z: -0.4, a: 0 }; poe(M, MASTRO, 100.6, 14, 0, 1, chao); poe(M, 179, 67, 12, 0, 1, { ...chao, solida: 0.35 }); for (const [x, z] of [[69.4, 5.4], [69.4, 7.6], [98.6, 6], [98.6, 9]]) poe(M, 178, x, z, 0, 1, { ...chao, solida: null });
+  // Placas de setas na praça, no caminho de quem acabou de chegar.
+  for (const [x, z, h] of [[11.6, 126.6, CHAO], [-33.6, 91.6, CHAO]]) { poe(M, SETAS, x, z, 0, 1, { y: h, solida: 0.2 }); guias.push({ x, z, y: h }); }
+}
 function praiaEPorto(M) {
   let k = 0; for (let x = -196; x <= 176; x += 11.5) { k++; let z = 262; while (dentro(x, z) > 15 && z < 420) z += 1; const px = x + r.entre(-2, 2), pz = z - r.entre(0, 3); if (Math.abs(px - 228) < 22) continue; if (k % 3 === 0) poe(M, 177, px, pz, Math.PI + r.entre(-0.4, 0.4) + Math.PI, 1, { solida: 0.35 }); else if (k % 3 === 1) { poe(M, 175, px, pz, r() * 6, 1, { solida: 0.12 }); poe(M, 176, px + 1.5, pz + 0.6, r.entre(-0.3, 0.3), 1, { solida: null }); }
     if (k % 2) poe(M, r.um([61, 62]), px + 5, pz - r.entre(6, 11), r() * 6, r.entre(1.7, 2.3), { solida: 0.3 }); }
@@ -176,7 +200,7 @@ function biomas(M) {
   for (let k = 0; k < 420; k++) { const x = 236 + g() * 110, z = 262 + g() * 84, f = fundura(x, z); if (f < 1 || f > 2.3 || colado(x, z, 2.2) || PIERES.some((p) => x > p.x0 - 4 && x < p.x1 + 8 && z > p.z0 - 4 && z < p.z1 + 6)) continue; alto(k % 2 ? 313 : 314, x, z, g() * 6, 0.9 + g() * 0.9, { solida: null, y: terreno(x, z) - 0.05 }); poeP(x, z, 2.2); }
 }
 /** Ilhotas de areia no mar: o modelo inteiro, com a base cortada escondida debaixo d'água. */
-export const ILHOTAS = [[-300, 372, 1.9], [-430, 262, 1.6], [330, 330, 2.2], [636, -330, 1.7]];
+export { ILHOTAS };
 function ilhotas(M) { for (const [x, z, e] of ILHOTAS) { const s = poe(M, 74, x, z, x, e, { solida: null, y: 0.12 }); solido({ x, z, r: 12.6 * U * e, y0: -8, y1: 0.12 + 0.5 * U * e, praia: true }); void s; } }
 
 function estrelasPeloMapa() {
@@ -185,4 +209,4 @@ function estrelasPeloMapa() {
   P.push([-372, -470, 3.5], [-612, -226, 0], [-622, -150, 0], [-112, -852, 0], [-60, -905, 0], [122, -770, 0], [-300, -740, 0], [326, -412, 0], [430, -384, 0], [398, -322, 0], [470, -470, 0], [-13, -528, 0], [60, -500, 0], [-134, -468, 0], [-40, -650, 0], [-436, -346, 0], [-560, -488, 0], [-592, -316, 0], [-590, 34, 0], [-600, 60, 0]);
   for (const [x, z, y] of P) estrelas.push({ x, z, y: Math.max(alturaChao(x, z), 0) + 1.1 + y });
 }
-export function povoa(M) { quadras(M); mobiliario(M); praiaEPorto(M); fazenda(M); morroEAeroporto(M); ilhotas(M); mata(M); sinais(M); rede(M); biomas(M); estrelasPeloMapa(); }
+export function povoa(M) { quadras(M); avenida(M); mobiliario(M); praiaEPorto(M); fazenda(M); morroEAeroporto(M); ilhotas(M); mata(M); sinais(M); rede(M); biomas(M); estrelasPeloMapa(); }

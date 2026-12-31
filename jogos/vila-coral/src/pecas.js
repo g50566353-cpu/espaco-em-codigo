@@ -2,16 +2,22 @@
 // Cada um é uma lista de formas simples em metros, com y = 0 no chão. Sem Three.js, para o teste do mundo também conhecer os tamanhos.
 const U = 0.27;
 export const EXTRAS = new Map();
-const caixa = (c, x, y, z, w, h, d, g = {}) => ({ f: 'caixa', c, x, y, z, w, h, d, ...g });                 // x,y,z = centro
-const cil = (c, x, y, z, r0, r1, h, g = {}) => ({ f: 'cil', c, x, y: y + h / 2, z, r0, r1, h, w: 2 * Math.max(r0, r1), d: 2 * Math.max(r0, r1), ...g });   // y = base
-const bola = (c, x, y, z, rx, ry = rx, rz = rx, g = {}) => ({ f: 'bola', c, x, y, z, w: rx * 2, h: ry * 2, d: rz * 2, ...g });
-const pedra = (c, x, y, z, rx, ry = rx, rz = rx, g = {}) => ({ f: 'pedra', c, x, y, z, w: rx * 2, h: ry * 2, d: rz * 2, ...g });
-const faz = (n, nome, cls, partes, col = []) => {
+export const caixa = (c, x, y, z, w, h, d, g = {}) => ({ f: 'caixa', c, x, y, z, w, h, d, ...g });                 // x,y,z = centro
+export const cil = (c, x, y, z, r0, r1, h, g = {}) => ({ f: 'cil', c, x, y: y + h / 2, z, r0, r1, h, w: 2 * Math.max(r0, r1), d: 2 * Math.max(r0, r1), ...g });   // y = base
+export const bola = (c, x, y, z, rx, ry = rx, rz = rx, g = {}) => ({ f: 'bola', c, x, y, z, w: rx * 2, h: ry * 2, d: rz * 2, ...g });
+export const pedra = (c, x, y, z, rx, ry = rx, rz = rx, g = {}) => ({ f: 'pedra', c, x, y, z, w: rx * 2, h: ry * 2, d: rz * 2, ...g });
+/** op.ossos: [{ n: nome, p: pai (-1 = raiz), t: [x, y, z] }] para modelos com partes que se mexem; cada peça diz o osso dela em `o`. */
+export const faz = (n, nome, cls, partes, col = [], op = {}) => {
   // Caixa em volta de tudo; peça inclinada conta pela diagonal.
-  const a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9]; for (const p of partes) { const t = p.rx || p.rz || p.ry, r = Math.hypot(p.w, p.h, p.d) / 2, m = t ? [Math.min(r, p.w / 2 + p.h * 0.5), Math.min(r, p.h / 2 + 0.02), Math.min(r, p.d / 2 + p.h * 0.5)] : [p.w / 2, p.h / 2, p.d / 2]; [p.x, p.y, p.z].forEach((v, i) => { a[i] = Math.min(a[i], v - m[i]); b[i] = Math.max(b[i], v + m[i]); }); }
-  EXTRAS.set(n, { n, nome, cls, partes, mn: a.map((v) => v / U), tam: b.map((v, i) => (v - a[i]) / U), col: col.map((c) => c.map((v) => v / U)), mats: [], extra: true });
+  const a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9]; for (const p of partes) { if (p.pts || p.sec) { const q = (p.pts ? p.pts.map(([x, y]) => (p.f === 'torno' ? [Math.abs(x), y, Math.abs(x)] : [x, y, p.d / 2])) : p.sec.flatMap(([z, m]) => m.map(([x, y]) => [x, y, z]))), v = [0, 1, 2].map((i) => q.map((o) => o[i])), M = v.map((l) => Math.max(...l)), N = v.map((l) => Math.min(...l)); if (p.f !== 'ext') { N[0] = -M[0]; if (p.f === 'torno') N[2] = -M[2]; } else N[2] = -M[2]; const R = Math.hypot(...M.map((x, i) => (x - N[i]) / 2)), gira = p.rx || p.ry || p.rz; [p.x, p.y, p.z].forEach((o, i) => { const c = (M[i] + N[i]) / 2; a[i] = Math.min(a[i], o + (gira ? -R : N[i])); b[i] = Math.max(b[i], o + (gira ? R : M[i])); void c; }); continue; } const t = p.rx || p.rz || p.ry, r = Math.hypot(p.w, p.h, p.d) / 2, m = t ? [Math.min(r, p.w / 2 + p.h * 0.5), Math.min(r, p.h / 2 + 0.02), Math.min(r, p.d / 2 + p.h * 0.5)] : [p.w / 2, p.h / 2, p.d / 2]; [p.x, p.y, p.z].forEach((v, i) => { a[i] = Math.min(a[i], v - m[i]); b[i] = Math.max(b[i], v + m[i]); }); }
+  if (![...a, ...b].every(Number.isFinite)) throw new Error('medida inválida em ' + nome);
+  EXTRAS.set(n, { n, nome, cls, partes, mn: a.map((v) => v / U), tam: b.map((v, i) => (v - a[i]) / U), col: col.map((c) => c.map((v) => v / U)), mats: [], extra: true, pinta: partes.some((p) => p.tinta), ...(op.ossos ? { ossos: op.ossos.map((o) => ({ q: [0, 0, 0, 1], s: [1, 1, 1], ...o })) } : {}) });
 };
-const giro = (n, fn) => Array.from({ length: n }, (_, i) => fn(i, (i / n) * Math.PI * 2)).flat();
+export const giro = (n, fn) => Array.from({ length: n }, (_, i) => fn(i, (i / n) * Math.PI * 2)).flat();
+/** Contorno [x, y] puxado ao longo de z: telhado, empena, seta. */
+export const ext = (c, pts, d, x = 0, y = 0, z = 0, g = {}) => ({ f: 'ext', c, pts, d, x, y, z, ...g });
+/** Perfil [raio, y] girado em volta do eixo: silo, torre, bico. */
+export const torno = (c, pts, x = 0, y = 0, z = 0, g = {}) => ({ f: 'torno', c, pts, x, y, z, ...g });
 const TRONCO = 0x8a5a34, MADEIRA = 0xa8713f, VERDE = 0x3f9a3c, NEVE = 0xf7fbff, GELO = 0xaee3f5, FERRO = 0x59636f;
 
 // Poste de madeira das estradas, com a luminária virada para +z.
@@ -42,8 +48,8 @@ faz(324, 'templo', 'predio', [...Array.from({ length: 8 }, (_, i) => caixa(i % 2
 faz(325, 'portal-vermelho', 'predio', [cil(0xd8352f, -2.1, 0, 0, 0.24, 0.2, 4.4, { seg: 12 }), cil(0xd8352f, 2.1, 0, 0, 0.24, 0.2, 4.4, { seg: 12 }), caixa(0xd8352f, 0, 3.55, 0, 5, 0.26, 0.26), caixa(0x2b2f3a, 0, 4.62, 0, 6.2, 0.2, 0.62), caixa(0xd8352f, 0, 4.4, 0, 5.7, 0.26, 0.42), caixa(0xffd75e, 0, 3.98, 0.02, 0.6, 0.6, 0.2), cil(0x2b2f3a, -2.1, 0, 0, 0.3, 0.3, 0.5, { seg: 12 }), cil(0x2b2f3a, 2.1, 0, 0, 0.3, 0.3, 0.5, { seg: 12 })], [[-2.35, 0, -0.25, -1.85, 4.4, 0.25], [1.85, 0, -0.25, 2.35, 4.4, 0.25]]);
 
 /** Vara reta entre dois pontos: cabo, mastro, vara de pescar, pé de corrimão. */
-const vara = (c, a, b, r = 0.022, g = {}) => { const d = b.map((v, i) => v - a[i]), h = Math.hypot(...d); return { f: 'cil', c, x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, z: (a[2] + b[2]) / 2, r0: r, r1: r, h, seg: 5, rz: -Math.asin(d[0] / h), rx: Math.atan2(d[2], d[1]), ...g }; };
-const anel = (c, x, y, z, r, t, g = {}) => ({ f: 'anel', c, x, y, z, r0: r, r1: t, seg: 14, ...g });
+export const vara = (c, a, b, r = 0.022, g = {}) => { const d = b.map((v, i) => v - a[i]), h = Math.hypot(...d); return { f: 'cil', c, x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, z: (a[2] + b[2]) / 2, r0: r, r1: r, w: 2 * r, d: 2 * r, h, seg: 5, rz: -Math.asin(d[0] / h), rx: Math.atan2(d[2], d[1]), ...g }; };
+export const anel = (c, x, y, z, r, t, g = {}) => ({ f: 'anel', c, x, y, z, r0: r, r1: t, seg: 14, w: 2 * (r + t), h: 2 * (r + t), d: 2 * t, ...g });
 const ACO = 0xdfe6ec, CORDA = 0xe8d5a3, BORRACHA = 0x23262d, VERM = 0xff3b30, VERDE_NAV = 0x35e06a, LUZ = 0xfff2c4;
 // O convés dos três barcos é a mesma oval; a grade corre um pouco para dentro da borda. O ângulo 0 é a proa.
 const borda = (a, y, rx = 0.94, rz = 2.14) => [Math.sin(a) * rx, y, Math.cos(a) * rz];
