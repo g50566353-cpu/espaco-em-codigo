@@ -66,7 +66,7 @@ export class Missao {
   obj(t, a) { this.texto = t; this.alvos = a; } relogio(s) { this.tempo = s; } som(n) { this.m.som?.[n]?.(); } foto() { this.m.tela.foto(); this.som('foto'); } conta(n) { this.m.tela.conta(n); }
   objeto(n, x, z, e = 1) { const o = this.m.solto(n, x, alturaChao(x, z), z, e); this.objetos.push(o); return o; }
   leva(o) { o.leva = this.m.jogador; } carga(o, c, i) { o.carga = c; o.i = i; }
-  pessoa(n, x, z, a) { const q = { x, z }; empurrar(q, 0.35, alturaChao(x, z), alturaChao(x, z) + 1.6); const p = new Pessoa(this.m.cena, n, q.x, alturaChao(q.x, q.z), q.z, a); this.pessoas.push(p); this.m.gente.lista.filter((o) => o.p.n === n).forEach((o) => { o.p.some(); this.m.gente.lista.splice(this.m.gente.lista.indexOf(o), 1); }); return p; }
+  pessoa(n, x, z, a) { const q = { x, z }; empurrar(q, 0.35, alturaChao(x, z), alturaChao(x, z) + 1.6); const p = new Pessoa(this.m.cena, n, q.x, alturaChao(q.x, q.z), q.z, a); this.pessoas.push(p); this.m.gente.lista.filter((o) => o.p.n === n).forEach((o) => this.m.gente.tira(o)); return p; }
   some(p) { p.some(); this.pessoas.splice(this.pessoas.indexOf(p), 1); } bicho(b) { this.bichos.push(b); }
   /** Traz o veículo da missão; quem estiver no lugar sai. */
   traz(tipo, x, z, a) { const F = this.m.frota; for (const c of [...F.lista]) if (c !== this.m.jogador.carro && dist(c.x - x, c.z - z) < 8) { if (c.trilho || c.emprestado) (c.trilho ? this.m.transito.tira(c) : F.tira(c)); else if (c.fixoLugar) { F.tira(c); this.m.devolve?.push(c); } } const c = F.cria(tipo, x, z, a); c.reservado = false; c.missao = true; this.carros.push(c); return c; }
