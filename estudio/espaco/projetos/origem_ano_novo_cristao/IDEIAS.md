@@ -35,3 +35,7 @@ Um palco só (a praça da Vila Coral à noite), com os conjuntos trocados no mes
 - A virada em vigília vem dos morávios (1733) e dos metodistas (1740). Fonte: Wikipedia, "Watchnight service".
 - Eclesiastes 3:1.
 - Roupas, casas e escala são ilustrativas.
+
+## Ritmo
+
+A primeira versão tinha 46,9 s (3,8 palavras por segundo) e foi achada rápida demais. A versão atual tem 58,7 s (3,0 palavras por segundo): a mesma tomada da voz a 0,97×, com respiros de até 0,26 s. O ritmo se muda em `voz_archie/apertar.py`; os tempos das palavras são recalculados sozinhos.

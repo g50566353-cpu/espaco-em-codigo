@@ -846,25 +846,25 @@
   },
   {
    "tipo": "som",
-   "em": "inicio+0.19",
+   "em": "inicio+0.22",
    "nota": "trinco",
    "volume": 1.33
   },
   {
    "tipo": "som",
-   "em": "inicio+0.33",
+   "em": "inicio+0.39",
    "nota": "trinco",
    "volume": 1.33
   },
   {
    "tipo": "som",
-   "em": "inicio+0.47",
+   "em": "inicio+0.56",
    "nota": "trinco",
    "volume": 1.33
   },
   {
    "tipo": "som",
-   "em": "inicio+0.72",
+   "em": "inicio+0.88",
    "nota": "plim",
    "volume": 0.6
   },
@@ -876,19 +876,19 @@
   },
   {
    "tipo": "som",
-   "em": "A1.4",
+   "em": "A1:dez-0.7",
    "nota": "trinco",
    "volume": 1.14
   },
   {
    "tipo": "som",
-   "em": "A1:nao+0.05",
+   "em": "A1:dez-0.48",
    "nota": "trinco",
    "volume": 1.14
   },
   {
    "tipo": "som",
-   "em": "A1:nao+0.2",
+   "em": "A1:dez-0.32",
    "nota": "trava",
    "volume": 1.53
   },
@@ -900,13 +900,13 @@
   },
   {
    "tipo": "som",
-   "em": "B1:calendario+0.4",
+   "em": "B1:calendario+0.51",
    "nota": "tique",
    "volume": 0.5
   },
   {
    "tipo": "som",
-   "em": "B1:calendario+0.8",
+   "em": "B1:calendario+1.02",
    "nota": "tique",
    "volume": 0.5
   },
@@ -960,7 +960,7 @@
   },
   {
    "tipo": "som",
-   "em": "C1:primeiro+5.52",
+   "em": "C1:como+0.4",
    "nota": "carimbo",
    "volume": 1.28
   },
@@ -990,31 +990,31 @@
   },
   {
    "tipo": "som",
-   "em": "D1:recebeu+0.22",
+   "em": "D1:nome-0.4",
    "nota": "plim",
    "volume": 0.5
   },
   {
    "tipo": "som",
-   "em": "E1+0.43",
+   "em": "E1+0.551",
    "nota": "tique",
    "volume": 0.9
   },
   {
    "tipo": "som",
-   "em": "E1+0.86",
+   "em": "E1+1.103",
    "nota": "tique",
    "volume": 0.9
   },
   {
    "tipo": "som",
-   "em": "E1+1.29",
+   "em": "E1+1.654",
    "nota": "tique",
    "volume": 0.9
   },
   {
    "tipo": "som",
-   "em": "E1+1.72",
+   "em": "E1+2.206",
    "nota": "tique",
    "volume": 0.9
   },
