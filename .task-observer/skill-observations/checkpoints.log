@@ -438,3 +438,6 @@
 2026-12-31 22:19 [vila-coral] session-start scan: files=56 parsed=56 principles=0
 2026-12-31 22:38 loaded task-observer — 5 open observations
 2026-12-31 22:38 [vila-coral] session-start scan: files=56 parsed=56 principles=0
+2026-12-31 23:11 loaded task-observer — 5 open observations
+2026-12-31 23:11 [vila-coral] session-start scan: files=56 parsed=56 principles=0
+2026-12-31 23:24 [espaco-em-codigo] checkpoint: Procurei e Achei 4 (lojas, zona rural, bombeiros, moradores, barcos, mar). Logged 0057 and 0058 (see titles), extended 0026. Correction 'você não adicionou a loja' is 0057; port and farm crew failure is 0058; protocol run late after compaction is 0026

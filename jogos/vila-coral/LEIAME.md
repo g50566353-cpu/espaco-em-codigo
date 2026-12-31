@@ -18,7 +18,7 @@ Jogo 3D de mundo aberto no navegador, feito com os modelos 3D da Vila Coral. Sem
 - Mar para explorar: mergulho com um minuto de fôlego (X desce, Espaço sobe), submarino, naufrágio, cidade submersa, recifes, 12 baús, 3 ilhas com píer e 13 lugares para descobrir. Quem fica sem ar só sobe; ninguém se machuca.
 - Corpo de bombeiros com caminhão, mangueira e chamados pelo rádio. Moradores com rotina, que entram nas lojas, trabalham e levam a pessoa até um lugar.
 - 31 personagens: quem conversa com você entra na mochila, e aí dá para jogar com essa pessoa.
-- 22 tipos de veículos e montarias: carros, caminhões, caminhão de bombeiros, ônibus, moto, bicicleta, trator, lancha, pesqueiro, veleiro, moto aquática, submarino, helicóptero, avião, cavalo e elefante.
+- 21 tipos de veículos e montarias: carros, caminhões, caminhão de bombeiros, ônibus, moto, bicicleta, trator, lancha, pesqueiro, veleiro, moto aquática, submarino, helicóptero, avião, cavalo e elefante.
 - Trânsito, moradores nas calçadas, dia e noite.
 - Calçada, linhas e postes de luz em todas as ruas e estradas, e 480 vagas de estacionamento na cidade.
 - 23 lojas para entrar, de 9 tipos: mercado, restaurante, roupas, móveis, eletrônicos, bichos, imobiliária, concessionária e haras. Os produtos ficam nas paredes e o meio da loja é livre para andar.

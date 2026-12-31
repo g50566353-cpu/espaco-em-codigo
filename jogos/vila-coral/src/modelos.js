@@ -49,7 +49,9 @@ export const MAT = prepara(new THREE.MeshStandardMaterial({ vertexColors: true, 
 const geos = new Map();
 /** Folha chata dos dois lados: nasce em (0,0,0), alarga no meio e cai na ponta. p.comp, p.larg, p.sobe e p.cai em metros; p.gira é para onde ela aponta. */
 function folha(p) {
-  const S = Math.sin(p.gira), C = Math.cos(p.gira), L = p.larg / 2, em = (f, y, l) => [S * f + C * l, y, C * f - S * l], B = em(0, 0, 0), D = em(p.comp * 0.5, p.sobe, L), E = em(p.comp * 0.5, p.sobe, -L), T = em(p.comp, p.sobe - p.cai, 0), pos = [B, D, E, E, D, T, B, E, D, D, E, T].flat(), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); return g;
+  const S = Math.sin(p.gira), C = Math.cos(p.gira), L = p.larg / 2, em = (f, y, l) => [S * f + C * l, y, C * f - S * l], B = em(0, 0, 0), D = em(p.comp * 0.5, p.sobe, L), E = em(p.comp * 0.5, p.sobe, -L), T = em(p.comp, p.sobe - p.cai, 0), pos = [B, D, E, E, D, T, B, E, D, D, E, T].flat(), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
+  // p.clara: os dois lados recebem a mesma luz, e a folha vista de quina não troca de cor.
+  if (p.clara) { const n = g.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, S * 0.35, 0.87, C * 0.35); } return g;
 }
 /**
  * Casco por seções: p.sec é uma lista de [z, [[x, y], ...]], da popa à proa, com meia seção da quilha até a borda. O outro lado é o espelho.
