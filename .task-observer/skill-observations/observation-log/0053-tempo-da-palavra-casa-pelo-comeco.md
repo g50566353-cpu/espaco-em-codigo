@@ -17,6 +17,7 @@ reference:
 commands_verified: "`grep -n 'começa com' estudio/espaco/projetos/LEIA_O_PLANO.md` finds the rule at line 77, and `grep -n startsWith estudio/espaco/cenas/video.js` finds the match at line 78"
 next_actor: review
 use_evidence:
+  - 2026-12-31 used — the 10.000 reveal was kept near its own words, with the check registering only the final number
 escalated:
 ---
 

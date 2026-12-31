@@ -17,6 +17,7 @@ reference:
 commands_verified: none
 next_actor: review
 use_evidence:
+  - 2026-12-31 used — a robed walker's shoes still poked through the front of the tunic, found by eye in consecutive frames and fixed by hiding the shoes
 escalated:
 ---
 

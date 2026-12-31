@@ -1044,6 +1044,7 @@ reference:
 commands_verified: none
 next_actor: review
 use_evidence:
+  - 2026-12-31 used — gold keywords on gold straw were caught in review and the floor was darkened
   - 2026-12-31 used — used on the New Year video, contrast warnings were read frame by frame and seven shots were reframed so the captions fall on the ground and not on white clothes
   - 2026-12-29 used — on the Bluetooth video the caption band warning fired on all 21 shots over a dark blue floor with clearly readable captions, so the warning is also a false positive there
 escalated:
@@ -1133,6 +1134,7 @@ reference:
 commands_verified: none
 next_actor: review
 use_evidence:
+  - 2026-12-31 used — a robed walker's shoes still poked through the front of the tunic, found by eye in consecutive frames and fixed by hiding the shoes
 escalated:
 ---
 # 0053-tempo-da-palavra-casa-pelo-comeco.md
@@ -1153,6 +1155,28 @@ resolution:
 reference:
 commands_verified: "`grep -n 'começa com' estudio/espaco/projetos/LEIA_O_PLANO.md` finds the rule at line 77, and `grep -n startsWith estudio/espaco/cenas/video.js` finds the match at line 78"
 next_actor: review
+use_evidence:
+  - 2026-12-31 used — the 10.000 reveal was kept near its own words, with the check registering only the final number
+escalated:
+---
+# 0054-rest-pose-cached-per-chunk.md
+id: 54
+title: "A bone's rest pose cached on first use depended on which frame each parallel render chunk drew first, and no check compares a frame rendered alone with the same frame in sequence"
+status: open
+type: open-source
+skill: [video-espaco]
+proposes_skill: []
+target_file: []
+siblings_checked: "no family registry — threejs-gltf-loading read (Gotchas), it covers mixer and clones, not scene code that must be a pure function of time; excluded"
+area: "extra.js scene code, parallel chunk render, verification"
+date: 2026-12-31
+session_context: "short vertical video with walking costumed characters, rendered in eight parallel chunks"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: none
+next_actor:
 use_evidence:
 escalated:
 ---

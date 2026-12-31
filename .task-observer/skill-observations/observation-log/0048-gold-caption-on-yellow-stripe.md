@@ -17,6 +17,7 @@ reference:
 commands_verified: none
 next_actor: review
 use_evidence:
+  - 2026-12-31 used — gold keywords on gold straw were caught in review and the floor was darkened
   - 2026-12-31 used — used on the New Year video, contrast warnings were read frame by frame and seven shots were reframed so the captions fall on the ground and not on white clothes
   - 2026-12-29 used — on the Bluetooth video the caption band warning fired on all 21 shots over a dark blue floor with clearly readable captions, so the warning is also a false positive there
 escalated:
