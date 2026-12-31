@@ -171,6 +171,7 @@ function biomas(M) {
   for (const b of BIOMAS) { const F = FLORA[b.id]; for (let k = 0; k < F.n; k++) { const a = g() * 6.283, r0 = Math.sqrt(g()) * 1.05; planta(b.id, F.l, b.x + Math.sin(a) * b.rx * r0, b.z + Math.cos(a) * b.rz * r0); } }
   for (let k = 0; k < FLORA.campo.n; k++) { const x = -800 + g() * 1360, z = -940 + g() * 1120; if (x > -390 && x < 390 && z > -345) continue; planta('campo', FLORA.campo.l, x, z); }
   // Água: vitórias-régias e taboas nos lagos, corais no recife.
+  for (const [x, z] of [[289, 326], [347, 354], [397, 302], [244, 366], [262, 366], [214, 366], [196, 344], [196, 296]]) poe(M, 320, x, z, 0, 1, { solida: 0.6, y: 0 });
   for (const [L, n] of [[LAGOS[0], 14], [LAGOS[1], 0], [LAGOS[2], 12]]) for (let k = 0; k < n; k++) { const a = g() * 6.283, r0 = 0.35 + g() * 0.5, x = L.x + Math.sin(a) * L.rx * r0, z = L.z + Math.cos(a) * L.rz * r0; if (fundura(x, z) < 0.35 || estaticos.some((s) => s.n === 311 && Math.hypot(s.x - x, s.z - z) < 2.4)) continue; alto(311, x, z, g() * 6, 0.8 + g() * 0.6, { solida: null, y: L.y + 0.02 }); }
   for (let k = 0; k < 420; k++) { const x = 236 + g() * 110, z = 262 + g() * 84, f = fundura(x, z); if (f < 1 || f > 2.3 || colado(x, z, 2.2) || PIERES.some((p) => x > p.x0 - 4 && x < p.x1 + 8 && z > p.z0 - 4 && z < p.z1 + 6)) continue; alto(k % 2 ? 313 : 314, x, z, g() * 6, 0.9 + g() * 0.9, { solida: null, y: terreno(x, z) - 0.05 }); poeP(x, z, 2.2); }
 }

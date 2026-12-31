@@ -12,13 +12,14 @@ Jogo 3D de mundo aberto no navegador, feito com os modelos 3D da Vila Coral. Sem
 
 ## O que tem na ilha
 
-- Cidade com praça, praia e porto, fazenda, reserva, lago com cachoeira, morro com mirante, ponte e a ilha do aeroporto.
-- 13 missões, 40 estrelas escondidas e um álbum de 30 bichos.
+- Ilha de cerca de 1,5 km por 1,4 km: cidade com praça, praia e porto, fazenda, haras, serra com mirante, ponte e a ilha do aeroporto.
+- 7 biomas com bichos, plantas e marcos próprios: Savana, Terra Gelada, Mata dos Pinheiros, Selva, Bambuzal, Terra dos Coalas e Pantanal, mais o recife no mar. A Estrada dos Biomas passa por eles.
+- 13 missões, 60 estrelas escondidas e um álbum de 30 bichos.
 - 31 personagens: quem conversa com você entra na mochila, e aí dá para jogar com essa pessoa.
 - 19 tipos de veículos e montarias: carros, caminhões, ônibus, moto, bicicleta, trator, barcos, helicóptero, avião, cavalo e elefante.
 - Trânsito, moradores nas calçadas, dia e noite.
-- Calçada em todas as ruas e estradas, e 480 vagas de estacionamento na cidade.
-- 22 lojas para entrar, de 7 tipos: mercado, restaurante, roupas, móveis, eletrônicos, bichos e carros.
+- Calçada, linhas e postes de luz em todas as ruas e estradas, e 480 vagas de estacionamento na cidade.
+- 23 lojas para entrar, de 9 tipos: mercado, restaurante, roupas, móveis, eletrônicos, bichos, imobiliária, concessionária e haras. Os produtos ficam nas paredes e o meio da loja é livre para andar.
 - 12 casas à venda, de 200 a 1600 moedas. Na sua casa dá para dormir, trocar de roupa e usar os móveis comprados; cada casa rende aluguel por dia.
 
 ## Compras
@@ -29,7 +30,11 @@ Jogo 3D de mundo aberto no navegador, feito com os modelos 3D da Vila Coral. Sem
 | Moda Coral | roupas para o personagem de camisa azul |
 | Casa Bonita, Vila Eletro | móveis e aparelhos aparecem em todas as suas casas |
 | Amigo Pet | o bicho adotado anda com você |
-| Auto Coral | carros para a garagem, pintura e motor turbo |
+| Lar Coral (imobiliária, perto da praça) | as 12 casas, em maquetes |
+| Auto Coral (concessionária) | moto, caminhonete, van, esportivo, viatura e helicóptero, além de pintura e motor turbo |
+| Haras Coral (na estrada, a leste) | cavalo e elefante |
+
+A mochila não vende nada: ela chama os veículos que já são seus e marca o caminho da loja para os que faltam.
 
 As lojas e as casas aparecem no mapa como casinhas coloridas: amarelo é casa à venda, verde é casa sua. Durante uma missão as portas ficam fechadas.
 
@@ -62,7 +67,9 @@ npm run montar
 
 | Pasta | O que tem |
 |---|---|
-| `src/mapa.js`, `src/povoa.js` | relevo, ruas e o que existe em cada lugar |
+| `src/mapa.js`, `src/povoa.js` | relevo, lagos, biomas e o que existe em cada lugar |
+| `src/vias.js` | todas as ruas e estradas: traçado, curvas, linhas, guias e calçadas |
+| `src/pecas.js` | modelos feitos em código: plantas dos biomas, postes, placas e os detalhes dos barcos |
 | `src/cenario.js` | chão, ruas, mar, céu e as cópias dos modelos |
 | `src/jogador.js`, `src/frota.js`, `src/camera.js` | jogador, veículos e câmera |
 | `src/vida.js`, `src/gente.js` | trânsito, moradores e bichos; quem dirigia desce quando o veículo é emprestado (`testes/emprestimo.cjs` confere) |
@@ -77,7 +84,7 @@ npm run montar
 bash testes/tudo.sh
 ```
 
-Precisa do Playwright com o Chromium. Um robô joga as 13 missões do começo ao fim (ele é levado direto até quem dá cada missão); outro compra tudo em todas as lojas e casas; os demais procuram coisa dentro de coisa, superfície que pisca, botão em cima de botão, e conferem teclado, toque, salvar e continuar.
+Precisa do Playwright com o Chromium. Um robô joga as 13 missões do começo ao fim (ele é levado direto até quem dá cada missão); outro compra tudo em todas as lojas; os demais procuram coisa dentro de coisa, superfície que pisca, botão em cima de botão, e conferem teclado, toque, salvar e continuar.
 
 ## Publicado no GitHub Pages
 

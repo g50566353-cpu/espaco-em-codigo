@@ -40,3 +40,58 @@ faz(322, 'cogumelo', 'natureza', [cil(0xf3ead8, 0, 0, 0, 0.09, 0.07, 0.35, { seg
 faz(323, 'tronco-caido', 'natureza', [cil(TRONCO, 0, 0, 0, 0.38, 0.32, 3.4, { rz: Math.PI / 2, seg: 10 }), cil(0xd9b380, 1.71, 0, 0, 0.29, 0.29, 0.04, { rz: Math.PI / 2, seg: 10, fino: 1 }), bola(0x6fae45, -0.5, 0.34, 0.05, 0.6, 0.12, 0.3)].map((p) => (p.f === 'cil' ? { ...p, y: 0.36 } : { ...p, y: 0.7 })), [[-1.7, 0, -0.36, 1.7, 0.72, 0.36]]);
 faz(324, 'templo', 'predio', [...Array.from({ length: 8 }, (_, i) => caixa(i % 2 ? 0xb7ad92 : 0xa79d82, 0, i * 0.44 + 0.22, 0, 14 - i * 1.3, 0.44, 14 - i * 1.3)), ...[[-1.7, -1.7], [1.7, -1.7], [-1.7, 1.7], [1.7, 1.7]].map(([x, z]) => cil(0xc9bfa3, x, 3.52, z, 0.28, 0.24, 2.2, { seg: 10 })), caixa(0x978d72, 0, 5.88, 0, 4.6, 0.34, 4.6), caixa(0xb7ad92, 0, 6.2, 0, 3.2, 0.34, 3.2), ...[[-6.2, 1.5], [5.4, -3.1], [2.8, 5.6]].map(([x, z]) => bola(0x5c9a43, x, 0.55, z, 0.8, 0.22, 0.6))], [...Array.from({ length: 8 }, (_, i) => { const m = (14 - i * 1.3) / 2; return [-m, 0, -m, m, (i + 1) * 0.44, m]; }), ...[[-1.7, -1.7], [1.7, -1.7], [-1.7, 1.7], [1.7, 1.7]].map(([x, z]) => [x - 0.28, 3.5, z - 0.28, x + 0.28, 5.7, z + 0.28]), [-2.3, 5.7, -2.3, 2.3, 6.4, 2.3]]);
 faz(325, 'portal-vermelho', 'predio', [cil(0xd8352f, -2.1, 0, 0, 0.24, 0.2, 4.4, { seg: 12 }), cil(0xd8352f, 2.1, 0, 0, 0.24, 0.2, 4.4, { seg: 12 }), caixa(0xd8352f, 0, 3.55, 0, 5, 0.26, 0.26), caixa(0x2b2f3a, 0, 4.62, 0, 6.2, 0.2, 0.62), caixa(0xd8352f, 0, 4.4, 0, 5.7, 0.26, 0.42), caixa(0xffd75e, 0, 3.98, 0.02, 0.6, 0.6, 0.2), cil(0x2b2f3a, -2.1, 0, 0, 0.3, 0.3, 0.5, { seg: 12 }), cil(0x2b2f3a, 2.1, 0, 0, 0.3, 0.3, 0.5, { seg: 12 })], [[-2.35, 0, -0.25, -1.85, 4.4, 0.25], [1.85, 0, -0.25, 2.35, 4.4, 0.25]]);
+
+/** Vara reta entre dois pontos: cabo, mastro, vara de pescar, pé de corrimão. */
+const vara = (c, a, b, r = 0.022, g = {}) => { const d = b.map((v, i) => v - a[i]), h = Math.hypot(...d); return { f: 'cil', c, x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, z: (a[2] + b[2]) / 2, r0: r, r1: r, h, seg: 5, rz: -Math.asin(d[0] / h), rx: Math.atan2(d[2], d[1]), ...g }; };
+const anel = (c, x, y, z, r, t, g = {}) => ({ f: 'anel', c, x, y, z, r0: r, r1: t, seg: 14, ...g });
+const ACO = 0xdfe6ec, CORDA = 0xe8d5a3, BORRACHA = 0x23262d, VERM = 0xff3b30, VERDE_NAV = 0x35e06a, LUZ = 0xfff2c4;
+// O convés dos três barcos é a mesma oval; a grade corre um pouco para dentro da borda. O ângulo 0 é a proa.
+const borda = (a, y, rx = 0.94, rz = 2.14) => [Math.sin(a) * rx, y, Math.cos(a) * rz];
+const grade = (de, ate, n, y0, y1) => Array.from({ length: n + 1 }, (_, i) => { const a = de + ((ate - de) * i) / n, b = de + ((ate - de) * (i + 1)) / n; return [vara(ACO, borda(a, y0), borda(a, y1)), ...(i < n ? [vara(ACO, borda(a, y1), borda(b, y1), 0.026), vara(ACO, borda(a, (y0 + y1) / 2), borda(b, (y0 + y1) / 2), 0.012, { fino: 1 })] : [])]; }).flat();
+const defensa = (c, x, z) => [cil(c, x, 0.3, z, 0.1, 0.1, 0.42, { seg: 8 }), vara(CORDA, [x, 0.7, z], [x * 0.9, 0.94, z], 0.014, { fino: 1 })];
+const cunho = (x, z) => [caixa(ACO, x, 0.95, z, 0.05, 0.08, 0.1, { fino: 1 }), caixa(ACO, x, 1.0, z, 0.05, 0.035, 0.24, { fino: 1 })];
+const rolo = (x, y, z, r = 0.2) => [0, 1, 2].map((i) => anel(CORDA, x, y + 0.03 + i * 0.045, z, r - i * 0.015, 0.03, { rx: Math.PI / 2, fino: i ? 1 : 0 }));
+const bandeira = (x, y, z) => [caixa(0x1f9d49, x, y, z - 0.24, 0.025, 0.3, 0.44), { ...caixa(0xffd23c, x, y, z - 0.24, 0.035, 0.17, 0.17), rx: Math.PI / 4 }, bola(0x2348a8, x, y, z - 0.24, 0.026, 0.055, 0.055)];
+const nav = () => [bola(VERM, 0.42, 1.0, 1.86, 0.05, 0.05, 0.05, { brilha: 1 }), bola(VERDE_NAV, -0.42, 1.0, 1.86, 0.05, 0.05, 0.05, { brilha: 1 })];
+/** Detalhes de cada barco, em metros, no mesmo espaço do modelo. O lugar de quem pilota fica livre. */
+export const BARCOS = {
+  pesca: [
+    ...grade(-1.75, 1.75, 10, 0.9, 1.34), ...nav(), ...[-0.95, 0.2, 1.1].flatMap((z) => [1, -1].map((s) => anel(BORRACHA, s * 1.13 * Math.sqrt(1 - (z / 2.5) ** 2), 0.52, z, 0.15, 0.06, { ry: Math.PI / 2 }))),
+    // Cabine: porta, leme, para-brisa com limpador, teto com radar, antena, chaminé e holofote.
+    caixa(0x0e6f72, 0, 1.36, -1.285, 0.52, 0.98, 0.04), caixa(0x1b3550, 0, 1.62, -1.3, 0.34, 0.34, 0.04), bola(0xffd23c, 0.19, 1.3, -1.32, 0.03),
+    cil(0x6d4526, 0.52, 0.9, -1.5, 0.05, 0.05, 0.62, { seg: 6 }), anel(0x6d4526, 0.52, 1.6, -1.56, 0.17, 0.028, { rx: 0.35 }), vara(0x6d4526, [0.35, 1.6, -1.56], [0.69, 1.6, -1.56], 0.016), vara(0x6d4526, [0.52, 1.44, -1.62], [0.52, 1.76, -1.5], 0.016),
+    caixa(0xffffff, 0, 2.38, -0.42, 1.7, 0.05, 1.95), cil(ACO, 0, 2.38, -0.95, 0.05, 0.04, 1.15, { seg: 8 }), caixa(0xffffff, 0, 3.05, -0.95, 0.72, 0.1, 0.14), bola(LUZ, 0, 3.58, -0.95, 0.07, 0.07, 0.07, { brilha: 1 }), vara(ACO, [0.62, 2.4, -1.15], [0.62, 3.9, -1.3], 0.014), ...bandeira(0, 3.36, -1.0),
+    cil(0x3a424d, -0.55, 2.4, -0.95, 0.09, 0.09, 0.5, { seg: 8 }), cil(VERM, -0.55, 2.72, -0.95, 0.095, 0.095, 0.1, { seg: 8 }), cil(ACO, 0.4, 2.4, 0.3, 0.1, 0.13, 0.16, { rx: Math.PI / 2, seg: 10 }), bola(LUZ, 0.4, 2.48, 0.42, 0.11, 0.11, 0.05, { brilha: 1 }),
+    // Varas de pescar, com a linha.
+    ...[1, -1].flatMap((s) => [vara(0x6d4526, [s * 0.76, 2.3, -0.9], [s * 1.25, 3.5, -2.5], 0.022), vara(0xf4f7fa, [s * 1.25, 3.5, -2.5], [s * 1.32, 0.2, -2.75], 0.006, { fino: 1 }), cil(BORRACHA, s * 0.8, 2.36, -0.98, 0.06, 0.06, 0.08, { seg: 8, fino: 1 })]),
+    // Convés da frente: caixa de peixe, rede com boias, guincho, corda e âncora.
+    ...[[0, -0.28, 0.72, 0.05], [0, 0.28, 0.72, 0.05]].map(([x, z, w, d]) => caixa(0xf08a24, x - 0.28, 1.05, 0.95 + z, w, 0.28, d)), ...[-0.34, 0.34].map((x) => caixa(0xf08a24, x - 0.28, 1.05, 0.95, 0.05, 0.28, 0.6)), caixa(0xdff3fb, -0.28, 1.05, 0.95, 0.64, 0.18, 0.52), ...[-0.18, 0, 0.18].flatMap((x, i) => [bola([0x7fa9c9, 0xff9a76, 0x9fc4d8][i], x - 0.28, 1.17, 0.93 + (i % 2) * 0.08, 0.07, 0.06, 0.19), caixa([0x7fa9c9, 0xff9a76, 0x9fc4d8][i], x - 0.28, 1.17, 0.72 + (i % 2) * 0.08, 0.02, 0.12, 0.09, { fino: 1 })]),
+    pedra(0x2f8f7a, 0.42, 1.0, 1.0, 0.36, 0.17, 0.42), ...[[0.3, 0.75], [0.55, 0.95], [0.38, 1.25], [0.6, 1.2]].map(([x, z]) => bola(0xff7a2e, x, 1.14, z, 0.07)), cil(0x59636f, 0, 0.98, 1.62, 0.1, 0.1, 0.4, { rz: Math.PI / 2, seg: 10 }), caixa(0x59636f, 0, 0.96, 1.62, 0.5, 0.1, 0.12), ...rolo(-0.3, 0.9, 1.5, 0.15),
+    vara(0x59636f, [0, 0.96, 1.8], [0, 0.96, 2.5], 0.035), anel(0x59636f, 0, 0.86, 2.5, 0.14, 0.03), vara(CORDA, [0, 0.98, 1.7], [0, 0.98, 2.2], 0.02, { fino: 1 }),
+  ],
+  lancha: [
+    ...grade(-1.15, 1.15, 8, 0.9, 1.24), ...nav(), ...[-0.75, 0.75].flatMap((z) => [1, -1].flatMap((s) => defensa(0xf4f7fa, s * 1.14, z))), ...[1, -1].flatMap((s) => [...cunho(s * 0.78, -1.05), ...cunho(s * 0.5, 1.6)]),
+    // Almofadas de sol na proa e encosto dos dois bancos.
+    ...[-0.29, 0.29].flatMap((x) => [caixa(0xffffff, x, 0.96, 1.12, 0.54, 0.12, 0.86), caixa(0xe5383b, x, 1.03, 1.12, 0.16, 0.012, 0.86), caixa(0xffffff, x, 1.05, 0.75, 0.5, 0.12, 0.16, { rx: 0.2 })]), ...[-0.35, 0.35].flatMap((x) => [caixa(0xffffff, x, 1.72, -0.72, 0.56, 0.5, 0.12), caixa(0xe5383b, x, 1.72, -0.65, 0.18, 0.44, 0.03), caixa(0xe5383b, x, 1.515, -0.42, 0.18, 0.02, 0.4)]),
+    // Volante, painel e moldura do para-brisa.
+    anel(BORRACHA, 0.35, 1.62, 0.36, 0.15, 0.024, { rx: -0.5 }), vara(BORRACHA, [0.35, 1.62, 0.36], [0.35, 1.42, 0.52], 0.03), vara(BORRACHA, [0.22, 1.62, 0.36], [0.48, 1.62, 0.36], 0.014), caixa(0x2b3340, 0, 1.08, 0.36, 1.3, 0.3, 0.14), ...[-0.15, 0, 0.15].map((x) => cil(0xffffff, x - 0.3, 1.12, 0.28, 0.05, 0.05, 0.03, { rx: Math.PI / 2, seg: 10, fino: 1 })),
+    // Arco com luzes, atrás de quem pilota.
+    vara(ACO, [0.86, 0.9, -0.95], [0.72, 2.75, -1.15], 0.04), vara(ACO, [-0.86, 0.9, -0.95], [-0.72, 2.75, -1.15], 0.04), vara(ACO, [0.82, 0.9, -1.35], [0.72, 2.75, -1.15], 0.03), vara(ACO, [-0.82, 0.9, -1.35], [-0.72, 2.75, -1.15], 0.03), vara(ACO, [-0.74, 2.75, -1.15], [0.74, 2.75, -1.15], 0.045), ...[-0.4, 0, 0.4].map((x) => bola(LUZ, x, 2.84, -1.12, 0.07, 0.06, 0.05, { brilha: 1 })), ...[-0.58, 0.58].map((x) => cil(BORRACHA, x, 2.55, -1.15, 0.1, 0.1, 0.2, { rx: Math.PI / 2, seg: 10 })),
+    // Prancha presa no arco, caixa térmica, bandeira.
+    { ...bola(0x35c2d6, -0.93, 1.75, -1.15, 0.035, 0.17, 0.85), rx: 0 }, bola(0xffffff, -0.955, 1.75, -1.15, 0.02, 0.05, 0.75), caixa(0x2f7fd6, 0.32, 1.05, -1.25, 0.56, 0.3, 0.36), caixa(0xffffff, 0.32, 1.23, -1.25, 0.58, 0.07, 0.38), ...rolo(-0.35, 0.9, -1.3, 0.17), vara(ACO, [0.52, 0.9, -1.72], [0.52, 1.75, -1.86], 0.016), ...bandeira(0.52, 1.6, -1.84),
+    // Motor de popa: tampa com faixa, rabeta e hélice.
+    caixa(0xe5383b, 0, 1.0, -2.155, 0.83, 0.07, 0.7), caixa(0xffffff, 0, 1.1, -2.155, 0.83, 0.035, 0.7), caixa(0x2b3340, 0, 0.15, -2.2, 0.16, 0.8, 0.28), caixa(0x2b3340, 0, -0.2, -2.24, 0.34, 0.04, 0.4), cil(0x2b3340, 0, -0.55, -2.22, 0.09, 0.07, 0.46, { rx: Math.PI / 2, seg: 8 }), ...[0, 1, 2].map((i) => caixa(ACO, Math.sin(i * 2.094) * 0.13, -0.32 + Math.cos(i * 2.094) * 0.13, -2.48, 0.1, 0.24, 0.03, { rz: -i * 2.094 })),
+  ],
+  veleiro: [
+    ...grade(-2.15, 2.15, 14, 0.9, 1.32), ...nav(), ...[-0.8, 0.6].flatMap((z) => [1, -1].flatMap((s) => defensa(0x2f5fd0, s * 1.14, z))),
+    // Casa do convés baixa, com vigias, escotilha e corrimão de madeira.
+    caixa(0xffffff, 0, 1.03, 0.45, 0.92, 0.26, 1.7), caixa(0xc98d4f, 0, 1.175, 0.45, 0.98, 0.04, 1.78), ...[1, -1].flatMap((s) => [-0.15, 0.35, 0.85].map((z) => caixa(0x1b3550, s * 0.465, 1.05, z, 0.02, 0.12, 0.3))), caixa(0x1b3550, 0, 1.21, 0.85, 0.44, 0.05, 0.44), ...[1, -1].map((s) => vara(0x8a5a34, [s * 0.36, 1.24, -0.3], [s * 0.36, 1.24, 1.2], 0.02)),
+    // Mastreação: retranca, cruzetas, estais e luz de topo.
+    vara(0xc98d4f, [0, 1.29, 0.05], [0, 1.29, -1.62], 0.05), vara(ACO, [-0.5, 3.1, 0.12], [0.5, 3.1, 0.12], 0.025), ...[1, -1].flatMap((s) => [vara(ACO, [s * 0.94, 0.92, 0.12], [s * 0.5, 3.1, 0.12], 0.012), vara(ACO, [s * 0.5, 3.1, 0.12], [0, 4.8, 0.12], 0.012)]), vara(ACO, [0, 0.95, 2.2], [0, 4.7, 0.14], 0.012), vara(ACO, [0, 0.9, 2.05], [0, 1.0, 2.5], 0.03), bola(LUZ, 0, 4.95, 0.12, 0.06, 0.06, 0.06, { brilha: 1 }), caixa(0xe5383b, 0, 4.72, -0.12, 0.025, 0.14, 0.34),
+    // Sol pintado na vela e talas.
+    cil(0xff9a2e, 0, 2.4, -0.55, 0.32, 0.32, 0.13, { rz: Math.PI / 2, seg: 20 }), ...[[1.9, -1.32], [2.75, -0.88], [3.5, -0.5]].map(([y, z]) => caixa(0x9fb4c8, 0, y, z + 0.2, 0.125, 0.03, 0.4)),
+    // Roda de leme, catracas, cordas e boia salva-vidas.
+    cil(0xffffff, 0, 0.9, -1.42, 0.09, 0.07, 0.52, { seg: 8 }), anel(0x8a5a34, 0, 1.44, -1.5, 0.2, 0.026), ...[0, 1, 2].map((i) => vara(0x8a5a34, [Math.cos(i * 1.047) * -0.25, 1.44 - Math.sin(i * 1.047) * 0.25, -1.5], [Math.cos(i * 1.047) * 0.25, 1.44 + Math.sin(i * 1.047) * 0.25, -1.5], 0.014)), ...[1, -1].flatMap((s) => [cil(ACO, s * 0.62, 0.9, -0.75, 0.09, 0.07, 0.17, { seg: 10 }), ...rolo(s * 0.55, 0.9, -1.15, 0.13)]),
+    anel(0xff7a2e, 0.86, 1.14, -0.55, 0.19, 0.055, { ry: Math.PI / 2 }),
+  ],
+};

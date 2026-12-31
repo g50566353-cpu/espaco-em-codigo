@@ -1,6 +1,7 @@
 // Veículos de terra, água e ar, e as montarias. Uma física só, de brinquedo: firme, sem tombar e sem explodir.
 import * as THREE from 'three';
-import { animado, clipesDe, modelo, U } from 'jogo/modelos.js';
+import { animado, clipesDe, junta, modelo, MAT, U } from 'jogo/modelos.js';
+import { BARCOS } from 'jogo/pecas.js';
 import { amortece, difAng, limitar, mistura, dist } from 'jogo/base.js';
 import { alturaChao, empurrar, fundura, nivelAgua, ondaMar, piso, naPonte, rua, LIM } from 'jogo/mapa.js';
 
@@ -15,11 +16,28 @@ export const TIPOS = {
 };
 export const CORES = { popular: ['red', [[0.82, 0.05, 0.06], [0.03, 0.2, 0.62], [0.9, 0.55, 0.02], [0.75, 0.78, 0.82], [0.03, 0.42, 0.2], [0.42, 0.09, 0.5]]], esportivo: ['sun', [[1, 0.72, 0.07], [0.82, 0.05, 0.06], [0.03, 0.2, 0.62]]], caminhonete: ['teal', [[0.01, 0.33, 0.35], [0.7, 0.18, 0.03], [0.1, 0.13, 0.2]]], van: ['white', [[0.94, 0.93, 0.85], [0.5, 0.72, 0.85], [0.93, 0.75, 0.4]]] };
 const Q = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1); let serie = 0;
+const detalhes = {}, CALADO = 0.3;   // quanto o casco afunda na água
+const detalhe = (tipo, k) => (detalhes[tipo + k] ??= junta(BARCOS[tipo], k));
+
+/** Espuma atrás dos barcos: bolinhas brancas que crescem e afundam. */
+class Espuma {
+  constructor(cena, n = 160) { this.n = n; this.l = []; const g = new THREE.SphereGeometry(0.5, 7, 5); this.m = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ color: 0xf4fbff, roughness: 0.9 }), n); this.m.frustumCulled = false; this.m.count = 0; this.m.visible = false; this.o = new THREE.Object3D(); cena.add(this.m); }
+  solta(x, z, vx, vz, r, vida) { if (this.l.length >= this.n) this.l.shift(); this.l.push({ x, z, vx, vz, r, t: 0, vida }); }
+  /** A esteira sai dos dois lados da popa; andando rápido, a proa também levanta água. */
+  barco(c, dt) {
+    const v = Math.abs(c.v); if (v < 1.2) return; c.rastro = (c.rastro || 0) + v * dt; if (c.rastro < Math.max(0.5, v * 0.06)) return; c.rastro = 0; const S = Math.sin(c.a), C = Math.cos(c.a), k = limitar(v / 14, 0.25, 1);
+    for (const s of [1, -1]) { const b = 0.45 * s; this.solta(c.x - S * 2.2 + C * b, c.z - C * 2.2 - S * b, C * s * 0.7 * k, -S * s * 0.7 * k, 0.34 + 0.4 * k, 1.1 + 1.2 * k); if (v > 6) this.solta(c.x + S * 1.5 + C * s * 0.85, c.z + C * 1.5 - S * s * 0.85, C * s * 2 * k, -S * s * 2 * k, 0.26 + 0.2 * k, 0.6); }
+  }
+  passo(dt) {   // o mar desenhado é plano, então a espuma fica no nível dele e não na onda que balança o barco
+    this.l = this.l.filter((p) => (p.t += dt) < p.vida); this.m.count = this.l.length; this.m.visible = this.l.length > 0; if (!this.l.length) return;
+    this.l.forEach((p, i) => { const f = p.t / p.vida, e = p.r * (0.5 + 1.3 * f), q = Math.exp(-1.6 * dt); p.x += p.vx * dt; p.z += p.vz * dt; p.vx *= q; p.vz *= q; this.o.position.set(p.x, nivelAgua(p.x, p.z) + 0.02, p.z); this.o.scale.set(e, Math.max(0.02, 0.34 * p.r * (1 - f)), e); this.o.updateMatrix(); this.m.setMatrixAt(i, this.o.matrix); }); this.m.instanceMatrix.needsUpdate = true;
+  }
+}
 
 export class Veiculo {
   constructor(cena, tipo, x, z, a = 0, cor = null) {
     const e = (this.e = TIPOS[tipo]); if (!e) throw new Error('veículo ' + tipo); this.id = ++serie; this.tipo = tipo; this.cena = cena; const m = modelo(e.n), pinta = e.pinta || (cor && CORES[tipo] ? { [CORES[tipo][0]]: cor } : null); this.cor = cor;
-    this.L = m.tam[2] * U; this.W = Math.min(m.tam[0] * U, e.asa ? 3.2 : 99); this.H = m.tam[1] * U; if (tipo === 'helicoptero') { this.L = 6; this.W = 2.4; } this.corpo = animado(e.n, pinta); cena.add(this.corpo.grupo);
+    this.L = m.tam[2] * U; this.W = Math.min(m.tam[0] * U, e.asa ? 3.2 : 99); this.H = m.tam[1] * U; if (tipo === 'helicoptero') { this.L = 6; this.W = 2.4; } this.corpo = animado(e.n, pinta); cena.add(this.corpo.grupo); if (BARCOS[tipo]) { this.extra = new THREE.Mesh(detalhe(tipo, 0), MAT); this.extra.castShadow = this.extra.receiveShadow = true; this.corpo.grupo.add(this.extra); }
     this.x = x; this.z = z; this.a = a; this.y = this.solo(x, z, 99); this.vx = this.vz = this.vy = 0; this.v = 0; this.dir = 0; this.roda = 0; this.inc = this.rol = 0; this.ctl = { acel: 0, dir: 0, freio: false, sobe: 0, turbo: false }; this.dono = null; this.noAr = false; this.t = Math.random() * 9; this.parado = 0; this.batida = 0;
     // Rodas: ossos dos eixos. As da frente também viram.
     this.eixos = m.ossos.map((o, i) => ({ o, i })).filter(({ o }) => /^Eixo/.test(o.n)).map(({ i }) => { const b = this.corpo.ossos[i], p = new THREE.Vector3(); this.corpo.grupo.updateMatrixWorld(true); b.getWorldPosition(p); this.corpo.grupo.worldToLocal(p); return { b, q: b.quaternion.clone(), frente: p.z > this.L * 0.12, r: Math.max(0.2, p.y) }; });
@@ -76,11 +94,11 @@ export class Veiculo {
   }
   /** Desenho: inclinação do terreno, rodas, hélices e balanço. */
   pinta(dt, nivel) {
-    const g = this.corpo.grupo, e = this.e; this.corpo.poeNivel(nivel); const S = Math.sin(this.a), C = Math.cos(this.a), l = this.L * 0.36, w = this.W * 0.4; let inc = 0, rol = 0;
+    const g = this.corpo.grupo, e = this.e; this.corpo.poeNivel(nivel); if (this.extra) { this.extra.visible = nivel < 2; if (nivel < 2) this.extra.geometry = detalhe(this.tipo, nivel); } const S = Math.sin(this.a), C = Math.cos(this.a), l = this.L * 0.36, w = this.W * 0.4; let inc = 0, rol = 0;
     if (e.meio === 'agua') { const o = (x, z) => ondaMar(x, z, this.t); inc = -(o(this.x + S * l, this.z + C * l) - o(this.x - S * l, this.z - C * l)) / (2 * l) - limitar(this.v / 40, 0, 0.16); rol = this.dir * limitar(this.v / 30, 0, 0.3) + Math.sin(this.t * 0.9) * 0.02; }
     else if (e.meio === 'ar' && this.noAr) { inc = e.asa ? -limitar(this.vy * 0.028, -0.26, 0.3) : limitar(this.v * 0.011, -0.2, 0.28); rol = this.dir * (e.asa ? 0.6 : 0.24); }
     else if (!this.noAr) { const h = (x, z) => this.solo(x, z, this.y + 0.2); inc = Math.atan2(h(this.x - S * l, this.z - C * l) - h(this.x + S * l, this.z + C * l), 2 * l); rol = Math.atan2(h(this.x - C * w, this.z + S * w) - h(this.x + C * w, this.z - S * w), 2 * w) * -1; inc = limitar(inc, -0.4, 0.4); rol = limitar(rol, -0.3, 0.3); if (e.duas) rol = this.dir * limitar(this.v / 16, 0, 0.45); else rol += -this.dir * limitar(this.v / 60, 0, 0.05); } else inc = limitar(-this.vy * 0.03, -0.3, 0.3);
-    this.inc += (inc - this.inc) * amortece(9, dt || 1); this.rol += (rol - this.rol) * amortece(8, dt || 1); g.position.set(this.x, this.y + Math.abs(Math.sin(this.inc)) * l * 0.18, this.z); g.rotation.set(this.inc, this.a, this.rol, 'YXZ');
+    this.inc += (inc - this.inc) * amortece(9, dt || 1); this.rol += (rol - this.rol) * amortece(8, dt || 1); g.position.set(this.x, this.y + Math.abs(Math.sin(this.inc)) * l * 0.18 - (e.meio === 'agua' ? CALADO : 0), this.z); g.rotation.set(this.inc, this.a, this.rol, 'YXZ');
     for (const r of this.eixos) { r.b.quaternion.copy(r.q); r.b.quaternion.premultiply(Q.setFromAxisAngle(X, this.roda % 6.28318)); if (r.frente && !e.duas) r.b.quaternion.premultiply(Q2.setFromAxisAngle(Y, -this.dir * 0.42)); }
     if (this.helice) { this.ph = (this.ph || 0) + this.giroH * 26 * (dt || 0); this.helice.quaternion.copy(this.qh).premultiply(Q.setFromAxisAngle(Y, this.ph % 6.28318)); if (this.rotor) this.rotor.quaternion.copy(this.qr).premultiply(Q.setFromAxisAngle(X, (this.ph * 1.3) % 6.28318)); }
     if (this.mx) { const v = Math.abs(this.v), k = limitar((v - 4) / 3, 0, 1), al = v < 0.2 ? { Repouso: 1, Andar: 0, Correr: 0 } : { Repouso: 0, Andar: 1 - k, Correr: k }; for (const n in al) { this.pesoB[n] += (al[n] - this.pesoB[n]) * amortece(8, dt); this.ac[n].setEffectiveWeight(this.pesoB[n]); } this.ac.Andar.setEffectiveTimeScale(limitar(v / 2, 0.5, 2)); this.ac.Correr.setEffectiveTimeScale(limitar(v / 8, 0.7, 1.4)); this.mx.update(dt); }
@@ -90,7 +108,7 @@ export class Veiculo {
 export const distVeiculo = (c, x, z) => { const dx = x - c.x, dz = z - c.z, S = Math.sin(c.a), C = Math.cos(c.a), f = Math.abs(dx * S + dz * C) - c.L / 2, l = Math.abs(-dx * C + dz * S) - c.W / 2; return Math.hypot(Math.max(0, f), Math.max(0, l)) + Math.min(0, Math.max(f, l)); };
 
 export class Frota {
-  constructor(cena) { this.cena = cena; this.lista = []; }
+  constructor(cena) { this.cena = cena; this.lista = []; this.espuma = new Espuma(cena); this.t = 0; }
   cria(tipo, x, z, a = 0, cor = null) { const c = new Veiculo(this.cena, tipo, x, z, a, cor); c.casa = { x, z, a }; this.lista.push(c); return c; }
   tira(c) { const i = this.lista.indexOf(c); if (i >= 0) this.lista.splice(i, 1); c.some(); }
   /** Bate um veículo no outro: os dois se afastam e trocam parte da velocidade. */
@@ -102,8 +120,9 @@ export class Frota {
       const rv = (a.vx - b.vx) * m.nx + (a.vz - b.vz) * m.nz; if (rv < 0) { const im = -rv * 1.25; a.vx += m.nx * im * ka; a.vz += m.nz * im * ka; b.vx -= m.nx * im * kb; b.vz -= m.nz * im * kb; if (rv < -2.5) { a.batida = b.batida = Math.min(1, -rv / 16); a.susto = b.susto = 1.6; } else if (rv < -0.6) { a.susto = Math.max(a.susto || 0, 0.4); b.susto = Math.max(b.susto || 0, 0.4); } }
     }
   }
+  /** t é o relógio do mar: sem ele, cada barco balança numa onda que não é a que está desenhada. */
   passo(dt, foco, cam, q = 1, f = 1) {
-    for (const c of this.lista) { const d = dist(c.x - foco.x, c.z - foco.z), perto = d < 170 * q; c.corpo.grupo.visible = perto || (c.e.meio !== 'terra' && d < 420 * q); if (!c.trilho && (c.dono || Math.abs(c.vx) + Math.abs(c.vz) + Math.abs(c.vy) > 0.02 || c.noAr || (c.e.meio === 'agua' && perto))) c.fisica(dt); if (c.corpo.grupo.visible) { const dc = Math.hypot(c.x - cam.x, c.y - cam.y, c.z - cam.z), k = c.corpo.nivel; c.pinta(dt, k === 0 ? (dc > 27 * q * f ? 1 : 0) : k === 1 ? (dc < 23 * q * f ? 0 : dc > 75 * q ? 2 : 1) : dc < 66 * q ? 1 : 2); } }
+    for (const c of this.lista) { if (c.e.meio === 'agua') c.t = this.t; const d = dist(c.x - foco.x, c.z - foco.z), perto = d < 170 * q; c.corpo.grupo.visible = perto || (c.e.meio !== 'terra' && d < 420 * q); if (!c.trilho && (c.dono || Math.abs(c.vx) + Math.abs(c.vz) + Math.abs(c.vy) > 0.02 || c.noAr || (c.e.meio === 'agua' && perto))) c.fisica(dt); if (c.corpo.grupo.visible) { const dc = Math.hypot(c.x - cam.x, c.y - cam.y, c.z - cam.z), k = c.corpo.nivel; c.pinta(dt, k === 0 ? (dc > 27 * q * f ? 1 : 0) : k === 1 ? (dc < 23 * q * f ? 0 : dc > 75 * q ? 2 : 1) : dc < 66 * q ? 1 : 2); if (c.e.meio === 'agua') this.espuma.barco(c, dt); } } this.espuma.passo(dt);
     this.choques(foco);
   }
 }
