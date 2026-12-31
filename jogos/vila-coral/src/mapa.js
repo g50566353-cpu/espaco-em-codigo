@@ -141,6 +141,12 @@ export function tiraSolido(c) { for (const q of celas) { const i = q.cx.indexOf(
 let marca = 0;
 export function perto(x, z, raio, fn) { marca++; naCaixa(x - raio, z - raio, x + raio, z + raio, (q) => { for (const c of q.cx) if (c.m !== marca) { c.m = marca; fn(c); } }); }
 /** Empurra um corpo redondo para fora do que é sólido entre os pés e a cabeça. Devolve se encostou. */
+/** Quem aparece aqui consegue andar para longe? Um jogo salvo antes de um prédio novo pode cair dentro dele. */
+export function temSaida(x, z, longe = 12) {
+  const passo = 0.5, visto = new Set(['0,0']), fila = [[0, 0]];
+  while (fila.length) { const [i, j] = fila.pop(); if (Math.hypot(i, j) * passo > longe) return true; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = i + a, l = j + b, id = k + ',' + l; if (visto.has(id)) continue; visto.add(id); const p = { x: x + k * passo, z: z + l * passo }, y = alturaChao(p.x, p.z), q = { ...p }; empurrar(q, 0.3, y, y + 1.6); if (Math.hypot(q.x - p.x, q.z - p.z) < 0.2) fila.push([k, l]); } }
+  return false;
+}
 export function empurrar(p, raio, y0, y1, passo = 0.45) {
   let bateu = null; for (let v = 0; v < 3; v++) { let mexeu = false; perto(p.x, p.z, raio + 0.1, (c) => {
     if (c.y1 <= y0 + passo || c.y0 >= y1) return; let dx, dz, d;
@@ -155,7 +161,7 @@ export function piso(x, z, y, raio = 0.2) { let h = alturaChao(x, z); perto(x, z
 /** Fração livre do segmento (1 = nada no caminho). */
 export function raio(x0, y0, z0, x1, y1, z1, folga = 0) {
   let t = 1; const dx = x1 - x0, dy = y1 - y0, dz = z1 - z0; perto((x0 + x1) / 2, (z0 + z1) / 2, Math.max(Math.abs(dx), Math.abs(dz)) / 2 + folga + 0.1, (c) => {
-    if (c.r && c.r < 0.6) return; const X0 = c.r ? c.x - c.r : c.x0, X1 = c.r ? c.x + c.r : c.x1, Z0 = c.r ? c.z - c.r : c.z0, Z1 = c.r ? c.z + c.r : c.z1; let a = 0, b = 1;
+    if (c.r && (c.r < 0.6 || c.baixo)) return; const X0 = c.r ? c.x - c.r : c.x0, X1 = c.r ? c.x + c.r : c.x1, Z0 = c.r ? c.z - c.r : c.z0, Z1 = c.r ? c.z + c.r : c.z1; let a = 0, b = 1;
     for (const [o, d, m, M] of [[x0, dx, X0 - folga, X1 + folga], [y0, dy, c.y0 - folga, c.y1 + folga], [z0, dz, Z0 - folga, Z1 + folga]]) { if (Math.abs(d) < 1e-9) { if (o < m || o > M) return; continue; } let p = (m - o) / d, q = (M - o) / d; if (p > q) [p, q] = [q, p]; a = Math.max(a, p); b = Math.min(b, q); if (a > b) return; }
     if (a < t) t = a; });
   for (let k = 1; k <= 6; k++) { const s = (k / 6) * t, h = alturaChao(x0 + dx * s, z0 + dz * s); if (y0 + dy * s < h + folga * 0.6) { t = Math.max(0, ((k - 1) / 6) * t); break; } }

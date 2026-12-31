@@ -37,7 +37,7 @@ m.lojas = lojas(); m.casas = casas(); const P2 = placas(cena, m.lojas, m.casas);
 
 m.som = new Som(); m.fx = new Efeitos(cena, TOQUE ? 170 : 300); m.frota = new Frota(cena); m.camera = new Camera(cam); m.eventos = { o: {}, on(n, f) { (this.o[n] ||= []).push(f); }, emite(n, x) { for (const f of this.o[n] || []) f(x); } };
 const INI = { x: mapa.praca.x + 15.5, z: mapa.praca.z + 15.5, a: -2.36 }, pos = salvo?.pos && [salvo.pos.x, salvo.pos.z].every(Number.isFinite) && mapa.fundura(salvo.pos.x, salvo.pos.z) < 0.2 ? salvo.pos : INI;
-m.jogador = new Jogador(m, pos.x, pos.z, pos.a || 0, m.conhece.has(salvo?.n) ? salvo.n : 1); m.jogador.moedas = Math.max(0, salvo?.moedas | 0); mapa.empurrar(m.jogador.p, 0.35, m.jogador.p.y, m.jogador.p.y + 1.6);
+m.jogador = new Jogador(m, pos.x, pos.z, pos.a || 0, m.conhece.has(salvo?.n) ? salvo.n : 1); m.jogador.moedas = Math.max(0, salvo?.moedas | 0); mapa.empurrar(m.jogador.p, 0.35, m.jogador.p.y, m.jogador.p.y + 1.6); if (!mapa.temSaida(m.jogador.p.x, m.jogador.p.z)) Object.assign(m.jogador.p, { x: INI.x, z: INI.z, a: INI.a, y: mapa.alturaChao(INI.x, INI.z) });
 // O mapa cresceu: um progresso antigo pode ter parado onde hoje existe uma construção. Nesse caso a volta é na praça.
 if (dist(m.jogador.x - pos.x, m.jogador.z - pos.z) > 0.6 || m.jogador.p.y > mapa.alturaChao(pos.x, pos.z) + 2.5) { m.jogador.p.x = INI.x; m.jogador.p.z = INI.z; m.jogador.p.y = mapa.alturaChao(INI.x, INI.z); }
 m.camera.corta(m.jogador.p.a);

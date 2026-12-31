@@ -17,6 +17,7 @@ reference:
 commands_verified: "`grep -n -i 'position|spawn|inside|geometry|migrat' .claude/skills/save-systems/SKILL.md` returned lines 20, 52, 60 and the migration lines; none checks a restored position against the current level"
 next_actor:
 use_evidence:
+  - 2026-12-31 used — a search for saved spots with no way out found 10 inside new buildings, and the game now sends those saves to the start square
 escalated:
 ---
 
