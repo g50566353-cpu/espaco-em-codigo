@@ -425,3 +425,6 @@
 2026-12-31 18:53 loaded video-espaco — 26 open observations
 2026-12-31 18:53 [espaco-em-codigo] session-start scan: files=54 parsed=54 principles=0
 2026-12-31 19:15 [espaco-em-codigo] Christian New Year short, slower version: logged 0055 (speech rate never measured), from the user correction that the video was too fast; incident: a timing script failed an assertion and the draft ran on the previous timings, caught by reading the output and redone, not logged because chaining with && already covers it
+2026-12-31 19:41 loaded game-universe-studio — 5 open observations
+2026-12-31 19:42 loaded task-observer — 5 open observations
+2026-12-31 19:42 [vila-coral] session-start scan: files=55 parsed=55 principles=0

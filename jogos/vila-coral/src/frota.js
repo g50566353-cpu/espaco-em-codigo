@@ -70,7 +70,7 @@ export class Veiculo {
   }
   volta() { this.x = this.ax ?? this.x; this.z = this.az ?? this.z; this.vx *= -0.25; this.vz *= -0.25; }
   move(dt) {
-    this.ax = this.x; this.az = this.z; this.x += this.vx * dt; this.z += this.vz * dt; const S = Math.sin(this.a), C = Math.cos(this.a), M = 14; this.x = limitar(this.x, -760, 960); this.z = limitar(this.z, -720, 740); void M; void LIM;
+    this.ax = this.x; this.az = this.z; this.x += this.vx * dt; this.z += this.vz * dt; const S = Math.sin(this.a), C = Math.cos(this.a), M = 14; this.x = limitar(this.x, LIM.x0 - 260, LIM.x1 + 260); this.z = limitar(this.z, LIM.z0 - 260, LIM.z1 + 260); void M;
     let px = 0, pz = 0, tx = 0, tz = 0; const p = { x: 0, z: 0 }; for (const o of this.pontos) { const x = this.x + S * o, z = this.z + C * o; p.x = x; p.z = z; if (empurrar(p, this.rc, this.y + 0.1, this.y + Math.min(this.H, 2.6), this.e.meio === 'agua' ? 0 : 0.42)) { const dx = p.x - x, dz = p.z - z; if (Math.hypot(dx, dz) > Math.hypot(px, pz)) { px = dx; pz = dz; } tx += (dx * C - dz * S) * Math.sign(o || 0); tz++; } }
     if (!tz) return; const d = Math.hypot(px, pz); if (d < 1e-5) return; this.x += px; this.z += pz; const nx = px / d, nz = pz / d, vn = this.vx * nx + this.vz * nz; if (vn < 0) { if (vn < -5) this.batida = Math.min(1, -vn / 18); this.vx -= nx * vn * 1.18; this.vz -= nz * vn * 1.18; } if (this.pontos.length > 1) this.a += limitar(tx * 0.35, -0.05, 0.05);
   }

@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { Pessoa } from 'jogo/gente.js';
 import { distVeiculo } from 'jogo/frota.js';
-import { alturaChao, empurrar, fundura, nivelAgua, ondaMar, piso, raio, rua, NOS, naCidade } from 'jogo/mapa.js';
+import { alturaChao, empurrar, fundura, nivelAgua, ondaMar, piso, raio, rua, NOS, LIM, naCidade } from 'jogo/mapa.js';
 import { amortece, dist, limitar } from 'jogo/base.js';
 
 const V = new THREE.Vector3();
@@ -36,7 +36,7 @@ export class Jogador {
     const s = Math.sin(A), q = Math.cos(A), dx = f > 0.08 ? (s * e.y - q * e.x) / Math.max(1, f) : 0, dz = f > 0.08 ? (q * e.y + s * e.x) / Math.max(1, f) : 0, k = amortece(this.solo > 0.12 ? 2.6 : f > 0.08 ? 11 : 14, dt); p.vx += (dx * vm - p.vx) * k; p.vz += (dz * vm - p.vz) * k; if (f > 0.08) p.vira(Math.atan2(dx, dz), dt, 11);
     p.x += p.vx * dt; p.z += p.vz * dt; const x0 = p.x, z0 = p.z; empurrar(p, 0.32, p.y, p.y + p.alt); for (const c of this.m.frota.lista) { if (Math.abs(c.x - p.x) > 7 || Math.abs(c.z - p.z) > 7 || p.y > c.y + c.H * 0.8 || p.y + p.alt < c.y) continue; const r = c.rc + 0.3; for (const o of c.pontos) { const cx = c.x + Math.sin(c.a) * o, cz = c.z + Math.cos(c.a) * o, d = dist(p.x - cx, p.z - cz); if (d < r) { p.x = cx + ((p.x - cx) / d) * r; p.z = cz + ((p.z - cz) / d) * r; } } } void x0; void z0;
     for (const o of this.m.corpos?.(p.x, p.z) || []) { const d = dist(p.x - o.x, p.z - o.z), r = o.raio + 0.3; if (d < r && Math.abs(o.y - p.y) < 1.6) { p.x = o.x + ((p.x - o.x) / d) * r; p.z = o.z + ((p.z - o.z) / d) * r; } }
-    p.x = limitar(p.x, -745, 945); p.z = limitar(p.z, -705, 725); this.pulou += dt; if (e.pula) this.pulou = 0;
+    p.x = limitar(p.x, LIM.x0 - 245, LIM.x1 + 245); p.z = limitar(p.z, LIM.z0 - 245, LIM.z1 + 245); this.pulou += dt; if (e.pula) this.pulou = 0;
     if (nada) { const alvo = nv + ondaMar(p.x, p.z, this.m.tempo) - p.alt * (0.52 - 0.37 * Math.min(1, (agua / p.alt - 0.62) * 2)); p.y += (alvo - p.y) * amortece(5, dt); p.vy = 0; p.modo = 'nada'; this.solo = 0; if (this.pulou < 0.1) { p.vy = 3.4; this.pulou = 9; } }
     else {
       const h = piso(p.x, p.z, p.y); if (p.y > h + 0.03 || p.vy > 0) { p.vy -= (p.vy > 0 ? 17 : 24) * dt; p.y += p.vy * dt; this.solo += dt; if (p.y <= h) { p.y = h; p.vy = 0; this.solo = 0; } else if (p.y - h < 0.35 && p.vy <= 0 && this.solo < 0.1) { p.y = h; p.vy = 0; this.solo = 0; } } else { p.y += (h - p.y) * amortece(26, dt); p.vy = 0; this.solo = 0; }

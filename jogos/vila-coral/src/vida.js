@@ -12,16 +12,20 @@ const FAIXA = 1.75, LIVRES = new Set(ARESTAS.filter((e) => !(NOS[e.a].viz.length
 /** Beco sem saída: estradas que levam a um ponto final ficam só para quem joga. */
 for (let mudou = true; mudou; ) { mudou = false; const g = new Map(); for (const e of LIVRES) for (const n of [e.a, e.b]) g.set(n, (g.get(n) || 0) + 1); for (const e of LIVRES) if (g.get(e.a) === 1 || g.get(e.b) === 1) { LIVRES.delete(e); mudou = true; } }
 
+const SOLTAS = [...LIVRES];
+
 export class Transito {
   constructor(m, total = 13) { this.m = m; this.total = total; this.t = 0; this.trava = new Map(); this.fila = new Map(); }
   proximo(de, em) { const op = NOS[em].viz.filter((k) => k !== de && LIVRES.has(entre.get(em + ',' + k))); return op.length ? sorteia(op) : de; }
   nasce() {
-    const J = this.m.jogador, F = this.m.frota; for (let k = 0; k < 14; k++) {
-      const e = sorteia(ARESTAS); if (!LIVRES.has(e)) continue; const s = Math.random() < 0.5, a = NOS[s ? e.a : e.b], b = NOS[s ? e.b : e.a], t = acaso(0.2, 0.8), ux = (b.x - a.x) / e.L, uz = (b.z - a.z) / e.L, x = a.x + (b.x - a.x) * t - uz * FAIXA, z = a.z + (b.z - a.z) * t + ux * FAIXA, d = dist(x - J.x, z - J.z); if (d < 60 || d > 175 || (d < 120 && this.m.visivel(x, 1.5, z)) || F.lista.some((c) => dist(c.x - x, c.z - z) < 14) || NOS.some((n) => (n.cidade || n.viz.length > 2) && dist(n.x - x, n.z - z) < 19)) continue;
+    const J = this.m.jogador, F = this.m.frota, aqui = SOLTAS.filter((e) => { const n = NOS[e.a], d = dist(n.x - J.x, n.z - J.z); return d > 40 && d < 190; }); if (!aqui.length) return null; for (let k = 0; k < 14; k++) {
+      const e = this.pesa(aqui); const s = Math.random() < 0.5, a = NOS[s ? e.a : e.b], b = NOS[s ? e.b : e.a], t = acaso(0.2, 0.8), ux = (b.x - a.x) / e.L, uz = (b.z - a.z) / e.L, x = a.x + (b.x - a.x) * t - uz * FAIXA, z = a.z + (b.z - a.z) * t + ux * FAIXA, d = dist(x - J.x, z - J.z); if (d < 60 || d > 175 || (d < 120 && this.m.visivel(x, 1.5, z)) || F.lista.some((c) => dist(c.x - x, c.z - z) < 14) || NOS.some((n) => (n.cidade || n.viz.length > 2) && dist(n.x - x, n.z - z) < 19)) continue;
       const tipo = sorteia(['popular', 'popular', 'popular', 'popular', 'esportivo', 'caminhonete', 'van', 'van', 'caminhao', 'onibus', 'viatura', 'moto']), c = F.cria(tipo, x, z, Math.atan2(ux, uz), CORES[tipo] ? sorteia(CORES[tipo][1]) : null);
       c.trilho = { de: s ? e.a : e.b, em: s ? e.b : e.a }; c.trilho.vai = this.proximo(c.trilho.de, c.trilho.em); c.dono = 'npc'; c.cruza = acaso(7, 10); c.v = 6; c.espera = 0; if (!c.e.fechado) { c.piloto = new Pessoa(this.m.cena, sorteia([24, 28, 25]), x, 0, z); c.piloto.modo = 'senta'; } return c;
     } return null;
   }
+  /** Sorteio por comprimento: um trecho longo vale mais que um pedaço de curva. */
+  pesa(l) { let s = 0; for (const e of l) s += e.L; s *= Math.random(); for (const e of l) if ((s -= e.L) <= 0) return e; return l[0]; }
   solta(c) { for (const [k, v] of this.trava) if (v.c === c) this.trava.delete(k); c.trilho = null; c.dono = null; c.vx = Math.sin(c.a) * c.v; c.vz = Math.cos(c.a) * c.v; c.emprestado = true; if (c.piloto) { c.piloto.some(); c.piloto = null; } }
   /** Alguém pega o veículo emprestado: ele para, e quem dirigia desce do lado oposto ao de quem chegou. */
   empresta(c, quem) { const n = c.piloto?.n; c.v = 0; this.solta(c); this.m.gente?.desce(c, quem, n); }
@@ -29,8 +33,10 @@ export class Transito {
   conduz(c, dt) {
     const m = this.m, r = c.trilho; if (c.susto > 0) { c.susto -= dt; c.v *= Math.exp(-4 * dt); c.x += c.vx * dt; c.z += c.vz * dt; c.vx *= Math.exp(-3 * dt); c.vz *= Math.exp(-3 * dt); this.chao(c, dt); return; }
     const A = NOS[r.de], B = NOS[r.em], L = dist(B.x - A.x, B.z - A.z), ux = (B.x - A.x) / L, uz = (B.z - A.z) / L, t = (c.x - A.x) * ux + (c.z - A.z) * uz, falta = L - t, olha = 4.5 + c.v * 0.55; let ax, az; const N = NOS[r.vai], L2 = dist(N.x - B.x, N.z - B.z), vx = (N.x - B.x) / L2, vz = (N.z - B.z) / L2, curva = Math.abs(difAng(Math.atan2(ux, uz), Math.atan2(vx, vz)));
-    if (olha < falta) { ax = A.x + ux * (t + olha) - uz * FAIXA; az = A.z + uz * (t + olha) + ux * FAIXA; } else { const o = Math.min(olha - falta, L2); ax = B.x + vx * o - vz * FAIXA; az = B.z + vz * o + vx * FAIXA; }
-    let quer = c.cruza * (B.cidade || A.cidade ? 1 : 1.35); if (falta < 16) quer = Math.min(quer, curva > 0.5 ? 4.6 : curva > 0.2 ? 7 : quer);
+    // O ponto para onde o carro aponta anda pela estrada adiante, passando por quantos trechos curtos for preciso.
+    const segue = (m) => { let de = r.de, em = r.em, ux1 = ux, uz1 = uz, f = falta, X = A.x + ux * t, Z = A.z + uz * t; for (let k = 0; m > f && k < 14; k++) { m -= f; const n = k ? NOS[em].viz.length === 2 && !NOS[em].cidade ? NOS[em].viz.find((q) => q !== de) : null : r.vai; X = NOS[em].x; Z = NOS[em].z; if (n == null) return { X, Z, ux: ux1, uz: uz1, m: 0 }; const l = dist(NOS[n].x - X, NOS[n].z - Z); ux1 = (NOS[n].x - X) / l; uz1 = (NOS[n].z - Z) / l; de = em; em = n; f = l; } return { X, Z, ux: ux1, uz: uz1, m: Math.min(m, f) }; };
+    { const q = segue(olha); ax = q.X + q.ux * q.m - q.uz * FAIXA; az = q.Z + q.uz * q.m + q.ux * FAIXA; }
+    let quer = c.cruza * (B.cidade || A.cidade ? 1 : 1.35); if (falta < 16) quer = Math.min(quer, curva > 0.5 ? 4.6 : curva > 0.2 ? 7 : quer); { const q = segue(13), g = Math.abs(difAng(Math.atan2(ux, uz), Math.atan2(q.ux, q.uz))); quer = Math.min(quer, g > 0.9 ? 5 : g > 0.5 ? 7 : g > 0.25 ? 9.5 : quer); }
     // Cruzamento: um carro por vez. Quem chega pega a vez; quem não pegou espera antes da faixa.
     // Em trecho curto, o cruzamento seguinte já conta: sem isso o carro só pediria a vez quando não dá mais para parar.
     const adiante = [[r.em, falta, vx, vz]]; for (let de = r.em, em = r.vai, f = falta + L2; f < 19 + c.L * 0.5; ) { adiante.push([em, f, 0, 0]); if (NOS[em].cidade || NOS[em].viz.length !== 2) break; const k = NOS[em].viz.find((q) => q !== de); de = em; em = k; f += dist(NOS[em].x - NOS[de].x, NOS[em].z - NOS[de].z); }

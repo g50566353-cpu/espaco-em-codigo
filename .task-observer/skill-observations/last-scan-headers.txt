@@ -1180,3 +1180,24 @@ next_actor:
 use_evidence:
 escalated:
 ---
+# 0055-speech-rate-never-measured.md
+id: 55
+title: "A script fitted into the requested length by speeding up the voice and removing every pause came out at 3.8 words per second, and the user asked for a slower version after delivery"
+status: open
+type: open-source
+skill: [video-espaco]
+proposes_skill: []
+target_file: []
+siblings_checked: "no family registry — checked, instance-specific to the narration step, no propagation"
+area: "script length, final voice pacing"
+date: 2026-12-31
+session_context: "short vertical video with a fixed length, fast pace and no pauses in the brief, and a dense factual script"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: none
+next_actor:
+use_evidence:
+escalated:
+---

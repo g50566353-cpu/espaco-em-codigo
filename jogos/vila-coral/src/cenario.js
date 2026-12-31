@@ -14,11 +14,16 @@ class Malha {
     for (const v of [a, b, c, d]) { this.p.push(...v); this.n.push(n[0] / l, n[1] / l, n[2] / l); this.c.push(cor.r, cor.g, cor.b); } this.u.push(...uv); this.i.push(k, k + 1, k + 2, k, k + 2, k + 3);
   }
   /** Bloco com topo e lados até o fundo. */
-  bloco(x0, x1, z0, z1, y, fundo, cor, lado = cor) { this.quad([x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0], cor); this.quad([x0, fundo, z1], [x1, fundo, z1], [x1, y, z1], [x0, y, z1], lado); this.quad([x1, fundo, z0], [x0, fundo, z0], [x0, y, z0], [x1, y, z0], lado); this.quad([x1, fundo, z1], [x1, fundo, z0], [x1, y, z0], [x1, y, z1], lado); this.quad([x0, fundo, z0], [x0, fundo, z1], [x0, y, z1], [x0, y, z0], lado); }
+bloco(x0, x1, z0, z1, y, fundo, cor, lado = cor, ladoX = lado, ladoZ = lado) { this.quad([x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0], cor); this.quad([x0, fundo, z1], [x1, fundo, z1], [x1, y, z1], [x0, y, z1], ladoZ); this.quad([x1, fundo, z0], [x0, fundo, z0], [x0, y, z0], [x1, y, z0], ladoZ); this.quad([x1, fundo, z1], [x1, fundo, z0], [x1, y, z0], [x1, y, z1], ladoX); this.quad([x0, fundo, z0], [x0, fundo, z1], [x0, y, z1], [x0, y, z0], ladoX); }
+  /** Separa em ladrilhos de `lado` metros, para a câmera só desenhar os que vê. */
+  ladrilhos(lado = 320) { const o = new Map(); for (let q = 0; q * 12 < this.p.length; q++) { const a = q * 12, k = Math.floor(this.p[a] / lado) + ',' + Math.floor(this.p[a + 2] / lado); let m = o.get(k); if (!m) o.set(k, (m = new Malha())); const n = m.p.length / 3; for (const [x, w] of [['p', 12], ['n', 12], ['c', 12], ['u', 8]]) for (let i = 0; i < w; i++) m[x].push(this[x][q * w + i]); m.i.push(n, n + 1, n + 2, n, n + 2, n + 3); } return [...o.values()]; }
   geo() { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(this.u, 2)); g.setIndex(this.i); g.computeBoundingSphere(); return g; }
 }
 const C = (h) => new THREE.Color(h), LAMB = (op) => new THREE.MeshLambertMaterial({ vertexColors: true, ...op });
 const COR = { areia: C(0xf3dca2), molhada: C(0xd9bd83), grama: C(0x86c957), grama2: C(0x6fb84a), pasto: C(0xa5d264), rocha: C(0x8d95a5), neve: C(0xf4f7fb), terra: C(0xb98a57), savana: C(0xe0c873), mata: C(0x4f9d43), calcada: C(0xd8dde4), guia: C(0xb4bcc8), asfalto: C(0x4a5468), madeira: C(0xc98f4f), madeira2: C(0x9c6a35), fundo: C(0xd7c48f) };
+/** Cor do chão de cada bioma. */
+export const COR_BIOMA = { savana: C(0xe3c667), gelo: C(0xf1f7fd), pinheiros: C(0x5c9a48), selva: C(0x37963f), bambu: C(0x93cf56), deserto: C(0xdb8a50), pantano: C(0x74ad50) };
+const corDaqui = (x, z) => { const c = COR.grama2.clone(), b = mapa.bioma(x, z); return b ? c.lerp(COR_BIOMA[b.b.id], b.w) : c; };
 
 function chao(cena) {
   const r = semente(5), cor = new Float32Array(NX * NZ * 3), c = new THREE.Color(), ruido = (x, z) => Math.sin(x * 0.05 + 1.3 * Math.sin(z * 0.031)) * Math.sin(z * 0.043 + Math.sin(x * 0.027)), h = (i, j) => ALT[limitar(j, 0, NZ - 1) * NX + limitar(i, 0, NX - 1)];
@@ -26,17 +31,20 @@ function chao(cena) {
   for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) {
     const k = j * NX + i, x = LIM.x0 + i * PASSO, z = LIM.z0 + j * PASSO, y = ALT[k], d = dentro(x, z), nx = h(i - 1, j) - h(i + 1, j), nz = h(i, j - 1) - h(i, j + 1), l = Math.hypot(nx, 2 * PASSO, nz), incl = 1 - (2 * PASSO) / l; nor[k * 3] = nx / l; nor[k * 3 + 1] = (2 * PASSO) / l; nor[k * 3 + 2] = nz / l;
     c.copy(COR.grama).lerp(COR.grama2, limitar(0.5 + ruido(x, z) * 0.8, 0, 1)); if (z < -40 && x < 160) c.lerp(COR.mata, 0.35 * suave(-40, -120, z)); if (x < -150 && z > -75 && z < 120) c.lerp(COR.pasto, 0.6);
-    if (x > 178 && x < 272 && z > -134 && z < 6) c.lerp(COR.savana, 0.8); if (hortas.some((q) => x > q.x0 - 2 && x < q.x1 + 2 && z > q.z0 - 2 && z < q.z1 + 2)) c.lerp(COR.terra, 0.75);
-    if (y > 9) c.lerp(COR.rocha, suave(14, 23, y + ruido(x * 2, z * 2) * 3)); c.lerp(COR.rocha, suave(0.12, 0.26, incl)); if (y > 26) c.lerp(COR.neve, suave(27, 31, y));
-    if (d < 50) c.lerp(COR.areia, 1 - suave(30, 46, d + ruido(x * 1.7, z * 1.7) * 5)); if (d < 6) c.lerp(COR.molhada, 1 - suave(-1, 5, d)); if (d < -4) c.lerp(COR.fundo, 1 - suave(-20, -4, d)); const lg = Math.hypot((x - LAGO.x) / LAGO.rx, (z - LAGO.z) / LAGO.rz); if (lg < 1.45) c.lerp(COR.areia, 1 - suave(1.15, 1.45, lg));
+    if (x > 178 && x < 272 && z > -134 && z < 6) c.lerp(COR.pasto, 0.7); const bio = mapa.bioma(x, z), frio = bio?.b.id === 'gelo' ? bio.w : 0; if (bio) c.lerp(COR_BIOMA[bio.b.id], bio.w * (0.9 + 0.1 * ruido(x * 1.4, z * 1.4))); if (hortas.some((q) => x > q.x0 - 2 && x < q.x1 + 2 && z > q.z0 - 2 && z < q.z1 + 2)) c.lerp(COR.terra, 0.75);
+    if (y > 9) c.lerp(COR.rocha, suave(14, 23, y + ruido(x * 2, z * 2) * 3) * (1 - frio)); c.lerp(COR.rocha, suave(0.12, 0.26, incl) * (1 - frio * 0.55)); if (y > 26) c.lerp(COR.neve, suave(27, 31, y));
+    if (d < 50) c.lerp(COR.areia, 1 - suave(30, 46, d + ruido(x * 1.7, z * 1.7) * 5)); if (d < 6) c.lerp(COR.molhada, 1 - suave(-1, 5, d)); if (d < -4) c.lerp(COR.fundo, 1 - suave(-20, -4, d)); for (const q of mapa.LAGOS) { const lg = Math.hypot((x - q.x) / q.rx, (z - q.z) / q.rz); if (lg < 1.45) c.lerp(COR.areia, 1 - suave(1.15, 1.45, lg)); } if (frio && d > -6) c.lerp(COR.neve, frio * 0.85);
     const b = 1 + (r() - 0.5) * 0.05; cor[k * 3] = c.r * b; cor[k * 3 + 1] = c.g * b; cor[k * 3 + 2] = c.b * b;
   }
   const mat = LAMB(), P = 24; for (let bj = 0; bj < NZ - 1; bj += P) for (let bi = 0; bi < NX - 1; bi += P) {
     const w = Math.min(P, NX - 1 - bi) + 1, t = Math.min(P, NZ - 1 - bj) + 1, pos = new Float32Array(w * t * 3), nn = new Float32Array(w * t * 3), cc = new Float32Array(w * t * 3), idx = [];
     for (let j = 0; j < t; j++) for (let i = 0; i < w; i++) { const k = j * w + i, K = (bj + j) * NX + bi + i; pos.set([LIM.x0 + (bi + i) * PASSO, ALT[K], LIM.z0 + (bj + j) * PASSO], k * 3); nn.set(nor.subarray(K * 3, K * 3 + 3), k * 3); cc.set(cor.subarray(K * 3, K * 3 + 3), k * 3); if (i + 1 < w && j + 1 < t) idx.push(k, k + w, k + 1, k + 1, k + w, k + w + 1); }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nn, 3)); g.setAttribute('color', new THREE.BufferAttribute(cc, 3)); g.setIndex(idx); g.computeBoundingSphere(); const m = new THREE.Mesh(g, mat); m.receiveShadow = true; cena.add(m);
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nn, 3)); g.setAttribute('color', new THREE.BufferAttribute(cc, 3)); g.setIndex(idx); g.computeBoundingSphere(); const m = new THREE.Mesh(g, mat); m.receiveShadow = true; cena.add(m); longe.push(m);
   }
 }
+/** Pedaços do cenário que deixam de ser desenhados depois da neblina. */
+export const longe = [];
+export function some(cam, far) { const p = cam.position; for (const m of longe) { const e = m.geometry.boundingSphere; m.visible = Math.hypot(e.center.x - p.x, e.center.z - p.z) - e.radius < far; } }
 
 /** Textura desenhada na hora: a pista já nasce com as faixas, sem uma segunda superfície por cima do asfalto. */
 function textura(w, h, desenha, repete = true) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); desenha(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; if (repete) t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; }
@@ -48,30 +56,14 @@ function ruas(cena) {
   const P = new Malha(), F = new Malha(), L = new Malha(), O = new Malha(), br = C(0xffffff), S = SOLO, tira = (M, a, b, meia, v0, v1) => { const dx = b[0] - a[0], dz = b[2] - a[2], l = Math.hypot(dx, dz), nx = (-dz / l) * meia, nz = (dx / l) * meia; M.quad([a[0] - nx, a[1], a[2] - nz], [a[0] + nx, a[1], a[2] + nz], [b[0] + nx, b[1], b[2] + nz], [b[0] - nx, b[1], b[2] - nz], br, [0, v0, 1, v0, 1, v1, 0, v1]); };
   for (const e of ARESTAS) if (e.tipo === 'rua') { const a = NOS[e.a], p = (t) => [a.x + e.ux * t, S, a.z + e.uz * t], F0 = mapa.FAIXA_PE - 1.5, F1 = mapa.FAIXA_PE + 1.5; tira(O, p(MEIA), p(F0), MEIA, 0, 1); tira(F, p(F0), p(F1), MEIA, 0, 1); tira(P, p(F1), p(e.L - F1), MEIA, 0, 6); tira(F, p(e.L - F1), p(e.L - F0), MEIA, 0, 1); tira(O, p(e.L - F0), p(e.L - MEIA), MEIA, 0, 1); }
   const liso = C(ASF); for (const z of ZS) for (const x of XS) L.quad([x - MEIA, S, z + MEIA], [x + MEIA, S, z + MEIA], [x + MEIA, S, z - MEIA], [x - MEIA, S, z - MEIA], liso);
-  // Estradas: seção transversal emendada nos nós, com acostamento de terra que mergulha no terreno.
-  const T = new Malha(), dir = (i) => { const v = NOS[i].viz.filter((k) => !NOS[k].cidade || !NOS[i].cidade); return v; };
-  const lado = (i, e) => { const n = NOS[i], v = dir(i).filter((k) => !n.cidade); if (v.length !== 2) return [-e.uz, e.ux]; const o = v[0] === (e.a === i ? e.b : e.a) ? v[1] : v[0], q = NOS[o], s = e.a === i ? 1 : -1; let dx = e.ux * s, dz = e.uz * s, ox = n.x - q.x, oz = n.z - q.z; const l = Math.hypot(ox, oz); ox /= l; oz /= l; let tx = (dx + ox) * s, tz = (dz + oz) * s; const m = Math.hypot(tx, tz) || 1; tx /= m; tz /= m; const k = 1 / Math.max(0.6, Math.abs(tx * e.ux + tz * e.uz)); return [-tz * k, tx * k]; };
-  // Cada pista termina antes do entroncamento e um leque de asfalto liga as pontas: nenhuma superfície cobre a outra, então nada pisca.
-  // Quanto mais fechado o ângulo entre duas pistas, mais longe do centro elas param.
-  const corte = (i, ox, oz, o) => { const n = NOS[i]; let c = 5; for (const k of n.viz) { const q = NOS[k]; if (q === o) continue; const l = Math.hypot(q.x - n.x, q.z - n.z), cs = ((q.x - n.x) * ox + (q.z - n.z) * oz) / l; c = Math.max(c, 4 / Math.tan(Math.acos(limitar(cs, -1, 1)) / 2) + 0.5); } return c; };
-  const NOH = new Map(), ponta = (i, e) => {
-    const n = NOS[i], s = e.a === i ? 1 : -1, ox = e.ux * s, oz = e.uz * s; if (n.cidade) { const em = Math.abs(ox) > Math.abs(oz) ? [Math.sign(ox), 0] : [0, Math.sign(oz)]; return { x: n.x + em[0] * MEIA, z: n.z + em[1] * MEIA, h: n.h, l: [-em[1] * s, em[0] * s] }; }
-    if (n.viz.length < 3) return { x: n.x, z: n.z, h: n.h, l: lado(i, e) }; const o = NOS[e.a === i ? e.b : e.a], c = Math.min(corte(i, ox, oz, o), e.L * 0.46), r = { x: n.x + ox * c, z: n.z + oz * c, h: n.h + ((o.h - n.h) * c) / e.L, l: [-e.uz, e.ux] }; const l = NOH.get(i) || NOH.set(i, []).get(i); r.h -= l.length * 0.018; l.push({ ...r, id: e }); return r;   // um degrau de 2 cm entre as pontas, para o caso de duas se tocarem
-  };
-  let v = 0; for (const e of ARESTAS) { if (e.tipo === 'rua') continue; const na = NOS[e.a], nb = NOS[e.b], mx = (na.x + nb.x) / 2; if (mx > PONTE.x0 && mx < PONTE.x1 && Math.abs(na.z - PONTE.z) < 2) continue; const a = ponta(e.a, e), b = ponta(e.b, e), p = (n, s, y) => [n.x + n.l[0] * s, n.h + y, n.z + n.l[1] * s], v1 = v + dist2(a, b) / 7;
-    P.quad(p(a, -4, 0), p(a, 4, 0), p(b, 4, 0), p(b, -4, 0), br, [0, v, 1, v, 1, v1, 0, v1]); if (!e.calc) for (const s of [1, -1]) { const A = [p(a, 3.6 * s, -0.04), p(a, ACOST * s, -0.5), p(b, ACOST * s, -0.5), p(b, 3.6 * s, -0.04)]; if (s > 0) T.quad(A[1], A[0], A[3], A[2], COR.terra); else T.quad(...A, COR.terra); } v = v1 % 50; }
-  const G = new Malha(); for (const [i, l] of NOH) { const n = NOS[i], c = l.flatMap((q) => [1, -1].map((s) => ({ id: q.id, p: [q.x + q.l[0] * 4 * s, q.h, q.z + q.l[1] * 4 * s] }))); c.forEach((q) => { q.a = Math.atan2(q.p[0] - n.x, q.p[2] - n.z); }); c.sort((a, b) => a.a - b.a); c.forEach((q, k) => { const w = c[(k + 1) % c.length]; G.quad([n.x, n.h, n.z], q.p, w.p, w.p, liso); }); }
-  const poe = (M, op) => { const m = new THREE.Mesh(M.geo(), new THREE.MeshLambertMaterial(op)); m.receiveShadow = true; cena.add(m); return m; }; poe(P, { map: pista }); poe(F, { map: faixa }); poe(L, { vertexColors: true }); poe(O, { color: ASF }); poe(T, { vertexColors: true, side: THREE.DoubleSide });
-  poe(G, { vertexColors: true });
-  // Fim de linha: meia-lua no mesmo tom, encostada na ponta da pista.
-  const D = new Malha(); NOS.forEach((n) => { if (n.cidade || n.viz.length !== 1) return; const o = NOS[n.viz[0]], a = Math.atan2(n.x - o.x, n.z - o.z), q = (k) => { const w = a - Math.PI / 2 + (k / 10) * Math.PI; return [n.x + Math.sin(w) * 4, n.h, n.z + Math.cos(w) * 4]; }; for (let k = 0; k < 10; k += 2) D.quad([n.x, n.h, n.z], q(k), q(k + 1), q(k + 2), liso); }); poe(D, { vertexColors: true });
-
-  // Calçada das estradas: guia, passeio e um talude de grama que entra no terreno.
-  const K = new Malha(), CAL = mapa.calcadas(), G2 = COR.grama2, alto = (p, d) => [p.x, p.y + d, p.z], vira = (s, a, b, c, d, cor) => (s > 0 ? K.quad(a, b, c, d, cor) : K.quad(b, a, d, c, cor));
-  for (const { a, b, s } of CAL.faixas) { vira(s, alto(b[0], -0.12), alto(a[0], -0.12), alto(a[0], GUIA), alto(b[0], GUIA), COR.guia); vira(s, alto(b[0], GUIA), alto(a[0], GUIA), alto(a[1], GUIA), alto(b[1], GUIA), COR.calcada); vira(s, alto(b[1], GUIA), alto(a[1], GUIA), alto(a[2], -0.5), alto(b[2], -0.5), G2); }
-  for (const p of CAL.topos) { const f = [alto(p[0], -0.5), alto(p[0], GUIA), alto(p[1], GUIA), alto(p[2], -0.5)]; K.quad(...f, COR.guia); K.quad(f[3], f[2], f[1], f[0], COR.guia); }
-  for (const { n, a } of CAL.voltas) for (let k = 0; k < 12; k++) { const q = (i, r, d) => { const w = a - Math.PI / 2 + (i / 12) * Math.PI; return [n.x + Math.sin(w) * r, n.h + d, n.z + Math.cos(w) * r]; }; K.quad(q(k + 1, 4, -0.12), q(k, 4, -0.12), q(k, 4, GUIA), q(k + 1, 4, GUIA), COR.guia); K.quad(q(k, 4, GUIA), q(k, PASSEIO, GUIA), q(k + 1, PASSEIO, GUIA), q(k + 1, 4, GUIA), COR.calcada); K.quad(q(k, PASSEIO, GUIA), q(k, ACOST, -0.5), q(k + 1, ACOST, -0.5), q(k + 1, PASSEIO, GUIA), G2); }
-  poe(K, { vertexColors: true, side: THREE.DoubleSide });
+  // Estradas, esquinas e calçadas: as peças vêm prontas do mapa, cada uma encostada na vizinha, sem cobrir nenhuma.
+  const K = new Malha(), COR_PECA = { guia: COR.guia, passeio: COR.calcada, talude: COR.grama2, terra: COR.terra };
+  for (const { m, p: q, uv } of mapa.pecas()) {
+    const M = m === 'pista' ? P : m === 'faixa' ? F : m === 'lisa' || m === 'forro' ? O : K, ny = (q[1][2] - q[0][2]) * (q[2][0] - q[0][0]) - (q[1][0] - q[0][0]) * (q[2][2] - q[0][2]), cor = m === 'talude' ? corDaqui(q[1][0], q[1][2]) : COR_PECA[m] || br;
+    // De pé é a guia; o que está deitado sempre olha para cima.
+    if (m === 'guia' || ny > 0) M.quad(q[0], q[1], q[2], q[3], cor, uv); else M.quad(q[0], q[3], q[2], q[1], cor, uv && [uv[0], uv[1], uv[6], uv[7], uv[4], uv[5], uv[2], uv[3]]);
+  }
+  const poe = (M, op) => { const mat = new THREE.MeshLambertMaterial(op); for (const q of M.ladrilhos()) { const m = new THREE.Mesh(q.geo(), mat); m.receiveShadow = true; cena.add(m); longe.push(m); } }; poe(P, { map: pista }); poe(F, { map: faixa }); poe(L, { vertexColors: true }); poe(O, { color: ASF }); poe(K, { vertexColors: true, side: THREE.DoubleSide });
 
   // Quadras: esquinas, baias, calçada em volta e gramado no meio, em peças vizinhas que não se cobrem.
   const B = new Malha(), Q = new Malha(), y = S + GUIA, f = S - 0.2; for (let j = 0; j + 1 < ZS.length; j++) for (let i = 0; i + 1 < XS.length; i++) { const x0 = XS[i] + MEIA, x1 = XS[i + 1] - MEIA, z0 = ZS[j] + MEIA, z1 = ZS[j + 1] - MEIA, c = 0, pr = i === 2 && j === 1, g = pr ? C(0xf0d9ad) : (i + j) % 2 ? C(0x9ad46a) : C(0x8ecb60);
@@ -81,9 +73,9 @@ function ruas(cena) {
     for (const [s, ex] of [[1, 0], [-1, 0], [1, 1], [-1, 1]]) { const pt = (t, w) => (ex ? [cx + s * w, S, cz - s * t] : [cx + s * t, S, cz + s * w]); B.quad(pt(-BAIA, m), pt(BAIA, m), pt(BAIA, n), pt(-BAIA, n), br, [0, 0, VAGAS_LADO, 0, VAGAS_LADO, 1, 0, 1]); }
   }
   // Calçada de fora da cidade: contínua, só abre onde uma estrada sai.
-  const o = CALCADA_FORA, a0 = MEIA + o, corre = (de, ate, vaos, fn) => { let p = de; for (const v of vaos.sort((a, b) => a - b)) { fn(p, v - 4); p = v + 4; } fn(p, ate); }, sai = (ex, ez) => mapa.SAIDAS.filter((q) => q.ex === ex && q.ez === ez).map((q) => (ex ? q.z : q.x));
-  for (const s of [1, -1]) { const X = s > 0 ? XS.at(-1) : XS[0], Z = s > 0 ? ZS.at(-1) : ZS[0], v = (c) => (s > 0 ? [c + MEIA, c + a0] : [c - a0, c - MEIA]); corre(ZS[0] - a0, ZS.at(-1) + a0, sai(s, 0), (p, q) => Q.bloco(...v(X), p, q, y, S - 1, COR.calcada, COR.guia)); corre(XS[0] - MEIA, XS.at(-1) + MEIA, sai(0, s), (p, q) => Q.bloco(p, q, ...v(Z), y, S - 1, COR.calcada, COR.guia)); }
-  for (const s of [1, -1]) { const z = PONTE.z + s * 4.45; Q.bloco(PONTE.x0, PONTE.x1, z - 0.45, z + 0.45, PONTE.y + GUIA, PONTE.y - 0.1, COR.calcada, COR.guia); }
+  const o = CALCADA_FORA, a0 = MEIA + o, corre = (de, ate, vaos, fn) => { let p = de; for (const [v, w] of vaos.sort((a, b) => a[0] - b[0])) { fn(p, v); p = w; } fn(p, ate); }, sai = (ex, ez) => mapa.SAIDAS.filter((q) => q.ex === ex && q.ez === ez).map((q) => { const c = ex ? q.z : q.x; return [c - (q.antes ? PASSEIO : MEIA), c + (q.depois ? PASSEIO : MEIA)]; });
+  for (const s of [1, -1]) { const X = s > 0 ? XS.at(-1) : XS[0], Z = s > 0 ? ZS.at(-1) : ZS[0], v = (c) => (s > 0 ? [c + MEIA, c + a0] : [c - a0, c - MEIA]); corre(ZS[0] - a0, ZS.at(-1) + a0, sai(s, 0), (p, q) => Q.bloco(...v(X), p, q, y, S - 1, COR.calcada, COR.guia, COR.guia, COR.calcada)); corre(XS[0] - MEIA, XS.at(-1) + MEIA, sai(0, s), (p, q) => Q.bloco(p, q, ...v(Z), y, S - 1, COR.calcada, COR.guia, COR.calcada, COR.guia)); }
+  for (const s of [1, -1]) { const z = PONTE.z + s * (MEIA + 0.55); Q.bloco(PONTE.x0, PONTE.x1, z - 0.55, z + 0.55, PONTE.y + GUIA, PONTE.y - 0.1, COR.calcada, COR.guia); }
   // Pedestal da estrela na praça, píer, pista do aeroporto e heliponto.
   const cx = mapa.praca.x, cz = mapa.praca.z; for (const [R, h0, h1, k] of [[4.6, 0, 0.45, 0xffffff], [3.4, 0.45, 0.9, 0x4fc4cf], [1.1, 0.9, 3.1, 0xffffff]]) for (let s = 0; s < 20; s++) { const p = (q, h) => [cx + Math.sin((q / 20) * 6.2832) * R, y + h, cz + Math.cos((q / 20) * 6.2832) * R]; Q.quad(p(s, h0), p(s + 1, h0), p(s + 1, h1), p(s, h1), C(k)); Q.quad([cx, y + h1, cz], p(s, h1), p(s + 0.5, h1), p(s + 1, h1), C(k)); } mapa.solido({ x: cx, z: cz, r: 4.6, y0: S, y1: y + 0.45 }); mapa.solido({ x: cx, z: cz, r: 3.4, y0: S, y1: y + 0.9 }); mapa.solido({ x: cx, z: cz, r: 1.1, y0: S, y1: y + 6 });
   for (const p of PIERES) { const compr = p.x1 - p.x0 > p.z1 - p.z0, n = Math.round(compr ? p.x1 - p.x0 : p.z1 - p.z0); for (let k = 0; k < n; k++) { const c = k % 2 ? COR.madeira : C(0xd9a566), t = (q) => (compr ? p.x0 : p.z0) + ((q * 1) / n) * (compr ? p.x1 - p.x0 : p.z1 - p.z0); if (compr) Q.bloco(t(k), t(k + 1), p.z0, p.z1, p.y, p.y - 0.25, c, COR.madeira2); else Q.bloco(p.x0, p.x1, t(k), t(k + 1), p.y, p.y - 0.25, c, COR.madeira2); if (k % 5 === 2) for (const s of [0, 1]) { const a = compr ? t(k + 0.5) : s ? p.x1 - 0.3 : p.x0 + 0.3, b = compr ? (s ? p.z1 - 0.3 : p.z0 + 0.3) : t(k + 0.5); Q.bloco(a - 0.16, a + 0.16, b - 0.16, b + 0.16, p.y - 0.26, -6, COR.madeira2); mapa.solido({ x: a, z: b, r: 0.2, y0: -6, y1: p.y - 0.3 }); } } mapa.solido({ x0: p.x0, x1: p.x1, z0: p.z0, z1: p.z1, y0: p.y - 0.25, y1: p.y, pier: true }); }
@@ -118,8 +110,8 @@ export class Agua {
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }` });
-    const p = new THREE.PlaneGeometry(4200, 4200, 24, 24); p.rotateX(-Math.PI / 2); const mar = new THREE.Mesh(p, mat(0)); mar.position.set(130, 0, 5); mar.renderOrder = 1; cena.add(mar);
-    const l = new THREE.CircleGeometry(1, 48); l.rotateX(-Math.PI / 2); l.scale(LAGO.rx * 1.3, 1, LAGO.rz * 1.3); const lago = new THREE.Mesh(l, mat(LAGO.y)); lago.position.set(LAGO.x, LAGO.y, LAGO.z); lago.renderOrder = 1; cena.add(lago);
+    const p = new THREE.PlaneGeometry(5000, 5000, 24, 24); p.rotateX(-Math.PI / 2); const mar = new THREE.Mesh(p, mat(0)); mar.position.set((LIM.x0 + LIM.x1) / 2, 0, (LIM.z0 + LIM.z1) / 2); mar.renderOrder = 1; cena.add(mar);
+    const ml = mat(LAGO.y); for (const q of mapa.LAGOS) { const l = new THREE.CircleGeometry(1, 48); l.rotateX(-Math.PI / 2); l.scale(q.rx * 1.3, 1, q.rz * 1.3); const lago = new THREE.Mesh(l, ml); lago.position.set(q.x, q.y, q.z); lago.renderOrder = 1; cena.add(lago); }
   }
 }
 
@@ -136,7 +128,7 @@ export class Ceu {
       }` })); this.domo.frustumCulled = false; this.domo.renderOrder = -10; cena.add(this.domo);
     this.hemi = new THREE.HemisphereLight(0xdff2ff, 0xa89a78, 1.4); cena.add(this.hemi); this.sol = new THREE.DirectionalLight(0xfff0d2, 3); this.sol.castShadow = sombra > 0; cena.add(this.sol, this.sol.target); const s = this.sol.shadow; s.mapSize.set(sombra || 16, sombra || 16); Object.assign(s.camera, { left: -raio, right: raio, top: raio, bottom: -raio, near: 10, far: 420 }); s.bias = -0.0004; s.normalBias = 0.06;
     cena.fog = new THREE.Fog(0xbfe6f7, 220, 900);
-    const mn = prepara(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0, fog: false }), function nuvem(sh) { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vec3(0.32)*(1.0-noite*0.9);'); }), r = semente(9); this.nuvens = new THREE.InstancedMesh(geometria(76, 1), mn, 26); this.nuvens.frustumCulled = false; this.ln = Array.from({ length: 26 }, () => ({ x: r.entre(-900, 1100), z: r.entre(-900, 900), y: r.entre(110, 190), e: r.entre(8, 18), a: r() * 6, v: r.entre(1.2, 2.6) })); cena.add(this.nuvens);
+    const mn = prepara(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0, fog: false }), function nuvem(sh) { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vec3(0.32)*(1.0-noite*0.9);'); }), r = semente(9); this.nuvens = new THREE.InstancedMesh(geometria(76, 1), mn, 26); this.nuvens.frustumCulled = false; this.ln = Array.from({ length: 26 }, () => ({ x: r.entre(-1300, 1100), z: r.entre(-1300, 700), y: r.entre(110, 190), e: r.entre(8, 18), a: r() * 6, v: r.entre(1.2, 2.6) })); cena.add(this.nuvens);
     this.halo = null;
   }
   passo(dt, foco, perto = foco) {
@@ -149,7 +141,7 @@ export class Ceu {
     // A sombra anda em passos do tamanho de um ponto dela: a borda não treme quando a pessoa caminha. A grade é presa a um lugar perto da pessoa;
     // presa ao centro do mapa, ela escorregava a cada quadro com o giro do sol e a sombra fina tremia.
     const s = this.sol.shadow, px = (this.raio * 2) / s.mapSize.x, z = L, x = new THREE.Vector3(0, 1, 0).cross(z).normalize(), y = new THREE.Vector3().crossVectors(z, x), p = foco, A = new THREE.Vector3(Math.round(perto.x / 8) * 8, Math.round(perto.y / 8) * 8, Math.round(perto.z / 8) * 8), rel = (e) => A.dot(e) + Math.round((p.dot(e) - A.dot(e)) / px) * px, cx = rel(x), cy = rel(y), cz = p.dot(z), T = this.sol.target.position; T.set(0, 0, 0).addScaledVector(x, cx).addScaledVector(y, cy).addScaledVector(z, cz); this.sol.position.copy(T).addScaledVector(L, 200);
-    const M = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Vector3(), o = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0); this.ln.forEach((n, i) => { n.x += n.v * dt; if (n.x > 1200) n.x = -1000; M.compose(o.set(n.x, n.y, n.z), q.setFromAxisAngle(up, n.a), e.setScalar(n.e * suave(-1000, -800, n.x) * suave(1200, 1000, n.x) + 0.01)); this.nuvens.setMatrixAt(i, M); }); this.nuvens.instanceMatrix.needsUpdate = true;
+    const M = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Vector3(), o = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0); this.ln.forEach((n, i) => { n.x += n.v * dt; if (n.x > 1200) n.x = -1400; M.compose(o.set(n.x, n.y, n.z), q.setFromAxisAngle(up, n.a), e.setScalar(n.e * suave(-1400, -1200, n.x) * suave(1200, 1000, n.x) + 0.01)); this.nuvens.setMatrixAt(i, M); }); this.nuvens.instanceMatrix.needsUpdate = true;
   }
 }
 
