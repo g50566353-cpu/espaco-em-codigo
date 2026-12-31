@@ -40,8 +40,9 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
 
   // ---------- P: o caderno, a caneta inteira, a poça, a caneta cortada e a tampa ----------
   const P = grupo(scene); P.add(criarCaderno(kt, bloco)); const ca = criarCaneta(kt); P.add(ca.g);
-  const poca = malha(geoPoca(THREE), MT.tinta, P), pBase = poca.geometry.attributes.position.array.slice(); poca.frustumCulled = false; poca.userData.encaixe = true; const jato = malha(new THREE.BufferGeometry(), MT.tinta, P); jato.userData.encaixe = true; jato.frustumCulled = false;
-  const gotas = criarContas(kt, MT.tinta, 320); P.add(gotas.me); const escorre = [-1.05, -0.62, -0.2, 0.12, 0.47, 0.8].map((x, i) => { const g = grupo(P, [x, YP - 0.015, FRENTE + 0.03]); const r = 0.05 + 0.02 * hash(i), c = malha(new THREE.CapsuleGeometry(r, 1, 8, 18), MT.tinta, g, [0, -0.5 - r, 0]); g.userData = { encaixe: true, c }; c.userData.encaixe = true; c.scale.z = 0.7; return g; });
+  /* tinta solta fosca: numa superfície que ondula, o brilho pontual pula de quadro em quadro e parece piscar */ const MJ = mat('#101C66', { roughness: 0.62, side: THREE.DoubleSide, emissive: COR('#0A1250'), emissiveIntensity: 0.45 });
+  const poca = malha(geoPoca(THREE), MJ, P), pBase = poca.geometry.attributes.position.array.slice(); poca.frustumCulled = false; poca.userData.encaixe = true; const jato = malha(new THREE.BufferGeometry(), MJ, P); jato.userData.encaixe = true; jato.frustumCulled = false;
+  const gotas = criarContas(kt, MJ, 320); P.add(gotas.me); const escorre = [-1.05, -0.62, -0.2, 0.12, 0.47, 0.8].map((x, i) => { const g = grupo(P, [x, YP - 0.015, FRENTE + 0.03]); const r = 0.05 + 0.02 * hash(i), c = malha(new THREE.CapsuleGeometry(r, 1, 8, 18), MJ, g, [0, -0.5 - r, 0]); g.userData = { encaixe: true, c }; c.userData.encaixe = true; c.scale.z = 0.7; return g; });
   const anel = malha(new THREE.TorusGeometry(1, 0.07, 14, 64), basico('#FFFFFF'), scene); anel.userData.encaixe = true;
   const co = criarCorte(kt), SX = -0.45; co.g.position.set(SX, YP + 0.035, 0); P.add(co.g); const ar = criarContas(kt, mat('#E9FDFF', { roughness: 0.3, emissive: COR('#7FEFFF'), emissiveIntensity: 0.55 }), 200); scene.add(ar.me);
   const texFita = tela(512, 64, (c, w, h) => { c.fillStyle = '#FFE9C9'; c.fillRect(0, 0, w, h); c.fillStyle = '#E9A07A'; for (let i = 0; i < 8; i++) c.fillRect(i * 64, 0, 6, i % 4 ? 16 : 28); }); texFita.wrapS = THREE.RepeatWrapping; texFita.repeat.set(4 * 4.55 / 8.8, 1);
@@ -79,7 +80,7 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
   // ---------- a tinta que jorra (A1) ----------
   const TIP = V(-0.12, YP + 0.62, 0.12), TILT = 0.16, tcorte = T('A1:nao') - 0.12, yPoca = YP + 0.05;
   const respingos = Array.from({ length: 74 }, (_, i) => { const a = hash(i * 3.1) * 2 * PI, d = 0.35 + 1.25 * Math.pow(hash(i * 5.7), 0.7), x = TIP.x + d * Math.cos(a) * 1.05, z = clamp(TIP.z + d * Math.sin(a), -1.7, FRENTE - 0.1), nasce = -0.5 + 0.058 * i, voo = 0.3 + 0.16 * hash(i * 7.3); return { x, z, nasce, voo, r: 0.028 + 0.045 * hash(i * 9.1), pe: x > 0.32 && x < 1.0 && z > -0.5 && z < 0.5 }; });
-  const perfilJato = (y0, y1, t) => { const pts = [], n = 26; for (let i = 0; i <= n; i++) { const u = i / n, y = lerp(y1, y0, u), topo = 0.056 + 0.055 * ease(u, 0, 0.25), pe = 0.09 * Math.pow(clamp((u - 0.78) / 0.22), 2); pts.push(new THREE.Vector2(Math.max(0.004, topo + pe + 0.018 * Math.sin(y * 21 + t * 26) + 0.01 * Math.sin(y * 37 + t * 41)), y)); } return pts; };
+  const perfilJato = (y0, y1, t) => { const pts = [], n = 26; for (let i = 0; i <= n; i++) { const u = i / n, y = lerp(y1, y0, u), topo = 0.056 + 0.055 * ease(u, 0, 0.25), pe = 0.09 * Math.pow(clamp((u - 0.78) / 0.22), 2); pts.push(new THREE.Vector2(Math.max(0.004, topo + pe + 0.018 * Math.sin(y * 21 + t * 22) + 0.008 * Math.sin(y * 37 + t * 30)), y)); } return pts; };
 
   // ---------- quanto a bolinha rolou (Z) ----------
   const VEL = 2.3, t0C = T('C1') + 0.12, rolou = (t) => { const s = Math.max(0, t - t0C), r = 0.25; return VEL * (s < r ? s * s / (2 * r) : s - r / 2); };
