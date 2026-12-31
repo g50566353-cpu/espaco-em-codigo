@@ -3,7 +3,9 @@ import { Pessoa, nomeDe } from 'jogo/gente.js';
 import { lugares, hortas } from 'jogo/povoa.js';
 import { Bicho } from 'jogo/vida.js';
 import { Fogo } from 'jogo/bombeiros.js';
-import { XS, ZS, VAGAS, NOS, PISTA, HELIPONTO, LAGO, alturaChao, empurrar, mirante, praca, PIERES } from 'jogo/mapa.js';
+import { XS, ZS, VAGAS, NOS, PISTA, HELIPONTO, LAGO, alturaChao, empurrar, mirante, praca, terreno, PIERES } from 'jogo/mapa.js';
+import { CHAVE } from 'jogo/recifes.js';
+import { MAR } from 'jogo/marinhos.js';
 import { ILHOTAS } from 'jogo/povoa.js';
 import { dist, limitar, amortece } from 'jogo/base.js';
 
@@ -15,8 +17,8 @@ export function encosta(l, lado = 0, comp = 5) {
 const ao = (l, d = 2.4, f = 0) => ({ x: l.x + Math.cos(l.a) * d + Math.sin(l.a) * f, z: l.z - Math.sin(l.a) * d + Math.cos(l.a) * f, a: l.a });
 const naRua = (l) => { const s = Math.cos(l.a) >= 0 ? 1 : -1; return { x: l.x, z: l.z + s * 7.4 }; };   // meio da faixa em frente ao lugar
 
-function* chega(K, p, txt, { r = 2.4, com = null, para = false, cor } = {}) {
-  const J = K.m.jogador; for (;;) { if (com && J.carro !== com) { K.obj(`Volte para ${artigo(com)}`, [{ x: com.x, z: com.z, y: com.y, r: 2.2, soSeta: true, topo: com.H + 1.4, cor: 0x58d3ff }]); yield; continue; } K.obj(txt, [{ ...p, r, cor }]); const y = p.y ?? alturaChao(p.x, p.z); if (dist(J.x - p.x, J.z - p.z) < r + (J.carro ? 1.2 : 0.3) && Math.abs(J.y - y) < 5 && (!para || Math.abs(J.carro?.v || 0) < 1.2)) return; yield; }
+function* chega(K, p, txt, { r = 2.4, com = null, para = false, cor, dy = 5 } = {}) {
+  const J = K.m.jogador; for (;;) { if (com && J.carro !== com) { K.obj(`Volte para ${artigo(com)}`, [{ x: com.x, z: com.z, y: com.y, r: 2.2, soSeta: true, topo: com.H + 1.4, cor: 0x58d3ff }]); yield; continue; } K.obj(txt, [{ ...p, r, cor }]); const y = p.y ?? alturaChao(p.x, p.z); if (dist(J.x - p.x, J.z - p.z) < r + (J.carro ? 1.2 : 0.3) && Math.abs(J.y - y) < dy && (!para || Math.abs(J.carro?.v || 0) < 1.2)) return; yield; }
 }
 const artigo = (c) => ({ moto: 'a moto', lancha: 'a lancha', ambulancia: 'a ambulância', van: 'a van', bicicleta: 'a bicicleta', caminhonete: 'a caminhonete' })[c.tipo] || 'o ' + c.e.nome.toLowerCase();
 function* entra(K, c, txt) { while (K.m.jogador.carro !== c) { K.obj(txt || `Entre n${artigo(c)}`, [{ x: c.x, z: c.z, y: c.y, soSeta: true, topo: c.H + 1.4, r: 2.2, cor: 0x58d3ff }]); yield; } }
@@ -41,6 +43,8 @@ export const MISSOES = [
     *roda(K) { const c = K.traz('trator', -214, 24, Math.PI / 2); yield* entra(K, c, 'Suba no trator'); const h = hortas[0], P = [[h.x0 - 3, h.z0 + 6], [h.x0 + 8, h.z0 + 6], [h.x0 + 22, h.z0 + 6], [h.x1 - 6, h.z0 + 9], [h.x1 - 6, h.z1 - 10], [h.x0 + 22, h.z1 - 7], [h.x0 + 8, h.z1 - 7]]; for (let i = 0; i < P.length; i++) { yield* chega(K, { x: P[i][0], z: P[i][1] }, `Plante a horta: ${i} de ${P.length}`, { r: 2.8, com: c, cor: 0x8cff5a }); K.som('pega'); for (let k = 0; k < 4; k++) K.objeto(k % 2 ? 72 : 70, P[i][0] + (k - 1.5) * 1.6, P[i][1] + 2.4, 0.7); } yield* chega(K, { x: lugares.fazenda.x + 6, z: lugares.fazenda.z - 1 }, 'Volte para o Raul', { r: 3, com: c }); } },
   { id: 'obra', n: 15, nome: 'Obra no mirante', cor: 0xffa52e, premio: 180, onde: () => ao(lugares.oficina, -3.4), diz: ['Vou reformar o mirante lá no alto do morro.', 'Preciso de três caixas de material: uma no mercado, uma no porto e uma na fazenda.', 'Leve tudo lá para cima com a caminhonete.'], fim: 'Material entregue. Vai ficar com a melhor vista da ilha!',
     *roda(K) { const e = encosta(lugares.oficina), c = K.traz('caminhonete', e.x, e.z, e.a), g = NOS[mirante]; yield* entra(K, c); const P = [naRua(lugares.mercado), { x: 214, z: 260 }, { x: lugares.fazenda.x + 4, z: lugares.fazenda.z - 3 }]; for (let i = 0; i < 3; i++) { const o = K.objeto(148, P[i].x + 0.01, P[i].z + 3.6, 1.7); yield* chega(K, P[i], `Pegue a caixa ${i + 1} de 3`, { r: 3, com: c, para: true }); K.carga(o, c, i); K.som('pega'); } yield* chega(K, { x: g.x + 6, z: g.z, y: g.h }, 'Suba o morro e entregue no mirante', { r: 3.6, com: c, para: true }); } },
+  { id: 'perola', n: 30, nome: 'Pérola do naufrágio', cor: 0x18b7c9, premio: 200, onde: () => ({ x: 227.6, z: 336, a: 1.2 }), diz: ['Você sabe mergulhar? O barco do meu avô afundou aqui perto, e ele voltou nadando.', 'A chave do baú caiu no Recife Coral. O baú ficou no porão, com uma pérola enorme.', 'Pule do píer e siga a seta. O fôlego dura um minuto, e as fontes de bolhas enchem de novo.'], fim: 'A pérola do vovô! Ele vai ficar tão feliz. O fundo do mar tem outros baús: esses são seus.',
+    *roda(K) { K.m.tela.aviso(K.m.toque ? 'Segure Mergulhar para descer e Subir para respirar.' : 'Segure X para mergulhar e Espaço para subir.'); const [cx, cz] = CHAVE, cy = terreno(cx, cz), k = K.objeto(MAR.chave, cx, cz, 1, cy + 0.2); yield* chega(K, { x: cx, z: cz, y: cy }, 'Mergulhe no recife e pegue a chave', { r: 1.8, dy: 2.6 }); K.leva(k); K.som('pega'); yield* chega(K, { x: 262.4, z: 424.8, y: terreno(262.4, 424.8) }, 'Nade até o navio afundado', { r: 2.6, dy: 4 }); yield* chega(K, { x: 262, z: 419.4, y: terreno(262, 419.4) }, 'Entre no porão e abra o baú', { r: 1.7, dy: 2.6 }); K.m.cena.remove(k.malha); k.leva = null; K.leva(K.objeto(MAR.perola, 262, 419, 1, terreno(262, 419))); K.som('estrela'); yield* chega(K, { x: 228.6, z: 340, y: 1.15 }, 'Leve a pérola de volta ao píer', { r: 2.2, dy: 1.2 }); } },
   { id: 'baleia', n: 21, nome: 'Atrás da baleia', cor: 0x3fa9ff, premio: 160, onde: () => ({ x: 223.4, z: 264, a: 0.2 }), diz: ['Eu estudo a baleia que mora perto da ilha.', 'Pegue a lancha no píer, passe pelas boias e tire uma foto dela para mim.'], fim: 'Que foto linda! Essa vai para o livro da escola.',
     *roda(K) { const c = K.traz('lancha', 233.6, 330, 0), P = [[284, 326], [342, 352], [392, 300]]; yield* entra(K, c, 'Entre na lancha, no píer'); for (let i = 0; i < 3; i++) yield* chega(K, { x: P[i][0], z: P[i][1], y: 0 }, `Passe pela boia ${i + 1} de 3`, { r: 8, com: c, cor: 0xffa52e }); for (;;) { const b = K.m.bichos.lista.find((q) => q.n === 209), J = K.m.jogador; K.obj('Chegue perto da baleia', [{ x: b.x, z: b.z, y: 0, r: 5, soSeta: true, topo: 5.5 }]); if (dist(J.x - b.x, J.z - b.z) < 15) break; yield; } K.foto(); yield* pausa(K, 0.8); yield* chega(K, { x: 247, z: 335, y: 0 }, 'Volte para o píer com a foto', { r: 7, com: c }); } },
   { id: 'helicoptero', n: 27, nome: 'Primeiro voo', cor: 0xffc23a, premio: 200, onde: () => ({ x: HELIPONTO.x - 9.5, z: HELIPONTO.z - 3, a: -1.4 }), diz: ['Bem-vindo ao aeroporto! Pronto para voar?', 'Suba devagar, passe pelos anéis e pouse de volta no H.'], fim: 'Pouso perfeito! Você nasceu para voar.',
@@ -64,7 +68,7 @@ export class Fixos {
 export class Missao {
   constructor(m, M) { this.m = m; this.M = M; this.texto = ''; this.alvos = []; this.tempo = null; this.objetos = []; this.pessoas = []; this.bichos = []; this.carros = []; this.dt = 0; this.g = M.roda(this); this.estado = 'anda'; }
   obj(t, a) { this.texto = t; this.alvos = a; } relogio(s) { this.tempo = s; } som(n) { this.m.som?.[n]?.(); } foto() { this.m.tela.foto(); this.som('foto'); } conta(n) { this.m.tela.conta(n); }
-  objeto(n, x, z, e = 1) { const o = this.m.solto(n, x, alturaChao(x, z), z, e); this.objetos.push(o); return o; }
+  objeto(n, x, z, e = 1, y = alturaChao(x, z)) { const o = this.m.solto(n, x, y, z, e); this.objetos.push(o); return o; }
   leva(o) { o.leva = this.m.jogador; } carga(o, c, i) { o.carga = c; o.i = i; }
   pessoa(n, x, z, a) { const q = { x, z }; empurrar(q, 0.35, alturaChao(x, z), alturaChao(x, z) + 1.6); const p = new Pessoa(this.m.cena, n, q.x, alturaChao(q.x, q.z), q.z, a); this.pessoas.push(p); this.m.gente.lista.filter((o) => o.p.n === n).forEach((o) => this.m.gente.tira(o)); return p; }
   some(p) { p.some(); this.pessoas.splice(this.pessoas.indexOf(p), 1); } bicho(b) { this.bichos.push(b); }

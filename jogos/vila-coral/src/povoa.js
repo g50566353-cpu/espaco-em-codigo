@@ -3,6 +3,7 @@ import { semente, limitar } from 'jogo/base.js';
 import { POSTE } from 'jogo/pecas.js';
 import { AUTO, LAR, QUARTEL, TOTEM, BASE, CERQUINHA, SETAS, MASTRO } from 'jogo/predios.js';
 import { PLANTAS, PAS } from 'jogo/rural.js';
+import { povoaMar } from 'jogo/recifes.js';
 import { U, SOLO, GUIA, LADO, MEIA, MEIO, UTIL, VAGA, XS, ZS, LAGO, PISTA, PONTE, PIERES, HELIPONTO, NOS, estaticos, solido, rua, dentro, naCidade, terreno, alturaChao, noLago, mirante, patio, bioma, BIOMAS, LAGOS, fundura, linhas, estacoes, arestaDe, ACOST, PASSEIO, SAIDAS, ESQUINAS, ILHOTAS } from 'jogo/mapa.js';
 
 const r = semente(2027), CHAO = SOLO + GUIA;
@@ -237,6 +238,9 @@ function estrelasPeloMapa() {
   const P = [[0, 114, 5.6], [-112, 86, 0], [112, 170, 0], [-56, 142, 0], [84, 58, 0], [-28, 226, 0], [228.5, 349, 0], [258, 349.5, 0], [-262, 2, 0], [-189, 65, 0], [-248, -40, 0], [LAGO.x, LAGO.z, 1.2], [-70, -56, 0], [-24, -258, 0], [96, -162, 0], [58, -112, 0], [-196, -232, 0], [-288, -84, 0], [-314, -10, 0], [136, -278, 0], [262, -146, 0], [235, -60, 0], [415, 30, 0], [566, 30, 0], [520, 84, 0], [566, 128, 0], [470, 90, 0], [-160, 300, 0], [60, 296, 0], [160, 290, 0], ...ILHOTAS.map(([x, z]) => [x + 5, z + 4, 0.9]), [-40, -306, 0], [312, 78, 0], [250, 130, 0], [30, -20, 0], [-250, 104, 0], [-340, 60, 0]];
   // As novas entram sempre no fim: o progresso salvo guarda a posição de cada estrela nesta lista.
   P.push([-372, -470, 3.5], [-612, -226, 0], [-622, -150, 0], [-112, -852, 0], [-60, -905, 0], [122, -770, 0], [-300, -740, 0], [326, -412, 0], [430, -384, 0], [398, -322, 0], [470, -470, 0], [-13, -528, 0], [60, -500, 0], [-134, -468, 0], [-40, -650, 0], [-436, -346, 0], [-560, -488, 0], [-592, -316, 0], [-590, 34, 0], [-600, 60, 0]);
-  for (const [x, z, y] of P) estrelas.push({ x, z, y: Math.max(alturaChao(x, z), 0) + 1.1 + y });
+  P.push([70, 496, 0], [54, 536, 0], [330, 580, 0], [356, 626, 0], [-270, 556, 0], [-292, 600, 0]);
+  // No fundo do mar a altura é contada do chão, não da superfície.
+  const F = []; for (const [x, z] of [[296, 400], [360, 432], [258, 476], [-32, 424], [-144, 476], [60, 657], [120, 712], [424, 696]]) F.push({ x, z, y: terreno(x, z) + 1.9 });
+  for (const [x, z, y] of P) estrelas.push({ x, z, y: Math.max(alturaChao(x, z), 0) + 1.1 + y }); estrelas.push(...F);
 }
-export function povoa(M) { quadras(M); avenida(M); mobiliario(M); praiaEPorto(M); fazenda(M); morroEAeroporto(M); ilhotas(M); mata(M); sinais(M); rede(M); biomas(M); estrelasPeloMapa(); }
+export function povoa(M) { quadras(M); avenida(M); mobiliario(M); praiaEPorto(M); fazenda(M); morroEAeroporto(M); ilhotas(M); mata(M); sinais(M); rede(M); biomas(M); povoaMar(M, poe, { lugares }); estrelasPeloMapa(); }

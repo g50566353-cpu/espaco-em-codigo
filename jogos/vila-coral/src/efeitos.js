@@ -10,6 +10,7 @@ const DES = {
   gota: (g) => { const r = g.createRadialGradient(28, 28, 2, 32, 32, 26); r.addColorStop(0, '#fff'); r.addColorStop(0.5, 'rgba(150,225,255,.9)'); r.addColorStop(1, 'rgba(120,205,250,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); },
   fogo: (g) => { const r = g.createRadialGradient(32, 38, 2, 32, 34, 28); r.addColorStop(0, '#fff3b0'); r.addColorStop(0.4, '#ffb02e'); r.addColorStop(0.75, 'rgba(255,90,30,.75)'); r.addColorStop(1, 'rgba(255,60,20,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); },
   susto: (g) => { g.fillStyle = '#ffd23c'; g.font = '900 60px system-ui,sans-serif'; g.textAlign = 'center'; g.fillText('!', 32, 54); }, nota: (g) => { g.fillStyle = '#7b5cff'; g.font = '900 56px system-ui,sans-serif'; g.textAlign = 'center'; g.fillText('♪', 32, 52); },
+  bolha: (g) => { g.strokeStyle = 'rgba(235,252,255,.95)'; g.lineWidth = 5; g.fillStyle = 'rgba(190,240,255,.28)'; g.beginPath(); g.arc(32, 32, 24, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.arc(23, 22, 6, 0, 7); g.fill(); },
   papel: (g) => { g.fillStyle = '#fff'; g.fillRect(18, 22, 28, 20); }, faisca: (g) => { const r = g.createRadialGradient(32, 32, 1, 32, 32, 26); r.addColorStop(0, '#fff'); r.addColorStop(0.3, 'rgba(255,255,255,.95)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); },
 };
 export class Efeitos {

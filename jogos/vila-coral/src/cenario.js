@@ -1,6 +1,6 @@
 // Tudo o que fica parado na tela: terreno, ruas, quadras, píer, ponte, mar, lago, céu e as cópias dos modelos com detalhe por distância.
 import * as THREE from 'three';
-import { geometria, modelo, MAT, U, noite, prepara } from 'jogo/modelos.js';
+import { caustica, geometria, modelo, MAT, U, noite, prepara } from 'jogo/modelos.js';
 import { suave, limitar, mistura, semente } from 'jogo/base.js';
 import * as mapa from 'jogo/mapa.js';
 import { postes, hortas, fios, letreiros, canteiros, caminhos, moinhos } from 'jogo/povoa.js';
@@ -21,7 +21,7 @@ bloco(x0, x1, z0, z1, y, fundo, cor, lado = cor, ladoX = lado, ladoZ = lado) { t
   geo() { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(this.u, 2)); g.setIndex(this.i); g.computeBoundingSphere(); return g; }
 }
 const C = (h) => new THREE.Color(h), LAMB = (op) => new THREE.MeshLambertMaterial({ vertexColors: true, ...op });
-const COR = { areia: C(0xf3dca2), molhada: C(0xd9bd83), grama: C(0x86c957), grama2: C(0x6fb84a), pasto: C(0xa5d264), rocha: C(0x8d95a5), neve: C(0xf4f7fb), terra: C(0xb98a57), savana: C(0xe0c873), mata: C(0x4f9d43), calcada: C(0xd8dde4), guia: C(0xb4bcc8), asfalto: C(0x4a5468), madeira: C(0xc98f4f), madeira2: C(0x9c6a35), fundo: C(0xd7c48f), roca: C(0x9a6a42), batida: C(0xd9b98a) };
+const COR = { areia: C(0xf3dca2), molhada: C(0xd9bd83), grama: C(0x86c957), grama2: C(0x6fb84a), pasto: C(0xa5d264), rocha: C(0x8d95a5), neve: C(0xf4f7fb), terra: C(0xb98a57), savana: C(0xe0c873), mata: C(0x4f9d43), calcada: C(0xd8dde4), guia: C(0xb4bcc8), asfalto: C(0x4a5468), madeira: C(0xc98f4f), madeira2: C(0x9c6a35), algas: C(0x6fae8e), fundo: C(0xd7c48f), roca: C(0x9a6a42), batida: C(0xd9b98a) };
 /** Cor do chão de cada bioma. */
 export const COR_BIOMA = { savana: C(0xe3c667), gelo: C(0xf1f7fd), pinheiros: C(0x5c9a48), selva: C(0x37963f), bambu: C(0x93cf56), deserto: C(0xdb8a50), pantano: C(0x74ad50) };
 const corDaqui = (x, z) => { const c = COR.grama2.clone(), b = mapa.bioma(x, z); return b ? c.lerp(COR_BIOMA[b.b.id], b.w) : c; };
@@ -34,10 +34,10 @@ function chao(cena) {
     c.copy(COR.grama).lerp(COR.grama2, limitar(0.5 + ruido(x, z) * 0.8, 0, 1)); if (z < -40 && x < 160) c.lerp(COR.mata, 0.35 * suave(-40, -120, z)); if (x < -150 && x > -330 && z > -75 && z < 246) c.lerp(COR.pasto, 0.6);
      const bio = mapa.bioma(x, z), frio = bio?.b.id === 'gelo' ? bio.w : 0; if (bio) c.lerp(COR_BIOMA[bio.b.id], bio.w * (0.9 + 0.1 * ruido(x * 1.4, z * 1.4))); if (hortas.some((q) => x > q.x0 - 2 && x < q.x1 + 2 && z > q.z0 - 2 && z < q.z1 + 2)) c.lerp(COR.terra, 0.75);
     if (y > 9) c.lerp(COR.rocha, suave(14, 23, y + ruido(x * 2, z * 2) * 3) * (1 - frio)); c.lerp(COR.rocha, suave(0.12, 0.26, incl) * (1 - frio * 0.55)); if (y > 26) c.lerp(COR.neve, suave(27, 31, y));
-    if (d < 50) c.lerp(COR.areia, 1 - suave(30, 46, d + ruido(x * 1.7, z * 1.7) * 5)); if (d < 6) c.lerp(COR.molhada, 1 - suave(-1, 5, d)); if (d < -4) c.lerp(COR.fundo, 1 - suave(-20, -4, d)); for (const q of mapa.LAGOS) { const lg = Math.hypot((x - q.x) / q.rx, (z - q.z) / q.rz); if (lg < 1.45) c.lerp(COR.areia, 1 - suave(1.15, 1.45, lg)); } if (frio && d > -6) c.lerp(COR.neve, frio * 0.85);
+    if (d < 50) c.lerp(COR.areia, 1 - suave(30, 46, d + ruido(x * 1.7, z * 1.7) * 5)); if (d < 6) c.lerp(COR.molhada, 1 - suave(-1, 5, d)); if (d < -4) c.lerp(COR.fundo, 1 - suave(-20, -4, d)); if (y < -2.5) { const q = limitar(0.5 + ruido(x * 1.3 + 40, z * 1.3) * 0.9, 0, 1); c.lerp(COR.algas, q * 0.42 * suave(-2.5, -5, y)); c.lerp(COR.rocha, suave(0.1, 0.24, incl) * 0.5); } for (const q of mapa.LAGOS) { const lg = Math.hypot((x - q.x) / q.rx, (z - q.z) / q.rz); if (lg < 1.45) c.lerp(COR.areia, 1 - suave(1.15, 1.45, lg)); } if (frio && d > -6) c.lerp(COR.neve, frio * 0.85);
     const b = 1 + (r() - 0.5) * 0.05; cor[k * 3] = c.r * b; cor[k * 3 + 1] = c.g * b; cor[k * 3 + 2] = c.b * b;
   }
-  const mat = LAMB(), P = 24; for (let bj = 0; bj < NZ - 1; bj += P) for (let bi = 0; bi < NX - 1; bi += P) {
+  const mat = LAMB(), P = 24; mat.onBeforeCompile = caustica; mat.customProgramCacheKey = () => 'chao-do-mar'; for (let bj = 0; bj < NZ - 1; bj += P) for (let bi = 0; bi < NX - 1; bi += P) {
     const w = Math.min(P, NX - 1 - bi) + 1, t = Math.min(P, NZ - 1 - bj) + 1, pos = new Float32Array(w * t * 3), nn = new Float32Array(w * t * 3), cc = new Float32Array(w * t * 3), idx = [];
     for (let j = 0; j < t; j++) for (let i = 0; i < w; i++) { const k = j * w + i, K = (bj + j) * NX + bi + i; pos.set([LIM.x0 + (bi + i) * PASSO, ALT[K], LIM.z0 + (bj + j) * PASSO], k * 3); nn.set(nor.subarray(K * 3, K * 3 + 3), k * 3); cc.set(cor.subarray(K * 3, K * 3 + 3), k * 3); if (i + 1 < w && j + 1 < t) idx.push(k, k + w, k + 1, k + 1, k + w, k + w + 1); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nn, 3)); g.setAttribute('color', new THREE.BufferAttribute(cc, 3)); g.setIndex(idx); g.computeBoundingSphere(); const m = new THREE.Mesh(g, mat); m.receiveShadow = true; cena.add(m); longe.push(m);
@@ -149,10 +149,10 @@ export class Ceu {
 }
 
 /** Cópias paradas: um InstancedMesh por modelo e nível, refeito quando a câmera anda. */
-const PERTO = { predio: [42, 120, 900], natureza: [20, 55, 330], rua: [22, 55, 210], objeto: [16, 40, 120], veiculo: [30, 80, 300] }, CURTO = { 69: 70, 70: 60, 71: 95, 72: 150, 73: 170, 172: 240, 164: 260, 165: 300, 63: 1200, 74: 1100, 67: 700, 50: 700, 51: 900, 79: 260, 300: 320, 302: 420, 303: 90, 307: 220, 310: 420, 311: 150, 312: 100, 313: 150, 314: 150, 317: 200, 318: 200, 319: 260, 322: 60, 324: 800, 325: 420, 340: 170, 341: 170, 342: 150, 343: 130, 344: 130, 345: 100, 346: 90, 347: 90, 350: 170, 366: 100, 348: 240, 349: 240, 351: 160, 356: 110, 361: 170, 363: 90, 364: 120, 333: 420, 336: 170, 335: 170, 337: 260 };
+const PERTO = { predio: [42, 120, 900], natureza: [20, 55, 330], rua: [22, 55, 210], objeto: [16, 40, 120], mar: [13, 32, 92], marco: [26, 60, 110], veiculo: [30, 80, 300] }, CURTO = { 69: 70, 70: 60, 71: 95, 72: 150, 73: 170, 172: 240, 164: 260, 165: 300, 63: 1200, 74: 1100, 67: 700, 50: 700, 51: 900, 79: 260, 300: 320, 302: 420, 303: 90, 307: 220, 310: 420, 311: 150, 312: 100, 313: 150, 314: 150, 317: 200, 318: 200, 319: 260, 322: 60, 324: 800, 325: 420, 340: 170, 341: 170, 342: 150, 343: 130, 344: 130, 345: 100, 346: 90, 347: 90, 350: 170, 366: 100, 348: 240, 349: 240, 351: 160, 356: 110, 361: 170, 363: 90, 364: 120, 333: 420, 336: 170, 335: 170, 337: 260 };
 export class Parados {
   constructor(cena, lista, qualidade = 1) {
-    this.q = qualidade; this.sombra = 80; this.fino = 1; this.tipos = []; const por = new Map(); for (const s of lista) (por.get(s.n) || por.set(s.n, []).get(s.n)).push(s); const M = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
+    this.q = qualidade; this.longe = 1e9; this.sombra = 80; this.fino = 1; this.tipos = []; const por = new Map(); for (const s of lista) (por.get(s.n) || por.set(s.n, []).get(s.n)).push(s); const M = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
     for (const [n, l] of por) { const m = modelo(n), d = n >= 340 && n < 351 || n === 366 ? [13, 36, 200] : PERTO[m.cls], t = { n, max: CURTO[n] || d[2], d, itens: l.map((s) => ({ x: s.x, y: s.y, z: s.z, a: s.a, e: s.e, q: new THREE.Quaternion().setFromAxisAngle(up, s.a), r: Math.max(...m.tam) * U * s.e * 0.6, k: 2 })), malhas: [0, 1, 2].map((k) => { const i = new THREE.InstancedMesh(geometria(n, k), MAT, l.length); i.count = 0; i.frustumCulled = false; i.castShadow = k < 2 || m.cls === 'predio'; i.receiveShadow = true; i.instanceMatrix.setUsage(THREE.DynamicDrawUsage); i.somb = 0; i.onBeforeShadow = () => { i.todos = i.count; i.count = i.somb; }; i.onAfterShadow = () => { i.count = i.todos; }; cena.add(i); return i; }) }; this.tipos.push(t); }
     this.uP = new THREE.Vector3(1e9, 0, 0); this.uD = new THREE.Vector3(); this.uF = new THREE.Vector3(); this.D = new THREE.Vector3(); this.M = M; this.qq = q; this.t = 9;
   }
@@ -161,7 +161,7 @@ export class Parados {
     const meio = Math.atan(Math.tan((cam.fov * Math.PI) / 360) * Math.max(1, cam.aspect)) + 0.2, cs = Math.cos(meio), sn = Math.sin(meio), D = this.D, v = new THREE.Vector3(), e = new THREE.Vector3(), M = this.M;
     // Na passada da sombra só entram as cópias perto da área sombreada; por isso elas vão primeiro na lista.
     const R = this.sombra, F = this.foco || P; for (const t of this.tipos) { const c = [0, 0, 0], mx = t.max * this.q, longe = [[], [], []]; for (const i of t.itens) {
-      const dx = i.x - P.x, dy = i.y - P.y, dz = i.z - P.z, d = Math.hypot(dx, dy, dz) - i.r * 0.5; if (d > mx) continue;
+      const dx = i.x - P.x, dy = i.y - P.y, dz = i.z - P.z, d = Math.hypot(dx, dy, dz) - i.r * 0.5; if (d > mx || d > this.longe) continue;
       if (d > 45) { const f = dx * D.x + dy * D.y + dz * D.z, l = Math.sqrt(Math.max(0, dx * dx + dy * dy + dz * dz - f * f)); if (l * cs - f * sn > i.r) continue; }
       // Só troca de nível depois de passar um pouco do limite: parado na divisa, o modelo não fica alternando.
       const a = t.d[0] * this.q * this.fino, b = t.d[1] * this.q; let k = i.k; if (k === 0 ? d > a * 1.12 : k === 1 ? d > b * 1.1 || d < a : d < b) k = d < a ? 0 : d < b ? 1 : 2; i.k = k;

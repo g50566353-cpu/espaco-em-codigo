@@ -168,7 +168,8 @@ const LARES = [
   // Floresta, praia, mar e cidade
   casa(182, 3, -160, -110, 20), casa(184, 1, -200, -150, 22), casa(205, 1, -170, -196, 18), casa(207, 3, -110, 296, 14), casa(203, 2, 150, 270, 12), casa(208, 6, 244, 330, 12, { agua: 1, fundo: -0.75 }), casa(208, 5, 268, 318, 16, { agua: 1, fundo: -0.9 }), casa(209, 1, 430, 260, 50, { agua: 1, fundo: -1.15, e: 1.5 }), casa(180, 2, 14, 130, 14), casa(181, 2, -16, 104, 13), casa(181, 1, 106, 146, 9), casa(192, 1, 290, 110, 10),
 ];
-const ESPECIE = { 180: 'Cachorro', 181: 'Gato', 182: 'Coelho', 183: 'Capivara', 184: 'Raposa', 185: 'Panda', 186: 'Leão', 187: 'Tigre', 188: 'Onça-pintada', 189: 'Urso', 190: 'Elefante', 191: 'Girafa', 192: 'Cavalo', 193: 'Vaca', 194: 'Porco', 195: 'Ovelha', 196: 'Zebra', 197: 'Coala', 198: 'Macaco', 199: 'Bicho-preguiça', 200: 'Galinha', 201: 'Pato', 202: 'Pinguim', 203: 'Arara', 204: 'Tucano', 205: 'Coruja', 206: 'Sapo', 207: 'Tartaruga', 208: 'Peixe-palhaço', 209: 'Baleia' };
+const ESPECIE = { 180: 'Cachorro', 181: 'Gato', 182: 'Coelho', 183: 'Capivara', 184: 'Raposa', 185: 'Panda', 186: 'Leão', 187: 'Tigre', 188: 'Onça-pintada', 189: 'Urso', 190: 'Elefante', 191: 'Girafa', 192: 'Cavalo', 193: 'Vaca', 194: 'Porco', 195: 'Ovelha', 196: 'Zebra', 197: 'Coala', 198: 'Macaco', 199: 'Bicho-preguiça', 200: 'Galinha', 201: 'Pato', 202: 'Pinguim', 203: 'Arara', 204: 'Tucano', 205: 'Coruja', 206: 'Sapo', 207: 'Tartaruga', 208: 'Peixe-palhaço', 209: 'Baleia', 410: 'Golfinho', 411: 'Tubarão-baleia', 412: 'Arraia', 413: 'Água-viva', 414: 'Polvo' };
+export const nomeBicho = (n) => ESPECIE[n];
 export const especies = Object.entries(ESPECIE).map(([n, nome]) => ({ n: +n, nome }));
 const VEL = { 190: 1.4, 191: 1.8, 197: 0.35, 199: 0.25, 207: 0.4, 206: 0.8, 200: 0.9, 202: 0.7, 209: 3.2, 208: 1.1, 201: 0.8 };
 export class Bicho {

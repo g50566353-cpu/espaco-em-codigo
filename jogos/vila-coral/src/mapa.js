@@ -15,7 +15,8 @@ export const LAGO = { x: -112, z: -72, rx: 40, rz: 27, y: 1.5 };
 /** Lagos: o da cachoeira, o bebedouro da savana e a lagoa da selva. */
 export const LAGOS = [LAGO, { x: 326, z: -432, rx: 21, rz: 15, y: 1.5 }, { x: -436, z: -366, rx: 22, rz: 15, y: 1.5 }];
 export const PISTA = { x: 566, z0: -72, z1: 132, meia: 9 };
-export const PIERES = [{ x0: 226, x1: 231, z0: 262.5, z1: 352, y: 1.15 }, { x0: 226, x1: 262, z0: 347, z1: 352, y: 1.15 }, { x0: 196, x1: 231, z0: 316, z1: 320.5, y: 1.15 }];
+export const PIERES = [{ x0: 226, x1: 231, z0: 262.5, z1: 352, y: 1.15 }, { x0: 226, x1: 262, z0: 347, z1: 352, y: 1.15 }, { x0: 196, x1: 231, z0: 316, z1: 320.5, y: 1.15 },
+  { x0: 68, x1: 71.6, z0: 458, z1: 491, y: 1.15 }, { x0: 328, x1: 331.6, z0: 538, z1: 573, y: 1.15 }, { x0: -272, x1: -268.4, z0: 512, z1: 547, y: 1.15 }];   // cais das três ilhas
 /** Pátios calçados fora da rua, no mesmo nível da calçada: concessionária, imobiliária e bombeiros. */
 export const PISOS = [{ x0: -46.5, x1: -9.5, z0: -15, z1: 22.9, y: SOLO + GUIA, cor: 0xc9d3de }, { x0: -88, x1: -80, z0: -2, z1: 22.9, y: SOLO + GUIA, cor: 0xe6d3b1 }, { x0: 64, x1: 104, z0: -17, z1: 22.9, y: SOLO + GUIA, cor: 0xbfc7d2 }];
 export const HELIPONTO = { x: 520, z: 84, r: 7 };
@@ -35,7 +36,10 @@ export const PLANOS = [
   { x0: -296, x1: -156, z0: 114, z1: 192, f: 16 }, { x0: -268, x1: -156, z0: 176, z1: 240, f: 16 },   // lavouras e haras
 ];
 /** Relevos do fundo do mar: recifes altos perto do porto e um canyon mais longe. [x, z, raio, altura]. */
-const FUNDOS = [[300, 392, 34, 5], [352, 440, 40, 6], [252, 470, 46, 8], [170, 420, 36, 5], [-40, 430, 44, 6], [-150, 470, 50, 8], [180, 640, 60, 10], [-90, 660, 70, 11], [480, 480, 56, 9], [-420, 460, 60, 8], [120, 700, 60, -7], [420, 700, 70, -6], [0, 590, 40, -5]];
+export const FUNDOS = [[300, 392, 34, 5], [352, 440, 40, 6], [252, 470, 46, 8], [170, 420, 36, 5], [-40, 430, 44, 6], [-150, 470, 50, 8], [180, 640, 60, 10], [-90, 660, 70, 11], [480, 480, 56, 9], [-420, 460, 60, 8], [120, 700, 60, -7], [420, 700, 70, -6], [0, 590, 40, -5]];
+
+/** Largos planos no fundo, para o naufrágio e a cidade submersa: [x, z, raio, altura]. */
+const LARGOS = [[262, 424, 26, -12.2], [60, 650, 46, -12.5]];
 
 /* ---------- biomas ---------- */
 /** Cada bioma é uma elipse com nome, cor de mapa e os bichos que moram lá. A mistura na borda é suave. */
@@ -79,6 +83,7 @@ const MORROS = [[-30, -206, 128, 30], [-108, -146, 50, 17], [96, -190, 78, 9], [
 function fundoDoMar(x, z, i) {
   let h = i > -85 ? i * 0.13 : -11.05 - 12 * suave(-85, -330, i); const f = suave(-50, -130, i); if (f) { h += f * (0.9 * Math.sin(x * 0.045 + Math.sin(z * 0.03)) * Math.sin(z * 0.05) + 0.5 * Math.sin(x * 0.11 + z * 0.07)); for (const [cx, cz, r, a] of FUNDOS) { const d = Math.hypot(x - cx, z - cz) / r; if (d < 1) h += a * f * (1 - d * d) ** 2; } }
   for (const [cx, cz, e] of ILHOTAS) { const d = Math.hypot(x - cx, z - cz), r = 3.4 * e; if (d < r * 6) h = Math.max(h, -0.35 - Math.max(0, d - r * 0.6) * 0.5); }
+  for (const [cx, cz, r, y] of LARGOS) { const d = Math.hypot(x - cx, z - cz) / r; if (d < 1) h = mistura(y, h, suave(0.6, 1, d)); }
   return Math.max(-27, h);
 }
 function base(x, z) {

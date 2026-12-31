@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Procurei e Achei Game</title>
 <link rel="icon" type="image/png" href="dados/icone.png">
-<meta name="claude:search" content="Procurei e Achei Game é um jogo 3D de mundo aberto numa ilha colorida, feito com os modelos 3D da Vila Coral. O mapa tem cidade, praia, porto, aeroporto e sete biomas com bichos. A pessoa anda, corre, nada, compra casas, móveis, roupas e comida nas lojas, adota um bicho, dirige carros, moto e ônibus, pilota lancha, helicóptero e avião, ajuda os moradores em 13 missões, junta estrelas e faz um álbum de 30 bichos. Sem violência, com teclado e mouse ou botões na tela.">
+<meta name="claude:search" content="Procurei e Achei Game é um jogo 3D de mundo aberto numa ilha colorida, feito com os modelos 3D da Vila Coral. O mapa tem cidade, praia, porto, aeroporto e sete biomas com bichos. A pessoa anda, corre, nada, mergulha, compra casas, móveis, roupas e comida nas lojas, adota um bicho, dirige carros, moto e ônibus, pilota lancha, moto aquática, submarino, helicóptero e avião, ajuda os moradores em 14 missões, abre baús num navio afundado, junta estrelas e faz um álbum de 35 bichos. Sem violência, com teclado e mouse ou botões na tela.">
 <link rel="stylesheet" href="estilo.css">
 <script type="importmap">{ "imports": { "three": "./lib/three.module.min.js", "fflate": "./lib/fflate.module.js", "jogo/": "./src/" } }</script>
 </head>
@@ -16,6 +16,7 @@
   <div id="canto"><canvas id="mini" width="300" height="300" aria-hidden="true"></canvas><div id="hora"></div></div>
   <div id="faixa"><div id="missao" class="cartao" hidden><b></b><span></span></div><div id="tempo" class="cartao" hidden></div></div>
   <div id="topo">
+    <div id="ar" class="ficha" hidden aria-label="Fôlego"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="13.5" r="7.5" fill="#8fe3ff" stroke="#1b86ad" stroke-width="1.6"/><circle cx="18.6" cy="6" r="3.4" fill="#8fe3ff" stroke="#1b86ad" stroke-width="1.4"/><circle cx="7.6" cy="11" r="1.8" fill="#fff"/></svg><span><i></i></span></div>
     <div id="energia" class="ficha" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 1.5L4 13.6h6.4L9 22.5l10.6-13h-6.8z" fill="#ff7a3c" stroke="#b8430f" stroke-width="1.4" stroke-linejoin="round"/></svg><b></b></div>
     <div id="moedas" class="ficha"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffc52e"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#d98a00" stroke-width="2"/></svg><b>0</b></div>
     <div id="estrelas" class="ficha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.5l-6.3 3.6 1.5-7.1L1.8 9.2 9 8.4z" fill="#ffc52e" stroke="#d98a00" stroke-width="1.4"/></svg><b>0</b></div>
@@ -31,7 +32,7 @@
 <div id="toque">
   <div id="pino"><i></i></div>
   <button data-b="buzina">Buzina</button><button data-b="agua">Água</button><button data-b="entra">Sair</button>
-  <button data-b="freio"><span class="pe">Pular</span><span class="carro">Freio</span></button><button data-b="nitro"><span class="pe">Correr</span><span class="carro">Turbo</span></button>
+  <button data-b="desce"><span class="seco">Mergulhar</span><span class="fundo">Descer</span></button><button data-b="freio"><span class="pe seco">Pular</span><span class="fundo">Subir</span><span class="carro">Freio</span></button><button data-b="nitro"><span class="pe">Correr</span><span class="carro">Turbo</span></button>
   <button data-b="acel"><span class="chao">Acelera</span><span class="ar">Subir</span></button><button data-b="re"><span class="chao">Ré</span><span class="ar">Descer</span></button>
 </div>
 
@@ -55,7 +56,7 @@
   <p id="resumo"></p>
   <button id="jogar" class="grande">Jogar</button>
   <button id="trocaAparelho" class="calmo">Trocar aparelho</button>
-  <dl class="so-teclado"><dt>W A S D</dt><dd>andar e dirigir</dd><dt>Mouse</dt><dd>olhar em volta</dd><dt>Shift</dt><dd>correr, turbo</dd><dt>Espaço</dt><dd>pular, frear, subir</dd><dt>E</dt><dd>falar, entrar, comprar</dd><dt>X</dt><dd>descer no ar</dd><dt>G</dt><dd>acenar</dd><dt>H</dt><dd>buzina</dd></dl>
+  <dl class="so-teclado"><dt>W A S D</dt><dd>andar e dirigir</dd><dt>Mouse</dt><dd>olhar em volta</dd><dt>Shift</dt><dd>correr, turbo</dd><dt>Espaço</dt><dd>pular, frear, subir</dd><dt>E</dt><dd>falar, entrar, comprar</dd><dt>X</dt><dd>descer, mergulhar</dd><dt>G</dt><dd>acenar</dd><dt>H</dt><dd>buzina</dd></dl>
   <p class="so-toque">Jogue com o aparelho deitado. Alavanca à esquerda para andar, arraste a tela para olhar, botões à direita.</p>
 </main>
 

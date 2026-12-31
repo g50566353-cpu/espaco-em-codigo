@@ -14,9 +14,11 @@ Jogo 3D de mundo aberto no navegador, feito com os modelos 3D da Vila Coral. Sem
 
 - Ilha de cerca de 1,5 km por 1,4 km: cidade com praça, praia e porto, fazenda, haras, serra com mirante, ponte e a ilha do aeroporto.
 - 7 biomas com bichos, plantas e marcos próprios: Savana, Terra Gelada, Mata dos Pinheiros, Selva, Bambuzal, Terra dos Coalas e Pantanal, mais o recife no mar. A Estrada dos Biomas passa por eles.
-- 13 missões, 60 estrelas escondidas e um álbum de 30 bichos.
+- 14 missões, 74 estrelas escondidas e um álbum de 35 bichos.
+- Mar para explorar: mergulho com um minuto de fôlego (X desce, Espaço sobe), submarino, naufrágio, cidade submersa, recifes, 12 baús, 3 ilhas com píer e 13 lugares para descobrir. Quem fica sem ar só sobe; ninguém se machuca.
+- Corpo de bombeiros com caminhão, mangueira e chamados pelo rádio. Moradores com rotina, que entram nas lojas, trabalham e levam a pessoa até um lugar.
 - 31 personagens: quem conversa com você entra na mochila, e aí dá para jogar com essa pessoa.
-- 19 tipos de veículos e montarias: carros, caminhões, ônibus, moto, bicicleta, trator, barcos, helicóptero, avião, cavalo e elefante.
+- 22 tipos de veículos e montarias: carros, caminhões, caminhão de bombeiros, ônibus, moto, bicicleta, trator, lancha, pesqueiro, veleiro, moto aquática, submarino, helicóptero, avião, cavalo e elefante.
 - Trânsito, moradores nas calçadas, dia e noite.
 - Calçada, linhas e postes de luz em todas as ruas e estradas, e 480 vagas de estacionamento na cidade.
 - 23 lojas para entrar, de 9 tipos: mercado, restaurante, roupas, móveis, eletrônicos, bichos, imobiliária, concessionária e haras. Os produtos ficam nas paredes e o meio da loja é livre para andar.
@@ -69,12 +71,19 @@ npm run montar
 |---|---|
 | `src/mapa.js`, `src/povoa.js` | relevo, lagos, biomas e o que existe em cada lugar |
 | `src/vias.js` | todas as ruas e estradas: traçado, curvas, linhas, guias e calçadas |
-| `src/pecas.js` | modelos feitos em código: plantas dos biomas, postes, placas e os detalhes dos barcos |
+| `src/pecas.js` | modelos feitos em código: plantas dos biomas, postes e placas |
+| `src/barcos.js` | os cinco barcos, com casco por seções |
+| `src/marinhos.js` | modelos do mar: corais, naufrágio, ruínas, baú, farol e bichos marinhos |
+| `src/recifes.js` | onde fica cada coisa do mar e das ilhas (baús e lugares são salvos pela posição e pelo id: só acrescente no fim) |
+| `src/mar.js` | o mergulho por dentro: neblina, luz, cardumes, fôlego, baús e descobertas |
+| `src/moradores.js` | portas, bancos, turmas de trabalho e falas dos moradores |
+| `src/bombeiros.js` | caminhão, fogo e chamados |
+| `src/rural.js` | plantações, haras, pomar e estufa |
 | `src/cenario.js` | chão, ruas, mar, céu e as cópias dos modelos |
 | `src/jogador.js`, `src/frota.js`, `src/camera.js` | jogador, veículos e câmera |
 | `src/vida.js`, `src/gente.js` | trânsito, moradores e bichos; quem dirigia desce quando o veículo é emprestado (`testes/emprestimo.cjs` confere) |
 | `src/comercio.js`, `src/interiores.js` | lojas, preços, casas à venda, placas e o lado de dentro |
-| `src/missoes.js` | as 13 missões |
+| `src/missoes.js` | as 14 missões |
 | `src/tela.js`, `src/som.js`, `src/entrada.js` | interface, som e comandos |
 | `ferramentas/converter.mjs` | transforma os GLB de `estudio/espaco/projetos/vila_coral_3d/Modelos` em `dados/modelos.bin` |
 
@@ -84,7 +93,7 @@ npm run montar
 bash testes/tudo.sh
 ```
 
-Precisa do Playwright com o Chromium. Um robô joga as 13 missões do começo ao fim (ele é levado direto até quem dá cada missão); outro compra tudo em todas as lojas; os demais procuram coisa dentro de coisa, superfície que pisca, botão em cima de botão, e conferem teclado, toque, salvar e continuar.
+Precisa do Playwright com o Chromium. Um robô joga as 14 missões do começo ao fim (ele é levado direto até quem dá cada missão); outro compra tudo em todas as lojas; os demais procuram coisa dentro de coisa, superfície que pisca, botão em cima de botão, e conferem teclado, toque, salvar e continuar.
 
 ## Publicado no GitHub Pages
 

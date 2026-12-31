@@ -27,13 +27,20 @@ export const lista = () => [...M.values()];
 
 /** Um só material para tudo: a cor vem do vértice, e o quarto número guarda a aspereza (vidro é liso). As janelas acendem à noite. */
 export const noite = { value: 0 };
+/** Desenho da luz do sol no fundo do mar: linhas claras que andam sobre tudo o que está abaixo da superfície. */
+export const MARE = { t: { value: 0 }, luz: { value: 0 } };
+export function caustica(s) {
+  s.uniforms.tMar = MARE.t; s.uniforms.luzMar = MARE.luz;
+  s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vMar; uniform float tMar;').replace('#include <project_vertex>', '#include <project_vertex>\n { vec4 qM = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\n qM = instanceMatrix * qM;\n#endif\n vMar = (modelMatrix * qM).xyz; }');
+  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vMar; uniform float tMar, luzMar;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n if (vMar.y < -0.2 && luzMar > 0.01) { vec2 q = vMar.xz * 0.8; float a = sin(q.x + tMar) + sin(q.y * 1.1 - tMar * 0.8 + sin(q.x * 0.7 + tMar * 0.5) * 1.5), b = sin(q.x * 0.8 - q.y * 0.6 - tMar * 0.9) + sin(q.y * 0.9 + q.x * 0.5 + tMar * 0.7); float k = pow(max(0.0, 1.0 - abs(a) * 0.6), 5.0) + pow(max(0.0, 1.0 - abs(b) * 0.6), 5.0); totalEmissiveRadiance += diffuseColor.rgb * k * luzMar * exp(vMar.y * 0.06); }');
+}
 export function prepara(mat, extra) {
   mat.onBeforeCompile = (s) => {
-    s.uniforms.noite = noite; extra?.(s);
+    s.uniforms.noite = noite;
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float noite; varying float vJanela;')
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(vColor.a, 0.12, 1.0);')
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vJanela * noite * vec3(1.0, 0.72, 0.36) * 1.15;\n if (vColor.a > 1.5) totalEmissiveRadiance += vColor.rgb * (0.35 + noite * 1.4);');
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float janela; varying float vJanela;').replace('#include <color_vertex>', '#include <color_vertex>\n vJanela = janela;');
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float janela; varying float vJanela;').replace('#include <color_vertex>', '#include <color_vertex>\n vJanela = janela;'); caustica(s); extra?.(s);
   };
   mat.customProgramCacheKey = () => 'vila' + (extra ? extra.name : ''); return mat;
 }

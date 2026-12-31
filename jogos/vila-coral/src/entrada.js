@@ -43,7 +43,7 @@ export class Entrada {
   le() {
     const b = this.bot, e = (a, c) => (a ? 1 : 0) - (c ? 1 : 0), ar = this.modo === 'ar', chao = this.modo === 'chao';
     const i = { x: limitar(e(this.tem('KeyD', 'ArrowRight'), this.tem('KeyA', 'ArrowLeft')) + this.pino.x, -1, 1), y: limitar(e(this.tem('KeyW', 'ArrowUp') || (chao && b.acel), this.tem('KeyS', 'ArrowDown') || (chao && b.re)) + this.pino.y * (chao && (b.acel || b.re) ? 0 : 1), -1, 1),
-      corre: this.tem('ShiftLeft', 'ShiftRight') || !!b.nitro, pula: this.foi('Space') || !!b.pulou, freioMao: this.tem('Space') || !!b.freio || (ar && !!b.acel), mergulha: this.tem('KeyX', 'ControlLeft') || (ar && !!b.re), entra: this.foi('KeyE', 'KeyF', 'Enter') || !!b.entrou, buzina: this.tem('KeyH') || !!b.buzina, acena: this.foi('KeyG') || !!b.aguou, ox: this.ox, oy: this.oy };
+      corre: this.tem('ShiftLeft', 'ShiftRight') || !!b.nitro, pula: this.foi('Space') || !!b.pulou, freioMao: this.tem('Space') || !!b.freio || (ar && !!b.acel), mergulha: this.tem('KeyX', 'ControlLeft') || !!b.desce || (ar && !!b.re), entra: this.foi('KeyE', 'KeyF', 'Enter') || !!b.entrou, buzina: this.tem('KeyH') || !!b.buzina, acena: this.foi('KeyG') || !!b.aguou, ox: this.ox, oy: this.oy };
     this.ox = this.oy = 0; this.apertou.clear(); b.pulou = b.entrou = b.aguou = false; return i;
   }
   /** Controles de toque: alavanca à esquerda, câmera arrastando, botões à direita. */
