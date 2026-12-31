@@ -1,0 +1,1479 @@
+{
+ "titulo": "De onde vem o Ano Novo",
+ "estilo": "vivo",
+ "poeira": false,
+ "fundo": -5,
+ "cauda": 0.03,
+ "legenda_blocos": 3,
+ "extra": "extra.js",
+ "objetos": {},
+ "planos": [
+  {
+   "de": "inicio",
+   "novo": "a folha de março é rasgada e o carimbo cai",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.02,
+      2.02,
+      0.1
+     ],
+     "az": -7,
+     "el": 3,
+     "dist": 5.3,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.02,
+      2.06,
+      0.1
+     ],
+     "az": 3,
+     "el": 3,
+     "dist": 5.7,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "calendario"
+  },
+  {
+   "de": "A1.2",
+   "novo": "os quatro meses com número no nome",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      3.42,
+      0
+     ],
+     "az": -14,
+     "el": 2,
+     "dist": 6.2,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      3.42,
+      0
+     ],
+     "az": -3,
+     "el": 0,
+     "dist": 5.3,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "meses"
+  },
+  {
+   "de": "B1",
+   "novo": "o portão da Babilônia",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.35,
+      -4.6
+     ],
+     "az": -12,
+     "el": 6,
+     "dist": 11.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.25,
+      -4.6
+     ],
+     "az": 0,
+     "el": 3,
+     "dist": 9.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "babilonia"
+  },
+  {
+   "de": "B1.2",
+   "novo": "a roda do ano para em março",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.12,
+      0
+     ],
+     "az": 12,
+     "el": 4,
+     "dist": 6.9,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.12,
+      0
+     ],
+     "az": 3,
+     "el": 2,
+     "dist": 6.0,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "roda"
+  },
+  {
+   "de": "B1.3",
+   "novo": "a primavera floresce",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.12,
+      0
+     ],
+     "az": 3,
+     "el": 2,
+     "dist": 6.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.85,
+      0.2
+     ],
+     "az": -5,
+     "el": 7,
+     "dist": 6.8,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "flores"
+  },
+  {
+   "de": "B1.4",
+   "novo": "Roma também",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.85,
+      -0.5
+     ],
+     "az": 12,
+     "el": 5,
+     "dist": 8.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.75,
+      -0.5
+     ],
+     "az": 4,
+     "el": 3,
+     "dist": 7.4,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "roma"
+  },
+  {
+   "de": "B2",
+   "novo": "setembro é o 7, outubro é o 8",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      3.42,
+      0
+     ],
+     "az": 12,
+     "el": 1,
+     "dist": 5.7,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      3.42,
+      0
+     ],
+     "az": 4,
+     "el": 0,
+     "dist": 5.3,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "meses"
+  },
+  {
+   "de": "B2.3",
+   "novo": "novembro é o 9, dezembro é o 10",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      3.42,
+      0
+     ],
+     "az": 4,
+     "el": 0,
+     "dist": 5.3,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      3.36,
+      0
+     ],
+     "az": -4,
+     "el": 0,
+     "dist": 5.1,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "meses"
+  },
+  {
+   "de": "C1",
+   "novo": "Júlio César",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.84,
+      0
+     ],
+     "az": -10,
+     "el": 3,
+     "dist": 6.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.86,
+      0
+     ],
+     "az": 0,
+     "el": 2,
+     "dist": 5.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "cesar"
+  },
+  {
+   "de": "C1.2",
+   "novo": "a roda gira de março para janeiro",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      2.12,
+      0
+     ],
+     "az": 10,
+     "el": 3,
+     "dist": 6.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.12,
+      0
+     ],
+     "az": 3,
+     "el": 2,
+     "dist": 6.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "roda"
+  },
+  {
+   "de": "C2",
+   "novo": "Jano, o deus de duas caras",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.15,
+      2.2,
+      0
+     ],
+     "az": -10,
+     "el": 4,
+     "dist": 6.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.08,
+      2.3,
+      0
+     ],
+     "az": 3,
+     "el": 2,
+     "dist": 5.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "jano"
+  },
+  {
+   "de": "C2.3",
+   "novo": "uma cara olha para 2026",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.08,
+      2.3,
+      0
+     ],
+     "az": 3,
+     "el": 2,
+     "dist": 5.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.52,
+      2.32,
+      0
+     ],
+     "az": -4,
+     "el": 1,
+     "dist": 5.7,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "jano"
+  },
+  {
+   "de": "C2.4",
+   "novo": "a outra olha para 2027",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.52,
+      2.32,
+      0
+     ],
+     "az": -4,
+     "el": 1,
+     "dist": 5.7,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.52,
+      2.32,
+      0
+     ],
+     "az": 4,
+     "el": 1,
+     "dist": 5.7,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "jano"
+  },
+  {
+   "de": "D1",
+   "novo": "o globo: a virada não é junta",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.15,
+      2.25,
+      0
+     ],
+     "az": -8,
+     "el": 4,
+     "dist": 6.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.1,
+      2.3,
+      0
+     ],
+     "az": 0,
+     "el": 2,
+     "dist": 6.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "globo"
+  },
+  {
+   "de": "D1.3",
+   "novo": "Kiribati entra primeiro",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.1,
+      2.3,
+      0
+     ],
+     "az": 0,
+     "el": 2,
+     "dist": 6.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.05,
+      2.5,
+      0
+     ],
+     "az": 0,
+     "el": 2,
+     "dist": 5.5,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "kiribati"
+  },
+  {
+   "de": "D1.5",
+   "novo": "o vizinho entra 25 horas depois",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.05,
+      2.5,
+      0
+     ],
+     "az": 0,
+     "el": 2,
+     "dist": 5.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.04,
+      2.32,
+      0
+     ],
+     "az": 0,
+     "el": 1,
+     "dist": 5.9,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "samoa"
+  },
+  {
+   "de": "E1",
+   "novo": "a roupa vira branca",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.95,
+      0
+     ],
+     "az": -10,
+     "el": 4,
+     "dist": 5.3,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.84,
+      0
+     ],
+     "az": 0,
+     "el": 3,
+     "dist": 4.7,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "branco"
+  },
+  {
+   "de": "E1.2",
+   "novo": "a turma de branco e a bandeira",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.1,
+      1.38,
+      0
+     ],
+     "az": 9,
+     "el": 4,
+     "dist": 7.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.1,
+      1.24,
+      0
+     ],
+     "az": 3,
+     "el": 3,
+     "dist": 7.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "branco"
+  },
+  {
+   "de": "E1.3",
+   "novo": "as praias do Rio",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.4,
+      1.7,
+      0
+     ],
+     "az": 4,
+     "el": 5,
+     "dist": 9.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.4,
+      2.05,
+      0
+     ],
+     "az": -2,
+     "el": 4,
+     "dist": 11.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "praia"
+  },
+  {
+   "de": "E1.4",
+   "novo": "anos 70",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.02,
+      1.15,
+      0
+     ],
+     "az": 12,
+     "el": 4,
+     "dist": 6.3,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.02,
+      1.05,
+      0
+     ],
+     "az": 4,
+     "el": 3,
+     "dist": 5.7,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "praia"
+  },
+  {
+   "de": "E1.5",
+   "novo": "o barquinho de flores da umbanda e do candomblé",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.55,
+      -4.4
+     ],
+     "az": -10,
+     "el": 8,
+     "dist": 5.7,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.5,
+      -4.4
+     ],
+     "az": 0,
+     "el": 7,
+     "dist": 5.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "barquinho"
+  },
+  {
+   "de": "E1.6",
+   "novo": "paz e renovação",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      0.05,
+      -4.4
+     ],
+     "az": 8,
+     "el": 12,
+     "dist": 3.9,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      0.12,
+      -5.2
+     ],
+     "az": 3,
+     "el": 11,
+     "dist": 4.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "barquinho"
+  },
+  {
+   "de": "F1",
+   "novo": "os fogos da meia-noite",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      3.0,
+      0
+     ],
+     "az": 5,
+     "el": 1,
+     "dist": 8.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      3.4,
+      0
+     ],
+     "az": 0,
+     "el": 1,
+     "dist": 9.6,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "F1.2",
+   "novo": "a fogueira na China antiga",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.9,
+      0
+     ],
+     "az": -9,
+     "el": 7,
+     "dist": 9.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.65,
+      0
+     ],
+     "az": 2,
+     "el": 5,
+     "dist": 7.3,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "fogueira"
+  },
+  {
+   "de": "F1.3",
+   "novo": "o bambu estoura",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.3,
+      0
+     ],
+     "az": 5,
+     "el": 6,
+     "dist": 7.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.35,
+      0
+     ],
+     "az": -2,
+     "el": 5,
+     "dist": 6.5,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "bambu"
+  },
+  {
+   "de": "F1.4",
+   "novo": "as sombras fogem",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.35,
+      0
+     ],
+     "az": -2,
+     "el": 5,
+     "dist": 6.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.8,
+      0
+     ],
+     "az": 3,
+     "el": 3,
+     "dist": 7.2,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "sombra"
+  },
+  {
+   "de": "Q1",
+   "novo": "de branco na festa",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.78,
+      1.12,
+      0
+     ],
+     "az": -5,
+     "el": 2,
+     "dist": 5.9,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      -0.72,
+      0.95,
+      0
+     ],
+     "az": 2,
+     "el": 2,
+     "dist": 5.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "Q1.3",
+   "novo": "de pijama no sofá",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.72,
+      0.95,
+      0
+     ],
+     "az": 2,
+     "el": 2,
+     "dist": 5.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      1.3,
+      0.9,
+      0
+     ],
+     "az": -4,
+     "el": 4,
+     "dist": 4.9,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "pijama"
+  },
+  {
+   "de": "Q1:sofa",
+   "novo": "os dois: comenta aí",
+   "longo": true,
+   "continuo": true,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      1.3,
+      0.9,
+      0
+     ],
+     "az": -4,
+     "el": 4,
+     "dist": 4.9,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.42,
+      1.45,
+      0
+     ],
+     "az": 0,
+     "el": 2,
+     "dist": 7.9,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "mascote"
+  }
+ ],
+ "eventos": [
+  {
+   "tipo": "som",
+   "em": "inicio+0.03",
+   "nota": "trinco",
+   "volume": 1.52
+  },
+  {
+   "tipo": "som",
+   "em": "inicio+0.5",
+   "nota": "trinco",
+   "volume": 1.33
+  },
+  {
+   "tipo": "som",
+   "em": "inicio+1.13",
+   "nota": "carimbo",
+   "volume": 1.35
+  },
+  {
+   "tipo": "som",
+   "em": "A1.2",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "A1:escondida",
+   "nota": "plim",
+   "volume": 0.45
+  },
+  {
+   "tipo": "som",
+   "em": "B1",
+   "nota": "grave",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "B1:marco",
+   "nota": "trava",
+   "volume": 1.36
+  },
+  {
+   "tipo": "som",
+   "em": "B1:primavera",
+   "nota": "plim",
+   "volume": 0.4
+  },
+  {
+   "tipo": "som",
+   "em": "B1:roma",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "B2:setembro+0.96",
+   "nota": "tique",
+   "volume": 0.9
+  },
+  {
+   "tipo": "som",
+   "em": "B2:oito",
+   "nota": "tique",
+   "volume": 0.9
+  },
+  {
+   "tipo": "som",
+   "em": "B2:novembro+0.66",
+   "nota": "tique",
+   "volume": 0.9
+  },
+  {
+   "tipo": "som",
+   "em": "B2:dezembro+0.66",
+   "nota": "trava",
+   "volume": 1.36
+  },
+  {
+   "tipo": "som",
+   "em": "C1:quarenta",
+   "nota": "tique",
+   "volume": 0.7
+  },
+  {
+   "tipo": "som",
+   "em": "C1:mudou",
+   "nota": "trinco",
+   "volume": 1.14
+  },
+  {
+   "tipo": "som",
+   "em": "C1:janeiro",
+   "nota": "trava",
+   "volume": 1.53
+  },
+  {
+   "tipo": "som",
+   "em": "C2:jano",
+   "nota": "grave",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "C2:passou",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "C2:chegar",
+   "nota": "carimbo",
+   "volume": 1.28
+  },
+  {
+   "tipo": "som",
+   "em": "D1:nao",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "D1:fusos",
+   "nota": "plim",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "D1:kiribati",
+   "nota": "tique",
+   "volume": 0.7
+  },
+  {
+   "tipo": "som",
+   "em": "D1:ano",
+   "nota": "plim",
+   "volume": 0.45
+  },
+  {
+   "tipo": "som",
+   "em": "D1:dia",
+   "nota": "trava",
+   "volume": 1.19
+  },
+  {
+   "tipo": "som",
+   "em": "D1:ultimos",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "E1:branco",
+   "nota": "plim",
+   "volume": 0.5
+  },
+  {
+   "tipo": "som",
+   "em": "E1:brasil",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "E1:rio",
+   "nota": "plim",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "E1:setenta",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "E1:umbanda",
+   "nota": "plim",
+   "volume": 0.3
+  },
+  {
+   "tipo": "som",
+   "em": "E1:paz",
+   "nota": "plim",
+   "volume": 0.4
+  },
+  {
+   "tipo": "som",
+   "em": "F1:barulho",
+   "nota": "impacto",
+   "volume": 0.4
+  },
+  {
+   "tipo": "som",
+   "em": "F1:china",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "F1:bambu+0.05",
+   "nota": "impacto",
+   "volume": 0.7
+  },
+  {
+   "tipo": "som",
+   "em": "F1:bambu+0.05",
+   "nota": "carimbo",
+   "volume": 0.68
+  },
+  {
+   "tipo": "som",
+   "em": "F1:fogo+0.02",
+   "nota": "impacto",
+   "volume": 0.7
+  },
+  {
+   "tipo": "som",
+   "em": "F1:fogo+0.02",
+   "nota": "carimbo",
+   "volume": 0.68
+  },
+  {
+   "tipo": "som",
+   "em": "F1:espantar",
+   "nota": "trinco",
+   "volume": 1.14
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:branco",
+   "nota": "plim",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:pijama",
+   "nota": "tique",
+   "volume": 0.7
+  },
+  {
+   "tipo": "som",
+   "em": "Q1:comenta",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "tremor",
+   "nome": "calendario",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "meses",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "babilonia",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "roda",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "flores",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "roma",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "setembro",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "outubro",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "novembro",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "dezembro",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "cesar",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "jano",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "passou",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "chegar",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "globo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "kiribati",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "samoa",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "branco",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "praia",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "barquinho",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "bambu",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "fogueira",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "sombra",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "mascote",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "pijama",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  }
+ ]
+}

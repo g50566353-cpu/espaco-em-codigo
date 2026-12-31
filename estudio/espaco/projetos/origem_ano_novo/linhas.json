@@ -1,0 +1,1551 @@
+{
+ "titulo": "De onde vem o Ano Novo",
+ "total": 49.024,
+ "linhas": [
+  {
+   "id": "A1",
+   "texto": "O Ano Novo não começava em janeiro, e a prova ainda tá escondida no nome dos meses.",
+   "t0": 0,
+   "t1": 4.65,
+   "dur": 4.65,
+   "pausa": 0,
+   "arquivo": "voz_final/A1.wav",
+   "pedacos": [
+    {
+     "texto": "O Ano Novo não começava em janeiro,",
+     "bruto": "O Ano Novo *não* começava em *janeiro*,",
+     "ouro": [
+      "não",
+      "janeiro"
+     ],
+     "ver": [
+      "calendario"
+     ],
+     "t0": 0.06,
+     "t1": 1.84,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 0.06,
+       "t1": 0.1
+      },
+      {
+       "t": "Ano",
+       "t0": 0.14,
+       "t1": 0.28
+      },
+      {
+       "t": "Novo",
+       "t0": 0.34,
+       "t1": 0.64
+      },
+      {
+       "t": "não",
+       "t0": 0.78,
+       "t1": 0.92
+      },
+      {
+       "t": "começava",
+       "t0": 0.96,
+       "t1": 1.34
+      },
+      {
+       "t": "em",
+       "t0": 1.38,
+       "t1": 1.44
+      },
+      {
+       "t": "janeiro,",
+       "t0": 1.48,
+       "t1": 1.84
+      }
+     ]
+    },
+    {
+     "texto": "e a prova ainda tá escondida",
+     "bruto": "e a *prova* ainda tá escondida",
+     "ouro": [
+      "prova"
+     ],
+     "ver": [
+      "meses"
+     ],
+     "t0": 1.94,
+     "t1": 3.58,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 1.94,
+       "t1": 1.98
+      },
+      {
+       "t": "a",
+       "t0": 2.02,
+       "t1": 2.04
+      },
+      {
+       "t": "prova",
+       "t0": 2.14,
+       "t1": 2.46
+      },
+      {
+       "t": "ainda",
+       "t0": 2.62,
+       "t1": 2.92
+      },
+      {
+       "t": "tá",
+       "t0": 2.98,
+       "t1": 3.04
+      },
+      {
+       "t": "escondida",
+       "t0": 3.08,
+       "t1": 3.58
+      }
+     ]
+    },
+    {
+     "texto": "no nome dos meses.",
+     "bruto": "no nome dos *meses*.",
+     "ouro": [
+      "meses"
+     ],
+     "ver": [
+      "meses"
+     ],
+     "t0": 3.62,
+     "t1": 4.62,
+     "palavras": [
+      {
+       "t": "no",
+       "t0": 3.62,
+       "t1": 3.72
+      },
+      {
+       "t": "nome",
+       "t0": 3.76,
+       "t1": 3.96
+      },
+      {
+       "t": "dos",
+       "t0": 3.98,
+       "t1": 4.12
+      },
+      {
+       "t": "meses.",
+       "t0": 4.2,
+       "t1": 4.62
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "texto": "Há quatro mil anos, na Babilônia, o ano começava em março, junto com a primavera. Em Roma também!",
+   "t0": 4.65,
+   "t1": 9.45,
+   "dur": 4.8,
+   "pausa": 0,
+   "arquivo": "voz_final/B1.wav",
+   "pedacos": [
+    {
+     "texto": "Há quatro mil anos, na Babilônia,",
+     "bruto": "Há quatro *mil* anos, na *Babilônia*,",
+     "ouro": [
+      "mil",
+      "Babilônia"
+     ],
+     "ver": [
+      "babilonia"
+     ],
+     "t0": 4.68,
+     "t1": 6.32,
+     "palavras": [
+      {
+       "t": "Há",
+       "t0": 4.68,
+       "t1": 4.76
+      },
+      {
+       "t": "quatro",
+       "t0": 4.8,
+       "t1": 5.093
+      },
+      {
+       "t": "mil",
+       "t0": 5.093,
+       "t1": 5.26
+      },
+      {
+       "t": "anos,",
+       "t0": 5.34,
+       "t1": 5.62
+      },
+      {
+       "t": "na",
+       "t0": 5.72,
+       "t1": 5.78
+      },
+      {
+       "t": "Babilônia,",
+       "t0": 5.82,
+       "t1": 6.32
+      }
+     ]
+    },
+    {
+     "texto": "o ano começava em março,",
+     "bruto": "o ano começava em *março*,",
+     "ouro": [
+      "março"
+     ],
+     "ver": [
+      "roda"
+     ],
+     "t0": 6.42,
+     "t1": 7.64,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 6.42,
+       "t1": 6.46
+      },
+      {
+       "t": "ano",
+       "t0": 6.5,
+       "t1": 6.62
+      },
+      {
+       "t": "começava",
+       "t0": 6.66,
+       "t1": 7.04
+      },
+      {
+       "t": "em",
+       "t0": 7.08,
+       "t1": 7.18
+      },
+      {
+       "t": "março,",
+       "t0": 7.24,
+       "t1": 7.64
+      }
+     ]
+    },
+    {
+     "texto": "junto com a primavera.",
+     "bruto": "junto com a *primavera*.",
+     "ouro": [
+      "primavera"
+     ],
+     "ver": [
+      "flores"
+     ],
+     "t0": 7.86,
+     "t1": 8.66,
+     "palavras": [
+      {
+       "t": "junto",
+       "t0": 7.86,
+       "t1": 8.039
+      },
+      {
+       "t": "com",
+       "t0": 8.08,
+       "t1": 8.119
+      },
+      {
+       "t": "a",
+       "t0": 8.14,
+       "t1": 8.18
+      },
+      {
+       "t": "primavera.",
+       "t0": 8.2,
+       "t1": 8.66
+      }
+     ]
+    },
+    {
+     "texto": "Em Roma também!",
+     "bruto": "Em *Roma* também!",
+     "ouro": [
+      "Roma"
+     ],
+     "ver": [
+      "roma"
+     ],
+     "t0": 8.74,
+     "t1": 9.4,
+     "palavras": [
+      {
+       "t": "Em",
+       "t0": 8.74,
+       "t1": 8.84
+      },
+      {
+       "t": "Roma",
+       "t0": 8.88,
+       "t1": 9.06
+      },
+      {
+       "t": "também!",
+       "t0": 9.12,
+       "t1": 9.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "texto": "Por isso setembro era o mês sete, outubro o oito, novembro o nove e dezembro o dez!",
+   "t0": 9.45,
+   "t1": 14.59,
+   "dur": 5.14,
+   "pausa": 0,
+   "arquivo": "voz_final/B2.wav",
+   "pedacos": [
+    {
+     "texto": "Por isso setembro era o mês sete,",
+     "bruto": "Por isso *setembro* era o mês *sete*,",
+     "ouro": [
+      "setembro",
+      "sete"
+     ],
+     "ver": [
+      "setembro"
+     ],
+     "t0": 9.48,
+     "t1": 11.14,
+     "palavras": [
+      {
+       "t": "Por",
+       "t0": 9.48,
+       "t1": 9.58
+      },
+      {
+       "t": "isso",
+       "t0": 9.64,
+       "t1": 9.8
+      },
+      {
+       "t": "setembro",
+       "t0": 9.92,
+       "t1": 10.36
+      },
+      {
+       "t": "era",
+       "t0": 10.46,
+       "t1": 10.54
+      },
+      {
+       "t": "o",
+       "t0": 10.56,
+       "t1": 10.58
+      },
+      {
+       "t": "mês",
+       "t0": 10.62,
+       "t1": 10.8
+      },
+      {
+       "t": "sete,",
+       "t0": 10.88,
+       "t1": 11.14
+      }
+     ]
+    },
+    {
+     "texto": "outubro o oito,",
+     "bruto": "*outubro* o *oito*,",
+     "ouro": [
+      "outubro",
+      "oito"
+     ],
+     "ver": [
+      "outubro"
+     ],
+     "t0": 11.3,
+     "t1": 12.22,
+     "palavras": [
+      {
+       "t": "outubro",
+       "t0": 11.3,
+       "t1": 11.72
+      },
+      {
+       "t": "o",
+       "t0": 11.86,
+       "t1": 11.9
+      },
+      {
+       "t": "oito,",
+       "t0": 11.98,
+       "t1": 12.22
+      }
+     ]
+    },
+    {
+     "texto": "novembro o nove",
+     "bruto": "*novembro* o *nove*",
+     "ouro": [
+      "novembro",
+      "nove"
+     ],
+     "ver": [
+      "novembro"
+     ],
+     "t0": 12.34,
+     "t1": 13.3,
+     "palavras": [
+      {
+       "t": "novembro",
+       "t0": 12.34,
+       "t1": 12.78
+      },
+      {
+       "t": "o",
+       "t0": 12.9,
+       "t1": 12.94
+      },
+      {
+       "t": "nove",
+       "t0": 13,
+       "t1": 13.3
+      }
+     ]
+    },
+    {
+     "texto": "e dezembro o dez!",
+     "bruto": "e *dezembro* o *dez*!",
+     "ouro": [
+      "dezembro",
+      "dez"
+     ],
+     "ver": [
+      "dezembro"
+     ],
+     "t0": 13.38,
+     "t1": 14.46,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 13.38,
+       "t1": 13.42
+      },
+      {
+       "t": "dezembro",
+       "t0": 13.48,
+       "t1": 13.9
+      },
+      {
+       "t": "o",
+       "t0": 14.04,
+       "t1": 14.08
+      },
+      {
+       "t": "dez!",
+       "t0": 14.14,
+       "t1": 14.46
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "texto": "Aí, em quarenta e seis antes de Cristo, Júlio César mudou o início pra primeiro de janeiro,",
+   "t0": 14.59,
+   "t1": 19.39,
+   "dur": 4.8,
+   "pausa": 0,
+   "arquivo": "voz_final/C1.wav",
+   "pedacos": [
+    {
+     "texto": "Aí, em quarenta e seis antes de Cristo,",
+     "bruto": "Aí, em quarenta e seis antes de *Cristo*,",
+     "ouro": [
+      "Cristo"
+     ],
+     "ver": [
+      "cesar"
+     ],
+     "t0": 14.62,
+     "t1": 16.62,
+     "palavras": [
+      {
+       "t": "Aí,",
+       "t0": 14.62,
+       "t1": 14.8
+      },
+      {
+       "t": "em",
+       "t0": 14.9,
+       "t1": 14.98
+      },
+      {
+       "t": "quarenta",
+       "t0": 15,
+       "t1": 15.428
+      },
+      {
+       "t": "e",
+       "t0": 15.428,
+       "t1": 15.523
+      },
+      {
+       "t": "seis",
+       "t0": 15.523,
+       "t1": 15.76
+      },
+      {
+       "t": "antes",
+       "t0": 15.88,
+       "t1": 16.14
+      },
+      {
+       "t": "de",
+       "t0": 16.16,
+       "t1": 16.219
+      },
+      {
+       "t": "Cristo,",
+       "t0": 16.28,
+       "t1": 16.62
+      }
+     ]
+    },
+    {
+     "texto": "Júlio César mudou o início",
+     "bruto": "Júlio *César* mudou o início",
+     "ouro": [
+      "César"
+     ],
+     "ver": [
+      "roda"
+     ],
+     "t0": 16.78,
+     "t1": 18.26,
+     "palavras": [
+      {
+       "t": "Júlio",
+       "t0": 16.78,
+       "t1": 16.96
+      },
+      {
+       "t": "César",
+       "t0": 17.08,
+       "t1": 17.38
+      },
+      {
+       "t": "mudou",
+       "t0": 17.46,
+       "t1": 17.76
+      },
+      {
+       "t": "o",
+       "t0": 17.8,
+       "t1": 17.84
+      },
+      {
+       "t": "início",
+       "t0": 17.88,
+       "t1": 18.26
+      }
+     ]
+    },
+    {
+     "texto": "pra primeiro de janeiro,",
+     "bruto": "pra primeiro de *janeiro*,",
+     "ouro": [
+      "janeiro"
+     ],
+     "ver": [
+      "roda"
+     ],
+     "t0": 18.28,
+     "t1": 19.34,
+     "palavras": [
+      {
+       "t": "pra",
+       "t0": 18.28,
+       "t1": 18.42
+      },
+      {
+       "t": "primeiro",
+       "t0": 18.46,
+       "t1": 18.84
+      },
+      {
+       "t": "de",
+       "t0": 18.9,
+       "t1": 18.96
+      },
+      {
+       "t": "janeiro,",
+       "t0": 19.02,
+       "t1": 19.34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "texto": "em homenagem a Jano, o deus romano de duas caras: uma olha pro ano que passou, a outra, pro que vai chegar.",
+   "t0": 19.39,
+   "t1": 24.67,
+   "dur": 5.28,
+   "pausa": 0,
+   "arquivo": "voz_final/C2.wav",
+   "pedacos": [
+    {
+     "texto": "em homenagem a Jano,",
+     "bruto": "em homenagem a *Jano*,",
+     "ouro": [
+      "Jano"
+     ],
+     "ver": [
+      "jano"
+     ],
+     "t0": 19.42,
+     "t1": 20.4,
+     "palavras": [
+      {
+       "t": "em",
+       "t0": 19.42,
+       "t1": 19.48
+      },
+      {
+       "t": "homenagem",
+       "t0": 19.5,
+       "t1": 19.92
+      },
+      {
+       "t": "a",
+       "t0": 19.98,
+       "t1": 20.02
+      },
+      {
+       "t": "Jano,",
+       "t0": 20.14,
+       "t1": 20.4
+      }
+     ]
+    },
+    {
+     "texto": "o deus romano de duas caras:",
+     "bruto": "o deus romano de *duas* caras:",
+     "ouro": [
+      "duas"
+     ],
+     "ver": [
+      "jano"
+     ],
+     "t0": 20.5,
+     "t1": 22.04,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 20.5,
+       "t1": 20.54
+      },
+      {
+       "t": "deus",
+       "t0": 20.6,
+       "t1": 20.8
+      },
+      {
+       "t": "romano",
+       "t0": 20.84,
+       "t1": 21.16
+      },
+      {
+       "t": "de",
+       "t0": 21.22,
+       "t1": 21.28
+      },
+      {
+       "t": "duas",
+       "t0": 21.4,
+       "t1": 21.62
+      },
+      {
+       "t": "caras:",
+       "t0": 21.7,
+       "t1": 22.04
+      }
+     ]
+    },
+    {
+     "texto": "uma olha pro ano que passou,",
+     "bruto": "uma olha pro ano que *passou*,",
+     "ouro": [
+      "passou"
+     ],
+     "ver": [
+      "passou"
+     ],
+     "t0": 22.2,
+     "t1": 23.42,
+     "palavras": [
+      {
+       "t": "uma",
+       "t0": 22.2,
+       "t1": 22.46
+      },
+      {
+       "t": "olha",
+       "t0": 22.54,
+       "t1": 22.68
+      },
+      {
+       "t": "pro",
+       "t0": 22.7,
+       "t1": 22.82
+      },
+      {
+       "t": "ano",
+       "t0": 22.86,
+       "t1": 22.96
+      },
+      {
+       "t": "que",
+       "t0": 23,
+       "t1": 23.08
+      },
+      {
+       "t": "passou,",
+       "t0": 23.12,
+       "t1": 23.42
+      }
+     ]
+    },
+    {
+     "texto": "a outra, pro que vai chegar.",
+     "bruto": "a outra, pro que vai *chegar*.",
+     "ouro": [
+      "chegar"
+     ],
+     "ver": [
+      "chegar"
+     ],
+     "t0": 23.56,
+     "t1": 24.62,
+     "palavras": [
+      {
+       "t": "a",
+       "t0": 23.56,
+       "t1": 23.6
+      },
+      {
+       "t": "outra,",
+       "t0": 23.68,
+       "t1": 23.92
+      },
+      {
+       "t": "pro",
+       "t0": 24,
+       "t1": 24.08
+      },
+      {
+       "t": "que",
+       "t0": 24.12,
+       "t1": 24.2
+      },
+      {
+       "t": "vai",
+       "t0": 24.24,
+       "t1": 24.34
+      },
+      {
+       "t": "chegar.",
+       "t0": 24.38,
+       "t1": 24.62
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "texto": "E a virada não é junta! Por causa dos fusos, o Kiribati, no Pacífico, entra no Ano Novo mais de um dia inteiro antes dos últimos lugares da Terra.",
+   "t0": 24.67,
+   "t1": 32.43,
+   "dur": 7.76,
+   "pausa": 0,
+   "arquivo": "voz_final/D1.wav",
+   "pedacos": [
+    {
+     "texto": "E a virada não é junta!",
+     "bruto": "E a virada *não* é junta!",
+     "ouro": [
+      "não"
+     ],
+     "ver": [
+      "globo"
+     ],
+     "t0": 24.7,
+     "t1": 25.96,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 24.7,
+       "t1": 24.74
+      },
+      {
+       "t": "a",
+       "t0": 24.78,
+       "t1": 24.8
+      },
+      {
+       "t": "virada",
+       "t0": 24.86,
+       "t1": 25.22
+      },
+      {
+       "t": "não",
+       "t0": 25.34,
+       "t1": 25.48
+      },
+      {
+       "t": "é",
+       "t0": 25.52,
+       "t1": 25.58
+      },
+      {
+       "t": "junta!",
+       "t0": 25.66,
+       "t1": 25.96
+      }
+     ]
+    },
+    {
+     "texto": "Por causa dos fusos,",
+     "bruto": "Por causa dos *fusos*,",
+     "ouro": [
+      "fusos"
+     ],
+     "ver": [
+      "globo"
+     ],
+     "t0": 26.04,
+     "t1": 26.96,
+     "palavras": [
+      {
+       "t": "Por",
+       "t0": 26.04,
+       "t1": 26.12
+      },
+      {
+       "t": "causa",
+       "t0": 26.16,
+       "t1": 26.34
+      },
+      {
+       "t": "dos",
+       "t0": 26.38,
+       "t1": 26.54
+      },
+      {
+       "t": "fusos,",
+       "t0": 26.62,
+       "t1": 26.96
+      }
+     ]
+    },
+    {
+     "texto": "o Kiribati, no Pacífico,",
+     "bruto": "o *Kiribati*, no Pacífico,",
+     "ouro": [
+      "Kiribati"
+     ],
+     "ver": [
+      "kiribati"
+     ],
+     "t0": 27.06,
+     "t1": 28.4,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 27.06,
+       "t1": 27.14
+      },
+      {
+       "t": "Kiribati,",
+       "t0": 27.18,
+       "t1": 27.72
+      },
+      {
+       "t": "no",
+       "t0": 27.78,
+       "t1": 27.86
+      },
+      {
+       "t": "Pacífico,",
+       "t0": 27.9,
+       "t1": 28.4
+      }
+     ]
+    },
+    {
+     "texto": "entra no Ano Novo",
+     "bruto": "entra no Ano Novo",
+     "ouro": [],
+     "ver": [
+      "kiribati"
+     ],
+     "t0": 28.54,
+     "t1": 29.28,
+     "palavras": [
+      {
+       "t": "entra",
+       "t0": 28.54,
+       "t1": 28.74
+      },
+      {
+       "t": "no",
+       "t0": 28.78,
+       "t1": 28.84
+      },
+      {
+       "t": "Ano",
+       "t0": 28.88,
+       "t1": 29
+      },
+      {
+       "t": "Novo",
+       "t0": 29.06,
+       "t1": 29.28
+      }
+     ]
+    },
+    {
+     "texto": "mais de um dia inteiro",
+     "bruto": "*mais* de um dia inteiro",
+     "ouro": [
+      "mais"
+     ],
+     "ver": [
+      "samoa"
+     ],
+     "t0": 29.42,
+     "t1": 30.54,
+     "palavras": [
+      {
+       "t": "mais",
+       "t0": 29.42,
+       "t1": 29.64
+      },
+      {
+       "t": "de",
+       "t0": 29.7,
+       "t1": 29.74
+      },
+      {
+       "t": "um",
+       "t0": 29.76,
+       "t1": 29.84
+      },
+      {
+       "t": "dia",
+       "t0": 29.92,
+       "t1": 30.08
+      },
+      {
+       "t": "inteiro",
+       "t0": 30.14,
+       "t1": 30.54
+      }
+     ]
+    },
+    {
+     "texto": "antes dos últimos lugares da Terra.",
+     "bruto": "antes dos *últimos* lugares da Terra.",
+     "ouro": [
+      "últimos"
+     ],
+     "ver": [
+      "samoa"
+     ],
+     "t0": 30.72,
+     "t1": 32.36,
+     "palavras": [
+      {
+       "t": "antes",
+       "t0": 30.72,
+       "t1": 31
+      },
+      {
+       "t": "dos",
+       "t0": 31.04,
+       "t1": 31.2
+      },
+      {
+       "t": "últimos",
+       "t0": 31.26,
+       "t1": 31.56
+      },
+      {
+       "t": "lugares",
+       "t0": 31.6,
+       "t1": 31.9
+      },
+      {
+       "t": "da",
+       "t0": 31.94,
+       "t1": 32.02
+      },
+      {
+       "t": "Terra.",
+       "t0": 32.1,
+       "t1": 32.36
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E1",
+   "texto": "Usar branco na virada é coisa quase só do Brasil: pegou nas praias do Rio, nos anos setenta, vindo da umbanda e do candomblé, pra trazer paz e renovação.",
+   "t0": 32.43,
+   "t1": 40.13,
+   "dur": 7.7,
+   "pausa": 0,
+   "arquivo": "voz_final/E1.wav",
+   "pedacos": [
+    {
+     "texto": "Usar branco na virada",
+     "bruto": "Usar *branco* na virada",
+     "ouro": [
+      "branco"
+     ],
+     "ver": [
+      "branco"
+     ],
+     "t0": 32.46,
+     "t1": 33.6,
+     "palavras": [
+      {
+       "t": "Usar",
+       "t0": 32.46,
+       "t1": 32.68
+      },
+      {
+       "t": "branco",
+       "t0": 32.78,
+       "t1": 33.06
+      },
+      {
+       "t": "na",
+       "t0": 33.1,
+       "t1": 33.16
+      },
+      {
+       "t": "virada",
+       "t0": 33.22,
+       "t1": 33.6
+      }
+     ]
+    },
+    {
+     "texto": "é coisa quase só do Brasil:",
+     "bruto": "é coisa quase só do *Brasil*:",
+     "ouro": [
+      "Brasil"
+     ],
+     "ver": [
+      "branco"
+     ],
+     "t0": 33.72,
+     "t1": 35.04,
+     "palavras": [
+      {
+       "t": "é",
+       "t0": 33.72,
+       "t1": 33.78
+      },
+      {
+       "t": "coisa",
+       "t0": 33.82,
+       "t1": 34.02
+      },
+      {
+       "t": "quase",
+       "t0": 34.1,
+       "t1": 34.38
+      },
+      {
+       "t": "só",
+       "t0": 34.48,
+       "t1": 34.58
+      },
+      {
+       "t": "do",
+       "t0": 34.62,
+       "t1": 34.68
+      },
+      {
+       "t": "Brasil:",
+       "t0": 34.7,
+       "t1": 35.04
+      }
+     ]
+    },
+    {
+     "texto": "pegou nas praias do Rio,",
+     "bruto": "pegou nas praias do *Rio*,",
+     "ouro": [
+      "Rio"
+     ],
+     "ver": [
+      "praia"
+     ],
+     "t0": 35.12,
+     "t1": 36.14,
+     "palavras": [
+      {
+       "t": "pegou",
+       "t0": 35.12,
+       "t1": 35.26
+      },
+      {
+       "t": "nas",
+       "t0": 35.3,
+       "t1": 35.48
+      },
+      {
+       "t": "praias",
+       "t0": 35.5,
+       "t1": 35.74
+      },
+      {
+       "t": "do",
+       "t0": 35.78,
+       "t1": 35.84
+      },
+      {
+       "t": "Rio,",
+       "t0": 35.94,
+       "t1": 36.14
+      }
+     ]
+    },
+    {
+     "texto": "nos anos setenta,",
+     "bruto": "nos anos *setenta*,",
+     "ouro": [
+      "setenta"
+     ],
+     "ver": [
+      "praia"
+     ],
+     "t0": 36.18,
+     "t1": 36.96,
+     "palavras": [
+      {
+       "t": "nos",
+       "t0": 36.18,
+       "t1": 36.3
+      },
+      {
+       "t": "anos",
+       "t0": 36.34,
+       "t1": 36.5
+      },
+      {
+       "t": "setenta,",
+       "t0": 36.56,
+       "t1": 36.96
+      }
+     ]
+    },
+    {
+     "texto": "vindo da umbanda e do candomblé,",
+     "bruto": "vindo da *umbanda* e do *candomblé*,",
+     "ouro": [
+      "umbanda",
+      "candomblé"
+     ],
+     "ver": [
+      "barquinho"
+     ],
+     "t0": 37.08,
+     "t1": 38.58,
+     "palavras": [
+      {
+       "t": "vindo",
+       "t0": 37.08,
+       "t1": 37.24
+      },
+      {
+       "t": "da",
+       "t0": 37.3,
+       "t1": 37.38
+      },
+      {
+       "t": "umbanda",
+       "t0": 37.42,
+       "t1": 37.86
+      },
+      {
+       "t": "e",
+       "t0": 37.96,
+       "t1": 37.98
+      },
+      {
+       "t": "do",
+       "t0": 38.02,
+       "t1": 38.1
+      },
+      {
+       "t": "candomblé,",
+       "t0": 38.14,
+       "t1": 38.58
+      }
+     ]
+    },
+    {
+     "texto": "pra trazer paz e renovação.",
+     "bruto": "pra trazer *paz* e renovação.",
+     "ouro": [
+      "paz"
+     ],
+     "ver": [
+      "barquinho"
+     ],
+     "t0": 38.66,
+     "t1": 40.08,
+     "palavras": [
+      {
+       "t": "pra",
+       "t0": 38.66,
+       "t1": 38.76
+      },
+      {
+       "t": "trazer",
+       "t0": 38.8,
+       "t1": 39.06
+      },
+      {
+       "t": "paz",
+       "t0": 39.1,
+       "t1": 39.4
+      },
+      {
+       "t": "e",
+       "t0": 39.48,
+       "t1": 39.5
+      },
+      {
+       "t": "renovação.",
+       "t0": 39.54,
+       "t1": 40.08
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F1",
+   "texto": "E o barulho da meia-noite vem da China antiga: estouravam bambu no fogo pra espantar energias ruins.",
+   "t0": 40.13,
+   "t1": 45.17,
+   "dur": 5.04,
+   "pausa": 0,
+   "arquivo": "voz_final/F1.wav",
+   "pedacos": [
+    {
+     "texto": "E o barulho da meia-noite",
+     "bruto": "E o *barulho* da meia-noite",
+     "ouro": [
+      "barulho"
+     ],
+     "ver": [
+      "bambu"
+     ],
+     "t0": 40.16,
+     "t1": 41.18,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 40.16,
+       "t1": 40.2
+      },
+      {
+       "t": "o",
+       "t0": 40.22,
+       "t1": 40.26
+      },
+      {
+       "t": "barulho",
+       "t0": 40.28,
+       "t1": 40.56
+      },
+      {
+       "t": "da",
+       "t0": 40.6,
+       "t1": 40.66
+      },
+      {
+       "t": "meia-noite",
+       "t0": 40.7,
+       "t1": 41.18
+      }
+     ]
+    },
+    {
+     "texto": "vem da China antiga:",
+     "bruto": "vem da *China* antiga:",
+     "ouro": [
+      "China"
+     ],
+     "ver": [
+      "fogueira"
+     ],
+     "t0": 41.24,
+     "t1": 42.2,
+     "palavras": [
+      {
+       "t": "vem",
+       "t0": 41.24,
+       "t1": 41.34
+      },
+      {
+       "t": "da",
+       "t0": 41.38,
+       "t1": 41.44
+      },
+      {
+       "t": "China",
+       "t0": 41.56,
+       "t1": 41.74
+      },
+      {
+       "t": "antiga:",
+       "t0": 41.78,
+       "t1": 42.2
+      }
+     ]
+    },
+    {
+     "texto": "estouravam bambu no fogo",
+     "bruto": "estouravam *bambu* no fogo",
+     "ouro": [
+      "bambu"
+     ],
+     "ver": [
+      "bambu"
+     ],
+     "t0": 42.28,
+     "t1": 43.62,
+     "palavras": [
+      {
+       "t": "estouravam",
+       "t0": 42.28,
+       "t1": 42.76
+      },
+      {
+       "t": "bambu",
+       "t0": 42.8,
+       "t1": 43.14
+      },
+      {
+       "t": "no",
+       "t0": 43.18,
+       "t1": 43.26
+      },
+      {
+       "t": "fogo",
+       "t0": 43.4,
+       "t1": 43.62
+      }
+     ]
+    },
+    {
+     "texto": "pra espantar energias ruins.",
+     "bruto": "pra *espantar* energias ruins.",
+     "ouro": [
+      "espantar"
+     ],
+     "ver": [
+      "sombra"
+     ],
+     "t0": 43.68,
+     "t1": 45.1,
+     "palavras": [
+      {
+       "t": "pra",
+       "t0": 43.68,
+       "t1": 43.76
+      },
+      {
+       "t": "espantar",
+       "t0": 43.8,
+       "t1": 44.24
+      },
+      {
+       "t": "energias",
+       "t0": 44.28,
+       "t1": 44.7
+      },
+      {
+       "t": "ruins.",
+       "t0": 44.76,
+       "t1": 45.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q1",
+   "texto": "Você vai passar a virada de branco na festa ou de pijama no sofá? Comenta aí!",
+   "t0": 45.17,
+   "t1": 49.024,
+   "dur": 3.854,
+   "pausa": 0,
+   "arquivo": "voz_final/Q1.wav",
+   "pedacos": [
+    {
+     "texto": "Você vai passar a virada",
+     "bruto": "Você vai passar a virada",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 45.2,
+     "t1": 46.12,
+     "palavras": [
+      {
+       "t": "Você",
+       "t0": 45.2,
+       "t1": 45.34
+      },
+      {
+       "t": "vai",
+       "t0": 45.38,
+       "t1": 45.46
+      },
+      {
+       "t": "passar",
+       "t0": 45.5,
+       "t1": 45.72
+      },
+      {
+       "t": "a",
+       "t0": 45.74,
+       "t1": 45.76
+      },
+      {
+       "t": "virada",
+       "t0": 45.82,
+       "t1": 46.12
+      }
+     ]
+    },
+    {
+     "texto": "de branco na festa",
+     "bruto": "de *branco* na festa",
+     "ouro": [
+      "branco"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 46.18,
+     "t1": 47.16,
+     "palavras": [
+      {
+       "t": "de",
+       "t0": 46.18,
+       "t1": 46.22
+      },
+      {
+       "t": "branco",
+       "t0": 46.34,
+       "t1": 46.58
+      },
+      {
+       "t": "na",
+       "t0": 46.62,
+       "t1": 46.7
+      },
+      {
+       "t": "festa",
+       "t0": 46.82,
+       "t1": 47.16
+      }
+     ]
+    },
+    {
+     "texto": "ou de pijama no sofá?",
+     "bruto": "ou de *pijama* no sofá?",
+     "ouro": [
+      "pijama"
+     ],
+     "ver": [
+      "pijama"
+     ],
+     "t0": 47.38,
+     "t1": 48.44,
+     "palavras": [
+      {
+       "t": "ou",
+       "t0": 47.38,
+       "t1": 47.48
+      },
+      {
+       "t": "de",
+       "t0": 47.54,
+       "t1": 47.6
+      },
+      {
+       "t": "pijama",
+       "t0": 47.68,
+       "t1": 48.02
+      },
+      {
+       "t": "no",
+       "t0": 48.04,
+       "t1": 48.12
+      },
+      {
+       "t": "sofá?",
+       "t0": 48.16,
+       "t1": 48.44
+      }
+     ]
+    },
+    {
+     "texto": "Comenta aí!",
+     "bruto": "*Comenta* aí!",
+     "ouro": [
+      "Comenta"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 48.52,
+     "t1": 48.98,
+     "palavras": [
+      {
+       "t": "Comenta",
+       "t0": 48.52,
+       "t1": 48.8
+      },
+      {
+       "t": "aí!",
+       "t0": 48.82,
+       "t1": 48.98
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "voz": "final"
+}

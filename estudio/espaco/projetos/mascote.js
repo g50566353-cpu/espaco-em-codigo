@@ -5,7 +5,7 @@
 // este arquivo espera por ele). Cada peça do modelo está presa a um osso só, então as peças viram malhas comuns
 // penduradas nos ossos: assim os olhos, as sobrancelhas e as bocas podem se mexer sozinhos.
 //
-// Uso: const m = criarMascote(THREE, kit, {}); scene.add(m.g);   (um mascote por cena)
+// Uso: const m = criarMascote(THREE, kit, {}); scene.add(m.g);   (o segundo da mesma cena usa outroMascote)
 // Altura total: cerca de 2,2 unidades com escala 1 (a mesma do mascote antigo, feito em código).
 // Peças para animar, com o mesmo jeito do mascote antigo (rotação em volta da junta, nos eixos do personagem):
 // m.pernaE, m.pernaD, m.bracoE (o do lado esquerdo da tela), m.bracoD, m.gCabeca. O que for colado nelas
@@ -16,6 +16,9 @@
 import { GLTFLoader } from '/motor3d/node_modules/three/examples/jsm/loaders/GLTFLoader.js';
 
 const GLB = await new GLTFLoader().loadAsync(new URL('./mascote_3d/Personagem.glb', import.meta.url).href);
+
+// um segundo mascote na mesma cena precisa do seu próprio arquivo: criarMascote(THREE, kit, { glb: await outroMascote() })
+export const outroMascote = () => new GLTFLoader().loadAsync(new URL('./mascote_3d/Personagem.glb', import.meta.url).href);
 
 const ALTURA = 2.2;          // altura do mascote antigo, em unidades da cena
 const TOPO_GLB = 6.472;      // o topo do topete no arquivo
@@ -37,7 +40,7 @@ export function criarMascote(THREE, kit, op = {}) {
   };
 
   // ---------- o modelo: ossos e peças ----------
-  const modelo = GLB.scene;
+  const modelo = (op.glb || GLB).scene;
   // (o GLTFLoader tira os pontos dos nomes: 'Braco.R' chega como 'BracoR')
   const nome = (n) => n.replace(/\./g, '');
   modelo.updateMatrixWorld(true);
