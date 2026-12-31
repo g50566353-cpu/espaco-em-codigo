@@ -1,0 +1,9 @@
+// Todo barco parado no porto precisa flutuar em água funda e conseguir sair andando para a frente; e um progresso salvo dentro de uma construção volta para a praça.
+const { abre } = require('./abre.cjs');
+(async () => {
+  let mal = 0; const ok = (c, t) => { console.log(c ? 'ok   ' : 'FALHA', t); if (!c) mal++; };
+  const { p, erros, fecha } = await abre({ w: 320, h: 180 }); const r = await p.evaluate(() => { const { m, mapa } = __jogo, F = m.frota, r = []; for (const c of F.lista.filter((q) => q.e.meio === 'agua')) { const [x, z, a] = [c.x, c.z, c.a], volta = c.volta; let v = 0; c.volta = function () { v++; volta.call(this); }; for (let k = 0; k < 240; k++) { c.ctl.acel = 1; c.fisica(1 / 60); } r.push({ t: c.tipo, x, z, andou: +Math.hypot(c.x - x, c.z - z).toFixed(1), voltas: v, fundo: +mapa.fundura(x, z).toFixed(1), desvio: +Math.abs(c.a - a).toFixed(2) }); c.volta = volta; c.ctl.acel = 0; c.x = x; c.z = z; c.a = a; c.vx = c.vz = 0; } return r; });
+  ok(r.length >= 7 && r.every((q) => q.andou > 11 && !q.voltas && q.fundo > 1.5 && q.desvio < 0.05), `${r.length} barcos saem do porto ` + JSON.stringify(r)); ok(!erros.length, 'nenhum erro ' + erros.join()); await fecha();
+  for (const [x, z] of [[-112, -102], [203, -10], [252, -108], [-372, -470], [0, 114]]) { const j = await abre({ w: 320, h: 180, salvo: { pos: { x, z, a: 0 }, n: 1, moedas: 5 } }), q = await j.p.evaluate(() => { const J = __jogo.m.jogador, p = { x: J.x, z: J.z }, h = __jogo.mapa.alturaChao(J.x, J.z); __jogo.mapa.empurrar(p, 0.3, J.p.y, J.p.y + 1.6); return { x: +J.x.toFixed(1), z: +J.z.toFixed(1), y: +(J.p.y - h).toFixed(1), preso: Math.hypot(p.x - J.x, p.z - J.z) > 0.1, moedas: J.moedas }; }); ok(!q.preso && q.y < 9 && q.moedas === 5, `progresso salvo em ${x},${z} abre livre ` + JSON.stringify(q)); await j.fecha(); }
+  process.exit(mal ? 1 : 0);
+})();

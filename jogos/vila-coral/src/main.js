@@ -35,7 +35,10 @@ m.lojas = lojas(); m.casas = casas(); const P2 = placas(cena, m.lojas, m.casas);
 
 m.som = new Som(); m.fx = new Efeitos(cena, TOQUE ? 170 : 300); m.frota = new Frota(cena); m.camera = new Camera(cam); m.eventos = { o: {}, on(n, f) { (this.o[n] ||= []).push(f); }, emite(n, x) { for (const f of this.o[n] || []) f(x); } };
 const INI = { x: mapa.praca.x + 15.5, z: mapa.praca.z + 15.5, a: -2.36 }, pos = salvo?.pos && [salvo.pos.x, salvo.pos.z].every(Number.isFinite) && mapa.fundura(salvo.pos.x, salvo.pos.z) < 0.2 ? salvo.pos : INI;
-m.jogador = new Jogador(m, pos.x, pos.z, pos.a || 0, m.conhece.has(salvo?.n) ? salvo.n : 1); m.jogador.moedas = Math.max(0, salvo?.moedas | 0); mapa.empurrar(m.jogador.p, 0.35, m.jogador.p.y, m.jogador.p.y + 1.6); m.camera.corta(m.jogador.p.a);
+m.jogador = new Jogador(m, pos.x, pos.z, pos.a || 0, m.conhece.has(salvo?.n) ? salvo.n : 1); m.jogador.moedas = Math.max(0, salvo?.moedas | 0); mapa.empurrar(m.jogador.p, 0.35, m.jogador.p.y, m.jogador.p.y + 1.6);
+// O mapa cresceu: um progresso antigo pode ter parado onde hoje existe uma construção. Nesse caso a volta é na praça.
+if (dist(m.jogador.x - pos.x, m.jogador.z - pos.z) > 0.6 || m.jogador.p.y > mapa.alturaChao(pos.x, pos.z) + 2.5) { m.jogador.p.x = INI.x; m.jogador.p.z = INI.z; m.jogador.p.y = mapa.alturaChao(INI.x, INI.z); }
+m.camera.corta(m.jogador.p.a);
 
 /** Veículos que moram na ilha. Quando ficam longe e sem uso, voltam para casa. */
 function estaciona() {
@@ -44,7 +47,7 @@ function estaciona() {
   // Mais alguns carros nas vagas, espalhados pela cidade; sobra vaga livre em todo quarteirão.
   const mais = ['popular', 'van', 'popular', 'caminhonete', 'popular', 'bicicleta', 'popular', 'esportivo', 'popular', 'moto', 'popular', 'van']; for (let i = 0; i < (TOQUE ? 6 : 12); i++) { const v = mapa.VAGAS[(i * 137 + 11) % mapa.VAGAS.length]; if (F.lista.some((c) => dist(c.x - v.x, c.z - v.z) < 9)) continue; f(mais[i], v.x, v.z, v.a, mais[i] === 'popular' ? C[k++ % 5] : null); }
   f('trator', -224, 26, 1.9); f('caminhonete', -250, 22, 1.7, [0.7, 0.18, 0.03]); f('cavalo', -214, 30, 2.6); f('bicicleta', mapa.praca.x + 16.6, mapa.praca.z + 7, 0.3); f('bicicleta', mapa.praca.x + 16.6, mapa.praca.z + 9, 0.3); f('elefante', 226, 10, 1.2);
-  f('lancha', 233.6, 342, 0); f('pesca', 222.2, 330, Math.PI); f('veleiro', 210, 324, -Math.PI / 2); f('pesca', 234, 300, 0); f('lancha', 222.8, 304, Math.PI); f('veleiro', 247, 343.6, Math.PI / 2); f('pesca', 206, 312.6, Math.PI / 2); f('helicoptero', mapa.HELIPONTO.x, mapa.HELIPONTO.z, Math.PI); f('caminhonete', 424, -372, 2.8, [0.62, 0.45, 0.12]); f('elefante', 356, -392, 0.6); f('moto', -88, -858, 0.4); f('bicicleta', -20, -528, 0.4); f('popular', -604, -196, 0.9, C[3]); f('aviao', mapa.PISTA.x, mapa.PISTA.z1 - 14, Math.PI); f('popular', 535, 2, 1.57, C[2]); f('moto', 40, -248, 1.7);
+  f('lancha', 240, 354.6, Math.PI / 2); f('pesca', 222.6, 330, -Math.PI / 2); f('veleiro', 210, 324, -Math.PI / 2); f('pesca', 233.4, 312, 0); f('lancha', 222.6, 345, -Math.PI / 2); f('veleiro', 252, 343.6, Math.PI / 2); f('pesca', 200, 323, -Math.PI / 2); f('helicoptero', mapa.HELIPONTO.x, mapa.HELIPONTO.z, Math.PI); f('caminhonete', 424, -372, 2.8, [0.62, 0.45, 0.12]); f('elefante', 356, -392, 0.6); f('moto', -88, -858, 0.4); f('bicicleta', -20, -528, 0.4); f('popular', -604, -196, 0.9, C[3]); f('aviao', mapa.PISTA.x, mapa.PISTA.z1 - 14, Math.PI); f('popular', 535, 2, 1.57, C[2]); f('moto', 40, -248, 1.7);
 }
 estaciona(); m.transito = new Transito(m, TOQUE ? 9 : 14); m.gente = new Gente(m, TOQUE ? 10 : 16); m.bichos = new Bichos(m); m.fixos = new Fixos(m); m.tela = new Tela(m); m.avisa = (t) => m.tela.aviso(t);
 const geoE = geometria(79, 0), matE = MAT.clone(); matE.onBeforeCompile = MAT.onBeforeCompile; matE.customProgramCacheKey = MAT.customProgramCacheKey; matE.emissive = new THREE.Color(0xffa800); matE.emissiveIntensity = 0.45; const astros = new THREE.InstancedMesh(geoE, matE, estrelas.length); astros.frustumCulled = false; astros.castShadow = true; cena.add(astros);
