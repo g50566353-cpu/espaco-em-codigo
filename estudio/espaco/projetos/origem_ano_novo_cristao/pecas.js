@@ -9,7 +9,7 @@ export { criarEstabulo, criarEstrela, veu, barba, cajado } from '../origem_natal
 const PI = Math.PI;
 
 // ---------- vestir uma pessoa do pacote: esconde TUDO o que não é corpo (gola, alça, botão, óculos...), para nada sair por baixo da roupa ----------
-const CORPO = /^(Cabeça|Olho|Brilho|Sobrancelha|Sorriso|Sarda|Mão|Antebraço|Manga|Camiseta|Sapato|Barba|Bigode)/, CABELO = /^(Cabelo|Corte|Franja|Mecha|Nuca|Cacho|Coque)/;
+const CORPO = /^(Cabeça|Olho|Brilho|Sobrancelha|Sorriso|Sarda|Mão|Antebraço|Manga|Camiseta|Barba|Bigode)/, CABELO = /^(Cabelo|Corte|Franja|Mecha|Nuca|Cacho|Coque)/;
 export function vestir(k, v, cor, { faixa, borda, abre, cobreCabelo = false } = {}) {
   const m = medir(k, v), escondidas = []; v.raiz.traverse((o) => { if (!o.isMesh) return; const n = o.name.normalize('NFC'); if (!CORPO.test(n) && !(CABELO.test(n) && !cobreCabelo)) { o.visible = false; escondidas.push(n); } else if (/^(Manga|Camiseta)/.test(n)) { const c = o.material.clone(); c.color.set(cor); if (c.map) c.map = null; o.material = c; } });
   tunica(k, v, m, cor, { faixa, borda, ...(abre ? { abre } : {}) }); return { m, escondidas };

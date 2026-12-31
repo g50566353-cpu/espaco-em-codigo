@@ -7,7 +7,7 @@ INICIO = cam(0.12, 2.0, 0, -8, 3, 6.6)
 PLANOS = [
  ('inicio', 'a folhinha vira os anos até 2027 e o zoom cai no d.C.', 'calendario', cam(-0.02, 1.88, 0, 2, 0, 4.12), {'curva': 'chega'}),
  ('A1:mundo', 'o mundo inteiro em 2027', 'globo', cam(0.08, 2.25, 0, 0, 2, 6.7), {'cam_de': cam(0.08, 2.15, 0, -9, 4, 7.6), 'curva': 'chega'}),
- ('A1:dez', 'e se fosse o ano 10.000?', 'dezmil', cam(0.06, 2.9, 0, 3, 0, 5.4), {'curva': 'chega'}),
+ ('A1.4', 'e se fosse o ano 10.000?', 'dezmil', cam(0.06, 2.75, 0, 3, 0, 5.7), {'curva': 'chega'}),
  ('B1', 'o mesmo calendário em quase todo o planeta', 'globo', cam(0.08, 2.1, 0, 2, 2, 6.7), {'cam_de': cam(0.08, 2.1, 0, -8, 5, 7.4)}),
  ('B1.2', 'o monge Dionísio, ano 525', 'monge', cam(0, 1.42, 0, 3, 3, 4.9), {'cam_de': cam(0, 1.5, 0, -8, 5, 5.6), 'curva': 'chega'}),
  ('B1.3', 'a história em duas partes', 'linha', cam(0, 2.2, 0, 0, 1, 6.5), {'cam_de': cam(0, 2.2, 0, -9, 3, 7.2), 'curva': 'chega'}),
@@ -27,12 +27,12 @@ PLANOS = [
  ('F1.2', 'a mesma árvore nas quatro estações', 'estacoes', cam(0.1, 1.9, 0, 0, 3, 7.4), {'cam_de': cam(0.1, 2.0, 0, -6, 5, 8.2)}),
  ('Q1', 'no culto', 'culto', cam(0, 1.9, -0.4, 1, 3, 6.6), {'cam_de': cam(0, 2.0, -0.4, -4, 4, 7.3)}),
  ('Q1.2', 'em casa', 'familia', cam(0, 1.36, 0, -1, 5, 6.0), {'cam_de': cam(0, 1.45, 0, 5, 6, 6.6)}),
- ('Q1.3', 'os dois: comenta aí', 'mascote', cam(0, 1.55, 0, 0, 2, 6.6), {'cam_de': cam(0, 1.6, 0, 3, 3, 7.4), 'curva': 'chega'}),
+ ('Q1.3', 'os dois: comenta aí', 'mascote', cam(0, 1.36, 0, 0, 2, 6.8), {'cam_de': cam(0, 1.4, 0, 3, 3, 7.5), 'curva': 'chega'}),
 ]
-SONS = [(0.05, 'trinco', 0.7), (0.19, 'trinco', 0.7), (0.33, 'trinco', 0.7), (0.47, 'trinco', 0.7), (0.72, 'plim', 0.6), ('A1:mundo', 'tique', 0.6), ('A1:dez+0.04', 'trava', 0.8), ('A1:dez+0.2', 'carimbo', 0.9),
+SONS = [(0.05, 'trinco', 0.7), (0.19, 'trinco', 0.7), (0.33, 'trinco', 0.7), (0.47, 'trinco', 0.7), (0.72, 'plim', 0.6), ('A1:mundo', 'tique', 0.6), ('A1.4', 'trinco', 0.6), ('A1:nao+0.05', 'trinco', 0.6), ('A1:nao+0.2', 'trava', 0.9),
  ('B1:calendario', 'tique', 0.6), ('B1:calendario+0.4', 'tique', 0.5), ('B1:calendario+0.8', 'tique', 0.5), ('B1:cristao', 'plim', 0.35), ('B1:historia', 'tique', 0.6), ('B1:antes', 'trava', 0.7), ('B1:depois', 'plim', 0.5), ('B1:nascimento', 'plim', 0.35),
  ('C1', 'grave', 0.3), ('C1:exodo', 'plim', 0.4), ('C1:marcar', 'impacto', 0.35), ('C1:primeiro+5.52', 'carimbo', 0.95), ('C1:livramento', 'plim', 0.35),
- ('D1', 'tique', 0.6), ('D1:oitavo', 'trava', 0.9), ('D1:lucas', 'tique', 0.5), ('D1:recebeu+0.3', 'plim', 0.5), ('E1+0.43', 'tique', 0.9), ('E1+0.86', 'tique', 0.9), ('E1+1.29', 'tique', 0.9), ('E1+1.72', 'tique', 0.9),
+ ('D1', 'tique', 0.6), ('D1:oitavo', 'trava', 0.9), ('D1:lucas', 'tique', 0.5), ('D1:recebeu+0.22', 'plim', 0.5), ('E1+0.43', 'tique', 0.9), ('E1+0.86', 'tique', 0.9), ('E1+1.29', 'tique', 0.9), ('E1+1.72', 'tique', 0.9),
  ('E1:vigilia', 'plim', 0.3), ('E1:culto', 'tique', 0.5), ('E1:orando', 'tique', 0.4), ('E1:agradecendo', 'plim', 0.35), ('E1:entregando', 'plim', 0.5), ('F1:eclesiastes', 'plim', 0.4), ('F1:certo', 'tique', 0.6), ('F1:cada', 'tique', 0.6), ('F1:debaixo', 'tique', 0.6),
  ('Q1:culto', 'tique', 0.5), ('Q1:orando', 'tique', 0.5), ('Q1:dois', 'plim', 0.4), ('Q1:comenta', 'tique', 0.6)]
 FORCA = {'trava': 1.7, 'carimbo': 1.35, 'trinco': 1.9}   # os sons secos têm de aparecer por cima da voz

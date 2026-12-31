@@ -9,7 +9,7 @@ Um palco só (a praça da Vila Coral à noite), com os conjuntos trocados no mes
 | Ideia da fala | Estado do mecanismo | O que se vê |
 |---|---|---|
 | o gancho | os anos viram até 2027 | a folhinha gira de 2023 a 2027 e o zoom cai no "d.C." que acende |
-| e não no ano 10 mil? | a placa corre os números | 2027 vira 10.000 em cima do globo, com o carimbo "POR QUÊ?" |
+| e não no ano 10 mil? | a placa corre os números | 2027 corre até 10.000 em cima do globo |
 | quase o planeta inteiro usa | o mesmo ano em todo canto | folhinhas de 2027 pousam pelo globo |
 | organizado no mundo cristão | alguém faz a conta | o monge Dionísio escreve "ANO 1", no ano 525 |
 | divide a história em duas | uma linha com um marco no meio | "a.C." acende, depois "d.C." acende, e a luz corre para cada lado |

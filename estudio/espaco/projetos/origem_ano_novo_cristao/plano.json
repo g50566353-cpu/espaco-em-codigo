@@ -81,7 +81,7 @@
    "heroi": "globo"
   },
   {
-   "de": "A1:dez",
+   "de": "A1.4",
    "novo": "e se fosse o ano 10.000?",
    "longo": true,
    "continuo": true,
@@ -104,12 +104,12 @@
     "para": {
      "alvo": [
       0.06,
-      2.9,
+      2.75,
       0
      ],
      "az": 3,
      "el": 0,
-     "dist": 5.4,
+     "dist": 5.7,
      "mm": 28
     },
     "curva": "chega"
@@ -813,23 +813,23 @@
     "de": {
      "alvo": [
       0,
-      1.6,
+      1.4,
       0
      ],
      "az": 3,
      "el": 3,
-     "dist": 7.4,
+     "dist": 7.5,
      "mm": 28
     },
     "para": {
      "alvo": [
       0,
-      1.55,
+      1.36,
       0
      ],
      "az": 0,
      "el": 2,
-     "dist": 6.6,
+     "dist": 6.8,
      "mm": 28
     },
     "curva": "chega"
@@ -876,15 +876,21 @@
   },
   {
    "tipo": "som",
-   "em": "A1:dez+0.04",
-   "nota": "trava",
-   "volume": 1.36
+   "em": "A1.4",
+   "nota": "trinco",
+   "volume": 1.14
   },
   {
    "tipo": "som",
-   "em": "A1:dez+0.2",
-   "nota": "carimbo",
-   "volume": 1.22
+   "em": "A1:nao+0.05",
+   "nota": "trinco",
+   "volume": 1.14
+  },
+  {
+   "tipo": "som",
+   "em": "A1:nao+0.2",
+   "nota": "trava",
+   "volume": 1.53
   },
   {
    "tipo": "som",
@@ -984,7 +990,7 @@
   },
   {
    "tipo": "som",
-   "em": "D1:recebeu+0.3",
+   "em": "D1:recebeu+0.22",
    "nota": "plim",
    "volume": 0.5
   },
