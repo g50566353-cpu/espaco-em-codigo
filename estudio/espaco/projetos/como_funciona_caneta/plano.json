@@ -165,23 +165,23 @@
     "de": {
      "alvo": [
       0,
-      4.2,
+      5.0,
       0
      ],
-     "az": 12,
-     "el": 4,
-     "dist": 6.2,
+     "az": 14,
+     "el": 5,
+     "dist": 5.8,
      "mm": 28
     },
     "para": {
      "alvo": [
       0,
-      4.45,
+      5.0,
       0
      ],
-     "az": 5,
+     "az": 4,
      "el": 3,
-     "dist": 7.0,
+     "dist": 4.9,
      "mm": 28
     },
     "curva": "suave"
@@ -846,7 +846,7 @@
   },
   {
    "tipo": "som",
-   "em": "B1:encaixada+0.16",
+   "em": "B1:certinho",
    "nota": "trava",
    "volume": 1.27
   },

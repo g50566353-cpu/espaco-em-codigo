@@ -10,7 +10,7 @@ PLANOS = [
  ('A1.2', 'o bico está vazio', 'ponta', cam(-0.08, 1.14, 0.12, 6, 5, 1.75), {'cam_de': cam(-0.05, 1.18, 0.12, 14, 8, 2.3)}),
  ('A1.4', 'a caneta no bolso, limpa', 'bolso', cam(0.06, 1.52, 0.2, -4, 3, 2.3), {'cam_de': cam(0.04, 1.55, 0.2, -14, 4, 2.9)}),
  ('B1', 'a ponta ampliada e cortada', 'bico', Z(0, 1.7, -4, 3, 9.6), {'cam_de': Z(0, 1.9, -16, 6, 12.5), 'curva': 'chega'}),
- ('B1.2', 'a bolinha de metal', 'bolinha', Z(0, 0.55, 5, 3, 7.0), {'cam_de': Z(0, 0.3, 12, 4, 6.2)}),
+ ('B1.2', 'a bolinha de metal', 'bolinha', Z(0, 1.1, 4, 3, 4.9), {'cam_de': Z(0, 1.1, 14, 5, 5.8)}),
  ('B1.4', 'igual ao roll-on', 'desodorante', Z(1.5, 1.7, -3, 3, 14.6), {'cam_de': Z(1.4, 1.7, -10, 4, 15.4)}),
  ('B2', 'a caneta sai do papel e a bolinha fecha o bico', 'bolinha', Z(0, 1.3, 4, 2, 7.4), {'cam_de': Z(-0.2, 0.9, 14, 9, 10.2)}),
  ('B2.3', 'a tinta grossa para', 'tinta', Z(0, 1.95, -4, 2, 7.6), {'curva': 'chega'}),
@@ -29,7 +29,7 @@ PLANOS = [
  ('Q1', 'você já sabia?', 'mascote', cam(0.16, 2.15, 0.1, 2, 3, 5.3), {'cam_de': cam(0.12, 2.1, 0.1, -8, 5, 6.0)}),
  ('Q1.4', 'sim ou descobriu agora?', 'mascote', cam(0.3, 2.15, 0.1, 5, 3, 4.8), {'curva': 'chega'}),
 ]
-SONS = [(0.04, 'grave', 0.45), (1.12, 'carimbo', 0.95), ('A1:ponta', 'tique', 0.6), ('A1:nao-0.12', 'trinco', 0.7), ('A1:bolso', 'plim', 0.35), ('B1:bolinha', 'plim', 0.35), ('B1:dura', 'tique', 0.8), ('B1:encaixada+0.16', 'trava', 0.75), ('B1:desodorante', 'plim', 0.35),
+SONS = [(0.04, 'grave', 0.45), (1.12, 'carimbo', 0.95), ('A1:ponta', 'tique', 0.6), ('A1:nao-0.12', 'trinco', 0.7), ('A1:bolso', 'plim', 0.35), ('B1:bolinha', 'plim', 0.35), ('B1:dura', 'tique', 0.8), ('B1:certinho', 'trava', 0.75), ('B1:desodorante', 'plim', 0.35),
  ('B2:fecha+0.08', 'trava', 0.9), ('B2:nao', 'trava', 0.6), ('C1:arrastou+0.1', 'tique', 0.7), ('C1:gira', 'trinco', 0.5), ('C1:passa', 'plim', 0.35), ('C1:aprovado+0.03', 'carimbo', 0.95), ('D1:furinho', 'tique', 0.7), ('D1:meio', 'plim', 0.35), ('D1:ar', 'trinco', 0.4), ('D1:pressao', 'plim', 0.35),
  ('D2:tampar+0.12', 'trava', 0.8), ('D2:vacuo', 'grave', 0.35), ('D2:trava+0.02', 'trava', 1.0), ('D2:descer', 'tique', 0.6), ('E1:segredo', 'trinco', 0.5), ('E1:furo', 'tique', 0.7), ('E1:salvar', 'plim', 0.5), ('E2:tampa+0.06', 'trava', 0.8), ('E2:ar', 'plim', 0.45), ('E2:dentro', 'tique', 0.6), ('Q1:furinho', 'tique', 0.7), ('Q1:sim', 'tique', 0.6), ('Q1:descobriu', 'tique', 0.6)]
 FORCA = {'trava': 1.7, 'carimbo': 1.35, 'trinco': 1.9}   # os sons secos têm de aparecer por cima da voz

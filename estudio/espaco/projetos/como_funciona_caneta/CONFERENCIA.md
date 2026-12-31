@@ -11,7 +11,7 @@ Análise de 493 quadros a 12 qps (41.1 s).
 | A1.3 | que faz ela não vazar | tinta | tinta 100% | ok |
 | A1.4 | no seu bolso. | bolso | bolso 100% | ok |
 | B1.1 | Olha a ponta bem de perto: | bico | bico 100% | ok |
-| B1.2 | uma bolinha de metal super dura, | bolinha | bolinha 95% | ok |
+| B1.2 | uma bolinha de metal super dura, | bolinha | bolinha 100% | ok |
 | B1.3 | encaixada certinho no bico, | bolinha | bolinha 100% | ok |
 | B1.4 | igual um desodorante roll-on. | desodorante | desodorante 100% | ok |
 | B2.1 | Parou de escrever? | papel | papel 100% | ok |
@@ -51,10 +51,10 @@ Análise de 493 quadros a 12 qps (41.1 s).
 | p02 | 2.08 | 2.42 | o bico está vazio | ponta 16% da altura | ok |
 | p03 | 4.50 | 0.67 | a caneta no bolso, limpa | bolso 17% da altura | ok |
 | p04 | 5.17 | 1.33 | a ponta ampliada e cortada | bico 22% da altura | ok |
-| p05 | 6.50 | 3.58 | a bolinha de metal | bolinha 32% da altura | ok |
+| p05 | 6.50 | 3.58 | a bolinha de metal | bolinha 34% da altura | ok |
 | p06 | 10.08 | 1.25 | igual ao roll-on | desodorante 17% da altura | herói cortado pela borda |
-| p07 | 11.33 | 2.08 | a bolinha fecha o bico | bolinha 21% da altura | ok |
-| p08 | 13.42 | 2.33 | a tinta grossa para | tinta 26% da altura | herói cortado pela borda |
+| p07 | 11.33 | 2.08 | a caneta sai do papel e a bolinha fecha o bico | bolinha 19% da altura | ok |
+| p08 | 13.42 | 2.33 | a tinta grossa para | tinta 25% da altura | herói cortado pela borda |
 | p09 | 15.75 | 2.75 | a bolinha encosta e gira | bolinha 21% da altura | ok |
 | p10 | 18.50 | 0.92 | o risco sai no papel | risco 22% da altura | ok |
 | p11 | 19.42 | 0.75 | aprovado | risco 16% da altura | ok |
@@ -75,7 +75,7 @@ Análise de 493 quadros a 12 qps (41.1 s).
 **Nenhum alerta.**
 
 
-32 aviso(s) (confira no quadro):
+31 aviso(s) (confira no quadro):
 
 - p06 (10.1 s): herói cortado pela borda
 - p08 (13.4 s): herói cortado pela borda
@@ -85,7 +85,6 @@ Análise de 493 quadros a 12 qps (41.1 s).
 - p18 (31.5 s): herói cortado pela borda
 - p21 (36.7 s): herói cortado pela borda
 - p22 (39.6 s): herói cortado pela borda
-- p05: a tela quase não muda em relação ao p04 (diferença 10.5%, 30% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
 - p01: a faixa da legenda fica clara por 2.0 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
 - p02: a faixa da legenda fica clara por 2.4 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true
 - p03: a faixa da legenda fica clara por 0.7 s (mais de 30% dos pixels claros atrás da palavra: água, anéis, um corpo brilhante); a palavra perde contraste. Mude o ângulo, tire o objeto claro de trás da palavra ou use "veu": true

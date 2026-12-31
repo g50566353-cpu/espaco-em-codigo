@@ -94,7 +94,7 @@ const perfilTampa = () => { const { H, RB: b, RT: t, FR } = TA; return [[b, 0], 
 export function criarTampa(k, { cortada = false } = {}) {
   const { THREE, mat, malha, grupo } = k, M = materiais(k), g = grupo(); if (cortada) meio(k, perfilTampa(), M.azul, M.azulFace, g, { z: 0.001 }); else { const p = perfilTampa(); malha(new THREE.LatheGeometry([...p, p[0]].map(([r, y]) => new THREE.Vector2(r, y)), 56), M.azul, g); }
   malha(new THREE.TorusGeometry(TA.FR + 0.045, 0.02, 14, 48), mat('#BFD4FF', { roughness: 0.4 }), g, [0, TA.H + 0.012, 0]).rotation.x = PI / 2; if (!cortada) malha(new THREE.CircleGeometry(TA.FR - 0.004, 32), mat('#050A2A'), g, [0, TA.H - 0.06, 0]).rotation.x = -PI / 2;
-  if (!cortada) { const cl = grupo(g); malha(new THREE.BoxGeometry(0.16, 0.12, 0.14), M.azul, cl, [0.3, 1.37, 0]); malha(new THREE.BoxGeometry(0.07, 1.02, 0.14), M.azul, cl, [0.415, 0.92, 0]); malha(new THREE.SphereGeometry(0.055, 20, 14), M.azul, cl, [0.385, 0.45, 0]); }
+  if (!cortada) { const cl = grupo(g); malha(new THREE.BoxGeometry(0.16, 0.12, 0.14), M.azul, cl, [0.3, 1.37, 0]); const h = malha(new THREE.BoxGeometry(0.05, 1.0, 0.12), M.azul, cl, [0.375, 0.93, 0]); h.rotation.z = 0.045; }
   return { g, M };
 }
 
