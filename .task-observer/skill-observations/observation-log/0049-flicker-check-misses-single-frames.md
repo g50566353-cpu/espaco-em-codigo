@@ -17,6 +17,7 @@ reference:
 commands_verified: "`node estudio/espaco/ferramentas/piscar.mjs como_funciona_bluetooth` reported 0 of 56 instants; 12 consecutive frames of the final render tiled with ffmpeg showed full-width lines switching on and off frame by frame"
 next_actor: review
 use_evidence:
+  - 2026-12-31 used — used on the New Year video, the single-frame scan pointed at beach stripes strobing under a fast camera move, but its times were halved on the 12 fps draft and a reviewer placed them
   - 2026-12-31 used — recurred on the pen video, highlights on the rippling ink jumped every frame while the flicker check reported zero, found by tiling consecutive frames of the final
 escalated:
 ---
