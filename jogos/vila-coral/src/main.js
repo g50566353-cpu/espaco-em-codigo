@@ -1,10 +1,10 @@
 // Vila Coral: monta a ilha, liga os módulos e toca o laço do jogo.
 import * as THREE from 'three';
 import { escolhe, APARELHO, recarrega } from 'jogo/aparelho.js';
-import { carrega, modelo, geometria, MAT, U, SOMBRA } from 'jogo/modelos.js';
+import { carrega, modelo, geometria, LUZES, MAT, U, SOMBRA } from 'jogo/modelos.js';
 import * as mapa from 'jogo/mapa.js';
 import { povoa, lugares, estrelas, expostos } from 'jogo/povoa.js';
-import { monta, some, Ceu, Parados } from 'jogo/cenario.js';
+import { monta, some, Ceu, Farois, Parados } from 'jogo/cenario.js';
 import { Entrada, PARADO, giro, ligaRolagem } from 'jogo/entrada.js';
 import { Camera } from 'jogo/camera.js';
 import { Ritmo, cedoDemais } from 'jogo/ritmo.js';
@@ -34,7 +34,7 @@ const cena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(60, 1, 0.25, 1
 // O que a pessoa já comprou. Progresso antigo não tem estes campos; valor desconhecido é ignorado.
 const so = (l, vale) => new Set((Array.isArray(l) ? l : []).filter(vale)); m.moveis = so(salvo?.moveis, (n) => [99, 128, 129, 100, 106, 103, 117, 109, 133, 131, 104, 105, 139, 116].includes(n)); m.roupas = so(salvo?.roupas, (i) => ROUPAS.some((r) => r.id === i)); m.pets = so(salvo?.pets, (n) => PETS.some((q) => q.n === n)); m.tintas = so(salvo?.tintas, (c) => TINTAS.some((t) => t.cor === c)); m.turbo = !!salvo?.turbo; m.pintura = m.tintas.has(salvo?.pintura) ? salvo.pintura : null; m.petNum = m.pets.has(salvo?.pet) ? salvo.pet : 0; m.guia = Number.isInteger(salvo?.guia) ? limitar(salvo.guia, 0, 2) : 0;
 m.veste = {}; for (const p in PARTES) if (m.roupas.has(p + ':' + salvo?.veste?.[p])) m.veste[p] = salvo.veste[p]; GUARDA.troca = trocaRoupa(m.veste);
-povoa(modelo); const mundo = monta(cena), ceu = (m.ceu = new Ceu(cena, renderer, { sombra: TOQUE ? 1024 : 2048, raio: TOQUE ? 42 : 58, nuvem: TOQUE ? 2 : 1 })); ceu.hora = Number.isFinite(salvo?.hora) ? salvo.hora : 9; const parados = (m.parados = new Parados(cena, mapa.estaticos)); barra(0.95);
+LUZES.n = TOQUE ? 4 : 8; povoa(modelo); const mundo = monta(cena), farois = new Farois(cena, TOQUE ? 16 : 36), ceu = (m.ceu = new Ceu(cena, renderer, { sombra: TOQUE ? 1024 : 2048, raio: TOQUE ? 42 : 58, nuvem: TOQUE ? 2 : 1 })); ceu.hora = Number.isFinite(salvo?.hora) ? salvo.hora : 9; const parados = (m.parados = new Parados(cena, mapa.estaticos)); barra(0.95);
 m.lojas = lojas(); m.casas = casas(); const P2 = placas(cena, m.lojas, m.casas); fachadas(cena, m.casas); m.expo = new Expo(cena, expostos); m.minhas = so(salvo?.casas, (i) => m.casas.some((c) => c.id === i)); for (const c of m.casas) P2.muda(c, m.minhas.has(c.id));
 
 m.som = new Som(); m.fx = new Efeitos(cena, TOQUE ? 170 : 300); m.frota = new Frota(cena); m.camera = new Camera(cam); m.eventos = { o: {}, on(n, f) { (this.o[n] ||= []).push(f); }, emite(n, x) { for (const f of this.o[n] || []) f(x); } };
@@ -136,7 +136,7 @@ const V3 = new THREE.Vector3(), Q3 = new THREE.Quaternion(), E3 = new THREE.Eule
 const acorda = (c) => { for (const o of c.children) o.matrixWorldAutoUpdate = o.visible; };
 function desenha(dt, ja = false) {
   if (m.dentro) { const x = renderer.toneMappingExposure; renderer.toneMappingExposure = 0.95; renderer.render(m.dentro.cena, cam); renderer.toneMappingExposure = x; return; }
-  cam.updateMatrixWorld(); F1.setFromProjectionMatrix(M1.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); const J = m.jogador, foco = P3.set(J.x, J.y, J.z); if (estado === 'menu') foco.set(0, 2.4, 110); else foco.addScaledVector(V3.set(Math.sin(m.camera.a), 0, Math.cos(m.camera.a)), ceu.raio * 0.42); ceu.passo(dt, foco, estado === 'menu' ? foco : J); m.mar.ambiente(cam, ceu, m.neb, renderer); parados.foco = foco; parados.sombra = ceu.raio * 1.5; mundo.postes.passo(); mundo.moinhos.passo(m.tempo, cam, cena.fog.far); parados.passo(cam, dt, ja); m.expo.passo(cam.position, parados.q); some(cam, cena.fog.far); mundo.fios.passo(cam, renderer.domElement.height); const u = mundo.agua.u; u.t.value = m.tempo; u.sol.value.copy(ceu.dir); u.luz.value.copy(ceu.sol.color).multiplyScalar(ceu.sol.intensity / 3.1 * 0.62); u.amb.value.copy(ceu.hemi.color).multiplyScalar(ceu.hemi.intensity * 0.3); u.neb.value.copy(cena.fog.color); u.dn.value.set(cena.fog.near, cena.fog.far);
+  cam.updateMatrixWorld(); F1.setFromProjectionMatrix(M1.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); const J = m.jogador, foco = P3.set(J.x, J.y, J.z); if (estado === 'menu') foco.set(0, 2.4, 110); else foco.addScaledVector(V3.set(Math.sin(m.camera.a), 0, Math.cos(m.camera.a)), ceu.raio * 0.42); ceu.passo(dt, foco, estado === 'menu' ? foco : J); m.mar.ambiente(cam, ceu, m.neb, renderer); parados.foco = foco; parados.sombra = ceu.raio * 1.5; mundo.postes.passo(estado === 'menu' ? foco : J, cena.fog.far); farois.passo(m.frota.lista, J.carro, dt, cena.fog.far); mundo.moinhos.passo(m.tempo, cam, cena.fog.far); parados.passo(cam, dt, ja); m.expo.passo(cam.position, parados.q); some(cam, cena.fog.far); mundo.fios.passo(cam, renderer.domElement.height); const u = mundo.agua.u; u.t.value = m.tempo; u.sol.value.copy(ceu.dir); u.luz.value.copy(ceu.sol.color).multiplyScalar(ceu.sol.intensity / 3.1 * 0.62); u.amb.value.copy(ceu.hemi.color).multiplyScalar(ceu.hemi.intensity * 0.3); u.neb.value.copy(cena.fog.color); u.dn.value.set(cena.fog.near, cena.fog.far);
   for (let k = 0; k < estrelas.length; k++) { const s = estrelas[k], on = !m.pegas.has(k); M1.compose(V3.set(s.x, s.y + Math.sin(m.tempo * 2 + k) * 0.12 - 0.45, s.z), Q3.setFromEuler(E3.set(0, m.tempo * 1.8 + k, 0)), O3.setScalar(on ? 0.85 : 0.0001)); astros.setMatrixAt(k, M1); } astros.instanceMatrix.needsUpdate = true; acorda(cena); renderer.render(cena, cam);
 }
 

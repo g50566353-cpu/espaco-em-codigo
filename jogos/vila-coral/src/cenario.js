@@ -1,6 +1,6 @@
 // Tudo o que fica parado na tela: terreno, ruas, quadras, píer, ponte, mar, lago, céu e as cópias dos modelos com detalhe por distância.
 import * as THREE from 'three';
-import { caustica, geometria, modelo, MAT, U, noite, prepara, sombraLeve } from 'jogo/modelos.js';
+import { caustica, geometria, modelo, CEU, LUZES, MAT, U, noite, prepara, sombraLeve } from 'jogo/modelos.js';
 import { suave, limitar, mistura, semente } from 'jogo/base.js';
 import * as mapa from 'jogo/mapa.js';
 import { postes, hortas, fios, letreiros, canteiros, caminhos, moinhos } from 'jogo/povoa.js';
@@ -110,7 +110,7 @@ export class Agua {
         float dif = max(dot(N,sol),0.0); c *= amb + luz*(0.35+0.65*dif); float fr = pow(1.0-max(dot(N,V),0.0), 4.0); c = mix(c, neb*1.02, fr*0.55);
         vec3 R = reflect(-sol, N); c += luz*pow(max(dot(R,V),0.0), 140.0)*1.6*longe; c += luz*0.05*max(0.0, sin(P.x*1.3+t)*sin(P.z*1.1-t*1.2)-0.55)*longe;
         float beira = prof + 0.16*sin(t*0.8+P.x*0.12+P.z*0.1) + 0.07*sin(P.x*1.7+P.z*1.3); float esp = (1.0-smoothstep(0.10,0.34,beira))*0.85 + (1.0-smoothstep(0.0,0.10,abs(beira-0.72-0.2*sin(t*0.5))))*0.28; c = mix(c, (amb+luz*0.8)*vec3(0.95), clamp(esp,0.0,1.0)*(nivel>0.5?0.5:1.0));
-        float a = mix(0.42, 0.97, 1.0-exp(-prof*0.5)); a = max(a, esp*0.8); a = mix(a, 1.0, clamp(d*0.004,0.0,1.0)); c = mix(c, neb, smoothstep(dn.x, dn.y, d)); gl_FragColor = vec4(c, a);
+        float a = mix(0.42, 0.97, 1.0-exp(-prof*0.5)); a = max(a, esp*0.8); a = mix(a, 1.0, clamp(d*0.004,0.0,1.0)); c = mix(c, neb + luz*pow(max(dot(-V,sol),0.0), 8.0)*0.33, smoothstep(dn.x, dn.y, d)); gl_FragColor = vec4(c, a);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }` });
@@ -122,10 +122,10 @@ export class Agua {
 /** Céu, sol, lua, estrelas, nuvens do pacote e as luzes. hora vai de 0 a 24. */
 export class Ceu {
   constructor(cena, renderer, { sombra = 2048, raio = 60, nuvem = 1 } = {}) {
-    this.cena = cena; this.r = renderer; this.raio = raio; this.hora = 9; this.u = { cima: { value: C(0x3d9be9) }, baixo: { value: C(0xbfe6f7) }, sol: { value: new THREE.Vector3(0, 1, 0) }, brilho: { value: C(0xffe9b0) }, noite };
+    this.cena = cena; this.r = renderer; this.raio = raio; this.hora = 9; this.u = { ...CEU, tarde: { value: 0 }, sol: { value: new THREE.Vector3(0, 1, 0) }, brilho: { value: C(0xffe9b0) }, noite };
     this.domo = new THREE.Mesh(new THREE.SphereGeometry(1500, 32, 18), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: this.u, vertexShader: 'varying vec3 D; void main(){ D = position; gl_Position = (projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.0)).xyww; }',
-      fragmentShader: `varying vec3 D; uniform vec3 cima, baixo, sol, brilho; uniform float noite; float h(vec3 p){ return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5); }
-      void main(){ vec3 d = normalize(D); float a = max(d.y,0.0); vec3 c = mix(baixo, cima, 1.0-exp(-a*3.4)); float s = max(dot(d,sol),0.0); c += brilho*(pow(s,10.0)*0.22+pow(s,90.0)*0.35)*(1.0-noite); c = mix(c, vec3(3.2,2.9,2.1), smoothstep(0.9985,0.9990,s)*(1.0-noite)); float l = max(dot(d,-sol),0.0); c = mix(c, vec3(1.35,1.4,1.6), smoothstep(0.9988,0.9992,l)*noite); c += vec3(0.35,0.42,0.65)*pow(l,60.0)*0.3*noite;
+      fragmentShader: `varying vec3 D; uniform vec3 cima, baixo, sol, brilho; uniform float noite, tarde; float h(vec3 p){ return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5); }
+      void main(){ vec3 d = normalize(D); float a = max(d.y,0.0); vec3 c = mix(baixo, cima, 1.0-exp(-a*3.4)); float s = max(dot(d,sol),0.0); c += brilho*(pow(s,8.0)*0.22+pow(s,90.0)*0.4+pow(s,2.5)*exp(-a*5.0)*0.5*tarde)*(1.0-noite*0.9); c = mix(c, vec3(3.2,2.9,2.1), smoothstep(0.9985,0.9990,s)*(1.0-noite)); float l = max(dot(d,-sol),0.0); c = mix(c, vec3(1.35,1.4,1.6), smoothstep(0.9988,0.9992,l)*noite); c += vec3(0.35,0.42,0.65)*pow(l,60.0)*0.3*noite;
         vec3 q = floor(d*150.0); float e = h(q); vec3 f = fract(d*150.0)-0.5; if (e>0.991 && d.y>0.02) c += vec3(1.0,0.97,0.9)*smoothstep(0.42,0.0,length(f))*noite*(e-0.985)*90.0; gl_FragColor = vec4(c,1.0);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -138,10 +138,10 @@ export class Ceu {
   passo(dt, foco, perto = foco) {
     const H = this.hora, a = ((H - 6) / 12) * Math.PI, alt = Math.sin(a), dia = suave(-0.12, 0.22, alt), tarde = suave(0.5, 0.02, Math.abs(alt)) * (alt > -0.2 ? 1 : 0), u = this.u;
     noite.value = 1 - dia; const dir = u.sol.value.set(Math.cos(a) * 0.86, alt, 0.42).normalize();
-    const mix = (n, d, t) => C(n).lerp(C(d), dia).lerp(C(t), tarde * 0.75); u.cima.value.copy(mix(0x0a1636, 0x2f8fe6, 0x5a78c8)); u.baixo.value.copy(mix(0x22355f, 0xbce7f8, 0xffbf8a)); this.cena.fog.color.copy(u.baixo.value);
+    const mix = (n, d, t) => C(n).lerp(C(d), dia).lerp(C(t), tarde * 0.75); u.tarde.value = tarde; u.brilho.value.set(0xffe9b0).lerp(C(0xff8a3c), tarde); u.cima.value.copy(mix(0x081230, 0x1f7fe0, 0x4a62b8)); u.baixo.value.copy(mix(0x1c2d54, 0xaee0f7, 0xf6b898)); this.cena.fog.color.copy(u.baixo.value);
     // De noite quem ilumina é a lua, do lado oposto; a troca acontece quando as duas estão apagadas.
-    const lua = alt < -0.02, L = this.dir || (this.dir = new THREE.Vector3()); L.copy(dir); if (lua) L.negate(); L.y = Math.max(L.y, 0.26); L.normalize(); this.sol.color.copy(lua ? C(0x9db8ff) : C(0xfff3dc).lerp(C(0xffa860), tarde)); this.sol.intensity = lua ? 1.15 * suave(0.02, 0.25, -alt) : 3.1 * suave(-0.02, 0.24, alt);
-    this.hemi.intensity = mistura(1.75, 1.55, dia); this.hemi.color.copy(mix(0x8fa3e6, 0xe3f4ff, 0xffd9bd)); this.hemi.groundColor.copy(mix(0x5a6394, 0xb0a27d, 0xa98768));
+    const lua = alt < -0.02, L = this.dir || (this.dir = new THREE.Vector3()); L.copy(dir); if (lua) L.negate(); L.y = Math.max(L.y, 0.26); L.normalize(); this.sol.color.copy(lua ? C(0xb2c4f4) : C(0xfff0d0).lerp(C(0xff9a4e), tarde)); this.sol.intensity = lua ? 0.85 * suave(0.02, 0.25, -alt) : 3.9 * suave(-0.02, 0.17, alt);
+    this.hemi.intensity = mistura(1.05, 1.22, dia); this.hemi.color.copy(mix(0x8896cc, 0xcfe8ff, 0xddc4da)); this.hemi.groundColor.copy(mix(0x505878, 0xb9a47a, 0xa58072));
     // A sombra anda em passos do tamanho de um ponto dela: a borda não treme quando a pessoa caminha. A grade é presa a um lugar perto da pessoa;
     // presa ao centro do mapa, ela escorregava a cada quadro com o giro do sol e a sombra fina tremia.
     const s = this.sol.shadow, px = (this.raio * 2) / s.mapSize.x, z = L, x = new THREE.Vector3(0, 1, 0).cross(z).normalize(), y = new THREE.Vector3().crossVectors(z, x), p = foco, A = new THREE.Vector3(Math.round(perto.x / 8) * 8, Math.round(perto.y / 8) * 8, Math.round(perto.z / 8) * 8), rel = (e) => A.dot(e) + Math.round((p.dot(e) - A.dot(e)) / px) * px, cx = rel(x), cy = rel(y), cz = p.dot(z), T = this.sol.target.position; T.set(0, 0, 0).addScaledVector(x, cx).addScaledVector(y, cy).addScaledVector(z, cz); this.sol.position.copy(T).addScaledVector(L, 200);
@@ -171,11 +171,42 @@ export class Parados {
       t.malhas.forEach((m, k) => { if (m.count || c[k]) { m.count = c[k]; m.visible = c[k] > 0; m.instanceMatrix.needsUpdate = true; } }); }
   }
 }
-/** Brilho dos postes à noite: uma mancha de luz no chão e a lâmpada acesa, sem luz de verdade por poste. */
+/** Mancha de luz pintada, na cor certa (sRGB): o centro é quente e a borda some antes do fim do quadro. */
+function mancha(w, h, pinta) { const t = document.createElement('canvas'); t.width = w; t.height = h; pinta(t.getContext('2d'), w, h); const x = new THREE.CanvasTexture(t); x.colorSpace = THREE.SRGBColorSpace; return x; }
+const NO_CHAO = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 };
+/** Halos: quadros pequenos sempre de frente para a câmera, um desenho só para todos. Cada um tem lugar (e tamanho) e cor. */
+class Halos {
+  constructor(cena, max) {
+    const g = new THREE.InstancedBufferGeometry().copy(new THREE.PlaneGeometry(1, 1)); this.p = new THREE.InstancedBufferAttribute(new Float32Array(max * 4), 4); this.k = new THREE.InstancedBufferAttribute(new Float32Array(max * 3), 3); g.setAttribute('lugar', this.p); g.setAttribute('cor', this.k); g.instanceCount = 0; this.max = max; this.g = g; this.u = { forca: { value: 1 }, far: { value: 900 } };
+    // O halo chega meio metro para perto da câmera, para não cortar a lâmpada no meio.
+    this.m = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: this.u, vertexShader: 'attribute vec4 lugar; attribute vec3 cor; uniform float far; varying vec2 q; varying vec3 k; void main(){ q = uv-0.5; vec4 v = viewMatrix*vec4(lugar.xyz,1.0); float d = length(v.xyz); k = cor*(1.0-smoothstep(far*0.45, far*0.8, d)); v.xyz *= 1.0-min(0.5, d*0.5)/max(d,0.1); v.xy += position.xy*lugar.w; gl_Position = projectionMatrix*v; }', fragmentShader: 'varying vec2 q; varying vec3 k; uniform float forca; void main(){ float r = length(q)*2.0, a = max(0.0, 1.0-r); gl_FragColor = vec4(k*forca*(a*a*0.55+pow(a,8.0)), 1.0); }' })); this.m.frustumCulled = false; this.m.visible = false; this.m.renderOrder = 5; cena.add(this.m);
+  }
+  poe(i, x, y, z, tam, r, g, b) { this.p.setXYZW(i, x, y, z, tam); this.k.setXYZ(i, r, g, b); }
+  conta(n) { this.g.instanceCount = n; this.m.visible = n > 0; this.p.needsUpdate = this.k.needsUpdate = true; }
+}
+/** Postes acesos: lâmpada, halo e mancha no chão para todos; os mais perto também iluminam gente, carros, árvores e fachadas. */
 class Postes {
-  constructor(cena) { const g = new THREE.SphereGeometry(0.34, 10, 8), m = new THREE.MeshBasicMaterial({ color: 0xffe2a0, transparent: true, opacity: 0 }); this.m = new THREE.InstancedMesh(g, m, postes.length); const M = new THREE.Matrix4(); postes.forEach((p, i) => { M.makeScale(1, 0.4, 1).setPosition(p.x, p.y - 0.12, p.z); this.m.setMatrixAt(i, M); }); this.m.frustumCulled = false; cena.add(this.m);
-    const t = document.createElement('canvas'); t.width = t.height = 64; const c = t.getContext('2d'), r = c.createRadialGradient(32, 32, 2, 32, 32, 32); r.addColorStop(0, 'rgba(255,214,140,.85)'); r.addColorStop(0.5, 'rgba(255,196,110,.3)'); r.addColorStop(1, 'rgba(255,190,100,0)'); c.fillStyle = r; c.fillRect(0, 0, 64, 64); const p = new THREE.PlaneGeometry(14, 14); p.rotateX(-Math.PI / 2); this.c = new THREE.InstancedMesh(p, new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(t), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 }), postes.length); const e = new THREE.Euler(), o = new THREE.Vector3(), Q = new THREE.Quaternion(), um = new THREE.Vector3(1, 1, 1); postes.forEach((q, i) => { /* Na ladeira a mancha deita na pista; a do poste de estrada olha para o lado da rua. */ M.compose(o.set(q.x, q.chao + 0.05, q.z), Q.setFromEuler(e.set(0, q.a || 0, Math.atan(q.incl || 0) * (q.a === undefined ? 0 : -1), 'YXZ')), um); this.c.setMatrixAt(i, M); }); this.c.frustumCulled = false; this.c.renderOrder = 2; cena.add(this.c); }
-  passo() { const n = suave(0.35, 0.8, noite.value); this.m.visible = this.c.visible = n > 0.01; this.m.material.opacity = n; this.c.material.opacity = n * 0.7; }
+  constructor(cena) { const g = new THREE.SphereGeometry(0.34, 10, 8), m = new THREE.MeshBasicMaterial({ color: 0xffdc9a, transparent: true, opacity: 0 }); this.m = new THREE.InstancedMesh(g, m, postes.length); const M = new THREE.Matrix4(); this.h = new Halos(cena, postes.length); postes.forEach((p, i) => { M.makeScale(1, 0.4, 1).setPosition(p.x, p.y + 0.06, p.z); this.m.setMatrixAt(i, M); this.h.poe(i, p.x, p.y, p.z, 3.6, 1, 0.58, 0.22); }); this.h.conta(postes.length); this.m.frustumCulled = false; cena.add(this.m);
+    const t = mancha(128, 128, (c) => { const r = c.createRadialGradient(64, 64, 2, 64, 64, 64); for (const [q, a] of [[0, 0.95], [0.2, 0.72], [0.45, 0.36], [0.7, 0.12], [1, 0]]) r.addColorStop(q, `rgba(255,150,58,${a})`); c.fillStyle = r; c.fillRect(0, 0, 128, 128); }), p = new THREE.PlaneGeometry(17, 17); p.rotateX(-Math.PI / 2); this.c = new THREE.InstancedMesh(p, new THREE.MeshBasicMaterial({ map: t, opacity: 0, ...NO_CHAO }), postes.length); const e = new THREE.Euler(), o = new THREE.Vector3(), Q = new THREE.Quaternion(), um = new THREE.Vector3(1, 1, 1); postes.forEach((q, i) => { /* Na ladeira a mancha deita na pista; a do poste de estrada olha para o lado da rua. */ M.compose(o.set(q.x, q.chao + 0.05, q.z), Q.setFromEuler(e.set(0, q.a || 0, Math.atan(q.incl || 0) * (q.a === undefined ? 0 : -1), 'YXZ')), um); this.c.setMatrixAt(i, M); }); this.c.frustumCulled = false; this.c.renderOrder = 2; cena.add(this.c); this.l = postes.map(() => ({ p: null, d: 0 })); }
+  passo(foco, far) { const n = suave(0.35, 0.8, noite.value); this.m.visible = this.c.visible = this.h.m.visible = n > 0.01; this.m.material.opacity = n; this.c.material.opacity = n * 0.8; this.h.u.forca.value = n * 0.9; this.h.u.far.value = far; if (n < 0.01) return;
+    // A força vai a zero antes de o poste sair da lista dos mais perto: nenhuma luz acende ou apaga de repente.
+    const N = LUZES.n, L = []; for (const q of postes) { const d = Math.hypot(q.x - foco.x, q.z - foco.z); if (L.length > N && d >= L[N].d) continue; let i = L.length; while (i > 0 && L[i - 1].d > d) i--; L.splice(i, 0, { q, d }); if (L.length > N + 1) L.pop(); } const fim = Math.min(60, L[N]?.d ?? 60); for (let i = 0; i < N; i++) { const v = LUZES.postes.value[i], o = L[i]; if (!v) continue; if (o && o.d < fim) v.set(o.q.x, o.q.y - 0.2, o.q.z, limitar((fim - o.d) / 7, 0, 1)); else v.w = 0; } }
+}
+/** Faróis e lanternas dos veículos que estão andando ou com alguém dentro: halo na lâmpada e facho deitado na pista. */
+export class Farois {
+  constructor(cena, max = 36) {
+    this.max = max; this.h = new Halos(cena, max * 4); const t = mancha(128, 256, (c, w, h) => { const d = c.createImageData(w, h); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const v = 1 - j / h, larg = 0.2 + 0.3 * v, x = Math.abs(i / w - 0.5) / larg, a = Math.max(0, 1 - x * x) ** 2 * suave(0, 0.1, v) * (1 - v) ** 1.3, k = (j * w + i) * 4; d.data[k] = 255; d.data[k + 1] = 208; d.data[k + 2] = 124; d.data[k + 3] = a * 255; } c.putImageData(d, 0, 0); }), g = new THREE.PlaneGeometry(8.4, 16); g.rotateX(-Math.PI / 2); g.rotateY(Math.PI); g.translate(0, 0, 8);
+    this.c = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial({ map: t, ...NO_CHAO }), max); this.c.frustumCulled = false; this.c.renderOrder = 2; this.c.count = 0; this.c.visible = false; this.c.setColorAt(0, C(0xffffff)); cena.add(this.c); this.v = new THREE.Vector3(); this.M = new THREE.Matrix4(); this.k = C(0xffffff); LUZES.farol.value.w = 0;
+  }
+  passo(lista, meu, dt, far) {
+    const n = suave(0.35, 0.8, noite.value); LUZES.farol.value.w = 0; if (n < 0.01) { this.c.visible = this.h.m.visible = false; return; } let j = 0, f = 0; this.h.u.forca.value = n; this.h.u.far.value = far;
+    for (const c of lista) { const e = c.e; if (e.bicho || (e.meio !== 'terra' && !(c === meu && e.meio === 'ar'))) continue; const on = c.dono || c.trilho || Math.abs(c.v) > 0.6 ? 1 : 0; c.acesa = (c.acesa || 0) + (on - (c.acesa || 0)) * Math.min(1, dt * 5); const a = c.acesa, G = c.corpo.grupo; if (a < 0.02 || !G.visible || f >= this.max) continue;
+      const B = G.matrixWorld, v = this.v, y = limitar(c.H * 0.32, 0.55, 1), fr = c.L / 2 + 0.05, xs = e.duas ? [0] : [-c.W * 0.34, c.W * 0.34], ar = e.meio === 'ar';
+      if (!ar) for (const x of xs) { v.set(x, y, fr).applyMatrix4(B); this.h.poe(j++, v.x, v.y, v.z, 1.25, 1 * a, 0.86 * a, 0.6 * a); v.set(x, y + 0.05, -fr).applyMatrix4(B); this.h.poe(j++, v.x, v.y, v.z, 0.7, 0.9 * a, 0.07 * a, 0.04 * a); }
+      if (!c.noAr) { this.M.makeTranslation(0, 0.07, fr - 0.1).premultiply(B); this.c.setMatrixAt(f, this.M); this.k.setRGB(a * n, a * n, a * n); this.c.setColorAt(f, this.k); f++; }
+      if (c === meu) { v.set(0, ar ? 1.1 : y, fr).applyMatrix4(B); LUZES.farol.value.set(v.x, v.y, v.z, a * 1.4); LUZES.rumo.value.set(0, ar ? -0.12 : -0.02, 1).transformDirection(B); } }
+    this.h.conta(j); this.c.count = f; this.c.visible = f > 0; this.c.instanceMatrix.needsUpdate = true; this.c.instanceColor.needsUpdate = true;
+  }
 }
 /** Fios entre os postes: fitas viradas para a câmera que nunca ficam mais finas que um ponto da tela; de longe perdem a cor em vez de piscar. */
 class Fios {

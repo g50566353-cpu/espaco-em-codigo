@@ -33,6 +33,17 @@ export const lista = () => [...M.values()];
 
 /** Um só material para tudo: a cor vem do vértice, e o quarto número guarda a aspereza (vidro é liso). As janelas acendem à noite. */
 export const noite = { value: 0 };
+/** Cores do céu agora: o vidro e a pintura lisa refletem este céu. */
+export const CEU = { cima: { value: new THREE.Color(0x2f8fe6) }, baixo: { value: new THREE.Color(0xbce7f8) } };
+/** Luzes da noite que chegam nos modelos: os postes mais perto (posição e força) e o farol de quem dirige. São contas no material, e não luzes da cena: ligar e apagar não refaz nada. */
+export const LUZES = { n: 8, postes: { value: [] }, farol: { value: new THREE.Vector4() }, rumo: { value: new THREE.Vector3(0, 0, 1) } };
+// Neblina com sol: olhando para o lado do sol, o ar distante fica mais claro e mais quente, igual ao céu atrás dele.
+THREE.ShaderChunk.fog_fragment = THREE.ShaderChunk.fog_fragment.replace('gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor );', `vec3 corAr = fogColor;
+#if ( defined( STANDARD ) || defined( LAMBERT ) ) && NUM_DIR_LIGHTS > 0
+ if (fogFactor > 0.0 && fogNear > 5.0) corAr += directionalLights[0].color * pow(max(dot(normalize(-vViewPosition), directionalLights[0].direction), 0.0), 8.0) * 0.06;
+#endif
+ gl_FragColor.rgb = mix(gl_FragColor.rgb, corAr, fogFactor);`);
+if (!THREE.ShaderChunk.fog_fragment.includes('corAr')) throw new Error('a neblina do Three.js mudou de texto');
 /** Desenho da luz do sol no fundo do mar: linhas claras que andam sobre tudo o que está abaixo da superfície. */
 export const MARE = { t: { value: 0 }, luz: { value: 0 } };
 export function caustica(s) {
@@ -42,11 +53,22 @@ export function caustica(s) {
 }
 export function prepara(mat, extra) {
   mat.onBeforeCompile = (s) => {
-    s.uniforms.noite = noite;
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float noite; varying float vJanela;')
+    s.uniforms.noite = noite; Object.assign(s.uniforms, { ceuCima: CEU.cima, ceuBaixo: CEU.baixo, lampadas: LUZES.postes, farol: LUZES.farol, rumoFarol: LUZES.rumo }); while (LUZES.postes.value.length < LUZES.n) LUZES.postes.value.push(new THREE.Vector4());
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nuniform float noite; varying float vJanela, vPe; uniform vec3 ceuCima, ceuBaixo, rumoFarol; uniform vec4 lampadas[${LUZES.n}], farol;`)
+      // O pé de prédio, árvore e poste recebe menos luz do céu: a cor escurece de leve até 1,4 m do chão.
+      .replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= vPe;')
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(vColor.a, 0.12, 1.0);')
-      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vJanela * noite * vec3(1.0, 0.72, 0.36) * 1.15;\n if (vColor.a > 1.5) totalEmissiveRadiance += vColor.rgb * (0.35 + noite * 1.4);');
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float janela; varying float vJanela;').replace('#include <color_vertex>', '#include <color_vertex>\n vJanela = janela;'); caustica(s); extra?.(s);
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\n totalEmissiveRadiance += vJanela * noite * vec3(1.0, 0.5, 0.15) * 1.05;\n if (vColor.a > 1.5) totalEmissiveRadiance += vColor.rgb * (0.35 + noite * 1.4);
+ { vec3 vis = normalize(vViewPosition), nM = inverseTransformDirection(normal, viewMatrix); float rasa = 1.0 - max(dot(normal, vis), 0.0);
+#if NUM_HEMI_LIGHTS > 0
+  // Contorno: a borda da forma pega a luz do céu.
+  totalEmissiveRadiance += diffuseColor.rgb * hemisphereLights[0].skyColor * rasa * rasa * rasa * 0.22 * (0.6 + 0.4 * nM.y);
+#endif
+  if (vColor.a < 0.5) { vec3 rf = reflect(-inverseTransformDirection(vis, viewMatrix), nM); float pq = rasa * rasa; totalEmissiveRadiance += mix(ceuBaixo, ceuCima, 1.0 - exp(-max(rf.y, 0.0) * 3.4)) * smoothstep(-0.25, 0.1, rf.y) * (0.07 + 0.5 * pq * pq) * (1.0 - vColor.a * 2.0); }
+  if (noite > 0.3) { vec3 som = vec3(0.0); for (int i = 0; i < ${LUZES.n}; i++) { vec4 l = lampadas[i]; if (l.w > 0.0) { vec3 d = l.xyz - vMar; float r = dot(d, d), a = max(0.0, 1.0 - r / 225.0); som += vec3(1.0, 0.56, 0.22) * (l.w * a * a / (1.0 + r * 0.05) * max(0.0, dot(nM, d) * inversesqrt(r) * 0.8 + 0.2)); } }
+   if (farol.w > 0.0) { vec3 d = vMar - farol.xyz; float r = length(d); d /= max(r, 0.01); som += vec3(1.0, 0.9, 0.7) * (farol.w * smoothstep(0.86, 0.97, dot(d, rumoFarol)) * max(0.0, 1.0 - r / 38.0) * max(0.0, 0.25 - 0.75 * dot(nM, d))); }
+   totalEmissiveRadiance += diffuseColor.rgb * som * 2.6 * smoothstep(0.3, 0.8, noite); } }`);
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float janela; varying float vJanela, vPe;').replace('#include <color_vertex>', '#include <color_vertex>\n vJanela = janela; vPe = 1.0;\n#ifdef USE_INSTANCING\n vPe = mix(0.74, 1.0, smoothstep(0.0, 1.4, position.y));\n#endif'); caustica(s); extra?.(s);
   };
   mat.customProgramCacheKey = () => 'vila' + (extra ? extra.name : ''); return mat;
 }
