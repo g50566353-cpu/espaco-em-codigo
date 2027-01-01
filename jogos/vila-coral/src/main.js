@@ -152,7 +152,7 @@ let certeza = 0; $('#zerar').onclick = () => { if (Date.now() - certeza > 4000) 
 const vol = () => { const a = +$('#vSom').value, b = +$('#vMus').value; m.som.volume(a, b); try { localStorage.setItem('vila-coral-som', JSON.stringify([a, b])); } catch { /* sem armazenamento */ } }; try { const v = JSON.parse(localStorage.getItem('vila-coral-som')); if (Array.isArray(v)) { $('#vSom').value = v[0]; $('#vMus').value = v[1]; m.som.vol = +v[0]; m.som.volM = +v[1]; } } catch { /* sem armazenamento */ } $('#vSom').oninput = $('#vMus').oninput = vol;
 
 /* ---------- tamanho e desempenho ---------- */
-// px: pontos por ponto da tela. mp: limite em milhões de pontos, para a tela grande do tablet não pesar mais que a do celular. q: distância em que as coisas aparecem. s: sombra.
+// px: pontos por ponto da tela. mp: limite em milhões de pontos, que só age em telas muito grandes, como a do iPad Pro. q: distância em que as coisas aparecem. s: sombra.
 const NIVEIS = [{ px: 2, mp: 3, q: 1.15, s: 1 }, { px: 1.5, mp: 2.2, q: 1, s: 1 }, { px: 1.25, mp: 1.6, q: 0.85, s: 1 }, { px: 1, mp: 1.1, q: 0.7, s: 1 }, { px: 0.8, mp: 0.75, q: 0.55, s: 1 }, { px: 0.65, mp: 0.5, q: 0.45, s: 0 }], CHAVE_N = 'vila-coral-nivel-' + APARELHO;
 let fixo = false, pronto = false, nivel = TOQUE ? 2 : 1; const PISO = TOQUE ? 1 : 0;
 // Começa na qualidade que este aparelho aguentou da última vez.

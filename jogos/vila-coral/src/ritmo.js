@@ -1,7 +1,7 @@
 // Qualidade automática: decide pelo tempo entre quadros, sem tocar na tela. Fica separada para poder ser testada com tempos inventados.
 /**
  * Mede em janelas de 1,5 s e ignora engasgos soltos. Desce quando a imagem atrasa e sobe quando sobra folga por bastante tempo.
- * Se descer duas vezes não melhora nada, quem segura os quadros é o aparelho (modo de pouca energia, 30 por segundo) e não o desenho:
+ * Se descer até o fim não melhora nada, quem segura os quadros é o aparelho (modo de pouca energia, 30 por segundo) e não o desenho:
  * a qualidade volta ao que era e só cai de novo se ficar mais lento que isso.
  */
 export class Ritmo {
@@ -9,7 +9,8 @@ export class Ritmo {
   muda(n) { this.nivel = n; this.aquece = 1; this.folga = 0; this.firme = 0; return n; }
   /** Recebe o tempo do quadro em segundos. Devolve o nível novo quando ele muda; senão, null. */
   passo(dt) {
-    if (dt > 0.25) return null;   // a página estava parada, não lenta
+    // Um quadro muito longo sozinho é a página que estava parada. Dois seguidos já são lentidão.
+    if (dt > 0.25) { if (!this.longo) { this.longo = true; return null; } dt = Math.min(dt, 0.5); } else this.longo = false;
     if (this.aquece > 0) { this.aquece -= dt; return null; }
     this.l.push(dt); this.soma += dt; if (this.soma < 1.5) return null;
     const l = this.l.sort((a, b) => a - b), n = Math.max(1, Math.floor(l.length * 0.9)); let med = 0; for (let i = 0; i < n; i++) med += l[i] / n; this.l = []; this.soma = 0;
@@ -17,7 +18,7 @@ export class Ritmo {
     const lento = med > 0.0235 && med > this.teto * 1.2;
     if (this.prova) {
       const p = this.prova; if (med < p.med * 0.9) this.prova = null;
-      else if (this.nivel - p.de >= 2 || this.nivel >= this.max) { this.prova = null; this.teto = med; return this.muda(p.de); }
+      else if (this.nivel >= this.max) { this.prova = null; this.teto = med; return this.muda(p.de); }
     }
     if (lento && this.nivel < this.max) {
       // Subiu há pouco e não aguentou: demora cada vez mais para tentar de novo.
