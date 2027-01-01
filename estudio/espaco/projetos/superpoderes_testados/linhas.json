@@ -1,0 +1,9510 @@
+{
+ "titulo": "5 superpoderes testados com a física da vida real",
+ "total": 433.359,
+ "linhas": [
+  {
+   "id": "A1",
+   "texto": "Nos filmes, ter superpoderes parece perfeito.",
+   "t0": 0.25,
+   "t1": 3.77,
+   "dur": 3.52,
+   "pausa": 0.1,
+   "arquivo": "voz_final/A1.wav",
+   "pedacos": [
+    {
+     "texto": "Nos filmes, ter superpoderes parece perfeito.",
+     "bruto": "Nos filmes, ter *superpoderes* parece perfeito.",
+     "ouro": [
+      "superpoderes"
+     ],
+     "ver": [
+      "mascote",
+      "onibus"
+     ],
+     "t0": 0.37,
+     "t1": 3.55,
+     "palavras": [
+      {
+       "t": "Nos",
+       "t0": 0.37,
+       "t1": 0.53
+      },
+      {
+       "t": "filmes,",
+       "t0": 0.63,
+       "t1": 1.05
+      },
+      {
+       "t": "ter",
+       "t0": 1.29,
+       "t1": 1.39
+      },
+      {
+       "t": "superpoderes",
+       "t0": 1.55,
+       "t1": 2.31
+      },
+      {
+       "t": "parece",
+       "t0": 2.39,
+       "t1": 2.69
+      },
+      {
+       "t": "perfeito.",
+       "t0": 2.87,
+       "t1": 3.55
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "texto": "Mas se a física da vida real entrar no meio, quase todos viram um desastre em segundos.",
+   "t0": 3.87,
+   "t1": 9.49,
+   "dur": 5.62,
+   "pausa": 0.15,
+   "arquivo": "voz_final/A2.wav",
+   "pedacos": [
+    {
+     "texto": "Mas se a física da vida real entrar no meio,",
+     "bruto": "Mas se a física da *vida real* entrar no meio,",
+     "ouro": [
+      "vida real"
+     ],
+     "ver": [
+      "afunda"
+     ],
+     "t0": 3.99,
+     "t1": 6.15,
+     "palavras": [
+      {
+       "t": "Mas",
+       "t0": 3.99,
+       "t1": 4.09
+      },
+      {
+       "t": "se",
+       "t0": 4.13,
+       "t1": 4.17
+      },
+      {
+       "t": "a",
+       "t0": 4.21,
+       "t1": 4.23
+      },
+      {
+       "t": "física",
+       "t0": 4.39,
+       "t1": 4.71
+      },
+      {
+       "t": "da",
+       "t0": 4.75,
+       "t1": 4.81
+      },
+      {
+       "t": "vida",
+       "t0": 4.87,
+       "t1": 5.05
+      },
+      {
+       "t": "real",
+       "t0": 5.11,
+       "t1": 5.37
+      },
+      {
+       "t": "entrar",
+       "t0": 5.41,
+       "t1": 5.69
+      },
+      {
+       "t": "no",
+       "t0": 5.73,
+       "t1": 5.81
+      },
+      {
+       "t": "meio,",
+       "t0": 5.87,
+       "t1": 6.15
+      }
+     ]
+    },
+    {
+     "texto": "quase todos viram um desastre em segundos.",
+     "bruto": "quase todos viram um *desastre* em segundos.",
+     "ouro": [
+      "desastre"
+     ],
+     "ver": [
+      "partido",
+      "carimbo"
+     ],
+     "t0": 6.53,
+     "t1": 9.27,
+     "palavras": [
+      {
+       "t": "quase",
+       "t0": 6.53,
+       "t1": 6.87
+      },
+      {
+       "t": "todos",
+       "t0": 7.09,
+       "t1": 7.45
+      },
+      {
+       "t": "viram",
+       "t0": 7.51,
+       "t1": 7.69
+      },
+      {
+       "t": "um",
+       "t0": 7.71,
+       "t1": 7.79
+      },
+      {
+       "t": "desastre",
+       "t0": 7.85,
+       "t1": 8.41
+      },
+      {
+       "t": "em",
+       "t0": 8.45,
+       "t1": 8.55
+      },
+      {
+       "t": "segundos.",
+       "t0": 8.61,
+       "t1": 9.27
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "texto": "Hoje a gente vai testar cinco superpoderes famosos, e o último é tão bizarro que você nunca mais vai querer ter ele.",
+   "t0": 9.64,
+   "t1": 17.22,
+   "dur": 7.58,
+   "pausa": 0.8,
+   "arquivo": "voz_final/A3.wav",
+   "pedacos": [
+    {
+     "texto": "Hoje a gente vai testar cinco superpoderes famosos,",
+     "bruto": "Hoje a gente vai testar *cinco* superpoderes famosos,",
+     "ouro": [
+      "cinco"
+     ],
+     "ver": [
+      "cinco"
+     ],
+     "t0": 9.76,
+     "t1": 12.74,
+     "palavras": [
+      {
+       "t": "Hoje",
+       "t0": 9.76,
+       "t1": 10.06
+      },
+      {
+       "t": "a",
+       "t0": 10.26,
+       "t1": 10.28
+      },
+      {
+       "t": "gente",
+       "t0": 10.34,
+       "t1": 10.52
+      },
+      {
+       "t": "vai",
+       "t0": 10.54,
+       "t1": 10.64
+      },
+      {
+       "t": "testar",
+       "t0": 10.68,
+       "t1": 10.98
+      },
+      {
+       "t": "cinco",
+       "t0": 11.2,
+       "t1": 11.48
+      },
+      {
+       "t": "superpoderes",
+       "t0": 11.56,
+       "t1": 12.2
+      },
+      {
+       "t": "famosos,",
+       "t0": 12.24,
+       "t1": 12.74
+      }
+     ]
+    },
+    {
+     "texto": "e o último é tão bizarro",
+     "bruto": "e o último é tão *bizarro*",
+     "ouro": [
+      "bizarro"
+     ],
+     "ver": [
+      "quinto"
+     ],
+     "t0": 13.12,
+     "t1": 14.74,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 13.12,
+       "t1": 13.16
+      },
+      {
+       "t": "o",
+       "t0": 13.2,
+       "t1": 13.26
+      },
+      {
+       "t": "último",
+       "t0": 13.36,
+       "t1": 13.72
+      },
+      {
+       "t": "é",
+       "t0": 13.78,
+       "t1": 13.82
+      },
+      {
+       "t": "tão",
+       "t0": 14.04,
+       "t1": 14.2
+      },
+      {
+       "t": "bizarro",
+       "t0": 14.26,
+       "t1": 14.74
+      }
+     ]
+    },
+    {
+     "texto": "que você nunca mais vai querer ter ele.",
+     "bruto": "que você nunca mais vai querer ter ele.",
+     "ouro": [],
+     "ver": [
+      "quinto"
+     ],
+     "t0": 15.04,
+     "t1": 17,
+     "palavras": [
+      {
+       "t": "que",
+       "t0": 15.04,
+       "t1": 15.12
+      },
+      {
+       "t": "você",
+       "t0": 15.14,
+       "t1": 15.42
+      },
+      {
+       "t": "nunca",
+       "t0": 15.58,
+       "t1": 15.96
+      },
+      {
+       "t": "mais",
+       "t0": 16,
+       "t1": 16.219
+      },
+      {
+       "t": "vai",
+       "t0": 16.24,
+       "t1": 16.34
+      },
+      {
+       "t": "querer",
+       "t0": 16.36,
+       "t1": 16.56
+      },
+      {
+       "t": "ter",
+       "t0": 16.64,
+       "t1": 16.74
+      },
+      {
+       "t": "ele.",
+       "t0": 16.82,
+       "t1": 17
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "texto": "Poder número um: superforça.",
+   "t0": 18.02,
+   "t1": 20.62,
+   "dur": 2.6,
+   "pausa": 0.5,
+   "arquivo": "voz_final/B1.wav",
+   "pedacos": [
+    {
+     "texto": "Poder número um: superforça.",
+     "bruto": "Poder número um: *superforça*.",
+     "ouro": [
+      "superforça"
+     ],
+     "ver": [
+      "titulo"
+     ],
+     "t0": 18.14,
+     "t1": 20.4,
+     "palavras": [
+      {
+       "t": "Poder",
+       "t0": 18.14,
+       "t1": 18.44
+      },
+      {
+       "t": "número",
+       "t0": 18.52,
+       "t1": 18.76
+      },
+      {
+       "t": "um:",
+       "t0": 18.84,
+       "t1": 19
+      },
+      {
+       "t": "superforça.",
+       "t0": 19.6,
+       "t1": 20.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "texto": "Você mete a mão embaixo de um caminhão de vinte toneladas e levanta tudo. Fácil, né?",
+   "t0": 21.12,
+   "t1": 26.6,
+   "dur": 5.48,
+   "pausa": 0.2,
+   "arquivo": "voz_final/B2.wav",
+   "pedacos": [
+    {
+     "texto": "Você mete a mão embaixo de um caminhão de vinte toneladas",
+     "bruto": "Você mete a mão embaixo de um caminhão de *vinte* toneladas",
+     "ouro": [
+      "vinte"
+     ],
+     "ver": [
+      "caminhao"
+     ],
+     "t0": 21.24,
+     "t1": 24.36,
+     "palavras": [
+      {
+       "t": "Você",
+       "t0": 21.24,
+       "t1": 21.46
+      },
+      {
+       "t": "mete",
+       "t0": 21.54,
+       "t1": 21.76
+      },
+      {
+       "t": "a",
+       "t0": 21.8,
+       "t1": 21.82
+      },
+      {
+       "t": "mão",
+       "t0": 21.9,
+       "t1": 22.02
+      },
+      {
+       "t": "embaixo",
+       "t0": 22.06,
+       "t1": 22.52
+      },
+      {
+       "t": "de",
+       "t0": 22.54,
+       "t1": 22.6
+      },
+      {
+       "t": "um",
+       "t0": 22.62,
+       "t1": 22.68
+      },
+      {
+       "t": "caminhão",
+       "t0": 22.72,
+       "t1": 23.1
+      },
+      {
+       "t": "de",
+       "t0": 23.16,
+       "t1": 23.3
+      },
+      {
+       "t": "vinte",
+       "t0": 23.48,
+       "t1": 23.7
+      },
+      {
+       "t": "toneladas",
+       "t0": 23.76,
+       "t1": 24.36
+      }
+     ]
+    },
+    {
+     "texto": "e levanta tudo. Fácil, né?",
+     "bruto": "e levanta tudo. Fácil, né?",
+     "ouro": [],
+     "ver": [
+      "caminhao"
+     ],
+     "t0": 24.44,
+     "t1": 26.38,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 24.44,
+       "t1": 24.46
+      },
+      {
+       "t": "levanta",
+       "t0": 24.52,
+       "t1": 24.9
+      },
+      {
+       "t": "tudo.",
+       "t0": 25.1,
+       "t1": 25.38
+      },
+      {
+       "t": "Fácil,",
+       "t0": 25.88,
+       "t1": 26.2
+      },
+      {
+       "t": "né?",
+       "t0": 26.28,
+       "t1": 26.38
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B3",
+   "texto": "Só que o peso dele não some. Ele desce pelos seus braços, passa pelas pernas e vai parar todinho na sola dos seus dois pés.",
+   "t0": 26.8,
+   "t1": 35.1,
+   "dur": 8.3,
+   "pausa": 0.2,
+   "arquivo": "voz_final/B3.wav",
+   "pedacos": [
+    {
+     "texto": "Só que o peso dele não some.",
+     "bruto": "Só que o peso dele não some.",
+     "ouro": [],
+     "ver": [
+      "caminhao"
+     ],
+     "t0": 26.92,
+     "t1": 28.68,
+     "palavras": [
+      {
+       "t": "Só",
+       "t0": 26.92,
+       "t1": 27
+      },
+      {
+       "t": "que",
+       "t0": 27.04,
+       "t1": 27.1
+      },
+      {
+       "t": "o",
+       "t0": 27.12,
+       "t1": 27.14
+      },
+      {
+       "t": "peso",
+       "t0": 27.32,
+       "t1": 27.6
+      },
+      {
+       "t": "dele",
+       "t0": 27.66,
+       "t1": 27.96
+      },
+      {
+       "t": "não",
+       "t0": 28.04,
+       "t1": 28.28
+      },
+      {
+       "t": "some.",
+       "t0": 28.36,
+       "t1": 28.68
+      }
+     ]
+    },
+    {
+     "texto": "Ele desce pelos seus braços,",
+     "bruto": "Ele desce pelos seus braços,",
+     "ouro": [],
+     "ver": [
+      "peso"
+     ],
+     "t0": 29.16,
+     "t1": 30.66,
+     "palavras": [
+      {
+       "t": "Ele",
+       "t0": 29.16,
+       "t1": 29.32
+      },
+      {
+       "t": "desce",
+       "t0": 29.44,
+       "t1": 29.76
+      },
+      {
+       "t": "pelos",
+       "t0": 29.78,
+       "t1": 29.96
+      },
+      {
+       "t": "seus",
+       "t0": 30,
+       "t1": 30.18
+      },
+      {
+       "t": "braços,",
+       "t0": 30.24,
+       "t1": 30.66
+      }
+     ]
+    },
+    {
+     "texto": "passa pelas pernas",
+     "bruto": "passa pelas pernas",
+     "ouro": [],
+     "ver": [
+      "peso"
+     ],
+     "t0": 30.98,
+     "t1": 32,
+     "palavras": [
+      {
+       "t": "passa",
+       "t0": 30.98,
+       "t1": 31.22
+      },
+      {
+       "t": "pelas",
+       "t0": 31.3,
+       "t1": 31.54
+      },
+      {
+       "t": "pernas",
+       "t0": 31.64,
+       "t1": 32
+      }
+     ]
+    },
+    {
+     "texto": "e vai parar todinho na sola dos seus dois pés.",
+     "bruto": "e vai parar todinho na *sola* dos seus dois pés.",
+     "ouro": [
+      "sola"
+     ],
+     "ver": [
+      "sola"
+     ],
+     "t0": 32.14,
+     "t1": 34.88,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 32.14,
+       "t1": 32.16
+      },
+      {
+       "t": "vai",
+       "t0": 32.22,
+       "t1": 32.36
+      },
+      {
+       "t": "parar",
+       "t0": 32.4,
+       "t1": 32.58
+      },
+      {
+       "t": "todinho",
+       "t0": 32.779,
+       "t1": 33.26
+      },
+      {
+       "t": "na",
+       "t0": 33.3,
+       "t1": 33.38
+      },
+      {
+       "t": "sola",
+       "t0": 33.56,
+       "t1": 33.8
+      },
+      {
+       "t": "dos",
+       "t0": 33.84,
+       "t1": 33.96
+      },
+      {
+       "t": "seus",
+       "t0": 33.98,
+       "t1": 34.18
+      },
+      {
+       "t": "dois",
+       "t0": 34.24,
+       "t1": 34.48
+      },
+      {
+       "t": "pés.",
+       "t0": 34.58,
+       "t1": 34.88
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B4",
+   "texto": "São vinte toneladas num pedacinho de chão menor que uma folha de papel!",
+   "t0": 35.3,
+   "t1": 39.84,
+   "dur": 4.54,
+   "pausa": 0.2,
+   "arquivo": "voz_final/B4.wav",
+   "pedacos": [
+    {
+     "texto": "São vinte toneladas",
+     "bruto": "São vinte toneladas",
+     "ouro": [],
+     "ver": [
+      "sola"
+     ],
+     "t0": 35.42,
+     "t1": 36.66,
+     "palavras": [
+      {
+       "t": "São",
+       "t0": 35.42,
+       "t1": 35.6
+      },
+      {
+       "t": "vinte",
+       "t0": 35.82,
+       "t1": 36.04
+      },
+      {
+       "t": "toneladas",
+       "t0": 36.1,
+       "t1": 36.66
+      }
+     ]
+    },
+    {
+     "texto": "num pedacinho de chão menor que uma folha de papel!",
+     "bruto": "num pedacinho de chão menor que uma folha de *papel*!",
+     "ouro": [
+      "papel"
+     ],
+     "ver": [
+      "folha"
+     ],
+     "t0": 36.7,
+     "t1": 39.62,
+     "palavras": [
+      {
+       "t": "num",
+       "t0": 36.7,
+       "t1": 36.84
+      },
+      {
+       "t": "pedacinho",
+       "t0": 36.88,
+       "t1": 37.44
+      },
+      {
+       "t": "de",
+       "t0": 37.48,
+       "t1": 37.56
+      },
+      {
+       "t": "chão",
+       "t0": 37.66,
+       "t1": 37.88
+      },
+      {
+       "t": "menor",
+       "t0": 37.94,
+       "t1": 38.32
+      },
+      {
+       "t": "que",
+       "t0": 38.38,
+       "t1": 38.44
+      },
+      {
+       "t": "uma",
+       "t0": 38.48,
+       "t1": 38.58
+      },
+      {
+       "t": "folha",
+       "t0": 38.8,
+       "t1": 39.04
+      },
+      {
+       "t": "de",
+       "t0": 39.08,
+       "t1": 39.12
+      },
+      {
+       "t": "papel!",
+       "t0": 39.2,
+       "t1": 39.62
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B5",
+   "texto": "Dá umas cinco vezes a pressão de um pneu de caminhão. O asfalto racha e você afunda no chão igual um prego na madeira.",
+   "t0": 40.04,
+   "t1": 47.46,
+   "dur": 7.42,
+   "pausa": 0.2,
+   "arquivo": "voz_final/B5.wav",
+   "pedacos": [
+    {
+     "texto": "Dá umas cinco vezes a pressão de um pneu de caminhão.",
+     "bruto": "Dá umas *cinco* vezes a pressão de um pneu de caminhão.",
+     "ouro": [
+      "cinco"
+     ],
+     "ver": [
+      "pneu"
+     ],
+     "t0": 40.16,
+     "t1": 42.88,
+     "palavras": [
+      {
+       "t": "Dá",
+       "t0": 40.16,
+       "t1": 40.26
+      },
+      {
+       "t": "umas",
+       "t0": 40.3,
+       "t1": 40.52
+      },
+      {
+       "t": "cinco",
+       "t0": 40.6,
+       "t1": 40.86
+      },
+      {
+       "t": "vezes",
+       "t0": 40.98,
+       "t1": 41.28
+      },
+      {
+       "t": "a",
+       "t0": 41.32,
+       "t1": 41.34
+      },
+      {
+       "t": "pressão",
+       "t0": 41.42,
+       "t1": 41.76
+      },
+      {
+       "t": "de",
+       "t0": 41.78,
+       "t1": 41.84
+      },
+      {
+       "t": "um",
+       "t0": 41.86,
+       "t1": 41.96
+      },
+      {
+       "t": "pneu",
+       "t0": 41.98,
+       "t1": 42.3
+      },
+      {
+       "t": "de",
+       "t0": 42.34,
+       "t1": 42.42
+      },
+      {
+       "t": "caminhão.",
+       "t0": 42.46,
+       "t1": 42.88
+      }
+     ]
+    },
+    {
+     "texto": "O asfalto racha",
+     "bruto": "O asfalto racha",
+     "ouro": [],
+     "ver": [
+      "racha"
+     ],
+     "t0": 43.44,
+     "t1": 44.46,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 43.44,
+       "t1": 43.48
+      },
+      {
+       "t": "asfalto",
+       "t0": 43.54,
+       "t1": 43.94
+      },
+      {
+       "t": "racha",
+       "t0": 44.08,
+       "t1": 44.46
+      }
+     ]
+    },
+    {
+     "texto": "e você afunda no chão",
+     "bruto": "e você afunda no chão",
+     "ouro": [],
+     "ver": [
+      "afunda"
+     ],
+     "t0": 44.74,
+     "t1": 45.9,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 44.74,
+       "t1": 44.78
+      },
+      {
+       "t": "você",
+       "t0": 44.82,
+       "t1": 45.02
+      },
+      {
+       "t": "afunda",
+       "t0": 45.06,
+       "t1": 45.5
+      },
+      {
+       "t": "no",
+       "t0": 45.52,
+       "t1": 45.66
+      },
+      {
+       "t": "chão",
+       "t0": 45.7,
+       "t1": 45.9
+      }
+     ]
+    },
+    {
+     "texto": "igual um prego na madeira.",
+     "bruto": "igual um *prego* na madeira.",
+     "ouro": [
+      "prego"
+     ],
+     "ver": [
+      "prego"
+     ],
+     "t0": 45.94,
+     "t1": 47.24,
+     "palavras": [
+      {
+       "t": "igual",
+       "t0": 45.94,
+       "t1": 46.18
+      },
+      {
+       "t": "um",
+       "t0": 46.22,
+       "t1": 46.26
+      },
+      {
+       "t": "prego",
+       "t0": 46.42,
+       "t1": 46.68
+      },
+      {
+       "t": "na",
+       "t0": 46.72,
+       "t1": 46.78
+      },
+      {
+       "t": "madeira.",
+       "t0": 46.84,
+       "t1": 47.24
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B6",
+   "texto": "Reprovado!",
+   "t0": 47.66,
+   "t1": 48.74,
+   "dur": 1.08,
+   "pausa": 0.1,
+   "arquivo": "voz_final/B6.wav",
+   "pedacos": [
+    {
+     "texto": "Reprovado!",
+     "bruto": "*Reprovado*!",
+     "ouro": [
+      "Reprovado"
+     ],
+     "ver": [
+      "carimbo"
+     ],
+     "t0": 47.78,
+     "t1": 48.52,
+     "palavras": [
+      {
+       "t": "Reprovado!",
+       "t0": 47.78,
+       "t1": 48.52
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B65",
+   "texto": "Pro asfalto aguentar, cada sapato seu teria que ser umas cinco vezes maior. Um super-herói com pé de palhaço!",
+   "t0": 48.84,
+   "t1": 55.84,
+   "dur": 7,
+   "pausa": 0.6,
+   "arquivo": "voz_final/B65.wav",
+   "pedacos": [
+    {
+     "texto": "Pro asfalto aguentar,",
+     "bruto": "Pro asfalto aguentar,",
+     "ouro": [],
+     "ver": [
+      "sapatao"
+     ],
+     "t0": 48.96,
+     "t1": 50,
+     "palavras": [
+      {
+       "t": "Pro",
+       "t0": 48.96,
+       "t1": 49.06
+      },
+      {
+       "t": "asfalto",
+       "t0": 49.1,
+       "t1": 49.5
+      },
+      {
+       "t": "aguentar,",
+       "t0": 49.54,
+       "t1": 50
+      }
+     ]
+    },
+    {
+     "texto": "cada sapato seu teria que ser umas cinco vezes maior.",
+     "bruto": "cada sapato seu teria que ser umas cinco vezes *maior*.",
+     "ouro": [
+      "maior"
+     ],
+     "ver": [
+      "sapatao"
+     ],
+     "t0": 50.28,
+     "t1": 53.32,
+     "palavras": [
+      {
+       "t": "cada",
+       "t0": 50.28,
+       "t1": 50.52
+      },
+      {
+       "t": "sapato",
+       "t0": 50.62,
+       "t1": 50.98
+      },
+      {
+       "t": "seu",
+       "t0": 51.12,
+       "t1": 51.28
+      },
+      {
+       "t": "teria",
+       "t0": 51.34,
+       "t1": 51.56
+      },
+      {
+       "t": "que",
+       "t0": 51.6,
+       "t1": 51.72
+      },
+      {
+       "t": "ser",
+       "t0": 51.78,
+       "t1": 51.86
+      },
+      {
+       "t": "umas",
+       "t0": 51.9,
+       "t1": 52.1
+      },
+      {
+       "t": "cinco",
+       "t0": 52.22,
+       "t1": 52.52
+      },
+      {
+       "t": "vezes",
+       "t0": 52.64,
+       "t1": 52.94
+      },
+      {
+       "t": "maior.",
+       "t0": 52.98,
+       "t1": 53.32
+      }
+     ]
+    },
+    {
+     "texto": "Um super-herói com pé de palhaço!",
+     "bruto": "Um super-herói com pé de *palhaço*!",
+     "ouro": [
+      "palhaço"
+     ],
+     "ver": [
+      "sapatao"
+     ],
+     "t0": 53.78,
+     "t1": 55.62,
+     "palavras": [
+      {
+       "t": "Um",
+       "t0": 53.78,
+       "t1": 53.88
+      },
+      {
+       "t": "super-herói",
+       "t0": 53.94,
+       "t1": 54.46
+      },
+      {
+       "t": "com",
+       "t0": 54.52,
+       "t1": 54.62
+      },
+      {
+       "t": "pé",
+       "t0": 54.74,
+       "t1": 54.84
+      },
+      {
+       "t": "de",
+       "t0": 54.9,
+       "t1": 55.02
+      },
+      {
+       "t": "palhaço!",
+       "t0": 55.04,
+       "t1": 55.62
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B7",
+   "texto": "Tá, mas e se o chão fosse indestrutível? Aí quem quebra é o objeto.",
+   "t0": 56.44,
+   "t1": 61.32,
+   "dur": 4.88,
+   "pausa": 0.3,
+   "arquivo": "voz_final/B7.wav",
+   "pedacos": [
+    {
+     "texto": "Tá, mas e se o chão fosse indestrutível?",
+     "bruto": "Tá, mas e se o chão fosse indestrutível?",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 56.56,
+     "t1": 59.3,
+     "palavras": [
+      {
+       "t": "Tá,",
+       "t0": 56.56,
+       "t1": 56.72
+      },
+      {
+       "t": "mas",
+       "t0": 57.16,
+       "t1": 57.4
+      },
+      {
+       "t": "e",
+       "t0": 57.52,
+       "t1": 57.56
+      },
+      {
+       "t": "se",
+       "t0": 57.62,
+       "t1": 57.68
+      },
+      {
+       "t": "o",
+       "t0": 57.7,
+       "t1": 57.74
+      },
+      {
+       "t": "chão",
+       "t0": 57.82,
+       "t1": 58.02
+      },
+      {
+       "t": "fosse",
+       "t0": 58.06,
+       "t1": 58.4
+      },
+      {
+       "t": "indestrutível?",
+       "t0": 58.46,
+       "t1": 59.3
+      }
+     ]
+    },
+    {
+     "texto": "Aí quem quebra é o objeto.",
+     "bruto": "Aí quem quebra é o *objeto*.",
+     "ouro": [
+      "objeto"
+     ],
+     "ver": [
+      "aviao"
+     ],
+     "t0": 59.82,
+     "t1": 61.1,
+     "palavras": [
+      {
+       "t": "Aí",
+       "t0": 59.82,
+       "t1": 59.96
+      },
+      {
+       "t": "quem",
+       "t0": 60.02,
+       "t1": 60.18
+      },
+      {
+       "t": "quebra",
+       "t0": 60.22,
+       "t1": 60.46
+      },
+      {
+       "t": "é",
+       "t0": 60.5,
+       "t1": 60.52
+      },
+      {
+       "t": "o",
+       "t0": 60.54,
+       "t1": 60.56
+      },
+      {
+       "t": "objeto.",
+       "t0": 60.6,
+       "t1": 61.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B8",
+   "texto": "Um avião é feito pra espalhar o peso pelas asas e pelas rodas. Ninguém projetou ele pra ficar apoiado em duas mãozinhas.",
+   "t0": 61.62,
+   "t1": 69.08,
+   "dur": 7.46,
+   "pausa": 0.2,
+   "arquivo": "voz_final/B8.wav",
+   "pedacos": [
+    {
+     "texto": "Um avião é feito pra espalhar o peso",
+     "bruto": "Um avião é feito pra espalhar o peso",
+     "ouro": [],
+     "ver": [
+      "aviao"
+     ],
+     "t0": 61.74,
+     "t1": 63.72,
+     "palavras": [
+      {
+       "t": "Um",
+       "t0": 61.74,
+       "t1": 61.82
+      },
+      {
+       "t": "avião",
+       "t0": 61.88,
+       "t1": 62.28
+      },
+      {
+       "t": "é",
+       "t0": 62.34,
+       "t1": 62.42
+      },
+      {
+       "t": "feito",
+       "t0": 62.48,
+       "t1": 62.72
+      },
+      {
+       "t": "pra",
+       "t0": 62.74,
+       "t1": 62.82
+      },
+      {
+       "t": "espalhar",
+       "t0": 62.86,
+       "t1": 63.26
+      },
+      {
+       "t": "o",
+       "t0": 63.3,
+       "t1": 63.34
+      },
+      {
+       "t": "peso",
+       "t0": 63.46,
+       "t1": 63.72
+      }
+     ]
+    },
+    {
+     "texto": "pelas asas",
+     "bruto": "pelas asas",
+     "ouro": [],
+     "ver": [
+      "asas"
+     ],
+     "t0": 63.8,
+     "t1": 64.559,
+     "palavras": [
+      {
+       "t": "pelas",
+       "t0": 63.8,
+       "t1": 64.14
+      },
+      {
+       "t": "asas",
+       "t0": 64.279,
+       "t1": 64.559
+      }
+     ]
+    },
+    {
+     "texto": "e pelas rodas.",
+     "bruto": "e pelas rodas.",
+     "ouro": [],
+     "ver": [
+      "rodas"
+     ],
+     "t0": 64.639,
+     "t1": 65.44,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 64.639,
+       "t1": 64.66
+      },
+      {
+       "t": "pelas",
+       "t0": 64.74,
+       "t1": 64.98
+      },
+      {
+       "t": "rodas.",
+       "t0": 65.04,
+       "t1": 65.44
+      }
+     ]
+    },
+    {
+     "texto": "Ninguém projetou ele",
+     "bruto": "Ninguém projetou ele",
+     "ouro": [],
+     "ver": [
+      "aviao"
+     ],
+     "t0": 65.86,
+     "t1": 66.94,
+     "palavras": [
+      {
+       "t": "Ninguém",
+       "t0": 65.86,
+       "t1": 66.22
+      },
+      {
+       "t": "projetou",
+       "t0": 66.28,
+       "t1": 66.7
+      },
+      {
+       "t": "ele",
+       "t0": 66.78,
+       "t1": 66.94
+      }
+     ]
+    },
+    {
+     "texto": "pra ficar apoiado em duas mãozinhas.",
+     "bruto": "pra ficar apoiado em duas *mãozinhas*.",
+     "ouro": [
+      "mãozinhas"
+     ],
+     "ver": [
+      "maos"
+     ],
+     "t0": 66.96,
+     "t1": 68.86,
+     "palavras": [
+      {
+       "t": "pra",
+       "t0": 66.96,
+       "t1": 67.08
+      },
+      {
+       "t": "ficar",
+       "t0": 67.12,
+       "t1": 67.3
+      },
+      {
+       "t": "apoiado",
+       "t0": 67.32,
+       "t1": 67.74
+      },
+      {
+       "t": "em",
+       "t0": 67.76,
+       "t1": 67.86
+      },
+      {
+       "t": "duas",
+       "t0": 67.98,
+       "t1": 68.2
+      },
+      {
+       "t": "mãozinhas.",
+       "t0": 68.26,
+       "t1": 68.86
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B9",
+   "texto": "Você puxa com tudo... e fica só com um pedaço da lataria.",
+   "t0": 69.28,
+   "t1": 73.48,
+   "dur": 4.2,
+   "pausa": 0.2,
+   "arquivo": "voz_final/B9.wav",
+   "pedacos": [
+    {
+     "texto": "Você puxa com tudo...",
+     "bruto": "Você puxa com tudo...",
+     "ouro": [],
+     "ver": [
+      "maos"
+     ],
+     "t0": 69.4,
+     "t1": 70.74,
+     "palavras": [
+      {
+       "t": "Você",
+       "t0": 69.4,
+       "t1": 69.7
+      },
+      {
+       "t": "puxa",
+       "t0": 69.74,
+       "t1": 70.02
+      },
+      {
+       "t": "com",
+       "t0": 70.06,
+       "t1": 70.18
+      },
+      {
+       "t": "tudo...",
+       "t0": 70.4,
+       "t1": 70.74
+      }
+     ]
+    },
+    {
+     "texto": "e fica só com um pedaço da lataria.",
+     "bruto": "e fica só com um pedaço da *lataria*.",
+     "ouro": [
+      "lataria"
+     ],
+     "ver": [
+      "lataria"
+     ],
+     "t0": 71.24,
+     "t1": 73.26,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 71.24,
+       "t1": 71.28
+      },
+      {
+       "t": "fica",
+       "t0": 71.36,
+       "t1": 71.54
+      },
+      {
+       "t": "só",
+       "t0": 71.74,
+       "t1": 71.88
+      },
+      {
+       "t": "com",
+       "t0": 71.94,
+       "t1": 72
+      },
+      {
+       "t": "um",
+       "t0": 72.02,
+       "t1": 72.14
+      },
+      {
+       "t": "pedaço",
+       "t0": 72.18,
+       "t1": 72.64
+      },
+      {
+       "t": "da",
+       "t0": 72.68,
+       "t1": 72.74
+      },
+      {
+       "t": "lataria.",
+       "t0": 72.78,
+       "t1": 73.26
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B10",
+   "texto": "Aí você tenta um prédio, pela quina. Só que cada pedaço da parede foi feito pra segurar o que tá em cima dele, e mais nada. O prédio nem se mexe, e você vai embora com um tijolo.",
+   "t0": 73.68,
+   "t1": 85.02,
+   "dur": 11.34,
+   "pausa": 0.2,
+   "arquivo": "voz_final/B10.wav",
+   "pedacos": [
+    {
+     "texto": "Aí você tenta um prédio, pela quina.",
+     "bruto": "Aí você tenta um *prédio*, pela quina.",
+     "ouro": [
+      "prédio"
+     ],
+     "ver": [
+      "predio"
+     ],
+     "t0": 73.8,
+     "t1": 75.74,
+     "palavras": [
+      {
+       "t": "Aí",
+       "t0": 73.8,
+       "t1": 73.92
+      },
+      {
+       "t": "você",
+       "t0": 73.94,
+       "t1": 74.16
+      },
+      {
+       "t": "tenta",
+       "t0": 74.22,
+       "t1": 74.4
+      },
+      {
+       "t": "um",
+       "t0": 74.44,
+       "t1": 74.56
+      },
+      {
+       "t": "prédio,",
+       "t0": 74.58,
+       "t1": 74.94
+      },
+      {
+       "t": "pela",
+       "t0": 75.16,
+       "t1": 75.32
+      },
+      {
+       "t": "quina.",
+       "t0": 75.44,
+       "t1": 75.74
+      }
+     ]
+    },
+    {
+     "texto": "Só que cada pedaço da parede",
+     "bruto": "Só que cada pedaço da parede",
+     "ouro": [],
+     "ver": [
+      "predio"
+     ],
+     "t0": 76.2,
+     "t1": 77.778,
+     "palavras": [
+      {
+       "t": "Só",
+       "t0": 76.2,
+       "t1": 76.32
+      },
+      {
+       "t": "que",
+       "t0": 76.34,
+       "t1": 76.54
+      },
+      {
+       "t": "cada",
+       "t0": 76.6,
+       "t1": 76.82
+      },
+      {
+       "t": "pedaço",
+       "t0": 76.9,
+       "t1": 77.26
+      },
+      {
+       "t": "da",
+       "t0": 77.28,
+       "t1": 77.43
+      },
+      {
+       "t": "parede",
+       "t0": 77.44,
+       "t1": 77.778
+      }
+     ]
+    },
+    {
+     "texto": "foi feito pra segurar o que tá em cima dele, e mais nada.",
+     "bruto": "foi feito pra segurar o que tá em *cima* dele, e mais nada.",
+     "ouro": [
+      "cima"
+     ],
+     "ver": [
+      "predio"
+     ],
+     "t0": 77.8,
+     "t1": 81.12,
+     "palavras": [
+      {
+       "t": "foi",
+       "t0": 77.8,
+       "t1": 77.997
+      },
+      {
+       "t": "feito",
+       "t0": 78.01,
+       "t1": 78.32
+      },
+      {
+       "t": "pra",
+       "t0": 78.34,
+       "t1": 78.491
+      },
+      {
+       "t": "segurar",
+       "t0": 78.501,
+       "t1": 78.796
+      },
+      {
+       "t": "o",
+       "t0": 78.815,
+       "t1": 78.894
+      },
+      {
+       "t": "que",
+       "t0": 78.899,
+       "t1": 79.06
+      },
+      {
+       "t": "tá",
+       "t0": 79.1,
+       "t1": 79.268
+      },
+      {
+       "t": "em",
+       "t0": 79.279,
+       "t1": 79.447
+      },
+      {
+       "t": "cima",
+       "t0": 79.458,
+       "t1": 79.732
+      },
+      {
+       "t": "dele,",
+       "t0": 79.749,
+       "t1": 80.04
+      },
+      {
+       "t": "e",
+       "t0": 80.26,
+       "t1": 80.391
+      },
+      {
+       "t": "mais",
+       "t0": 80.399,
+       "t1": 80.708
+      },
+      {
+       "t": "nada.",
+       "t0": 80.728,
+       "t1": 81.12
+      }
+     ]
+    },
+    {
+     "texto": "O prédio nem se mexe,",
+     "bruto": "O prédio nem se mexe,",
+     "ouro": [],
+     "ver": [
+      "predio"
+     ],
+     "t0": 81.58,
+     "t1": 82.94,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 81.58,
+       "t1": 81.696
+      },
+      {
+       "t": "prédio",
+       "t0": 81.703,
+       "t1": 82.082
+      },
+      {
+       "t": "nem",
+       "t0": 82.106,
+       "t1": 82.327
+      },
+      {
+       "t": "se",
+       "t0": 82.341,
+       "t1": 82.52
+      },
+      {
+       "t": "mexe,",
+       "t0": 82.58,
+       "t1": 82.94
+      }
+     ]
+    },
+    {
+     "texto": "e você vai embora com um tijolo.",
+     "bruto": "e você vai embora com um *tijolo*.",
+     "ouro": [
+      "tijolo"
+     ],
+     "ver": [
+      "tijolo"
+     ],
+     "t0": 83.18,
+     "t1": 84.8,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 83.18,
+       "t1": 83.272
+      },
+      {
+       "t": "você",
+       "t0": 83.278,
+       "t1": 83.497
+      },
+      {
+       "t": "vai",
+       "t0": 83.511,
+       "t1": 83.687
+      },
+      {
+       "t": "embora",
+       "t0": 83.698,
+       "t1": 84.02
+      },
+      {
+       "t": "com",
+       "t0": 84.06,
+       "t1": 84.247
+      },
+      {
+       "t": "um",
+       "t0": 84.259,
+       "t1": 84.402
+      },
+      {
+       "t": "tijolo.",
+       "t0": 84.411,
+       "t1": 84.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B11",
+   "texto": "Reprovado de novo!",
+   "t0": 85.22,
+   "t1": 86.88,
+   "dur": 1.66,
+   "pausa": 0.1,
+   "arquivo": "voz_final/B11.wav",
+   "pedacos": [
+    {
+     "texto": "Reprovado de novo!",
+     "bruto": "Reprovado de novo!",
+     "ouro": [],
+     "ver": [
+      "carimbo"
+     ],
+     "t0": 85.34,
+     "t1": 86.66,
+     "palavras": [
+      {
+       "t": "Reprovado",
+       "t0": 85.34,
+       "t1": 85.986
+      },
+      {
+       "t": "de",
+       "t0": 86.027,
+       "t1": 86.23
+      },
+      {
+       "t": "novo!",
+       "t0": 86.242,
+       "t1": 86.66
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B12",
+   "texto": "Se na terra deu ruim, imagina lá no céu...",
+   "t0": 86.98,
+   "t1": 89.62,
+   "dur": 2.64,
+   "pausa": 0.5,
+   "arquivo": "voz_final/B12.wav",
+   "pedacos": [
+    {
+     "texto": "Se na terra deu ruim,",
+     "bruto": "Se na terra deu ruim,",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 87.1,
+     "t1": 88.16,
+     "palavras": [
+      {
+       "t": "Se",
+       "t0": 87.1,
+       "t1": 87.232
+      },
+      {
+       "t": "na",
+       "t0": 87.241,
+       "t1": 87.373
+      },
+      {
+       "t": "terra",
+       "t0": 87.382,
+       "t1": 87.639
+      },
+      {
+       "t": "deu",
+       "t0": 87.655,
+       "t1": 87.84
+      },
+      {
+       "t": "ruim,",
+       "t0": 87.9,
+       "t1": 88.16
+      }
+     ]
+    },
+    {
+     "texto": "imagina lá no céu...",
+     "bruto": "imagina lá no *céu*...",
+     "ouro": [
+      "céu"
+     ],
+     "ver": [
+      "ceu"
+     ],
+     "t0": 88.42,
+     "t1": 89.4,
+     "palavras": [
+      {
+       "t": "imagina",
+       "t0": 88.42,
+       "t1": 88.802
+      },
+      {
+       "t": "lá",
+       "t0": 88.826,
+       "t1": 88.975
+      },
+      {
+       "t": "no",
+       "t0": 88.984,
+       "t1": 89.133
+      },
+      {
+       "t": "céu...",
+       "t0": 89.143,
+       "t1": 89.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "texto": "Poder número dois: voar.",
+   "t0": 90.12,
+   "t1": 92.5,
+   "dur": 2.38,
+   "pausa": 0.5,
+   "arquivo": "voz_final/C1.wav",
+   "pedacos": [
+    {
+     "texto": "Poder número dois: voar.",
+     "bruto": "Poder número dois: *voar*.",
+     "ouro": [
+      "voar"
+     ],
+     "ver": [
+      "titulo"
+     ],
+     "t0": 90.24,
+     "t1": 92.28,
+     "palavras": [
+      {
+       "t": "Poder",
+       "t0": 90.24,
+       "t1": 90.573
+      },
+      {
+       "t": "número",
+       "t0": 90.594,
+       "t1": 90.981
+      },
+      {
+       "t": "dois:",
+       "t0": 91.006,
+       "t1": 91.36
+      },
+      {
+       "t": "voar.",
+       "t0": 91.88,
+       "t1": 92.28
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "texto": "Você dobra os joelhos, dá um pulo e sobe, feliz da vida, até passar das nuvens. Que vista!",
+   "t0": 93,
+   "t1": 100.2,
+   "dur": 7.2,
+   "pausa": 0.2,
+   "arquivo": "voz_final/C2.wav",
+   "pedacos": [
+    {
+     "texto": "Você dobra os joelhos, dá um pulo",
+     "bruto": "Você dobra os joelhos, dá um pulo",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 93.12,
+     "t1": 95.22,
+     "palavras": [
+      {
+       "t": "Você",
+       "t0": 93.12,
+       "t1": 93.362
+      },
+      {
+       "t": "dobra",
+       "t0": 93.378,
+       "t1": 93.667
+      },
+      {
+       "t": "os",
+       "t0": 93.685,
+       "t1": 93.834
+      },
+      {
+       "t": "joelhos,",
+       "t0": 93.844,
+       "t1": 94.3
+      },
+      {
+       "t": "dá",
+       "t0": 94.54,
+       "t1": 94.643
+      },
+      {
+       "t": "um",
+       "t0": 94.65,
+       "t1": 94.76
+      },
+      {
+       "t": "pulo",
+       "t0": 94.94,
+       "t1": 95.22
+      }
+     ]
+    },
+    {
+     "texto": "e sobe, feliz da vida,",
+     "bruto": "e sobe, feliz da vida,",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 95.38,
+     "t1": 97.319,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 95.38,
+       "t1": 95.42
+      },
+      {
+       "t": "sobe,",
+       "t0": 95.62,
+       "t1": 95.96
+      },
+      {
+       "t": "feliz",
+       "t0": 96.24,
+       "t1": 96.68
+      },
+      {
+       "t": "da",
+       "t0": 96.708,
+       "t1": 96.935
+      },
+      {
+       "t": "vida,",
+       "t0": 96.95,
+       "t1": 97.319
+      }
+     ]
+    },
+    {
+     "texto": "até passar das nuvens. Que vista!",
+     "bruto": "até passar das *nuvens*. Que vista!",
+     "ouro": [
+      "nuvens"
+     ],
+     "ver": [
+      "nuvens"
+     ],
+     "t0": 97.343,
+     "t1": 99.98,
+     "palavras": [
+      {
+       "t": "até",
+       "t0": 97.343,
+       "t1": 97.66
+      },
+      {
+       "t": "passar",
+       "t0": 97.7,
+       "t1": 98.025
+      },
+      {
+       "t": "das",
+       "t0": 98.045,
+       "t1": 98.235
+      },
+      {
+       "t": "nuvens.",
+       "t0": 98.247,
+       "t1": 98.64
+      },
+      {
+       "t": "Que",
+       "t0": 99.12,
+       "t1": 99.28
+      },
+      {
+       "t": "vista!",
+       "t0": 99.48,
+       "t1": 99.98
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "texto": "Só que, na altura dos aviões, faz uns cinquenta graus negativos. O congelador da sua casa é quentinho perto disso.",
+   "t0": 100.4,
+   "t1": 107.8,
+   "dur": 7.4,
+   "pausa": 0.2,
+   "arquivo": "voz_final/C3.wav",
+   "pedacos": [
+    {
+     "texto": "Só que, na altura dos aviões,",
+     "bruto": "Só que, na altura dos aviões,",
+     "ouro": [],
+     "ver": [
+      "aviaoalto"
+     ],
+     "t0": 100.52,
+     "t1": 102.26,
+     "palavras": [
+      {
+       "t": "Só",
+       "t0": 100.52,
+       "t1": 100.656
+      },
+      {
+       "t": "que,",
+       "t0": 100.665,
+       "t1": 100.9
+      },
+      {
+       "t": "na",
+       "t0": 101.14,
+       "t1": 101.288
+      },
+      {
+       "t": "altura",
+       "t0": 101.297,
+       "t1": 101.63
+      },
+      {
+       "t": "dos",
+       "t0": 101.651,
+       "t1": 101.845
+      },
+      {
+       "t": "aviões,",
+       "t0": 101.857,
+       "t1": 102.26
+      }
+     ]
+    },
+    {
+     "texto": "faz uns cinquenta graus negativos.",
+     "bruto": "faz uns cinquenta graus *negativos*.",
+     "ouro": [
+      "negativos"
+     ],
+     "ver": [
+      "termometro"
+     ],
+     "t0": 102.46,
+     "t1": 104.46,
+     "palavras": [
+      {
+       "t": "faz",
+       "t0": 102.46,
+       "t1": 102.61
+      },
+      {
+       "t": "uns",
+       "t0": 102.62,
+       "t1": 102.78
+      },
+      {
+       "t": "cinquenta",
+       "t0": 103.22,
+       "t1": 103.401
+      },
+      {
+       "t": "graus",
+       "t0": 103.413,
+       "t1": 103.763
+      },
+      {
+       "t": "negativos.",
+       "t0": 103.786,
+       "t1": 104.46
+      }
+     ]
+    },
+    {
+     "texto": "O congelador da sua casa",
+     "bruto": "O congelador da sua casa",
+     "ouro": [],
+     "ver": [
+      "congelador"
+     ],
+     "t0": 104.96,
+     "t1": 106.199,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 104.96,
+       "t1": 105.049
+      },
+      {
+       "t": "congelador",
+       "t0": 105.055,
+       "t1": 105.511
+      },
+      {
+       "t": "da",
+       "t0": 105.54,
+       "t1": 105.67
+      },
+      {
+       "t": "sua",
+       "t0": 105.678,
+       "t1": 105.86
+      },
+      {
+       "t": "casa",
+       "t0": 105.94,
+       "t1": 106.199
+      }
+     ]
+    },
+    {
+     "texto": "é quentinho perto disso.",
+     "bruto": "é *quentinho* perto disso.",
+     "ouro": [
+      "quentinho"
+     ],
+     "ver": [
+      "congelador"
+     ],
+     "t0": 106.215,
+     "t1": 107.58,
+     "palavras": [
+      {
+       "t": "é",
+       "t0": 106.215,
+       "t1": 106.325
+      },
+      {
+       "t": "quentinho",
+       "t0": 106.332,
+       "t1": 106.839
+      },
+      {
+       "t": "perto",
+       "t0": 106.872,
+       "t1": 107.2
+      },
+      {
+       "t": "disso.",
+       "t0": 107.28,
+       "t1": 107.58
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "texto": "E o ar lá em cima é tão fino, que quase não tem oxigênio pra respirar.",
+   "t0": 108,
+   "t1": 112.34,
+   "dur": 4.34,
+   "pausa": 0.2,
+   "arquivo": "voz_final/C4.wav",
+   "pedacos": [
+    {
+     "texto": "E o ar lá em cima é tão fino,",
+     "bruto": "E o ar lá em cima é tão fino,",
+     "ouro": [],
+     "ver": [
+      "ar"
+     ],
+     "t0": 108.12,
+     "t1": 109.84,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 108.12,
+       "t1": 108.204
+      },
+      {
+       "t": "o",
+       "t0": 108.21,
+       "t1": 108.294
+      },
+      {
+       "t": "ar",
+       "t0": 108.299,
+       "t1": 108.422
+      },
+      {
+       "t": "lá",
+       "t0": 108.43,
+       "t1": 108.56
+      },
+      {
+       "t": "em",
+       "t0": 108.6,
+       "t1": 108.775
+      },
+      {
+       "t": "cima",
+       "t0": 108.786,
+       "t1": 109.07
+      },
+      {
+       "t": "é",
+       "t0": 109.088,
+       "t1": 109.208
+      },
+      {
+       "t": "tão",
+       "t0": 109.216,
+       "t1": 109.46
+      },
+      {
+       "t": "fino,",
+       "t0": 109.56,
+       "t1": 109.84
+      }
+     ]
+    },
+    {
+     "texto": "que quase não tem oxigênio pra respirar.",
+     "bruto": "que quase não tem *oxigênio* pra respirar.",
+     "ouro": [
+      "oxigênio"
+     ],
+     "ver": [
+      "ar"
+     ],
+     "t0": 110.14,
+     "t1": 112.12,
+     "palavras": [
+      {
+       "t": "que",
+       "t0": 110.14,
+       "t1": 110.316
+      },
+      {
+       "t": "quase",
+       "t0": 110.328,
+       "t1": 110.588
+      },
+      {
+       "t": "não",
+       "t0": 110.605,
+       "t1": 110.781
+      },
+      {
+       "t": "tem",
+       "t0": 110.792,
+       "t1": 110.98
+      },
+      {
+       "t": "oxigênio",
+       "t0": 111.02,
+       "t1": 111.423
+      },
+      {
+       "t": "pra",
+       "t0": 111.449,
+       "t1": 111.633
+      },
+      {
+       "t": "respirar.",
+       "t0": 111.645,
+       "t1": 112.12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C5",
+   "texto": "Sem máscara, até um piloto treinado tem menos de um minuto antes de ficar confuso. Logo depois, ele apaga.",
+   "t0": 112.54,
+   "t1": 119.56,
+   "dur": 7.02,
+   "pausa": 0.2,
+   "arquivo": "voz_final/C5.wav",
+   "pedacos": [
+    {
+     "texto": "Sem máscara, até um piloto treinado",
+     "bruto": "Sem máscara, até um piloto treinado",
+     "ouro": [],
+     "ver": [
+      "relogio"
+     ],
+     "t0": 112.66,
+     "t1": 114.92,
+     "palavras": [
+      {
+       "t": "Sem",
+       "t0": 112.66,
+       "t1": 112.837
+      },
+      {
+       "t": "máscara,",
+       "t0": 112.848,
+       "t1": 113.26
+      },
+      {
+       "t": "até",
+       "t0": 113.58,
+       "t1": 113.802
+      },
+      {
+       "t": "um",
+       "t0": 113.816,
+       "t1": 113.986
+      },
+      {
+       "t": "piloto",
+       "t0": 113.997,
+       "t1": 114.378
+      },
+      {
+       "t": "treinado",
+       "t0": 114.402,
+       "t1": 114.92
+      }
+     ]
+    },
+    {
+     "texto": "tem menos de um minuto",
+     "bruto": "tem menos de um *minuto*",
+     "ouro": [
+      "minuto"
+     ],
+     "ver": [
+      "relogio"
+     ],
+     "t0": 115,
+     "t1": 116.145,
+     "palavras": [
+      {
+       "t": "tem",
+       "t0": 115,
+       "t1": 115.193
+      },
+      {
+       "t": "menos",
+       "t0": 115.205,
+       "t1": 115.489
+      },
+      {
+       "t": "de",
+       "t0": 115.508,
+       "t1": 115.654
+      },
+      {
+       "t": "um",
+       "t0": 115.664,
+       "t1": 115.82
+      },
+      {
+       "t": "minuto",
+       "t0": 115.86,
+       "t1": 116.145
+      }
+     ]
+    },
+    {
+     "texto": "antes de ficar confuso.",
+     "bruto": "antes de ficar confuso.",
+     "ouro": [],
+     "ver": [
+      "relogio"
+     ],
+     "t0": 116.163,
+     "t1": 117.36,
+     "palavras": [
+      {
+       "t": "antes",
+       "t0": 116.163,
+       "t1": 116.409
+      },
+      {
+       "t": "de",
+       "t0": 116.424,
+       "t1": 116.551
+      },
+      {
+       "t": "ficar",
+       "t0": 116.559,
+       "t1": 116.82
+      },
+      {
+       "t": "confuso.",
+       "t0": 116.88,
+       "t1": 117.36
+      }
+     ]
+    },
+    {
+     "texto": "Logo depois, ele apaga.",
+     "bruto": "Logo depois, ele *apaga*.",
+     "ouro": [
+      "apaga"
+     ],
+     "ver": [
+      "relogio"
+     ],
+     "t0": 117.84,
+     "t1": 119.34,
+     "palavras": [
+      {
+       "t": "Logo",
+       "t0": 117.84,
+       "t1": 118.081
+      },
+      {
+       "t": "depois,",
+       "t0": 118.096,
+       "t1": 118.5
+      },
+      {
+       "t": "ele",
+       "t0": 118.78,
+       "t1": 118.974
+      },
+      {
+       "t": "apaga.",
+       "t0": 118.986,
+       "t1": 119.34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C6",
+   "texto": "E você tá lá de camiseta! Congela, desmaia, e volta pro chão do jeito mais rápido que existe.",
+   "t0": 119.76,
+   "t1": 126.24,
+   "dur": 6.48,
+   "pausa": 0.2,
+   "arquivo": "voz_final/C6.wav",
+   "pedacos": [
+    {
+     "texto": "E você tá lá de camiseta!",
+     "bruto": "E você tá lá de camiseta!",
+     "ouro": [],
+     "ver": [
+      "gelo"
+     ],
+     "t0": 119.88,
+     "t1": 121.26,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 119.88,
+       "t1": 119.964
+      },
+      {
+       "t": "você",
+       "t0": 119.969,
+       "t1": 120.168
+      },
+      {
+       "t": "tá",
+       "t0": 120.18,
+       "t1": 120.302
+      },
+      {
+       "t": "lá",
+       "t0": 120.31,
+       "t1": 120.44
+      },
+      {
+       "t": "de",
+       "t0": 120.48,
+       "t1": 120.655
+      },
+      {
+       "t": "camiseta!",
+       "t0": 120.666,
+       "t1": 121.26
+      }
+     ]
+    },
+    {
+     "texto": "Congela, desmaia,",
+     "bruto": "Congela, *desmaia*,",
+     "ouro": [
+      "desmaia"
+     ],
+     "ver": [
+      "gelo"
+     ],
+     "t0": 121.76,
+     "t1": 123.1,
+     "palavras": [
+      {
+       "t": "Congela,",
+       "t0": 121.76,
+       "t1": 122.34
+      },
+      {
+       "t": "desmaia,",
+       "t0": 122.58,
+       "t1": 123.1
+      }
+     ]
+    },
+    {
+     "texto": "e volta pro chão do jeito mais rápido que existe.",
+     "bruto": "e volta pro chão do jeito mais rápido que existe.",
+     "ouro": [],
+     "ver": [
+      "queda"
+     ],
+     "t0": 123.4,
+     "t1": 126.02,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 123.4,
+       "t1": 123.44
+      },
+      {
+       "t": "volta",
+       "t0": 123.6,
+       "t1": 123.836
+      },
+      {
+       "t": "pro",
+       "t0": 123.851,
+       "t1": 124.01
+      },
+      {
+       "t": "chão",
+       "t0": 124.02,
+       "t1": 124.218
+      },
+      {
+       "t": "do",
+       "t0": 124.231,
+       "t1": 124.36
+      },
+      {
+       "t": "jeito",
+       "t0": 124.42,
+       "t1": 124.701
+      },
+      {
+       "t": "mais",
+       "t0": 124.719,
+       "t1": 124.955
+      },
+      {
+       "t": "rápido",
+       "t0": 124.97,
+       "t1": 125.297
+      },
+      {
+       "t": "que",
+       "t0": 125.317,
+       "t1": 125.52
+      },
+      {
+       "t": "existe.",
+       "t0": 125.58,
+       "t1": 126.02
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C7",
+   "texto": "Reprovado!",
+   "t0": 126.44,
+   "t1": 127.521,
+   "dur": 1.081,
+   "pausa": 0.1,
+   "arquivo": "voz_final/C7.wav",
+   "pedacos": [
+    {
+     "texto": "Reprovado!",
+     "bruto": "*Reprovado*!",
+     "ouro": [
+      "Reprovado"
+     ],
+     "ver": [
+      "carimbo"
+     ],
+     "t0": 126.56,
+     "t1": 127.301,
+     "palavras": [
+      {
+       "t": "Reprovado!",
+       "t0": 126.56,
+       "t1": 127.301
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C8",
+   "texto": "Então é só voar baixinho, né? Até aparecer o primeiro besouro.",
+   "t0": 127.621,
+   "t1": 131.242,
+   "dur": 3.621,
+   "pausa": 0.6,
+   "arquivo": "voz_final/C8.wav",
+   "pedacos": [
+    {
+     "texto": "Então é só voar baixinho, né?",
+     "bruto": "Então é só voar *baixinho*, né?",
+     "ouro": [
+      "baixinho"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 127.741,
+     "t1": 129.241,
+     "palavras": [
+      {
+       "t": "Então",
+       "t0": 127.741,
+       "t1": 128.033
+      },
+      {
+       "t": "é",
+       "t0": 128.051,
+       "t1": 128.155
+      },
+      {
+       "t": "só",
+       "t0": 128.162,
+       "t1": 128.312
+      },
+      {
+       "t": "voar",
+       "t0": 128.322,
+       "t1": 128.582
+      },
+      {
+       "t": "baixinho,",
+       "t0": 128.622,
+       "t1": 129.034
+      },
+      {
+       "t": "né?",
+       "t0": 129.06,
+       "t1": 129.241
+      }
+     ]
+    },
+    {
+     "texto": "Até aparecer o primeiro besouro.",
+     "bruto": "Até aparecer o primeiro *besouro*.",
+     "ouro": [
+      "besouro"
+     ],
+     "ver": [
+      "besouro"
+     ],
+     "t0": 129.582,
+     "t1": 131.022,
+     "palavras": [
+      {
+       "t": "Até",
+       "t0": 129.582,
+       "t1": 129.738
+      },
+      {
+       "t": "aparecer",
+       "t0": 129.748,
+       "t1": 130.09
+      },
+      {
+       "t": "o",
+       "t0": 130.112,
+       "t1": 130.193
+      },
+      {
+       "t": "primeiro",
+       "t0": 130.198,
+       "t1": 130.562
+      },
+      {
+       "t": "besouro.",
+       "t0": 130.622,
+       "t1": 131.022
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C9",
+   "texto": "A duzentos e cinquenta por hora, inseto vira pedrada, e a chuva parece agulha.",
+   "t0": 131.842,
+   "t1": 137.022,
+   "dur": 5.18,
+   "pausa": 0.2,
+   "arquivo": "voz_final/C9.wav",
+   "pedacos": [
+    {
+     "texto": "A duzentos e cinquenta por hora,",
+     "bruto": "A duzentos e cinquenta por hora,",
+     "ouro": [],
+     "ver": [
+      "velocidade"
+     ],
+     "t0": 131.962,
+     "t1": 133.502,
+     "palavras": [
+      {
+       "t": "A",
+       "t0": 131.962,
+       "t1": 132.002
+      },
+      {
+       "t": "duzentos",
+       "t0": 132.342,
+       "t1": 132.477
+      },
+      {
+       "t": "e",
+       "t0": 132.477,
+       "t1": 132.506
+      },
+      {
+       "t": "cinquenta",
+       "t0": 132.506,
+       "t1": 132.656
+      },
+      {
+       "t": "por",
+       "t0": 132.676,
+       "t1": 132.989
+      },
+      {
+       "t": "hora,",
+       "t0": 133.009,
+       "t1": 133.502
+      }
+     ]
+    },
+    {
+     "texto": "inseto vira pedrada,",
+     "bruto": "inseto vira pedrada,",
+     "ouro": [],
+     "ver": [
+      "besouro"
+     ],
+     "t0": 133.662,
+     "t1": 135.022,
+     "palavras": [
+      {
+       "t": "inseto",
+       "t0": 133.662,
+       "t1": 134.109
+      },
+      {
+       "t": "vira",
+       "t0": 134.137,
+       "t1": 134.46
+      },
+      {
+       "t": "pedrada,",
+       "t0": 134.481,
+       "t1": 135.022
+      }
+     ]
+    },
+    {
+     "texto": "e a chuva parece agulha.",
+     "bruto": "e a *chuva* parece agulha.",
+     "ouro": [
+      "chuva"
+     ],
+     "ver": [
+      "chuva"
+     ],
+     "t0": 135.302,
+     "t1": 136.802,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 135.302,
+       "t1": 135.418
+      },
+      {
+       "t": "a",
+       "t0": 135.426,
+       "t1": 135.542
+      },
+      {
+       "t": "chuva",
+       "t0": 135.549,
+       "t1": 135.877
+      },
+      {
+       "t": "parece",
+       "t0": 135.898,
+       "t1": 136.302
+      },
+      {
+       "t": "agulha.",
+       "t0": 136.362,
+       "t1": 136.802
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "texto": "E um pássaro de um quilo? Bate com a energia de um saco de cimento caindo do segundo andar. Bem na sua cara!",
+   "t0": 137.222,
+   "t1": 143.882,
+   "dur": 6.66,
+   "pausa": 0.2,
+   "arquivo": "voz_final/C10.wav",
+   "pedacos": [
+    {
+     "texto": "E um pássaro de um quilo?",
+     "bruto": "E um pássaro de um quilo?",
+     "ouro": [],
+     "ver": [
+      "passaro"
+     ],
+     "t0": 137.342,
+     "t1": 138.442,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 137.342,
+       "t1": 137.421
+      },
+      {
+       "t": "um",
+       "t0": 137.426,
+       "t1": 137.54
+      },
+      {
+       "t": "pássaro",
+       "t0": 137.548,
+       "t1": 137.841
+      },
+      {
+       "t": "de",
+       "t0": 137.86,
+       "t1": 137.982
+      },
+      {
+       "t": "um",
+       "t0": 138.022,
+       "t1": 138.143
+      },
+      {
+       "t": "quilo?",
+       "t0": 138.151,
+       "t1": 138.442
+      }
+     ]
+    },
+    {
+     "texto": "Bate com a energia de um saco de cimento",
+     "bruto": "Bate com a energia de um saco de *cimento*",
+     "ouro": [
+      "cimento"
+     ],
+     "ver": [
+      "cimento"
+     ],
+     "t0": 138.982,
+     "t1": 141.034,
+     "palavras": [
+      {
+       "t": "Bate",
+       "t0": 138.982,
+       "t1": 139.194
+      },
+      {
+       "t": "com",
+       "t0": 139.208,
+       "t1": 139.379
+      },
+      {
+       "t": "a",
+       "t0": 139.39,
+       "t1": 139.48
+      },
+      {
+       "t": "energia",
+       "t0": 139.486,
+       "t1": 139.842
+      },
+      {
+       "t": "de",
+       "t0": 139.882,
+       "t1": 139.948
+      },
+      {
+       "t": "um",
+       "t0": 139.952,
+       "t1": 140.022
+      },
+      {
+       "t": "saco",
+       "t0": 140.222,
+       "t1": 140.468
+      },
+      {
+       "t": "de",
+       "t0": 140.484,
+       "t1": 140.636
+      },
+      {
+       "t": "cimento",
+       "t0": 140.646,
+       "t1": 141.034
+      }
+     ]
+    },
+    {
+     "texto": "caindo do segundo andar.",
+     "bruto": "caindo do segundo andar.",
+     "ouro": [],
+     "ver": [
+      "cimento"
+     ],
+     "t0": 141.059,
+     "t1": 142.302,
+     "palavras": [
+      {
+       "t": "caindo",
+       "t0": 141.059,
+       "t1": 141.422
+      },
+      {
+       "t": "do",
+       "t0": 141.442,
+       "t1": 141.581
+      },
+      {
+       "t": "segundo",
+       "t0": 141.59,
+       "t1": 141.946
+      },
+      {
+       "t": "andar.",
+       "t0": 141.969,
+       "t1": 142.302
+      }
+     ]
+    },
+    {
+     "texto": "Bem na sua cara!",
+     "bruto": "Bem na sua cara!",
+     "ouro": [],
+     "ver": [
+      "passaro"
+     ],
+     "t0": 142.782,
+     "t1": 143.662,
+     "palavras": [
+      {
+       "t": "Bem",
+       "t0": 142.782,
+       "t1": 142.977
+      },
+      {
+       "t": "na",
+       "t0": 142.99,
+       "t1": 143.138
+      },
+      {
+       "t": "sua",
+       "t0": 143.148,
+       "t1": 143.343
+      },
+      {
+       "t": "cara!",
+       "t0": 143.355,
+       "t1": 143.662
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C11",
+   "texto": "É por isso que o vidro do avião é testado contra batida de pássaro.",
+   "t0": 144.082,
+   "t1": 147.582,
+   "dur": 3.5,
+   "pausa": 0.2,
+   "arquivo": "voz_final/C11.wav",
+   "pedacos": [
+    {
+     "texto": "É por isso que o vidro do avião",
+     "bruto": "É por isso que o vidro do avião",
+     "ouro": [],
+     "ver": [
+      "vidro"
+     ],
+     "t0": 144.202,
+     "t1": 145.542,
+     "palavras": [
+      {
+       "t": "É",
+       "t0": 144.202,
+       "t1": 144.273
+      },
+      {
+       "t": "por",
+       "t0": 144.277,
+       "t1": 144.412
+      },
+      {
+       "t": "isso",
+       "t0": 144.421,
+       "t1": 144.588
+      },
+      {
+       "t": "que",
+       "t0": 144.598,
+       "t1": 144.742
+      },
+      {
+       "t": "o",
+       "t0": 144.782,
+       "t1": 144.87
+      },
+      {
+       "t": "vidro",
+       "t0": 144.876,
+       "t1": 145.125
+      },
+      {
+       "t": "do",
+       "t0": 145.141,
+       "t1": 145.269
+      },
+      {
+       "t": "avião",
+       "t0": 145.277,
+       "t1": 145.542
+      }
+     ]
+    },
+    {
+     "texto": "é testado contra batida de pássaro.",
+     "bruto": "é testado contra batida de *pássaro*.",
+     "ouro": [
+      "pássaro"
+     ],
+     "ver": [
+      "vidro"
+     ],
+     "t0": 145.582,
+     "t1": 147.362,
+     "palavras": [
+      {
+       "t": "é",
+       "t0": 145.582,
+       "t1": 145.684
+      },
+      {
+       "t": "testado",
+       "t0": 145.69,
+       "t1": 146.069
+      },
+      {
+       "t": "contra",
+       "t0": 146.094,
+       "t1": 146.427
+      },
+      {
+       "t": "batida",
+       "t0": 146.448,
+       "t1": 146.802
+      },
+      {
+       "t": "de",
+       "t0": 146.822,
+       "t1": 146.953
+      },
+      {
+       "t": "pássaro.",
+       "t0": 146.961,
+       "t1": 147.362
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C12",
+   "texto": "E mesmo de casaco, máscara e capacete, sobra um problema bem vida real: o radar do aeroporto.",
+   "t0": 147.782,
+   "t1": 154.282,
+   "dur": 6.5,
+   "pausa": 0.2,
+   "arquivo": "voz_final/C12.wav",
+   "pedacos": [
+    {
+     "texto": "E mesmo de casaco, máscara e capacete,",
+     "bruto": "E mesmo de casaco, máscara e capacete,",
+     "ouro": [],
+     "ver": [
+      "equipado"
+     ],
+     "t0": 147.902,
+     "t1": 150.322,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 147.902,
+       "t1": 148.019
+      },
+      {
+       "t": "mesmo",
+       "t0": 148.026,
+       "t1": 148.356
+      },
+      {
+       "t": "de",
+       "t0": 148.377,
+       "t1": 148.547
+      },
+      {
+       "t": "casaco,",
+       "t0": 148.558,
+       "t1": 149.022
+      },
+      {
+       "t": "máscara",
+       "t0": 149.162,
+       "t1": 149.596
+      },
+      {
+       "t": "e",
+       "t0": 149.624,
+       "t1": 149.74
+      },
+      {
+       "t": "capacete,",
+       "t0": 149.748,
+       "t1": 150.322
+      }
+     ]
+    },
+    {
+     "texto": "sobra um problema bem vida real:",
+     "bruto": "sobra um problema bem vida real:",
+     "ouro": [],
+     "ver": [
+      "radar"
+     ],
+     "t0": 150.702,
+     "t1": 152.362,
+     "palavras": [
+      {
+       "t": "sobra",
+       "t0": 150.702,
+       "t1": 150.909
+      },
+      {
+       "t": "um",
+       "t0": 150.922,
+       "t1": 151.029
+      },
+      {
+       "t": "problema",
+       "t0": 151.036,
+       "t1": 151.362
+      },
+      {
+       "t": "bem",
+       "t0": 151.582,
+       "t1": 151.779
+      },
+      {
+       "t": "vida",
+       "t0": 151.792,
+       "t1": 152.036
+      },
+      {
+       "t": "real:",
+       "t0": 152.052,
+       "t1": 152.362
+      }
+     ]
+    },
+    {
+     "texto": "o radar do aeroporto.",
+     "bruto": "o *radar* do aeroporto.",
+     "ouro": [
+      "radar"
+     ],
+     "ver": [
+      "radar"
+     ],
+     "t0": 152.802,
+     "t1": 154.062,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 152.802,
+       "t1": 152.916
+      },
+      {
+       "t": "radar",
+       "t0": 152.924,
+       "t1": 153.246
+      },
+      {
+       "t": "do",
+       "t0": 153.266,
+       "t1": 153.432
+      },
+      {
+       "t": "aeroporto.",
+       "t0": 153.443,
+       "t1": 154.062
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C13",
+   "texto": "Lá embaixo, você é só um pontinho sem nome e sem autorização. Daqui a pouco tem dois caças do seu lado, mandando você pousar.",
+   "t0": 154.482,
+   "t1": 162.342,
+   "dur": 7.86,
+   "pausa": 0.2,
+   "arquivo": "voz_final/C13.wav",
+   "pedacos": [
+    {
+     "texto": "Lá embaixo, você é só um pontinho",
+     "bruto": "Lá embaixo, você é só um pontinho",
+     "ouro": [],
+     "ver": [
+      "radar"
+     ],
+     "t0": 154.602,
+     "t1": 156.638,
+     "palavras": [
+      {
+       "t": "Lá",
+       "t0": 154.602,
+       "t1": 154.733
+      },
+      {
+       "t": "embaixo,",
+       "t0": 154.741,
+       "t1": 155.142
+      },
+      {
+       "t": "você",
+       "t0": 155.462,
+       "t1": 155.689
+      },
+      {
+       "t": "é",
+       "t0": 155.703,
+       "t1": 155.799
+      },
+      {
+       "t": "só",
+       "t0": 155.805,
+       "t1": 155.945
+      },
+      {
+       "t": "um",
+       "t0": 155.954,
+       "t1": 156.102
+      },
+      {
+       "t": "pontinho",
+       "t0": 156.122,
+       "t1": 156.638
+      }
+     ]
+    },
+    {
+     "texto": "sem nome e sem autorização.",
+     "bruto": "sem nome e sem autorização.",
+     "ouro": [],
+     "ver": [
+      "radar"
+     ],
+     "t0": 156.67,
+     "t1": 158.382,
+     "palavras": [
+      {
+       "t": "sem",
+       "t0": 156.67,
+       "t1": 156.906
+      },
+      {
+       "t": "nome",
+       "t0": 156.921,
+       "t1": 157.212
+      },
+      {
+       "t": "e",
+       "t0": 157.231,
+       "t1": 157.362
+      },
+      {
+       "t": "sem",
+       "t0": 157.522,
+       "t1": 157.717
+      },
+      {
+       "t": "autorização.",
+       "t0": 157.73,
+       "t1": 158.382
+      }
+     ]
+    },
+    {
+     "texto": "Daqui a pouco tem dois caças do seu lado,",
+     "bruto": "Daqui a pouco tem dois *caças* do seu lado,",
+     "ouro": [
+      "caças"
+     ],
+     "ver": [
+      "cacas"
+     ],
+     "t0": 158.942,
+     "t1": 161.067,
+     "palavras": [
+      {
+       "t": "Daqui",
+       "t0": 158.942,
+       "t1": 159.16
+      },
+      {
+       "t": "a",
+       "t0": 159.174,
+       "t1": 159.251
+      },
+      {
+       "t": "pouco",
+       "t0": 159.256,
+       "t1": 159.509
+      },
+      {
+       "t": "tem",
+       "t0": 159.525,
+       "t1": 159.682
+      },
+      {
+       "t": "dois",
+       "t0": 159.842,
+       "t1": 160.092
+      },
+      {
+       "t": "caças",
+       "t0": 160.108,
+       "t1": 160.405
+      },
+      {
+       "t": "do",
+       "t0": 160.424,
+       "t1": 160.578
+      },
+      {
+       "t": "seu",
+       "t0": 160.588,
+       "t1": 160.802
+      },
+      {
+       "t": "lado,",
+       "t0": 160.842,
+       "t1": 161.067
+      }
+     ]
+    },
+    {
+     "texto": "mandando você pousar.",
+     "bruto": "mandando você pousar.",
+     "ouro": [],
+     "ver": [
+      "cacas"
+     ],
+     "t0": 161.081,
+     "t1": 162.122,
+     "palavras": [
+      {
+       "t": "mandando",
+       "t0": 161.081,
+       "t1": 161.48
+      },
+      {
+       "t": "você",
+       "t0": 161.505,
+       "t1": 161.73
+      },
+      {
+       "t": "pousar.",
+       "t0": 161.744,
+       "t1": 162.122
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C14",
+   "texto": "Ok, então melhor ficar no chão, escondido, sem ninguém ver... será?",
+   "t0": 162.542,
+   "t1": 168.022,
+   "dur": 5.48,
+   "pausa": 0.4,
+   "arquivo": "voz_final/C14.wav",
+   "pedacos": [
+    {
+     "texto": "Ok, então melhor ficar no chão,",
+     "bruto": "Ok, então melhor ficar no chão,",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 162.662,
+     "t1": 164.862,
+     "palavras": [
+      {
+       "t": "Ok,",
+       "t0": 162.662,
+       "t1": 163.042
+      },
+      {
+       "t": "então",
+       "t0": 163.382,
+       "t1": 163.668
+      },
+      {
+       "t": "melhor",
+       "t0": 163.687,
+       "t1": 164.019
+      },
+      {
+       "t": "ficar",
+       "t0": 164.04,
+       "t1": 164.327
+      },
+      {
+       "t": "no",
+       "t0": 164.345,
+       "t1": 164.502
+      },
+      {
+       "t": "chão,",
+       "t0": 164.562,
+       "t1": 164.862
+      }
+     ]
+    },
+    {
+     "texto": "escondido, sem ninguém ver...",
+     "bruto": "escondido, sem *ninguém* ver...",
+     "ouro": [
+      "ninguém"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 165.022,
+     "t1": 166.762,
+     "palavras": [
+      {
+       "t": "escondido,",
+       "t0": 165.022,
+       "t1": 165.782
+      },
+      {
+       "t": "sem",
+       "t0": 165.962,
+       "t1": 166.141
+      },
+      {
+       "t": "ninguém",
+       "t0": 166.153,
+       "t1": 166.503
+      },
+      {
+       "t": "ver...",
+       "t0": 166.526,
+       "t1": 166.762
+      }
+     ]
+    },
+    {
+     "texto": "será?",
+     "bruto": "será?",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 167.482,
+     "t1": 167.802,
+     "palavras": [
+      {
+       "t": "será?",
+       "t0": 167.482,
+       "t1": 167.802
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "texto": "Poder número três: invisibilidade.",
+   "t0": 168.422,
+   "t1": 171.262,
+   "dur": 2.84,
+   "pausa": 0.5,
+   "arquivo": "voz_final/D1.wav",
+   "pedacos": [
+    {
+     "texto": "Poder número três: invisibilidade.",
+     "bruto": "Poder número três: *invisibilidade*.",
+     "ouro": [
+      "invisibilidade"
+     ],
+     "ver": [
+      "titulo"
+     ],
+     "t0": 168.502,
+     "t1": 171.042,
+     "palavras": [
+      {
+       "t": "Poder",
+       "t0": 168.502,
+       "t1": 168.829
+      },
+      {
+       "t": "número",
+       "t0": 168.85,
+       "t1": 169.23
+      },
+      {
+       "t": "três:",
+       "t0": 169.254,
+       "t1": 169.602
+      },
+      {
+       "t": "invisibilidade.",
+       "t0": 170.102,
+       "t1": 171.042
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D2",
+   "texto": "Você aperta o botão, some, dá dois passos, e pou! De cara na parede.",
+   "t0": 171.762,
+   "t1": 177.622,
+   "dur": 5.86,
+   "pausa": 0.2,
+   "arquivo": "voz_final/D2.wav",
+   "pedacos": [
+    {
+     "texto": "Você aperta o botão, some,",
+     "bruto": "Você aperta o botão, *some*,",
+     "ouro": [
+      "some"
+     ],
+     "ver": [
+      "some"
+     ],
+     "t0": 171.882,
+     "t1": 173.722,
+     "palavras": [
+      {
+       "t": "Você",
+       "t0": 171.882,
+       "t1": 172.129
+      },
+      {
+       "t": "aperta",
+       "t0": 172.144,
+       "t1": 172.486
+      },
+      {
+       "t": "o",
+       "t0": 172.508,
+       "t1": 172.612
+      },
+      {
+       "t": "botão,",
+       "t0": 172.619,
+       "t1": 172.982
+      },
+      {
+       "t": "some,",
+       "t0": 173.422,
+       "t1": 173.722
+      }
+     ]
+    },
+    {
+     "texto": "dá dois passos,",
+     "bruto": "dá dois passos,",
+     "ouro": [],
+     "ver": [
+      "fantasma"
+     ],
+     "t0": 174.102,
+     "t1": 175.082,
+     "palavras": [
+      {
+       "t": "dá",
+       "t0": 174.102,
+       "t1": 174.291
+      },
+      {
+       "t": "dois",
+       "t0": 174.303,
+       "t1": 174.61
+      },
+      {
+       "t": "passos,",
+       "t0": 174.63,
+       "t1": 175.082
+      }
+     ]
+    },
+    {
+     "texto": "e pou!",
+     "bruto": "e pou!",
+     "ouro": [],
+     "ver": [
+      "parede"
+     ],
+     "t0": 175.322,
+     "t1": 175.862,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 175.322,
+       "t1": 175.362
+      },
+      {
+       "t": "pou!",
+       "t0": 175.642,
+       "t1": 175.862
+      }
+     ]
+    },
+    {
+     "texto": "De cara na parede.",
+     "bruto": "De cara na *parede*.",
+     "ouro": [
+      "parede"
+     ],
+     "ver": [
+      "parede"
+     ],
+     "t0": 176.282,
+     "t1": 177.402,
+     "palavras": [
+      {
+       "t": "De",
+       "t0": 176.282,
+       "t1": 176.362
+      },
+      {
+       "t": "cara",
+       "t0": 176.602,
+       "t1": 176.838
+      },
+      {
+       "t": "na",
+       "t0": 176.853,
+       "t1": 176.998
+      },
+      {
+       "t": "parede.",
+       "t0": 177.007,
+       "t1": 177.402
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D3",
+   "texto": "O que aconteceu? Pra você enxergar, a luz tem que entrar no olho e bater lá no fundo, numa telinha chamada retina.",
+   "t0": 177.822,
+   "t1": 185.182,
+   "dur": 7.36,
+   "pausa": 0.2,
+   "arquivo": "voz_final/D3.wav",
+   "pedacos": [
+    {
+     "texto": "O que aconteceu?",
+     "bruto": "O que aconteceu?",
+     "ouro": [],
+     "ver": [
+      "fantasma"
+     ],
+     "t0": 177.942,
+     "t1": 178.642,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 177.942,
+       "t1": 178.024
+      },
+      {
+       "t": "que",
+       "t0": 178.03,
+       "t1": 178.187
+      },
+      {
+       "t": "aconteceu?",
+       "t0": 178.197,
+       "t1": 178.642
+      }
+     ]
+    },
+    {
+     "texto": "Pra você enxergar,",
+     "bruto": "Pra você enxergar,",
+     "ouro": [],
+     "ver": [
+      "olho"
+     ],
+     "t0": 179.302,
+     "t1": 180.142,
+     "palavras": [
+      {
+       "t": "Pra",
+       "t0": 179.302,
+       "t1": 179.471
+      },
+      {
+       "t": "você",
+       "t0": 179.482,
+       "t1": 179.691
+      },
+      {
+       "t": "enxergar,",
+       "t0": 179.705,
+       "t1": 180.142
+      }
+     ]
+    },
+    {
+     "texto": "a luz tem que entrar no olho",
+     "bruto": "a luz tem que entrar no olho",
+     "ouro": [],
+     "ver": [
+      "luz"
+     ],
+     "t0": 180.382,
+     "t1": 181.781,
+     "palavras": [
+      {
+       "t": "a",
+       "t0": 180.382,
+       "t1": 180.452
+      },
+      {
+       "t": "luz",
+       "t0": 180.456,
+       "t1": 180.59
+      },
+      {
+       "t": "tem",
+       "t0": 180.598,
+       "t1": 180.732
+      },
+      {
+       "t": "que",
+       "t0": 180.74,
+       "t1": 180.882
+      },
+      {
+       "t": "entrar",
+       "t0": 180.922,
+       "t1": 181.302
+      },
+      {
+       "t": "no",
+       "t0": 181.326,
+       "t1": 181.495
+      },
+      {
+       "t": "olho",
+       "t0": 181.506,
+       "t1": 181.781
+      }
+     ]
+    },
+    {
+     "texto": "e bater lá no fundo,",
+     "bruto": "e *bater* lá no fundo,",
+     "ouro": [
+      "bater"
+     ],
+     "ver": [
+      "retina"
+     ],
+     "t0": 181.798,
+     "t1": 183.142,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 181.798,
+       "t1": 181.922
+      },
+      {
+       "t": "bater",
+       "t0": 182.002,
+       "t1": 182.326
+      },
+      {
+       "t": "lá",
+       "t0": 182.346,
+       "t1": 182.514
+      },
+      {
+       "t": "no",
+       "t0": 182.524,
+       "t1": 182.702
+      },
+      {
+       "t": "fundo,",
+       "t0": 182.862,
+       "t1": 183.142
+      }
+     ]
+    },
+    {
+     "texto": "numa telinha chamada retina.",
+     "bruto": "numa telinha chamada *retina*.",
+     "ouro": [
+      "retina"
+     ],
+     "ver": [
+      "retina"
+     ],
+     "t0": 183.302,
+     "t1": 184.962,
+     "palavras": [
+      {
+       "t": "numa",
+       "t0": 183.302,
+       "t1": 183.574
+      },
+      {
+       "t": "telinha",
+       "t0": 183.592,
+       "t1": 184.021
+      },
+      {
+       "t": "chamada",
+       "t0": 184.048,
+       "t1": 184.478
+      },
+      {
+       "t": "retina.",
+       "t0": 184.505,
+       "t1": 184.962
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D4",
+   "texto": "É ela que segura a luz e avisa o cérebro: cuidado, olha a parede!",
+   "t0": 185.382,
+   "t1": 189.522,
+   "dur": 4.14,
+   "pausa": 0.2,
+   "arquivo": "voz_final/D4.wav",
+   "pedacos": [
+    {
+     "texto": "É ela que segura a luz",
+     "bruto": "É ela que segura a luz",
+     "ouro": [],
+     "ver": [
+      "retina"
+     ],
+     "t0": 185.502,
+     "t1": 186.738,
+     "palavras": [
+      {
+       "t": "É",
+       "t0": 185.502,
+       "t1": 185.607
+      },
+      {
+       "t": "ela",
+       "t0": 185.613,
+       "t1": 185.813
+      },
+      {
+       "t": "que",
+       "t0": 185.826,
+       "t1": 186.025
+      },
+      {
+       "t": "segura",
+       "t0": 186.038,
+       "t1": 186.402
+      },
+      {
+       "t": "a",
+       "t0": 186.422,
+       "t1": 186.528
+      },
+      {
+       "t": "luz",
+       "t0": 186.535,
+       "t1": 186.738
+      }
+     ]
+    },
+    {
+     "texto": "e avisa o cérebro:",
+     "bruto": "e avisa o cérebro:",
+     "ouro": [],
+     "ver": [
+      "cerebro"
+     ],
+     "t0": 186.751,
+     "t1": 187.662,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 186.751,
+       "t1": 186.857
+      },
+      {
+       "t": "avisa",
+       "t0": 186.864,
+       "t1": 187.182
+      },
+      {
+       "t": "o",
+       "t0": 187.202,
+       "t1": 187.285
+      },
+      {
+       "t": "cérebro:",
+       "t0": 187.291,
+       "t1": 187.662
+      }
+     ]
+    },
+    {
+     "texto": "cuidado, olha a parede!",
+     "bruto": "cuidado, olha a parede!",
+     "ouro": [],
+     "ver": [
+      "cerebro"
+     ],
+     "t0": 187.982,
+     "t1": 189.302,
+     "palavras": [
+      {
+       "t": "cuidado,",
+       "t0": 187.982,
+       "t1": 188.482
+      },
+      {
+       "t": "olha",
+       "t0": 188.682,
+       "t1": 188.876
+      },
+      {
+       "t": "a",
+       "t0": 188.889,
+       "t1": 188.971
+      },
+      {
+       "t": "parede!",
+       "t0": 188.976,
+       "t1": 189.302
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D45",
+   "texto": "Câmera funciona igualzinho: sem um fundo pra segurar a luz, não tem foto.",
+   "t0": 189.722,
+   "t1": 194.462,
+   "dur": 4.74,
+   "pausa": 0.2,
+   "arquivo": "voz_final/D45.wav",
+   "pedacos": [
+    {
+     "texto": "Câmera funciona igualzinho:",
+     "bruto": "Câmera funciona igualzinho:",
+     "ouro": [],
+     "ver": [
+      "camera"
+     ],
+     "t0": 189.842,
+     "t1": 191.402,
+     "palavras": [
+      {
+       "t": "Câmera",
+       "t0": 189.842,
+       "t1": 190.139
+      },
+      {
+       "t": "funciona",
+       "t0": 190.158,
+       "t1": 190.562
+      },
+      {
+       "t": "igualzinho:",
+       "t0": 190.722,
+       "t1": 191.402
+      }
+     ]
+    },
+    {
+     "texto": "sem um fundo pra segurar a luz, não tem foto.",
+     "bruto": "sem um fundo pra segurar a luz, não tem *foto*.",
+     "ouro": [
+      "foto"
+     ],
+     "ver": [
+      "camera"
+     ],
+     "t0": 191.822,
+     "t1": 194.242,
+     "palavras": [
+      {
+       "t": "sem",
+       "t0": 191.822,
+       "t1": 191.961
+      },
+      {
+       "t": "um",
+       "t0": 191.97,
+       "t1": 192.082
+      },
+      {
+       "t": "fundo",
+       "t0": 192.242,
+       "t1": 192.455
+      },
+      {
+       "t": "pra",
+       "t0": 192.469,
+       "t1": 192.613
+      },
+      {
+       "t": "segurar",
+       "t0": 192.622,
+       "t1": 192.904
+      },
+      {
+       "t": "a",
+       "t0": 192.922,
+       "t1": 193.002
+      },
+      {
+       "t": "luz,",
+       "t0": 193.062,
+       "t1": 193.342
+      },
+      {
+       "t": "não",
+       "t0": 193.602,
+       "t1": 193.775
+      },
+      {
+       "t": "tem",
+       "t0": 193.786,
+       "t1": 193.959
+      },
+      {
+       "t": "foto.",
+       "t0": 193.97,
+       "t1": 194.242
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D5",
+   "texto": "Só que ficar invisível é o contrário disso: a luz tem que passar reto pelo seu corpo, sem bater em nada.",
+   "t0": 194.662,
+   "t1": 201.022,
+   "dur": 6.36,
+   "pausa": 0.2,
+   "arquivo": "voz_final/D5.wav",
+   "pedacos": [
+    {
+     "texto": "Só que ficar invisível é o contrário disso:",
+     "bruto": "Só que ficar invisível é o *contrário* disso:",
+     "ouro": [
+      "contrário"
+     ],
+     "ver": [
+      "transparente"
+     ],
+     "t0": 194.782,
+     "t1": 197.062,
+     "palavras": [
+      {
+       "t": "Só",
+       "t0": 194.782,
+       "t1": 194.926
+      },
+      {
+       "t": "que",
+       "t0": 194.935,
+       "t1": 195.124
+      },
+      {
+       "t": "ficar",
+       "t0": 195.136,
+       "t1": 195.416
+      },
+      {
+       "t": "invisível",
+       "t0": 195.433,
+       "t1": 195.922
+      },
+      {
+       "t": "é",
+       "t0": 195.962,
+       "t1": 196.066
+      },
+      {
+       "t": "o",
+       "t0": 196.073,
+       "t1": 196.177
+      },
+      {
+       "t": "contrário",
+       "t0": 196.184,
+       "t1": 196.668
+      },
+      {
+       "t": "disso:",
+       "t0": 196.699,
+       "t1": 197.062
+      }
+     ]
+    },
+    {
+     "texto": "a luz tem que passar reto pelo seu corpo,",
+     "bruto": "a luz tem que passar *reto* pelo seu corpo,",
+     "ouro": [
+      "reto"
+     ],
+     "ver": [
+      "transparente"
+     ],
+     "t0": 197.482,
+     "t1": 199.642,
+     "palavras": [
+      {
+       "t": "a",
+       "t0": 197.482,
+       "t1": 197.56
+      },
+      {
+       "t": "luz",
+       "t0": 197.565,
+       "t1": 197.715
+      },
+      {
+       "t": "tem",
+       "t0": 197.724,
+       "t1": 197.874
+      },
+      {
+       "t": "que",
+       "t0": 197.883,
+       "t1": 198.042
+      },
+      {
+       "t": "passar",
+       "t0": 198.082,
+       "t1": 198.448
+      },
+      {
+       "t": "reto",
+       "t0": 198.472,
+       "t1": 198.736
+      },
+      {
+       "t": "pelo",
+       "t0": 198.753,
+       "t1": 199.018
+      },
+      {
+       "t": "seu",
+       "t0": 199.035,
+       "t1": 199.262
+      },
+      {
+       "t": "corpo,",
+       "t0": 199.302,
+       "t1": 199.642
+      }
+     ]
+    },
+    {
+     "texto": "sem bater em nada.",
+     "bruto": "sem bater em nada.",
+     "ouro": [],
+     "ver": [
+      "transparente"
+     ],
+     "t0": 199.842,
+     "t1": 200.802,
+     "palavras": [
+      {
+       "t": "sem",
+       "t0": 199.842,
+       "t1": 200.033
+      },
+      {
+       "t": "bater",
+       "t0": 200.046,
+       "t1": 200.328
+      },
+      {
+       "t": "em",
+       "t0": 200.346,
+       "t1": 200.492
+      },
+      {
+       "t": "nada.",
+       "t0": 200.501,
+       "t1": 200.802
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D6",
+   "texto": "Nem na retina! Ou seja: ninguém te vê, e você também não vê ninguém. Escuridão total.",
+   "t0": 201.222,
+   "t1": 207.702,
+   "dur": 6.48,
+   "pausa": 0.2,
+   "arquivo": "voz_final/D6.wav",
+   "pedacos": [
+    {
+     "texto": "Nem na retina!",
+     "bruto": "Nem na retina!",
+     "ouro": [],
+     "ver": [
+      "transparente"
+     ],
+     "t0": 201.342,
+     "t1": 202.102,
+     "palavras": [
+      {
+       "t": "Nem",
+       "t0": 201.342,
+       "t1": 201.534
+      },
+      {
+       "t": "na",
+       "t0": 201.547,
+       "t1": 201.693
+      },
+      {
+       "t": "retina!",
+       "t0": 201.703,
+       "t1": 202.102
+      }
+     ]
+    },
+    {
+     "texto": "Ou seja: ninguém te vê,",
+     "bruto": "Ou seja: ninguém te vê,",
+     "ouro": [],
+     "ver": [
+      "escuro"
+     ],
+     "t0": 202.622,
+     "t1": 204.182,
+     "palavras": [
+      {
+       "t": "Ou",
+       "t0": 202.622,
+       "t1": 202.75
+      },
+      {
+       "t": "seja:",
+       "t0": 202.758,
+       "t1": 203.022
+      },
+      {
+       "t": "ninguém",
+       "t0": 203.422,
+       "t1": 203.823
+      },
+      {
+       "t": "te",
+       "t0": 203.849,
+       "t1": 204.005
+      },
+      {
+       "t": "vê,",
+       "t0": 204.015,
+       "t1": 204.182
+      }
+     ]
+    },
+    {
+     "texto": "e você também não vê ninguém.",
+     "bruto": "e você também não vê *ninguém*.",
+     "ouro": [
+      "ninguém"
+     ],
+     "ver": [
+      "escuro"
+     ],
+     "t0": 204.482,
+     "t1": 205.702,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 204.482,
+       "t1": 204.568
+      },
+      {
+       "t": "você",
+       "t0": 204.573,
+       "t1": 204.776
+      },
+      {
+       "t": "também",
+       "t0": 204.789,
+       "t1": 205.07
+      },
+      {
+       "t": "não",
+       "t0": 205.088,
+       "t1": 205.262
+      },
+      {
+       "t": "vê",
+       "t0": 205.282,
+       "t1": 205.384
+      },
+      {
+       "t": "ninguém.",
+       "t0": 205.39,
+       "t1": 205.702
+      }
+     ]
+    },
+    {
+     "texto": "Escuridão total.",
+     "bruto": "Escuridão total.",
+     "ouro": [],
+     "ver": [
+      "escuro"
+     ],
+     "t0": 206.142,
+     "t1": 207.482,
+     "palavras": [
+      {
+       "t": "Escuridão",
+       "t0": 206.142,
+       "t1": 206.782
+      },
+      {
+       "t": "total.",
+       "t0": 206.982,
+       "t1": 207.482
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D7",
+   "texto": "Reprovado!",
+   "t0": 207.902,
+   "t1": 209.102,
+   "dur": 1.2,
+   "pausa": 0.1,
+   "arquivo": "voz_final/D7.wav",
+   "pedacos": [
+    {
+     "texto": "Reprovado!",
+     "bruto": "*Reprovado*!",
+     "ouro": [
+      "Reprovado"
+     ],
+     "ver": [
+      "carimbo"
+     ],
+     "t0": 208.022,
+     "t1": 208.882,
+     "palavras": [
+      {
+       "t": "Reprovado!",
+       "t0": 208.022,
+       "t1": 208.882
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D8",
+   "texto": "E piora na hora do almoço. Você fica invisível, mas o hambúrguer não.",
+   "t0": 209.202,
+   "t1": 213.502,
+   "dur": 4.3,
+   "pausa": 0.6,
+   "arquivo": "voz_final/D8.wav",
+   "pedacos": [
+    {
+     "texto": "E piora na hora do almoço.",
+     "bruto": "E piora na hora do almoço.",
+     "ouro": [],
+     "ver": [
+      "mesa"
+     ],
+     "t0": 209.322,
+     "t1": 210.742,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 209.322,
+       "t1": 209.423
+      },
+      {
+       "t": "piora",
+       "t0": 209.429,
+       "t1": 209.714
+      },
+      {
+       "t": "na",
+       "t0": 209.732,
+       "t1": 209.879
+      },
+      {
+       "t": "hora",
+       "t0": 209.888,
+       "t1": 210.142
+      },
+      {
+       "t": "do",
+       "t0": 210.182,
+       "t1": 210.33
+      },
+      {
+       "t": "almoço.",
+       "t0": 210.339,
+       "t1": 210.742
+      }
+     ]
+    },
+    {
+     "texto": "Você fica invisível,",
+     "bruto": "Você fica invisível,",
+     "ouro": [],
+     "ver": [
+      "mesa"
+     ],
+     "t0": 211.142,
+     "t1": 212.222,
+     "palavras": [
+      {
+       "t": "Você",
+       "t0": 211.142,
+       "t1": 211.386
+      },
+      {
+       "t": "fica",
+       "t0": 211.402,
+       "t1": 211.646
+      },
+      {
+       "t": "invisível,",
+       "t0": 211.662,
+       "t1": 212.222
+      }
+     ]
+    },
+    {
+     "texto": "mas o hambúrguer não.",
+     "bruto": "mas o hambúrguer *não*.",
+     "ouro": [
+      "não"
+     ],
+     "ver": [
+      "hamburguer"
+     ],
+     "t0": 212.422,
+     "t1": 213.282,
+     "palavras": [
+      {
+       "t": "mas",
+       "t0": 212.422,
+       "t1": 212.571
+      },
+      {
+       "t": "o",
+       "t0": 212.58,
+       "t1": 212.658
+      },
+      {
+       "t": "hambúrguer",
+       "t0": 212.663,
+       "t1": 213.061
+      },
+      {
+       "t": "não.",
+       "t0": 213.086,
+       "t1": 213.282
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D9",
+   "texto": "Ele desce mastigado e fica ali, flutuando na altura da sua barriga, por horas, até a digestão acabar.",
+   "t0": 214.102,
+   "t1": 220.482,
+   "dur": 6.38,
+   "pausa": 0.2,
+   "arquivo": "voz_final/D9.wav",
+   "pedacos": [
+    {
+     "texto": "Ele desce mastigado",
+     "bruto": "Ele desce mastigado",
+     "ouro": [],
+     "ver": [
+      "bolo"
+     ],
+     "t0": 214.222,
+     "t1": 215.414,
+     "palavras": [
+      {
+       "t": "Ele",
+       "t0": 214.222,
+       "t1": 214.457
+      },
+      {
+       "t": "desce",
+       "t0": 214.473,
+       "t1": 214.82
+      },
+      {
+       "t": "mastigado",
+       "t0": 214.842,
+       "t1": 215.414
+      }
+     ]
+    },
+    {
+     "texto": "e fica ali, flutuando na altura da sua barriga,",
+     "bruto": "e fica ali, *flutuando* na altura da sua barriga,",
+     "ouro": [
+      "flutuando"
+     ],
+     "ver": [
+      "bolo"
+     ],
+     "t0": 215.451,
+     "t1": 218.062,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 215.451,
+       "t1": 215.582
+      },
+      {
+       "t": "fica",
+       "t0": 215.662,
+       "t1": 215.85
+      },
+      {
+       "t": "ali,",
+       "t0": 215.862,
+       "t1": 216.062
+      },
+      {
+       "t": "flutuando",
+       "t0": 216.282,
+       "t1": 216.749
+      },
+      {
+       "t": "na",
+       "t0": 216.779,
+       "t1": 216.926
+      },
+      {
+       "t": "altura",
+       "t0": 216.935,
+       "t1": 217.265
+      },
+      {
+       "t": "da",
+       "t0": 217.286,
+       "t1": 217.442
+      },
+      {
+       "t": "sua",
+       "t0": 217.502,
+       "t1": 217.68
+      },
+      {
+       "t": "barriga,",
+       "t0": 217.692,
+       "t1": 218.062
+      }
+     ]
+    },
+    {
+     "texto": "por horas, até a digestão acabar.",
+     "bruto": "por horas, até a digestão acabar.",
+     "ouro": [],
+     "ver": [
+      "bolo"
+     ],
+     "t0": 218.242,
+     "t1": 220.262,
+     "palavras": [
+      {
+       "t": "por",
+       "t0": 218.242,
+       "t1": 218.457
+      },
+      {
+       "t": "horas,",
+       "t0": 218.47,
+       "t1": 218.862
+      },
+      {
+       "t": "até",
+       "t0": 219.042,
+       "t1": 219.244
+      },
+      {
+       "t": "a",
+       "t0": 219.257,
+       "t1": 219.363
+      },
+      {
+       "t": "digestão",
+       "t0": 219.37,
+       "t1": 219.813
+      },
+      {
+       "t": "acabar.",
+       "t0": 219.842,
+       "t1": 220.262
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D10",
+   "texto": "Tem conserto? Até tem, mas é bizarro: deixar só os olhos de fora.",
+   "t0": 220.682,
+   "t1": 226.002,
+   "dur": 5.32,
+   "pausa": 0.2,
+   "arquivo": "voz_final/D10.wav",
+   "pedacos": [
+    {
+     "texto": "Tem conserto? Até tem, mas é bizarro:",
+     "bruto": "Tem conserto? Até tem, mas é bizarro:",
+     "ouro": [],
+     "ver": [
+      "olhos"
+     ],
+     "t0": 220.802,
+     "t1": 223.642,
+     "palavras": [
+      {
+       "t": "Tem",
+       "t0": 220.802,
+       "t1": 220.983
+      },
+      {
+       "t": "conserto?",
+       "t0": 220.994,
+       "t1": 221.462
+      },
+      {
+       "t": "Até",
+       "t0": 222.082,
+       "t1": 222.284
+      },
+      {
+       "t": "tem,",
+       "t0": 222.296,
+       "t1": 222.562
+      },
+      {
+       "t": "mas",
+       "t0": 222.782,
+       "t1": 223
+      },
+      {
+       "t": "é",
+       "t0": 223.014,
+       "t1": 223.128
+      },
+      {
+       "t": "bizarro:",
+       "t0": 223.135,
+       "t1": 223.642
+      }
+     ]
+    },
+    {
+     "texto": "deixar só os olhos de fora.",
+     "bruto": "deixar só os *olhos* de fora.",
+     "ouro": [
+      "olhos"
+     ],
+     "ver": [
+      "olhos"
+     ],
+     "t0": 224.062,
+     "t1": 225.782,
+     "palavras": [
+      {
+       "t": "deixar",
+       "t0": 224.062,
+       "t1": 224.382
+      },
+      {
+       "t": "só",
+       "t0": 224.582,
+       "t1": 224.738
+      },
+      {
+       "t": "os",
+       "t0": 224.748,
+       "t1": 224.904
+      },
+      {
+       "t": "olhos",
+       "t0": 224.914,
+       "t1": 225.217
+      },
+      {
+       "t": "de",
+       "t0": 225.236,
+       "t1": 225.402
+      },
+      {
+       "t": "fora.",
+       "t0": 225.522,
+       "t1": 225.782
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D11",
+   "texto": "Você enxerga de novo, e a rua inteira vê duas bolinhas vindo na direção dela. O cachorro ia ser o primeiro a correr!",
+   "t0": 226.202,
+   "t1": 233.262,
+   "dur": 7.06,
+   "pausa": 0.2,
+   "arquivo": "voz_final/D11.wav",
+   "pedacos": [
+    {
+     "texto": "Você enxerga de novo,",
+     "bruto": "Você enxerga de novo,",
+     "ouro": [],
+     "ver": [
+      "olhos"
+     ],
+     "t0": 226.322,
+     "t1": 227.402,
+     "palavras": [
+      {
+       "t": "Você",
+       "t0": 226.322,
+       "t1": 226.564
+      },
+      {
+       "t": "enxerga",
+       "t0": 226.58,
+       "t1": 226.961
+      },
+      {
+       "t": "de",
+       "t0": 226.986,
+       "t1": 227.135
+      },
+      {
+       "t": "novo,",
+       "t0": 227.144,
+       "t1": 227.402
+      }
+     ]
+    },
+    {
+     "texto": "e a rua inteira vê duas bolinhas",
+     "bruto": "e a rua inteira vê *duas* bolinhas",
+     "ouro": [
+      "duas"
+     ],
+     "ver": [
+      "rua"
+     ],
+     "t0": 227.702,
+     "t1": 229.674,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 227.702,
+       "t1": 227.825
+      },
+      {
+       "t": "a",
+       "t0": 227.833,
+       "t1": 227.956
+      },
+      {
+       "t": "rua",
+       "t0": 227.964,
+       "t1": 228.199
+      },
+      {
+       "t": "inteira",
+       "t0": 228.214,
+       "t1": 228.702
+      },
+      {
+       "t": "vê",
+       "t0": 228.762,
+       "t1": 228.842
+      },
+      {
+       "t": "duas",
+       "t0": 229.022,
+       "t1": 229.252
+      },
+      {
+       "t": "bolinhas",
+       "t0": 229.267,
+       "t1": 229.674
+      }
+     ]
+    },
+    {
+     "texto": "vindo na direção dela.",
+     "bruto": "vindo na direção dela.",
+     "ouro": [],
+     "ver": [
+      "rua"
+     ],
+     "t0": 229.7,
+     "t1": 230.862,
+     "palavras": [
+      {
+       "t": "vindo",
+       "t0": 229.7,
+       "t1": 229.974
+      },
+      {
+       "t": "na",
+       "t0": 229.991,
+       "t1": 230.142
+      },
+      {
+       "t": "direção",
+       "t0": 230.202,
+       "t1": 230.555
+      },
+      {
+       "t": "dela.",
+       "t0": 230.578,
+       "t1": 230.862
+      }
+     ]
+    },
+    {
+     "texto": "O cachorro ia ser o primeiro a correr!",
+     "bruto": "O *cachorro* ia ser o primeiro a correr!",
+     "ouro": [
+      "cachorro"
+     ],
+     "ver": [
+      "cao"
+     ],
+     "t0": 231.262,
+     "t1": 233.042,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 231.262,
+       "t1": 231.354
+      },
+      {
+       "t": "cachorro",
+       "t0": 231.36,
+       "t1": 231.747
+      },
+      {
+       "t": "ia",
+       "t0": 231.771,
+       "t1": 231.906
+      },
+      {
+       "t": "ser",
+       "t0": 231.914,
+       "t1": 232.102
+      },
+      {
+       "t": "o",
+       "t0": 232.122,
+       "t1": 232.209
+      },
+      {
+       "t": "primeiro",
+       "t0": 232.215,
+       "t1": 232.58
+      },
+      {
+       "t": "a",
+       "t0": 232.603,
+       "t1": 232.69
+      },
+      {
+       "t": "correr!",
+       "t0": 232.696,
+       "t1": 233.042
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D12",
+   "texto": "Se ficar parado escondido não presta, e se você fosse rápido demais pra qualquer um te pegar?",
+   "t0": 233.462,
+   "t1": 238.942,
+   "dur": 5.48,
+   "pausa": 0.5,
+   "arquivo": "voz_final/D12.wav",
+   "pedacos": [
+    {
+     "texto": "Se ficar parado escondido não presta,",
+     "bruto": "Se ficar parado escondido não presta,",
+     "ouro": [],
+     "ver": [
+      "olhos"
+     ],
+     "t0": 233.582,
+     "t1": 235.642,
+     "palavras": [
+      {
+       "t": "Se",
+       "t0": 233.582,
+       "t1": 233.72
+      },
+      {
+       "t": "ficar",
+       "t0": 233.729,
+       "t1": 233.998
+      },
+      {
+       "t": "parado",
+       "t0": 234.015,
+       "t1": 234.326
+      },
+      {
+       "t": "escondido",
+       "t0": 234.346,
+       "t1": 234.862
+      },
+      {
+       "t": "não",
+       "t0": 235.002,
+       "t1": 235.206
+      },
+      {
+       "t": "presta,",
+       "t0": 235.219,
+       "t1": 235.642
+      }
+     ]
+    },
+    {
+     "texto": "e se você fosse rápido demais",
+     "bruto": "e se você fosse *rápido* demais",
+     "ouro": [
+      "rápido"
+     ],
+     "ver": [
+      "corredor"
+     ],
+     "t0": 236.022,
+     "t1": 237.495,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 236.022,
+       "t1": 236.108
+      },
+      {
+       "t": "se",
+       "t0": 236.114,
+       "t1": 236.239
+      },
+      {
+       "t": "você",
+       "t0": 236.247,
+       "t1": 236.451
+      },
+      {
+       "t": "fosse",
+       "t0": 236.464,
+       "t1": 236.722
+      },
+      {
+       "t": "rápido",
+       "t0": 236.802,
+       "t1": 237.138
+      },
+      {
+       "t": "demais",
+       "t0": 237.159,
+       "t1": 237.495
+      }
+     ]
+    },
+    {
+     "texto": "pra qualquer um te pegar?",
+     "bruto": "pra qualquer um te pegar?",
+     "ouro": [],
+     "ver": [
+      "corredor"
+     ],
+     "t0": 237.517,
+     "t1": 238.722,
+     "palavras": [
+      {
+       "t": "pra",
+       "t0": 237.517,
+       "t1": 237.713
+      },
+      {
+       "t": "qualquer",
+       "t0": 237.725,
+       "t1": 238.182
+      },
+      {
+       "t": "um",
+       "t0": 238.222,
+       "t1": 238.333
+      },
+      {
+       "t": "te",
+       "t0": 238.34,
+       "t1": 238.45
+      },
+      {
+       "t": "pegar?",
+       "t0": 238.457,
+       "t1": 238.722
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E1",
+   "texto": "Poder número quatro: supervelocidade.",
+   "t0": 239.442,
+   "t1": 242.41,
+   "dur": 2.968,
+   "pausa": 0.5,
+   "arquivo": "voz_final/E1.wav",
+   "pedacos": [
+    {
+     "texto": "Poder número quatro: supervelocidade.",
+     "bruto": "Poder número quatro: *supervelocidade*.",
+     "ouro": [
+      "supervelocidade"
+     ],
+     "ver": [
+      "titulo"
+     ],
+     "t0": 239.53,
+     "t1": 242.19,
+     "palavras": [
+      {
+       "t": "Poder",
+       "t0": 239.53,
+       "t1": 239.816
+      },
+      {
+       "t": "número",
+       "t0": 239.834,
+       "t1": 240.166
+      },
+      {
+       "t": "quatro:",
+       "t0": 240.188,
+       "t1": 240.59
+      },
+      {
+       "t": "supervelocidade.",
+       "t0": 241.11,
+       "t1": 242.19
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "texto": "Três, dois, um... você arranca na velocidade do som, mais de mil e duzentos quilômetros por hora, e o seu tênis pega fogo!",
+   "t0": 242.91,
+   "t1": 251.73,
+   "dur": 8.82,
+   "pausa": 0.2,
+   "arquivo": "voz_final/E2.wav",
+   "pedacos": [
+    {
+     "texto": "Três, dois, um... você arranca na velocidade do som,",
+     "bruto": "Três, dois, um... você arranca na velocidade do *som*,",
+     "ouro": [
+      "som"
+     ],
+     "ver": [
+      "corredor"
+     ],
+     "t0": 243.03,
+     "t1": 247.29,
+     "palavras": [
+      {
+       "t": "Três,",
+       "t0": 243.03,
+       "t1": 243.47
+      },
+      {
+       "t": "dois,",
+       "t0": 243.83,
+       "t1": 244.31
+      },
+      {
+       "t": "um...",
+       "t0": 244.67,
+       "t1": 244.83
+      },
+      {
+       "t": "você",
+       "t0": 245.45,
+       "t1": 245.696
+      },
+      {
+       "t": "arranca",
+       "t0": 245.712,
+       "t1": 246.1
+      },
+      {
+       "t": "na",
+       "t0": 246.125,
+       "t1": 246.276
+      },
+      {
+       "t": "velocidade",
+       "t0": 246.286,
+       "t1": 246.85
+      },
+      {
+       "t": "do",
+       "t0": 246.89,
+       "t1": 247.033
+      },
+      {
+       "t": "som,",
+       "t0": 247.042,
+       "t1": 247.29
+      }
+     ]
+    },
+    {
+     "texto": "mais de mil e duzentos quilômetros por hora,",
+     "bruto": "mais de mil e duzentos quilômetros por hora,",
+     "ouro": [],
+     "ver": [
+      "velocimetro"
+     ],
+     "t0": 247.65,
+     "t1": 249.79,
+     "palavras": [
+      {
+       "t": "mais",
+       "t0": 247.65,
+       "t1": 247.956
+      },
+      {
+       "t": "de",
+       "t0": 247.976,
+       "t1": 248.165
+      },
+      {
+       "t": "mil",
+       "t0": 248.177,
+       "t1": 248.274
+      },
+      {
+       "t": "e",
+       "t0": 248.274,
+       "t1": 248.323
+      },
+      {
+       "t": "duzentos",
+       "t0": 248.323,
+       "t1": 248.542
+      },
+      {
+       "t": "quilômetros",
+       "t0": 248.565,
+       "t1": 249.33
+      },
+      {
+       "t": "por",
+       "t0": 249.41,
+       "t1": 249.554
+      },
+      {
+       "t": "hora,",
+       "t0": 249.563,
+       "t1": 249.79
+      }
+     ]
+    },
+    {
+     "texto": "e o seu tênis pega fogo!",
+     "bruto": "e o seu tênis pega *fogo*!",
+     "ouro": [
+      "fogo"
+     ],
+     "ver": [
+      "fogo"
+     ],
+     "t0": 250.09,
+     "t1": 251.51,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 250.09,
+       "t1": 250.185
+      },
+      {
+       "t": "o",
+       "t0": 250.191,
+       "t1": 250.286
+      },
+      {
+       "t": "seu",
+       "t0": 250.292,
+       "t1": 250.474
+      },
+      {
+       "t": "tênis",
+       "t0": 250.485,
+       "t1": 250.77
+      },
+      {
+       "t": "pega",
+       "t0": 250.81,
+       "t1": 250.97
+      },
+      {
+       "t": "fogo!",
+       "t0": 251.19,
+       "t1": 251.51
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "texto": "Andando, você nem sente o ar. Mas nessa velocidade, ele vira uma lixa gigante.",
+   "t0": 251.93,
+   "t1": 257.49,
+   "dur": 5.56,
+   "pausa": 0.2,
+   "arquivo": "voz_final/E3.wav",
+   "pedacos": [
+    {
+     "texto": "Andando, você nem sente o ar.",
+     "bruto": "Andando, você nem sente o ar.",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 252.05,
+     "t1": 253.969,
+     "palavras": [
+      {
+       "t": "Andando,",
+       "t0": 252.05,
+       "t1": 252.529
+      },
+      {
+       "t": "você",
+       "t0": 252.71,
+       "t1": 252.96
+      },
+      {
+       "t": "nem",
+       "t0": 252.976,
+       "t1": 253.19
+      },
+      {
+       "t": "sente",
+       "t0": 253.37,
+       "t1": 253.647
+      },
+      {
+       "t": "o",
+       "t0": 253.665,
+       "t1": 253.763
+      },
+      {
+       "t": "ar.",
+       "t0": 253.769,
+       "t1": 253.969
+      }
+     ]
+    },
+    {
+     "texto": "Mas nessa velocidade,",
+     "bruto": "Mas nessa velocidade,",
+     "ouro": [],
+     "ver": [
+      "lixa"
+     ],
+     "t0": 254.39,
+     "t1": 255.516,
+     "palavras": [
+      {
+       "t": "Mas",
+       "t0": 254.39,
+       "t1": 254.593
+      },
+      {
+       "t": "nessa",
+       "t0": 254.606,
+       "t1": 254.906
+      },
+      {
+       "t": "velocidade,",
+       "t0": 254.926,
+       "t1": 255.516
+      }
+     ]
+    },
+    {
+     "texto": "ele vira uma lixa gigante.",
+     "bruto": "ele vira uma *lixa* gigante.",
+     "ouro": [
+      "lixa"
+     ],
+     "ver": [
+      "lixa"
+     ],
+     "t0": 255.554,
+     "t1": 257.27,
+     "palavras": [
+      {
+       "t": "ele",
+       "t0": 255.554,
+       "t1": 255.77
+      },
+      {
+       "t": "vira",
+       "t0": 255.81,
+       "t1": 256.11
+      },
+      {
+       "t": "uma",
+       "t0": 256.129,
+       "t1": 256.371
+      },
+      {
+       "t": "lixa",
+       "t0": 256.387,
+       "t1": 256.686
+      },
+      {
+       "t": "gigante.",
+       "t0": 256.706,
+       "t1": 257.27
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "texto": "A roupa rasga, a sola derrete no asfalto, e quanto mais rápido, pior.",
+   "t0": 257.69,
+   "t1": 262.81,
+   "dur": 5.12,
+   "pausa": 0.2,
+   "arquivo": "voz_final/E4.wav",
+   "pedacos": [
+    {
+     "texto": "A roupa rasga,",
+     "bruto": "A roupa rasga,",
+     "ouro": [],
+     "ver": [
+      "roupa"
+     ],
+     "t0": 257.81,
+     "t1": 258.67,
+     "palavras": [
+      {
+       "t": "A",
+       "t0": 257.81,
+       "t1": 257.924
+      },
+      {
+       "t": "roupa",
+       "t0": 257.931,
+       "t1": 258.253
+      },
+      {
+       "t": "rasga,",
+       "t0": 258.273,
+       "t1": 258.67
+      }
+     ]
+    },
+    {
+     "texto": "a sola derrete no asfalto,",
+     "bruto": "a sola *derrete* no asfalto,",
+     "ouro": [
+      "derrete"
+     ],
+     "ver": [
+      "sola"
+     ],
+     "t0": 258.99,
+     "t1": 260.49,
+     "palavras": [
+      {
+       "t": "a",
+       "t0": 258.99,
+       "t1": 259.093
+      },
+      {
+       "t": "sola",
+       "t0": 259.1,
+       "t1": 259.344
+      },
+      {
+       "t": "derrete",
+       "t0": 259.36,
+       "t1": 259.745
+      },
+      {
+       "t": "no",
+       "t0": 259.77,
+       "t1": 259.93
+      },
+      {
+       "t": "asfalto,",
+       "t0": 259.97,
+       "t1": 260.49
+      }
+     ]
+    },
+    {
+     "texto": "e quanto mais rápido, pior.",
+     "bruto": "e quanto mais rápido, pior.",
+     "ouro": [],
+     "ver": [
+      "termo"
+     ],
+     "t0": 260.77,
+     "t1": 262.59,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 260.77,
+       "t1": 260.836
+      },
+      {
+       "t": "quanto",
+       "t0": 260.84,
+       "t1": 261.07
+      },
+      {
+       "t": "mais",
+       "t0": 261.23,
+       "t1": 261.478
+      },
+      {
+       "t": "rápido,",
+       "t0": 261.494,
+       "t1": 261.91
+      },
+      {
+       "t": "pior.",
+       "t0": 262.19,
+       "t1": 262.59
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E5",
+   "texto": "A três vezes a velocidade do som, o ar espremido na sua frente passa dos quinhentos graus. É mais quente que forno de pizza!",
+   "t0": 263.01,
+   "t1": 270.85,
+   "dur": 7.84,
+   "pausa": 0.2,
+   "arquivo": "voz_final/E5.wav",
+   "pedacos": [
+    {
+     "texto": "A três vezes a velocidade do som,",
+     "bruto": "A três vezes a velocidade do som,",
+     "ouro": [],
+     "ver": [
+      "termo"
+     ],
+     "t0": 263.13,
+     "t1": 265.05,
+     "palavras": [
+      {
+       "t": "A",
+       "t0": 263.13,
+       "t1": 263.17
+      },
+      {
+       "t": "três",
+       "t0": 263.35,
+       "t1": 263.606
+      },
+      {
+       "t": "vezes",
+       "t0": 263.623,
+       "t1": 263.928
+      },
+      {
+       "t": "a",
+       "t0": 263.948,
+       "t1": 264.056
+      },
+      {
+       "t": "velocidade",
+       "t0": 264.063,
+       "t1": 264.65
+      },
+      {
+       "t": "do",
+       "t0": 264.69,
+       "t1": 264.819
+      },
+      {
+       "t": "som,",
+       "t0": 264.827,
+       "t1": 265.05
+      }
+     ]
+    },
+    {
+     "texto": "o ar espremido na sua frente",
+     "bruto": "o ar espremido na sua frente",
+     "ouro": [],
+     "ver": [
+      "choque"
+     ],
+     "t0": 265.39,
+     "t1": 266.853,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 265.39,
+       "t1": 265.485
+      },
+      {
+       "t": "ar",
+       "t0": 265.491,
+       "t1": 265.628
+      },
+      {
+       "t": "espremido",
+       "t0": 265.637,
+       "t1": 266.076
+      },
+      {
+       "t": "na",
+       "t0": 266.104,
+       "t1": 266.25
+      },
+      {
+       "t": "sua",
+       "t0": 266.31,
+       "t1": 266.506
+      },
+      {
+       "t": "frente",
+       "t0": 266.518,
+       "t1": 266.853
+      }
+     ]
+    },
+    {
+     "texto": "passa dos quinhentos graus.",
+     "bruto": "passa dos *quinhentos* graus.",
+     "ouro": [
+      "quinhentos"
+     ],
+     "ver": [
+      "termo"
+     ],
+     "t0": 266.875,
+     "t1": 268.49,
+     "palavras": [
+      {
+       "t": "passa",
+       "t0": 266.875,
+       "t1": 267.163
+      },
+      {
+       "t": "dos",
+       "t0": 267.182,
+       "t1": 267.39
+      },
+      {
+       "t": "quinhentos",
+       "t0": 267.53,
+       "t1": 267.862
+      },
+      {
+       "t": "graus.",
+       "t0": 267.884,
+       "t1": 268.49
+      }
+     ]
+    },
+    {
+     "texto": "É mais quente que forno de pizza!",
+     "bruto": "É mais quente que forno de *pizza*!",
+     "ouro": [
+      "pizza"
+     ],
+     "ver": [
+      "forno"
+     ],
+     "t0": 268.85,
+     "t1": 270.63,
+     "palavras": [
+      {
+       "t": "É",
+       "t0": 268.85,
+       "t1": 268.938
+      },
+      {
+       "t": "mais",
+       "t0": 268.944,
+       "t1": 269.152
+      },
+      {
+       "t": "quente",
+       "t0": 269.165,
+       "t1": 269.453
+      },
+      {
+       "t": "que",
+       "t0": 269.471,
+       "t1": 269.65
+      },
+      {
+       "t": "forno",
+       "t0": 269.75,
+       "t1": 269.961
+      },
+      {
+       "t": "de",
+       "t0": 269.974,
+       "t1": 270.09
+      },
+      {
+       "t": "pizza!",
+       "t0": 270.25,
+       "t1": 270.63
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E6",
+   "texto": "Reprovado!",
+   "t0": 271.05,
+   "t1": 272.09,
+   "dur": 1.04,
+   "pausa": 0.1,
+   "arquivo": "voz_final/E6.wav",
+   "pedacos": [
+    {
+     "texto": "Reprovado!",
+     "bruto": "*Reprovado*!",
+     "ouro": [
+      "Reprovado"
+     ],
+     "ver": [
+      "carimbo"
+     ],
+     "t0": 271.17,
+     "t1": 271.87,
+     "palavras": [
+      {
+       "t": "Reprovado!",
+       "t0": 271.17,
+       "t1": 271.87
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E65",
+   "texto": "E olha o perigo de piscar: uma piscada dura uns três décimos de segundo. Nesse tempinho, você já andou cem metros de olho fechado!",
+   "t0": 272.19,
+   "t1": 280.35,
+   "dur": 8.16,
+   "pausa": 0.6,
+   "arquivo": "voz_final/E65.wav",
+   "pedacos": [
+    {
+     "texto": "E olha o perigo de piscar:",
+     "bruto": "E olha o perigo de *piscar*:",
+     "ouro": [
+      "piscar"
+     ],
+     "ver": [
+      "pisca"
+     ],
+     "t0": 272.31,
+     "t1": 273.41,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 272.31,
+       "t1": 272.372
+      },
+      {
+       "t": "olha",
+       "t0": 272.375,
+       "t1": 272.521
+      },
+      {
+       "t": "o",
+       "t0": 272.53,
+       "t1": 272.592
+      },
+      {
+       "t": "perigo",
+       "t0": 272.596,
+       "t1": 272.81
+      },
+      {
+       "t": "de",
+       "t0": 272.85,
+       "t1": 272.998
+      },
+      {
+       "t": "piscar:",
+       "t0": 273.007,
+       "t1": 273.41
+      }
+     ]
+    },
+    {
+     "texto": "uma piscada dura uns três décimos de segundo.",
+     "bruto": "uma piscada dura uns três décimos de segundo.",
+     "ouro": [],
+     "ver": [
+      "pisca"
+     ],
+     "t0": 273.81,
+     "t1": 276.39,
+     "palavras": [
+      {
+       "t": "uma",
+       "t0": 273.81,
+       "t1": 274.027
+      },
+      {
+       "t": "piscada",
+       "t0": 274.041,
+       "t1": 274.465
+      },
+      {
+       "t": "dura",
+       "t0": 274.493,
+       "t1": 274.762
+      },
+      {
+       "t": "uns",
+       "t0": 274.779,
+       "t1": 275.01
+      },
+      {
+       "t": "três",
+       "t0": 275.05,
+       "t1": 275.304
+      },
+      {
+       "t": "décimos",
+       "t0": 275.32,
+       "t1": 275.72
+      },
+      {
+       "t": "de",
+       "t0": 275.746,
+       "t1": 275.902
+      },
+      {
+       "t": "segundo.",
+       "t0": 275.912,
+       "t1": 276.39
+      }
+     ]
+    },
+    {
+     "texto": "Nesse tempinho, você já andou cem metros",
+     "bruto": "Nesse tempinho, você já andou *cem* metros",
+     "ouro": [
+      "cem"
+     ],
+     "ver": [
+      "metros"
+     ],
+     "t0": 276.85,
+     "t1": 279.097,
+     "palavras": [
+      {
+       "t": "Nesse",
+       "t0": 276.85,
+       "t1": 277.092
+      },
+      {
+       "t": "tempinho,",
+       "t0": 277.107,
+       "t1": 277.53
+      },
+      {
+       "t": "você",
+       "t0": 277.81,
+       "t1": 278.004
+      },
+      {
+       "t": "já",
+       "t0": 278.017,
+       "t1": 278.136
+      },
+      {
+       "t": "andou",
+       "t0": 278.144,
+       "t1": 278.39
+      },
+      {
+       "t": "cem",
+       "t0": 278.61,
+       "t1": 278.785
+      },
+      {
+       "t": "metros",
+       "t0": 278.797,
+       "t1": 279.097
+      }
+     ]
+    },
+    {
+     "texto": "de olho fechado!",
+     "bruto": "de olho fechado!",
+     "ouro": [],
+     "ver": [
+      "metros"
+     ],
+     "t0": 279.117,
+     "t1": 280.13,
+     "palavras": [
+      {
+       "t": "de",
+       "t0": 279.117,
+       "t1": 279.25
+      },
+      {
+       "t": "olho",
+       "t0": 279.259,
+       "t1": 279.49
+      },
+      {
+       "t": "fechado!",
+       "t0": 279.57,
+       "t1": 280.13
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E7",
+   "texto": "E tem o barulho. Quem passa do som empurra o ar tão rápido que ele se amontoa numa onda só: o estrondo sônico.",
+   "t0": 280.95,
+   "t1": 288.39,
+   "dur": 7.44,
+   "pausa": 0.3,
+   "arquivo": "voz_final/E7.wav",
+   "pedacos": [
+    {
+     "texto": "E tem o barulho.",
+     "bruto": "E tem o barulho.",
+     "ouro": [],
+     "ver": [
+      "corredor"
+     ],
+     "t0": 281.07,
+     "t1": 281.79,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 281.07,
+       "t1": 281.154
+      },
+      {
+       "t": "tem",
+       "t0": 281.159,
+       "t1": 281.319
+      },
+      {
+       "t": "o",
+       "t0": 281.329,
+       "t1": 281.413
+      },
+      {
+       "t": "barulho.",
+       "t0": 281.418,
+       "t1": 281.79
+      }
+     ]
+    },
+    {
+     "texto": "Quem passa do som",
+     "bruto": "Quem passa do som",
+     "ouro": [],
+     "ver": [
+      "onda"
+     ],
+     "t0": 282.27,
+     "t1": 283.23,
+     "palavras": [
+      {
+       "t": "Quem",
+       "t0": 282.27,
+       "t1": 282.52
+      },
+      {
+       "t": "passa",
+       "t0": 282.536,
+       "t1": 282.833
+      },
+      {
+       "t": "do",
+       "t0": 282.852,
+       "t1": 283.006
+      },
+      {
+       "t": "som",
+       "t0": 283.016,
+       "t1": 283.23
+      }
+     ]
+    },
+    {
+     "texto": "empurra o ar tão rápido",
+     "bruto": "empurra o ar tão rápido",
+     "ouro": [],
+     "ver": [
+      "onda"
+     ],
+     "t0": 283.29,
+     "t1": 284.65,
+     "palavras": [
+      {
+       "t": "empurra",
+       "t0": 283.29,
+       "t1": 283.596
+      },
+      {
+       "t": "o",
+       "t0": 283.616,
+       "t1": 283.698
+      },
+      {
+       "t": "ar",
+       "t0": 283.703,
+       "t1": 283.83
+      },
+      {
+       "t": "tão",
+       "t0": 284.01,
+       "t1": 284.232
+      },
+      {
+       "t": "rápido",
+       "t0": 284.246,
+       "t1": 284.65
+      }
+     ]
+    },
+    {
+     "texto": "que ele se amontoa numa onda só:",
+     "bruto": "que ele se amontoa numa onda só:",
+     "ouro": [],
+     "ver": [
+      "onda"
+     ],
+     "t0": 284.91,
+     "t1": 286.49,
+     "palavras": [
+      {
+       "t": "que",
+       "t0": 284.91,
+       "t1": 285.062
+      },
+      {
+       "t": "ele",
+       "t0": 285.071,
+       "t1": 285.223
+      },
+      {
+       "t": "se",
+       "t0": 285.232,
+       "t1": 285.348
+      },
+      {
+       "t": "amontoa",
+       "t0": 285.355,
+       "t1": 285.67
+      },
+      {
+       "t": "numa",
+       "t0": 285.71,
+       "t1": 285.926
+      },
+      {
+       "t": "onda",
+       "t0": 285.94,
+       "t1": 286.17
+      },
+      {
+       "t": "só:",
+       "t0": 286.33,
+       "t1": 286.49
+      }
+     ]
+    },
+    {
+     "texto": "o estrondo sônico.",
+     "bruto": "o *estrondo* sônico.",
+     "ouro": [
+      "estrondo"
+     ],
+     "ver": [
+      "onda"
+     ],
+     "t0": 286.89,
+     "t1": 288.17,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 286.89,
+       "t1": 287.002
+      },
+      {
+       "t": "estrondo",
+       "t0": 287.01,
+       "t1": 287.51
+      },
+      {
+       "t": "sônico.",
+       "t0": 287.71,
+       "t1": 288.17
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E75",
+   "texto": "Jato voando baixo já quebrou muita vidraça assim.",
+   "t0": 288.69,
+   "t1": 291.77,
+   "dur": 3.08,
+   "pausa": 0.2,
+   "arquivo": "voz_final/E75.wav",
+   "pedacos": [
+    {
+     "texto": "Jato voando baixo já quebrou muita vidraça assim.",
+     "bruto": "Jato voando baixo já quebrou muita *vidraça* assim.",
+     "ouro": [
+      "vidraça"
+     ],
+     "ver": [
+      "jato"
+     ],
+     "t0": 288.81,
+     "t1": 291.55,
+     "palavras": [
+      {
+       "t": "Jato",
+       "t0": 288.81,
+       "t1": 289.061
+      },
+      {
+       "t": "voando",
+       "t0": 289.077,
+       "t1": 289.425
+      },
+      {
+       "t": "baixo",
+       "t0": 289.447,
+       "t1": 289.746
+      },
+      {
+       "t": "já",
+       "t0": 289.766,
+       "t1": 289.93
+      },
+      {
+       "t": "quebrou",
+       "t0": 289.97,
+       "t1": 290.29
+      },
+      {
+       "t": "muita",
+       "t0": 290.45,
+       "t1": 290.747
+      },
+      {
+       "t": "vidraça",
+       "t0": 290.766,
+       "t1": 291.158
+      },
+      {
+       "t": "assim.",
+       "t0": 291.183,
+       "t1": 291.55
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E8",
+   "texto": "Você passa pela sua rua, e as janelas vão estourando, uma por uma. Boa sorte com os vizinhos!",
+   "t0": 291.97,
+   "t1": 297.69,
+   "dur": 5.72,
+   "pausa": 0.2,
+   "arquivo": "voz_final/E8.wav",
+   "pedacos": [
+    {
+     "texto": "Você passa pela sua rua,",
+     "bruto": "Você passa pela sua rua,",
+     "ouro": [],
+     "ver": [
+      "janelas"
+     ],
+     "t0": 292.09,
+     "t1": 293.23,
+     "palavras": [
+      {
+       "t": "Você",
+       "t0": 292.09,
+       "t1": 292.292
+      },
+      {
+       "t": "passa",
+       "t0": 292.305,
+       "t1": 292.546
+      },
+      {
+       "t": "pela",
+       "t0": 292.561,
+       "t1": 292.763
+      },
+      {
+       "t": "sua",
+       "t0": 292.776,
+       "t1": 292.95
+      },
+      {
+       "t": "rua,",
+       "t0": 293.01,
+       "t1": 293.23
+      }
+     ]
+    },
+    {
+     "texto": "e as janelas vão estourando, uma por uma.",
+     "bruto": "e as janelas vão *estourando*, uma por uma.",
+     "ouro": [
+      "estourando"
+     ],
+     "ver": [
+      "janelas"
+     ],
+     "t0": 293.51,
+     "t1": 295.73,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 293.51,
+       "t1": 293.589
+      },
+      {
+       "t": "as",
+       "t0": 293.594,
+       "t1": 293.709
+      },
+      {
+       "t": "janelas",
+       "t0": 293.716,
+       "t1": 294.011
+      },
+      {
+       "t": "vão",
+       "t0": 294.03,
+       "t1": 294.19
+      },
+      {
+       "t": "estourando,",
+       "t0": 294.23,
+       "t1": 294.83
+      },
+      {
+       "t": "uma",
+       "t0": 295.13,
+       "t1": 295.304
+      },
+      {
+       "t": "por",
+       "t0": 295.315,
+       "t1": 295.489
+      },
+      {
+       "t": "uma.",
+       "t0": 295.501,
+       "t1": 295.73
+      }
+     ]
+    },
+    {
+     "texto": "Boa sorte com os vizinhos!",
+     "bruto": "Boa sorte com os vizinhos!",
+     "ouro": [],
+     "ver": [
+      "vizinhos"
+     ],
+     "t0": 296.15,
+     "t1": 297.47,
+     "palavras": [
+      {
+       "t": "Boa",
+       "t0": 296.15,
+       "t1": 296.323
+      },
+      {
+       "t": "sorte",
+       "t0": 296.334,
+       "t1": 296.589
+      },
+      {
+       "t": "com",
+       "t0": 296.606,
+       "t1": 296.779
+      },
+      {
+       "t": "os",
+       "t0": 296.79,
+       "t1": 296.93
+      },
+      {
+       "t": "vizinhos!",
+       "t0": 296.95,
+       "t1": 297.47
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E9",
+   "texto": "Aí vem a conta da fome. Empurrar esse ar todo queima dezenas de milhares de calorias em minutos, e isso é chutando baixo.",
+   "t0": 297.89,
+   "t1": 305.73,
+   "dur": 7.84,
+   "pausa": 0.2,
+   "arquivo": "voz_final/E9.wav",
+   "pedacos": [
+    {
+     "texto": "Aí vem a conta da fome.",
+     "bruto": "Aí vem a conta da *fome*.",
+     "ouro": [
+      "fome"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 298.01,
+     "t1": 299.43,
+     "palavras": [
+      {
+       "t": "Aí",
+       "t0": 298.01,
+       "t1": 298.158
+      },
+      {
+       "t": "vem",
+       "t0": 298.168,
+       "t1": 298.363
+      },
+      {
+       "t": "a",
+       "t0": 298.375,
+       "t1": 298.477
+      },
+      {
+       "t": "conta",
+       "t0": 298.484,
+       "t1": 298.79
+      },
+      {
+       "t": "da",
+       "t0": 298.83,
+       "t1": 298.89
+      },
+      {
+       "t": "fome.",
+       "t0": 299.11,
+       "t1": 299.43
+      }
+     ]
+    },
+    {
+     "texto": "Empurrar esse ar todo",
+     "bruto": "Empurrar esse ar todo",
+     "ouro": [],
+     "ver": [
+      "lixa"
+     ],
+     "t0": 299.89,
+     "t1": 301.03,
+     "palavras": [
+      {
+       "t": "Empurrar",
+       "t0": 299.89,
+       "t1": 300.322
+      },
+      {
+       "t": "esse",
+       "t0": 300.35,
+       "t1": 300.594
+      },
+      {
+       "t": "ar",
+       "t0": 300.61,
+       "t1": 300.76
+      },
+      {
+       "t": "todo",
+       "t0": 300.77,
+       "t1": 301.03
+      }
+     ]
+    },
+    {
+     "texto": "queima dezenas de milhares de calorias em minutos,",
+     "bruto": "queima *dezenas* de milhares de calorias em minutos,",
+     "ouro": [
+      "dezenas"
+     ],
+     "ver": [
+      "calorias"
+     ],
+     "t0": 301.13,
+     "t1": 303.93,
+     "palavras": [
+      {
+       "t": "queima",
+       "t0": 301.13,
+       "t1": 301.485
+      },
+      {
+       "t": "dezenas",
+       "t0": 301.508,
+       "t1": 301.913
+      },
+      {
+       "t": "de",
+       "t0": 301.939,
+       "t1": 302.097
+      },
+      {
+       "t": "milhares",
+       "t0": 302.107,
+       "t1": 302.59
+      },
+      {
+       "t": "de",
+       "t0": 302.63,
+       "t1": 302.788
+      },
+      {
+       "t": "calorias",
+       "t0": 302.798,
+       "t1": 303.251
+      },
+      {
+       "t": "em",
+       "t0": 303.28,
+       "t1": 303.438
+      },
+      {
+       "t": "minutos,",
+       "t0": 303.448,
+       "t1": 303.93
+      }
+     ]
+    },
+    {
+     "texto": "e isso é chutando baixo.",
+     "bruto": "e isso é chutando baixo.",
+     "ouro": [],
+     "ver": [
+      "calorias"
+     ],
+     "t0": 304.25,
+     "t1": 305.51,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 304.25,
+       "t1": 304.338
+      },
+      {
+       "t": "isso",
+       "t0": 304.344,
+       "t1": 304.552
+      },
+      {
+       "t": "é",
+       "t0": 304.565,
+       "t1": 304.653
+      },
+      {
+       "t": "chutando",
+       "t0": 304.659,
+       "t1": 305.05
+      },
+      {
+       "t": "baixo.",
+       "t0": 305.13,
+       "t1": 305.51
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "texto": "Pra não desmaiar, você teria que comer centenas de lanches por dia. Não sobra nem tempo pra correr!",
+   "t0": 305.93,
+   "t1": 311.77,
+   "dur": 5.84,
+   "pausa": 0.2,
+   "arquivo": "voz_final/E10.wav",
+   "pedacos": [
+    {
+     "texto": "Pra não desmaiar,",
+     "bruto": "Pra não desmaiar,",
+     "ouro": [],
+     "ver": [
+      "lanches"
+     ],
+     "t0": 306.05,
+     "t1": 306.81,
+     "palavras": [
+      {
+       "t": "Pra",
+       "t0": 306.05,
+       "t1": 306.211
+      },
+      {
+       "t": "não",
+       "t0": 306.222,
+       "t1": 306.383
+      },
+      {
+       "t": "desmaiar,",
+       "t0": 306.393,
+       "t1": 306.81
+      }
+     ]
+    },
+    {
+     "texto": "você teria que comer centenas de lanches por dia.",
+     "bruto": "você teria que comer *centenas* de lanches por dia.",
+     "ouro": [
+      "centenas"
+     ],
+     "ver": [
+      "lanches"
+     ],
+     "t0": 307.13,
+     "t1": 309.69,
+     "palavras": [
+      {
+       "t": "você",
+       "t0": 307.13,
+       "t1": 307.318
+      },
+      {
+       "t": "teria",
+       "t0": 307.33,
+       "t1": 307.555
+      },
+      {
+       "t": "que",
+       "t0": 307.569,
+       "t1": 307.721
+      },
+      {
+       "t": "comer",
+       "t0": 307.731,
+       "t1": 307.97
+      },
+      {
+       "t": "centenas",
+       "t0": 308.09,
+       "t1": 308.543
+      },
+      {
+       "t": "de",
+       "t0": 308.572,
+       "t1": 308.73
+      },
+      {
+       "t": "lanches",
+       "t0": 308.74,
+       "t1": 309.144
+      },
+      {
+       "t": "por",
+       "t0": 309.17,
+       "t1": 309.39
+      },
+      {
+       "t": "dia.",
+       "t0": 309.47,
+       "t1": 309.69
+      }
+     ]
+    },
+    {
+     "texto": "Não sobra nem tempo pra correr!",
+     "bruto": "Não sobra nem tempo pra correr!",
+     "ouro": [],
+     "ver": [
+      "lanches"
+     ],
+     "t0": 310.05,
+     "t1": 311.55,
+     "palavras": [
+      {
+       "t": "Não",
+       "t0": 310.05,
+       "t1": 310.236
+      },
+      {
+       "t": "sobra",
+       "t0": 310.248,
+       "t1": 310.522
+      },
+      {
+       "t": "nem",
+       "t0": 310.54,
+       "t1": 310.726
+      },
+      {
+       "t": "tempo",
+       "t0": 310.738,
+       "t1": 311.03
+      },
+      {
+       "t": "pra",
+       "t0": 311.07,
+       "t1": 311.223
+      },
+      {
+       "t": "correr!",
+       "t0": 311.233,
+       "t1": 311.55
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "texto": "Mas nenhum desses chega perto do erro mais bizarro da física, no número cinco...",
+   "t0": 311.97,
+   "t1": 317.01,
+   "dur": 5.04,
+   "pausa": 0.4,
+   "arquivo": "voz_final/E11.wav",
+   "pedacos": [
+    {
+     "texto": "Mas nenhum desses chega perto",
+     "bruto": "Mas nenhum desses chega perto",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 312.09,
+     "t1": 313.71,
+     "palavras": [
+      {
+       "t": "Mas",
+       "t0": 312.09,
+       "t1": 312.287
+      },
+      {
+       "t": "nenhum",
+       "t0": 312.3,
+       "t1": 312.638
+      },
+      {
+       "t": "desses",
+       "t0": 312.66,
+       "t1": 312.998
+      },
+      {
+       "t": "chega",
+       "t0": 313.02,
+       "t1": 313.33
+      },
+      {
+       "t": "perto",
+       "t0": 313.47,
+       "t1": 313.71
+      }
+     ]
+    },
+    {
+     "texto": "do erro mais bizarro da física,",
+     "bruto": "do erro mais *bizarro* da física,",
+     "ouro": [
+      "bizarro"
+     ],
+     "ver": [
+      "cinco"
+     ],
+     "t0": 313.725,
+     "t1": 315.67,
+     "palavras": [
+      {
+       "t": "do",
+       "t0": 313.725,
+       "t1": 313.848
+      },
+      {
+       "t": "erro",
+       "t0": 313.856,
+       "t1": 314.07
+      },
+      {
+       "t": "mais",
+       "t0": 314.23,
+       "t1": 314.514
+      },
+      {
+       "t": "bizarro",
+       "t0": 314.532,
+       "t1": 314.979
+      },
+      {
+       "t": "da",
+       "t0": 315.008,
+       "t1": 315.183
+      },
+      {
+       "t": "física,",
+       "t0": 315.194,
+       "t1": 315.67
+      }
+     ]
+    },
+    {
+     "texto": "no número cinco...",
+     "bruto": "no número cinco...",
+     "ouro": [],
+     "ver": [
+      "quinto"
+     ],
+     "t0": 315.95,
+     "t1": 316.79,
+     "palavras": [
+      {
+       "t": "no",
+       "t0": 315.95,
+       "t1": 316.094
+      },
+      {
+       "t": "número",
+       "t0": 316.103,
+       "t1": 316.426
+      },
+      {
+       "t": "cinco...",
+       "t0": 316.446,
+       "t1": 316.79
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F1",
+   "texto": "Poder número cinco: parar o tempo.",
+   "t0": 317.41,
+   "t1": 320.247,
+   "dur": 2.837,
+   "pausa": 0.5,
+   "arquivo": "voz_final/F1.wav",
+   "pedacos": [
+    {
+     "texto": "Poder número cinco: parar o tempo.",
+     "bruto": "Poder número cinco: parar o *tempo*.",
+     "ouro": [
+      "tempo"
+     ],
+     "ver": [
+      "titulo"
+     ],
+     "t0": 317.507,
+     "t1": 320.027,
+     "palavras": [
+      {
+       "t": "Poder",
+       "t0": 317.507,
+       "t1": 317.751
+      },
+      {
+       "t": "número",
+       "t0": 317.766,
+       "t1": 318.067
+      },
+      {
+       "t": "cinco:",
+       "t0": 318.247,
+       "t1": 318.607
+      },
+      {
+       "t": "parar",
+       "t0": 319.147,
+       "t1": 319.476
+      },
+      {
+       "t": "o",
+       "t0": 319.497,
+       "t1": 319.613
+      },
+      {
+       "t": "tempo.",
+       "t0": 319.621,
+       "t1": 320.027
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F2",
+   "texto": "Você estala os dedos, e o mundo inteiro congela. O cachorro no meio do pulo, a bola parada no ar...",
+   "t0": 320.747,
+   "t1": 327.367,
+   "dur": 6.62,
+   "pausa": 0.2,
+   "arquivo": "voz_final/F2.wav",
+   "pedacos": [
+    {
+     "texto": "Você estala os dedos,",
+     "bruto": "Você estala os dedos,",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 320.867,
+     "t1": 322.027,
+     "palavras": [
+      {
+       "t": "Você",
+       "t0": 320.867,
+       "t1": 321.127
+      },
+      {
+       "t": "estala",
+       "t0": 321.144,
+       "t1": 321.504
+      },
+      {
+       "t": "os",
+       "t0": 321.527,
+       "t1": 321.687
+      },
+      {
+       "t": "dedos,",
+       "t0": 321.697,
+       "t1": 322.027
+      }
+     ]
+    },
+    {
+     "texto": "e o mundo inteiro congela.",
+     "bruto": "e o mundo inteiro *congela*.",
+     "ouro": [
+      "congela"
+     ],
+     "ver": [
+      "mundo"
+     ],
+     "t0": 322.227,
+     "t1": 323.787,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 322.227,
+       "t1": 322.335
+      },
+      {
+       "t": "o",
+       "t0": 322.342,
+       "t1": 322.449
+      },
+      {
+       "t": "mundo",
+       "t0": 322.456,
+       "t1": 322.76
+      },
+      {
+       "t": "inteiro",
+       "t0": 322.78,
+       "t1": 323.207
+      },
+      {
+       "t": "congela.",
+       "t0": 323.287,
+       "t1": 323.787
+      }
+     ]
+    },
+    {
+     "texto": "O cachorro no meio do pulo,",
+     "bruto": "O cachorro no meio do pulo,",
+     "ouro": [],
+     "ver": [
+      "cachorro"
+     ],
+     "t0": 324.287,
+     "t1": 325.647,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 324.287,
+       "t1": 324.371
+      },
+      {
+       "t": "cachorro",
+       "t0": 324.376,
+       "t1": 324.725
+      },
+      {
+       "t": "no",
+       "t0": 324.748,
+       "t1": 324.869
+      },
+      {
+       "t": "meio",
+       "t0": 324.877,
+       "t1": 325.087
+      },
+      {
+       "t": "do",
+       "t0": 325.107,
+       "t1": 325.28
+      },
+      {
+       "t": "pulo,",
+       "t0": 325.291,
+       "t1": 325.647
+      }
+     ]
+    },
+    {
+     "texto": "a bola parada no ar...",
+     "bruto": "a bola parada no ar...",
+     "ouro": [],
+     "ver": [
+      "bola"
+     ],
+     "t0": 325.927,
+     "t1": 327.147,
+     "palavras": [
+      {
+       "t": "a",
+       "t0": 325.927,
+       "t1": 326.039
+      },
+      {
+       "t": "bola",
+       "t0": 326.046,
+       "t1": 326.309
+      },
+      {
+       "t": "parada",
+       "t0": 326.326,
+       "t1": 326.691
+      },
+      {
+       "t": "no",
+       "t0": 326.714,
+       "t1": 326.887
+      },
+      {
+       "t": "ar...",
+       "t0": 327.007,
+       "t1": 327.147
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F3",
+   "texto": "Só que, na mesma hora, fica tudo preto.",
+   "t0": 327.567,
+   "t1": 330.627,
+   "dur": 3.06,
+   "pausa": 0.2,
+   "arquivo": "voz_final/F3.wav",
+   "pedacos": [
+    {
+     "texto": "Só que, na mesma hora,",
+     "bruto": "Só que, na mesma hora,",
+     "ouro": [],
+     "ver": [
+      "mundo"
+     ],
+     "t0": 327.687,
+     "t1": 329.087,
+     "palavras": [
+      {
+       "t": "Só",
+       "t0": 327.687,
+       "t1": 327.787
+      },
+      {
+       "t": "que,",
+       "t0": 327.794,
+       "t1": 327.967
+      },
+      {
+       "t": "na",
+       "t0": 328.187,
+       "t1": 328.361
+      },
+      {
+       "t": "mesma",
+       "t0": 328.372,
+       "t1": 328.708
+      },
+      {
+       "t": "hora,",
+       "t0": 328.729,
+       "t1": 329.087
+      }
+     ]
+    },
+    {
+     "texto": "fica tudo preto.",
+     "bruto": "fica tudo *preto*.",
+     "ouro": [
+      "preto"
+     ],
+     "ver": [
+      "preto"
+     ],
+     "t0": 329.347,
+     "t1": 330.407,
+     "palavras": [
+      {
+       "t": "fica",
+       "t0": 329.347,
+       "t1": 329.507
+      },
+      {
+       "t": "tudo",
+       "t0": 329.747,
+       "t1": 330.007
+      },
+      {
+       "t": "preto.",
+       "t0": 330.024,
+       "t1": 330.407
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F4",
+   "texto": "É que a luz também parou. Nenhum raio novo chega no seu olho.",
+   "t0": 330.827,
+   "t1": 334.807,
+   "dur": 3.98,
+   "pausa": 0.2,
+   "arquivo": "voz_final/F4.wav",
+   "pedacos": [
+    {
+     "texto": "É que a luz também parou.",
+     "bruto": "É que a *luz* também parou.",
+     "ouro": [
+      "luz"
+     ],
+     "ver": [
+      "fotons"
+     ],
+     "t0": 330.947,
+     "t1": 332.067,
+     "palavras": [
+      {
+       "t": "É",
+       "t0": 330.947,
+       "t1": 331.031
+      },
+      {
+       "t": "que",
+       "t0": 331.036,
+       "t1": 331.197
+      },
+      {
+       "t": "a",
+       "t0": 331.207,
+       "t1": 331.291
+      },
+      {
+       "t": "luz",
+       "t0": 331.296,
+       "t1": 331.467
+      },
+      {
+       "t": "também",
+       "t0": 331.527,
+       "t1": 331.781
+      },
+      {
+       "t": "parou.",
+       "t0": 331.797,
+       "t1": 332.067
+      }
+     ]
+    },
+    {
+     "texto": "Nenhum raio novo chega no seu olho.",
+     "bruto": "Nenhum raio novo chega no seu olho.",
+     "ouro": [],
+     "ver": [
+      "fotons"
+     ],
+     "t0": 332.667,
+     "t1": 334.587,
+     "palavras": [
+      {
+       "t": "Nenhum",
+       "t0": 332.667,
+       "t1": 333.042
+      },
+      {
+       "t": "raio",
+       "t0": 333.066,
+       "t1": 333.337
+      },
+      {
+       "t": "novo",
+       "t0": 333.355,
+       "t1": 333.626
+      },
+      {
+       "t": "chega",
+       "t0": 333.643,
+       "t1": 333.987
+      },
+      {
+       "t": "no",
+       "t0": 334.027,
+       "t1": 334.151
+      },
+      {
+       "t": "seu",
+       "t0": 334.159,
+       "t1": 334.321
+      },
+      {
+       "t": "olho.",
+       "t0": 334.332,
+       "t1": 334.587
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F5",
+   "texto": "Pra enxergar alguma coisa, você teria que andar pra frente e ir trombando com a luz parada no caminho.",
+   "t0": 335.007,
+   "t1": 340.367,
+   "dur": 5.36,
+   "pausa": 0.2,
+   "arquivo": "voz_final/F5.wav",
+   "pedacos": [
+    {
+     "texto": "Pra enxergar alguma coisa,",
+     "bruto": "Pra enxergar alguma coisa,",
+     "ouro": [],
+     "ver": [
+      "fotons"
+     ],
+     "t0": 335.127,
+     "t1": 336.207,
+     "palavras": [
+      {
+       "t": "Pra",
+       "t0": 335.127,
+       "t1": 335.28
+      },
+      {
+       "t": "enxergar",
+       "t0": 335.29,
+       "t1": 335.626
+      },
+      {
+       "t": "alguma",
+       "t0": 335.648,
+       "t1": 335.911
+      },
+      {
+       "t": "coisa,",
+       "t0": 335.927,
+       "t1": 336.207
+      }
+     ]
+    },
+    {
+     "texto": "você teria que andar pra frente",
+     "bruto": "você teria que andar pra frente",
+     "ouro": [],
+     "ver": [
+      "cata"
+     ],
+     "t0": 336.527,
+     "t1": 337.887,
+     "palavras": [
+      {
+       "t": "você",
+       "t0": 336.527,
+       "t1": 336.697
+      },
+      {
+       "t": "teria",
+       "t0": 336.708,
+       "t1": 336.911
+      },
+      {
+       "t": "que",
+       "t0": 336.924,
+       "t1": 337.062
+      },
+      {
+       "t": "andar",
+       "t0": 337.071,
+       "t1": 337.287
+      },
+      {
+       "t": "pra",
+       "t0": 337.307,
+       "t1": 337.508
+      },
+      {
+       "t": "frente",
+       "t0": 337.521,
+       "t1": 337.887
+      }
+     ]
+    },
+    {
+     "texto": "e ir trombando com a luz parada no caminho.",
+     "bruto": "e ir *trombando* com a luz parada no caminho.",
+     "ouro": [
+      "trombando"
+     ],
+     "ver": [
+      "cata"
+     ],
+     "t0": 338.107,
+     "t1": 340.147,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 338.107,
+       "t1": 338.201
+      },
+      {
+       "t": "ir",
+       "t0": 338.207,
+       "t1": 338.344
+      },
+      {
+       "t": "trombando",
+       "t0": 338.352,
+       "t1": 338.788
+      },
+      {
+       "t": "com",
+       "t0": 338.816,
+       "t1": 339.007
+      },
+      {
+       "t": "a",
+       "t0": 339.027,
+       "t1": 339.113
+      },
+      {
+       "t": "luz",
+       "t0": 339.119,
+       "t1": 339.283
+      },
+      {
+       "t": "parada",
+       "t0": 339.294,
+       "t1": 339.576
+      },
+      {
+       "t": "no",
+       "t0": 339.594,
+       "t1": 339.727
+      },
+      {
+       "t": "caminho.",
+       "t0": 339.767,
+       "t1": 340.147
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F6",
+   "texto": "Então é só andar, né? É aí que vem o pior.",
+   "t0": 340.567,
+   "t1": 343.647,
+   "dur": 3.08,
+   "pausa": 0.2,
+   "arquivo": "voz_final/F6.wav",
+   "pedacos": [
+    {
+     "texto": "Então é só andar, né?",
+     "bruto": "Então é só andar, né?",
+     "ouro": [],
+     "ver": [
+      "cata"
+     ],
+     "t0": 340.687,
+     "t1": 341.607,
+     "palavras": [
+      {
+       "t": "Então",
+       "t0": 340.687,
+       "t1": 340.916
+      },
+      {
+       "t": "é",
+       "t0": 340.931,
+       "t1": 341.012
+      },
+      {
+       "t": "só",
+       "t0": 341.018,
+       "t1": 341.136
+      },
+      {
+       "t": "andar,",
+       "t0": 341.144,
+       "t1": 341.427
+      },
+      {
+       "t": "né?",
+       "t0": 341.507,
+       "t1": 341.607
+      }
+     ]
+    },
+    {
+     "texto": "É aí que vem o pior.",
+     "bruto": "É aí que vem o *pior*.",
+     "ouro": [
+      "pior"
+     ],
+     "ver": [
+      "moleculas"
+     ],
+     "t0": 342.407,
+     "t1": 343.427,
+     "palavras": [
+      {
+       "t": "É",
+       "t0": 342.407,
+       "t1": 342.494
+      },
+      {
+       "t": "aí",
+       "t0": 342.499,
+       "t1": 342.626
+      },
+      {
+       "t": "que",
+       "t0": 342.634,
+       "t1": 342.8
+      },
+      {
+       "t": "vem",
+       "t0": 342.81,
+       "t1": 342.987
+      },
+      {
+       "t": "o",
+       "t0": 343.007,
+       "t1": 343.11
+      },
+      {
+       "t": "pior.",
+       "t0": 343.117,
+       "t1": 343.427
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F7",
+   "texto": "O ar é feito de um monte de bolinhas, as moléculas, que vivem se mexendo. Por isso elas saem da frente quando você passa.",
+   "t0": 343.847,
+   "t1": 351.367,
+   "dur": 7.52,
+   "pausa": 0.2,
+   "arquivo": "voz_final/F7.wav",
+   "pedacos": [
+    {
+     "texto": "O ar é feito de um monte de bolinhas,",
+     "bruto": "O ar é feito de um monte de bolinhas,",
+     "ouro": [],
+     "ver": [
+      "moleculas"
+     ],
+     "t0": 343.967,
+     "t1": 346.087,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 343.967,
+       "t1": 344.09
+      },
+      {
+       "t": "ar",
+       "t0": 344.097,
+       "t1": 344.287
+      },
+      {
+       "t": "é",
+       "t0": 344.467,
+       "t1": 344.551
+      },
+      {
+       "t": "feito",
+       "t0": 344.556,
+       "t1": 344.792
+      },
+      {
+       "t": "de",
+       "t0": 344.808,
+       "t1": 344.929
+      },
+      {
+       "t": "um",
+       "t0": 344.937,
+       "t1": 345.067
+      },
+      {
+       "t": "monte",
+       "t0": 345.127,
+       "t1": 345.412
+      },
+      {
+       "t": "de",
+       "t0": 345.431,
+       "t1": 345.578
+      },
+      {
+       "t": "bolinhas,",
+       "t0": 345.587,
+       "t1": 346.087
+      }
+     ]
+    },
+    {
+     "texto": "as moléculas,",
+     "bruto": "as *moléculas*,",
+     "ouro": [
+      "moléculas"
+     ],
+     "ver": [
+      "moleculas"
+     ],
+     "t0": 346.307,
+     "t1": 347.047,
+     "palavras": [
+      {
+       "t": "as",
+       "t0": 346.307,
+       "t1": 346.462
+      },
+      {
+       "t": "moléculas,",
+       "t0": 346.471,
+       "t1": 347.047
+      }
+     ]
+    },
+    {
+     "texto": "que vivem se mexendo.",
+     "bruto": "que vivem se mexendo.",
+     "ouro": [],
+     "ver": [
+      "moleculas"
+     ],
+     "t0": 347.367,
+     "t1": 348.507,
+     "palavras": [
+      {
+       "t": "que",
+       "t0": 347.367,
+       "t1": 347.564
+      },
+      {
+       "t": "vivem",
+       "t0": 347.577,
+       "t1": 347.868
+      },
+      {
+       "t": "se",
+       "t0": 347.887,
+       "t1": 348.037
+      },
+      {
+       "t": "mexendo.",
+       "t0": 348.047,
+       "t1": 348.507
+      }
+     ]
+    },
+    {
+     "texto": "Por isso elas saem da frente quando você passa.",
+     "bruto": "Por isso elas saem da frente quando você passa.",
+     "ouro": [],
+     "ver": [
+      "passa"
+     ],
+     "t0": 348.987,
+     "t1": 351.147,
+     "palavras": [
+      {
+       "t": "Por",
+       "t0": 348.987,
+       "t1": 349.151
+      },
+      {
+       "t": "isso",
+       "t0": 349.161,
+       "t1": 349.363
+      },
+      {
+       "t": "elas",
+       "t0": 349.376,
+       "t1": 349.579
+      },
+      {
+       "t": "saem",
+       "t0": 349.592,
+       "t1": 349.807
+      },
+      {
+       "t": "da",
+       "t0": 349.827,
+       "t1": 349.954
+      },
+      {
+       "t": "frente",
+       "t0": 349.962,
+       "t1": 350.247
+      },
+      {
+       "t": "quando",
+       "t0": 350.265,
+       "t1": 350.55
+      },
+      {
+       "t": "você",
+       "t0": 350.568,
+       "t1": 350.787
+      },
+      {
+       "t": "passa.",
+       "t0": 350.827,
+       "t1": 351.147
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F8",
+   "texto": "Com o tempo parado, elas travam no lugar. O ar em volta de você vira concreto.",
+   "t0": 351.567,
+   "t1": 357.107,
+   "dur": 5.54,
+   "pausa": 0.2,
+   "arquivo": "voz_final/F8.wav",
+   "pedacos": [
+    {
+     "texto": "Com o tempo parado, elas travam no lugar.",
+     "bruto": "Com o tempo parado, elas *travam* no lugar.",
+     "ouro": [
+      "travam"
+     ],
+     "ver": [
+      "trava"
+     ],
+     "t0": 351.687,
+     "t1": 354.087,
+     "palavras": [
+      {
+       "t": "Com",
+       "t0": 351.687,
+       "t1": 351.865
+      },
+      {
+       "t": "o",
+       "t0": 351.877,
+       "t1": 351.97
+      },
+      {
+       "t": "tempo",
+       "t0": 351.976,
+       "t1": 352.24
+      },
+      {
+       "t": "parado,",
+       "t0": 352.256,
+       "t1": 352.627
+      },
+      {
+       "t": "elas",
+       "t0": 352.887,
+       "t1": 353.144
+      },
+      {
+       "t": "travam",
+       "t0": 353.161,
+       "t1": 353.517
+      },
+      {
+       "t": "no",
+       "t0": 353.54,
+       "t1": 353.698
+      },
+      {
+       "t": "lugar.",
+       "t0": 353.708,
+       "t1": 354.087
+      }
+     ]
+    },
+    {
+     "texto": "O ar em volta de você vira concreto.",
+     "bruto": "O ar em volta de você vira *concreto*.",
+     "ouro": [
+      "concreto"
+     ],
+     "ver": [
+      "bloco"
+     ],
+     "t0": 354.667,
+     "t1": 356.887,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 354.667,
+       "t1": 354.756
+      },
+      {
+       "t": "ar",
+       "t0": 354.762,
+       "t1": 354.892
+      },
+      {
+       "t": "em",
+       "t0": 354.901,
+       "t1": 355.031
+      },
+      {
+       "t": "volta",
+       "t0": 355.039,
+       "t1": 355.307
+      },
+      {
+       "t": "de",
+       "t0": 355.327,
+       "t1": 355.524
+      },
+      {
+       "t": "você",
+       "t0": 355.537,
+       "t1": 355.857
+      },
+      {
+       "t": "vira",
+       "t0": 355.878,
+       "t1": 356.198
+      },
+      {
+       "t": "concreto.",
+       "t0": 356.218,
+       "t1": 356.887
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F9",
+   "texto": "Você empurra, e parece vidro. Não dá pra dar um passo, não dá pra levantar o braço, não dá nem pra respirar.",
+   "t0": 357.307,
+   "t1": 364.467,
+   "dur": 7.16,
+   "pausa": 0.2,
+   "arquivo": "voz_final/F9.wav",
+   "pedacos": [
+    {
+     "texto": "Você empurra, e parece vidro.",
+     "bruto": "Você empurra, e parece vidro.",
+     "ouro": [],
+     "ver": [
+      "bloco"
+     ],
+     "t0": 357.427,
+     "t1": 359.347,
+     "palavras": [
+      {
+       "t": "Você",
+       "t0": 357.427,
+       "t1": 357.682
+      },
+      {
+       "t": "empurra,",
+       "t0": 357.699,
+       "t1": 358.127
+      },
+      {
+       "t": "e",
+       "t0": 358.467,
+       "t1": 358.577
+      },
+      {
+       "t": "parece",
+       "t0": 358.584,
+       "t1": 358.942
+      },
+      {
+       "t": "vidro.",
+       "t0": 358.965,
+       "t1": 359.347
+      }
+     ]
+    },
+    {
+     "texto": "Não dá pra dar um passo,",
+     "bruto": "Não dá pra dar um passo,",
+     "ouro": [],
+     "ver": [
+      "bloco"
+     ],
+     "t0": 359.907,
+     "t1": 360.987,
+     "palavras": [
+      {
+       "t": "Não",
+       "t0": 359.907,
+       "t1": 360.027
+      },
+      {
+       "t": "dá",
+       "t0": 360.035,
+       "t1": 360.126
+      },
+      {
+       "t": "pra",
+       "t0": 360.132,
+       "t1": 360.252
+      },
+      {
+       "t": "dar",
+       "t0": 360.259,
+       "t1": 360.387
+      },
+      {
+       "t": "um",
+       "t0": 360.407,
+       "t1": 360.575
+      },
+      {
+       "t": "passo,",
+       "t0": 360.585,
+       "t1": 360.987
+      }
+     ]
+    },
+    {
+     "texto": "não dá pra levantar o braço,",
+     "bruto": "não dá pra levantar o braço,",
+     "ouro": [],
+     "ver": [
+      "bloco"
+     ],
+     "t0": 361.307,
+     "t1": 362.607,
+     "palavras": [
+      {
+       "t": "não",
+       "t0": 361.307,
+       "t1": 361.447
+      },
+      {
+       "t": "dá",
+       "t0": 361.456,
+       "t1": 361.563
+      },
+      {
+       "t": "pra",
+       "t0": 361.57,
+       "t1": 361.711
+      },
+      {
+       "t": "levantar",
+       "t0": 361.72,
+       "t1": 362.047
+      },
+      {
+       "t": "o",
+       "t0": 362.087,
+       "t1": 362.201
+      },
+      {
+       "t": "braço,",
+       "t0": 362.209,
+       "t1": 362.607
+      }
+     ]
+    },
+    {
+     "texto": "não dá nem pra respirar.",
+     "bruto": "não dá nem pra *respirar*.",
+     "ouro": [
+      "respirar"
+     ],
+     "ver": [
+      "bloco"
+     ],
+     "t0": 363.007,
+     "t1": 364.247,
+     "palavras": [
+      {
+       "t": "não",
+       "t0": 363.007,
+       "t1": 363.187
+      },
+      {
+       "t": "dá",
+       "t0": 363.198,
+       "t1": 363.335
+      },
+      {
+       "t": "nem",
+       "t0": 363.344,
+       "t1": 363.524
+      },
+      {
+       "t": "pra",
+       "t0": 363.536,
+       "t1": 363.727
+      },
+      {
+       "t": "respirar.",
+       "t0": 363.767,
+       "t1": 364.247
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F10",
+   "texto": "Reprovado!",
+   "t0": 364.667,
+   "t1": 365.747,
+   "dur": 1.08,
+   "pausa": 0.1,
+   "arquivo": "voz_final/F10.wav",
+   "pedacos": [
+    {
+     "texto": "Reprovado!",
+     "bruto": "*Reprovado*!",
+     "ouro": [
+      "Reprovado"
+     ],
+     "ver": [
+      "carimbo"
+     ],
+     "t0": 364.787,
+     "t1": 365.527,
+     "palavras": [
+      {
+       "t": "Reprovado!",
+       "t0": 364.787,
+       "t1": 365.527
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F11",
+   "texto": "Mas digamos que você fosse forte e abrisse caminho mesmo assim. Ainda tem a volta.",
+   "t0": 365.847,
+   "t1": 370.987,
+   "dur": 5.14,
+   "pausa": 0.6,
+   "arquivo": "voz_final/F11.wav",
+   "pedacos": [
+    {
+     "texto": "Mas digamos que você fosse forte",
+     "bruto": "Mas digamos que você fosse forte",
+     "ouro": [],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 365.967,
+     "t1": 367.599,
+     "palavras": [
+      {
+       "t": "Mas",
+       "t0": 365.967,
+       "t1": 366.123
+      },
+      {
+       "t": "digamos",
+       "t0": 366.133,
+       "t1": 366.437
+      },
+      {
+       "t": "que",
+       "t0": 366.456,
+       "t1": 366.612
+      },
+      {
+       "t": "você",
+       "t0": 366.622,
+       "t1": 366.827
+      },
+      {
+       "t": "fosse",
+       "t0": 366.867,
+       "t1": 367.067
+      },
+      {
+       "t": "forte",
+       "t0": 367.247,
+       "t1": 367.599
+      }
+     ]
+    },
+    {
+     "texto": "e abrisse caminho mesmo assim.",
+     "bruto": "e abrisse caminho mesmo assim.",
+     "ouro": [],
+     "ver": [
+      "tunel"
+     ],
+     "t0": 367.622,
+     "t1": 369.427,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 367.622,
+       "t1": 367.747
+      },
+      {
+       "t": "abrisse",
+       "t0": 367.755,
+       "t1": 368.221
+      },
+      {
+       "t": "caminho",
+       "t0": 368.251,
+       "t1": 368.747
+      },
+      {
+       "t": "mesmo",
+       "t0": 368.827,
+       "t1": 369.088
+      },
+      {
+       "t": "assim.",
+       "t0": 369.105,
+       "t1": 369.427
+      }
+     ]
+    },
+    {
+     "texto": "Ainda tem a volta.",
+     "bruto": "Ainda tem a *volta*.",
+     "ouro": [
+      "volta"
+     ],
+     "ver": [
+      "tunel"
+     ],
+     "t0": 369.927,
+     "t1": 370.767,
+     "palavras": [
+      {
+       "t": "Ainda",
+       "t0": 369.927,
+       "t1": 370.174
+      },
+      {
+       "t": "tem",
+       "t0": 370.19,
+       "t1": 370.358
+      },
+      {
+       "t": "a",
+       "t0": 370.368,
+       "t1": 370.456
+      },
+      {
+       "t": "volta.",
+       "t0": 370.462,
+       "t1": 370.767
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F12",
+   "texto": "Todo o ar que você empurrou ficou espremido. Quando o tempo volta a andar, ele se solta de uma vez só... bum!",
+   "t0": 371.587,
+   "t1": 378.407,
+   "dur": 6.82,
+   "pausa": 0.2,
+   "arquivo": "voz_final/F12.wav",
+   "pedacos": [
+    {
+     "texto": "Todo o ar que você empurrou ficou espremido.",
+     "bruto": "Todo o ar que você empurrou ficou *espremido*.",
+     "ouro": [
+      "espremido"
+     ],
+     "ver": [
+      "espremido"
+     ],
+     "t0": 371.707,
+     "t1": 374.007,
+     "palavras": [
+      {
+       "t": "Todo",
+       "t0": 371.707,
+       "t1": 371.912
+      },
+      {
+       "t": "o",
+       "t0": 371.925,
+       "t1": 372.011
+      },
+      {
+       "t": "ar",
+       "t0": 372.017,
+       "t1": 372.143
+      },
+      {
+       "t": "que",
+       "t0": 372.151,
+       "t1": 372.327
+      },
+      {
+       "t": "você",
+       "t0": 372.367,
+       "t1": 372.619
+      },
+      {
+       "t": "empurrou",
+       "t0": 372.635,
+       "t1": 373.081
+      },
+      {
+       "t": "ficou",
+       "t0": 373.11,
+       "t1": 373.41
+      },
+      {
+       "t": "espremido.",
+       "t0": 373.429,
+       "t1": 374.007
+      }
+     ]
+    },
+    {
+     "texto": "Quando o tempo volta a andar,",
+     "bruto": "Quando o tempo volta a andar,",
+     "ouro": [],
+     "ver": [
+      "espremido"
+     ],
+     "t0": 374.467,
+     "t1": 375.767,
+     "palavras": [
+      {
+       "t": "Quando",
+       "t0": 374.467,
+       "t1": 374.74
+      },
+      {
+       "t": "o",
+       "t0": 374.758,
+       "t1": 374.841
+      },
+      {
+       "t": "tempo",
+       "t0": 374.846,
+       "t1": 375.082
+      },
+      {
+       "t": "volta",
+       "t0": 375.097,
+       "t1": 375.347
+      },
+      {
+       "t": "a",
+       "t0": 375.367,
+       "t1": 375.455
+      },
+      {
+       "t": "andar,",
+       "t0": 375.461,
+       "t1": 375.767
+      }
+     ]
+    },
+    {
+     "texto": "ele se solta de uma vez só...",
+     "bruto": "ele se solta de uma vez só...",
+     "ouro": [],
+     "ver": [
+      "espremido"
+     ],
+     "t0": 376.087,
+     "t1": 377.427,
+     "palavras": [
+      {
+       "t": "ele",
+       "t0": 376.087,
+       "t1": 376.251
+      },
+      {
+       "t": "se",
+       "t0": 376.262,
+       "t1": 376.387
+      },
+      {
+       "t": "solta",
+       "t0": 376.395,
+       "t1": 376.638
+      },
+      {
+       "t": "de",
+       "t0": 376.654,
+       "t1": 376.787
+      },
+      {
+       "t": "uma",
+       "t0": 376.827,
+       "t1": 377.015
+      },
+      {
+       "t": "vez",
+       "t0": 377.027,
+       "t1": 377.215
+      },
+      {
+       "t": "só...",
+       "t0": 377.227,
+       "t1": 377.427
+      }
+     ]
+    },
+    {
+     "texto": "bum!",
+     "bruto": "*bum*!",
+     "ouro": [
+      "bum"
+     ],
+     "ver": [
+      "explosao"
+     ],
+     "t0": 377.907,
+     "t1": 378.187,
+     "palavras": [
+      {
+       "t": "bum!",
+       "t0": 377.907,
+       "t1": 378.187
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F13",
+   "texto": "Você parou o tempo só pra pegar o último pedaço de pizza, e explodiu a cozinha.",
+   "t0": 378.607,
+   "t1": 383.407,
+   "dur": 4.8,
+   "pausa": 0.2,
+   "arquivo": "voz_final/F13.wav",
+   "pedacos": [
+    {
+     "texto": "Você parou o tempo",
+     "bruto": "Você parou o tempo",
+     "ouro": [],
+     "ver": [
+      "cozinha"
+     ],
+     "t0": 378.727,
+     "t1": 379.567,
+     "palavras": [
+      {
+       "t": "Você",
+       "t0": 378.727,
+       "t1": 378.934
+      },
+      {
+       "t": "parou",
+       "t0": 378.948,
+       "t1": 379.195
+      },
+      {
+       "t": "o",
+       "t0": 379.211,
+       "t1": 379.298
+      },
+      {
+       "t": "tempo",
+       "t0": 379.304,
+       "t1": 379.567
+      }
+     ]
+    },
+    {
+     "texto": "só pra pegar o último pedaço de pizza,",
+     "bruto": "só pra pegar o último pedaço de *pizza*,",
+     "ouro": [
+      "pizza"
+     ],
+     "ver": [
+      "pizza"
+     ],
+     "t0": 379.767,
+     "t1": 381.667,
+     "palavras": [
+      {
+       "t": "só",
+       "t0": 379.767,
+       "t1": 379.889
+      },
+      {
+       "t": "pra",
+       "t0": 379.897,
+       "t1": 380.057
+      },
+      {
+       "t": "pegar",
+       "t0": 380.067,
+       "t1": 380.303
+      },
+      {
+       "t": "o",
+       "t0": 380.318,
+       "t1": 380.407
+      },
+      {
+       "t": "último",
+       "t0": 380.467,
+       "t1": 380.808
+      },
+      {
+       "t": "pedaço",
+       "t0": 380.83,
+       "t1": 381.171
+      },
+      {
+       "t": "de",
+       "t0": 381.193,
+       "t1": 381.345
+      },
+      {
+       "t": "pizza,",
+       "t0": 381.354,
+       "t1": 381.667
+      }
+     ]
+    },
+    {
+     "texto": "e explodiu a cozinha.",
+     "bruto": "e explodiu a cozinha.",
+     "ouro": [],
+     "ver": [
+      "cozinha"
+     ],
+     "t0": 381.947,
+     "t1": 383.187,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 381.947,
+       "t1": 382.059
+      },
+      {
+       "t": "explodiu",
+       "t0": 382.067,
+       "t1": 382.537
+      },
+      {
+       "t": "a",
+       "t0": 382.567,
+       "t1": 382.679
+      },
+      {
+       "t": "cozinha.",
+       "t0": 382.687,
+       "t1": 383.187
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G1",
+   "texto": "Então nenhum superpoder presta na vida real?",
+   "t0": 383.607,
+   "t1": 386.347,
+   "dur": 2.74,
+   "pausa": 0.6,
+   "arquivo": "voz_final/G1.wav",
+   "pedacos": [
+    {
+     "texto": "Então nenhum superpoder presta na vida real?",
+     "bruto": "Então *nenhum* superpoder presta na vida real?",
+     "ouro": [
+      "nenhum"
+     ],
+     "ver": [
+      "cinco"
+     ],
+     "t0": 383.727,
+     "t1": 386.127,
+     "palavras": [
+      {
+       "t": "Então",
+       "t0": 383.727,
+       "t1": 383.967
+      },
+      {
+       "t": "nenhum",
+       "t0": 384.147,
+       "t1": 384.495
+      },
+      {
+       "t": "superpoder",
+       "t0": 384.517,
+       "t1": 385.058
+      },
+      {
+       "t": "presta",
+       "t0": 385.093,
+       "t1": 385.44
+      },
+      {
+       "t": "na",
+       "t0": 385.463,
+       "t1": 385.627
+      },
+      {
+       "t": "vida",
+       "t0": 385.667,
+       "t1": 385.864
+      },
+      {
+       "t": "real?",
+       "t0": 385.877,
+       "t1": 386.127
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G2",
+   "texto": "Tem um que escapa: a regeneração acelerada.",
+   "t0": 386.947,
+   "t1": 390.247,
+   "dur": 3.3,
+   "pausa": 0.2,
+   "arquivo": "voz_final/G2.wav",
+   "pedacos": [
+    {
+     "texto": "Tem um que escapa:",
+     "bruto": "Tem *um* que escapa:",
+     "ouro": [
+      "um"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 387.067,
+     "t1": 387.987,
+     "palavras": [
+      {
+       "t": "Tem",
+       "t0": 387.067,
+       "t1": 387.25
+      },
+      {
+       "t": "um",
+       "t0": 387.262,
+       "t1": 387.402
+      },
+      {
+       "t": "que",
+       "t0": 387.411,
+       "t1": 387.594
+      },
+      {
+       "t": "escapa:",
+       "t0": 387.606,
+       "t1": 387.987
+      }
+     ]
+    },
+    {
+     "texto": "a regeneração acelerada.",
+     "bruto": "a *regeneração* acelerada.",
+     "ouro": [
+      "regeneração"
+     ],
+     "ver": [
+      "regenera"
+     ],
+     "t0": 388.407,
+     "t1": 390.027,
+     "palavras": [
+      {
+       "t": "a",
+       "t0": 388.407,
+       "t1": 388.538
+      },
+      {
+       "t": "regeneração",
+       "t0": 388.546,
+       "t1": 389.272
+      },
+      {
+       "t": "acelerada.",
+       "t0": 389.318,
+       "t1": 390.027
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G3",
+   "texto": "Um corte que fecha em minutos, um osso quebrado que cola num dia.",
+   "t0": 390.447,
+   "t1": 394.647,
+   "dur": 4.2,
+   "pausa": 0.2,
+   "arquivo": "voz_final/G3.wav",
+   "pedacos": [
+    {
+     "texto": "Um corte que fecha em minutos,",
+     "bruto": "Um corte que fecha em minutos,",
+     "ouro": [],
+     "ver": [
+      "corte"
+     ],
+     "t0": 390.567,
+     "t1": 392.247,
+     "palavras": [
+      {
+       "t": "Um",
+       "t0": 390.567,
+       "t1": 390.713
+      },
+      {
+       "t": "corte",
+       "t0": 390.722,
+       "t1": 391.005
+      },
+      {
+       "t": "que",
+       "t0": 391.023,
+       "t1": 391.214
+      },
+      {
+       "t": "fecha",
+       "t0": 391.226,
+       "t1": 391.527
+      },
+      {
+       "t": "em",
+       "t0": 391.547,
+       "t1": 391.717
+      },
+      {
+       "t": "minutos,",
+       "t0": 391.728,
+       "t1": 392.247
+      }
+     ]
+    },
+    {
+     "texto": "um osso quebrado que cola num dia.",
+     "bruto": "um osso quebrado que cola num *dia*.",
+     "ouro": [
+      "dia"
+     ],
+     "ver": [
+      "osso"
+     ],
+     "t0": 392.567,
+     "t1": 394.427,
+     "palavras": [
+      {
+       "t": "um",
+       "t0": 392.567,
+       "t1": 392.708
+      },
+      {
+       "t": "osso",
+       "t0": 392.717,
+       "t1": 392.945
+      },
+      {
+       "t": "quebrado",
+       "t0": 392.96,
+       "t1": 393.365
+      },
+      {
+       "t": "que",
+       "t0": 393.39,
+       "t1": 393.587
+      },
+      {
+       "t": "cola",
+       "t0": 393.627,
+       "t1": 393.895
+      },
+      {
+       "t": "num",
+       "t0": 393.912,
+       "t1": 394.128
+      },
+      {
+       "t": "dia.",
+       "t0": 394.142,
+       "t1": 394.427
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G4",
+   "texto": "E sabe por que esse funciona? Porque o seu corpo já faz isso, só que devagar.",
+   "t0": 394.847,
+   "t1": 399.647,
+   "dur": 4.8,
+   "pausa": 0.2,
+   "arquivo": "voz_final/G4.wav",
+   "pedacos": [
+    {
+     "texto": "E sabe por que esse funciona?",
+     "bruto": "E sabe por que esse funciona?",
+     "ouro": [],
+     "ver": [
+      "osso"
+     ],
+     "t0": 394.967,
+     "t1": 396.227,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 394.967,
+       "t1": 395.038
+      },
+      {
+       "t": "sabe",
+       "t0": 395.042,
+       "t1": 395.209
+      },
+      {
+       "t": "por",
+       "t0": 395.22,
+       "t1": 395.355
+      },
+      {
+       "t": "que",
+       "t0": 395.363,
+       "t1": 395.507
+      },
+      {
+       "t": "esse",
+       "t0": 395.547,
+       "t1": 395.763
+      },
+      {
+       "t": "funciona?",
+       "t0": 395.777,
+       "t1": 396.227
+      }
+     ]
+    },
+    {
+     "texto": "Porque o seu corpo já faz isso, só que devagar.",
+     "bruto": "Porque o seu corpo *já faz* isso, só que devagar.",
+     "ouro": [
+      "já faz"
+     ],
+     "ver": [
+      "corpo"
+     ],
+     "t0": 396.687,
+     "t1": 399.427,
+     "palavras": [
+      {
+       "t": "Porque",
+       "t0": 396.687,
+       "t1": 396.967
+      },
+      {
+       "t": "o",
+       "t0": 396.985,
+       "t1": 397.071
+      },
+      {
+       "t": "seu",
+       "t0": 397.076,
+       "t1": 397.24
+      },
+      {
+       "t": "corpo",
+       "t0": 397.25,
+       "t1": 397.507
+      },
+      {
+       "t": "já",
+       "t0": 397.647,
+       "t1": 397.824
+      },
+      {
+       "t": "faz",
+       "t0": 397.835,
+       "t1": 398.067
+      },
+      {
+       "t": "isso,",
+       "t0": 398.082,
+       "t1": 398.447
+      },
+      {
+       "t": "só",
+       "t0": 398.727,
+       "t1": 398.854
+      },
+      {
+       "t": "que",
+       "t0": 398.862,
+       "t1": 399.028
+      },
+      {
+       "t": "devagar.",
+       "t0": 399.039,
+       "t1": 399.427
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G5",
+   "texto": "O osso emenda em algumas semanas, e o fígado cresce de volta mesmo perdendo mais da metade!",
+   "t0": 399.847,
+   "t1": 405.647,
+   "dur": 5.8,
+   "pausa": 0.2,
+   "arquivo": "voz_final/G5.wav",
+   "pedacos": [
+    {
+     "texto": "O osso emenda em algumas semanas,",
+     "bruto": "O osso emenda em algumas semanas,",
+     "ouro": [],
+     "ver": [
+      "osso2"
+     ],
+     "t0": 399.967,
+     "t1": 401.747,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 399.967,
+       "t1": 400.069
+      },
+      {
+       "t": "osso",
+       "t0": 400.076,
+       "t1": 400.317
+      },
+      {
+       "t": "emenda",
+       "t0": 400.333,
+       "t1": 400.667
+      },
+      {
+       "t": "em",
+       "t0": 400.689,
+       "t1": 400.847
+      },
+      {
+       "t": "algumas",
+       "t0": 400.867,
+       "t1": 401.281
+      },
+      {
+       "t": "semanas,",
+       "t0": 401.307,
+       "t1": 401.747
+      }
+     ]
+    },
+    {
+     "texto": "e o fígado cresce de volta",
+     "bruto": "e o *fígado* cresce de volta",
+     "ouro": [
+      "fígado"
+     ],
+     "ver": [
+      "figado"
+     ],
+     "t0": 402.027,
+     "t1": 403.487,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 402.027,
+       "t1": 402.133
+      },
+      {
+       "t": "o",
+       "t0": 402.139,
+       "t1": 402.245
+      },
+      {
+       "t": "fígado",
+       "t0": 402.252,
+       "t1": 402.597
+      },
+      {
+       "t": "cresce",
+       "t0": 402.619,
+       "t1": 402.987
+      },
+      {
+       "t": "de",
+       "t0": 403.027,
+       "t1": 403.174
+      },
+      {
+       "t": "volta",
+       "t0": 403.184,
+       "t1": 403.487
+      }
+     ]
+    },
+    {
+     "texto": "mesmo perdendo mais da metade!",
+     "bruto": "mesmo perdendo mais da metade!",
+     "ouro": [],
+     "ver": [
+      "figado"
+     ],
+     "t0": 403.687,
+     "t1": 405.427,
+     "palavras": [
+      {
+       "t": "mesmo",
+       "t0": 403.687,
+       "t1": 403.976
+      },
+      {
+       "t": "perdendo",
+       "t0": 403.994,
+       "t1": 404.423
+      },
+      {
+       "t": "mais",
+       "t0": 404.451,
+       "t1": 404.693
+      },
+      {
+       "t": "da",
+       "t0": 404.708,
+       "t1": 404.867
+      },
+      {
+       "t": "metade!",
+       "t0": 404.907,
+       "t1": 405.427
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G6",
+   "texto": "E tem um bicho, o axolote, que refaz a pata inteira.",
+   "t0": 405.847,
+   "t1": 409.567,
+   "dur": 3.72,
+   "pausa": 0.2,
+   "arquivo": "voz_final/G6.wav",
+   "pedacos": [
+    {
+     "texto": "E tem um bicho, o axolote,",
+     "bruto": "E tem um bicho, o *axolote*,",
+     "ouro": [
+      "axolote"
+     ],
+     "ver": [
+      "axolote"
+     ],
+     "t0": 405.967,
+     "t1": 407.587,
+     "palavras": [
+      {
+       "t": "E",
+       "t0": 405.967,
+       "t1": 406.051
+      },
+      {
+       "t": "tem",
+       "t0": 406.056,
+       "t1": 406.216
+      },
+      {
+       "t": "um",
+       "t0": 406.226,
+       "t1": 406.348
+      },
+      {
+       "t": "bicho,",
+       "t0": 406.356,
+       "t1": 406.647
+      },
+      {
+       "t": "o",
+       "t0": 406.827,
+       "t1": 406.965
+      },
+      {
+       "t": "axolote,",
+       "t0": 406.974,
+       "t1": 407.587
+      }
+     ]
+    },
+    {
+     "texto": "que refaz a pata inteira.",
+     "bruto": "que refaz a pata inteira.",
+     "ouro": [],
+     "ver": [
+      "axolote"
+     ],
+     "t0": 407.887,
+     "t1": 409.347,
+     "palavras": [
+      {
+       "t": "que",
+       "t0": 407.887,
+       "t1": 408.082
+      },
+      {
+       "t": "refaz",
+       "t0": 408.095,
+       "t1": 408.383
+      },
+      {
+       "t": "a",
+       "t0": 408.401,
+       "t1": 408.503
+      },
+      {
+       "t": "pata",
+       "t0": 408.51,
+       "t1": 408.767
+      },
+      {
+       "t": "inteira.",
+       "t0": 408.827,
+       "t1": 409.347
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G7",
+   "texto": "Ninguém quebra a física: é só fabricar célula mais depressa. O preço é a comida: muita proteína e muita caloria, porque célula não nasce do nada.",
+   "t0": 409.767,
+   "t1": 419.947,
+   "dur": 10.18,
+   "pausa": 0.2,
+   "arquivo": "voz_final/G7.wav",
+   "pedacos": [
+    {
+     "texto": "Ninguém quebra a física:",
+     "bruto": "Ninguém quebra a física:",
+     "ouro": [],
+     "ver": [
+      "celulas"
+     ],
+     "t0": 409.887,
+     "t1": 411.187,
+     "palavras": [
+      {
+       "t": "Ninguém",
+       "t0": 409.887,
+       "t1": 410.275
+      },
+      {
+       "t": "quebra",
+       "t0": 410.3,
+       "t1": 410.641
+      },
+      {
+       "t": "a",
+       "t0": 410.663,
+       "t1": 410.767
+      },
+      {
+       "t": "física:",
+       "t0": 410.774,
+       "t1": 411.187
+      }
+     ]
+    },
+    {
+     "texto": "é só fabricar célula mais depressa.",
+     "bruto": "é só fabricar *célula* mais depressa.",
+     "ouro": [
+      "célula"
+     ],
+     "ver": [
+      "celulas"
+     ],
+     "t0": 411.507,
+     "t1": 413.387,
+     "palavras": [
+      {
+       "t": "é",
+       "t0": 411.507,
+       "t1": 411.617
+      },
+      {
+       "t": "só",
+       "t0": 411.624,
+       "t1": 411.784
+      },
+      {
+       "t": "fabricar",
+       "t0": 411.794,
+       "t1": 412.255
+      },
+      {
+       "t": "célula",
+       "t0": 412.284,
+       "t1": 412.667
+      },
+      {
+       "t": "mais",
+       "t0": 412.727,
+       "t1": 412.936
+      },
+      {
+       "t": "depressa.",
+       "t0": 412.95,
+       "t1": 413.387
+      }
+     ]
+    },
+    {
+     "texto": "O preço é a comida:",
+     "bruto": "O preço é a comida:",
+     "ouro": [],
+     "ver": [
+      "comida"
+     ],
+     "t0": 413.887,
+     "t1": 415.147,
+     "palavras": [
+      {
+       "t": "O",
+       "t0": 413.887,
+       "t1": 414.013
+      },
+      {
+       "t": "preço",
+       "t0": 414.021,
+       "t1": 414.376
+      },
+      {
+       "t": "é",
+       "t0": 414.399,
+       "t1": 414.525
+      },
+      {
+       "t": "a",
+       "t0": 414.533,
+       "t1": 414.667
+      },
+      {
+       "t": "comida:",
+       "t0": 414.747,
+       "t1": 415.147
+      }
+     ]
+    },
+    {
+     "texto": "muita proteína e muita caloria,",
+     "bruto": "muita *proteína* e muita caloria,",
+     "ouro": [
+      "proteína"
+     ],
+     "ver": [
+      "comida"
+     ],
+     "t0": 415.687,
+     "t1": 417.667,
+     "palavras": [
+      {
+       "t": "muita",
+       "t0": 415.687,
+       "t1": 416.038
+      },
+      {
+       "t": "proteína",
+       "t0": 416.06,
+       "t1": 416.581
+      },
+      {
+       "t": "e",
+       "t0": 416.615,
+       "t1": 416.747
+      },
+      {
+       "t": "muita",
+       "t0": 416.907,
+       "t1": 417.195
+      },
+      {
+       "t": "caloria,",
+       "t0": 417.213,
+       "t1": 417.667
+      }
+     ]
+    },
+    {
+     "texto": "porque célula não nasce do nada.",
+     "bruto": "porque célula não nasce do nada.",
+     "ouro": [],
+     "ver": [
+      "comida"
+     ],
+     "t0": 418.007,
+     "t1": 419.727,
+     "palavras": [
+      {
+       "t": "porque",
+       "t0": 418.007,
+       "t1": 418.362
+      },
+      {
+       "t": "célula",
+       "t0": 418.384,
+       "t1": 418.739
+      },
+      {
+       "t": "não",
+       "t0": 418.762,
+       "t1": 418.969
+      },
+      {
+       "t": "nasce",
+       "t0": 418.982,
+       "t1": 419.307
+      },
+      {
+       "t": "do",
+       "t0": 419.327,
+       "t1": 419.455
+      },
+      {
+       "t": "nada.",
+       "t0": 419.463,
+       "t1": 419.727
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G8",
+   "texto": "Um superpoder que você paga com almoço? Aprovado!",
+   "t0": 420.147,
+   "t1": 423.667,
+   "dur": 3.52,
+   "pausa": 0.2,
+   "arquivo": "voz_final/G8.wav",
+   "pedacos": [
+    {
+     "texto": "Um superpoder que você paga com almoço?",
+     "bruto": "Um superpoder que você paga com almoço?",
+     "ouro": [],
+     "ver": [
+      "comida"
+     ],
+     "t0": 420.267,
+     "t1": 422.327,
+     "palavras": [
+      {
+       "t": "Um",
+       "t0": 420.267,
+       "t1": 420.414
+      },
+      {
+       "t": "superpoder",
+       "t0": 420.423,
+       "t1": 420.936
+      },
+      {
+       "t": "que",
+       "t0": 420.969,
+       "t1": 421.161
+      },
+      {
+       "t": "você",
+       "t0": 421.174,
+       "t1": 421.427
+      },
+      {
+       "t": "paga",
+       "t0": 421.467,
+       "t1": 421.706
+      },
+      {
+       "t": "com",
+       "t0": 421.721,
+       "t1": 421.914
+      },
+      {
+       "t": "almoço?",
+       "t0": 421.926,
+       "t1": 422.327
+      }
+     ]
+    },
+    {
+     "texto": "Aprovado!",
+     "bruto": "*Aprovado*!",
+     "ouro": [
+      "Aprovado"
+     ],
+     "ver": [
+      "aprovado"
+     ],
+     "t0": 422.827,
+     "t1": 423.447,
+     "palavras": [
+      {
+       "t": "Aprovado!",
+       "t0": 422.827,
+       "t1": 423.447
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G9",
+   "texto": "Mesmo com todos esses defeitos, qual desses cinco poderes você ainda teria coragem de escolher? Comenta o número aí embaixo, e já corre pro próximo vídeo!",
+   "t0": 423.867,
+   "t1": 432.859,
+   "dur": 8.992,
+   "pausa": 0.5,
+   "arquivo": "voz_final/G9.wav",
+   "pedacos": [
+    {
+     "texto": "Mesmo com todos esses defeitos,",
+     "bruto": "Mesmo com todos esses *defeitos*,",
+     "ouro": [
+      "defeitos"
+     ],
+     "ver": [
+      "cinco"
+     ],
+     "t0": 423.987,
+     "t1": 425.767,
+     "palavras": [
+      {
+       "t": "Mesmo",
+       "t0": 423.987,
+       "t1": 424.222
+      },
+      {
+       "t": "com",
+       "t0": 424.237,
+       "t1": 424.407
+      },
+      {
+       "t": "todos",
+       "t0": 424.587,
+       "t1": 424.891
+      },
+      {
+       "t": "esses",
+       "t0": 424.911,
+       "t1": 425.215
+      },
+      {
+       "t": "defeitos,",
+       "t0": 425.234,
+       "t1": 425.767
+      }
+     ]
+    },
+    {
+     "texto": "qual desses cinco poderes",
+     "bruto": "qual desses cinco poderes",
+     "ouro": [],
+     "ver": [
+      "cinco"
+     ],
+     "t0": 426.047,
+     "t1": 427.387,
+     "palavras": [
+      {
+       "t": "qual",
+       "t0": 426.047,
+       "t1": 426.291
+      },
+      {
+       "t": "desses",
+       "t0": 426.307,
+       "t1": 426.645
+      },
+      {
+       "t": "cinco",
+       "t0": 426.667,
+       "t1": 426.958
+      },
+      {
+       "t": "poderes",
+       "t0": 426.977,
+       "t1": 427.387
+      }
+     ]
+    },
+    {
+     "texto": "você ainda teria coragem de escolher?",
+     "bruto": "você ainda teria *coragem* de escolher?",
+     "ouro": [
+      "coragem"
+     ],
+     "ver": [
+      "cinco"
+     ],
+     "t0": 427.427,
+     "t1": 429.247,
+     "palavras": [
+      {
+       "t": "você",
+       "t0": 427.427,
+       "t1": 427.681
+      },
+      {
+       "t": "ainda",
+       "t0": 427.697,
+       "t1": 428
+      },
+      {
+       "t": "teria",
+       "t0": 428.019,
+       "t1": 428.322
+      },
+      {
+       "t": "coragem",
+       "t0": 428.341,
+       "t1": 428.767
+      },
+      {
+       "t": "de",
+       "t0": 428.807,
+       "t1": 428.906
+      },
+      {
+       "t": "escolher?",
+       "t0": 428.912,
+       "t1": 429.247
+      }
+     ]
+    },
+    {
+     "texto": "Comenta o número aí embaixo,",
+     "bruto": "Comenta o *número* aí embaixo,",
+     "ouro": [
+      "número"
+     ],
+     "ver": [
+      "comenta"
+     ],
+     "t0": 429.747,
+     "t1": 430.927,
+     "palavras": [
+      {
+       "t": "Comenta",
+       "t0": 429.747,
+       "t1": 430.006
+      },
+      {
+       "t": "o",
+       "t0": 430.023,
+       "t1": 430.093
+      },
+      {
+       "t": "número",
+       "t0": 430.097,
+       "t1": 430.325
+      },
+      {
+       "t": "aí",
+       "t0": 430.339,
+       "t1": 430.447
+      },
+      {
+       "t": "embaixo,",
+       "t0": 430.467,
+       "t1": 430.927
+      }
+     ]
+    },
+    {
+     "texto": "e já corre pro próximo vídeo!",
+     "bruto": "e já corre pro próximo *vídeo*!",
+     "ouro": [
+      "vídeo"
+     ],
+     "ver": [
+      "proximo"
+     ],
+     "t0": 431.107,
+     "t1": 432.667,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 431.107,
+       "t1": 431.191
+      },
+      {
+       "t": "já",
+       "t0": 431.197,
+       "t1": 431.327
+      },
+      {
+       "t": "corre",
+       "t0": 431.487,
+       "t1": 431.754
+      },
+      {
+       "t": "pro",
+       "t0": 431.771,
+       "t1": 431.951
+      },
+      {
+       "t": "próximo",
+       "t0": 431.963,
+       "t1": 432.315
+      },
+      {
+       "t": "vídeo!",
+       "t0": 432.338,
+       "t1": 432.667
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "voz": "final"
+}

@@ -1,6 +1,6 @@
 # 5 superpoderes testados com a física da vida real
 
-**Perfil:** @Procureiea. Vídeo longo deitado, 1920×1080, 6 a 8 minutos, ritmo dinâmico. Elenco da Vila Coral, voz Archie. Protagonista de camisa azul, com uma capa vermelha de herói.
+**Perfil:** @Procureiea. Vídeo longo deitado, 1920×1080, 6 a 8 minutos, ritmo dinâmico. Elenco da Vila Coral, voz Archie. Protagonista de camisa azul.
 **Pergunta-mãe:** algum superpoder funcionaria na vida real?
 **Resposta que qualquer pessoa repete:** os cinco famosos dão errado; só a regeneração acelerada passa, porque o corpo já faz isso.
 **Pergunta final:** "Qual desses cinco poderes você ainda teria coragem de escolher?"
