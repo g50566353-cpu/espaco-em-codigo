@@ -220,3 +220,5 @@
 2027-01-01 12:23 [espaco-em-codigo] session start 4-5: activation=ok (CLAUDE.md block v3.13.0) concurrency=ok
 2027-01-01 12:37 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 60 parsed 60 3 review=last never, marker absent 6 staged=none 7 log=60 entries; 4-5 appended by the session
 2027-01-01 12:37 [espaco-em-codigo] session start 4-5: activation=ok (CLAUDE.md block v3.13.0; protocol ran late, after the first calls of this context) concurrency=ok
+2027-01-01 13:10 [superpoderes_testados] session start: 1 storage=ok 2 scan=files 60 parsed 60 3 review=last never, marker absent 6 staged=none 7 log=60 entries; 4-5 appended by the session
+2027-01-01 13:10 [espaco-em-codigo] session start 4-5: activation=ok (CLAUDE.md block v3.13.0; ran late after compaction) concurrency=ok

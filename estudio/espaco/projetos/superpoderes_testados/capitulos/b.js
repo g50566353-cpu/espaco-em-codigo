@@ -35,9 +35,9 @@ export default (c) => {
 
   const naRua = (t) => {
     rua.visible = true; const a = T('B2:mete'), sobe = T('B2.2:levanta'), rac = T('B5.2:asfalto'), af0 = T('B5.3:afunda'), sp = T('B65.2:cada'), ind = T('B7');
-    const y = trilha(t, [[sobe - 0.5, 0], [sobe + 0.5, 2.15], [sobe + 0.95, 2.15], [sobe + 1.3, MAO - 0.16]]), z = trilha(t, [[sobe + 0.35, ZR - 2.0], [sobe + 0.95, ZR]]), bu = t > T('B65') - 0.05 ? 0 : 0.9 * ease(t, af0 - 0.05, af0 + 0.45), treme = 0.01 * Math.sin(t * 45) * (t > T('B3') && t < T('B6.fim') ? 1 : 0);
+    const y = trilha(t, [[sobe - 0.5, 0], [sobe + 0.5, 1.9], [sobe + 0.95, 1.9], [sobe + 1.3, MAO - 0.16]]), z = trilha(t, [[sobe + 0.35, ZR - 2.0], [sobe + 0.95, ZR]]), bu = t > T('B65') - 0.05 ? 0 : 0.9 * ease(t, af0 - 0.05, af0 + 0.45), treme = 0.01 * Math.sin(t * 45) * (t > T('B3') && t < T('B6.fim') ? 1 : 0);
     const firme = t > ind - 0.05, xr = XR; cam.visible = t < ind - 0.05; cam.position.set(xr, y - bu + treme, z); cam.rotation.set(0, 0, 0); cr.set(t > T('B65') - 0.05 ? 0 : 0.45 * ease(t, rac - 0.1, rac + 0.3) + 0.55 * ease(t, af0 - 0.05, af0 + 0.4));
-    const k = ease(t, sobe - 0.3, sobe + 0.6), pega = ease(t, a - 0.1, a + 0.3); chapa.visible = firme; if (firme) chapa.scale.setScalar(pop(entre(t, T('B7:chao') - 0.1, T('B7:chao') + 0.25)) || 0.01);
+    const k = ease(t, sobe - 0.55, sobe + 0.4), pega = ease(t, a - 0.1, a + 0.3); chapa.visible = firme; if (firme) chapa.scale.setScalar(pop(entre(t, T('B7:chao') - 0.1, T('B7:chao') + 0.25)) || 0.01);
     const pulo = firme ? 0.5 * Math.sin(PI * entre(t, T('B7:indestrutivel') - 0.35, T('B7:indestrutivel') + 0.05)) : 0;
     mascote(t, xr, firme ? 0.08 + pulo : -bu + treme, ZR, firme ? { cara: 'feliz', d: 0.5, e: 0.5 } : { cara: t < T('B3') ? 'feliz' : t < T('B65') ? 'chocado' : 'triste', dx: -lerp(0.9 * pega, 3.0, k), ex: -lerp(0.9 * pega, 3.0, k), d: 0.12, e: 0.12, estica: 1 + 0.5 * k, ch: 0, rx: 0 });
     // o peso: setas que descem do caminhão pelos braços, pelas pernas e chegam na sola
