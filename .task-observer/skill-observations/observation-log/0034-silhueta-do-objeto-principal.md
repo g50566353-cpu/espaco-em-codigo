@@ -22,6 +22,9 @@ escalated:
 
 **Issue:** The main prop was a cartoon bone: a smooth vertical shaft with two spheres at each end. Every position in the scene (bites, scaffolds, vault, hammer contact, camera) was set around it before the first frame. That frame showed that the outline read as something crude, which a general audience would notice at once. The prop had to be remodelled as an anatomical bone and all those positions were moved.
 
+Second case (2027-01-01): an airliner from the model pack was used as the hero of two chapters without being looked at alone. It had its wingspan along the wrong axis and little detail, and the user asked mid-render for a better plane. It was rebuilt in code and looked at alone, from the opening camera, before going back into the scenes.
+
+
 **Suggested improvement:** In the extra.js guidance, before writing the timeline: render the new hero prop alone, once, from the opening camera, and ask what a stranger would call it from the outline only. Prefer the real shape of the thing over the cartoon shorthand when the shorthand is a shaft with round ends.
 
 **Principle:** The outline of the main object is read before its colour, texture or caption; check it alone and first, because everything placed around it is lost if the shape has to change.

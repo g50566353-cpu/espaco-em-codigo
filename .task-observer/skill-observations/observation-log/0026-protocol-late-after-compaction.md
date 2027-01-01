@@ -40,6 +40,9 @@ escalated:
 
 **Again, 2026-12-28:** a second compaction in the same day had the same result, and this time dozens of calls ran before the protocol. The activation block was in context, so wording alone does not hold: the improvement needs a hook on the compaction event that runs the scan.
 
+Again on 2027-01-01, twice in the same task: after each compaction the first calls continued the render, and the protocol ran several calls later. The summary carried the protocol as an explicit first step and it still ran late, so a written reminder is not enough.
+
+
 **Suggested improvement:** Install in this project the barrier that the Compaction behaviour section already describes: a session-start hook matched on compaction writes a per-session marker and injects one line naming the protocol; a pre-tool hook refuses tool calls while the marker exists (subagent calls, the deferred-tool loader and the task-list tool excepted); loading the task-observer skill clears the marker; after three refusals, or on any hook error, the call passes and the pass is logged. The activation block itself needs no new wording: it was loaded and still lost to the resume instruction.
 
 **Principle:** A resumed context carries its own instruction to resume work at once, and that instruction sits closer to the first tool call than any standing rule; a duty that must run before that call needs a barrier that refuses the call, not a sentence the resumed context has to weigh against "resume directly".
