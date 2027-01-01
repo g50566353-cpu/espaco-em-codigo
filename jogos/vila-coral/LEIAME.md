@@ -20,6 +20,8 @@ Jogo 3D de mundo aberto no navegador, feito com os modelos 3D da Vila Coral. Sem
 - 31 personagens: quem conversa com você entra na mochila, e aí dá para jogar com essa pessoa.
 - 21 tipos de veículos e montarias: carros, caminhões, caminhão de bombeiros, ônibus, moto, bicicleta, trator, lancha, pesqueiro, veleiro, moto aquática, submarino, helicóptero, avião, cavalo e elefante.
 - Trânsito, moradores nas calçadas, dia e noite.
+- Luz que muda com a hora: sol baixo e céu rosado no fim da tarde; à noite, postes, janelas, faróis e lanternas acesos.
+- Sons do lugar: passarinhos de dia, grilos e sapos à noite, gaivotas na praia, a voz de cada bicho por perto, a fonte da praça, os carros que passam e um passo diferente em rua, grama, areia, neve e madeira.
 - Calçada, linhas e postes de luz em todas as ruas e estradas, e 480 vagas de estacionamento na cidade.
 - 23 lojas para entrar, de 9 tipos: mercado, restaurante, roupas, móveis, eletrônicos, bichos, imobiliária, concessionária e haras. Os produtos ficam nas paredes e o meio da loja é livre para andar.
 - 12 casas à venda, de 200 a 1600 moedas. Na sua casa dá para dormir, trocar de roupa e usar os móveis comprados; cada casa rende aluguel por dia.
@@ -73,6 +75,7 @@ npm run montar
 | `src/vias.js` | todas as ruas e estradas: traçado, curvas, linhas, guias e calçadas |
 | `src/pecas.js` | modelos feitos em código: plantas dos biomas, postes e placas |
 | `src/barcos.js` | os cinco barcos, com casco por seções |
+| `src/aeronaves.js` | o avião de duas hélices e o helicóptero, que entram no lugar dos modelos 91 e 92 do pacote |
 | `src/marinhos.js` | modelos do mar: corais, naufrágio, ruínas, baú, farol e bichos marinhos |
 | `src/recifes.js` | onde fica cada coisa do mar e das ilhas (baús e lugares são salvos pela posição e pelo id: só acrescente no fim) |
 | `src/mar.js` | o mergulho por dentro: neblina, luz, cardumes, fôlego, baús e descobertas |
@@ -80,7 +83,9 @@ npm run montar
 | `src/moradores.js` | portas, bancos, turmas de trabalho e falas dos moradores |
 | `src/bombeiros.js` | caminhão, fogo e chamados |
 | `src/rural.js` | plantações, haras, pomar e estufa |
-| `src/cenario.js` | chão, ruas, mar, céu e as cópias dos modelos |
+| `src/cenario.js` | chão, ruas, mar, céu, postes, faróis e as cópias dos modelos |
+| `src/modelos.js` | abre o pacote e guarda o material único: reflexo do céu no vidro, contorno, luz dos postes perto e do farol |
+| `src/ambiente.js` | os sons em volta: bichos, natureza, trânsito, aeronaves e passos |
 | `src/jogador.js`, `src/frota.js`, `src/camera.js` | jogador, veículos e câmera |
 | `src/vida.js`, `src/gente.js` | trânsito, moradores e bichos; quem dirigia desce quando o veículo é emprestado (`testes/emprestimo.cjs` confere) |
 | `src/comercio.js`, `src/interiores.js` | lojas, preços, casas à venda, placas e o lado de dentro |
@@ -96,6 +101,8 @@ bash testes/tudo.sh
 
 Precisa do Playwright com o Chromium. Um robô joga as 14 missões do começo ao fim (ele é levado direto até quem dá cada missão); outro compra tudo em todas as lojas; os demais procuram coisa dentro de coisa, superfície que pisca, botão em cima de botão, e conferem teclado, toque, salvar e continuar.
 
+`node testes/sons.cjs` grava o som do jogo sem tocar e mede o volume em nove situações (os arquivos ficam na pasta `PASTA`, para ouvir). `node testes/pisca-luz.cjs` confere que nada pisca enquanto o sol anda e os postes acendem.
+
 ## Publicado no GitHub Pages
 
 Endereço: https://g50566353-cpu.github.io/espaco-em-codigo/vila-coral/ (ramo `gh-pages`, pasta `vila-coral/`).
@@ -110,7 +117,11 @@ node jogos/vila-coral/ferramentas/montar-site.cjs <cópia do gh-pages>/vila-cora
 
 - Os testes usam um navegador sem placa de vídeo. A fluidez em celulares reais ainda não foi medida; o jogo diminui a qualidade sozinho quando os quadros atrasam.
 
+- O volume dos sons foi medido, não ouvido: a escolha final de cada som é de quem joga.
+
 ## Celular e tablet
+
+- A luz dos postes e dos faróis é conta no material e mancha pintada no chão, e não luz da cena: acender não refaz nada. No celular contam os 4 postes mais perto; no computador, os 8.
 
 - A qualidade automática (`src/ritmo.js`) mede o tempo entre quadros, ignora engasgos soltos e lembra o nível que o aparelho aguentou. Se baixar a qualidade não adianta (modo de pouca energia, 30 quadros por segundo), ela volta ao que era.
 - Tela de 120 ou 144 por segundo desenha um quadro sim, outro não, para esquentar menos.
