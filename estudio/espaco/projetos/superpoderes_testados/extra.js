@@ -28,7 +28,7 @@ const NOMES = {
   paco: ['018-paco-turista', GENTE(1.7)], dora: ['023-dora-aposentada', GENTE(1.6)], rosa: ['008-rosa-professora', GENTE(1.7)], otto: ['022-otto-aposentado', GENTE(1.65)], beto: ['028-beto-skatista', GENTE(1.7)], mel: ['029-mel-crianca', GENTE(1.25)], gui: ['030-gui-crianca', GENTE(1.25)],
 };
 const VILA = Object.fromEntries(await Promise.all(Object.entries(NOMES).map(async ([k, [n, o]]) => [k, await va(n, o)]))), GLB2 = await outroMascote();
-export const X = { RUA: 0, PALCO: 200, PISTA: 300, SOLA: 400, CEU: 500, LAB: 600, RADAR: 660, QUARTO: 720, OLHO: 780, FOTO: 840, CORRE: 900, LANCHE: 960, FOTON: 1020, AR: 1080, COZINHA: 1140, CORPO: 1200, PREDIO: 1260, FORNO: 1320 };
+export const X = { RUA: 0, PALCO: 200, PISTA: 300, SOLA: 400, CEU: 500, LAB: 600, RADAR: 660, QUARTO: 720, OLHO: 780, FOTO: 840, CORRE: 900, LANCHE: 960, FOTON: 1020, AR: 1080, COZINHA: 1140, CORPO: 1200, PREDIO: 1260, FORNO: 1320, FIM: 1380 };
 
 export function montar({ THREE, scene, camera, tempo, registrar }) {
   const PI = Math.PI;
@@ -40,7 +40,7 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
   const kt = kit(THREE), { mat, basico, malha, tela, radial, grupo } = kt, PC = criarPecas(kt), REG = (n, p, r) => registrar(n, p, r, true);
 
   // ---------- luz e céu ----------
-  scene.children.filter((o) => o.isPoints).forEach((o) => { o.visible = false; }); scene.children.filter((o) => o.isAmbientLight).forEach((o) => { o.intensity = 0.2; });
+  scene.children.filter((o) => o.isPoints).forEach((o) => { o.visible = false; }); const ambs = scene.children.filter((o) => o.isAmbientLight); ambs.forEach((o) => { o.intensity = 0.2; });
   scene.background = COR('#A9DCFF'); scene.fog = null;
   const hemi = new THREE.HemisphereLight(0xEFF3FF, 0xC9BFAE, 0.98), solL = new THREE.DirectionalLight(0xFFF3DC, 1.18), contra = new THREE.DirectionalLight(0xBFDFFF, 0.3); solL.position.set(-40, 90, 70); contra.position.set(60, 60, -40); scene.add(hemi, solL, contra);
   const amb = tela(512, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#DDEBF7'); gr.addColorStop(0.5, '#9DB2C6'); gr.addColorStop(1, '#6E7B88'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = '#FFFFFF'; for (let i = 0; i < 8; i++) g.fillRect(i * 64 + 8, 34, 44, 10); }); amb.mapping = THREE.EquirectangularReflectionMapping; scene.environment = amb;
@@ -82,6 +82,7 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
   const mPista = mat('#FFFFFF', { map: texPista, roughness: 0.95 }), texGrama = rep(tela(256, 256, (g, w, h) => { g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, w, h); for (let i = 0; i < 420; i++) { g.strokeStyle = i % 2 ? 'rgba(20,110,20,0.20)' : 'rgba(255,255,160,0.35)'; g.lineWidth = 2.5; const x = hash(i) * w, y = hash(i * 3) * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 5 * (hash(i * 5) - 0.5), y - 11); g.stroke(); } }), 100, 60), mGrama = mat('#6BD04B', { map: texGrama, roughness: 0.95 }), mPasseio = mat('#D5DAE5', { roughness: 0.9, map: rep(tela(128, 128, (g, w, h) => { g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(90,100,130,0.35)'; g.fillRect(0, 0, w, 5); g.fillRect(0, 0, 5, h); }), 2 * R / 1.5, 2) });
   chao(-R, R, -1.2, 5, mPista); chao(-R, R, -130, -4.4, mGrama); chao(-R, R, 8, 90, mGrama); for (const [a, b] of [[-4.4, -1.2], [5, 8]]) { const c = malha(new THREE.BoxGeometry(2 * R, 0.14, b - a), [mPasseio, mPasseio, mPasseio, mPasseio, mPasseio, mPasseio], mundo, [0, 0.07, (a + b) / 2]); c.userData.chao = true; }
   const F = Object.fromEntries(['predio', 'comercial', 'sobrado', 'casa', 'loja', 'rest', 'escola', 'arvore', 'arbusto', 'poste', 'nuvem', 'carro', 'van', 'ponto', 'hidrante', 'burger', 'aviao', 'caminhao', 'onibus', 'mesa', 'cadeira', 'gel', 'fogao', 'prato', 'pizza', 'leite', 'pao', 'maca', 'banana', 'suco', 'planta', 'martelo', 'camera', 'relogio'].map((n) => { const f = fundir(VILA[n].g), b = new THREE.Box3().setFromObject(f); f.userData.caixa = b; return [n, f]; }));
+  F.nuvem.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); o.material.color.set('#FFFFFF'); o.material.emissive = new THREE.Color('#DCEBFF'); o.material.emissiveIntensity = 0.13; } });
   const copia = (n, pai, x, y, z, k = 1, ry = 0) => { const g = F[n].clone(); g.scale.setScalar(k * VILA[n].g.scale.x / VILA[n].g.scale.x); g.position.set(x, y, z); g.rotation.y = ry; pai.add(g); g.userData.corpo = n + '_' + Math.round(x * 10); return g; };
   // fundir() devolve as peças nas medidas internas do grupo; a escala do grupo volta aqui
   for (const [n, f] of Object.entries(F)) { const s = VILA[n].g.scale.x; f.children.forEach((c) => c.geometry.scale(s, s, s)); f.userData.caixa.min.multiplyScalar(s); f.userData.caixa.max.multiplyScalar(s); }
@@ -90,7 +91,7 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
   const nuvens = Array.from({ length: 26 }, (_, i) => copia('nuvem', mundo, -R + i * 10, 20 + 9 * hash(i * 3), -60 - 20 * hash(i * 5), 1.5 + hash(i * 7), 0));
 
   // ---------- os estúdios ----------
-  const estacoes = []; const estudio = (x, centro, borda, chaoC) => { const g = criarEstudio(kt, scene, x, centro, borda, chaoC); estacoes.push({ x, g }); return g; };
+  const estacoes = []; const fundos = []; const estudio = (x, centro, borda, chaoC) => { const g = criarEstudio(kt, scene, x, centro, borda, chaoC); g.traverse((o) => { if (o.isMesh) fundos.push([o.material, o.material.color.clone()]); }); estacoes.push({ x, g }); return g; };
   const vazio = (x) => { const g = grupo(scene, [x, 0, 0]); estacoes.push({ x, g }); return g; };   // só céu, sem chão
 
   // ---------- o PALCO: cinco pedestais numerados, o pano do quinto e o sexto que entra no fim ----------
@@ -101,7 +102,7 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
   // feitos = quantos já foram reprovados; aberto = o quinto sem o pano; sexto = 0 a 1; pula = índice do que pula
   const desenhaPalco = (t, { feitos = 0, aberto = 0, sexto = 0, pula = -1, k = 1, treme = 0 } = {}) => { ped.forEach((g, i) => { const e = Array.isArray(k) ? k[i] : k, v = i < 5 ? e : sexto; g.visible = v > 0.01; g.scale.setScalar(Math.max(0.01, v)); g.topo.position.y = 2.3 + 0.07 * Math.sin(t * 2.4 + i) + (pula === i ? 0.22 * Math.abs(Math.sin(t * 5)) : 0); g.topo.rotation.y = i === 1 || i === 2 || i === 4 ? 0.3 * Math.sin(t * 1.3 + i) : 0.45 * Math.sin(t * 1.5 + i); g.topo.visible = i !== 4 || aberto > 0.02; g.x.visible = i < feitos && v > 0.5; g.x.position.set(X.PALCO + g.position.x, 2.35, 1.1); g.x.scale.setScalar(1.25); }); asasP.a.forEach((q, i) => { q.rotation.z = (i ? 1 : -1) * 0.35 * Math.sin(t * 7); }); pano.visible = aberto < 0.98; pano.position.y = 1.64 + 3.5 * aberto * aberto; pano.scale.setScalar(Math.max(0.01, 1 - aberto)); pano.rotation.z = treme * 0.07 * Math.sin(t * 34); pano.position.x = treme * 0.03 * Math.sin(t * 41); if (ped[0].visible) REG('cinco', V(X.PALCO, 1.9, 0), 4.5); REG('quinto', V(X.PALCO + 4.7, 2.0, 0), 1.3); };
   // o título do capítulo: o pedestal dele de perto e o nome grande por cima
-  const titulo = (t, t0, n, nome) => { desenhaPalco(t, { feitos: n, aberto: n === 4 ? ease(t, T('F1:tempo') - 0.35, T('F1:tempo') + 0.1) : 0, pula: n, treme: n === 4 ? 1 : 0 }); const p = V(X.PALCO + (n - 2) * 2.35, 4.35, 0.5); placa(nome, p, pop(entre(t, t0 - 0.05, t0 + 0.3)), 0.95); REG('titulo', V(p.x, 2.2, 0), 1.3); };
+  const titulo = (t, t0, n, nome) => { desenhaPalco(t, { feitos: n, aberto: n === 4 ? ease(t, T('F1:tempo') - 0.35, T('F1:tempo') + 0.1) : 0, pula: n, treme: n === 4 ? 1 : 0 }); const p = V(X.PALCO + (n - 2) * 2.35, 3.72, 0.5); placa(nome, p, pop(entre(t, t0 - 0.05, t0 + 0.3)), 0.95); REG('titulo', V(p.x, 2.2, 0), 1.3); };
 
   // ---------- o protagonista ----------
   const abertura = (t) => { for (const [a, b] of PALAVRAS) { if (t < a) return 0; if (t <= b) { const u = (t - a) / Math.max(0.06, b - a); return Math.sin(PI * Math.min(1, u)) * (0.65 + 0.35 * Math.abs(Math.sin(t * 21))); } } return 0; };
@@ -109,7 +110,7 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
   const heroi = criarMascote(THREE, kt, { chave: false }), fant = criarMascote(THREE, kt, { chave: false, glb: GLB2 }); for (const q of [heroi, fant]) { scene.add(q.g); q.g.visible = false; } heroi.g.userData.corpo = 'mascote'; fant.g.userData.corpo = 'fantasma'; heroi.g.rotation.order = fant.g.rotation.order = 'YXZ';
   const PELE = heroi.mats.pele.color.clone(), CAMISA = heroi.mats.camisa.color.clone(), ESM = heroi.mats.pele.emissive.clone();
   // o invisível: primeiro só a profundidade, depois o contorno, para não aparecer o miolo das peças
-  const uF = { uK: { value: 1 }, uCor: { value: COR('#BFF4FF') } }, mFunda = new THREE.MeshBasicMaterial({ colorWrite: false }), mBorda = new THREE.ShaderMaterial({ uniforms: uF, transparent: true, depthWrite: false, vertexShader: 'varying vec3 vN, vV; void main(){ vec4 p = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-p.xyz); gl_Position = projectionMatrix * p; }', fragmentShader: 'uniform float uK; uniform vec3 uCor; varying vec3 vN, vV; void main(){ float f = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 1.7); gl_FragColor = vec4(uCor, clamp(0.10 + 0.95 * f, 0.0, 1.0) * uK); }' });
+  const uF = { uK: { value: 1 }, uCor: { value: COR('#1C78C8') } }, mFunda = new THREE.MeshBasicMaterial({ colorWrite: false }), mBorda = new THREE.ShaderMaterial({ uniforms: uF, transparent: true, depthWrite: false, vertexShader: 'varying vec3 vN, vV; void main(){ vec4 p = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-p.xyz); gl_Position = projectionMatrix * p; }', fragmentShader: 'uniform float uK; uniform vec3 uCor; varying vec3 vN, vV; void main(){ float f = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 1.7); gl_FragColor = vec4(uCor, clamp(0.10 + 0.95 * f, 0.0, 1.0) * uK); }' });
   { const l = []; fant.g.traverse((o) => { if (o.isMesh) l.push(o); }); l.forEach((o) => { o.material = mFunda; o.renderOrder = 4; const b = new THREE.Mesh(o.geometry, mBorda); b.renderOrder = 5; o.add(b); }); }
   const sM = sombra(scene, 0, 0, 1);
   // op: rx, ry, rz do corpo; s = escala; d, e = braço direito e esquerdo da tela (0 solto, 1.6 na horizontal, 2.9 para cima); dx, ex = braços para a frente;
@@ -121,6 +122,8 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
     m.ossos.BracoL.scale.setScalar(1); m.ossos.BracoR.scale.setScalar(1); if (estica !== 1) { m.ossos.BracoL.scale.y = estica; m.ossos.BracoR.scale.y = estica; }
     if (!quem) { heroi.mats.pele.color.copy(PELE).lerp(COR('#7FB6FF'), 0.75 * frio).lerp(COR('#3A3330'), 0.72 * fuligem); heroi.mats.pele.emissive.copy(ESM).multiplyScalar(1 - Math.max(frio, fuligem)); heroi.mats.camisa.color.copy(CAMISA).lerp(COR('#2A2A33'), 0.6 * fuligem); }
     sM.visible = sombraK > 0.01; sM.material.opacity = 0.28 * sombraK; sM.position.set(x, ch + 0.015, z); sM.scale.set(0.62 * s, 0.42 * s, 1); REG(quem ? 'fantasma' : 'mascote', V(x, y + 1.1 * s, z), 1.1 * s); return m; };
+  // onde está a mão (lado 1 = direita da tela) depois de mascote(): serve para pôr coisas nela
+  const mao = (lado, estica = 1, m = heroi) => { m.g.updateMatrixWorld(true); return (lado > 0 ? m.bracoD : m.bracoE).localToWorld(V(0, -0.69 * estica, 0)); };
   const gente = (v, t, x, y, z, ry, clipe = 'Andar', tc = t) => { v.g.visible = true; v.g.position.set(x, y, z); v.g.rotation.set(0, ry, 0); v.animar(clipe, tc); };
   const ELENCO = ['cao', 'pato', 'arara', 'paco', 'dora', 'rosa', 'otto', 'beto', 'mel', 'gui']; ELENCO.forEach((n) => { scene.add(VILA[n].g); VILA[n].g.userData.corpo = n; VILA[n].animar(Object.keys(VILA[n].clipes)[0], 0); });
 
@@ -129,16 +132,16 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
   const mPlaca = [mat('#697289', { roughness: 0.95 }), mat('#545C71', { roughness: 0.95 })];
   const cratera = (pai, x, z, tam = 1) => { const g = grupo(pai, [x, 0, z]), d = malha(new THREE.PlaneGeometry(6.4 * tam, 6.4 * tam), basico('#FFFFFF', { map: texRacha, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -6 }), g, [0, 0.012, 0]); d.rotation.x = -PI / 2; d.renderOrder = 1; const pl = Array.from({ length: 13 }, (_, i) => { const a = i / 13 * 2 * PI + 0.2 * hash(i * 3), q = grupo(g, [Math.cos(a) * 0.72 * tam, 0, Math.sin(a) * 0.72 * tam]); q.rotation.y = -a; const b = malha(bloco(0.42 + 0.2 * hash(i), 0.13, 0.34 + 0.12 * hash(i * 5), 0.03), mPlaca[i % 2], q); q.b = b; return q; }); g.traverse((o) => { o.userData.encaixe = true; }); return { g, set(k, fundo = 0) { g.visible = k > 0.01; d.scale.setScalar(Math.max(0.01, 0.25 + 0.75 * k)); d.material.opacity = Math.min(1, k * 2); pl.forEach((q, i) => { const u = clamp(k * 1.5 - 0.5 * hash(i * 11)); q.visible = u > 0.02; q.b.rotation.z = -0.2 - 0.65 * u * (0.5 + 0.5 * hash(i * 9)); q.b.position.y = 0.02 + 0.13 * u; q.b.scale.setScalar(Math.max(0.01, u)); }); } }; };
 
-  const ctx = { cratera, THREE, scene, camera, kt, PC, mundo, VILA, F, X, PI, clamp, entre, ease, lerp, pop, hash, V, COR, T, trilha, sprite, texHalo, texPonto, texFumo, estoura, brilha, fumo, poeira, placa, carimbo, seta, sombra, copia, estudio, vazio, mascote, heroi, fant, uF, gente, REG, titulo, desenhaPalco, escuro, ceuCor, fundir, partir, bloco, ped, abertura };
+  const ctx = { mao, cratera, THREE, scene, camera, kt, PC, mundo, VILA, F, X, PI, clamp, entre, ease, lerp, pop, hash, V, COR, T, trilha, sprite, texHalo, texPonto, texFumo, estoura, brilha, fumo, poeira, placa, carimbo, seta, sombra, copia, estudio, vazio, mascote, heroi, fant, uF, gente, REG, titulo, desenhaPalco, escuro, ceuCor, fundir, partir, bloco, ped, abertura };
   const caps = [A, B, C, D, E, F_, G].map((f) => f(ctx)), inicio = caps.map((c) => T(c.de));
   scene.userData.palcos = [mundo, ...estacoes.map((e) => e.g)]; scene.traverse((o) => { if (o.isMesh) for (const a of [].concat(o.material)) if (a.isMeshStandardMaterial) a.envMapIntensity = 0.36; });
   return {
     desenhar(t) {
-      for (const b of [bEst, bLuz, bFum]) b.zera(); while (vivas.length) vivas.pop().visible = false; for (const s of Object.values(CARIMBOS)) s.visible = false; ped.forEach((g) => { g.x.visible = false; }); heroi.g.visible = fant.g.visible = sM.visible = false; for (const n of ELENCO) VILA[n].g.visible = false; breu = 0; uF.uK.value = 1; uF.uCor.value.set('#BFF4FF');
-      const cx = camera.position.x, naRua = cx < 140; mundo.visible = naRua; ceu.position.set(cx, 0, 0); estacoes.forEach((e) => { e.g.visible = Math.abs(cx - e.x) < 28; }); ceuCor('#1E8BF0', '#CDEEFF');
+      for (const b of [bEst, bLuz, bFum]) b.zera(); while (vivas.length) vivas.pop().visible = false; for (const s of Object.values(CARIMBOS)) s.visible = false; ped.forEach((g) => { g.x.visible = false; }); heroi.g.visible = fant.g.visible = sM.visible = false; for (const n of ELENCO) VILA[n].g.visible = false; breu = 0; uF.uK.value = 1; uF.uCor.value.set('#1C78C8');
+      const cx = camera.position.x, naRua = cx < 140; mundo.visible = naRua; ceu.position.set(cx, 0, 0); { let m = null; for (const e of estacoes) { e.g.visible = false; if (!m || Math.abs(cx - e.x) < Math.abs(cx - m.x)) m = e; } if (Math.abs(cx - m.x) < 28) m.g.visible = true; } /* só o cenário mais perto: os vizinhos têm parede e chão no mesmo plano */ ceuCor('#1E8BF0', '#CDEEFF');
       let i = inicio.length - 1; while (i > 0 && t < inicio[i] - 0.001) i--;   // o capítulo do instante
       for (const c of caps) if (c.esconder) c.esconder(); caps[i].desenhar(t);
-      const l = 1 - breu; hemi.intensity = 0.98 * Math.max(0.03, l); solL.intensity = 1.18 * l; contra.intensity = lerp(0.3, 1.1, breu); contra.color.set(breu > 0.5 ? '#7FA8FF' : '#BFDFFF'); scene.environmentIntensity = Math.max(0.02, l); if (breu > 0) { uC.uA.value.multiplyScalar(l * l); uC.uB.value.multiplyScalar(l * l); }
+      const l = 1 - breu; fundos.forEach(([m, k]) => m.color.copy(k).multiplyScalar(Math.max(0.02, l * l))); ambs.forEach((o) => { o.intensity = 0.2 * l; }); hemi.intensity = 0.98 * Math.max(0.03, l); solL.intensity = 1.18 * l; contra.intensity = lerp(0.3, 1.1, breu); contra.color.set(breu > 0.5 ? '#7FA8FF' : '#BFDFFF'); scene.environmentIntensity = Math.max(0.02, l); if (breu > 0) { uC.uA.value.multiplyScalar(l * l); uC.uB.value.multiplyScalar(l * l); }
     },
   };
 }

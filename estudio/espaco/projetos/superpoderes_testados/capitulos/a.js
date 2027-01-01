@@ -7,7 +7,7 @@ export default (c) => {
   return { de: 'A1', esconder() { g.visible = false; }, desenhar(t) {
     if (t < T('A3') - 0.35) {
       g.visible = true; const f = T('A2:fisica'), q = T('A2:quase'), q2 = T('A2:desastre'), af = trilha(t, [[f - 0.1, 0], [f + 0.16, 0.24], [f + 0.55, 0.26], [f + 0.75, 0.52], [T('A2:meio') - 0.1, 0.54], [T('A2:meio') + 0.15, 0.82], [q2, 0.86]]), ergue = 0.16 * ease(t, 0, 1.6), esforco = 0.012 * Math.sin(t * 47) * (1 - entre(t, q2, q2 + 0.3));
-      const caiu = entre(t, q2, q2 + 0.42), y0 = MAO - 0.16 + ergue - af, verga = 0.02 + 0.05 * ease(t, 1.2, f) + 0.1 * ease(t, f, q2);
+      const caiu = entre(t, q2, q2 + 0.42), y0 = MAO - 0.16 + ergue - af, verga = 0.012 * ease(t, 1.2, f) + 0.13 * ease(t, f, q2);
       metade.forEach((m, s) => { const lado = s ? 1 : -1, h = caiu * caiu, bate = Math.sin(PI * entre(t, q2 + 0.42, q2 + 0.75)) * 0.12; m.position.set(lado * 0.62 * ease(t, q2 - 0.02, q2 + 0.4), lerp(y0, 0, h) + bate, 1 + esforco); m.rotation.z = -lado * (verga * (1 - h) + 0.05 * bate); });
       cr.set(ease(t, f - 0.1, f + 0.7), af); mascote(t, 0, -af + esforco, 1, { cara: t < 2.6 ? 'feliz' : t < f ? 'neutro' : 'chocado', d: 2.95, e: 2.95, estica: 1.5, mudo: t > f, cab: [0.05, 0, 0.03 * Math.sin(t * 30) * (t > f ? 1 : 0)], ch: 0 });
       poeira(t, f - 0.05, V(0, 0, 1.4), 1.8, '#C9C4BC', 12, 1.0, 0.6); poeira(t, T('A2:meio') + 0.05, V(0, 0, 1.4), 2.0, '#C9C4BC', 12, 1.0, 0.6); for (const x of [-3.2, 3.2]) poeira(t, q2 + 0.38, V(x, 0, 2.2), 2.4, '#D9D2C4', 14, 1.2, 0.8); estoura(t, q2, V(0, 2.3, 2.3), 2.6, '#FFD23E', 16, 0.8, 0.55);

@@ -35,6 +35,7 @@ export const CURVAS = {
   parte: bezierTempo(0.5, 0, 0.8, 0.6),
   chega: bezierTempo(0.2, 0.4, 0.5, 1),
   meio: bezierTempo(0.2, 0.15, 0.8, 0.85),
+  linear: (x) => x, // para seguir algo que anda em velocidade constante
 };
 
 const sph = (az, el, r) => {

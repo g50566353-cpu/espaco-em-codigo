@@ -5,7 +5,7 @@ sem ele, a câmera segue de onde parou. Plano com carimbo ou título leva **SEM 
 import json, os, re, unicodedata
 AQUI = os.path.dirname(os.path.abspath(__file__))
 def cam(x, y, z, az, el, dist, mm=28): return {'alvo': [round(x, 2), round(y, 2), round(z, 2)], 'az': az, 'el': el, 'dist': dist, 'mm': mm}
-X = dict(RUA=0, PALCO=200, PISTA=300, SOLA=400, CEU=500, LAB=600, RADAR=660, QUARTO=720, OLHO=780, FOTO=840, CORRE=900, LANCHE=960, FOTON=1020, AR=1080, COZINHA=1140, CORPO=1200, PREDIO=1260, FORNO=1320)
+X = dict(RUA=0, PALCO=200, PISTA=300, SOLA=400, CEU=500, LAB=600, RADAR=660, QUARTO=720, OLHO=780, FOTO=840, CORRE=900, LANCHE=960, FOTON=1020, AR=1080, COZINHA=1140, CORPO=1200, PREDIO=1260, FORNO=1320, FIM=1380)
 CAR, TIT, BOR = {'legenda': False, 'borrao': False}, {'legenda': False}, {'borrao': False}
 PLANOS, SONS, TREMORES = [], [], []
 def P(de, novo, heroi, para, cam_de=None, **op):
