@@ -37,8 +37,8 @@ São do próprio jogo: 62 é o tamanho da lista em `jogos/vila-coral/src/povo.js
 
 ## Encenação
 
-Nas cenas r, s, t, u e q, os moradores e os bichos são os do jogo, postos em lugares escolhidos para a foto. Os marcadores de missão no chão ficam escondidos, e o fogo da cena l já começa pela metade, porque apagar inteiro leva quase quatro segundos.
+Nas cenas r, s, t, u e q, os moradores e os bichos são os do jogo, postos em lugares escolhidos para a foto. Os marcadores de missão no chão ficam escondidos, e o fogo da cena l já começa em um terço, porque apagar inteiro leva quase quatro segundos.
 
 ## Como refazer
 
-`python3 tempos.py` (legenda e cortes), `bash gravar_tudo.sh` (filma), `python3 piscadas.py` (piscada e primeiro quadro), `node perto.cjs r,s,t,u,q` (ninguém dentro de ninguém), `python3 som.py` (trilha) e `bash juntar.sh` (monta e entrega). Para fotos de prova: `bash fotos.sh a,b c,d`, que apaga os quadros gravados daquelas cenas.
+`python3 tempos.py` (legenda e cortes), `bash gravar_tudo.sh` (filma), `python3 piscadas.py` (piscada e primeiro quadro), `node perto.cjs r,s,t,u,q` (ninguém dentro de ninguém), `node anda.cjs h,p,j` (o veículo anda de verdade), `python3 som.py` (trilha) e `bash juntar.sh` (monta e entrega). Para fotos de prova: `bash fotos.sh a,b c,d`, que apaga os quadros gravados daquelas cenas.
