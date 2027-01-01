@@ -469,3 +469,4 @@
 2027-01-01 16:09 [espaco-em-codigo] session-start scan: files=63 parsed=63 principles=0
 2027-01-01 16:54 [espaco-em-codigo] checkpoint: game sounds, lighting and new aircraft — 0064 (sound test case inherits the previous case's place) logged; 0026 (protocol late after compaction) extended; no user corrections; incidents: advisor findings on tail height, headlight order and phone cost fixed in the code, one-off
 2027-01-01 17:24 [espaco-em-codigo] checkpoint: game version published on gh-pages (ab4bc7d) — none logged; no user corrections, no incidents
+2027-01-01 17:28 [espaco-em-codigo] checkpoint: user reported the published game looks the same — none logged; server verified current, likely the browser's stored copy (max-age 600), cause not confirmed by the user yet
