@@ -95,6 +95,10 @@ export function criarMascote(THREE, kit, op = {}) {
   // as bocas do arquivo, cada uma num pivô no seu centro (para abrir na fala)
   const pivoBoca = (n) => pivo(cab, centroEm(cab, pecas[n]), [pecas[n]]);
   const bSorriso = pivoBoca('Sorriso'), bSurpresa = pivoBoca('Surpresa'), bEspanto = pivoBoca('Espanto'), bTristeza = pivoBoca('Tristeza');
+  // No arquivo, só o sorriso está na superfície do rosto; as outras três ficam dentro da cabeça e sumiam.
+  // Traz a frente de cada uma para a mesma profundidade da frente do sorriso (medida nos eixos da cabeça).
+  const frenteBoca = (n) => { cab.updateWorldMatrix(true, true); const me = pecas[n], P = me.geometry.attributes.position, v = new THREE.Vector3(); let z = -Infinity; for (let i = 0; i < P.count; i++) z = Math.max(z, cab.worldToLocal(me.localToWorld(v.fromBufferAttribute(P, i))).z); return z; };
+  const zFrente = frenteBoca('Sorriso'); for (const [b, n] of [[bSurpresa, 'Surpresa'], [bEspanto, 'Espanto'], [bTristeza, 'Tristeza']]) b.position.z += zFrente - frenteBoca(n);
   // a boca rindo (aberta, com dentes e língua), feita aqui, nas cores das bocas do arquivo
   const mBocaDentro = pecas.Espanto.material, mLabio = pecas.Sorriso.material;
   const bocaRindo = new THREE.Group(); bocaRindo.position.set(0, bSorriso.position.y + 0.1, bSorriso.position.z - 0.02); cab.add(bocaRindo);

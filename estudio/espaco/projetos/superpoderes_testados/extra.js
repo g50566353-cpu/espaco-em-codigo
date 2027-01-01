@@ -142,7 +142,7 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
       for (const b of [bEst, bLuz, bFum]) b.zera(); while (vivas.length) vivas.pop().visible = false; for (const s of Object.values(CARIMBOS)) s.visible = false; ped.forEach((g) => { g.x.visible = false; }); heroi.g.visible = fant.g.visible = sM.visible = false; for (const n of ELENCO) VILA[n].g.visible = false; breu = 0; uF.uK.value = 1; uF.uCor.value.set('#1C78C8');
       const cx = camera.position.x, naRua = cx < 140; mundo.visible = naRua; ceu.position.set(cx, 0, 0); { let m = null; for (const e of estacoes) { e.g.visible = false; if (!m || Math.abs(cx - e.x) < Math.abs(cx - m.x)) m = e; } if (Math.abs(cx - m.x) < 28) m.g.visible = true; } /* só o cenário mais perto: os vizinhos têm parede e chão no mesmo plano */ ceuCor('#1E8BF0', '#CDEEFF');
       let i = inicio.length - 1; while (i > 0 && t < inicio[i] - 0.001) i--;   // o capítulo do instante
-      for (const c of caps) if (c.esconder) c.esconder(); caps[i].desenhar(t); noQuadro();
+      for (const c of caps) if (c.esconder) c.esconder(); caps[i].desenhar(t); noQuadro(); if (window.__capa) window.__capa({ THREE, scene, camera, heroi, CARIMBOS, mascote, t });
       const l = 1 - breu; fundos.forEach(([m, k]) => m.color.copy(k).multiplyScalar(Math.max(0.02, l * l))); ambs.forEach((o) => { o.intensity = 0.2 * l; }); hemi.intensity = 0.98 * Math.max(0.03, l); solL.intensity = 1.18 * l; contra.intensity = lerp(0.3, 1.1, breu); contra.color.set(breu > 0.5 ? '#7FA8FF' : '#BFDFFF'); scene.environmentIntensity = Math.max(0.02, l); if (breu > 0) { uC.uA.value.multiplyScalar(l * l); uC.uB.value.multiplyScalar(l * l); }
     },
   };
