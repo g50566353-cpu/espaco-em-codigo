@@ -1288,3 +1288,24 @@ next_actor: review
 use_evidence:
 escalated:
 ---
+# 0060-adaptive-quality-vsync-cap.md
+id: 60
+title: "The performance skill never mentions adaptive quality, so an auto-quality loop mistook a 30 fps cap for slowness and its first fix stranded weak devices"
+status: open
+type: open-source
+skill: [performance-optimization]
+proposes_skill: []
+target_file: []
+siblings_checked: "no registry exists; threejs-scene-setup checked by description only (assumed), its reference covers adaptive resolution but not this decision rule"
+area: "Gotchas, mobile frame pacing"
+date: 2027-01-01
+session_context: "making a browser game lighter on phones and tablets without a real device"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "`grep -n -i 'adaptive|dynamic resolution|low power|cap' SKILL.md` lists only frame-cap advice, nothing on automatic quality"
+next_actor: review
+use_evidence:
+escalated:
+---
