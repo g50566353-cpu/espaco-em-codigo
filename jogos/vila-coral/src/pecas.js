@@ -18,6 +18,8 @@ export const giro = (n, fn) => Array.from({ length: n }, (_, i) => fn(i, (i / n)
 export const ext = (c, pts, d, x = 0, y = 0, z = 0, g = {}) => ({ f: 'ext', c, pts, d, x, y, z, ...g });
 /** Perfil [raio, y] girado em volta do eixo: silo, torre, bico. */
 export const torno = (c, pts, x = 0, y = 0, z = 0, g = {}) => ({ f: 'torno', c, pts, x, y, z, ...g });
+/** Corpo liso por estações [posição, a, b, ra, rb]: fuselagem (eixo z), asa (eixo x) e leme (eixo y). A caixa em volta é medida aqui. */
+export const tubo = (c, est, g = {}) => { const P = est.map((q) => q[0]), m = (k, s) => est.map((q) => q[k] + s * Math.abs(q[k + 2])), f = (l) => [Math.min(...l), Math.max(...l)], o = f([...(g.de === undefined ? P : [g.de, g.ate])]), a = f([...m(1, 1), ...m(1, -1)]), b = f([...m(2, 1), ...m(2, -1)]), [X, Y, Z] = g.e === 'x' ? [o, b, a] : g.e === 'y' ? [b, o, a] : [a, b, o], k = [X, Y, Z].map(([u, v]) => (u + v) / 2), q = g.e === 'x' ? [k[0], k[2], k[1]] : g.e === 'y' ? [k[1], k[2], k[0]] : [k[2], k[0], k[1]]; return { f: 'tubo', c, x: k[0], y: k[1], z: k[2], w: X[1] - X[0], h: Y[1] - Y[0], d: Z[1] - Z[0], ...g, est: est.map((e) => [e[0] - q[0], e[1] - q[1], e[2] - q[2], e[3], e[4]]), ...(g.de === undefined ? {} : { de: g.de - q[0], ate: g.ate - q[0] }) }; };
 const TRONCO = 0x8a5a34, MADEIRA = 0xa8713f, VERDE = 0x3f9a3c, NEVE = 0xf7fbff, GELO = 0xaee3f5, FERRO = 0x59636f;
 
 // Poste de madeira das estradas, com a luminária virada para +z.

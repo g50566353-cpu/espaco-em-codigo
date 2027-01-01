@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { unzlibSync } from 'fflate';
 import { EXTRAS } from 'jogo/pecas.js';
+import 'jogo/aeronaves.js';
 
 /** Metros por unidade dos modelos: a pessoa de 6,5 unidades fica com 1,75 m. */
 export const U = 0.27;
@@ -69,12 +70,28 @@ function casco(p) {
   if (p.fecha) { const b = pos.length / 3; for (const q of L[0]) pos.push(...q); for (let j = 1; j + 1 < n; j++) idx.push(b, b + j, b + j + 1); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
 }
+/**
+ * Corpo liso que passa por várias estações, como a fuselagem e a asa. p.est é uma lista de [posição, a, b, ra, rb] ao longo do eixo p.e:
+ * em "z" a seção é (x, y); em "x" e em "y" ela é a corda e a grossura de uma asa. p.de e p.ate recortam um pedaço do comprimento e p.t0 e p.t1, um
+ * pedaço da volta; com p.sobe, o pedaço fica um pouco acima da pele e vira janela, porta ou faixa que acompanha a curva.
+ */
+function tubo(p, nivel) {
+  const E = p.est, N = E.length - 1, em = (u) => { const i = Math.min(N - 1, Math.floor(u)), t = u - i, q = (k, j) => (k < 0 ? 2 * E[0][j] - E[1][j] : k > N ? 2 * E[N][j] - E[N - 1][j] : E[k][j]); return E[0].map((_, j) => { const a = q(i - 1, j), b = q(i, j), c = q(i + 1, j), d = q(i + 2, j), v = 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t); return p.reto ? b + (c - b) * t : v; }); };
+  const onde = (x) => { const s = Math.sign(E[N][0] - E[0][0]); let a = 0, b = N; for (let k = 0; k < 24; k++) { const m = (a + b) / 2; if ((em(m)[0] - x) * s < 0) a = m; else b = m; } return (a + b) / 2; };
+  const u0 = p.de === undefined ? 0 : onde(p.de), u1 = p.ate === undefined ? N : onde(p.ate), todo = p.t0 === undefined, t0 = p.t0 ?? 0, t1 = p.t1 ?? Math.PI * 2, n = Math.max(1, Math.round((p.n || (p.reto ? N : N * 3)) * (p.reto ? 1 : [1, 0.67, 0.34][nivel]))), s = Math.max(todo ? 6 : 1, Math.round((p.seg || 20) * [1, 0.65, 0.42][nivel])), pos = [], idx = [], W = todo ? s : s + 1, sb = p.sobe || 0, lug = (a, b, c) => (p.e === 'x' ? [a, c, b] : p.e === 'y' ? [c, a, b] : [b, c, a]);
+  const c0 = []; for (let i = 0; i <= n; i++) { const [o, a, b, ra, rb] = em(u0 + ((u1 - u0) * i) / n); c0.push(lug(o, a, b)); for (let j = 0; j < W; j++) { const t = t0 + ((t1 - t0) * j) / s, C = Math.cos(t), S = Math.sin(t), q = p.quad || 1, f = p.e && p.e !== 'z' ? 0.64 + 0.36 * C : 1; pos.push(...lug(o, a + Math.sign(C) * Math.abs(C) ** q * (Math.abs(ra) + sb), b + Math.sign(S) * Math.abs(S) ** q * (Math.abs(rb) + sb) * f)); } }
+  for (let i = 0; i < n; i++) for (let j = 0; j < s; j++) { const a = i * W + j, b = i * W + ((j + 1) % W), c = a + W, d = b + W; idx.push(a, b, c, b, d, c); }
+  // A face olha sempre para fora: se a primeira do meio aponta para o eixo, todas são viradas.
+  const v = (k) => new THREE.Vector3(pos[k * 3], pos[k * 3 + 1], pos[k * 3 + 2]), m = Math.floor(n / 2) * s * 6, [A, B, D] = [v(idx[m]), v(idx[m + 1]), v(idx[m + 2])], nn = B.clone().sub(A).cross(D.clone().sub(A)), ce = new THREE.Vector3(...c0[Math.floor(n / 2)]), fora = A.add(B).add(D).divideScalar(3).sub(ce); if (nn.dot(fora) < 0) for (let k = 0; k < idx.length; k += 3) [idx[k + 1], idx[k + 2]] = [idx[k + 2], idx[k + 1]];
+  if (p.fecha) for (const i of [0, n]) { const b = pos.length / 3, c = new THREE.Vector3(...c0[i]), eixo = c.clone().sub(new THREE.Vector3(...c0[i ? n - 1 : 1])); for (let j = 0; j < W; j++) pos.push(...v(i * W + j).toArray()); pos.push(...c.toArray()); const q = v(b).sub(c).cross(v(b + 1).sub(c)).dot(eixo) > 0; for (let j = 0; j < s; j++) { const a = b + j, d = b + ((j + 1) % W); idx.push(b + W, ...(q ? [a, d] : [d, a])); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
 /** Formas simples viram uma geometria só, com os mesmos atributos dos modelos do pacote. No nível de longe as peças finas somem e as curvas têm menos lados. */
 export function junta(partes, nivel = 0) {
   const P = [], N = [], C = [], I = [], J = [], O = [], o = new THREE.Object3D(), v = new THREE.Vector3(), nm = new THREE.Matrix3(), c = new THREE.Color();
   for (const p of partes) {
     if (p.fino && nivel >= p.fino) continue; const k = [1, 0.7, 0.5][nivel], s = Math.max(4, Math.round((p.seg || 12) * k)); let g;
-    if (p.f === 'caixa') g = new THREE.BoxGeometry(p.w, p.h, p.d); else if (p.f === 'cil') g = new THREE.CylinderGeometry(p.r1, p.r0, p.h, p.seg < 4 ? 3 : s, 1, !!p.oco, p.ini || 0, p.arco || Math.PI * 2); else if (p.f === 'folha') g = folha(p); else if (p.f === 'anel') g = new THREE.TorusGeometry(p.r0, p.r1, nivel ? 4 : 6, s, p.arco || Math.PI * 2); else if (p.f === 'ext') { g = new THREE.ExtrudeGeometry(new THREE.Shape(p.pts.map((q) => new THREE.Vector2(...q))), { depth: p.d, bevelEnabled: false, steps: 1 }); g.translate(0, 0, -p.d / 2); } else if (p.f === 'torno') g = new THREE.LatheGeometry(p.pts.map((q) => new THREE.Vector2(...q)), Math.max(6, Math.round((p.seg || 16) * k))); else if (p.f === 'casco') g = casco(p, nivel); else { g = p.f === 'pedra' ? new THREE.IcosahedronGeometry(0.5, 0) : new THREE.SphereGeometry(0.5, Math.max(p.seg < 7 ? 4 + (nivel < 2) : 6, s), Math.max(p.seg < 7 ? 3 : 4, Math.round(s * 0.65))); g.scale(p.w, p.h, p.d); }
+    if (p.f === 'caixa') g = new THREE.BoxGeometry(p.w, p.h, p.d); else if (p.f === 'cil') g = new THREE.CylinderGeometry(p.r1, p.r0, p.h, p.seg < 4 ? 3 : s, 1, !!p.oco, p.ini || 0, p.arco || Math.PI * 2); else if (p.f === 'folha') g = folha(p); else if (p.f === 'anel') g = new THREE.TorusGeometry(p.r0, p.r1, nivel ? 4 : 6, s, p.arco || Math.PI * 2); else if (p.f === 'ext') { g = new THREE.ExtrudeGeometry(new THREE.Shape(p.pts.map((q) => new THREE.Vector2(...q))), { depth: p.d, bevelEnabled: false, steps: 1 }); g.translate(0, 0, -p.d / 2); } else if (p.f === 'torno') g = new THREE.LatheGeometry(p.pts.map((q) => new THREE.Vector2(...q)), Math.max(6, Math.round((p.seg || 16) * k))); else if (p.f === 'casco') g = casco(p, nivel); else if (p.f === 'tubo') g = tubo(p, nivel); else { g = p.f === 'pedra' ? new THREE.IcosahedronGeometry(0.5, 0) : new THREE.SphereGeometry(0.5, Math.max(p.seg < 7 ? 4 + (nivel < 2) : 6, s), Math.max(p.seg < 7 ? 3 : 4, Math.round(s * 0.65))); g.scale(p.w, p.h, p.d); }
     o.position.set(p.x, p.y, p.z); o.rotation.set(p.rx || 0, p.ry || 0, p.rz || 0); o.updateMatrix(); nm.getNormalMatrix(o.matrix); c.set(p.c); const a = g.attributes, b = P.length / 3;
     for (let i = 0; i < a.position.count; i++) { v.fromBufferAttribute(a.position, i).applyMatrix4(o.matrix); P.push(v.x, v.y, v.z); v.fromBufferAttribute(a.normal, i).applyMatrix3(nm).normalize(); N.push(v.x, v.y, v.z); C.push(c.r, c.g, c.b, p.brilha ? 2 : p.liso ?? 0.85); J.push(p.jan ? 1 : 0); O.push(p.o || 0); }
     if (g.index) for (const i of g.index.array) I.push(b + i); else for (let i = 0; i < a.position.count; i++) I.push(b + i); g.dispose();

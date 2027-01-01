@@ -1309,3 +1309,66 @@ next_actor: review
 use_evidence:
 escalated:
 ---
+# 0061-contato-por-chute-martelo-prego.md
+id: 61
+title: "A hammer swung at guessed offsets missed the nail it was meant to hit, every check passed, and the user reported it mid-render"
+status: open
+type: open-source
+skill: [video-espaco]
+proposes_skill: []
+target_file: []
+siblings_checked: "no family registry — threejs-gltf-loading carries the same failure for riders in observation 0044 (assumed still open there), excluded because this one is about contact timing in a film scene"
+area: "Cena e câmera, the rule 'O que bate tem de ser visto batendo'"
+date: 2027-01-01
+session_context: "Long horizontal explainer video with code-built props"
+parked_until:
+resolved:
+resolution:
+reference: estudio/espaco/projetos/superpoderes_testados/capitulos/b.js
+commands_verified: none
+next_actor: review
+use_evidence:
+escalated:
+---
+# 0062-placas-fora-do-quadro.md
+id: 62
+title: "On-screen labels ran past the edge of the frame in 31 places of a long video while the check listed hundreds of hero warnings and none about labels"
+status: open
+type: open-source
+skill: [video-espaco]
+proposes_skill: []
+target_file: []
+siblings_checked: "no family registry — game-ui-ux covers safe areas for a game interface, assumed; excluded because these labels live in the 3D scene"
+area: "Enquadramento; the check of the draft; labels drawn by extra.js"
+date: 2027-01-01
+session_context: "Long horizontal explainer video with about forty labels that are sprites in the 3D scene"
+parked_until:
+resolved:
+resolution:
+reference: estudio/espaco/projetos/superpoderes_testados/conferir_placas.mjs
+commands_verified: "`node conferir_placas.mjs superpoderes_testados --passo 0.25` -> 31 labels touching or past an edge before the fix; with `--passo 0.5` after it -> 2, both low on the screen on purpose"
+next_actor: review
+use_evidence:
+escalated:
+---
+# 0063-boca-dentro-da-cabeca.md
+id: 63
+title: "The mascot's surprised, shocked and sad mouths sat inside the head, so its face had no mouth in those scenes of every video that uses the 3D character, and no check or review noticed"
+status: open
+type: open-source
+skill: [video-espaco]
+proposes_skill: []
+target_file: []
+siblings_checked: "no family registry — threejs-gltf-loading covers loading models, assumed; excluded because the missing step is a face sheet in the film workflow"
+area: "The mascot's expressions; the review of the draft"
+date: 2027-01-01
+session_context: "Making a thumbnail with a large face for a finished long video"
+parked_until:
+resolved:
+resolution:
+reference: estudio/espaco/projetos/mascote.js
+commands_verified: "bounding boxes in the page -> front of the smile at z 2.08, front of the three other mouths at z 1.91 to 1.93, head surface at z 2.07"
+next_actor: review
+use_evidence:
+escalated:
+---

@@ -11,7 +11,7 @@ export const TIPOS = {
   popular: T(80, 'Carro popular', 25, 9, 1.55), esportivo: T(81, 'Carro esportivo', 40, 16, 1.6, { som: 1.35 }), caminhonete: T(82, 'Caminhonete', 27, 9, 1.4, { som: 0.85 }), caminhao: T(83, 'Caminhão', 20, 5.5, 1.05, { som: 0.6 }), bombeiro: T(CAMINHAO, 'Caminhão dos bombeiros', 26, 8.5, 1.15, { som: 0.65, sirene: true, medida: [2.5, 3.3, 8] }),
   onibus: T(84, 'Ônibus', 20, 5.5, 1.0, { som: 0.55 }), van: T(85, 'Van', 23, 7.5, 1.3, { som: 0.8 }), moto: T(86, 'Moto', 33, 14, 1.9, { fechado: false, duas: true, som: 1.6, banco: [0, 3.5, 0.1], monta: [0.62, 0.1, 1.05] }), bicicleta: T(87, 'Bicicleta', 11, 5, 2.1, { fechado: false, duas: true, som: 0, banco: [0, 3.5, 0.1], monta: [0.45, 0.05, 1.05] }),
   ambulancia: T(88, 'Ambulância', 30, 10.5, 1.4, { sirene: true, som: 0.9 }), viatura: T(89, 'Viatura', 34, 12, 1.5, { sirene: true }), trator: T(90, 'Trator', 11, 5, 1.5, { som: 0.5 }),
-  aviao: T(91, 'Avião', 46, 9, 0.85, { meio: 'ar', asa: true, som: 0.7 }), helicoptero: T(92, 'Helicóptero', 25, 9, 1.5, { meio: 'ar', som: 0.75 }),
+  aviao: T(91, 'Avião', 46, 9, 0.85, { meio: 'ar', asa: true, som: 0.7, medida: [3.2, 4.05, 8.83] }), helicoptero: T(92, 'Helicóptero', 25, 9, 1.5, { meio: 'ar', som: 0.75, medida: [2.4, 2.9, 6] }),
   // Barcos: a linha d'água do modelo é y = 0. O assento (ou o lugar de pé) vem em metros.
   pesca: T(PESCA, 'Barco de pesca', 12, 4, 0.85, { meio: 'agua', fechado: false, som: 0.5, medida: [3.2, 3, 8.6], lugar: [0.1, 0.44, 0.62], pe: true, peso: 0.6 }), lancha: T(LANCHA, 'Lancha', 25, 10, 1.3, { meio: 'agua', fechado: false, som: 1.1, medida: [2.5, 2.4, 7.4], lugar: [0.5, 0.68, -0.05], monta: [0, 0, 0.9] }), veleiro: T(VELEIRO, 'Veleiro', 10, 2.8, 0.75, { meio: 'agua', fechado: false, som: 0, medida: [2.8, 3, 8.8], lugar: [0, 0.32, -3.62], pe: true, peso: 0.8 }),
   jet: T(JET, 'Moto aquática', 27, 13, 1.75, { meio: 'agua', fechado: false, som: 1.7, medida: [1.15, 1.2, 3.2], lugar: [0, 0.8, -0.3], monta: [0.62, 0.1, 1.05], peso: 1.5 }), submarino: T(SUB, 'Submarino', 11, 4.5, 1.05, { meio: 'sub', fechado: false, som: 0.45, medida: [2.6, 2.4, 6], lugar: [0, -0.18, 1.0] }),
@@ -23,6 +23,11 @@ const Q = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), X = new THREE.Vec
 export const TONA = -0.2;
 let vidro = null; const cupula = () => { vidro ||= [new THREE.SphereGeometry(CUPULA.r, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.53).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xbfeaf7, transparent: true, opacity: 0.26, roughness: 0.08, depthWrite: false })]; const o = new THREE.Mesh(...vidro); o.position.set(0, CUPULA.y, CUPULA.z - 0.12); o.renderOrder = 2; return o; };
 
+/** Disco das pás girando: cinza claro, com o aro amarelo das pontas. */
+const geoDisco = {}; function disco(grupo, osso, r, emPe) {
+  const g = (geoDisco[r] ||= (() => { const g = new THREE.RingGeometry(r * 0.14, r, 40, 6), p = g.attributes.position, c = []; for (let i = 0; i < p.count; i++) { const q = Math.hypot(p.getX(i), p.getY(i)) / r > 0.95; c.push(...(q ? [1, 0.75, 0.2] : [0.22, 0.25, 0.3])); } g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); if (!emPe) g.rotateX(-Math.PI / 2); return g; })()), o = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
+  grupo.updateMatrixWorld(true); osso.getWorldPosition(o.position); grupo.worldToLocal(o.position); if (!emPe) o.position.y += 0.1; o.visible = false; o.renderOrder = 4; grupo.add(o); return o;
+}
 /** Espuma atrás dos barcos: bolinhas brancas que crescem e afundam. */
 class Espuma {
   constructor(cena, n = 220) { this.n = n; this.l = []; const g = new THREE.SphereGeometry(0.5, 12, 6); this.m = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ color: 0xf4fbff, roughness: 0.9 }), n); this.m.frustumCulled = false; this.m.count = 0; this.m.visible = false; this.o = new THREE.Object3D(); cena.add(this.m); }
@@ -41,11 +46,13 @@ class Espuma {
 export class Veiculo {
   constructor(cena, tipo, x, z, a = 0, cor = null) {
     const e = (this.e = TIPOS[tipo]); if (!e) throw new Error('veículo ' + tipo); this.id = ++serie; this.tipo = tipo; this.cena = cena; const m = modelo(e.n), pinta = e.pinta || (cor && CORES[tipo] ? { [CORES[tipo][0]]: cor } : null); this.cor = cor;
-    this.L = m.tam[2] * U; this.W = Math.min(m.tam[0] * U, e.asa ? 3.2 : 99); this.H = m.tam[1] * U; if (tipo === 'helicoptero') { this.L = 6; this.W = 2.4; } if (e.medida) [this.W, this.H, this.L] = e.medida; this.corpo = animado(e.n, pinta); cena.add(this.corpo.grupo); if (tipo === 'submarino') { this.vidro = cupula(); this.corpo.grupo.add(this.vidro); this.prop = this.corpo.osso('Propulsor'); } if (tipo === 'bombeiro') { this.placa = letreiro(); this.corpo.grupo.add(this.placa); }
+    this.L = m.tam[2] * U; this.W = Math.min(m.tam[0] * U, e.asa ? 3.2 : 99); this.H = m.tam[1] * U; if (e.medida) [this.W, this.H, this.L] = e.medida; this.corpo = animado(e.n, pinta); cena.add(this.corpo.grupo); if (tipo === 'submarino') { this.vidro = cupula(); this.corpo.grupo.add(this.vidro); this.prop = this.corpo.osso('Propulsor'); } if (tipo === 'bombeiro') { this.placa = letreiro(); this.corpo.grupo.add(this.placa); }
     this.x = x; this.z = z; this.a = a; this.y = this.solo(x, z, 99); this.vx = this.vz = this.vy = 0; this.v = 0; this.dir = 0; this.roda = 0; this.inc = this.rol = 0; this.ctl = { acel: 0, dir: 0, freio: false, sobe: 0, turbo: false }; this.dono = null; this.noAr = false; this.t = Math.random() * 9; this.parado = 0; this.batida = 0;
     // Rodas: ossos dos eixos. As da frente também viram.
     this.eixos = m.ossos.map((o, i) => ({ o, i })).filter(({ o }) => /^Eixo/.test(o.n)).map(({ i }) => { const b = this.corpo.ossos[i], p = new THREE.Vector3(); this.corpo.grupo.updateMatrixWorld(true); b.getWorldPosition(p); this.corpo.grupo.worldToLocal(p); return { b, q: b.quaternion.clone(), frente: p.z > this.L * 0.12, r: Math.max(0.2, p.y) }; });
-    this.helice = this.corpo.osso('Hélice'); this.rotor = this.corpo.osso('Rotor de cauda'); this.qh = this.helice?.quaternion.clone(); this.qr = this.rotor?.quaternion.clone(); this.giroH = 0;
+    this.helice = this.corpo.osso('Hélice'); this.rotor = this.corpo.osso('Rotor de cauda'); this.giroH = 0;
+    // As duas hélices do avião giram em sentidos contrários; girando depressa, um disco claro cobre o lugar das pás.
+    if (e.meio === 'ar') { this.motores = e.asa ? ['Motor E', 'Motor D'].map((n) => this.corpo.osso(n)) : []; this.discos = (e.asa ? this.motores : [this.helice]).map((b) => disco(this.corpo.grupo, b, e.asa ? 0.66 : 3.2, e.asa)); }
     if (e.bicho) { this.mx = new THREE.AnimationMixer(this.corpo.grupo); const k = clipesDe(e.n); this.ac = { Andar: this.mx.clipAction(k.Andar), Correr: this.mx.clipAction(k.Correr), Repouso: this.mx.clipAction(k.Repouso) }; for (const q of Object.values(this.ac)) q.play(); this.pesoB = { Andar: 0, Correr: 0, Repouso: 1 }; }
     // Círculos que cobrem o comprimento, para bater nas coisas.
     const r = Math.min(this.W * 0.5, 1.5), n = Math.max(1, Math.round(this.L / (r * 1.7))); this.rc = r * 0.95; this.pontos = Array.from({ length: n }, (_, i) => (n === 1 ? 0 : mistura(-this.L / 2 + r, this.L / 2 - r, i / (n - 1)))); this.pinta(0, 0);
@@ -88,7 +95,7 @@ export class Veiculo {
     const e = this.e, c = this.ctl, chao = Math.max(this.solo(this.x, this.z), nivelAgua(this.x, this.z)), alto = this.y - chao; this.noAr = alto > 0.15; let f = this.vf;
     if (e.asa) {
       const alvo = c.acel > 0 ? e.vmax * (c.turbo ? 1.25 : 1) : c.acel < 0 ? (this.noAr ? 17 : -3) : this.noAr ? Math.max(24, f * 0.985) : f * 0.6; f += limitar(alvo - f, -9 * dt, e.acel * dt); const sust = limitar((f - 13) / 9, 0, 1);
-      const quer = c.sobe > 0 ? 9.5 * sust : c.sobe < 0 ? -8 : 0; this.vy += ((this.noAr || (quer > 0 && sust > 0.6) ? quer - (1 - sust) * 7 : 0) - this.vy) * amortece(2.2, dt); this.a -= this.dir * e.giro * (this.noAr ? 1 : limitar(Math.abs(f) / 6, 0, 1)) * dt; this.dono && (this.giroH = 1);
+      const quer = c.sobe > 0 ? 9.5 * sust : c.sobe < 0 ? -8 : 0; this.vy += ((this.noAr || (quer > 0 && sust > 0.6) ? quer - (1 - sust) * 7 : 0) - this.vy) * amortece(2.2, dt); this.a -= this.dir * e.giro * (this.noAr ? 1 : limitar(Math.abs(f) / 6, 0, 1)) * dt; this.giroH += ((this.dono || this.noAr ? 1 : 0) - this.giroH) * amortece(1.6, dt);
     } else {
       this.giroH += ((this.dono || this.noAr ? 1 : 0) - this.giroH) * amortece(1.1, dt); const p = this.giroH > 0.75 ? 1 : 0, alvo = this.noAr ? c.acel * e.vmax * (c.turbo ? 1.3 : 1) : 0; f += (alvo - f) * amortece(1.1, dt); this.vy += ((c.sobe > 0 ? 7.5 * p : c.sobe < 0 ? -6.5 : this.dono ? 0 : -5) - this.vy) * amortece(2.6, dt); if (this.noAr) this.a -= this.dir * e.giro * dt;
     }
@@ -111,7 +118,12 @@ export class Veiculo {
     this.inc += (inc - this.inc) * amortece(9, dt || 1); this.rol += (rol - this.rol) * amortece(8, dt || 1); g.position.set(this.x, this.y + Math.abs(Math.sin(this.inc)) * l * 0.18, this.z); g.rotation.set(this.inc, this.a, this.rol, 'YXZ');
     for (const r of this.eixos) { r.b.quaternion.copy(r.q); r.b.quaternion.premultiply(Q.setFromAxisAngle(X, this.roda % 6.28318)); if (r.frente && !e.duas) r.b.quaternion.premultiply(Q2.setFromAxisAngle(Y, -this.dir * 0.42)); }
     if (this.placa) { this.placa.visible = nivel < 2; mexe(this, dt || 0); }
-    if (this.helice) { this.ph = (this.ph || 0) + this.giroH * 26 * (dt || 0); this.helice.quaternion.copy(this.qh).premultiply(Q.setFromAxisAngle(Y, this.ph % 6.28318)); if (this.rotor) this.rotor.quaternion.copy(this.qr).premultiply(Q.setFromAxisAngle(X, (this.ph * 1.3) % 6.28318)); }
+    if (this.discos) {
+      // Estacionado e sem ninguém, a física dorme: é aqui que as pás perdem força até parar.
+      if (!this.dono && !this.noAr) { this.giroH *= Math.exp(-0.9 * (dt || 0)); if (this.giroH < 0.01) this.giroH = 0; }
+      this.ph = ((this.ph || 0) + this.giroH * 22 * (dt || 0)) % 62.8318; if (this.helice) this.helice.quaternion.setFromAxisAngle(Y, this.ph); if (this.rotor) this.rotor.quaternion.setFromAxisAngle(X, this.ph * 1.3); this.motores.forEach((b, i) => b.quaternion.setFromAxisAngle(Z, i ? this.ph : -this.ph));
+      for (const d of this.discos) { d.visible = this.giroH > 0.35 && nivel < 2; d.material.opacity = limitar((this.giroH - 0.35) / 0.5, 0, 1) * 0.2; }
+    }
     if (this.mx) { const v = Math.abs(this.v), k = limitar((v - 4) / 3, 0, 1), al = v < 0.2 ? { Repouso: 1, Andar: 0, Correr: 0 } : { Repouso: 0, Andar: 1 - k, Correr: k }; for (const n in al) { this.pesoB[n] += (al[n] - this.pesoB[n]) * amortece(8, dt); this.ac[n].setEffectiveWeight(this.pesoB[n]); } this.ac.Andar.setEffectiveTimeScale(limitar(v / 2, 0.5, 2)); this.ac.Correr.setEffectiveTimeScale(limitar(v / 8, 0.7, 1.4)); this.mx.update(dt); }
   }
 }
