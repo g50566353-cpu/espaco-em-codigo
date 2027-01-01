@@ -1,0 +1,660 @@
+[
+{
+"t": "E se eu te",
+"a": 0.1,
+"b": 0.5,
+"ouro": false,
+"logo": false
+},
+{
+"t": "contar",
+"a": 0.54,
+"b": 0.86,
+"ouro": false,
+"logo": false
+},
+{
+"t": "que",
+"a": 0.9,
+"b": 0.98,
+"ouro": false,
+"logo": false
+},
+{
+"t": "tem",
+"a": 1.02,
+"b": 1.1,
+"ouro": false,
+"logo": false
+},
+{
+"t": "uma",
+"a": 1.12,
+"b": 1.24,
+"ouro": false,
+"logo": false
+},
+{
+"t": "cidade",
+"a": 1.3,
+"b": 1.62,
+"ouro": true,
+"logo": false
+},
+{
+"t": "escondida",
+"a": 1.64,
+"b": 2.36,
+"ouro": true,
+"logo": false
+},
+{
+"t": "no fundo",
+"a": 2.4,
+"b": 2.94,
+"ouro": false,
+"logo": false
+},
+{
+"t": "do mar",
+"a": 2.98,
+"b": 3.26,
+"ouro": false,
+"logo": false
+},
+{
+"t": "do nosso",
+"a": 3.3,
+"b": 3.6,
+"ouro": false,
+"logo": false
+},
+{
+"t": "jogo?",
+"a": 3.66,
+"b": 3.94,
+"ouro": false,
+"logo": false
+},
+{
+"t": "O Procurei",
+"a": 4.5,
+"b": 5.0,
+"ouro": false,
+"logo": true
+},
+{
+"t": "e Achei",
+"a": 5.02,
+"b": 5.32,
+"ouro": false,
+"logo": true
+},
+{
+"t": "Game",
+"a": 5.4,
+"b": 5.64,
+"ouro": false,
+"logo": true
+},
+{
+"t": "ganhou",
+"a": 5.72,
+"b": 5.92,
+"ouro": false,
+"logo": false
+},
+{
+"t": "uma",
+"a": 5.94,
+"b": 6.02,
+"ouro": false,
+"logo": false
+},
+{
+"t": "atualização",
+"a": 6.06,
+"b": 6.68,
+"ouro": true,
+"logo": true
+},
+{
+"t": "gigante!",
+"a": 6.8,
+"b": 7.5,
+"ouro": true,
+"logo": true
+},
+{
+"t": "Agora",
+"a": 8.039,
+"b": 8.36,
+"ouro": false,
+"logo": false
+},
+{
+"t": "você",
+"a": 8.42,
+"b": 8.62,
+"ouro": false,
+"logo": false
+},
+{
+"t": "mergulha",
+"a": 8.66,
+"b": 9.06,
+"ouro": true,
+"logo": false
+},
+{
+"t": "de verdade",
+"a": 9.14,
+"b": 9.92,
+"ouro": false,
+"logo": false
+},
+{
+"t": "nada",
+"a": 10.16,
+"b": 10.36,
+"ouro": false,
+"logo": false
+},
+{
+"t": "com",
+"a": 10.42,
+"b": 10.5,
+"ouro": false,
+"logo": false
+},
+{
+"t": "golfinhos",
+"a": 10.56,
+"b": 11.1,
+"ouro": true,
+"logo": false
+},
+{
+"t": "e encontra",
+"a": 11.44,
+"b": 11.88,
+"ouro": false,
+"logo": false
+},
+{
+"t": "até",
+"a": 11.92,
+"b": 12.14,
+"ouro": false,
+"logo": false
+},
+{
+"t": "um navio",
+"a": 12.18,
+"b": 12.62,
+"ouro": true,
+"logo": false
+},
+{
+"t": "naufragado",
+"a": 12.66,
+"b": 13.34,
+"ouro": true,
+"logo": false
+},
+{
+"t": "Dá até",
+"a": 13.78,
+"b": 14.08,
+"ouro": false,
+"logo": false
+},
+{
+"t": "pra",
+"a": 14.12,
+"b": 14.24,
+"ouro": false,
+"logo": false
+},
+{
+"t": "pilotar",
+"a": 14.26,
+"b": 14.62,
+"ouro": false,
+"logo": false
+},
+{
+"t": "um submarino!",
+"a": 14.66,
+"b": 15.4,
+"ouro": true,
+"logo": false
+},
+{
+"t": "Em terra",
+"a": 16.02,
+"b": 16.5,
+"ouro": false,
+"logo": false
+},
+{
+"t": "tem",
+"a": 16.8,
+"b": 16.9,
+"ouro": false,
+"logo": false
+},
+{
+"t": "quartel",
+"a": 16.94,
+"b": 17.24,
+"ouro": false,
+"logo": false
+},
+{
+"t": "de bombeiros",
+"a": 17.26,
+"b": 17.92,
+"ouro": true,
+"logo": false
+},
+{
+"t": "você",
+"a": 18.26,
+"b": 18.46,
+"ouro": false,
+"logo": false
+},
+{
+"t": "dirige",
+"a": 18.5,
+"b": 18.78,
+"ouro": false,
+"logo": false
+},
+{
+"t": "o caminhão",
+"a": 18.8,
+"b": 19.4,
+"ouro": true,
+"logo": false
+},
+{
+"t": "e apaga",
+"a": 19.44,
+"b": 19.86,
+"ouro": false,
+"logo": false
+},
+{
+"t": "o fogo",
+"a": 19.86,
+"b": 20.26,
+"ouro": true,
+"logo": false
+},
+{
+"t": "com",
+"a": 20.3,
+"b": 20.36,
+"ouro": false,
+"logo": false
+},
+{
+"t": "a mangueira",
+"a": 20.38,
+"b": 20.9,
+"ouro": true,
+"logo": false
+},
+{
+"t": "Tem",
+"a": 21.38,
+"b": 21.5,
+"ouro": false,
+"logo": false
+},
+{
+"t": "loja",
+"a": 21.54,
+"b": 21.78,
+"ouro": false,
+"logo": false
+},
+{
+"t": "pra",
+"a": 21.84,
+"b": 21.92,
+"ouro": false,
+"logo": false
+},
+{
+"t": "comprar",
+"a": 21.96,
+"b": 22.2,
+"ouro": false,
+"logo": false
+},
+{
+"t": "carro",
+"a": 22.32,
+"b": 22.62,
+"ouro": true,
+"logo": false
+},
+{
+"t": "e loja",
+"a": 22.88,
+"b": 23.34,
+"ouro": false,
+"logo": false
+},
+{
+"t": "pra",
+"a": 23.4,
+"b": 23.5,
+"ouro": false,
+"logo": false
+},
+{
+"t": "comprar",
+"a": 23.54,
+"b": 23.82,
+"ouro": false,
+"logo": false
+},
+{
+"t": "a sua",
+"a": 23.82,
+"b": 24.08,
+"ouro": false,
+"logo": false
+},
+{
+"t": "casa",
+"a": 24.12,
+"b": 24.42,
+"ouro": true,
+"logo": false
+},
+{
+"t": "A fazenda",
+"a": 24.96,
+"b": 25.4,
+"ouro": true,
+"logo": false
+},
+{
+"t": "cresceu",
+"a": 25.46,
+"b": 25.96,
+"ouro": false,
+"logo": false
+},
+{
+"t": "com",
+"a": 26.12,
+"b": 26.22,
+"ouro": false,
+"logo": false
+},
+{
+"t": "plantação",
+"a": 26.28,
+"b": 26.96,
+"ouro": true,
+"logo": false
+},
+{
+"t": "cavalos",
+"a": 27.1,
+"b": 27.68,
+"ouro": true,
+"logo": false
+},
+{
+"t": "e muito",
+"a": 27.78,
+"b": 28.3,
+"ouro": false,
+"logo": false
+},
+{
+"t": "mais",
+"a": 28.36,
+"b": 28.56,
+"ouro": false,
+"logo": false
+},
+{
+"t": "bichos",
+"a": 28.6,
+"b": 29.0,
+"ouro": true,
+"logo": false
+},
+{
+"t": "E a cidade",
+"a": 29.44,
+"b": 29.92,
+"ouro": true,
+"logo": false
+},
+{
+"t": "ficou",
+"a": 30.0,
+"b": 30.18,
+"ouro": false,
+"logo": false
+},
+{
+"t": "cheia",
+"a": 30.34,
+"b": 30.66,
+"ouro": true,
+"logo": false
+},
+{
+"t": "são",
+"a": 31.06,
+"b": 31.22,
+"ouro": false,
+"logo": false
+},
+{
+"t": "62",
+"a": 31.62,
+"b": 32.14,
+"ouro": true,
+"logo": false
+},
+{
+"t": "moradores",
+"a": 32.18,
+"b": 32.64,
+"ouro": true,
+"logo": false
+},
+{
+"t": "novos",
+"a": 32.72,
+"b": 33.08,
+"ouro": false,
+"logo": false
+},
+{
+"t": "que",
+"a": 33.36,
+"b": 33.46,
+"ouro": false,
+"logo": false
+},
+{
+"t": "passeiam",
+"a": 33.5,
+"b": 34.1,
+"ouro": false,
+"logo": false
+},
+{
+"t": "conversam",
+"a": 34.2,
+"b": 34.86,
+"ouro": true,
+"logo": false
+},
+{
+"t": "e até",
+"a": 34.98,
+"b": 35.28,
+"ouro": false,
+"logo": false
+},
+{
+"t": "levam",
+"a": 35.38,
+"b": 35.66,
+"ouro": true,
+"logo": false
+},
+{
+"t": "você",
+"a": 35.72,
+"b": 35.96,
+"ouro": false,
+"logo": false
+},
+{
+"t": "pelo",
+"a": 36.0,
+"b": 36.16,
+"ouro": false,
+"logo": false
+},
+{
+"t": "caminho",
+"a": 36.2,
+"b": 36.56,
+"ouro": false,
+"logo": false
+},
+{
+"t": "É de graça",
+"a": 37.06,
+"b": 37.66,
+"ouro": true,
+"logo": false
+},
+{
+"t": "e roda",
+"a": 37.9,
+"b": 38.22,
+"ouro": false,
+"logo": false
+},
+{
+"t": "no celular",
+"a": 38.26,
+"b": 38.86,
+"ouro": true,
+"logo": false
+},
+{
+"t": "no tablet",
+"a": 39.02,
+"b": 39.58,
+"ouro": true,
+"logo": false
+},
+{
+"t": "e no",
+"a": 39.72,
+"b": 39.86,
+"ouro": false,
+"logo": false
+},
+{
+"t": "computador",
+"a": 39.9,
+"b": 40.42,
+"ouro": true,
+"logo": false
+},
+{
+"t": "E aí",
+"a": 40.88,
+"b": 41.16,
+"ouro": false,
+"logo": false
+},
+{
+"t": "o que",
+"a": 41.44,
+"b": 41.6,
+"ouro": false,
+"logo": false
+},
+{
+"t": "você",
+"a": 41.64,
+"b": 41.84,
+"ouro": false,
+"logo": false
+},
+{
+"t": "vai",
+"a": 41.86,
+"b": 41.94,
+"ouro": false,
+"logo": false
+},
+{
+"t": "explorar",
+"a": 41.98,
+"b": 42.3,
+"ouro": true,
+"logo": false
+},
+{
+"t": "primeiro?",
+"a": 42.36,
+"b": 42.72,
+"ouro": true,
+"logo": false
+},
+{
+"t": "O link",
+"a": 43.14,
+"b": 43.4,
+"ouro": true,
+"logo": false
+},
+{
+"t": "do jogo",
+"a": 43.44,
+"b": 43.84,
+"ouro": false,
+"logo": false
+},
+{
+"t": "tá no",
+"a": 43.9,
+"b": 44.08,
+"ouro": false,
+"logo": false
+},
+{
+"t": "comentário",
+"a": 44.1,
+"b": 44.52,
+"ouro": true,
+"logo": false
+},
+{
+"t": "fixado!",
+"a": 44.6,
+"b": 45.12,
+"ouro": true,
+"logo": false
+}
+]

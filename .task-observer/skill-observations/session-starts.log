@@ -212,3 +212,5 @@
 2026-12-31 22:38 [espaco-em-codigo] session start 4-5: activation=ok (CLAUDE.md block v3.13.0) concurrency=ok
 2026-12-31 23:11 [vila-coral] session start: 1 storage=ok 2 scan=files 56 parsed 56 3 review=last never, marker absent 6 staged=none 7 log=56 entries; 4-5 appended by the session
 2026-12-31 23:11:26 [espaco-em-codigo] session start 4-5: activation=ok (CLAUDE.md block v3.13.0) concurrency=ok
+2027-01-01 00:29 [vila-coral] session start: 1 storage=ok 2 scan=files 58 parsed 58 3 review=last never, marker absent 6 staged=none 7 log=58 entries; 4-5 appended by the session
+2027-01-01 00:29:27 [espaco-em-codigo] session start 4-5: activation=ok (CLAUDE.md block v3.13.0; protocol run late, after the first tool calls of this context) concurrency=ok

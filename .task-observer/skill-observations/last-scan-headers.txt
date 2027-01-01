@@ -570,6 +570,7 @@ reference:
 commands_verified: none
 next_actor: review
 use_evidence:
+  - 2026-12-31 used — recurred on the open-world game sea update, patches, a commit and two full test runs came before the scan, although the summary listed the protocol first
   - 2026-12-31 used — recurred on the New Year video, two scene-writing calls and a test render came before the scan, although the summary listed the protocol first
   - 2026-12-31 used — recurred on the pen video, fixes, commits and one full final render came before the scan, although the summary listed the protocol first
   - 2026-12-30 used — recurred on the lock video, edits, two commits, a review and the final render start came before the scan, although the summary listed the protocol first
@@ -1219,6 +1220,49 @@ resolution:
 reference:
 commands_verified: "`grep -n -i 'position|spawn|inside|geometry|migrat' .claude/skills/save-systems/SKILL.md` returned lines 20, 52, 60 and the migration lines; none checks a restored position against the current level"
 next_actor:
+use_evidence:
+  - 2026-12-31 used — a search for saved spots with no way out found 10 inside new buildings, and the game now sends those saves to the start square
+escalated:
+---
+# 0057-place-in-lookalike-building-reported-missing.md
+id: 57
+title: "Two requested shops shipped inside look-alike buildings, so the user reported them as not added although every check passed"
+status: open
+type: open-source
+skill: [level-design]
+proposes_skill: []
+target_file: []
+siblings_checked: "none — no family registry (skill-observations/skill-families.md absent); game-ui-ux read (SKILL.md) and excluded, it covers screens and HUD, not places in the world; game-universe-studio excluded (assumed), it plans assets, not layout"
+area: "Check it, step 4 (playtest by proxy), and Gotchas, Guidance by wall"
+date: 2026-12-31
+session_context: "Adding a car shop and a house shop to an open-world browser game, then answering the user's report that they were missing"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "`grep -n -i 'landmark|sightline|facade|storefront' level-design/SKILL.md` returned lines 45 and 215 only, both about guiding the player's route, none about a place being recognisable for what it is"
+next_actor: review
+use_evidence:
+escalated:
+---
+# 0058-spawn-check-teleported-past-the-ring.md
+id: 58
+title: "A crew-presence check teleported the player next to the spot, skipped the spawn ring real players cross, and failed one run in three"
+status: open
+type: open-source
+skill: [game-ai]
+proposes_skill: []
+target_file: []
+siblings_checked: "none — no family registry (skill-observations/skill-families.md absent); ai-behavior-trees-utility-ai excluded (assumed), it covers decision runtimes, not spawning; level-design excluded (SKILL.md, Check it), it has no spawning rules"
+area: "Workflow step 6, Verify with runnable checks"
+date: 2026-12-31
+session_context: "Testing workers that appear at the farm, the pier and the fire station of an open-world browser game"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "`node testes/moradores.cjs` failed in about one run in three before the change and passed in three parallel runs and in the full suite after it"
+next_actor: review
 use_evidence:
 escalated:
 ---
