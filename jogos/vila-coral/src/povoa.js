@@ -16,11 +16,13 @@ export const canteiros = [], caminhos = [], moinhos = [], tabuletas = [];
 export const fios = [], letreiros = [];
 const E = { predio: 1.4 }, VERT = 0.25;
 
+/** Casa de praia: entre o piso e o último degrau há um vão de meio metro, onde a pessoa caía e não saía mais. Esta caixa o fecha por baixo. */
+const VAOS = { 35: [-2.9, 0, 8.5, 2.9, 2.8, 10.3] };
 /** Põe um modelo no mundo. a em radianos; e é a escala. solida: 'caixas' usa as peças do modelo, número vira um tronco redondo, null atravessa. */
 export function poe(modelo, n, x, z, a = 0, e = 1, { solida = 'caixas', y = alturaChao(x, z), pegada = false, baixo = false } = {}) {
   const m = modelo(n), s = { n, x, y, z, a, e }; estaticos.push(s); const k = U * e, S = Math.sin(a), C = Math.cos(a);
   if (typeof solida === 'number') solido({ x, z, r: solida, y0: y - 1, y1: y + (m.mn[1] + m.tam[1]) * k, n, baixo });
-  else if (solida) for (const c of m.col) {
+  else if (solida) for (const c of VAOS[n] ? [...m.col, VAOS[n]] : m.col) {
     const lx = (c[3] - c[0]) * k, ly = (c[4] - c[1]) * k, lz = (c[5] - c[2]) * k, y0 = y + c[1] * k, y1 = y + c[4] * k; if (y1 - y < 0.3 || (y0 - y > 2.4 && lx * lz < 5) || Math.max(lx, lz) < 0.09) continue;
     let X0 = 1e9, X1 = -1e9, Z0 = 1e9, Z1 = -1e9; for (const [px, pz] of [[c[0], c[2]], [c[3], c[2]], [c[0], c[5]], [c[3], c[5]]]) { const wx = x + (px * C + pz * S) * k, wz = z + (-px * S + pz * C) * k; X0 = Math.min(X0, wx); X1 = Math.max(X1, wx); Z0 = Math.min(Z0, wz); Z1 = Math.max(Z1, wz); }
     solido({ x0: X0, x1: X1, z0: Z0, z1: Z1, y0, y1, n });

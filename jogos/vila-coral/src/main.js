@@ -1,12 +1,13 @@
 // Vila Coral: monta a ilha, liga os módulos e toca o laço do jogo.
 import * as THREE from 'three';
 import { escolhe, APARELHO, recarrega } from 'jogo/aparelho.js';
-import { carrega, modelo, geometria, MAT, U } from 'jogo/modelos.js';
+import { carrega, modelo, geometria, MAT, U, SOMBRA } from 'jogo/modelos.js';
 import * as mapa from 'jogo/mapa.js';
 import { povoa, lugares, estrelas, expostos } from 'jogo/povoa.js';
 import { monta, some, Ceu, Parados } from 'jogo/cenario.js';
 import { Entrada, PARADO, giro, ligaRolagem } from 'jogo/entrada.js';
 import { Camera } from 'jogo/camera.js';
+import { Ritmo, cedoDemais } from 'jogo/ritmo.js';
 import { Jogador } from 'jogo/jogador.js';
 import { Frota, CORES } from 'jogo/frota.js';
 import { Transito, Gente, Bichos, Bicho, especies, nomeBicho } from 'jogo/vida.js';
@@ -28,11 +29,12 @@ const baixa = carrega((p) => barra(p * 0.9)); baixa.catch(() => {}); await escol
 const TOQUE = APARELHO !== 'computador', tela = $('#c'), salvo = (() => { try { return JSON.parse(localStorage.getItem(CHAVE)) || null; } catch { return null; } })();
 
 const renderer = new THREE.WebGLRenderer({ canvas: tela, antialias: true, powerPreference: 'high-performance' }); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
+if (TOQUE) { const faz = renderer.shadowMap.render; renderer.shadowMap.render = (...a) => { SOMBRA.on = true; try { faz.apply(renderer.shadowMap, a); } finally { SOMBRA.on = false; } }; }
 const cena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(60, 1, 0.25, 1700), m = { cena, cam, renderer, tempo: 0, fino: 1, toque: TOQUE, feitas: new Set(salvo?.feitas || []), pegas: new Set((salvo?.pegas || []).filter((i) => i >= 0 && i < 200)), bichosVistos: new Set(salvo?.bichos || []), conhece: new Set([1, ...(salvo?.conhece || [])]), comprados: new Set(salvo?.comprados || []), missao: null, devolve: [], dentro: null, energia: 0 };
 // O que a pessoa já comprou. Progresso antigo não tem estes campos; valor desconhecido é ignorado.
 const so = (l, vale) => new Set((Array.isArray(l) ? l : []).filter(vale)); m.moveis = so(salvo?.moveis, (n) => [99, 128, 129, 100, 106, 103, 117, 109, 133, 131, 104, 105, 139, 116].includes(n)); m.roupas = so(salvo?.roupas, (i) => ROUPAS.some((r) => r.id === i)); m.pets = so(salvo?.pets, (n) => PETS.some((q) => q.n === n)); m.tintas = so(salvo?.tintas, (c) => TINTAS.some((t) => t.cor === c)); m.turbo = !!salvo?.turbo; m.pintura = m.tintas.has(salvo?.pintura) ? salvo.pintura : null; m.petNum = m.pets.has(salvo?.pet) ? salvo.pet : 0; m.guia = Number.isInteger(salvo?.guia) ? limitar(salvo.guia, 0, 2) : 0;
 m.veste = {}; for (const p in PARTES) if (m.roupas.has(p + ':' + salvo?.veste?.[p])) m.veste[p] = salvo.veste[p]; GUARDA.troca = trocaRoupa(m.veste);
-povoa(modelo); const mundo = monta(cena), ceu = (m.ceu = new Ceu(cena, renderer, { sombra: TOQUE ? 1024 : 2048, raio: TOQUE ? 42 : 58 })); ceu.hora = Number.isFinite(salvo?.hora) ? salvo.hora : 9; const parados = (m.parados = new Parados(cena, mapa.estaticos)); barra(0.95);
+povoa(modelo); const mundo = monta(cena), ceu = (m.ceu = new Ceu(cena, renderer, { sombra: TOQUE ? 1024 : 2048, raio: TOQUE ? 42 : 58, nuvem: TOQUE ? 2 : 1 })); ceu.hora = Number.isFinite(salvo?.hora) ? salvo.hora : 9; const parados = (m.parados = new Parados(cena, mapa.estaticos)); barra(0.95);
 m.lojas = lojas(); m.casas = casas(); const P2 = placas(cena, m.lojas, m.casas); fachadas(cena, m.casas); m.expo = new Expo(cena, expostos); m.minhas = so(salvo?.casas, (i) => m.casas.some((c) => c.id === i)); for (const c of m.casas) P2.muda(c, m.minhas.has(c.id));
 
 m.som = new Som(); m.fx = new Efeitos(cena, TOQUE ? 170 : 300); m.frota = new Frota(cena); m.camera = new Camera(cam); m.eventos = { o: {}, on(n, f) { (this.o[n] ||= []).push(f); }, emite(n, x) { for (const f of this.o[n] || []) f(x); } };
@@ -130,10 +132,12 @@ function passo(dt, e) {
   m.energia = Math.max(0, m.energia - dt); if (ceu.hora + dt / 35 >= 24) m.novoDia(); ceu.hora = (ceu.hora + dt / 35) % 24; tSalva += dt; if (tSalva > 12) { tSalva = 0; if (J.carro ? J.carro.e.meio === 'terra' : !J.sub) m.salva(); }
 }
 const V3 = new THREE.Vector3(), Q3 = new THREE.Quaternion(), E3 = new THREE.Euler(), O3 = new THREE.Vector3(1, 1, 1), P3 = new THREE.Vector3();
+/** Corpo escondido não recalcula os ossos: são dezenas de bichos e veículos longe, cada um com vinte ou mais peças. */
+const acorda = (c) => { for (const o of c.children) o.matrixWorldAutoUpdate = o.visible; };
 function desenha(dt, ja = false) {
-  if (m.dentro) { const x = renderer.toneMappingExposure; renderer.toneMappingExposure = 0.95; renderer.shadowMap.needsUpdate = true; renderer.render(m.dentro.cena, cam); renderer.toneMappingExposure = x; return; }
+  if (m.dentro) { const x = renderer.toneMappingExposure; renderer.toneMappingExposure = 0.95; renderer.render(m.dentro.cena, cam); renderer.toneMappingExposure = x; return; }
   cam.updateMatrixWorld(); F1.setFromProjectionMatrix(M1.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); const J = m.jogador, foco = P3.set(J.x, J.y, J.z); if (estado === 'menu') foco.set(0, 2.4, 110); else foco.addScaledVector(V3.set(Math.sin(m.camera.a), 0, Math.cos(m.camera.a)), ceu.raio * 0.42); ceu.passo(dt, foco, estado === 'menu' ? foco : J); m.mar.ambiente(cam, ceu, m.neb, renderer); parados.foco = foco; parados.sombra = ceu.raio * 1.5; mundo.postes.passo(); mundo.moinhos.passo(m.tempo, cam, cena.fog.far); parados.passo(cam, dt, ja); m.expo.passo(cam.position, parados.q); some(cam, cena.fog.far); mundo.fios.passo(cam, renderer.domElement.height); const u = mundo.agua.u; u.t.value = m.tempo; u.sol.value.copy(ceu.dir); u.luz.value.copy(ceu.sol.color).multiplyScalar(ceu.sol.intensity / 3.1 * 0.62); u.amb.value.copy(ceu.hemi.color).multiplyScalar(ceu.hemi.intensity * 0.3); u.neb.value.copy(cena.fog.color); u.dn.value.set(cena.fog.near, cena.fog.far);
-  for (let k = 0; k < estrelas.length; k++) { const s = estrelas[k], on = !m.pegas.has(k); M1.compose(V3.set(s.x, s.y + Math.sin(m.tempo * 2 + k) * 0.12 - 0.45, s.z), Q3.setFromEuler(E3.set(0, m.tempo * 1.8 + k, 0)), O3.setScalar(on ? 0.85 : 0.0001)); astros.setMatrixAt(k, M1); } astros.instanceMatrix.needsUpdate = true; renderer.shadowMap.needsUpdate = true; renderer.render(cena, cam);
+  for (let k = 0; k < estrelas.length; k++) { const s = estrelas[k], on = !m.pegas.has(k); M1.compose(V3.set(s.x, s.y + Math.sin(m.tempo * 2 + k) * 0.12 - 0.45, s.z), Q3.setFromEuler(E3.set(0, m.tempo * 1.8 + k, 0)), O3.setScalar(on ? 0.85 : 0.0001)); astros.setMatrixAt(k, M1); } astros.instanceMatrix.needsUpdate = true; acorda(cena); renderer.render(cena, cam);
 }
 
 /* ---------- telas e estados ---------- */
@@ -148,14 +152,20 @@ let certeza = 0; $('#zerar').onclick = () => { if (Date.now() - certeza > 4000) 
 const vol = () => { const a = +$('#vSom').value, b = +$('#vMus').value; m.som.volume(a, b); try { localStorage.setItem('vila-coral-som', JSON.stringify([a, b])); } catch { /* sem armazenamento */ } }; try { const v = JSON.parse(localStorage.getItem('vila-coral-som')); if (Array.isArray(v)) { $('#vSom').value = v[0]; $('#vMus').value = v[1]; m.som.vol = +v[0]; m.som.volM = +v[1]; } } catch { /* sem armazenamento */ } $('#vSom').oninput = $('#vMus').oninput = vol;
 
 /* ---------- tamanho e desempenho ---------- */
-const NIVEIS = [{ px: 2, q: 1.15, s: 1 }, { px: 1.5, q: 1, s: 1 }, { px: 1.25, q: 0.85, s: 1 }, { px: 1, q: 0.7, s: 1 }, { px: 0.8, q: 0.55, s: 1 }, { px: 0.65, q: 0.45, s: 0 }]; let nivel = TOQUE ? 2 : 1, fixo = false, pronto = false;
-function ajusta() { const n = NIVEIS[nivel], W = innerWidth, A = innerHeight, vira = TOQUE && A > W, w = vira ? A : W, h = vira ? W : A, b = document.body; giro.ligado = vira; b.classList.toggle('girado', vira); b.style.setProperty('--lw', w + 'px'); b.style.setProperty('--lh', h + 'px'); renderer.setPixelRatio(n.px < 1 ? n.px : Math.min(devicePixelRatio || 1, n.px)); renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); parados.q = n.q; m.gente.folga = nivel >= 4 ? 0.6 : 1; m.fino = parados.fino = TOQUE ? (nivel > 2 ? 0.3 : 0.45) : nivel > 2 ? 0.5 : 1; ceu.sol.castShadow = !!n.s; m.neb.near = cena.fog.near = 220 * n.q; m.neb.far = cena.fog.far = 700 + 260 * n.q; m.tela?.grande(); if (pronto) desenha(0.001, true); }
-addEventListener('resize', ajusta); addEventListener('orientationchange', () => setTimeout(ajusta, 250)); ajusta();
-let soma = 0, n = 0, folga = 0, aquece = 2; function mede(dt) { if (fixo || estado !== 'jogo') return; if (aquece > 0) { aquece -= dt; return; } soma += dt; n++; if (soma < 1.5) return; const med = soma / n; soma = n = 0; if (med > 0.0235 && nivel < NIVEIS.length - 1) { nivel++; aquece = 1; folga = 0; ajusta(); } else if (med < 0.0172 && nivel > (TOQUE ? 1 : 0)) { if (++folga > 8) { nivel--; folga = -20; aquece = 1; ajusta(); } } }
+// px: pontos por ponto da tela. mp: limite em milhões de pontos, para a tela grande do tablet não pesar mais que a do celular. q: distância em que as coisas aparecem. s: sombra.
+const NIVEIS = [{ px: 2, mp: 3, q: 1.15, s: 1 }, { px: 1.5, mp: 2.2, q: 1, s: 1 }, { px: 1.25, mp: 1.6, q: 0.85, s: 1 }, { px: 1, mp: 1.1, q: 0.7, s: 1 }, { px: 0.8, mp: 0.75, q: 0.55, s: 1 }, { px: 0.65, mp: 0.5, q: 0.45, s: 0 }], CHAVE_N = 'vila-coral-nivel-' + APARELHO;
+let fixo = false, pronto = false, nivel = TOQUE ? 2 : 1; const PISO = TOQUE ? 1 : 0;
+// Começa na qualidade que este aparelho aguentou da última vez.
+try { const v = parseInt(localStorage.getItem(CHAVE_N), 10); if (TOQUE && v >= PISO && v < NIVEIS.length) nivel = v; } catch { /* sem armazenamento */ }
+const ritmo = new Ritmo({ nivel, min: PISO, max: NIVEIS.length - 1 });
+let tamanho = ''; function ajusta() { const n = NIVEIS[nivel], W = innerWidth, A = innerHeight, vira = TOQUE && A > W, w = vira ? A : W, h = vira ? W : A, b = document.body; giro.ligado = vira; b.classList.toggle('girado', vira); b.style.setProperty('--lw', w + 'px'); b.style.setProperty('--lh', h + 'px'); const px = Math.min(n.px < 1 ? n.px : Math.min(devicePixelRatio || 1, n.px), TOQUE ? Math.sqrt((n.mp * 1e6) / Math.max(1, w * h)) : 9), igual = [w, h, px, nivel, vira].join(); if (igual === tamanho) return; tamanho = igual; renderer.setPixelRatio(px); renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); parados.q = n.q; m.gente.folga = nivel >= 4 ? 0.6 : 1; m.fino = parados.fino = TOQUE ? (nivel > 2 ? 0.3 : 0.45) : nivel > 2 ? 0.5 : 1; ceu.sol.castShadow = !!n.s; m.neb.near = cena.fog.near = 220 * n.q; m.neb.far = cena.fog.far = 700 + 260 * n.q; m.tela?.grande(); if (pronto) desenha(0.001, true); }
+// A barra do navegador que some e volta avisa dezenas de vezes: um ajuste por quadro basta, e só se o tamanho mudou mesmo.
+let pedido = 0; addEventListener('resize', () => { pedido ||= requestAnimationFrame(() => { pedido = 0; ajusta(); }); }); addEventListener('orientationchange', () => setTimeout(ajusta, 250)); ajusta();
+function mede(dt) { if (fixo || estado !== 'jogo') return; const n = ritmo.passo(dt); if (n !== null) { nivel = n; ajusta(); } else if (TOQUE && ritmo.firme === 4) { ritmo.firme++; try { localStorage.setItem(CHAVE_N, nivel); } catch { /* sem armazenamento */ } } }
 tela.addEventListener('webglcontextlost', (e) => { e.preventDefault(); m.salva(); $('#carrega').hidden = false; $('#carrega b').textContent = 'Recarregando o jogo…'; setTimeout(recarrega, 3000); }); tela.addEventListener('webglcontextrestored', () => recarrega()); addEventListener('pagehide', () => { m.salva(); m.som.dormir(true); }); addEventListener('pageshow', () => m.som.dormir(document.hidden)); document.addEventListener('visibilitychange', () => m.som.dormir(document.hidden));
 
 let antes = 0, girando = 0; function quadro(t) {
-  requestAnimationFrame(quadro); if (m.congelado) return; const dt = limitar((t - antes) / 1000, 0.001, 0.05); antes = t; mede(dt);
+  requestAnimationFrame(quadro); if (m.congelado || (TOQUE && cedoDemais(t - antes) && t > antes)) return; const cru = (t - antes) / 1000, dt = limitar(cru, 0.001, 0.05); antes = t; mede(cru);
   if (estado === 'jogo') { const c = m.jogador.carro; const sobe = c && (c.e.meio === 'ar' || c.e.meio === 'sub'); ent.modo = c ? (sobe ? 'ar' : 'chao') : 'pe'; document.body.dataset.modo = c ? (sobe ? 'ar' : c.e.meio) : 'pe'; document.body.toggleAttribute('data-nada', !c && !m.dentro && (m.jogador.sub || (m.jogador.p.modo === 'nada' && mapa.fundura(m.jogador.x, m.jogador.z) > 2.2 && !mapa.noLago(m.jogador.x, m.jogador.z)))); document.body.toggleAttribute('data-fundo', !c && !!m.jogador.sub); document.body.toggleAttribute('data-mangueira', c?.tipo === 'bombeiro'); const e = ent.le(); passo(dt, e); filma(e, dt); m.tela.passo(dt); if (!m.dentro) m.som.passo(m, dt, e); else if (m.som.ok) m.som.musica(m); desenha(dt); }
   else if (estado === 'menu') { girando += dt * 0.05; m.tempo += dt; const a = girando + 0.4; cam.position.set(Math.sin(a) * 120, 46 + Math.sin(girando * 2) * 6, 114 + Math.cos(a) * 120); cam.lookAt(0, 8, 90); if (cam.fov !== 50) { cam.fov = 50; cam.updateProjectionMatrix(); } m.transito.passo(dt); m.frota.t = m.tempo; m.frota.passo(dt, { x: 0, z: 114 }, cam.position, 1); m.gente.passo(dt); m.fixos.passo(dt); desenha(dt); m.som.ok && m.som.musica(m); }
   else { m.som.ok && m.som.musica(m); }

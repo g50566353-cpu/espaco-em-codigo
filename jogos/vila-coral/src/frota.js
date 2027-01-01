@@ -133,7 +133,8 @@ export class Frota {
   }
   /** t é o relógio do mar: sem ele, cada barco balança numa onda que não é a que está desenhada. */
   passo(dt, foco, cam, q = 1, f = 1) {
-    for (const c of this.lista) { if (c.e.meio === 'agua' || c.e.meio === 'sub') c.t = this.t; const d = dist(c.x - foco.x, c.z - foco.z), perto = d < 170 * q; c.corpo.grupo.visible = perto || (c.e.meio !== 'terra' && d < 420 * q); if (!c.trilho && (c.dono || Math.abs(c.vx) + Math.abs(c.vz) + Math.abs(c.vy) > 0.02 || c.noAr || ((c.e.meio === 'agua' || c.e.meio === 'sub') && perto))) c.fisica(dt); if (c.corpo.grupo.visible) { const dc = Math.hypot(c.x - cam.x, c.y - cam.y, c.z - cam.z), k = c.corpo.nivel; c.pinta(dt, k === 0 ? (dc > 27 * q * f ? 1 : 0) : k === 1 ? (dc < 23 * q * f ? 0 : dc > 75 * q ? 2 : 1) : dc < 66 * q ? 1 : 2); if (c.e.meio === 'agua' || (c.e.meio === 'sub' && c.y > TONA - 0.3)) this.espuma.barco(c, dt); } } this.espuma.passo(dt);
+    const g = 0.55 + 0.45 * f;
+    for (const c of this.lista) { if (c.e.meio === 'agua' || c.e.meio === 'sub') c.t = this.t; const d = dist(c.x - foco.x, c.z - foco.z), perto = d < 170 * q; c.corpo.grupo.visible = perto || (c.e.meio !== 'terra' && d < 420 * q); if (!c.trilho && (c.dono || Math.abs(c.vx) + Math.abs(c.vz) + Math.abs(c.vy) > 0.02 || c.noAr || ((c.e.meio === 'agua' || c.e.meio === 'sub') && perto))) c.fisica(dt); if (c.corpo.grupo.visible) { const dc = Math.hypot(c.x - cam.x, c.y - cam.y, c.z - cam.z), k = c.corpo.nivel; c.pinta(dt, k === 0 ? (dc > 27 * q * f ? 1 : 0) : k === 1 ? (dc < 23 * q * f ? 0 : dc > 75 * q * g ? 2 : 1) : dc < 66 * q * g ? 1 : 2); if (c.e.meio === 'agua' || (c.e.meio === 'sub' && c.y > TONA - 0.3)) this.espuma.barco(c, dt); } } this.espuma.passo(dt);
     this.choques(foco);
   }
 }

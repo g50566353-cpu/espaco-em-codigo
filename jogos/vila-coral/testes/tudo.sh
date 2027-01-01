@@ -1,6 +1,6 @@
 #!/bin/bash
 # Roda todas as conferências no arquivo único, quatro de cada vez. Uso: bash testes/tudo.sh
-cd "$(dirname "$0")/.." && node ferramentas/montar.mjs && node testes/arquivo.cjs && node testes/mundo.mjs | tail -1
+cd "$(dirname "$0")/.." && node ferramentas/montar.mjs && node testes/arquivo.cjs && node testes/mundo.mjs | tail -1 && node testes/ritmo-auto.mjs | tail -1
 export URL_JOGO="file://$PWD/PROCUREI-E-ACHEI-GAME.html"; O=$(mktemp -d); export PASTA=${PASTA:-$O}; r() { n=$1; shift; timeout 200 "$@" > "$O/$n.txt" 2>&1 && echo "certo  $n" || { echo "FALHOU $n"; tail -c 900 "$O/$n.txt"; }; }
 (r saida node testes/saida.cjs; r emprestimo node testes/emprestimo.cjs; r comercio node testes/comercio.cjs; r pisca-dentro node testes/pisca-dentro.cjs; r teclado node testes/jogar.cjs pc; r toque node testes/jogar.cjs toque; r girado node testes/jogar.cjs girado; r tablet node testes/telas.cjs tablet; r pisca2 node testes/pisca.cjs 2 4; r detalhes node testes/detalhes.cjs; r barcos node testes/barcos.cjs; r mergulho node testes/mergulho.cjs; r salvo node testes/salvo.cjs; r povo node testes/povo.cjs) &
 (r transito node testes/convivio.cjs transito; r gente node testes/convivio.cjs gente; r telas-pc node testes/telas.cjs pc; r pisca0 node testes/pisca.cjs 0 4; r lojas-novas node testes/lojas-novas.cjs; r moradores node testes/moradores.cjs) &

@@ -74,9 +74,10 @@ const onda = (a) => 1 + 0.035 * Math.sin(a * 3 + 1) + 0.022 * Math.sin(a * 5 + 2
 const TERRAS = [[-560, -90, 232, 272], [-430, -430, 262, 222], [-60, -670, 340, 302], [300, -410, 262, 282], [0, -390, 330, 170], [-292, -270, 190, 170]];   // deserto e bambuzal, selva, serra e gelo, savana, pinheiros
 /** Metros para dentro da costa; negativo é mar. */
 export function dentro(x, z) {
-  const p = (cx, cz, rx, rz) => { const r = Math.hypot((x - cx) / rx, (z - cz) / rz); return (onda(Math.atan2((z - cz) / rz, (x - cx) / rx)) - r) * Math.min(rx, rz); };
+  // `piso`: abaixo disto a terra não muda a resposta. A onda da costa nunca passa de 1,07, então dá para saber antes de calcular seno e arco; esta conta roda mais de um milhão de vezes na abertura.
+  const p = (cx, cz, rx, rz, piso = -1e9) => { const u = (x - cx) / rx, w = (z - cz) / rz, r = Math.sqrt(u * u + w * w), k = Math.min(rx, rz); if ((1.07 - r) * k < piso) return -1e9; return (onda(Math.atan2(w, u)) - r) * k; };
   // As terras novas se emendam à ilha antiga com uma união macia, sem quina na praia; a ilha do aeroporto continua separada.
-  let m = p(0, 0, 404, 356); if (z < 240 && x < 640) for (const [cx, cz, rx, rz] of TERRAS) { const v = p(cx, cz, rx, rz), h = Math.max(60 - Math.abs(m - v), 0) / 60; m = Math.max(m, v) + h * h * 15; } if (z > 400) for (const q of ILHAS) m = Math.max(m, p(q.x, q.z, q.rx, q.rz)); return Math.max(m, p(550, 30, 112, 140));
+  let m = p(0, 0, 404, 356); if (z < 240 && x < 640) for (const [cx, cz, rx, rz] of TERRAS) { const v = p(cx, cz, rx, rz, m - 60); if (v < -1e8) continue; const h = Math.max(60 - Math.abs(m - v), 0) / 60; m = Math.max(m, v) + h * h * 15; } if (z > 400) for (const q of ILHAS) m = Math.max(m, p(q.x, q.z, q.rx, q.rz, m)); return Math.max(m, p(550, 30, 112, 140, m));
 }
 const MORROS = [[-30, -206, 128, 30], [-108, -146, 50, 17], [96, -190, 78, 9], [-226, -196, 60, 7], [-346, 100, 36, 4], [-262, -800, 96, 27], [118, -806, 74, 15], [-560, -488, 62, 11], [-352, -350, 46, 8], [482, -470, 56, 9], [262, -330, 50, 5], [66, -500, 62, 9], [-134, -468, 64, 11], [-648, 96, 44, 9], [-560, -120, 60, 7]];
 /** Fundo do mar: rampa até 11 m, depois desce devagar até uns 24 m, com dunas, recifes e vales. */

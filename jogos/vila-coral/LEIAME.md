@@ -109,4 +109,12 @@ node jogos/vila-coral/ferramentas/montar-site.cjs <cópia do gh-pages>/vila-cora
 ## Limites
 
 - Os testes usam um navegador sem placa de vídeo. A fluidez em celulares reais ainda não foi medida; o jogo diminui a qualidade sozinho quando os quadros atrasam.
+
+## Celular e tablet
+
+- A qualidade automática (`src/ritmo.js`) mede o tempo entre quadros, ignora engasgos soltos e lembra o nível que o aparelho aguentou. Se baixar a qualidade não adianta (modo de pouca energia, 30 quadros por segundo), ela volta ao que era.
+- Tela de 120 ou 144 por segundo desenha um quadro sim, outro não, para esquentar menos.
+- Tela grande tem um limite de pontos desenhados, para o tablet não pesar mais que o celular.
+- A sombra usa o modelo de longe. Corpo escondido não recalcula os ossos. O fundo do mar a mais de 250 m não é desenhado, porque a água ali é opaca. O céu é pintado por último, só onde nada o cobre.
+- `node testes/ritmo.cjs celular 2` e `node testes/ritmo.cjs tablet 2` medem o custo por quadro sempre com a mesma gente na rua. Rode um de cada vez e compare versões na mesma máquina. `node testes/ritmo-auto.mjs` confere a qualidade automática com tempos inventados.
 - Three.js (MIT, `lib/THREE_LICENSE`) e fflate (MIT) estão em `lib/`.

@@ -8,10 +8,15 @@ export const U = 0.27;
 let M = new Map(), bin = null;
 const TIPOS = { pos: Uint16Array, nor: Int8Array, mat: Uint8Array, idx: Uint16Array, jo: Uint8Array, pe: Uint8Array };
 
+/** Texto em base64 para bytes, um pedaço por vez: de uma vez só, o celular guardaria milhões de letrinhas na memória e demoraria vinte vezes mais. */
+function desfaz64(t) {
+  const P = 1 << 20, n = t.length, o = new Uint8Array((n / 4) * 3 - (t.endsWith('==') ? 2 : t.endsWith('=') ? 1 : 0)); let k = 0;
+  for (let i = 0; i < n; i += P) { const s = atob(t.slice(i, i + P)); for (let j = 0; j < s.length; j++) o[k++] = s.charCodeAt(j); } return o;
+}
 /** Busca o pacote. No arquivo único ele já vem dentro da página. progresso recebe de 0 a 1. */
 export async function carrega(progresso = () => {}) {
   const dentro = document.getElementById('pacote'); let z;
-  if (dentro) { z = Uint8Array.from(atob(dentro.textContent.trim()), (c) => c.charCodeAt(0)); dentro.remove(); progresso(1); }
+  if (dentro) { z = desfaz64(dentro.textContent.trim()); dentro.remove(); progresso(1); }
   else {
     const r = await fetch('dados/modelos.bin'); if (!r.ok) throw new Error('modelos: ' + r.status);
     const total = +r.headers.get('content-length') || 8e6, partes = []; let n = 0; const l = r.body.getReader();
@@ -101,6 +106,10 @@ export function geometria(n, nivel = 0, troca = null) {
 }
 const ACESO = new Set();
 
+/** Na passada da sombra, no celular e no tablet, vale o modelo de longe: a sombra tem pontos de 8 cm e não mostra a diferença. */
+export const SOMBRA = { on: false };
+export function sombraLeve(malha, n) { let g = malha.geometry, l = null; Object.defineProperty(malha, 'geometry', { get: () => (SOMBRA.on ? (l ||= geometria(n, 2)) : g), set: (v) => { g = v; }, configurable: true }); return malha; }
+
 const clipes = new Map();
 export function clipesDe(n) {
   let c = clipes.get(n); if (c) return c; const m = M.get(n); c = {};
@@ -116,7 +125,7 @@ export function animado(n, troca = null) {
   m.ossos.forEach((o, i) => (o.p < 0 ? raiz : ossos[o.p]).add(ossos[i]));
   if (m.extra) raiz.updateMatrixWorld(true);
   const inv = m.ossos.map((o, i) => (m.extra ? ossos[i].matrixWorld.clone().invert() : o.ib ? new THREE.Matrix4().fromArray(o.ib) : new THREE.Matrix4())), malha = new THREE.SkinnedMesh(geometria(n, 0, troca), MAT); malha.bindMode = 'attached';
-  raiz.add(malha); malha.bind(new THREE.Skeleton(ossos, inv), new THREE.Matrix4()); malha.castShadow = true; malha.receiveShadow = true;
+  raiz.add(malha); malha.bind(new THREE.Skeleton(ossos, inv), new THREE.Matrix4()); malha.castShadow = true; malha.receiveShadow = true; sombraLeve(malha, n);
   // A esfera de corte é fixa e folgada: braço esticado ou asa aberta não faz o corpo sumir na beira da tela.
   const e = new THREE.Box3(new THREE.Vector3(...m.mn), new THREE.Vector3(m.mn[0] + m.tam[0], m.mn[1] + m.tam[1], m.mn[2] + m.tam[2])).getBoundingSphere(new THREE.Sphere()); if (m.extra) { e.center.multiplyScalar(U); e.radius *= U; } e.radius *= 1.25; malha.boundingSphere = e;
   return { n, grupo, raiz, malha, ossos, nivel: 0, osso: (nome) => ossos[m.ossos.findIndex((o) => o.n === nome)], poeNivel(k) { if (k !== this.nivel) { this.nivel = k; malha.geometry = geometria(n, k, troca); } } };

@@ -1,6 +1,6 @@
 // Tudo o que fica parado na tela: terreno, ruas, quadras, píer, ponte, mar, lago, céu e as cópias dos modelos com detalhe por distância.
 import * as THREE from 'three';
-import { caustica, geometria, modelo, MAT, U, noite, prepara } from 'jogo/modelos.js';
+import { caustica, geometria, modelo, MAT, U, noite, prepara, sombraLeve } from 'jogo/modelos.js';
 import { suave, limitar, mistura, semente } from 'jogo/base.js';
 import * as mapa from 'jogo/mapa.js';
 import { postes, hortas, fios, letreiros, canteiros, caminhos, moinhos } from 'jogo/povoa.js';
@@ -40,12 +40,13 @@ function chao(cena) {
   const mat = LAMB(), P = 24; mat.onBeforeCompile = caustica; mat.customProgramCacheKey = () => 'chao-do-mar'; for (let bj = 0; bj < NZ - 1; bj += P) for (let bi = 0; bi < NX - 1; bi += P) {
     const w = Math.min(P, NX - 1 - bi) + 1, t = Math.min(P, NZ - 1 - bj) + 1, pos = new Float32Array(w * t * 3), nn = new Float32Array(w * t * 3), cc = new Float32Array(w * t * 3), idx = [];
     for (let j = 0; j < t; j++) for (let i = 0; i < w; i++) { const k = j * w + i, K = (bj + j) * NX + bi + i; pos.set([LIM.x0 + (bi + i) * PASSO, ALT[K], LIM.z0 + (bj + j) * PASSO], k * 3); nn.set(nor.subarray(K * 3, K * 3 + 3), k * 3); cc.set(cor.subarray(K * 3, K * 3 + 3), k * 3); if (i + 1 < w && j + 1 < t) idx.push(k, k + w, k + 1, k + 1, k + w, k + w + 1); }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nn, 3)); g.setAttribute('color', new THREE.BufferAttribute(cc, 3)); g.setIndex(idx); g.computeBoundingSphere(); const m = new THREE.Mesh(g, mat); m.receiveShadow = true; cena.add(m); longe.push(m);
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nn, 3)); g.setAttribute('color', new THREE.BufferAttribute(cc, 3)); g.setIndex(idx); g.computeBoundingSphere(); let alto = -99; for (let k = 1; k < pos.length; k += 3) alto = Math.max(alto, pos[k]); const m = new THREE.Mesh(g, mat); m.receiveShadow = true; m.submerso = alto < -0.3; m.renderOrder = 2; cena.add(m); m.matrixAutoUpdate = false; longe.push(m);
   }
 }
 /** Pedaços do cenário que deixam de ser desenhados depois da neblina. */
 export const longe = [];
-export function some(cam, far) { const p = cam.position; for (const m of longe) { const e = m.geometry.boundingSphere; m.visible = Math.hypot(e.center.x - p.x, e.center.z - p.z) - e.radius < far; } }
+/** A mais de 250 m a água é opaca: o fundo do mar que está debaixo dela não aparece e não precisa ser desenhado, a não ser por quem está mergulhado. */
+export function some(cam, far) { const p = cam.position, mar = p.y > 0.5 ? Math.min(far, 252) : far; for (const m of longe) { const e = m.geometry.boundingSphere; m.visible = Math.hypot(e.center.x - p.x, e.center.z - p.z) - e.radius < (m.submerso ? mar : far); } }
 
 /** Textura desenhada na hora: a pista já nasce com as faixas, sem uma segunda superfície por cima do asfalto. */
 function textura(w, h, desenha, repete = true) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); desenha(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; if (repete) t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; }
@@ -64,7 +65,7 @@ function ruas(cena) {
     // De pé é a guia; o que está deitado sempre olha para cima.
     if (m === 'guia' || ny > 0) M.quad(q[0], q[1], q[2], q[3], cor, uv); else M.quad(q[0], q[3], q[2], q[1], cor, uv && [uv[0], uv[1], uv[6], uv[7], uv[4], uv[5], uv[2], uv[3]]);
   }
-  const poe = (M, op) => { const mat = new THREE.MeshLambertMaterial(op); for (const q of M.ladrilhos()) { const m = new THREE.Mesh(q.geo(), mat); m.receiveShadow = true; cena.add(m); longe.push(m); } }; poe(P, { map: pista }); poe(F, { map: faixa }); poe(L, { vertexColors: true }); poe(O, { color: ASF }); poe(K, { vertexColors: true, side: THREE.DoubleSide });
+  const poe = (M, op) => { const mat = new THREE.MeshLambertMaterial(op); for (const q of M.ladrilhos()) { const m = new THREE.Mesh(q.geo(), mat); m.receiveShadow = true; cena.add(m); m.matrixAutoUpdate = false; longe.push(m); } }; poe(P, { map: pista }); poe(F, { map: faixa }); poe(L, { vertexColors: true }); poe(O, { color: ASF }); poe(K, { vertexColors: true, side: THREE.DoubleSide });
 
   // Quadras: esquinas, baias, calçada em volta e gramado no meio, em peças vizinhas que não se cobrem.
   const B = new Malha(), Q = new Malha(), y = S + GUIA, f = S - 0.2; for (let j = 0; j + 1 < ZS.length; j++) for (let i = 0; i + 1 < XS.length; i++) { const x0 = XS[i] + MEIA, x1 = XS[i + 1] - MEIA, z0 = ZS[j] + MEIA, z1 = ZS[j + 1] - MEIA, c = 0, pr = i === 2 && j === 1, g = pr ? C(0xf0d9ad) : (i + j) % 2 ? C(0x9ad46a) : C(0x8ecb60);
@@ -120,18 +121,18 @@ export class Agua {
 
 /** Céu, sol, lua, estrelas, nuvens do pacote e as luzes. hora vai de 0 a 24. */
 export class Ceu {
-  constructor(cena, renderer, { sombra = 2048, raio = 60 } = {}) {
+  constructor(cena, renderer, { sombra = 2048, raio = 60, nuvem = 1 } = {}) {
     this.cena = cena; this.r = renderer; this.raio = raio; this.hora = 9; this.u = { cima: { value: C(0x3d9be9) }, baixo: { value: C(0xbfe6f7) }, sol: { value: new THREE.Vector3(0, 1, 0) }, brilho: { value: C(0xffe9b0) }, noite };
-    this.domo = new THREE.Mesh(new THREE.SphereGeometry(1500, 32, 18), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: false, uniforms: this.u, vertexShader: 'varying vec3 D; void main(){ D = position; gl_Position = projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.0); }',
+    this.domo = new THREE.Mesh(new THREE.SphereGeometry(1500, 32, 18), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: this.u, vertexShader: 'varying vec3 D; void main(){ D = position; gl_Position = (projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.0)).xyww; }',
       fragmentShader: `varying vec3 D; uniform vec3 cima, baixo, sol, brilho; uniform float noite; float h(vec3 p){ return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5); }
       void main(){ vec3 d = normalize(D); float a = max(d.y,0.0); vec3 c = mix(baixo, cima, 1.0-exp(-a*3.4)); float s = max(dot(d,sol),0.0); c += brilho*(pow(s,10.0)*0.22+pow(s,90.0)*0.35)*(1.0-noite); c = mix(c, vec3(3.2,2.9,2.1), smoothstep(0.9985,0.9990,s)*(1.0-noite)); float l = max(dot(d,-sol),0.0); c = mix(c, vec3(1.35,1.4,1.6), smoothstep(0.9988,0.9992,l)*noite); c += vec3(0.35,0.42,0.65)*pow(l,60.0)*0.3*noite;
         vec3 q = floor(d*150.0); float e = h(q); vec3 f = fract(d*150.0)-0.5; if (e>0.991 && d.y>0.02) c += vec3(1.0,0.97,0.9)*smoothstep(0.42,0.0,length(f))*noite*(e-0.985)*90.0; gl_FragColor = vec4(c,1.0);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
-      }` })); this.domo.frustumCulled = false; this.domo.renderOrder = -10; cena.add(this.domo);
+      }` })); this.domo.frustumCulled = false; this.domo.renderOrder = 9; /* O céu vem por último, no fundo da cena: só é pintado onde nada o cobre. */ cena.add(this.domo);
     this.hemi = new THREE.HemisphereLight(0xdff2ff, 0xa89a78, 1.4); cena.add(this.hemi); this.sol = new THREE.DirectionalLight(0xfff0d2, 3); this.sol.castShadow = sombra > 0; cena.add(this.sol, this.sol.target); const s = this.sol.shadow; s.mapSize.set(sombra || 16, sombra || 16); Object.assign(s.camera, { left: -raio, right: raio, top: raio, bottom: -raio, near: 10, far: 420 }); s.bias = -0.0004; s.normalBias = 0.06;
     cena.fog = new THREE.Fog(0xbfe6f7, 220, 900);
-    const mn = prepara(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0, fog: false }), function nuvem(sh) { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vec3(0.32)*(1.0-noite*0.9);'); }), r = semente(9); this.nuvens = new THREE.InstancedMesh(geometria(76, 1), mn, 26); this.nuvens.frustumCulled = false; this.ln = Array.from({ length: 26 }, () => ({ x: r.entre(-1300, 1100), z: r.entre(-1300, 700), y: r.entre(110, 190), e: r.entre(8, 18), a: r() * 6, v: r.entre(1.2, 2.6) })); cena.add(this.nuvens);
+    const mn = prepara(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0, fog: false }), function nuvem(sh) { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vec3(0.32)*(1.0-noite*0.9);'); }), r = semente(9); this.nuvens = new THREE.InstancedMesh(geometria(76, nuvem), mn, 26); this.nuvens.frustumCulled = false; this.ln = Array.from({ length: 26 }, () => ({ x: r.entre(-1300, 1100), z: r.entre(-1300, 700), y: r.entre(110, 190), e: r.entre(8, 18), a: r() * 6, v: r.entre(1.2, 2.6) })); cena.add(this.nuvens);
     this.halo = null;
   }
   passo(dt, foco, perto = foco) {
@@ -153,7 +154,7 @@ const PERTO = { predio: [42, 120, 900], natureza: [20, 55, 330], rua: [22, 55, 2
 export class Parados {
   constructor(cena, lista, qualidade = 1) {
     this.q = qualidade; this.longe = 1e9; this.sombra = 80; this.fino = 1; this.tipos = []; const por = new Map(); for (const s of lista) (por.get(s.n) || por.set(s.n, []).get(s.n)).push(s); const M = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
-    for (const [n, l] of por) { const m = modelo(n), d = n >= 340 && n < 351 || n === 366 ? [13, 36, 200] : PERTO[m.cls], t = { n, max: CURTO[n] || d[2], d, itens: l.map((s) => ({ x: s.x, y: s.y, z: s.z, a: s.a, e: s.e, q: new THREE.Quaternion().setFromAxisAngle(up, s.a), r: Math.max(...m.tam) * U * s.e * 0.6, k: 2 })), malhas: [0, 1, 2].map((k) => { const i = new THREE.InstancedMesh(geometria(n, k), MAT, l.length); i.count = 0; i.frustumCulled = false; i.castShadow = (k < 2 || m.cls === 'predio') && n !== 384 && n !== 385;   i.receiveShadow = true; i.instanceMatrix.setUsage(THREE.DynamicDrawUsage); i.somb = 0; i.onBeforeShadow = () => { i.todos = i.count; i.count = i.somb; }; i.onAfterShadow = () => { i.count = i.todos; }; cena.add(i); return i; }) }; this.tipos.push(t); }
+    for (const [n, l] of por) { const m = modelo(n), d = n >= 340 && n < 351 || n === 366 ? [13, 36, 200] : PERTO[m.cls], t = { n, max: CURTO[n] || d[2], d, itens: l.map((s) => ({ x: s.x, y: s.y, z: s.z, a: s.a, e: s.e, q: new THREE.Quaternion().setFromAxisAngle(up, s.a), r: Math.max(...m.tam) * U * s.e * 0.6, k: 2 })), malhas: [0, 1, 2].map((k) => { const i = new THREE.InstancedMesh(geometria(n, k), MAT, l.length); i.count = 0; i.frustumCulled = false; i.castShadow = (k < 2 || m.cls === 'predio') && n !== 384 && n !== 385;   i.receiveShadow = true; i.instanceMatrix.setUsage(THREE.DynamicDrawUsage); i.somb = 0; i.onBeforeShadow = () => { i.todos = i.count; i.count = i.somb; }; i.onAfterShadow = () => { i.count = i.todos; }; sombraLeve(i, n); cena.add(i); return i; }) }; this.tipos.push(t); }
     this.uP = new THREE.Vector3(1e9, 0, 0); this.uD = new THREE.Vector3(); this.uF = new THREE.Vector3(); this.D = new THREE.Vector3(); this.M = M; this.qq = q; this.t = 9;
   }
   passo(cam, dt, ja = false) {

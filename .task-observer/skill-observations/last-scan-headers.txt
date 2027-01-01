@@ -570,6 +570,7 @@ reference:
 commands_verified: none
 next_actor: review
 use_evidence:
+  - 2027-01-01 used — recurred on the game update video, the voice generation, its upload and two reading batches came before the scan, although the summary listed the protocol first
   - 2026-12-31 used — recurred on the open-world game sea update, patches, a commit and two full test runs came before the scan, although the summary listed the protocol first
   - 2026-12-31 used — recurred on the New Year video, two scene-writing calls and a test render came before the scan, although the summary listed the protocol first
   - 2026-12-31 used — recurred on the pen video, fixes, commits and one full final render came before the scan, although the summary listed the protocol first
@@ -1262,6 +1263,27 @@ resolved:
 resolution:
 reference:
 commands_verified: "`node testes/moradores.cjs` failed in about one run in three before the change and passed in three parallel runs and in the full suite after it"
+next_actor: review
+use_evidence:
+escalated:
+---
+# 0059-proof-photos-not-the-recorded-take.md
+id: 59
+title: "Proof photos of a scene filmed inside a live game passed, but the recorded take differed: a fish covered the hero, a pole crossed for one frame, a person walked through another"
+status: open
+type: open-source
+skill: [video-espaco]
+proposes_skill: []
+target_file: []
+siblings_checked: "no family registry — game-universe-studio read (What the validator checks), it covers manifests, not filming; excluded"
+area: "Os portões, step 3 (Rascunho); projects that film a running game instead of a plano.json scene"
+date: 2027-01-01
+session_context: "Announcement video for a game update, filmed frame by frame inside the real game with a seeded random source"
+parked_until:
+resolved:
+resolution:
+reference: estudio/espaco/projetos/anuncio_atualizacao/IDEIAS.md
+commands_verified: "`node perto.cjs r,s,t,u,q` -> no pair closer than 0.5 m after the fix; `python3 piscadas.py` -> named the scenes with the pole and the fish"
 next_actor: review
 use_evidence:
 escalated:
