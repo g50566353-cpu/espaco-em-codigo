@@ -55,7 +55,7 @@ export class Veiculo {
     if (e.meio === 'ar') { this.motores = e.asa ? ['Motor E', 'Motor D'].map((n) => this.corpo.osso(n)) : []; this.discos = (e.asa ? this.motores : [this.helice]).map((b) => disco(this.corpo.grupo, b, e.asa ? 0.66 : 3.2, e.asa)); }
     if (e.bicho) { this.mx = new THREE.AnimationMixer(this.corpo.grupo); const k = clipesDe(e.n); this.ac = { Andar: this.mx.clipAction(k.Andar), Correr: this.mx.clipAction(k.Correr), Repouso: this.mx.clipAction(k.Repouso) }; for (const q of Object.values(this.ac)) q.play(); this.pesoB = { Andar: 0, Correr: 0, Repouso: 1 }; }
     // Círculos que cobrem o comprimento, para bater nas coisas.
-    const r = Math.min(this.W * 0.5, 1.5), n = Math.max(1, Math.round(this.L / (r * 1.7))); this.rc = r * 0.95; this.pontos = Array.from({ length: n }, (_, i) => (n === 1 ? 0 : mistura(-this.L / 2 + r, this.L / 2 - r, i / (n - 1)))); this.pinta(0, 0);
+    const r = Math.min(this.W * 0.5, 1.5), n = Math.max(1, Math.round(this.L / (r * (e.meio === 'ar' ? 1.05 : 1.7)))); this.rc = r * 0.95; this.pontos = Array.from({ length: n }, (_, i) => (n === 1 ? 0 : mistura(-this.L / 2 + r, this.L / 2 - r, i / (n - 1)))); this.pinta(0, 0);
   }
   solo(x, z, y = this.y) { return this.e.meio === 'agua' ? nivelAgua(x, z) : this.e.meio === 'sub' ? (y === 99 ? nivelAgua(x, z) + TONA : alturaChao(x, z)) : piso(x, z, y === 99 ? alturaChao(x, z) : y, 0.3); }
   get vf() { return this.vx * Math.sin(this.a) + this.vz * Math.cos(this.a); }

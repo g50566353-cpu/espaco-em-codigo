@@ -467,3 +467,4 @@
 2027-01-01 16:08 loaded threejs-materials-lighting — 1 open observations
 2027-01-01 16:09 loaded task-observer — 5 open observations
 2027-01-01 16:09 [espaco-em-codigo] session-start scan: files=63 parsed=63 principles=0
+2027-01-01 16:54 [espaco-em-codigo] checkpoint: game sounds, lighting and new aircraft — 0064 (sound test case inherits the previous case's place) logged; 0026 (protocol late after compaction) extended; no user corrections; incidents: advisor findings on tail height, headlight order and phone cost fixed in the code, one-off

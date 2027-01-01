@@ -121,7 +121,7 @@ node jogos/vila-coral/ferramentas/montar-site.cjs <cópia do gh-pages>/vila-cora
 
 ## Celular e tablet
 
-- A luz dos postes e dos faróis é conta no material e mancha pintada no chão, e não luz da cena: acender não refaz nada. No celular contam os 4 postes mais perto; no computador, os 8.
+- A luz dos postes e dos faróis é conta no material e mancha pintada no chão, e não luz da cena: acender não refaz nada. No celular contam os 2 postes mais perto, sem contorno nem reflexo do céu; no computador, os 8.
 
 - A qualidade automática (`src/ritmo.js`) mede o tempo entre quadros, ignora engasgos soltos e lembra o nível que o aparelho aguentou. Se baixar a qualidade não adianta (modo de pouca energia, 30 quadros por segundo), ela volta ao que era.
 - Tela de 120 ou 144 por segundo desenha um quadro sim, outro não, para esquentar menos.

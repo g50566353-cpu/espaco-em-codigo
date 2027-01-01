@@ -52,7 +52,7 @@ export class Ambiente {
     const noite = h < 5.3 || h > 18.7, aurora = suave(5, 6, h) * suave(9.5, 7.5, h), costa = dentro(J.x, J.z), b = bioma(J.x, J.z), id = b && b.w > 0.45 ? b.b.id : '', cid = naCidade(J.x, J.z), alto = J.y > 22 ? suave(60, 22, J.y) : 1, v = c ? Math.hypot(c.vx, c.vz) : 0, abre = (sob ? 0 : 1) * alto * (c && c.e.fechado ? 0.45 : 1) * (1 - limitar(v / 30, 0, 0.7)); this.onde = { cid, costa, id };
     // Camadas que não param.
     const brisa = 0.6 + 0.4 * Math.sin(this.t * 0.37) * Math.sin(this.t * 0.13 + 1); vai(this.folhas.g, abre * brisa * (id === 'selva' || id === 'pinheiros' || id === 'bambu' ? 0.075 : id === 'gelo' || id === 'deserto' ? 0.02 : cid ? 0.018 : 0.045)); vai(this.neve.g, abre * (id === 'gelo' ? 0.06 * brisa : 0), 0.8); s.vai(this.neve.f.frequency, 700 + 420 * brisa, 0.5);
-    const df = dist(J.x - praca.x, J.z - praca.z), pf = limitar(1 - df / 30, 0, 1) ** 2 * abre; vai(this.fonte.g, pf * 0.13); vai(this.pingos.g, pf * (0.03 + 0.012 * Math.sin(this.t * 7))); vai(this.zum.g, cid ? (noite ? 0.05 : 0.12) * abre : 0, 1);
+    const df = dist(J.x - praca.x, J.z - praca.z), pf = limitar(1 - df / 30, 0, 1) ** 2 * abre; vai(this.fonte.g, pf * 0.045); vai(this.pingos.g, pf * (0.009 + 0.004 * Math.sin(this.t * 7))); vai(this.zum.g, cid ? (noite ? 0.05 : 0.12) * abre : 0, 1);
     this.transito(m, c, abre); this.aeronave(m, c);
     if (sob) return;
     // Passarinhos de dia, mais animados de manhã; à noite, grilos, sapos e coruja.

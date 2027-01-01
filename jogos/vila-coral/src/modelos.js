@@ -36,7 +36,7 @@ export const noite = { value: 0 };
 /** Cores do céu agora: o vidro e a pintura lisa refletem este céu. */
 export const CEU = { cima: { value: new THREE.Color(0x2f8fe6) }, baixo: { value: new THREE.Color(0xbce7f8) } };
 /** Luzes da noite que chegam nos modelos: os postes mais perto (posição e força) e o farol de quem dirige. São contas no material, e não luzes da cena: ligar e apagar não refaz nada. */
-export const LUZES = { n: 8, postes: { value: [] }, farol: { value: new THREE.Vector4() }, rumo: { value: new THREE.Vector3(0, 0, 1) } };
+export const LUZES = { n: 8, leve: false, postes: { value: [] }, farol: { value: new THREE.Vector4() }, rumo: { value: new THREE.Vector3(0, 0, 1) } };
 // Neblina com sol: olhando para o lado do sol, o ar distante fica mais claro e mais quente, igual ao céu atrás dele.
 THREE.ShaderChunk.fog_fragment = THREE.ShaderChunk.fog_fragment.replace('gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor );', `vec3 corAr = fogColor;
 #if ( defined( STANDARD ) || defined( LAMBERT ) ) && NUM_DIR_LIGHTS > 0
@@ -60,14 +60,18 @@ export function prepara(mat, extra) {
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(vColor.a, 0.12, 1.0);')
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\n totalEmissiveRadiance += vJanela * noite * vec3(1.0, 0.5, 0.15) * 1.05;\n if (vColor.a > 1.5) totalEmissiveRadiance += vColor.rgb * (0.35 + noite * 1.4);
  { vec3 vis = normalize(vViewPosition), nM = inverseTransformDirection(normal, viewMatrix); float rasa = 1.0 - max(dot(normal, vis), 0.0);
-#if NUM_HEMI_LIGHTS > 0
-  // Contorno: a borda da forma pega a luz do céu.
+${LUZES.leve ? '#define LEVE' : ''}
+#if NUM_HEMI_LIGHTS > 0 && !defined( LEVE )
+  // Contorno (no celular fica de fora, com o reflexo do céu: são contas por ponto da tela): a borda da forma pega a luz do céu.
   totalEmissiveRadiance += diffuseColor.rgb * hemisphereLights[0].skyColor * rasa * rasa * rasa * 0.22 * (0.6 + 0.4 * nM.y);
 #endif
+#ifndef LEVE
   if (vColor.a < 0.5) { vec3 rf = reflect(-inverseTransformDirection(vis, viewMatrix), nM); float pq = rasa * rasa; totalEmissiveRadiance += mix(ceuBaixo, ceuCima, 1.0 - exp(-max(rf.y, 0.0) * 3.4)) * smoothstep(-0.25, 0.1, rf.y) * (0.07 + 0.5 * pq * pq) * (1.0 - vColor.a * 2.0); }
-  if (noite > 0.3) { vec3 som = vec3(0.0); for (int i = 0; i < ${LUZES.n}; i++) { vec4 l = lampadas[i]; if (l.w > 0.0) { vec3 d = l.xyz - vMar; float r = dot(d, d), a = max(0.0, 1.0 - r / 225.0); som += vec3(1.0, 0.56, 0.22) * (l.w * a * a / (1.0 + r * 0.05) * max(0.0, dot(nM, d) * inversesqrt(r) * 0.8 + 0.2)); } }
+#endif
+  // Longe da câmera ninguém nota a luz do poste numa parede: a conta só vale até 45 m.
+  if (noite > 0.3 && dot(vViewPosition, vViewPosition) < 2025.0) { float fim = 1.0 - smoothstep(900.0, 2025.0, dot(vViewPosition, vViewPosition)); vec3 som = vec3(0.0); for (int i = 0; i < ${LUZES.n}; i++) { vec4 l = lampadas[i]; if (l.w > 0.0) { vec3 d = l.xyz - vMar; float r = dot(d, d), a = max(0.0, 1.0 - r / 225.0); som += vec3(1.0, 0.56, 0.22) * (l.w * a * a / (1.0 + r * 0.05) * max(0.0, dot(nM, d) * inversesqrt(r) * 0.8 + 0.2)); } }
    if (farol.w > 0.0) { vec3 d = vMar - farol.xyz; float r = length(d); d /= max(r, 0.01); som += vec3(1.0, 0.9, 0.7) * (farol.w * smoothstep(0.86, 0.97, dot(d, rumoFarol)) * max(0.0, 1.0 - r / 38.0) * max(0.0, 0.25 - 0.75 * dot(nM, d))); }
-   totalEmissiveRadiance += diffuseColor.rgb * som * 2.6 * smoothstep(0.3, 0.8, noite); } }`);
+   totalEmissiveRadiance += diffuseColor.rgb * som * fim * 2.6 * smoothstep(0.3, 0.8, noite); } }`);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float janela; varying float vJanela, vPe;').replace('#include <color_vertex>', '#include <color_vertex>\n vJanela = janela; vPe = 1.0;\n#ifdef USE_INSTANCING\n vPe = mix(0.74, 1.0, smoothstep(0.0, 1.4, position.y));\n#endif'); caustica(s); extra?.(s);
   };
   mat.customProgramCacheKey = () => 'vila' + (extra ? extra.name : ''); return mat;
