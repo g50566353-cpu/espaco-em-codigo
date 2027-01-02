@@ -21,7 +21,7 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
   const PI = Math.PI, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), entre = (t, a, b) => clamp((t - a) / (b - a)), CS = CURVAS.suave, ease = (t, a, b) => CS(entre(t, a, b)), lerp = (a, b, e) => a + (b - a) * e;
   const pop = (x) => { x = clamp(x); const c = 1.7; return x <= 0 ? 0 : 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
   const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }, V = (x, y, z) => new THREE.Vector3(x, y, z), COR = (h) => new THREE.Color(h);
-  const kt = kit(THREE), { mat, basico, malha, tela, radial, grupo } = kt, memo = {}, T = (n) => (memo[n] ??= tempo(n, 'extra')), est = (t, a, b) => t >= T(a) - 0.001 && (!b || t < T(b) - 0.001);
+  const kt = kit(THREE), { mat, basico, malha, tela, radial, grupo } = kt, memo = {}, T = (n) => (memo[n] ??= tempo(n, 'extra')), est = (t, a, b) => t >= T(a) && (!b || t < T(b)) /* sem folga: o conjunto troca no mesmo quadro que a câmera */;
   const poeK = (g, k) => { g.visible = k > 0.02; if (g.visible) g.scale.setScalar(k); }, solto = (g) => { g.traverse((o) => { if (o.isMesh) o.userData.encaixe = true; }); return g; }, corpo = (...gs) => gs.forEach((g) => { g.userData.corpo = true; });
 
   // ---------- luz e os dois cenários ----------
@@ -90,7 +90,7 @@ export function montar({ THREE, scene, camera, tempo, registrar }) {
   return {
     desenhar(t) {
       contas.zera(); const REG = (n, q, r) => registrar(n, q, r, true);
-      const N = { bolo: t < T('A1.4') - 0.001 || est(t, 'B1', 'B1.3'), vara: est(t, 'A1.4', 'B1'), dopa: est(t, 'B1.3', 'B1.5'), raiva: est(t, 'B1.5', 'B1.7'), muro: est(t, 'B1.7', 'C1'), vira: est(t, 'C1', 'C1.3'), ling: est(t, 'C1.3', 'C1.4'), fruta: est(t, 'C1.4', 'D1'), esp: est(t, 'D1', 'D1.4'), sono: est(t, 'D1.4', 'E1'), bat: est(t, 'E1', 'E1.3'), alvo: est(t, 'E1.3', 'E1.4'), bal: est(t, 'E1.4', 'E1.5'), prato: est(t, 'E1.5', 'F1'), rec: est(t, 'F1.2', 'Q1'), fim: est(t, 'Q1') }, susto = est(t, 'F1', 'F1.2'), mental = N.dopa || N.ling || N.rec || susto;
+      const N = { bolo: t < T('A1.4') || est(t, 'B1', 'B1.3'), vara: est(t, 'A1.4', 'B1'), dopa: est(t, 'B1.3', 'B1.5'), raiva: est(t, 'B1.5', 'B1.7'), muro: est(t, 'B1.7', 'C1'), vira: est(t, 'C1', 'C1.3'), ling: est(t, 'C1.3', 'C1.4'), fruta: est(t, 'C1.4', 'D1'), esp: est(t, 'D1', 'D1.4'), sono: est(t, 'D1.4', 'E1'), bat: est(t, 'E1', 'E1.3'), alvo: est(t, 'E1.3', 'E1.4'), bal: est(t, 'E1.4', 'E1.5'), prato: est(t, 'E1.5', 'F1'), rec: est(t, 'F1.2', 'Q1'), fim: est(t, 'Q1') }, susto = est(t, 'F1', 'F1.2'), mental = N.dopa || N.ling || N.rec || susto;
       for (const n in S) S[n].visible = !!N[n]; coz.g.visible = !mental && !N.muro; mente.visible = mental; S.bolo.visible = N.bolo || N.fim; if (N.muro) { mente.visible = false; }
       let ver = true, ry = 0, ex = 'feliz', olhos = null, sorri = true, kb = 0, acne = 0, pc = 0; const pos = V(0, 0, 0); for (const j of [m.pernaE, m.pernaD, m.bracoE, m.bracoD, m.gCabeca]) j.rotation.set(0, 0, 0); m.bracoE.rotation.z = -0.25; m.bracoD.rotation.z = 0.25;
       const festa = () => { m.bracoE.rotation.z = -(2.5 + 0.15 * Math.sin(t * 9)); m.bracoD.rotation.z = 2.5 + 0.15 * Math.sin(t * 9 + 1); }, maos = () => { m.bracoE.rotation.set(-0.3, 0, -3.02); m.bracoD.rotation.set(-0.3, 0, 3.02); }, pula = (h) => h * Math.abs(Math.sin(t * 6.2)), treme = (a) => a * Math.sin(2 * PI * 6.5 * t);

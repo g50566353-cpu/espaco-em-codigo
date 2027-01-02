@@ -472,3 +472,4 @@
 2027-01-01 17:28 [espaco-em-codigo] checkpoint: user reported the published game looks the same — none logged; server verified current, likely the browser's stored copy (max-age 600), cause not confirmed by the user yet
 2027-01-02 11:32 loaded video-espaco — 31 open observations
 2027-01-02 11:34 [projetos] session-start scan: files=64 parsed=64 principles=0
+2027-01-02 12:14 [espaco-em-codigo] checkpoint: short '30 dias sem açúcar' delivered — 0065 (scene switched one frame before the camera at a cut) logged; no user corrections; incidents: protocol ran late after the compaction again (0026 already covers it), final render timed out when run beside two checks and was redone in chunks (one-off, tool exists)
