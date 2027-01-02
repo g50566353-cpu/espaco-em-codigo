@@ -570,6 +570,7 @@ reference:
 commands_verified: none
 next_actor: review
 use_evidence:
+  - 2027-01-01 used — recurred on the game sound and light task, three reading batches and the task list came before the scan, although the summary listed the protocol first
   - 2027-01-01 used — recurred on the game update video, the voice generation, its upload and two reading batches came before the scan, although the summary listed the protocol first
   - 2026-12-31 used — recurred on the open-world game sea update, patches, a commit and two full test runs came before the scan, although the summary listed the protocol first
   - 2026-12-31 used — recurred on the New Year video, two scene-writing calls and a test render came before the scan, although the summary listed the protocol first
@@ -1369,6 +1370,27 @@ resolution:
 reference: estudio/espaco/projetos/mascote.js
 commands_verified: "bounding boxes in the page -> front of the smile at z 2.08, front of the three other mouths at z 1.91 to 1.93, head surface at z 2.07"
 next_actor: review
+use_evidence:
+escalated:
+---
+# 0064-sound-case-inherits-state.md
+id: 64
+title: "A sound test measured each place starting from wherever the previous case left the player, so a noisy starting plaza passed or failed depending on which cases ran"
+status: open
+type: open-source
+skill: [audio-design]
+proposes_skill: []
+target_file: []
+siblings_checked: "none"
+area: "Workflow step 8, Measure, then listen"
+date: 2027-01-01
+session_context: "adding ambience and aircraft sounds to a browser game and measuring the mix with an offline audio context"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "node testes/sons.cjs andando run alone gave -16.5 LUFS and -22.7 LUFS when it ran after another case"
+next_actor:
 use_evidence:
 escalated:
 ---

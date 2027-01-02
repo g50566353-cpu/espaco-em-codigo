@@ -1,0 +1,1112 @@
+{
+ "titulo": "30 dias sem açúcar",
+ "estilo": "vivo",
+ "poeira": false,
+ "fundo": -5,
+ "cauda": 0.03,
+ "legenda_blocos": 3,
+ "extra": "extra.js",
+ "objetos": {},
+ "planos": [
+  {
+   "de": "inicio",
+   "novo": "o bolo gigante, a baba e o relógio correndo",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.1,
+      1.78,
+      0
+     ],
+     "az": -4,
+     "el": 2,
+     "dist": 6.9,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.05,
+      1.78,
+      0
+     ],
+     "az": 0,
+     "el": 2,
+     "dist": 7.2,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "bolo"
+  },
+  {
+   "de": "A1.4",
+   "novo": "o cérebro sabota com uma rosquinha na vara",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.1,
+      1.85,
+      0
+     ],
+     "az": -6,
+     "el": 3,
+     "dist": 7.7,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.1,
+      1.85,
+      0
+     ],
+     "az": 0,
+     "el": 1,
+     "dist": 7.1,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "cerebro"
+  },
+  {
+   "de": "B1",
+   "novo": "abstinência: o bolo proibido",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.78,
+      0
+     ],
+     "az": 5,
+     "el": 4,
+     "dist": 7.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.78,
+      0
+     ],
+     "az": 0,
+     "el": 2,
+     "dist": 6.9,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "B1.3",
+   "novo": "cada doce sobe a dopamina",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.12,
+      2.0,
+      0
+     ],
+     "az": -7,
+     "el": 3,
+     "dist": 7.7,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.12,
+      2.0,
+      0
+     ],
+     "az": 0,
+     "el": 1,
+     "dist": 7.2,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "cerebro"
+  },
+  {
+   "de": "B1.5",
+   "novo": "irritado",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.45,
+      0
+     ],
+     "az": 6,
+     "el": 3,
+     "dist": 5.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.42,
+      0
+     ],
+     "az": 0,
+     "el": 1,
+     "dist": 4.9,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "B1.6",
+   "novo": "dor de cabeça",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.55,
+      0
+     ],
+     "az": -8,
+     "el": 2,
+     "dist": 5.1,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.6,
+      0
+     ],
+     "az": -2,
+     "el": 1,
+     "dist": 5.5,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "B1.7",
+   "novo": "come até a parede",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.6,
+      0
+     ],
+     "az": 7,
+     "el": 3,
+     "dist": 6.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.55,
+      0
+     ],
+     "az": 0,
+     "el": 1,
+     "dist": 5.7,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "parede"
+  },
+  {
+   "de": "C1",
+   "novo": "a virada",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.05,
+      1.75,
+      0
+     ],
+     "az": -7,
+     "el": 4,
+     "dist": 7.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.05,
+      1.75,
+      0
+     ],
+     "az": 0,
+     "el": 2,
+     "dist": 7.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "C1.3",
+   "novo": "as papilas acordam",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.95,
+      0
+     ],
+     "az": 7,
+     "el": 3,
+     "dist": 7.9,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.95,
+      0
+     ],
+     "az": 0,
+     "el": 1,
+     "dist": 7.2,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "lingua"
+  },
+  {
+   "de": "C1.4",
+   "novo": "a maçã simples fica super doce",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.02,
+      1.58,
+      0
+     ],
+     "az": -5,
+     "el": 5,
+     "dist": 7.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.06,
+      1.62,
+      0
+     ],
+     "az": 0,
+     "el": 3,
+     "dist": 7.1,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "fruta"
+  },
+  {
+   "de": "D1",
+   "novo": "a pele no espelho",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.44,
+      0.4
+     ],
+     "az": 5,
+     "el": 1,
+     "dist": 4.9,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.44,
+      0.4
+     ],
+     "az": 0,
+     "el": 0,
+     "dist": 4.35,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "espelho"
+  },
+  {
+   "de": "D1.4",
+   "novo": "o sono depois de comer",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.1,
+      1.75,
+      0
+     ],
+     "az": -7,
+     "el": 4,
+     "dist": 7.0,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.1,
+      1.72,
+      0
+     ],
+     "az": 0,
+     "el": 2,
+     "dist": 6.4,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "sofa"
+  },
+  {
+   "de": "E1",
+   "novo": "a bateria enche",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.02,
+      1.75,
+      0
+     ],
+     "az": 7,
+     "el": 3,
+     "dist": 7.6,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.02,
+      1.72,
+      0
+     ],
+     "az": 0,
+     "el": 1,
+     "dist": 7.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "bateria"
+  },
+  {
+   "de": "E1.3",
+   "novo": "o dardo no meio do alvo",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.05,
+      1.9,
+      0
+     ],
+     "az": -8,
+     "el": 3,
+     "dist": 7.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.05,
+      1.95,
+      0
+     ],
+     "az": 0,
+     "el": 1,
+     "dist": 7.0,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "alvo"
+  },
+  {
+   "de": "E1.4",
+   "novo": "o ponteiro da balança desce",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0.0,
+      1.85,
+      0
+     ],
+     "az": 6,
+     "el": 3,
+     "dist": 7.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0.0,
+      1.85,
+      0
+     ],
+     "az": 0,
+     "el": 1,
+     "dist": 7.0,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "balanca"
+  },
+  {
+   "de": "E1.5",
+   "novo": "o prato cheio",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.5,
+      0
+     ],
+     "az": -5,
+     "el": 8,
+     "dist": 6.4,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.45,
+      0
+     ],
+     "az": 0,
+     "el": 5,
+     "dist": 5.9,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "prato"
+  },
+  {
+   "de": "F1",
+   "novo": "o susto",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.5,
+      0
+     ],
+     "az": 0,
+     "el": 2,
+     "dist": 5.8,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.45,
+      0
+     ],
+     "az": 0,
+     "el": 0,
+     "dist": 4.7,
+     "mm": 28
+    },
+    "curva": "chega"
+   },
+   "heroi": "mascote"
+  },
+  {
+   "de": "F1.2",
+   "novo": "dois caminhos para a mesma área",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      -0.1,
+      2.05,
+      0
+     ],
+     "az": -6,
+     "el": 3,
+     "dist": 7.5,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      2.05,
+      0
+     ],
+     "az": 0,
+     "el": 1,
+     "dist": 7.1,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "recompensa"
+  },
+  {
+   "de": "Q1",
+   "novo": "quantos dias?",
+   "longo": true,
+   "continuo": false,
+   "compo": {
+    "x": 0.5,
+    "y": 0.37
+   },
+   "camera": {
+    "de": {
+     "alvo": [
+      0,
+      1.6,
+      0
+     ],
+     "az": 4,
+     "el": 3,
+     "dist": 6.3,
+     "mm": 28
+    },
+    "para": {
+     "alvo": [
+      0,
+      1.68,
+      0
+     ],
+     "az": 0,
+     "el": 1,
+     "dist": 7.0,
+     "mm": 28
+    },
+    "curva": "suave"
+   },
+   "heroi": "mascote"
+  }
+ ],
+ "eventos": [
+  {
+   "tipo": "som",
+   "em": "inicio+0.62",
+   "nota": "carimbo",
+   "volume": 1.28
+  },
+  {
+   "tipo": "som",
+   "em": "inicio+0.12",
+   "nota": "tique",
+   "volume": 0.45
+  },
+  {
+   "tipo": "som",
+   "em": "inicio+0.37",
+   "nota": "tique",
+   "volume": 0.45
+  },
+  {
+   "tipo": "som",
+   "em": "inicio+0.87",
+   "nota": "tique",
+   "volume": 0.45
+  },
+  {
+   "tipo": "som",
+   "em": "inicio+1.12",
+   "nota": "tique",
+   "volume": 0.45
+  },
+  {
+   "tipo": "som",
+   "em": "inicio+1.37",
+   "nota": "tique",
+   "volume": 0.45
+  },
+  {
+   "tipo": "som",
+   "em": "inicio+1.62",
+   "nota": "tique",
+   "volume": 0.45
+  },
+  {
+   "tipo": "som",
+   "em": "inicio+1.87",
+   "nota": "tique",
+   "volume": 0.45
+  },
+  {
+   "tipo": "som",
+   "em": "A1:trinta",
+   "nota": "plim",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "A1:cerebro",
+   "nota": "grave",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "A1:sabotar",
+   "nota": "tique",
+   "volume": 0.5
+  },
+  {
+   "tipo": "som",
+   "em": "A1:primeiros",
+   "nota": "trava",
+   "volume": 1.19
+  },
+  {
+   "tipo": "som",
+   "em": "B1:abstinencia",
+   "nota": "impacto",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "B1.3+0.34",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "B1.3+0.575",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "B1.3+0.81",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "B1.3+1.045",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "B1.3+1.28",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "B1.3+1.515",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "B1.3+1.75",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "B1:irritado",
+   "nota": "grave",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "B1:dor",
+   "nota": "trava",
+   "volume": 1.19
+  },
+  {
+   "tipo": "som",
+   "em": "B1:comer",
+   "nota": "trinco",
+   "volume": 1.52
+  },
+  {
+   "tipo": "som",
+   "em": "B1:ate",
+   "nota": "trinco",
+   "volume": 1.52
+  },
+  {
+   "tipo": "som",
+   "em": "B1:parede+0.06",
+   "nota": "trinco",
+   "volume": 1.71
+  },
+  {
+   "tipo": "som",
+   "em": "B1.9",
+   "nota": "carimbo",
+   "volume": 1.28
+  },
+  {
+   "tipo": "som",
+   "em": "C1",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "C1:virada",
+   "nota": "plim",
+   "volume": 0.5
+  },
+  {
+   "tipo": "som",
+   "em": "C1:paladar",
+   "nota": "tique",
+   "volume": 0.5
+  },
+  {
+   "tipo": "som",
+   "em": "C1:super",
+   "nota": "plim",
+   "volume": 0.5
+  },
+  {
+   "tipo": "som",
+   "em": "C1.7",
+   "nota": "carimbo",
+   "volume": 1.28
+  },
+  {
+   "tipo": "som",
+   "em": "D1",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "D1:menos",
+   "nota": "tique",
+   "volume": 0.5
+  },
+  {
+   "tipo": "som",
+   "em": "D1:inflamacao",
+   "nota": "plim",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "D1:sono",
+   "nota": "tique",
+   "volume": 0.45
+  },
+  {
+   "tipo": "som",
+   "em": "D1:depois",
+   "nota": "plim",
+   "volume": 0.45
+  },
+  {
+   "tipo": "som",
+   "em": "E1",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "E1:sumir",
+   "nota": "plim",
+   "volume": 0.45
+  },
+  {
+   "tipo": "som",
+   "em": "E1:foca+0.16",
+   "nota": "trava",
+   "volume": 1.53
+  },
+  {
+   "tipo": "som",
+   "em": "E1:peso",
+   "nota": "plim",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "E1:fome",
+   "nota": "tique",
+   "volume": 0.5
+  },
+  {
+   "tipo": "som",
+   "em": "F1",
+   "nota": "impacto",
+   "volume": 0.4
+  },
+  {
+   "tipo": "som",
+   "em": "F1:ativa+0.3",
+   "nota": "plim",
+   "volume": 0.45
+  },
+  {
+   "tipo": "som",
+   "em": "F1:substancias",
+   "nota": "grave",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "F1:quimicas+0.1",
+   "nota": "plim",
+   "volume": 0.35
+  },
+  {
+   "tipo": "som",
+   "em": "Q1",
+   "nota": "tique",
+   "volume": 0.6
+  },
+  {
+   "tipo": "som",
+   "em": "Q1.3",
+   "nota": "trava",
+   "volume": 1.36
+  },
+  {
+   "tipo": "som",
+   "em": "Q1.4",
+   "nota": "plim",
+   "volume": 0.45
+  },
+  {
+   "tipo": "tremor",
+   "nome": "bolo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "relogio",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "cerebro",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "contador",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "mascote",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "parede",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "lingua",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "fruta",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "espelho",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "sofa",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "bateria",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "alvo",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "balanca",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "prato",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "recompensa",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "frasco",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "tres",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  },
+  {
+   "tipo": "tremor",
+   "nome": "mes",
+   "em": "inicio",
+   "forca": 0,
+   "dur": 0.01
+  }
+ ]
+}

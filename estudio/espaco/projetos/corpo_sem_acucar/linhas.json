@@ -1,0 +1,1398 @@
+{
+ "titulo": "30 dias sem açúcar",
+ "total": 46.885,
+ "linhas": [
+  {
+   "id": "A1",
+   "texto": "Se você cortar todo o açúcar doce por trinta dias, seu cérebro vai tentar te sabotar nos primeiros três.",
+   "t0": 0,
+   "t1": 5.761,
+   "dur": 5.761,
+   "pausa": 0,
+   "arquivo": "voz_final/A1.wav",
+   "pedacos": [
+    {
+     "texto": "Se você cortar",
+     "bruto": "Se você *cortar*",
+     "ouro": [
+      "cortar"
+     ],
+     "ver": [
+      "bolo"
+     ],
+     "t0": 0.094,
+     "t1": 0.774,
+     "palavras": [
+      {
+       "t": "Se",
+       "t0": 0.094,
+       "t1": 0.151
+      },
+      {
+       "t": "você",
+       "t0": 0.189,
+       "t1": 0.396
+      },
+      {
+       "t": "cortar",
+       "t0": 0.434,
+       "t1": 0.774
+      }
+     ]
+    },
+    {
+     "texto": "todo o açúcar doce",
+     "bruto": "todo o *açúcar* doce",
+     "ouro": [
+      "açúcar"
+     ],
+     "ver": [
+      "bolo",
+      "relogio"
+     ],
+     "t0": 0.883,
+     "t1": 1.864,
+     "palavras": [
+      {
+       "t": "todo",
+       "t0": 0.883,
+       "t1": 1.09
+      },
+      {
+       "t": "o",
+       "t0": 1.109,
+       "t1": 1.147
+      },
+      {
+       "t": "açúcar",
+       "t0": 1.203,
+       "t1": 1.543
+      },
+      {
+       "t": "doce",
+       "t0": 1.618,
+       "t1": 1.864
+      }
+     ]
+    },
+    {
+     "texto": "por trinta dias,",
+     "bruto": "por *trinta* dias,",
+     "ouro": [
+      "trinta"
+     ],
+     "ver": [
+      "contador"
+     ],
+     "t0": 1.939,
+     "t1": 2.826,
+     "palavras": [
+      {
+       "t": "por",
+       "t0": 1.939,
+       "t1": 2.052
+      },
+      {
+       "t": "trinta",
+       "t0": 2.147,
+       "t1": 2.43
+      },
+      {
+       "t": "dias,",
+       "t0": 2.524,
+       "t1": 2.826
+      }
+     ]
+    },
+    {
+     "texto": "seu cérebro",
+     "bruto": "seu *cérebro*",
+     "ouro": [
+      "cérebro"
+     ],
+     "ver": [
+      "cerebro"
+     ],
+     "t0": 2.933,
+     "t1": 3.534,
+     "palavras": [
+      {
+       "t": "seu",
+       "t0": 2.933,
+       "t1": 3.119
+      },
+      {
+       "t": "cérebro",
+       "t0": 3.176,
+       "t1": 3.534
+      }
+     ]
+    },
+    {
+     "texto": "vai tentar te sabotar",
+     "bruto": "vai tentar te *sabotar*",
+     "ouro": [
+      "sabotar"
+     ],
+     "ver": [
+      "cerebro"
+     ],
+     "t0": 3.572,
+     "t1": 4.7,
+     "palavras": [
+      {
+       "t": "vai",
+       "t0": 3.572,
+       "t1": 3.666
+      },
+      {
+       "t": "tentar",
+       "t0": 3.704,
+       "t1": 3.949
+      },
+      {
+       "t": "te",
+       "t0": 4.006,
+       "t1": 4.081
+      },
+      {
+       "t": "sabotar",
+       "t0": 4.195,
+       "t1": 4.7
+      }
+     ]
+    },
+    {
+     "texto": "nos primeiros três.",
+     "bruto": "nos *primeiros* três.",
+     "ouro": [
+      "primeiros"
+     ],
+     "ver": [
+      "contador"
+     ],
+     "t0": 4.738,
+     "t1": 5.7,
+     "palavras": [
+      {
+       "t": "nos",
+       "t0": 4.738,
+       "t1": 4.87
+      },
+      {
+       "t": "primeiros",
+       "t0": 4.908,
+       "t1": 5.285
+      },
+      {
+       "t": "três.",
+       "t0": 5.36,
+       "t1": 5.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "texto": "Dias um a três: abstinência! Seu cérebro, acostumado com dopamina fácil, pode te deixar irritado, com dor de cabeça e com vontade de comer até a parede. Reprovado!",
+   "t0": 5.761,
+   "t1": 15.017,
+   "dur": 9.256,
+   "pausa": 0,
+   "arquivo": "voz_final/B1.wav",
+   "pedacos": [
+    {
+     "texto": "Dias um a três:",
+     "bruto": "Dias um a *três*:",
+     "ouro": [
+      "três"
+     ],
+     "ver": [
+      "contador"
+     ],
+     "t0": 5.791,
+     "t1": 6.711,
+     "palavras": [
+      {
+       "t": "Dias",
+       "t0": 5.791,
+       "t1": 6.107
+      },
+      {
+       "t": "um",
+       "t0": 6.145,
+       "t1": 6.221
+      },
+      {
+       "t": "a",
+       "t0": 6.258,
+       "t1": 6.296
+      },
+      {
+       "t": "três:",
+       "t0": 6.372,
+       "t1": 6.711
+      }
+     ]
+    },
+    {
+     "texto": "abstinência!",
+     "bruto": "*abstinência*!",
+     "ouro": [
+      "abstinência"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 6.81,
+     "t1": 7.632,
+     "palavras": [
+      {
+       "t": "abstinência!",
+       "t0": 6.81,
+       "t1": 7.632
+      }
+     ]
+    },
+    {
+     "texto": "Seu cérebro,",
+     "bruto": "Seu *cérebro*,",
+     "ouro": [
+      "cérebro"
+     ],
+     "ver": [
+      "cerebro"
+     ],
+     "t0": 7.709,
+     "t1": 8.329,
+     "palavras": [
+      {
+       "t": "Seu",
+       "t0": 7.709,
+       "t1": 7.895
+      },
+      {
+       "t": "cérebro,",
+       "t0": 7.951,
+       "t1": 8.329
+      }
+     ]
+    },
+    {
+     "texto": "acostumado com dopamina fácil,",
+     "bruto": "acostumado com *dopamina* fácil,",
+     "ouro": [
+      "dopamina"
+     ],
+     "ver": [
+      "cerebro"
+     ],
+     "t0": 8.517,
+     "t1": 10.008,
+     "palavras": [
+      {
+       "t": "acostumado",
+       "t0": 8.517,
+       "t1": 9.027
+      },
+      {
+       "t": "com",
+       "t0": 9.064,
+       "t1": 9.14
+      },
+      {
+       "t": "dopamina",
+       "t0": 9.178,
+       "t1": 9.536
+      },
+      {
+       "t": "fácil,",
+       "t0": 9.687,
+       "t1": 10.008
+      }
+     ]
+    },
+    {
+     "texto": "pode te deixar irritado,",
+     "bruto": "pode te deixar *irritado*,",
+     "ouro": [
+      "irritado"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 10.107,
+     "t1": 11.303,
+     "palavras": [
+      {
+       "t": "pode",
+       "t0": 10.107,
+       "t1": 10.287
+      },
+      {
+       "t": "te",
+       "t0": 10.324,
+       "t1": 10.4
+      },
+      {
+       "t": "deixar",
+       "t0": 10.437,
+       "t1": 10.702
+      },
+      {
+       "t": "irritado,",
+       "t0": 10.739,
+       "t1": 11.303
+      }
+     ]
+    },
+    {
+     "texto": "com dor de cabeça",
+     "bruto": "com *dor* de cabeça",
+     "ouro": [
+      "dor"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 11.454,
+     "t1": 12.341,
+     "palavras": [
+      {
+       "t": "com",
+       "t0": 11.454,
+       "t1": 11.548
+      },
+      {
+       "t": "dor",
+       "t0": 11.586,
+       "t1": 11.699
+      },
+      {
+       "t": "de",
+       "t0": 11.756,
+       "t1": 11.813
+      },
+      {
+       "t": "cabeça",
+       "t0": 11.85,
+       "t1": 12.341
+      }
+     ]
+    },
+    {
+     "texto": "e com vontade de comer",
+     "bruto": "e com vontade de *comer*",
+     "ouro": [
+      "comer"
+     ],
+     "ver": [
+      "parede"
+     ],
+     "t0": 12.434,
+     "t1": 13.428,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 12.434,
+       "t1": 12.504
+      },
+      {
+       "t": "com",
+       "t0": 12.522,
+       "t1": 12.636
+      },
+      {
+       "t": "vontade",
+       "t0": 12.673,
+       "t1": 13.051
+      },
+      {
+       "t": "de",
+       "t0": 13.088,
+       "t1": 13.163
+      },
+      {
+       "t": "comer",
+       "t0": 13.221,
+       "t1": 13.428
+      }
+     ]
+    },
+    {
+     "texto": "até a parede.",
+     "bruto": "até a *parede*.",
+     "ouro": [
+      "parede"
+     ],
+     "ver": [
+      "parede"
+     ],
+     "t0": 13.485,
+     "t1": 14.198,
+     "palavras": [
+      {
+       "t": "até",
+       "t0": 13.485,
+       "t1": 13.632
+      },
+      {
+       "t": "a",
+       "t0": 13.669,
+       "t1": 13.707
+      },
+      {
+       "t": "parede.",
+       "t0": 13.783,
+       "t1": 14.198
+      }
+     ]
+    },
+    {
+     "texto": "Reprovado!",
+     "bruto": "*Reprovado*!",
+     "ouro": [
+      "Reprovado"
+     ],
+     "ver": [
+      "parede"
+     ],
+     "t0": 14.257,
+     "t1": 14.972,
+     "palavras": [
+      {
+       "t": "Reprovado!",
+       "t0": 14.257,
+       "t1": 14.972
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "texto": "Dias sete a dez: a virada! Seu paladar muda, e até uma fruta simples começa a parecer super doce e saborosa. Aprovado!",
+   "t0": 15.017,
+   "t1": 22.245,
+   "dur": 7.228,
+   "pausa": 0,
+   "arquivo": "voz_final/C1.wav",
+   "pedacos": [
+    {
+     "texto": "Dias sete a dez:",
+     "bruto": "Dias sete a *dez*:",
+     "ouro": [
+      "dez"
+     ],
+     "ver": [
+      "contador"
+     ],
+     "t0": 15.047,
+     "t1": 16.159,
+     "palavras": [
+      {
+       "t": "Dias",
+       "t0": 15.047,
+       "t1": 15.367
+      },
+      {
+       "t": "sete",
+       "t0": 15.461,
+       "t1": 15.669
+      },
+      {
+       "t": "a",
+       "t0": 15.706,
+       "t1": 15.763
+      },
+      {
+       "t": "dez:",
+       "t0": 15.801,
+       "t1": 16.159
+      }
+     ]
+    },
+    {
+     "texto": "a virada!",
+     "bruto": "a *virada*!",
+     "ouro": [
+      "virada"
+     ],
+     "ver": [
+      "contador"
+     ],
+     "t0": 16.248,
+     "t1": 16.811,
+     "palavras": [
+      {
+       "t": "a",
+       "t0": 16.248,
+       "t1": 16.321
+      },
+      {
+       "t": "virada!",
+       "t0": 16.377,
+       "t1": 16.811
+      }
+     ]
+    },
+    {
+     "texto": "Seu paladar muda,",
+     "bruto": "Seu *paladar* muda,",
+     "ouro": [
+      "paladar"
+     ],
+     "ver": [
+      "lingua"
+     ],
+     "t0": 16.893,
+     "t1": 17.763,
+     "palavras": [
+      {
+       "t": "Seu",
+       "t0": 16.893,
+       "t1": 17.046
+      },
+      {
+       "t": "paladar",
+       "t0": 17.084,
+       "t1": 17.405
+      },
+      {
+       "t": "muda,",
+       "t0": 17.499,
+       "t1": 17.763
+      }
+     ]
+    },
+    {
+     "texto": "e até uma fruta simples",
+     "bruto": "e até uma *fruta* simples",
+     "ouro": [
+      "fruta"
+     ],
+     "ver": [
+      "fruta"
+     ],
+     "t0": 17.867,
+     "t1": 19.05,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 17.867,
+       "t1": 17.936
+      },
+      {
+       "t": "até",
+       "t0": 17.955,
+       "t1": 18.087
+      },
+      {
+       "t": "uma",
+       "t0": 18.125,
+       "t1": 18.257
+      },
+      {
+       "t": "fruta",
+       "t0": 18.295,
+       "t1": 18.521
+      },
+      {
+       "t": "simples",
+       "t0": 18.672,
+       "t1": 19.05
+      }
+     ]
+    },
+    {
+     "texto": "começa a parecer",
+     "bruto": "começa a *parecer*",
+     "ouro": [
+      "parecer"
+     ],
+     "ver": [
+      "fruta"
+     ],
+     "t0": 19.087,
+     "t1": 19.786,
+     "palavras": [
+      {
+       "t": "começa",
+       "t0": 19.087,
+       "t1": 19.333
+      },
+      {
+       "t": "a",
+       "t0": 19.37,
+       "t1": 19.408
+      },
+      {
+       "t": "parecer",
+       "t0": 19.446,
+       "t1": 19.786
+      }
+     ]
+    },
+    {
+     "texto": "super doce e saborosa.",
+     "bruto": "super *doce* e saborosa.",
+     "ouro": [
+      "doce"
+     ],
+     "ver": [
+      "fruta"
+     ],
+     "t0": 20.012,
+     "t1": 21.484,
+     "palavras": [
+      {
+       "t": "super",
+       "t0": 20.012,
+       "t1": 20.352
+      },
+      {
+       "t": "doce",
+       "t0": 20.37,
+       "t1": 20.786
+      },
+      {
+       "t": "e",
+       "t0": 20.804,
+       "t1": 20.861
+      },
+      {
+       "t": "saborosa.",
+       "t0": 20.918,
+       "t1": 21.484
+      }
+     ]
+    },
+    {
+     "texto": "Aprovado!",
+     "bruto": "*Aprovado*!",
+     "ouro": [
+      "Aprovado"
+     ],
+     "ver": [
+      "fruta"
+     ],
+     "t0": 21.569,
+     "t1": 22.184,
+     "palavras": [
+      {
+       "t": "Aprovado!",
+       "t0": 21.569,
+       "t1": 22.184
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "texto": "Dia quinze: a pele pode começar a melhorar, com menos espinhas e inflamação, e diminui aquela lerdeza, aquele sono pesado logo depois de comer.",
+   "t0": 22.245,
+   "t1": 29.857,
+   "dur": 7.612,
+   "pausa": 0,
+   "arquivo": "voz_final/D1.wav",
+   "pedacos": [
+    {
+     "texto": "Dia quinze:",
+     "bruto": "Dia *quinze*:",
+     "ouro": [
+      "quinze"
+     ],
+     "ver": [
+      "contador"
+     ],
+     "t0": 22.275,
+     "t1": 22.949,
+     "palavras": [
+      {
+       "t": "Dia",
+       "t0": 22.275,
+       "t1": 22.477
+      },
+      {
+       "t": "quinze:",
+       "t0": 22.571,
+       "t1": 22.949
+      }
+     ]
+    },
+    {
+     "texto": "a pele pode começar a melhorar,",
+     "bruto": "a *pele* pode começar a melhorar,",
+     "ouro": [
+      "pele"
+     ],
+     "ver": [
+      "espelho"
+     ],
+     "t0": 23.032,
+     "t1": 24.5,
+     "palavras": [
+      {
+       "t": "a",
+       "t0": 23.032,
+       "t1": 23.103
+      },
+      {
+       "t": "pele",
+       "t0": 23.159,
+       "t1": 23.387
+      },
+      {
+       "t": "pode",
+       "t0": 23.462,
+       "t1": 23.651
+      },
+      {
+       "t": "começar",
+       "t0": 23.67,
+       "t1": 24.009
+      },
+      {
+       "t": "a",
+       "t0": 24.028,
+       "t1": 24.066
+      },
+      {
+       "t": "melhorar,",
+       "t0": 24.085,
+       "t1": 24.5
+      }
+     ]
+    },
+    {
+     "texto": "com menos espinhas e inflamação,",
+     "bruto": "com menos *espinhas* e inflamação,",
+     "ouro": [
+      "espinhas"
+     ],
+     "ver": [
+      "espelho"
+     ],
+     "t0": 24.596,
+     "t1": 26.207,
+     "palavras": [
+      {
+       "t": "com",
+       "t0": 24.596,
+       "t1": 24.721
+      },
+      {
+       "t": "menos",
+       "t0": 24.777,
+       "t1": 24.985
+      },
+      {
+       "t": "espinhas",
+       "t0": 25.042,
+       "t1": 25.528
+      },
+      {
+       "t": "e",
+       "t0": 25.546,
+       "t1": 25.603
+      },
+      {
+       "t": "inflamação,",
+       "t0": 25.622,
+       "t1": 26.207
+      }
+     ]
+    },
+    {
+     "texto": "e diminui aquela lerdeza,",
+     "bruto": "e diminui aquela *lerdeza*,",
+     "ouro": [
+      "lerdeza"
+     ],
+     "ver": [
+      "sofa"
+     ],
+     "t0": 26.304,
+     "t1": 27.662,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 26.304,
+       "t1": 26.379
+      },
+      {
+       "t": "diminui",
+       "t0": 26.398,
+       "t1": 26.718
+      },
+      {
+       "t": "aquela",
+       "t0": 26.775,
+       "t1": 27.001
+      },
+      {
+       "t": "lerdeza,",
+       "t0": 27.039,
+       "t1": 27.662
+      }
+     ]
+    },
+    {
+     "texto": "aquele sono pesado",
+     "bruto": "aquele *sono* pesado",
+     "ouro": [
+      "sono"
+     ],
+     "ver": [
+      "sofa"
+     ],
+     "t0": 27.832,
+     "t1": 28.907,
+     "palavras": [
+      {
+       "t": "aquele",
+       "t0": 27.832,
+       "t1": 28.077
+      },
+      {
+       "t": "sono",
+       "t0": 28.115,
+       "t1": 28.322
+      },
+      {
+       "t": "pesado",
+       "t0": 28.36,
+       "t1": 28.907
+      }
+     ]
+    },
+    {
+     "texto": "logo depois de comer.",
+     "bruto": "logo depois de *comer*.",
+     "ouro": [
+      "comer"
+     ],
+     "ver": [
+      "sofa"
+     ],
+     "t0": 28.964,
+     "t1": 29.858,
+     "palavras": [
+      {
+       "t": "logo",
+       "t0": 28.964,
+       "t1": 29.152
+      },
+      {
+       "t": "depois",
+       "t0": 29.19,
+       "t1": 29.435
+      },
+      {
+       "t": "de",
+       "t0": 29.454,
+       "t1": 29.511
+      },
+      {
+       "t": "comer.",
+       "t0": 29.567,
+       "t1": 29.858
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E1",
+   "texto": "Dia trinta: o cansaço constante pode sumir, o cérebro foca melhor, e dá até pra perder peso sem passar fome.",
+   "t0": 29.857,
+   "t1": 36.242,
+   "dur": 6.385,
+   "pausa": 0,
+   "arquivo": "voz_final/E1.wav",
+   "pedacos": [
+    {
+     "texto": "Dia trinta:",
+     "bruto": "Dia *trinta*:",
+     "ouro": [
+      "trinta"
+     ],
+     "ver": [
+      "contador"
+     ],
+     "t0": 29.887,
+     "t1": 30.553,
+     "palavras": [
+      {
+       "t": "Dia",
+       "t0": 29.887,
+       "t1": 30.119
+      },
+      {
+       "t": "trinta:",
+       "t0": 30.213,
+       "t1": 30.553
+      }
+     ]
+    },
+    {
+     "texto": "o cansaço constante pode sumir,",
+     "bruto": "o *cansaço* constante pode sumir,",
+     "ouro": [
+      "cansaço"
+     ],
+     "ver": [
+      "bateria"
+     ],
+     "t0": 30.645,
+     "t1": 32.482,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 30.645,
+       "t1": 30.708
+      },
+      {
+       "t": "cansaço",
+       "t0": 30.746,
+       "t1": 31.237
+      },
+      {
+       "t": "constante",
+       "t0": 31.293,
+       "t1": 31.859
+      },
+      {
+       "t": "pode",
+       "t0": 31.954,
+       "t1": 32.161
+      },
+      {
+       "t": "sumir,",
+       "t0": 32.218,
+       "t1": 32.482
+      }
+     ]
+    },
+    {
+     "texto": "o cérebro foca melhor,",
+     "bruto": "o cérebro *foca* melhor,",
+     "ouro": [
+      "foca"
+     ],
+     "ver": [
+      "alvo"
+     ],
+     "t0": 32.59,
+     "t1": 33.847,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 32.59,
+       "t1": 32.659
+      },
+      {
+       "t": "cérebro",
+       "t0": 32.772,
+       "t1": 33.112
+      },
+      {
+       "t": "foca",
+       "t0": 33.263,
+       "t1": 33.47
+      },
+      {
+       "t": "melhor,",
+       "t0": 33.508,
+       "t1": 33.847
+      }
+     ]
+    },
+    {
+     "texto": "e dá até pra perder peso",
+     "bruto": "e dá até pra perder *peso*",
+     "ouro": [
+      "peso"
+     ],
+     "ver": [
+      "balanca"
+     ],
+     "t0": 33.914,
+     "t1": 35.186,
+     "palavras": [
+      {
+       "t": "e",
+       "t0": 33.914,
+       "t1": 33.975
+      },
+      {
+       "t": "dá",
+       "t0": 34.013,
+       "t1": 34.088
+      },
+      {
+       "t": "até",
+       "t0": 34.145,
+       "t1": 34.323
+      },
+      {
+       "t": "pra",
+       "t0": 34.36,
+       "t1": 34.492
+      },
+      {
+       "t": "perder",
+       "t0": 34.511,
+       "t1": 34.813
+      },
+      {
+       "t": "peso",
+       "t0": 34.916,
+       "t1": 35.186
+      }
+     ]
+    },
+    {
+     "texto": "sem passar fome.",
+     "bruto": "sem passar *fome*.",
+     "ouro": [
+      "fome"
+     ],
+     "ver": [
+      "prato"
+     ],
+     "t0": 35.356,
+     "t1": 36.186,
+     "palavras": [
+      {
+       "t": "sem",
+       "t0": 35.356,
+       "t1": 35.525
+      },
+      {
+       "t": "passar",
+       "t0": 35.563,
+       "t1": 35.827
+      },
+      {
+       "t": "fome.",
+       "t0": 35.941,
+       "t1": 36.186
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F1",
+   "texto": "Detalhe chocante: o açúcar ativa no cérebro a mesma área de recompensa que algumas substâncias químicas perigosas.",
+   "t0": 36.242,
+   "t1": 42.716,
+   "dur": 6.474,
+   "pausa": 0,
+   "arquivo": "voz_final/F1.wav",
+   "pedacos": [
+    {
+     "texto": "Detalhe chocante:",
+     "bruto": "Detalhe *chocante*:",
+     "ouro": [
+      "chocante"
+     ],
+     "ver": [
+      "cerebro"
+     ],
+     "t0": 36.272,
+     "t1": 37.361,
+     "palavras": [
+      {
+       "t": "Detalhe",
+       "t0": 36.272,
+       "t1": 36.72
+      },
+      {
+       "t": "chocante:",
+       "t0": 36.776,
+       "t1": 37.361
+      }
+     ]
+    },
+    {
+     "texto": "o açúcar ativa no cérebro",
+     "bruto": "o açúcar *ativa* no cérebro",
+     "ouro": [
+      "ativa"
+     ],
+     "ver": [
+      "recompensa"
+     ],
+     "t0": 37.449,
+     "t1": 38.948,
+     "palavras": [
+      {
+       "t": "o",
+       "t0": 37.449,
+       "t1": 37.514
+      },
+      {
+       "t": "açúcar",
+       "t0": 37.551,
+       "t1": 37.985
+      },
+      {
+       "t": "ativa",
+       "t0": 38.042,
+       "t1": 38.306
+      },
+      {
+       "t": "no",
+       "t0": 38.344,
+       "t1": 38.457
+      },
+      {
+       "t": "cérebro",
+       "t0": 38.495,
+       "t1": 38.948
+      }
+     ]
+    },
+    {
+     "texto": "a mesma área de recompensa",
+     "bruto": "a mesma área de *recompensa*",
+     "ouro": [
+      "recompensa"
+     ],
+     "ver": [
+      "recompensa"
+     ],
+     "t0": 39.004,
+     "t1": 40.476,
+     "palavras": [
+      {
+       "t": "a",
+       "t0": 39.004,
+       "t1": 39.061
+      },
+      {
+       "t": "mesma",
+       "t0": 39.174,
+       "t1": 39.533
+      },
+      {
+       "t": "área",
+       "t0": 39.608,
+       "t1": 39.759
+      },
+      {
+       "t": "de",
+       "t0": 39.797,
+       "t1": 39.872
+      },
+      {
+       "t": "recompensa",
+       "t0": 39.91,
+       "t1": 40.476
+      }
+     ]
+    },
+    {
+     "texto": "que algumas substâncias",
+     "bruto": "que algumas *substâncias*",
+     "ouro": [
+      "substâncias"
+     ],
+     "ver": [
+      "frasco"
+     ],
+     "t0": 40.533,
+     "t1": 41.476,
+     "palavras": [
+      {
+       "t": "que",
+       "t0": 40.533,
+       "t1": 40.589
+      },
+      {
+       "t": "algumas",
+       "t0": 40.608,
+       "t1": 40.872
+      },
+      {
+       "t": "substâncias",
+       "t0": 40.929,
+       "t1": 41.476
+      }
+     ]
+    },
+    {
+     "texto": "químicas perigosas.",
+     "bruto": "químicas *perigosas*.",
+     "ouro": [
+      "perigosas"
+     ],
+     "ver": [
+      "frasco"
+     ],
+     "t0": 41.551,
+     "t1": 42.677,
+     "palavras": [
+      {
+       "t": "químicas",
+       "t0": 41.551,
+       "t1": 41.891
+      },
+      {
+       "t": "perigosas.",
+       "t0": 41.979,
+       "t1": 42.677
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q1",
+   "texto": "Qual o máximo de dias que você aguentaria sem doce? Três dias ou um mês?",
+   "t0": 42.716,
+   "t1": 46.885,
+   "dur": 4.169,
+   "pausa": 0,
+   "arquivo": "voz_final/Q1.wav",
+   "pedacos": [
+    {
+     "texto": "Qual o máximo de dias",
+     "bruto": "Qual o *máximo* de dias",
+     "ouro": [
+      "máximo"
+     ],
+     "ver": [
+      "contador"
+     ],
+     "t0": 42.746,
+     "t1": 43.805,
+     "palavras": [
+      {
+       "t": "Qual",
+       "t0": 42.746,
+       "t1": 42.88
+      },
+      {
+       "t": "o",
+       "t0": 42.918,
+       "t1": 42.974
+      },
+      {
+       "t": "máximo",
+       "t0": 43.05,
+       "t1": 43.408
+      },
+      {
+       "t": "de",
+       "t0": 43.446,
+       "t1": 43.503
+      },
+      {
+       "t": "dias",
+       "t0": 43.578,
+       "t1": 43.805
+      }
+     ]
+    },
+    {
+     "texto": "que você aguentaria sem doce?",
+     "bruto": "que você *aguentaria* sem doce?",
+     "ouro": [
+      "aguentaria"
+     ],
+     "ver": [
+      "mascote"
+     ],
+     "t0": 43.842,
+     "t1": 45.352,
+     "palavras": [
+      {
+       "t": "que",
+       "t0": 43.842,
+       "t1": 43.899
+      },
+      {
+       "t": "você",
+       "t0": 43.937,
+       "t1": 44.201
+      },
+      {
+       "t": "aguentaria",
+       "t0": 44.239,
+       "t1": 44.71
+      },
+      {
+       "t": "sem",
+       "t0": 44.823,
+       "t1": 44.974
+      },
+      {
+       "t": "doce?",
+       "t0": 45.012,
+       "t1": 45.352
+      }
+     ]
+    },
+    {
+     "texto": "Três dias",
+     "bruto": "*Três* dias",
+     "ouro": [
+      "Três"
+     ],
+     "ver": [
+      "tres"
+     ],
+     "t0": 45.411,
+     "t1": 46.075,
+     "palavras": [
+      {
+       "t": "Três",
+       "t0": 45.411,
+       "t1": 45.659
+      },
+      {
+       "t": "dias",
+       "t0": 45.716,
+       "t1": 46.075
+      }
+     ]
+    },
+    {
+     "texto": "ou um mês?",
+     "bruto": "ou um *mês*?",
+     "ouro": [
+      "mês"
+     ],
+     "ver": [
+      "mes"
+     ],
+     "t0": 46.208,
+     "t1": 46.797,
+     "palavras": [
+      {
+       "t": "ou",
+       "t0": 46.208,
+       "t1": 46.326
+      },
+      {
+       "t": "um",
+       "t0": 46.364,
+       "t1": 46.439
+      },
+      {
+       "t": "mês?",
+       "t0": 46.496,
+       "t1": 46.797
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "voz": "final"
+}
