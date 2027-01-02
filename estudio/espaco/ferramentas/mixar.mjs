@@ -2,6 +2,7 @@
 // sem chiado de ruído), um fundo calmo que abaixa quando a voz fala (ou a música da própria pessoa) e tudo a -14 LUFS.
 //   node estudio/espaco/ferramentas/mixar.mjs <projeto> --video saida/rascunho_mudo.mp4 --saida saida/rascunho.mp4
 // Efeitos: os eventos "som" do plano (nota: plim, grave, impacto, tique) e um "impacto" em cada explosão.
+// Vento: "vento": [{ "de": "inicio", "ate": "B1", "volume": 0.5 }] no plano: um sopro forte e contínuo entre os dois tempos, já cheio no primeiro quadro.
 // Música: "musica": { "arquivo": "musica.mp3", "volume": -20 } no plano (o arquivo é da pessoa, com licença dela).
 // Sem música, um fundo tonal baixinho (duas notas paradas, sem acorde que resolve): "fundo": false desliga; "fundo": -4 abaixa 4 dB.
 import fs from 'node:fs';
@@ -60,6 +61,13 @@ sons.forEach((s, i) => NOTAS[s.nota].forEach(([ex, d, atraso], j) => {
 }));
 if (fx.length) f.push(`${fx.join('')}amix=inputs=${fx.length}:normalize=0:dropout_transition=0,apad,atrim=0:${DUR.toFixed(3)},volume=0.55[efe]`);
 else f.push(`anullsrc=r=44100:cl=mono,atrim=0:${DUR.toFixed(3)}[efe]`);
+// vento: ruído rosa filtrado, com rajadas lentas. Não passa pelo abaixamento do fundo, então o volume tem de deixar a voz na frente
+const ventos = (plano.vento || []).map((v, i) => {
+  let a, b; try { a = Math.max(0, tempoNaFala(lin, v.de, `vento ${i + 1}, "de"`)); b = Math.min(DUR, tempoNaFala(lin, v.ate, `vento ${i + 1}, "ate"`)); } catch (err) { sair(err.message); }
+  const d = b - a; if (!(d > 0.3)) sair(`vento ${i + 1}: o fim tem de vir depois do começo`);
+  f.push(`anoisesrc=r=44100:color=pink:seed=${i + 7}:d=${d.toFixed(3)},highpass=f=180,lowpass=f=1500,equalizer=f=520:t=q:w=1.2:g=8,tremolo=f=0.9:d=0.35,volume=${v.volume ?? 0.5},afade=t=in:d=0.02,afade=t=out:st=${(d - 0.18).toFixed(3)}:d=0.18,adelay=${Math.round(a * 1000)}:all=1,aresample=async=1:first_pts=0,apad,atrim=0:${DUR.toFixed(3)}[ven${i}]`);
+  return `[ven${i}]`;
+});
 // fundo: a música da pessoa ou um fundo tonal calmo, que abaixa quando a voz fala
 let temFundo = plano.fundo !== false;
 if (plano.musica && plano.musica.arquivo) {
@@ -71,8 +79,8 @@ if (plano.musica && plano.musica.arquivo) {
 } else if (temFundo) {
   f.push(`aevalsrc=exprs=0.05*sin(2*PI*110*t)*(0.85+0.15*sin(2*PI*0.21*t))+0.032*sin(2*PI*164.81*t)*(0.85+0.15*sin(2*PI*0.17*t+1))+0.014*sin(2*PI*329.6*t):s=44100:d=${DUR.toFixed(3)},volume=${typeof plano.fundo === 'number' ? plano.fundo : 0}dB,afade=t=in:d=1.5[cama]`);
 }
-if (temFundo) { f.push('[cama][vozk]sidechaincompress=threshold=0.02:ratio=6:attack=30:release=400[camad]'); f.push('[voz][efe][camad]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[mix]'); }
-else { f.push('[vozk]anullsink'); f.push('[voz][efe]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[mix]'); }
+if (temFundo) { f.push('[cama][vozk]sidechaincompress=threshold=0.02:ratio=6:attack=30:release=400[camad]'); f.push(`[voz][efe][camad]${ventos.join('')}amix=inputs=${3 + ventos.length}:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[mix]`); }
+else { f.push('[vozk]anullsink'); f.push(`[voz][efe]${ventos.join('')}amix=inputs=${2 + ventos.length}:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[mix]`); }
 
 fs.mkdirSync(path.dirname(saida), { recursive: true });
 rodar(FFMPEG, ['-nostdin', '-v', 'error', '-y', ...ent, '-filter_complex', f.join(';'), '-map', '0:v', '-map', '[mix]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-t', DUR.toFixed(3), saida]);

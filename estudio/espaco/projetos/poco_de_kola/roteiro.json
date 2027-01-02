@@ -1,0 +1,114 @@
+{
+ "titulo": "E se você caísse no poço de Kola?",
+ "pergunta_mae": "O que aconteceria se uma pessoa caísse no buraco mais fundo do mundo?",
+ "inicio": 0,
+ "perfil": "@Procureiea",
+ "fontes": [
+  "Poço de Kola (SG-3), 12.262 m de profundidade, cerca de 23 cm (9 polegadas) de largura e cerca de 180 °C no fundo: https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole ; https://www.zmescience.com/science/geology/worlds-deepest-hole-lies-beneath-rusty-metal-cap-kola-superdeep-borehole",
+  "Quase 4 minutos: conta própria (gerar_queda.py). De cabeça, com o ar empurrando de volta e ficando mais denso no caminho, 75 kg levam 3 min 40 s; sem ar seriam 50 segundos; de barriga, perto de 6 minutos.",
+  "Temperatura a 5 km: cerca de 70 °C: https://www.ixbt.com/live/comments/2421212 . A 7 km: cerca de 120 °C: https://www.vokrugsveta.ru/quiz/347880 . O pedido dizia \"mais de 80\" a 5 km; a fala usa \"mais de setenta\".",
+  "Temperatura a 10 km: não foi achada uma medida publicada; \"passa de cento e quarenta\" sai da linha entre 120 °C a 7 km e 180 °C (ou 220 °C, em fontes russas) a 12 km, que dá de 155 a 180 °C a 10 km.",
+  "Pressão no fundo: o peso de 12 km de rocha dá cerca de 3.400 vezes a pressão do ar (conta própria, rocha de 2.850 kg/m³), e é ela que tenta fechar o buraco. O ar dentro de um poço aberto só chegaria a umas 3 vezes a pressão normal: por isso a fala não diz que o ar dos pulmões seria esmagado.",
+  "Tampa de metal soldada: https://www.zmescience.com/science/geology/worlds-deepest-hole-lies-beneath-rusty-metal-cap-kola-superdeep-borehole ; https://www.good.is/russians-drilled-earths-deepest-man-made-hole-but-soon-sealed-it-forever-for-mind-boggling-reason . O motivo \"por segurança\" veio de quem pediu o vídeo; não foi achada uma fonte que o confirme."
+ ],
+ "voz_guia": {
+  "mac": "Luciana",
+  "taxa": 210
+ },
+ "voz_final": {
+  "servico": "elevenlabs",
+  "id": "bd072316-f77c-588b-b6e5-e46b9b03d008",
+  "modelo": "eleven_v4",
+  "nome": "Archie (Higgsfield)"
+ },
+ "falas": [
+  {
+   "id": "A1",
+   "pausa": 0,
+   "pedacos": [
+    "Se você *pulasse*|mascote",
+    "no buraco mais *profundo*|abismo",
+    "cavado pelo *homem*,|abismo",
+    "você levaria quase *quatro* minutos|cronometro",
+    "caindo no *escuro*.|mascote"
+   ]
+  },
+  {
+   "id": "B1",
+   "pausa": 0,
+   "pedacos": [
+    "Esse é o poço de *Kola*,|poco",
+    "na *Rússia*:|bandeira",
+    "só *vinte* e três centímetros|regua",
+    "de *largura*|regua",
+    "e *doze* mil duzentos|corte",
+    "e sessenta e dois *metros*|corte",
+    "de *profundidade*.|corte"
+   ]
+  },
+  {
+   "id": "B2",
+   "pausa": 0,
+   "pedacos": [
+    "Seus *ombros* nem passam,|ombros",
+    "mas finge que você *coube*.|ombros"
+   ]
+  },
+  {
+   "id": "C1",
+   "pausa": 0,
+   "pedacos": [
+    "Teste um: *paraquedas*.|paraquedas",
+    "*Impossível*!|paraquedas",
+    "Ele nem *abre*,|paraquedas",
+    "e você *bateria* na rocha|parede",
+    "a cada *segundo*.|parede",
+    "*Reprovado*!|parede"
+   ]
+  },
+  {
+   "id": "D1",
+   "pausa": 0,
+   "pedacos": [
+    "Teste dois: *queda* livre.|mascote",
+    "A *cinco* quilômetros,|placa5",
+    "já faz mais de *setenta* graus.|termometro",
+    "A *dez* quilômetros,|placa10",
+    "passa de cento e *quarenta*:|termometro",
+    "calor que *cozinha* tudo.|ovo",
+    "*Reprovado*!|ovo"
+   ]
+  },
+  {
+   "id": "E1",
+   "pausa": 0,
+   "pedacos": [
+    "No *fundo*,|fundo",
+    "a rocha está a cento e *oitenta* graus,|termometro",
+    "e a *pressão* dela|setas",
+    "tenta *fechar* o buraco|setas",
+    "com você *dentro*.|setas"
+   ]
+  },
+  {
+   "id": "F1",
+   "pausa": 0,
+   "pedacos": [
+    "Hoje ele está *lacrado*|tampa",
+    "com uma tampa de *aço* soldada,|tampa",
+    "por *segurança*.|tampa"
+   ]
+  },
+  {
+   "id": "Q1",
+   "pausa": 0,
+   "pedacos": [
+    "Você teria *coragem*|mascote",
+    "de *espiar* a tampa|tampa",
+    "desse buraco de *perto*?|tampa",
+    "*Sim*|sim",
+    "ou *nunca*?|nunca"
+   ]
+  }
+ ]
+}

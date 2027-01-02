@@ -1394,3 +1394,45 @@ next_actor:
 use_evidence:
 escalated:
 ---
+# 0065-cena-troca-um-quadro-antes-da-camera.md
+id: 65
+title: "A scene script compared word times with a one millisecond tolerance the camera does not have, so one cut showed the new set through the old camera for a single frame"
+status: open
+type: open-source
+skill: [video-espaco]
+proposes_skill: []
+target_file: []
+siblings_checked: "assumed: video-espaco has no family listed in the registry; no sibling drives an engine camera and a scene script from one timeline"
+area: "extra.js, set changes at a plan cut; flicker check"
+date: 2027-01-02
+session_context: "rendering a 47 second vertical short with one set per camera plan"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "an A-B-A frame difference over the rendered chunks listed frame 185 first in its chunk; after the tolerance was removed the chunk was rendered again and checked"
+next_actor:
+use_evidence:
+escalated:
+---
+# 0066-detector-zero-com-pecas-isentas.md
+id: 66
+title: "The overlap detector reported zero while three contacts were wrong, because the pieces were marked as exempt and the report does not list what it skipped"
+status: open
+type: open-source
+skill: [video-espaco]
+proposes_skill: []
+target_file: ["estudio/espaco/ferramentas/atravessar.mjs"]
+siblings_checked: "assumed: video-espaco has no family listed in the registry; no sibling runs a geometry overlap check"
+area: "gate 5, overlap check; pieces marked with userData.encaixe or userData.corpo"
+date: 2027-01-02
+session_context: "final review of a 47 second vertical short with hand-held props"
+parked_until:
+resolved:
+resolution:
+reference:
+commands_verified: "`node estudio/espaco/ferramentas/atravessar.mjs corpo_sem_acucar --passo 0.5 --juntos 1` printed 0 moving and 0 static pairs before the three contacts were fixed"
+next_actor:
+use_evidence:
+escalated:
+---

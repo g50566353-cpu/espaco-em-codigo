@@ -474,3 +474,5 @@
 2027-01-02 11:34 [projetos] session-start scan: files=64 parsed=64 principles=0
 2027-01-02 12:14 [espaco-em-codigo] checkpoint: short '30 dias sem açúcar' delivered — 0065 (scene switched one frame before the camera at a cut) logged; no user corrections; incidents: protocol ran late after the compaction again (0026 already covers it), final render timed out when run beside two checks and was redone in chunks (one-off, tool exists)
 2027-01-02 12:19 [espaco-em-codigo] checkpoint: short '30 dias sem açúcar', final review — 0066 (overlap detector hides exempt pieces) logged beside 0065; no user corrections
+2027-01-02 12:36 loaded task-observer — 5 open observations
+2027-01-02 12:36 [espaco-em-codigo] session-start scan: files=66 parsed=66 principles=0
