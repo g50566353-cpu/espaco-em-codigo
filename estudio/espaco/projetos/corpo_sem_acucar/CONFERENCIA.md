@@ -93,8 +93,8 @@ Análise de 1126 quadros a 24 qps (46.9 s).
 - p15 (33.9 s): herói cortado pela borda
 - p17 (36.3 s): herói cortado pela borda
 - p17 (36.3 s): herói maior que a largura (afaste a câmera ou use "macro": true)
-- p02: a tela quase não muda em relação ao p01 (diferença 8.9%, 29% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
-- p03: a tela quase não muda em relação ao p02 (diferença 8.2%, 27% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p02: a tela quase não muda em relação ao p01 (diferença 9.0%, 29% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
+- p03: a tela quase não muda em relação ao p02 (diferença 8.3%, 27% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
 - p06: a tela quase não muda em relação ao p05 (diferença 6.4%, 21% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
 - p13: a tela quase não muda em relação ao p12 (diferença 8.9%, 29% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
 - p14: a tela quase não muda em relação ao p13 (diferença 8.9%, 29% do brilho do quadro): o corte parece o mesmo plano repetido. Mude o tamanho (ocupa ou lente), o lado do quadro (compo), o assunto ou o ângulo de verdade, ou junte os dois planos
