@@ -17,6 +17,7 @@ reference:
 commands_verified: none
 next_actor: review
 use_evidence:
+  - 2027-01-02 used — needed on the Kola well video, the parachute opened fully while the voice said that it does not even open
   - 2026-12-31 used — recurred on the pen video, the tip was drawn without its ball and the closed ball left the gap open, and a reviewer found both although the idea table had a state column
 escalated:
 ---
@@ -26,3 +27,5 @@ escalated:
 **Suggested improvement:** In the idea table, add a column "state of the mechanism" for every line that describes one (locked, free, crossing, aligned), filled before the scene is written. In the word-by-word look, ask a second question for those lines: "with this picture alone, would the mechanism do what the line says?". For motions summed from several events, print the peak value and compare it with the intended limit.
 
 **Principle:** A presence check answers whether the thing is visible, never whether it is right; an explanation needs its own check that the drawn state would produce the stated result.
+
+**Recurrence (2027-01-02):** on the Kola well video the parachute reached its fully open shape exactly while the voice said that it does not even open. The check reported zero alerts, and an earlier look at one frame per scene missed it because the sampled frame showed it closed. An outside review found it. A line that denies something ("does not open", "never", "without") needs frames at the peak of the movement, not at the middle of the scene.

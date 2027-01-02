@@ -228,3 +228,6 @@
 2027-01-02 11:35 [espaco-em-codigo] session start 4-5: activation=ok (CLAUDE.md block v3.13.0, ran late after the compaction) concurrency=ok
 2027-01-02 12:36 [espaco-em-codigo] session start: 1 storage=ok 2 scan=files 66 parsed 66 3 review=last never, marker absent 6 staged=none 7 log=66 entries; 4-5 appended by the session
 2027-01-02 12:36 [espaco-em-codigo] session start 4-5: activation=ok (CLAUDE.md block v3.13.0) concurrency=ok
+2027-01-02 13:00 [bruto] session start: 1 storage=ok 2 scan=files 66 parsed 66 3 review=last never, marker absent 6 staged=none 7 log=66 entries; 4-5 appended by the session
+2027-01-02 13:00 [espaco-em-codigo] session start 4-5: activation=ok (CLAUDE.md block v3.13.0) concurrency=ok
+2027-01-02 13:02 [skill-observations] session start: 1 storage=ok 2 scan=files 66 parsed 66 3 review=last never, marker absent 6 staged=none 7 log=66 entries; 4-5 appended by the session

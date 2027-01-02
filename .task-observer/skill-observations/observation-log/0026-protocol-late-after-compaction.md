@@ -17,6 +17,7 @@ reference:
 commands_verified: none
 next_actor: review
 use_evidence:
+  - 2027-01-02 used — recurred on the Kola well video, scene fixes, a full draft, a commit, a review and a final render start came before the scan, although the summary listed the protocol first
   - 2027-01-01 used — recurred on the game sound and light task, three reading batches and the task list came before the scan, although the summary listed the protocol first
   - 2027-01-01 used — recurred on the game update video, the voice generation, its upload and two reading batches came before the scan, although the summary listed the protocol first
   - 2026-12-31 used — recurred on the open-world game sea update, patches, a commit and two full test runs came before the scan, although the summary listed the protocol first
@@ -71,3 +72,5 @@ Ninth occurrence. After the compaction the first call was a test run, and three 
 **Recurrence (2026-12-25):** the protocol ran late again after a compaction, several tool batches into the turn; the activation block and a written reminder in the summary were both in context.
 
 **Recurrence (2026-12-31):** after a compaction in the sea update of the open-world game, patches, a commit and two full test runs came before the scan. The summary listed the protocol as the first batch with every command. The next compaction in the same task did run it first. The hook remains the only proposal that fits; it changes the project settings, so it needs the user's approval.
+
+**Recurrence (2027-01-02):** after a compaction on the Kola well video, scene fixes, a full draft, a commit, a review and the start of the final render came before the scan. The summary again listed the protocol as the first batch with every command. The hook remains the only proposal that fits; it changes the project settings, so it needs the user's approval.

@@ -476,3 +476,6 @@
 2027-01-02 12:19 [espaco-em-codigo] checkpoint: short '30 dias sem açúcar', final review — 0066 (overlap detector hides exempt pieces) logged beside 0065; no user corrections
 2027-01-02 12:36 loaded task-observer — 5 open observations
 2027-01-02 12:36 [espaco-em-codigo] session-start scan: files=66 parsed=66 principles=0
+2027-01-02 13:00 loaded task-observer — 5 open observations
+2027-01-02 13:00 [bruto] session-start scan: files=66 parsed=66 principles=0
+2027-01-02 13:02 [skill-observations] session-start scan: files=66 parsed=66 principles=0

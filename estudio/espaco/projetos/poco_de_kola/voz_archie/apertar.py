@@ -29,8 +29,9 @@ n = list(range(len(partes)))
 subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', ENT, '-filter_complex', f + ';' + ''.join(f'[p{i}]' for i in n) + f'concat=n={len(n)}:v=0:a=1,atempo={RITMO}[o]', '-map', '[o]', '-b:a', '192k', SAI], check=True)
 print('de', round(dur, 2), 'para', subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', SAI], capture_output=True, text=True).stdout.strip(), 's')
 # nivela os trechos que a voz disse bem mais baixo ("a família" saiu 13 dB abaixo do resto), sem mexer no tempo
+REFORCO = [(5.70, 6.36, 2.0), (30.45, 31.50, 1.28), (31.44, 32.0, 1.75)]   # trechos que ainda ficavam de 2 a 7 dB abaixo, com o vento por cima: (início, fim, ganho)
 TMP = SAI.replace('tudo.mp3', 'tudo_bruto.mp3'); os.replace(SAI, TMP)
-subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', TMP, '-af', 'dynaudnorm=f=180:g=9:p=0.7:m=5:s=4', '-b:a', '192k', SAI], check=True); os.remove(TMP)
+subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', TMP, '-af', 'dynaudnorm=f=180:g=9:p=0.7:m=5:s=4' + ''.join(f",volume='1+{g - 1:.3f}*clip((t-{i})/0.06,0,1)*clip(({f}-t)/0.06,0,1)':eval=frame" for i, f, g in REFORCO), '-b:a', '192k', SAI], check=True); os.remove(TMP)
 ouv = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ouvidas_tomada.json')))
 # a transcrição marca até 0,16 s atrasado o começo de uma palavra que vem depois de um silêncio: ela passa a começar onde o som volta
 for k, w in enumerate(ouv):

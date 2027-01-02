@@ -317,7 +317,7 @@
    "de": "C1.4",
    "novo": "bate numa parede e na outra",
    "longo": true,
-   "continuo": false,
+   "continuo": true,
    "compo": {
     "x": 0.5,
     "y": 0.37
@@ -326,12 +326,12 @@
     "de": {
      "alvo": [
       0,
-      0.28,
+      0.3,
       0
      ],
      "az": 0,
      "el": 0,
-     "dist": 7.0,
+     "dist": 7.2,
      "mm": 28
     },
     "para": {
@@ -345,7 +345,7 @@
      "dist": 6.6,
      "mm": 28
     },
-    "curva": "chega"
+    "curva": "suave"
    },
    "heroi": "mascote"
   },
@@ -533,7 +533,7 @@
    "de": "E1.3",
    "novo": "a rocha aperta",
    "longo": true,
-   "continuo": false,
+   "continuo": true,
    "compo": {
     "x": 0.5,
     "y": 0.37
@@ -542,12 +542,12 @@
     "de": {
      "alvo": [
       0,
-      0.05,
+      0.1,
       0
      ],
      "az": 0,
-     "el": 1,
-     "dist": 6.9,
+     "el": 2,
+     "dist": 7.0,
      "mm": 28
     },
     "para": {

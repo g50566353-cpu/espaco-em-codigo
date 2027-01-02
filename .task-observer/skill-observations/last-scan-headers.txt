@@ -570,6 +570,7 @@ reference:
 commands_verified: none
 next_actor: review
 use_evidence:
+  - 2027-01-02 used — recurred on the Kola well video, scene fixes, a full draft, a commit, a review and a final render start came before the scan, although the summary listed the protocol first
   - 2027-01-01 used — recurred on the game sound and light task, three reading batches and the task list came before the scan, although the summary listed the protocol first
   - 2027-01-01 used — recurred on the game update video, the voice generation, its upload and two reading batches came before the scan, although the summary listed the protocol first
   - 2026-12-31 used — recurred on the open-world game sea update, patches, a commit and two full test runs came before the scan, although the summary listed the protocol first
@@ -861,6 +862,7 @@ reference: "estudio/espaco/projetos/energia_solar_casa/voz_lotus/cortar.py"
 commands_verified: "`ffmpeg -i <voice> -af ebur128 -f null -` gives -24 LUFS for the new voice and -17.6 to -19.4 for three lines of the usual one; pause level in the mix went from about -18 dB to a median of -25.8 dB after raising the voice"
 next_actor: review
 use_evidence:
+  - 2027-01-02 used — needed on the Kola well video, one word sat 7 dB under the rest of the voice with a wind effect on top of it
 escalated:
 ---
 # 0040-flicker-and-overlap-unchecked.md
@@ -1115,6 +1117,7 @@ reference:
 commands_verified: none
 next_actor: review
 use_evidence:
+  - 2027-01-02 used — needed on the Kola well video, the parachute opened fully while the voice said that it does not even open
   - 2026-12-31 used — recurred on the pen video, the tip was drawn without its ball and the closed ball left the gap open, and a reviewer found both although the idea table had a state column
 escalated:
 ---

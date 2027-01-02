@@ -17,6 +17,7 @@ reference: "estudio/espaco/projetos/energia_solar_casa/voz_lotus/cortar.py"
 commands_verified: "`ffmpeg -i <voice> -af ebur128 -f null -` gives -24 LUFS for the new voice and -17.6 to -19.4 for three lines of the usual one; pause level in the mix went from about -18 dB to a median of -25.8 dB after raising the voice"
 next_actor: review
 use_evidence:
+  - 2027-01-02 used — needed on the Kola well video, one word sat 7 dB under the rest of the voice with a wind effect on top of it
 escalated:
 ---
 
@@ -25,3 +26,5 @@ escalated:
 **Suggested improvement:** In `mixar.mjs`, measure the joined voice and bring it to a fixed level before the bed is mixed, and print the median speech level and the median pause level next to the loudness. In the skill, add to the delivery step: the gap between speech and pauses is at least 10 dB.
 
 **Principle:** Total loudness says nothing about balance; when one ingredient of a mix is swapped, measure the ingredients against each other, not the sum.
+
+**Extension (2027-01-02):** the same gap exists word by word. On the Kola well video the joined voice had the right level, and a dynamic leveller had already run, but the last word of the hook was still 7 dB under the rest and another phrase 2 to 5 dB under it, both with a new wind effect playing over them. The loudness check passed. Measuring each phrase of the joined voice (`volumedetect` per phrase) found them, and a gain on those time ranges fixed them. The print suggested above should list each phrase that sits more than 4 dB under the median of the voice.
